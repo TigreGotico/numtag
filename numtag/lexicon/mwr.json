@@ -149,6 +149,9 @@
    "source": "structural, no external source: every Devanagari mark stays part of the word on lookup. Folding any of them would read तरह (way) as तेरह (13) and सो (sleep) as सौ (100). hi.wikipedia, «प्राचीन भारत»: \"इस तरह के कुछ लोग तो आधुनिक काल तक पर्वतों और गुफाओं में रहते आए हैं।\""
   }
  },
+ "inflection": {
+  "mwr.ord.v": {"value": ["वौ", "वौं", "वों", "वो", "वीं", "वा"], "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, lines 26921-26923): \"सताईसमोौं, सताईसवौं-वि-->जो क्रम में छाईस के बाद श्राता हो ! रू भे --सत्ताईतमौ, सत्ताईसवौ\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, lines 91170-91172): \"तेईसमों, तेईसवॉ-वि०--२३ वा, तेवीसवाँ । (स्थरी० तेईसमी तेईसवी ) रूण्मे०--तेइसमौं, तेइसवौं, तेवीसमउ\"; line 87489: \"तिरेपनमोँ, तिरेपनवौं-वि०--५ ३ वा\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 10431): \"दसवौं-- देखो 'दद्यमों' (रू,भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, lines 2441 and 2452): \"वि०स्त्री ०--जिसका स्थान क्रमशः चार के बाद पड़े, पाँचवीं\", \"रू०मे०--पांचमि, पांचमी, पांचवीं\": -वौ, -वौं masculine, -वीं feminine; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"पैलो, दूजो, दसवो, हजारबो\"; line 6908: \"पाचवो, सातवो, दसवों\". SILVER: -वा, which Lalas prints only in the Hindi glosses (\"२३ वा\", \"चौबीसवा वर्ष\"); every stem past the printed ones, by the pattern of the examples; 1, 2, 3, 4 and 6 have their own ordinals (Bahal §5.2.3: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\") and get no stem. The verb infinitives in -वौ and -वो share forms with the ordinals of 5 and 13, which read as homographs: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, line 24010): \"पांचणो, पांचवौ-दिखो 'पाणों, पावौ' (रू.भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\"", "ordinal": true}
+ },
  "entries": [
   {
    "word": "सुम",
@@ -208,12 +211,15 @@
    "word": "पाच",
    "role": "unit",
    "value": "5",
+   "stems": {"पाच": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"5. पाच\""
   },
   {
    "word": "पांच",
    "role": "unit",
    "value": "5",
+   "stems": {"पांच": ["mwr.ord.v"]},
+   "ambiguous_forms": ["पांचवो", "पांचवौ"],
    "source": "SILVER: a normalised spelling; Bahal prints \"पाच\": the scan prints \"५. पाच\" with no anusvara; Bahal p. 62 prints \"पाचा~पांचूं\". Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"5. पाच\""
   },
   {
@@ -226,12 +232,14 @@
    "word": "सात",
    "role": "unit",
    "value": "7",
+   "stems": {"सात": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"7. सात\""
   },
   {
    "word": "आठ",
    "role": "unit",
    "value": "8",
+   "stems": {"आठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"8. आठ\""
   },
   {
@@ -244,24 +252,28 @@
    "word": "दस",
    "role": "unit",
    "value": "10",
+   "stems": {"दस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"10. दस\""
   },
   {
    "word": "इगियारै",
    "role": "unit",
    "value": "11",
+   "stems": {"इगियार": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"11. इगियारै~इग्यारै\""
   },
   {
    "word": "इग्यारै",
    "role": "unit",
    "value": "11",
+   "stems": {"इग्यार": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"11. इगियारै~इग्यारै\""
   },
   {
    "word": "बारै",
    "role": "unit",
    "value": "12",
+   "stems": {"बार": ["mwr.ord.v"]},
    "context": [
     {"prev": ["रै", "सूं"], "then": "word", "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p136_postpositions.png), book p. 136, the list of compound postpositions: \"रै बारै 'के बाहर'\", \"सूं बारै 'से बाहर'\": after रै or सूं, बारै is the postposition 'outside'."},
     {"next": ["@out_verb"], "then": "word", "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, line 123011, from Nainsi): \"ग्रासियों हुय बारै नीसरियौ\" (he became a rebel and went out): बारै (outside) before a singular verb of going out."}
@@ -272,6 +284,7 @@
    "word": "वारै",
    "role": "unit",
    "value": "12",
+   "stems": {"वार": ["mwr.ord.v"]},
    "context": [
     {"prev": ["रै", "सूं"], "then": "word", "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p136_postpositions.png), book p. 136, the list of compound postpositions: \"रै बारै 'के बाहर'\", \"सूं बारै 'से बाहर'\": after रै or सूं, बारै is the postposition 'outside'."},
     {"next": ["@out_verb"], "then": "word", "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, line 123011, from Nainsi): \"ग्रासियों हुय बारै नीसरियौ\" (he became a rebel and went out): बारै (outside) before a singular verb of going out."}
@@ -282,786 +295,918 @@
    "word": "तेरै",
    "role": "unit",
    "value": "13",
+   "stems": {"तेर": ["mwr.ord.v"]},
+   "ambiguous_forms": ["तेरवो", "तेरवौ"],
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"13. तेरै\""
   },
   {
    "word": "चऊदे",
    "role": "unit",
    "value": "14",
+   "stems": {"चऊद": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"14. चऊदे\""
   },
   {
    "word": "चऊदै",
    "role": "unit",
    "value": "14",
+   "stems": {"चऊद": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"चऊदे\": the scan prints े, where 11-13 and 18 have ै. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"14. चऊदे\""
   },
   {
    "word": "पन्दरे",
    "role": "unit",
    "value": "15",
+   "stems": {"पन्दर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"15. पन्दरे\""
   },
   {
    "word": "पन्दरै",
    "role": "unit",
    "value": "15",
+   "stems": {"पन्दर": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"पन्दरे\": the scan prints े, where 11-13 and 18 have ै. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"15. पन्दरे\""
   },
   {
    "word": "सोळे",
    "role": "unit",
    "value": "16",
+   "stems": {"सोळ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"16. सोळे\""
   },
   {
    "word": "सोळै",
    "role": "unit",
    "value": "16",
+   "stems": {"सोळ": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"सोळे\": the scan prints े, where 11-13 and 18 have ै. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"16. सोळे\""
   },
   {
    "word": "सतरे",
    "role": "unit",
    "value": "17",
+   "stems": {"सतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"17. सतरे\""
   },
   {
    "word": "सतरै",
    "role": "unit",
    "value": "17",
+   "stems": {"सतर": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"सतरे\": the scan prints े, where 11-13 and 18 have ै. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"17. सतरे\""
   },
   {
    "word": "अट्ठारै",
    "role": "unit",
    "value": "18",
+   "stems": {"अट्ठार": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"18. अट्ठारै\""
   },
   {
    "word": "उगणीस",
    "role": "unit",
    "value": "19",
+   "stems": {"उगणीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"19. उगणीस\""
   },
   {
    "word": "वीस",
    "role": "unit",
    "value": "20",
+   "stems": {"वीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"20. वीस\""
   },
   {
    "word": "इक्कीस",
    "role": "unit",
    "value": "21",
+   "stems": {"इक्कीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"21. इक्कीस\""
   },
   {
    "word": "बाईस",
    "role": "unit",
    "value": "22",
+   "stems": {"बाईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"22. बाईस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वाईस",
    "role": "unit",
    "value": "22",
+   "stems": {"वाईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"22. बाईस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेईस",
    "role": "unit",
    "value": "23",
+   "stems": {"तेईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"23. तेईस\""
   },
   {
    "word": "चौईस",
    "role": "unit",
    "value": "24",
+   "stems": {"चौईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"24. चौईस\""
   },
   {
    "word": "पच्चीस",
    "role": "unit",
    "value": "25",
+   "stems": {"पच्चीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"25. पच्चीस\""
   },
   {
    "word": "छाईस",
    "role": "unit",
    "value": "26",
+   "stems": {"छाईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"26. छाईस\""
   },
   {
    "word": "सताईस",
    "role": "unit",
    "value": "27",
+   "stems": {"सताईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"27. सताईस\""
   },
   {
    "word": "अट्ठाईस",
    "role": "unit",
    "value": "28",
+   "stems": {"अट्ठाईस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"28. अट्ठाईस\""
   },
   {
    "word": "गुणतीस",
    "role": "unit",
    "value": "29",
+   "stems": {"गुणतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"29. गुणतीस\""
   },
   {
    "word": "तीस",
    "role": "unit",
    "value": "30",
+   "stems": {"तीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"30. तीस\""
   },
   {
    "word": "इकतीस",
    "role": "unit",
    "value": "31",
+   "stems": {"इकतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"31. इकतीस\""
   },
   {
    "word": "बत्तीस",
    "role": "unit",
    "value": "32",
+   "stems": {"बत्तीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"32. बत्तीस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वत्तीस",
    "role": "unit",
    "value": "32",
+   "stems": {"वत्तीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"32. बत्तीस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेतीस",
    "role": "unit",
    "value": "33",
+   "stems": {"तेतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"33. तेतीस\""
   },
   {
    "word": "चौतीस",
    "role": "unit",
    "value": "34",
+   "stems": {"चौतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"34. चौतीस\""
   },
   {
    "word": "पैतीस",
    "role": "unit",
    "value": "35",
+   "stems": {"पैतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"35. पैतीस\""
   },
   {
    "word": "पैंतीस",
    "role": "unit",
    "value": "35",
+   "stems": {"पैंतीस": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"पैतीस\": the scan prints no anusvara. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"35. पैतीस\""
   },
   {
    "word": "छत्तीस",
    "role": "unit",
    "value": "36",
+   "stems": {"छत्तीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"36. छत्तीस\""
   },
   {
    "word": "सैंतीस",
    "role": "unit",
    "value": "37",
+   "stems": {"सैंतीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"37. सैंतीस\""
   },
   {
    "word": "अड़तीस",
    "role": "unit",
    "value": "38",
+   "stems": {"अड़तीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"38. अड़तीस\""
   },
   {
    "word": "गुणचालीस",
    "role": "unit",
    "value": "39",
+   "stems": {"गुणचालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"39. गुणचालीस\""
   },
   {
    "word": "चालीस",
    "role": "unit",
    "value": "40",
+   "stems": {"चालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"40. चालीस\""
   },
   {
    "word": "इगतालीस",
    "role": "unit",
    "value": "41",
+   "stems": {"इगतालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"41. इगतालीस\". SILVER: the glyph is faint on the scan"
   },
   {
    "word": "बंयालीस",
    "role": "unit",
    "value": "42",
+   "stems": {"बंयालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"42. बंयालीस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both. SILVER: the glyph is faint on the scan"
   },
   {
    "word": "वंयालीस",
    "role": "unit",
    "value": "42",
+   "stems": {"वंयालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"42. बंयालीस\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both. SILVER: the glyph is faint on the scan"
   },
   {
    "word": "तंयालीस",
    "role": "unit",
    "value": "43",
+   "stems": {"तंयालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"43. तंयालीस\". SILVER: the glyph is faint on the scan"
   },
   {
    "word": "चम्मालीस",
    "role": "unit",
    "value": "44",
+   "stems": {"चम्मालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"44. चम्मालीस\". SILVER: the glyph is faint on the scan"
   },
   {
    "word": "पैतालीस",
    "role": "unit",
    "value": "45",
+   "stems": {"पैतालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"45. पैतालीस\""
   },
   {
    "word": "पैंतालीस",
    "role": "unit",
    "value": "45",
+   "stems": {"पैंतालीस": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"पैतालीस\": the scan prints no anusvara. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"45. पैतालीस\""
   },
   {
    "word": "छियालीस",
    "role": "unit",
    "value": "46",
+   "stems": {"छियालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"46. छियालीस\""
   },
   {
    "word": "सैंतालीस",
    "role": "unit",
    "value": "47",
+   "stems": {"सैंतालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"47. सैंतालीस\""
   },
   {
    "word": "अड़तालीस",
    "role": "unit",
    "value": "48",
+   "stems": {"अड़तालीस": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"48. अड़तालीस\""
   },
   {
    "word": "गुणपच्चास",
    "role": "unit",
    "value": "49",
+   "stems": {"गुणपच्चास": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"49. गुणपच्चास\""
   },
   {
    "word": "पच्चास",
    "role": "unit",
    "value": "50",
+   "stems": {"पच्चास": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"50. पच्चास\""
   },
   {
    "word": "इक्कावन",
    "role": "unit",
    "value": "51",
+   "stems": {"इक्कावन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"51. इक्कावन\""
   },
   {
    "word": "बावन",
    "role": "unit",
    "value": "52",
+   "stems": {"बावन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"52. बावन\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वावन",
    "role": "unit",
    "value": "52",
+   "stems": {"वावन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"52. बावन\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेपन",
    "role": "unit",
    "value": "53",
+   "stems": {"तेपन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"53. तेपन\""
   },
   {
    "word": "चौपन",
    "role": "unit",
    "value": "54",
+   "stems": {"चौपन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"54. चौपन\""
   },
   {
    "word": "पचपन",
    "role": "unit",
    "value": "55",
+   "stems": {"पचपन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"55. पचपन\""
   },
   {
    "word": "छप्पन",
    "role": "unit",
    "value": "56",
+   "stems": {"छप्पन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"56. छप्पन\""
   },
   {
    "word": "सतावन",
    "role": "unit",
    "value": "57",
+   "stems": {"सतावन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"57. सतावन\""
   },
   {
    "word": "अट्ठावन",
    "role": "unit",
    "value": "58",
+   "stems": {"अट्ठावन": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"58. अट्ठावन\""
   },
   {
    "word": "गुणसाठ",
    "role": "unit",
    "value": "59",
+   "stems": {"गुणसाठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"59. गुणसाठ\""
   },
   {
    "word": "साठ",
    "role": "unit",
    "value": "60",
+   "stems": {"साठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"60. साठ\""
   },
   {
    "word": "इकसठ",
    "role": "unit",
    "value": "61",
+   "stems": {"इकसठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"61. इकसठ\""
   },
   {
    "word": "बासठ",
    "role": "unit",
    "value": "62",
+   "stems": {"बासठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"62. बासठ\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वासठ",
    "role": "unit",
    "value": "62",
+   "stems": {"वासठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"62. बासठ\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेसठ",
    "role": "unit",
    "value": "63",
+   "stems": {"तेसठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"63. तेसठ\""
   },
   {
    "word": "चौसठ",
    "role": "unit",
    "value": "64",
+   "stems": {"चौसठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"64. चौसठ\""
   },
   {
    "word": "पैसठ",
    "role": "unit",
    "value": "65",
+   "stems": {"पैसठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"65. पैसठ\""
   },
   {
    "word": "पैंसठ",
    "role": "unit",
    "value": "65",
+   "stems": {"पैंसठ": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"पैसठ\": the scan prints no anusvara. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"65. पैसठ\""
   },
   {
    "word": "छासठ",
    "role": "unit",
    "value": "66",
+   "stems": {"छासठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"66. छासठ\""
   },
   {
    "word": "सिड़सठ",
    "role": "unit",
    "value": "67",
+   "stems": {"सिड़सठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"67. सिड़सठ\""
   },
   {
    "word": "अडसठ",
    "role": "unit",
    "value": "68",
+   "stems": {"अडसठ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"68. अडसठ\""
   },
   {
    "word": "अड़सठ",
    "role": "unit",
    "value": "68",
+   "stems": {"अड़सठ": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"अडसठ\": the scan prints ड with no nukta, where 38 अड़तीस and 48 अड़तालीस have it. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"68. अडसठ\""
   },
   {
    "word": "गुणन्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"गुणन्तर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"69. गुणन्तर~गुणसित्तर\""
   },
   {
    "word": "गुणसित्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"गुणसित्तर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"69. गुणन्तर~गुणसित्तर\""
   },
   {
    "word": "सित्तर",
    "role": "unit",
    "value": "70",
+   "stems": {"सित्तर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"70. सित्तर\""
   },
   {
    "word": "इकोतर",
    "role": "unit",
    "value": "71",
+   "stems": {"इकोतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"71. इकोतर\""
   },
   {
    "word": "बावोतर",
    "role": "unit",
    "value": "72",
+   "stems": {"बावोतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"72. बावोतर\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वावोतर",
    "role": "unit",
    "value": "72",
+   "stems": {"वावोतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"72. बावोतर\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेवोतर",
    "role": "unit",
    "value": "73",
+   "stems": {"तेवोतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"73. तेवोतर\""
   },
   {
    "word": "चौवोतर",
    "role": "unit",
    "value": "74",
+   "stems": {"चौवोतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"74. चौवोतर\". SILVER: the glyph is faint on the scan"
   },
   {
    "word": "पिचत्तर",
    "role": "unit",
    "value": "75",
+   "stems": {"पिचत्तर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"75. पिचत्तर\""
   },
   {
    "word": "छियतर",
    "role": "unit",
    "value": "76",
+   "stems": {"छियतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"76. छियतर\""
   },
   {
    "word": "छियत्तर",
    "role": "unit",
    "value": "76",
+   "stems": {"छियत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"छियतर\": the scan prints a single त; त्त as in 70 सित्तर. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"76. छियतर\""
   },
   {
    "word": "सितन्तर",
    "role": "unit",
    "value": "77",
+   "stems": {"सितन्तर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"77. सितन्तर\""
   },
   {
    "word": "इठतर",
    "role": "unit",
    "value": "78",
+   "stems": {"इठतर": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"78. इठतर\""
   },
   {
    "word": "इठत्तर",
    "role": "unit",
    "value": "78",
+   "stems": {"इठत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"इठतर\": the scan prints a single त; त्त as in 70 सित्तर. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"78. इठतर\""
   },
   {
    "word": "गुणियासी",
    "role": "unit",
    "value": "79",
+   "stems": {"गुणियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"79. गुणियासी\""
   },
   {
    "word": "अस्सी",
    "role": "unit",
    "value": "80",
+   "stems": {"अस्सी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"80. अस्सी\""
   },
   {
    "word": "इकियासी",
    "role": "unit",
    "value": "81",
+   "stems": {"इकियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"81. इकियासी\""
   },
   {
    "word": "बंयासी",
    "role": "unit",
    "value": "82",
+   "stems": {"बंयासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"82. बंयासी\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both. SILVER: the glyph is faint on the scan"
   },
   {
    "word": "वंयासी",
    "role": "unit",
    "value": "82",
+   "stems": {"वंयासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"82. बंयासी\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both. SILVER: the glyph is faint on the scan"
   },
   {
    "word": "तंयासी",
    "role": "unit",
    "value": "83",
+   "stems": {"तंयासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"83. तंयासी~तियासी\""
   },
   {
    "word": "तियासी",
    "role": "unit",
    "value": "83",
+   "stems": {"तियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"83. तंयासी~तियासी\""
   },
   {
    "word": "चौरासी",
    "role": "unit",
    "value": "84",
+   "stems": {"चौरासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"84. चौरासी\""
   },
   {
    "word": "पिचियासी",
    "role": "unit",
    "value": "85",
+   "stems": {"पिचियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"85. पिचियासी\""
   },
   {
    "word": "छियासी",
    "role": "unit",
    "value": "86",
+   "stems": {"छियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"86. छियासी\""
   },
   {
    "word": "सितियासी",
    "role": "unit",
    "value": "87",
+   "stems": {"सितियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"87. सितियासी\""
   },
   {
    "word": "इठियासी",
    "role": "unit",
    "value": "88",
+   "stems": {"इठियासी": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"88. इठियासी\""
   },
   {
    "word": "गुणनेवे",
    "role": "unit",
    "value": "89",
+   "stems": {"गुणनेवे": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"89. गुणनेवे~गुणनेऊ\""
   },
   {
    "word": "गुणनेऊ",
    "role": "unit",
    "value": "89",
+   "stems": {"गुणनेऊ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"89. गुणनेवे~गुणनेऊ\""
   },
   {
    "word": "गुणनेवै",
    "role": "unit",
    "value": "89",
+   "stems": {"गुणनेवै": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"गुणनेवे\": the scan prints े. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"89. गुणनेवे~गुणनेऊ\""
   },
   {
    "word": "नेवे",
    "role": "unit",
    "value": "90",
+   "stems": {"नेवे": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"90. नेवे~नेऊ\""
   },
   {
    "word": "नेऊ",
    "role": "unit",
    "value": "90",
+   "stems": {"नेऊ": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"90. नेवे~नेऊ\""
   },
   {
    "word": "नेवै",
    "role": "unit",
    "value": "90",
+   "stems": {"नेवै": ["mwr.ord.v"]},
    "source": "SILVER: a normalised spelling; Bahal prints \"नेवे\": the scan prints े. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"90. नेवे~नेऊ\""
   },
   {
    "word": "इकरांणू",
    "role": "unit",
    "value": "91",
+   "stems": {"इकरांणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book p. 57: \"91. इकरांणू\""
   },
   {
    "word": "इकराणू",
    "role": "unit",
    "value": "91",
+   "stems": {"इकराणू": ["mwr.ord.v"]},
    "source": "SILVER: a reading of the scan; Bahal prints \"इकरांणू\". Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book p. 57: \"91. इकरांणू\""
   },
   {
    "word": "बराणू",
    "role": "unit",
    "value": "92",
+   "stems": {"बराणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"92. बराणू\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "वराणू",
    "role": "unit",
    "value": "92",
+   "stems": {"वराणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"92. बराणू\". SILVER: the scan prints ब and व alike in this type; the writer takes ब as in \"बारै\" and \"बारमौ\" (§5.2.3, book p. 61) and the reader reads both"
   },
   {
    "word": "तेराणू",
    "role": "unit",
    "value": "93",
+   "stems": {"तेराणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"93. तेराणू\""
   },
   {
    "word": "चौराणू",
    "role": "unit",
    "value": "94",
+   "stems": {"चौराणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"94. चौराणू\""
   },
   {
    "word": "पंचाणू",
    "role": "unit",
    "value": "95",
+   "stems": {"पंचाणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"95. पंचाणू\""
   },
   {
    "word": "छिन्नू",
    "role": "unit",
    "value": "96",
+   "stems": {"छिन्नू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"96. छिन्नू\""
   },
   {
    "word": "संतांणू",
    "role": "unit",
    "value": "97",
+   "stems": {"संतांणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book p. 57: \"97. संतांणू\""
   },
   {
    "word": "सतांणू",
    "role": "unit",
    "value": "97",
+   "stems": {"सतांणू": ["mwr.ord.v"]},
    "source": "SILVER: a reading of the scan; Bahal prints \"संतांणू\". Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book p. 57: \"97. संतांणू\""
   },
   {
    "word": "संताणू",
    "role": "unit",
    "value": "97",
+   "stems": {"संताणू": ["mwr.ord.v"]},
    "source": "SILVER: a reading of the scan; Bahal prints \"संतांणू\". Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book p. 57: \"97. संतांणू\""
   },
   {
    "word": "अंठाणू",
    "role": "unit",
    "value": "98",
+   "stems": {"अंठाणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"98. अंठाणू\""
   },
   {
    "word": "निनाणू",
    "role": "unit",
    "value": "99",
+   "stems": {"निनाणू": ["mwr.ord.v"]},
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"99. निनाणू\""
   },
   {
    "word": "सतत्तर",
    "role": "unit",
    "value": "77",
+   "stems": {"सतत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of सितन्तर (77); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"सितन्तर\" for 77"
   },
   {
    "word": "पंदरा",
    "role": "unit",
    "value": "15",
+   "stems": {"पंदर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पन्दरे (15); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पन्दरे\" for 15"
   },
   {
    "word": "छियाणवै",
    "role": "unit",
    "value": "96",
+   "stems": {"छियाणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of छिन्नू (96); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"छिन्नू\" for 96"
   },
   {
    "word": "अठाणवै",
    "role": "unit",
    "value": "98",
+   "stems": {"अठाणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अंठाणू (98); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अंठाणू\" for 98"
   },
   {
    "word": "बियाळीस",
    "role": "unit",
    "value": "42",
+   "stems": {"बियाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बंयालीस (42); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बंयालीस\" for 42"
   },
   {
    "word": "चम्मोतर",
    "role": "unit",
    "value": "74",
+   "stems": {"चम्मोतर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चौवोतर (74); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चौवोतर\" for 74"
   },
   {
    "word": "चवदा",
    "role": "unit",
    "value": "14",
+   "stems": {"चवद": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चऊदे (14); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चऊदे\" for 14"
   },
   {
    "word": "अठाईस",
    "role": "unit",
    "value": "28",
+   "stems": {"अठाईस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अट्ठाईस (28); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अट्ठाईस\" for 28"
   },
   {
    "word": "छियाळीस",
    "role": "unit",
    "value": "46",
+   "stems": {"छियाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of छियालीस (46); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"छियालीस\" for 46"
   },
   {
    "word": "उणचाळीस",
    "role": "unit",
    "value": "39",
+   "stems": {"उणचाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणचालीस (39); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणचालीस\" for 39"
   },
   {
    "word": "उणचास",
    "role": "unit",
    "value": "49",
+   "stems": {"उणचास": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणपच्चास (49); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणपच्चास\" for 49"
   },
   {
    "word": "इकोत्तर",
    "role": "unit",
    "value": "71",
+   "stems": {"इकोत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इकोतर (71); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इकोतर\" for 71"
   },
   {
    "word": "उगणयासी",
    "role": "unit",
    "value": "79",
+   "stems": {"उगणयासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणियासी (79); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणियासी\" for 79"
   },
   {
    "word": "छिहत्तर",
    "role": "unit",
    "value": "76",
+   "stems": {"छिहत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of छियतर (76); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"छियतर\" for 76"
   },
   {
    "word": "गुणहत्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"गुणहत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणन्तर (69); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणन्तर\" for 69"
   },
   {
    "word": "अठावन",
    "role": "unit",
    "value": "58",
+   "stems": {"अठावन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 5444: \"अठावन-वि० पचास व आठ । --पु० श्रट्टावत की सलख्या, ५५८।\""
   },
   {
    "word": "सत्ताईस",
    "role": "unit",
    "value": "27",
+   "stems": {"सत्ताईस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 27568: \"सत्ताईस--देखो 'सताईस' (रू. भे )\""
   },
   {
@@ -1074,6 +1219,7 @@
    "word": "नौ",
    "role": "unit",
    "value": "9",
+   "stems": {"नौ": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of नव (9); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"नव\" for 9"
   },
   {
@@ -1092,498 +1238,582 @@
    "word": "चाळीस",
    "role": "unit",
    "value": "40",
+   "stems": {"चाळीस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_p393_chalis.png), read from the page scan, p. 393: \"चाळीस–वि०[स० चत्वारिंशत्] तीस और दश । –पु० चालीस की सख्या, ४० ।\""
   },
   {
    "word": "सतरा",
    "role": "unit",
    "value": "17",
+   "stems": {"सतर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of सतरे (17); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"सतरे\" for 17"
   },
   {
    "word": "इक्यावन",
    "role": "unit",
    "value": "51",
+   "stems": {"इक्यावन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt), OCR text line 55159: \"इक्यावन-वि० [सं० एकपंचाशत, प्रा० एक्क्राबप्ण, अप्र० एकावन]\""
   },
   {
    "word": "सैंताळीस",
    "role": "unit",
    "value": "47",
+   "stems": {"सैंताळीस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_pt4-3_p4819_saintalees.png), read from the page scan, book p. 5819: \"सैंताळिस, सैंताळी, सैंताळीस–वि [स सप्तचत्वारिंशत्] चालीस व सात का योग, छियालीस से एक अधिक ।\""
   },
   {
    "word": "चौबीस",
    "role": "unit",
    "value": "24",
+   "stems": {"चौबीस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt), OCR text line 18152: \"चौबीसौ-स ०पु०---२४ वा वर्ष । ४\""
   },
   {
    "word": "तेरह",
    "role": "unit",
    "value": "13",
+   "stems": {"तेरह": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 86242: \"तेरह-वि० दश व तीन ।\""
   },
   {
    "word": "सोळा",
    "role": "unit",
    "value": "16",
+   "stems": {"सोळ": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_pt4-3_p4850_solah.png), read from the page scan, book p. 5850: \"सोळा—देखो 'सोळह' (रू भे )\" and \"सोळह–वि [स षोडस्] पन्द्रह और एक का योग । स पु—उक्त योग से बनने वाली सख्या, १६ ।\""
   },
   {
    "word": "बयासी",
    "role": "unit",
    "value": "82",
+   "stems": {"बयासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बंयासी (82); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बंयासी\" for 82"
   },
   {
    "word": "इक्याणवै",
    "role": "unit",
    "value": "91",
+   "stems": {"इक्याणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इकरांणू (91); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इकरांणू\" for 91"
   },
   {
    "word": "पचास",
    "role": "unit",
    "value": "50",
+   "stems": {"पचास": ["mwr.ord.v"]},
    "source": "Grierson, G. A. (ed.) (1908), Linguistic Survey of India IX-2 (Papers/Languages/Indo-Aryan/Marwari/grierson_1908_p304_standard_list_numerals.png), read from the page scan, p. 304, Standard List, Mārwāṛī column: \"12. Fifty . . Pachās\"; the Marwari word for 50 in the lexicon is पच्चास (Bahal §5.2.1)"
   },
   {
    "word": "नब्बै",
    "role": "unit",
    "value": "90",
+   "stems": {"नब्बै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of नेवे (90); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"नेवे\" for 90"
   },
   {
    "word": "अठंतर",
    "role": "unit",
    "value": "78",
+   "stems": {"अठंतर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इठतर (78); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इठतर\" for 78"
   },
   {
    "word": "बाणवै",
    "role": "unit",
    "value": "92",
+   "stems": {"बाणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बराणू (92); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बराणू\" for 92"
   },
   {
    "word": "तेरा",
    "role": "unit",
    "value": "13",
+   "stems": {"तेर": ["mwr.ord.v"]},
+   "ambiguous_forms": ["तेरवो", "तेरवौ"],
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 86253: \"तेरा-देखो तेरे ।\""
   },
   {
    "word": "तरेपन",
    "role": "unit",
    "value": "53",
+   "stems": {"तरेपन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 81421: \"तरेपन-देखो ,'तिरेपन! ।,\""
   },
   {
    "word": "निन्याणवै",
    "role": "unit",
    "value": "99",
+   "stems": {"निन्याणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of निनाणू (99); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"निनाणू\" for 99"
   },
   {
    "word": "पचहत्तर",
    "role": "unit",
    "value": "75",
+   "stems": {"पचहत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text line 29661: \"रू०भे०--पचेतर, पंचौतर, पचहत्तर ।\""
   },
   {
    "word": "सत्तावन",
    "role": "unit",
    "value": "57",
+   "stems": {"सत्तावन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 27575: \"सत्तावन--देखो 'सतावन” (रू भे.)\""
   },
   {
    "word": "चौहत्तर",
    "role": "unit",
    "value": "74",
+   "stems": {"चौहत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt), OCR text line 18581: \"चौहत्तरमों-वि०--जो क्रम मे तिहृत्तर के बाद पडता हो ।\""
   },
   {
    "word": "बीस",
    "role": "unit",
    "value": "20",
+   "stems": {"बीस": ["mwr.ord.v"]},
    "source": "Grierson, G. A. (ed.) (1908), Linguistic Survey of India IX-2 (Papers/Languages/Indo-Aryan/Marwari/grierson_1908_p304_standard_list_numerals.png), read from the page scan, p. 304, Standard List, Mārwāṛī column: \"11. Twenty . . Bis\""
   },
   {
    "word": "चवाळीस",
    "role": "unit",
    "value": "44",
+   "stems": {"चवाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चम्मालीस (44); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चम्मालीस\" for 44"
   },
   {
    "word": "बारा",
    "role": "unit",
    "value": "12",
+   "stems": {"बार": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बारै (12); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बारै\" for 12"
   },
   {
    "word": "चौंतीस",
    "role": "unit",
    "value": "34",
+   "stems": {"चौंतीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चौतीस (34); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चौतीस\" for 34"
   },
   {
    "word": "तरेसठ",
    "role": "unit",
    "value": "63",
+   "stems": {"तरेसठ": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तेसठ (63); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तेसठ\" for 63"
   },
   {
    "word": "पिच्यासी",
    "role": "unit",
    "value": "85",
+   "stems": {"पिच्यासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पिचियासी (85); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पिचियासी\" for 85"
   },
   {
    "word": "तिराणवै",
    "role": "unit",
    "value": "93",
+   "stems": {"तिराणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तेराणू (93); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तेराणू\" for 93"
   },
   {
    "word": "छब्बीस",
    "role": "unit",
    "value": "26",
+   "stems": {"छब्बीस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt), OCR text line 20377: \"छब्बीस--देखो 'छाईस' (रू,भे )\""
   },
   {
    "word": "सत्यासी",
    "role": "unit",
    "value": "87",
+   "stems": {"सत्यासी": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 28095: \"सत्यासी--देखों 'सितियासी” (रू. भे.)\""
   },
   {
    "word": "अठारा",
    "role": "unit",
    "value": "18",
+   "stems": {"अठार": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अट्ठारै (18); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अट्ठारै\" for 18"
   },
   {
    "word": "चमाळीस",
    "role": "unit",
    "value": "44",
+   "stems": {"चमाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चम्मालीस (44); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चम्मालीस\" for 44"
   },
   {
    "word": "बहत्तर",
    "role": "unit",
    "value": "72",
+   "stems": {"बहत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-2 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-2_djvu.txt), OCR text line 14562: \"बहत्तर, वहत्तरि--देखो “बश्नोत्तर' (रू भें )\""
   },
   {
    "word": "उणहत्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"उणहत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणन्तर (69); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणन्तर\" for 69"
   },
   {
    "word": "गुणचास",
    "role": "unit",
    "value": "49",
+   "stems": {"गुणचास": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 48503: \"गुणचास, गुणप्रास-वि० [स० ऊनपचाशत] पचास से एक\""
   },
   {
    "word": "इकावन",
    "role": "unit",
    "value": "51",
+   "stems": {"इकावन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 17695: \"इकावन-वि० पचास व एक । --प० उक्त की संख्या, ५१॥\""
   },
   {
    "word": "सड़सठ",
    "role": "unit",
    "value": "67",
+   "stems": {"सड़सठ": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of सिड़सठ (67); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"सिड़सठ\" for 67"
   },
   {
    "word": "चवदै",
    "role": "unit",
    "value": "14",
+   "stems": {"चवद": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चऊदे (14); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चऊदे\" for 14"
   },
   {
    "word": "पंद्रह",
    "role": "unit",
    "value": "15",
+   "stems": {"पंद्रह": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text line 12546: \"रू०भे०--पंदरह, पुंदर॑, पंद्रह, पनर, पनरइ, पनरे।\""
   },
   {
    "word": "इक्यासी",
    "role": "unit",
    "value": "81",
+   "stems": {"इक्यासी": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 17780: \"इक्यासी-देखो “उकियासी ।\""
   },
   {
    "word": "सत्ताणवै",
    "role": "unit",
    "value": "97",
+   "stems": {"सत्ताणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of संतांणू (97); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"संतांणू\" for 97"
   },
   {
    "word": "सित्यासी",
    "role": "unit",
    "value": "87",
+   "stems": {"सित्यासी": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 61111: \"सित्यासी--देखो 'सितियासी/ (रू, भरे )\""
   },
   {
    "word": "चोपन",
    "role": "unit",
    "value": "54",
+   "stems": {"चोपन": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt), OCR text line 16705: \"चोपन--देखो 'चौपन' (रू भे )\""
   },
   {
    "word": "तेवीस",
    "role": "unit",
    "value": "23",
+   "stems": {"तेवीस": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 86390: \"तेवीस-देखों 'तेईस' ।\""
   },
   {
    "word": "अठत्तर",
    "role": "unit",
    "value": "78",
+   "stems": {"अठत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 5377: \"अठत्तर-देखो 'इठतर' ।\""
   },
   {
    "word": "गुणचाळीस",
    "role": "unit",
    "value": "39",
+   "stems": {"गुणचाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणचालीस (39); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणचालीस\" for 39"
   },
   {
    "word": "निन्याणूं",
    "role": "unit",
    "value": "99",
+   "stems": {"निन्याणूं": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of निनाणू (99); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"निनाणू\" for 99"
   },
   {
    "word": "उगणचाळीस",
    "role": "unit",
    "value": "39",
+   "stems": {"उगणचाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणचालीस (39); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणचालीस\" for 39"
   },
   {
    "word": "चौराणवै",
    "role": "unit",
    "value": "94",
+   "stems": {"चौराणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चौराणू (94); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चौराणू\" for 94"
   },
   {
    "word": "सत्याणवै",
    "role": "unit",
    "value": "97",
+   "stems": {"सत्याणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of संतांणू (97); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"संतांणू\" for 97"
   },
   {
    "word": "नब्बे",
    "role": "unit",
    "value": "90",
+   "stems": {"नब्बे": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of नेवे (90); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"नेवे\" for 90"
   },
   {
    "word": "उगणसत्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"उगणसत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणन्तर (69); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणन्तर\" for 69"
   },
   {
    "word": "पिच्याणवै",
    "role": "unit",
    "value": "95",
+   "stems": {"पिच्याणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
    "word": "तिहत्तर",
    "role": "unit",
    "value": "73",
+   "stems": {"तिहत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तेवोतर (73); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तेवोतर\" for 73"
   },
   {
    "word": "गुणसठ",
    "role": "unit",
    "value": "59",
+   "stems": {"गुणसठ": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 48559: \"गुणसठौ-देखो 'गुणसाठों'।\""
   },
   {
    "word": "पैंताळीस",
    "role": "unit",
    "value": "45",
+   "stems": {"पैंताळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पैतालीस (45); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पैतालीस\" for 45"
   },
   {
    "word": "तैंताळीस",
    "role": "unit",
    "value": "43",
+   "stems": {"तैंताळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तंयालीस (43); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तंयालीस\" for 43"
   },
   {
    "word": "नवासी",
    "role": "unit",
    "value": "89",
+   "stems": {"नवासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणनेवे (89); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणनेवे\" for 89"
   },
   {
    "word": "पिचंतर",
    "role": "unit",
    "value": "75",
+   "stems": {"पिचंतर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text line 29658: \"पिचंतर-वि० [सं० पथच सप्तति] सत्तर शोर पाँच का योग ।\""
   },
   {
    "word": "पच्चासी",
    "role": "unit",
    "value": "85",
+   "stems": {"पच्चासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पिचियासी (85); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पिचियासी\" for 85"
   },
   {
    "word": "पनरै",
    "role": "unit",
    "value": "15",
+   "stems": {"पनर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पन्दरे (15); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पन्दरे\" for 15"
   },
   {
    "word": "सितंतर",
    "role": "unit",
    "value": "77",
+   "stems": {"सितंतर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 61136: \"सितंतरेक-वि,--जो सतहत्तर के लगभग हो।\""
   },
   {
    "word": "अठाणू",
    "role": "unit",
    "value": "98",
+   "stems": {"अठाणू": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अंठाणू (98); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अंठाणू\" for 98"
   },
   {
    "word": "इक्याणूं",
    "role": "unit",
    "value": "91",
+   "stems": {"इक्याणूं": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इकरांणू (91); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इकरांणू\" for 91"
   },
   {
    "word": "सतहत्तर",
    "role": "unit",
    "value": "77",
+   "stems": {"सतहत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt), OCR text line 26689: \"सतहत्तर-देखो 'प्ितहृत्तर' (रू, भे )\""
   },
   {
    "word": "उगणसाठ",
    "role": "unit",
    "value": "59",
+   "stems": {"उगणसाठ": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणसाठ (59); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणसाठ\" for 59"
   },
   {
    "word": "तैंतालीस",
    "role": "unit",
    "value": "43",
+   "stems": {"तैंतालीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तंयालीस (43); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तंयालीस\" for 43"
   },
   {
    "word": "उण्यासी",
    "role": "unit",
    "value": "79",
+   "stems": {"उण्यासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणियासी (79); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणियासी\" for 79"
   },
   {
    "word": "पिचाणवै",
    "role": "unit",
    "value": "95",
+   "stems": {"पिचाणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
    "word": "चौदा",
    "role": "unit",
    "value": "14",
+   "stems": {"चौद": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चऊदे (14); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चऊदे\" for 14"
   },
   {
    "word": "ग्यारा",
    "role": "unit",
    "value": "11",
+   "stems": {"ग्यार": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इगियारै (11); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इगियारै\" for 11"
   },
   {
    "word": "उगण्यासी",
    "role": "unit",
    "value": "79",
+   "stems": {"उगण्यासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणियासी (79); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणियासी\" for 79"
   },
   {
    "word": "इकताळीस",
    "role": "unit",
    "value": "41",
+   "stems": {"इकताळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इगतालीस (41); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इगतालीस\" for 41"
   },
   {
    "word": "अठाणूं",
    "role": "unit",
    "value": "98",
+   "stems": {"अठाणूं": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अंठाणू (98); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अंठाणू\" for 98"
   },
   {
    "word": "अड़ताळीस",
    "role": "unit",
    "value": "48",
+   "stems": {"अड़ताळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अड़तालीस (48); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अड़तालीस\" for 48"
   },
   {
    "word": "गुणत्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"गुणत्तर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of गुणन्तर (69); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"गुणन्तर\" for 69"
   },
   {
    "word": "अठारै",
    "role": "unit",
    "value": "18",
+   "stems": {"अठार": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अट्ठारै (18); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अट्ठारै\" for 18"
   },
   {
    "word": "उनहत्तर",
    "role": "unit",
    "value": "69",
+   "stems": {"उनहत्तर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 48452: \"उनहत्तर | -पु० साठ व\""
   },
   {
    "word": "सत्ताणूं",
    "role": "unit",
    "value": "97",
+   "stems": {"सत्ताणूं": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of संतांणू (97); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"संतांणू\" for 97"
   },
   {
    "word": "इकतालीस",
    "role": "unit",
    "value": "41",
+   "stems": {"इकतालीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इगतालीस (41); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इगतालीस\" for 41"
   },
   {
    "word": "अठ्यासी",
    "role": "unit",
    "value": "88",
+   "stems": {"अठ्यासी": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इठियासी (88); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इठियासी\" for 88"
   },
   {
    "word": "अठारह",
    "role": "unit",
    "value": "18",
+   "stems": {"अठारह": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (1986), Rājasthānī-Hindī Saṅkṣipt Śabdakoś, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text line 5439: \"अठारह-वि० दस व श्राठ के बरावर। --पु० दस व झाठ के\""
   },
   {
    "word": "सतरह",
    "role": "unit",
    "value": "17",
+   "stems": {"सतरह": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of सतरे (17); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"सतरे\" for 17"
   },
   {
    "word": "सतर",
    "role": "unit",
    "value": "17",
+   "stems": {"सतर": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_pt4-3_p5257_satarai.png), read from the page scan, book p. 5257: \"सतरै–वि. [स. सप्तदशन् प्रा. सत्तरस अप. सत्तरह] सोलह और एक का योग, सत्रह । … रू भे —सतर, सत्तर, सत्रह ।\""
   },
   {
    "word": "सत्रह",
    "role": "unit",
    "value": "17",
+   "stems": {"सत्रह": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_pt4-3_p5257_satarai.png), read from the page scan, book p. 5257: \"सतरै–वि. [स. सप्तदशन् प्रा. सत्तरस अप. सत्तरह] सोलह और एक का योग, सत्रह । … रू भे —सतर, सत्तर, सत्रह ।\""
   },
   {
@@ -1596,6 +1826,7 @@
    "word": "बयाळीस",
    "role": "unit",
    "value": "42",
+   "stems": {"बयाळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बंयालीस (42); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बंयालीस\" for 42"
   },
   {
@@ -1608,12 +1839,14 @@
    "word": "पंदरै",
    "role": "unit",
    "value": "15",
+   "stems": {"पंदर": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पन्दरै (15); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पन्दरे\" for 15"
   },
   {
    "word": "पाँच",
    "role": "unit",
    "value": "5",
+   "stems": {"पाँच": ["mwr.ord.v"]},
    "source": "SILVER: the spelling of पांच (5) with a candrabindu; Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पांच\" for 5"
   },
   {
@@ -1626,12 +1859,14 @@
    "word": "पचाणवै",
    "role": "unit",
    "value": "95",
+   "stems": {"पचाणवै": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
    "word": "सोळह",
    "role": "unit",
    "value": "16",
+   "stems": {"सोळह": ["mwr.ord.v"]},
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_pt4-3_p4850_solah.png), read from the page scan, book p. 5850: \"सोळह–वि [स षोडस्] पन्द्रह और एक का योग । स पु—उक्त योग से बनने वाली सख्या, १६ ।\""
   },
   {
@@ -1805,6 +2040,42 @@
    "role": "ordinal",
    "value": "6",
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\"; \"छ से ऊपर के क्रमसूचकों की रचना गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"सात सातमौ\", \"नव नमौ\", \"दस दसमौ\", \"इगियारै इगियारमौ\", \"बारै बारमौ\", \"तेरै तेरमौ\""
+  },
+  {
+   "word": "पैली",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "feminine",
+   "source": "SILVER: the feminine in -ी of पैलौ, as Lalas prints दूजी for दूजौ and चौथी for चौथौ (Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 24104): \"दूजो-वि० [सं० द्वितीय: ] (स्त्री० दूजी)\""
+  },
+  {
+   "word": "दूजी",
+   "role": "ordinal",
+   "value": "2",
+   "gender": "feminine",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 24104): \"दूजो-वि० [सं० द्वितीय: ] (स्त्री० दूजी) १ जो क्रम में दो के स्थान पर\""
+  },
+  {
+   "word": "तीजी",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "feminine",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt, OCR text, line 84583): \"तोजोड़ो, तीजी-वि० [स० तुतीय| (स्त्री० तीजी, तीजोडी)\""
+  },
+  {
+   "word": "चौथी",
+   "role": "ordinal",
+   "value": "4",
+   "gender": "feminine",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 17903): \"सौथौ-वि० [स० चतुर्थ| (स्त्री० चौथी) क्रम मे तीन के बाद के स्थान\""
+  },
+  {
+   "word": "छठी",
+   "role": "ordinal",
+   "value": "6",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "SILVER: the feminine in -ी of छठौ, as Lalas prints दूजी for दूजौ and चौथी for चौथौ. छठी is also the sixth-day rite: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 19556): \"छठी--देखो 'छट्टी' (रू,भे.)\""
   },
   {
    "word": "सातमौ",
@@ -2686,9 +2957,245 @@
       "ordinal-group": {"source": "a part of ordinal: Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार, पैलो, दूजो, दसवो, हजारबो\" (\"हजारबो\")", "rules": [
         {"value": "0", "text": "बो;"},
         {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-v": {"source": "the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems (scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं", "rules": [
+        {"value": "-x", "text": "ऋण →→;"},
+        {"value": "1", "text": "पैलौ;", "source": "the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems (scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं"},
+        {"value": "2", "text": "दूजौ;"},
+        {"value": "3", "text": "तीजौ;"},
+        {"value": "4", "text": "चौथौ;"},
+        {"value": "5", "text": "पाचवौ;"},
+        {"value": "6", "text": "छठौ;"},
+        {"value": "7", "text": "सातवौ;"},
+        {"value": "8", "text": "आठवौ;"},
+        {"value": "9", "text": "नौवौ;"},
+        {"value": "10", "text": "दसवौ;"},
+        {"value": "11", "text": "इगियारवौ;"},
+        {"value": "12", "text": "बारवौ;"},
+        {"value": "13", "text": "तेरवौ;"},
+        {"value": "14", "text": "चऊदवौ;"},
+        {"value": "15", "text": "पन्दरवौ;"},
+        {"value": "16", "text": "सोळवौ;"},
+        {"value": "17", "text": "सतरवौ;"},
+        {"value": "18", "text": "अट्ठारवौ;"},
+        {"value": "19", "text": "उगणीसवौ;"},
+        {"value": "20", "text": "वीसवौ;"},
+        {"value": "21", "text": "इक्कीसवौ;"},
+        {"value": "22", "text": "बाईसवौ;"},
+        {"value": "23", "text": "तेईसवौ;"},
+        {"value": "24", "text": "चौईसवौ;"},
+        {"value": "25", "text": "पच्चीसवौ;"},
+        {"value": "26", "text": "छाईसवौ;"},
+        {"value": "27", "text": "सताईसवौ;"},
+        {"value": "28", "text": "अट्ठाईसवौ;"},
+        {"value": "29", "text": "गुणतीसवौ;"},
+        {"value": "30", "text": "तीसवौ;"},
+        {"value": "31", "text": "इकतीसवौ;"},
+        {"value": "32", "text": "बत्तीसवौ;"},
+        {"value": "33", "text": "तेतीसवौ;"},
+        {"value": "34", "text": "चौतीसवौ;"},
+        {"value": "35", "text": "पैतीसवौ;"},
+        {"value": "36", "text": "छत्तीसवौ;"},
+        {"value": "37", "text": "सैंतीसवौ;"},
+        {"value": "38", "text": "अड़तीसवौ;"},
+        {"value": "39", "text": "गुणचालीसवौ;"},
+        {"value": "40", "text": "चालीसवौ;"},
+        {"value": "41", "text": "इगतालीसवौ;"},
+        {"value": "42", "text": "बंयालीसवौ;"},
+        {"value": "43", "text": "तंयालीसवौ;"},
+        {"value": "44", "text": "चम्मालीसवौ;"},
+        {"value": "45", "text": "पैतालीसवौ;"},
+        {"value": "46", "text": "छियालीसवौ;"},
+        {"value": "47", "text": "सैंतालीसवौ;"},
+        {"value": "48", "text": "अड़तालीसवौ;"},
+        {"value": "49", "text": "गुणपच्चासवौ;"},
+        {"value": "50", "text": "पच्चासवौ;"},
+        {"value": "51", "text": "इक्कावनवौ;"},
+        {"value": "52", "text": "बावनवौ;"},
+        {"value": "53", "text": "तेपनवौ;"},
+        {"value": "54", "text": "चौपनवौ;"},
+        {"value": "55", "text": "पचपनवौ;"},
+        {"value": "56", "text": "छप्पनवौ;"},
+        {"value": "57", "text": "सतावनवौ;"},
+        {"value": "58", "text": "अट्ठावनवौ;"},
+        {"value": "59", "text": "गुणसाठवौ;"},
+        {"value": "60", "text": "साठवौ;"},
+        {"value": "61", "text": "इकसठवौ;"},
+        {"value": "62", "text": "बासठवौ;"},
+        {"value": "63", "text": "तेसठवौ;"},
+        {"value": "64", "text": "चौसठवौ;"},
+        {"value": "65", "text": "पैसठवौ;"},
+        {"value": "66", "text": "छासठवौ;"},
+        {"value": "67", "text": "सिड़सठवौ;"},
+        {"value": "68", "text": "अडसठवौ;"},
+        {"value": "69", "text": "गुणन्तरवौ;"},
+        {"value": "70", "text": "सित्तरवौ;"},
+        {"value": "71", "text": "इकोतरवौ;"},
+        {"value": "72", "text": "बावोतरवौ;"},
+        {"value": "73", "text": "तेवोतरवौ;"},
+        {"value": "74", "text": "चौवोतरवौ;"},
+        {"value": "75", "text": "पिचत्तरवौ;"},
+        {"value": "76", "text": "छियतरवौ;"},
+        {"value": "77", "text": "सितन्तरवौ;"},
+        {"value": "78", "text": "इठतरवौ;"},
+        {"value": "79", "text": "गुणियासीवौ;"},
+        {"value": "80", "text": "अस्सीवौ;"},
+        {"value": "81", "text": "इकियासीवौ;"},
+        {"value": "82", "text": "बंयासीवौ;"},
+        {"value": "83", "text": "तंयासीवौ;"},
+        {"value": "84", "text": "चौरासीवौ;"},
+        {"value": "85", "text": "पिचियासीवौ;"},
+        {"value": "86", "text": "छियासीवौ;"},
+        {"value": "87", "text": "सितियासीवौ;"},
+        {"value": "88", "text": "इठियासीवौ;"},
+        {"value": "89", "text": "गुणनेवेवौ;"},
+        {"value": "90", "text": "नेवेवौ;"},
+        {"value": "91", "text": "इकरांणूवौ;"},
+        {"value": "92", "text": "बराणूवौ;"},
+        {"value": "93", "text": "तेराणूवौ;"},
+        {"value": "94", "text": "चौराणूवौ;"},
+        {"value": "95", "text": "पंचाणूवौ;"},
+        {"value": "96", "text": "छिन्नूवौ;"},
+        {"value": "97", "text": "संतांणूवौ;"},
+        {"value": "98", "text": "अंठाणूवौ;"},
+        {"value": "99", "text": "निनाणूवौ;"},
+        {"value": "100", "text": "[एक ]सौ→%ordinal-v-tail→;"},
+        {"value": "200", "text": "←%cardinal← सौ→%ordinal-v-tail→;"},
+        {"value": "1000", "text": "हजार→%ordinal-v-group→;"},
+        {"value": "2000", "text": "←%cardinal← हजार→%ordinal-v-group→;"},
+        {"value": "100000", "text": "लाख→%ordinal-v-tail→;"},
+        {"value": "200000", "text": "←%cardinal← लाख→%ordinal-v-tail→;"},
+        {"value": "10000000", "text": "किरोड़→%ordinal-v-tail→;"},
+        {"value": "20000000", "text": "←%cardinal← किरोड़→%ordinal-v-tail→;"}
+      ]},
+      "ordinal-v-tail": {"source": "a part of ordinal-v", "rules": [
+        {"value": "0", "text": "मौ;"},
+        {"value": "1", "text": " =%ordinal-v=;"}
+      ]},
+      "ordinal-v-group": {"source": "a part of ordinal-v", "rules": [
+        {"value": "0", "text": "बो;"},
+        {"value": "1", "text": " =%ordinal-v=;"}
+      ]},
+      "ordinal-f": {"source": "the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems (scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं", "rules": [
+        {"value": "-x", "text": "ऋण →→;"},
+        {"value": "1", "text": "पैली;", "source": "the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems (scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं"},
+        {"value": "2", "text": "दूजी;"},
+        {"value": "3", "text": "तीजी;"},
+        {"value": "4", "text": "चौथी;"},
+        {"value": "5", "text": "पाचवीं;"},
+        {"value": "6", "text": "छठी;"},
+        {"value": "7", "text": "सातवीं;"},
+        {"value": "8", "text": "आठवीं;"},
+        {"value": "9", "text": "नौवीं;"},
+        {"value": "10", "text": "दसवीं;"},
+        {"value": "11", "text": "इगियारवीं;"},
+        {"value": "12", "text": "बारवीं;"},
+        {"value": "13", "text": "तेरवीं;"},
+        {"value": "14", "text": "चऊदवीं;"},
+        {"value": "15", "text": "पन्दरवीं;"},
+        {"value": "16", "text": "सोळवीं;"},
+        {"value": "17", "text": "सतरवीं;"},
+        {"value": "18", "text": "अट्ठारवीं;"},
+        {"value": "19", "text": "उगणीसवीं;"},
+        {"value": "20", "text": "वीसवीं;"},
+        {"value": "21", "text": "इक्कीसवीं;"},
+        {"value": "22", "text": "बाईसवीं;"},
+        {"value": "23", "text": "तेईसवीं;"},
+        {"value": "24", "text": "चौईसवीं;"},
+        {"value": "25", "text": "पच्चीसवीं;"},
+        {"value": "26", "text": "छाईसवीं;"},
+        {"value": "27", "text": "सताईसवीं;"},
+        {"value": "28", "text": "अट्ठाईसवीं;"},
+        {"value": "29", "text": "गुणतीसवीं;"},
+        {"value": "30", "text": "तीसवीं;"},
+        {"value": "31", "text": "इकतीसवीं;"},
+        {"value": "32", "text": "बत्तीसवीं;"},
+        {"value": "33", "text": "तेतीसवीं;"},
+        {"value": "34", "text": "चौतीसवीं;"},
+        {"value": "35", "text": "पैतीसवीं;"},
+        {"value": "36", "text": "छत्तीसवीं;"},
+        {"value": "37", "text": "सैंतीसवीं;"},
+        {"value": "38", "text": "अड़तीसवीं;"},
+        {"value": "39", "text": "गुणचालीसवीं;"},
+        {"value": "40", "text": "चालीसवीं;"},
+        {"value": "41", "text": "इगतालीसवीं;"},
+        {"value": "42", "text": "बंयालीसवीं;"},
+        {"value": "43", "text": "तंयालीसवीं;"},
+        {"value": "44", "text": "चम्मालीसवीं;"},
+        {"value": "45", "text": "पैतालीसवीं;"},
+        {"value": "46", "text": "छियालीसवीं;"},
+        {"value": "47", "text": "सैंतालीसवीं;"},
+        {"value": "48", "text": "अड़तालीसवीं;"},
+        {"value": "49", "text": "गुणपच्चासवीं;"},
+        {"value": "50", "text": "पच्चासवीं;"},
+        {"value": "51", "text": "इक्कावनवीं;"},
+        {"value": "52", "text": "बावनवीं;"},
+        {"value": "53", "text": "तेपनवीं;"},
+        {"value": "54", "text": "चौपनवीं;"},
+        {"value": "55", "text": "पचपनवीं;"},
+        {"value": "56", "text": "छप्पनवीं;"},
+        {"value": "57", "text": "सतावनवीं;"},
+        {"value": "58", "text": "अट्ठावनवीं;"},
+        {"value": "59", "text": "गुणसाठवीं;"},
+        {"value": "60", "text": "साठवीं;"},
+        {"value": "61", "text": "इकसठवीं;"},
+        {"value": "62", "text": "बासठवीं;"},
+        {"value": "63", "text": "तेसठवीं;"},
+        {"value": "64", "text": "चौसठवीं;"},
+        {"value": "65", "text": "पैसठवीं;"},
+        {"value": "66", "text": "छासठवीं;"},
+        {"value": "67", "text": "सिड़सठवीं;"},
+        {"value": "68", "text": "अडसठवीं;"},
+        {"value": "69", "text": "गुणन्तरवीं;"},
+        {"value": "70", "text": "सित्तरवीं;"},
+        {"value": "71", "text": "इकोतरवीं;"},
+        {"value": "72", "text": "बावोतरवीं;"},
+        {"value": "73", "text": "तेवोतरवीं;"},
+        {"value": "74", "text": "चौवोतरवीं;"},
+        {"value": "75", "text": "पिचत्तरवीं;"},
+        {"value": "76", "text": "छियतरवीं;"},
+        {"value": "77", "text": "सितन्तरवीं;"},
+        {"value": "78", "text": "इठतरवीं;"},
+        {"value": "79", "text": "गुणियासीवीं;"},
+        {"value": "80", "text": "अस्सीवीं;"},
+        {"value": "81", "text": "इकियासीवीं;"},
+        {"value": "82", "text": "बंयासीवीं;"},
+        {"value": "83", "text": "तंयासीवीं;"},
+        {"value": "84", "text": "चौरासीवीं;"},
+        {"value": "85", "text": "पिचियासीवीं;"},
+        {"value": "86", "text": "छियासीवीं;"},
+        {"value": "87", "text": "सितियासीवीं;"},
+        {"value": "88", "text": "इठियासीवीं;"},
+        {"value": "89", "text": "गुणनेवेवीं;"},
+        {"value": "90", "text": "नेवेवीं;"},
+        {"value": "91", "text": "इकरांणूवीं;"},
+        {"value": "92", "text": "बराणूवीं;"},
+        {"value": "93", "text": "तेराणूवीं;"},
+        {"value": "94", "text": "चौराणूवीं;"},
+        {"value": "95", "text": "पंचाणूवीं;"},
+        {"value": "96", "text": "छिन्नूवीं;"},
+        {"value": "97", "text": "संतांणूवीं;"},
+        {"value": "98", "text": "अंठाणूवीं;"},
+        {"value": "99", "text": "निनाणूवीं;"},
+        {"value": "100", "text": "[एक ]सौ→%ordinal-f-tail→;"},
+        {"value": "200", "text": "←%cardinal← सौ→%ordinal-f-tail→;"},
+        {"value": "1000", "text": "हजार→%ordinal-f-group→;"},
+        {"value": "2000", "text": "←%cardinal← हजार→%ordinal-f-group→;"},
+        {"value": "100000", "text": "लाख→%ordinal-f-tail→;"},
+        {"value": "200000", "text": "←%cardinal← लाख→%ordinal-f-tail→;"},
+        {"value": "10000000", "text": "किरोड़→%ordinal-f-tail→;"},
+        {"value": "20000000", "text": "←%cardinal← किरोड़→%ordinal-f-tail→;"}
+      ]},
+      "ordinal-f-tail": {"source": "a part of ordinal-f", "rules": [
+        {"value": "0", "text": "मौ;"},
+        {"value": "1", "text": " =%ordinal-f=;"}
+      ]},
+      "ordinal-f-group": {"source": "a part of ordinal-f", "rules": [
+        {"value": "0", "text": "बो;"},
+        {"value": "1", "text": " =%ordinal-f=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}]}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}]}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "1"}},
     "decimal": {"word": "दशमलव", "places": 3, "source": "SILVER: the Hindi word (hi.json); no Marwari source."}
   }
 }
