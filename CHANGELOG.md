@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.2a1](https://github.com/TigreGotico/numtag/tree/0.51.2a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.1a1...0.51.2a1)
+
+**Merged pull requests:**
+
+- fix\(bn\): writer offers the fused hundred and বিশ [\#450](https://github.com/TigreGotico/numtag/pull/450) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.1a1](https://github.com/TigreGotico/numtag/tree/0.51.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.0a1...0.51.1a1)
@@ -656,10 +664,6 @@
 ## [0.19.19a1](https://github.com/TigreGotico/numtag/tree/0.19.19a1) (2026-11-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.18a1...0.19.19a1)
-
-**Merged pull requests:**
-
-- fix: read no number in "centenas de milhar", and keep a number word after a plural scale word [\#219](https://github.com/TigreGotico/numtag/pull/219) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.18a1](https://github.com/TigreGotico/numtag/tree/0.19.18a1) (2026-11-22)
 
