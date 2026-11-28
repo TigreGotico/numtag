@@ -736,9 +736,22 @@ class TestBengali(unittest.TestCase):
         self.assertEqual([self.say(str(n), form=SpokenForm.ORDINAL) for n in range(1, 11)],
                          ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম", "অষ্টম", "নবম", "দশম"])
 
-    def test_no_fraction(self):
-        with self.assertRaises(ValueError):
-            spell("1/2", "bn")
+    def test_fractions(self):
+        # Adhunik Bangla Abhidhan "তিন ভাগের এক ভাগ", "তিন-চতুর্থাংশ", "আধা"; Thompson 9.3.1 "x parts y parts"
+        values = ("1/2", "1/3", "2/3", "3/4", "1/8", "6/10", "51/100", "12/25")
+        self.assertEqual([self.say(v) for v in values],
+                         ["আধা", "এক-তৃতীয়াংশ", "দুই-তৃতীয়াংশ", "তিন-চতুর্থাংশ", "আট ভাগের এক ভাগ",
+                          "দশ ভাগের ছয় ভাগ", "একশো ভাগের একান্ন ভাগ", "পঁচিশ ভাগের বারো ভাগ"])
+
+    def test_the_reader_reads_every_fraction_spelling_back(self):
+        failures = []
+        for bottom in range(2, 101):
+            for top in range(1, bottom):
+                for spelling in spell(f"{top}/{bottom}", "bn"):
+                    found = [(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(spelling.text, "bn")]
+                    if found != [(spelling.text, Fraction(top, bottom), "fraction")]:
+                        failures.append((top, bottom, spelling.text, found))
+        self.assertEqual(failures[:5], [])
 
     def test_decimals_read_each_digit_after_doshomik(self):
         # CLDR RBNF bn x.x: "<< দশমিক >>": 337 then 9 and 7; 20 then 3 and 8; 0 then 5

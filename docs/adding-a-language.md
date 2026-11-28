@@ -76,6 +76,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `fraction_of` | The word between a fraction and a collective | "de" | "of" |
 | `denominator_particle` | A particle after a denominator | "avos" | empty |
 | `fraction_over` | A word between two cardinals that reads "a/b" aloud (eu "zati") | empty | empty |
+| `fraction_parts_of`, `fraction_part`, `fraction_per_hundred` | The words of a fraction that names the denominator first (bn "তিন ভাগের দুই ভাগ", "শতকরা দশ ভাগ") | empty | empty |
 | `class_noun` | A singular noun that names a class after a collective | "milhar" | empty |
 | `half_unit` | Units of measure that a half before them halves | "quilo", "hora" | empty |
 | `abbreviation` | Number words that a period makes an abbreviation | "dez" | empty |

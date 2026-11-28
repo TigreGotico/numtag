@@ -478,6 +478,8 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
     """The numerator and the word of the denominator: a named word, the reading of the ``ruleset``
     when the spec names one, else a one-word ordinal or the ``denominator`` text. A named word, an
     ordinal and a ``ruleset`` reading take the plural ending after a numerator other than 1."""
+    if (word := spec.get("words", {}).get(f"{top}/{bottom}")) is not None:  # bn "আধা" is 1/2
+        return word
     count = writer.render(spec.get("numerator", ruleset), top)
     single = spec.get("single", "")
     if bottom not in spec["named"] and "by_count" in spec:  # the case of the part follows the numerator (pl, cs)
@@ -493,14 +495,16 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
         return f"{count} {_capital(spec, word if one else _plural(word, spec['plural']))}"
     if top == "1" and bottom in spec["named"] and single.startswith("{denominator} "):
         return single.replace("{denominator}", spec["named"][bottom])
-    word = spec["named"].get(bottom) or _ordinal_of(writer, bottom)
-    if " " in word:
+    word = spec["named"].get(bottom)
+    if word is None and spec.get("ordinal", True):
+        word = _ordinal_of(writer, bottom)
+    if word is None or " " in word:  # bn "দশ ভাগের ছয় ভাগ": no ordinal names the part
         word = spec["denominator"].replace("{cardinal}", writer.render(ruleset, bottom))
         if "{numerator}" in word:  # a template that places the numerator itself: "trei pe douăzeci și cinci"
             return word.replace("{numerator}", writer.render(ruleset, top))
     elif top != "1":
         word = _plural(word, spec["plural"])
-    return f"{count} {_capital(spec, word)}"
+    return f"{count}{spec.get('joiner', ' ')}{_capital(spec, word)}"
 
 
 def _capital(spec: dict, word: str) -> str:
