@@ -1,6 +1,7 @@
 {
  "format_version": 2,
  "settings": {
+  "fraction_agreement": {"value": false, "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): the part word keeps one form after one and after three, entry চৌথ: \"বি. ১ এক চতুর্থাংশ,\"; entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"."},
   "one_before_ordinal_scale_is_fraction": {
    "value": false,
    "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with %spellout-cardinal \"1000: << হাজার[ >>];\": \"এক হাজারতম\" is the ordinal 1000th; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR) names other fractions with \"x parts y parts\", not with an ordinal."
@@ -113,6 +114,18 @@
   "denominator_particle": {
    "value": [],
    "source": "structural, no external source: the cited pages list no such word."
+  },
+  "fraction_parts_of": {
+   "value": ["ভাগের"],
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"three part.GEN two part\", \"two thirds\"."
+  },
+  "fraction_part": {
+   "value": ["ভাগ"],
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"at bhager ek bhag\", \"eight part.GEN one part\", \"one eighth\"; \"sdtkora matré dos bhag\", \"only ten percent\"."
+  },
+  "fraction_per_hundred": {
+   "value": ["শতকরা"],
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry শতকরা: \"শতকরা /শতৃকরা/ [স. শত+হি. করা] ক্রিবিণ, প্রতি\" \"একশোতে, একশতের হারে।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For percentages use Sdtkora or $6tams6 parts of one hundred:\", \"sdtkora matré dos bhag\", \"only ten percent\"."
   },
   "class_noun": {
    "value": [],
@@ -1836,6 +1849,24 @@
    "role": "half",
    "ambiguous": true,
    "source": "SILVER: no saved source prints the Bengali-script spelling. Thompson, Bengali (LOALL 18, 2012), Appendix II, p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"adha/adh half\", \"adha keji 500 grams\"; 9.3.1, p. 345: \"adh, adha, ordhek\". The Bengali spelling আধা is the script form of \"adha\", as আধ is of \"adh\" in en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 2, Fractional: \"অর্ধেক (ordhek), আধ (adh)\""
+  },
+  {
+   "word": "তৃতীয়াংশ",
+   "role": "denominator",
+   "value": "3",
+   "source": "SILVER: no saved source prints তৃতীয়াংশ. It is তৃতীয় (third) and অংশ (part), as চতুর্থাংশ is চতুর্থ and অংশ: en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), Ordinal: \"তৃতীয় ( tritiẏo )\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry অংশ: \"অংশ /অংশো/ [স্‌. খঅন্শ্+অ] বি. ১. ভাগ\"."
+  },
+  {
+   "word": "চতুর্থাংশ",
+   "role": "denominator",
+   "value": "4",
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"; entry চৌথ: \"বি. ১ এক চতুর্থাংশ,\"."
+  },
+  {
+   "word": "দশমাংশ",
+   "role": "denominator",
+   "value": "10",
+   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 10, Fractional: \"দশমাংশ ( dośmaṅśo )\"."
   }
  ],
   "writer": {
@@ -2107,6 +2138,6 @@
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
     "decimal": {"word": "দশমিক", "places": 3, "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark."},
-    "fraction": null
+    "fraction": {"mixed": false, "limit": 2, "ordinal": false, "joiner": "-", "plural": "", "single": "", "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা"}, "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". SILVER: তৃতীয়াংশ, which no saved source prints, is তৃতীয় and অংশ as চতুর্থাংশ is চতুর্থ and অংশ"}
   }
 }

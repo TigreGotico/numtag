@@ -1212,7 +1212,7 @@ class Grammar:
             found += [Parse(i + 2, Rational("1", e.value), parts=below(i, i + 2, e.value))
                       for e in self._readings(i, "ordinal")]
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
-        found += self._over_fractions(i)
+        found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
         if self._is_word(i, self.lex.articles):
             numerators.append((i + 1, "1"))
@@ -1294,6 +1294,25 @@ class Grammar:
                       for run in self.cardinals(top[-1].end + 1)
                       if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
         return found
+
+    def _parts_of_fractions(self, i: int) -> list[Parse]:
+        """The denominator first: "তিন ভাগের দুই ভাগ" is 2/3, a cardinal, a
+        word for "of the parts", a cardinal and a word for "part". A word
+        for "per hundred" stands for the denominator: "শতকরা দশ ভাগ" is
+        10/100. The closing word is required."""
+        if not self.lex.fraction_part:
+            return []
+        heads = [(i + 1, "100", _piece(Role.DENOMINATOR, i, i + 1, Rational("100")))] \
+            if self._is_word(i, self.lex.fraction_per_hundred) else []
+        heads += [(run[-1].end + 1, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, run[-1].end + 1, _sum(run)))
+                  for run in self.cardinals(i)
+                  if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) not in ("0", "1")
+                  and self._is_word(run[-1].end, self.lex.fraction_parts_of)]
+        return [Parse(run[-1].end + 1, Rational(_whole(_sum(run)), denominator),
+                      parts=below + _piece(Role.COUNT, start, run[-1].end + 1, _sum(run)))
+                for start, denominator, below in heads for run in self.cardinals(start)
+                if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"
+                and self._is_word(run[-1].end, self.lex.fraction_part)]
 
     def scale_fractions(self, i: int) -> list[Parse]:
         """A fraction word after a scale word takes that part of it: "milioi

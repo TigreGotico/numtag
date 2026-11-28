@@ -34,6 +34,13 @@ TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi
 FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
                  "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
                  "“চারশত'র কথ্য\"")
+BA = "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR)"
+FRACTION = (BA + ", entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 "
+            "(Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other "
+            "fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". " + BA + ", entry পাদৌন: "
+            "\"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. "
+            "অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". SILVER: তৃতীয়াংশ, which no saved source prints, is তৃতীয় and অংশ as "
+            "চতুর্থাংশ is চতুর্থ and অংশ")
 MINUS = CLDR + ", %spellout-cardinal: \"-x: ঋণ >>;\""
 DECIMAL = (CLDR + ", %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one "
            "cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark.")
@@ -100,6 +107,8 @@ block = {
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": maximum},
     },
     "decimal": {"word": "দশমিক", "places": 3, "source": DECIMAL},
-    "fraction": None,  # Thompson gives the fraction words in roman script only (#366)
+    "fraction": {"mixed": False, "limit": 2, "ordinal": False, "joiner": "-", "plural": "", "single": "",
+                 "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা"},
+                 "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": FRACTION},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

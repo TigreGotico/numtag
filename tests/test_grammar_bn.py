@@ -99,6 +99,29 @@ class TestOrdinalsAndHalf(unittest.TestCase):
         self.assertEqual(bn("আধ"), [("আধ", "0.5", F)])
 
 
+class TestFractions(unittest.TestCase):
+    def test_parts_of_parts_put_the_denominator_first(self):
+        # "x ভাগের y ভাগ" is y/x: 6/10 = 0.6, 1/8 = 0.125, 51/100 = 0.51
+        self.assertEqual(bn("দশ ভাগের ছয় ভাগ"), [("দশ ভাগের ছয় ভাগ", "0.6", F)])
+        self.assertEqual(bn("আট ভাগের এক ভাগ"), [("আট ভাগের এক ভাগ", "0.125", F)])
+        self.assertEqual(bn("একশো ভাগের একান্ন ভাগ"), [("একশো ভাগের একান্ন ভাগ", "0.51", F)])
+
+    def test_the_closing_part_word_is_required(self):
+        # "তিন ভাগের দুই জন" names no fraction: two numbers, 3 and 2
+        self.assertEqual(bn("তিন ভাগের দুই জন"), [("তিন", "3", C), ("দুই", "2", C)])
+
+    def test_shotokora_is_parts_of_a_hundred(self):
+        # 6/100 = 0.06
+        self.assertEqual(bn("শতকরা ছয় ভাগ"), [("শতকরা ছয় ভাগ", "0.06", F)])
+
+    def test_named_parts_with_or_without_a_hyphen(self):
+        # 2/3 has no decimal form; 3/4 = 0.75; 1/4 = 0.25; 1/10 = 0.1
+        self.assertEqual(bn("দুই-তৃতীয়াংশ"), [("দুই-তৃতীয়াংশ", "2/3", F)])
+        self.assertEqual(bn("তিন-চতুর্থাংশ"), [("তিন-চতুর্থাংশ", "0.75", F)])
+        self.assertEqual(bn("এক চতুর্থাংশ"), [("এক চতুর্থাংশ", "0.25", F)])
+        self.assertEqual(bn("এক দশমাংশ"), [("এক দশমাংশ", "0.1", F)])
+
+
 class TestOpenIssues(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/363")
     def test_indian_digit_grouping(self):

@@ -351,6 +351,12 @@ class Lexicon:
     # A word between a numerator and a denominator cardinal, as "a/b" is
     # read aloud: eu "zati" in "hiru zati lau" (3/4).
     fraction_over: frozenset[str] = frozenset()
+    # Denominator first: bn "ভাগের" after the denominator cardinal and "ভাগ"
+    # after the numerator, "তিন ভাগের দুই ভাগ" (2/3); "শতকরা" stands for a
+    # denominator of 100 before the numerator, "শতকরা দশ ভাগ" (10/100).
+    fraction_parts_of: frozenset[str] = frozenset()
+    fraction_part: frozenset[str] = frozenset()
+    fraction_per_hundred: frozenset[str] = frozenset()
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
     ordinal_particles: frozenset[str] = frozenset()
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
@@ -610,6 +616,9 @@ DEFAULT_WORDS = {
     "clock_after": [],
     "ordinal_particle": [],
     "fraction_over": [],
+    "fraction_parts_of": [],
+    "fraction_part": [],
+    "fraction_per_hundred": [],
     "word_apostrophe": [],
     "count_of": [],
     "one_after_noun": [],
@@ -646,6 +655,9 @@ SCIENTIFIC_KEYS = frozenset(("times", "source"))
 FRACTION_KEYS = frozenset((
     "limit",
     "named",
+    "ordinal",
+    "joiner",
+    "words",
     "mixed_named",
     "denominator",
     "single",
@@ -1060,6 +1072,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words=frozenset(ambiguous_words),
         ordinal_particles=frozenset(words["ordinal_particle"]),
         fraction_over=frozenset(words["fraction_over"]),
+        fraction_parts_of=frozenset(words["fraction_parts_of"]),
+        fraction_part=frozenset(words["fraction_part"]),
+        fraction_per_hundred=frozenset(words["fraction_per_hundred"]),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
         half_of_scale=settings["half_of_scale"],
