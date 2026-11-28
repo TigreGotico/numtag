@@ -12,7 +12,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 53 lexicons, 53 read cardinals, 52 read ordinals, 51 read fractions and 29 have a writer." src="../img/coverage.svg">
+  <img alt="Of 53 lexicons, 53 read cardinals, 52 read ordinals, 52 read fractions and 29 have a writer." src="../img/coverage.svg">
 </picture>
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
@@ -37,7 +37,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |
 | `da-DK` (resolves to `da`) | yes | yes | yes | yes | 181 | 181 | 100.0% | [germanic.md](germanic.md) |
 | `kab` | yes | yes | yes | yes | 199 | 199 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `hi-IN` (resolves to `hi`) | yes | yes | no | yes | 284 | 284 | 100.0% | [hi.md](hi.md) |
+| `hi-IN` (resolves to `hi`) | yes | yes | yes | yes | 284 | 284 | 100.0% | [hi.md](hi.md) |
 | `bn-IN` (resolves to `bn`) | yes | yes | yes | yes | 75 | 75 | 100.0%[^bn] | [bn.md](bn.md) |
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
 | `an` | yes | yes | yes | no | 153 | 153 | 100.0% | [ibero.md](ibero.md) |

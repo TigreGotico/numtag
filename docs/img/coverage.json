@@ -9,7 +9,7 @@
  "totals": {
   "cardinals": 53,
   "ordinals": 52,
-  "fractions": 51,
+  "fractions": 52,
   "writer": 29
  },
  "rows": [
@@ -199,7 +199,7 @@
    "lang": "hi",
    "cardinals": true,
    "ordinals": true,
-   "fractions": false,
+   "fractions": true,
    "writer": true
   },
   {
