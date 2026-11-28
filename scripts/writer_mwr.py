@@ -23,6 +23,10 @@ ORDINAL = (B + ", §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ 
            "गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"नव नमौ\", \"इगियारै इगियारमौ\". " + SW + ". SILVER: the "
            "forms past 13 and past 100, which only the last word makes an ordinal")
 
+VARIANTS = ("the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems "
+            "(scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the "
+            "round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं")
+
 
 def R(value, text, source=None):
     rule = {"value": str(value), "text": text + ";"}
@@ -36,9 +40,14 @@ for e in json.loads(LEXICON.read_text())["entries"]:
     if e["role"] == "unit" and e["value"] not in units:
         units[e["value"]] = e["word"]
 ordinals = {}
+feminine = {}
+stems = {}
 for e in json.loads(LEXICON.read_text())["entries"]:
-    if e["role"] == "ordinal" and e["value"] not in ordinals:
-        ordinals[e["value"]] = e["word"]
+    if e["role"] == "ordinal":
+        target = feminine if e.get("gender") == "feminine" else ordinals
+        target.setdefault(e["value"], e["word"])
+    if e["role"] == "unit" and "stems" in e:
+        stems.setdefault(e["value"], next(iter(e["stems"])))
 
 SCALES = [(3, "हजार"), (5, "लाख"), (7, "किरोड़")]
 cardinal = [R("-x", "ऋण →→")] + [R(n, units[str(n)]) for n in range(100)]
@@ -54,18 +63,45 @@ for exponent, word in SCALES[1:]:
     ordinal += [R(10 ** exponent, f"{word}→%ordinal-tail→"), R(2 * 10 ** exponent, f"←%cardinal← {word}→%ordinal-tail→")]
 ordinal[1]["source"] = ORDINAL
 
+
+def suffixed(name, suffix, own):
+    """An ordinal rule set that puts ``suffix`` on the stem of each cardinal below 100 that has one."""
+    rules = [R("-x", "ऋण →→")] + [R(n, own[str(n)] if str(n) in own else stems[str(n)] + suffix) for n in range(1, 100)]
+    rules += [R(100, f"[एक ]सौ→%{name}-tail→"), R(200, f"←%cardinal← सौ→%{name}-tail→"),
+              R(1000, f"हजार→%{name}-group→"), R(2000, f"←%cardinal← हजार→%{name}-group→")]
+    for exponent, word in SCALES[1:]:
+        rules += [R(10 ** exponent, f"{word}→%{name}-tail→"), R(2 * 10 ** exponent, f"←%cardinal← {word}→%{name}-tail→")]
+    rules[1]["source"] = VARIANTS
+    return {
+        name: {"source": VARIANTS, "rules": rules},
+        f"{name}-tail": {"source": "a part of " + name, "rules": [R(0, "मौ"), R(1, f" =%{name}=")]},
+        f"{name}-group": {"source": "a part of " + name, "rules": [R(0, "बो"), R(1, f" =%{name}=")]},
+    }
+
+
+OWN = {n: ordinals[n] for n in ("1", "2", "3", "4", "6")}
+
 rulesets = {
     "cardinal": {"source": CARDINAL + ". " + GROUPS, "rules": cardinal},
     "ordinal": {"source": ORDINAL, "rules": ordinal},
     "ordinal-tail": {"source": "a part of ordinal", "rules": [R(0, "मौ"), R(1, " =%ordinal=")]},
     "ordinal-group": {"source": "a part of ordinal: " + SW + " (\"हजारबो\")", "rules": [R(0, "बो"), R(1, " =%ordinal=")]},
+    **suffixed("ordinal-v", "वौ", OWN),
+    **suffixed("ordinal-f", "वीं", feminine),
 }
 block = {
     "source": CARDINAL + ". Marwari counts in the Indian scale: सौ, हजार, लाख, किरोड़.",
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}]},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1"},
+        "ordinal": {
+            "variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}],
+            "gender": {
+                "masculine": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}],
+                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}],
+            },
+            "minimum": "1",
+        },
     },
     "decimal": {"word": "दशमलव", "places": 3, "source": "SILVER: the Hindi word (hi.json); no Marwari source."},
 }
