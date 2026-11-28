@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.4a1](https://github.com/TigreGotico/numtag/tree/0.51.4a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.3a1...0.51.4a1)
+
+**Merged pull requests:**
+
+- fix\(hi\): read and write the Hindi fraction words [\#456](https://github.com/TigreGotico/numtag/pull/456) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.3a1](https://github.com/TigreGotico/numtag/tree/0.51.3a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.2a1...0.51.3a1)
@@ -772,7 +780,6 @@
 **Merged pull requests:**
 
 - fix: read en "a couple" as a weak 2, and nl "een paar" and de "ein paar" as an amount [\#247](https://github.com/TigreGotico/numtag/pull/247) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(mt\): add a Maltese lexicon [\#243](https://github.com/TigreGotico/numtag/pull/243) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.18.0a1](https://github.com/TigreGotico/numtag/tree/0.18.0a1) (2026-11-19)
 
