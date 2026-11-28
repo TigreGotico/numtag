@@ -714,10 +714,20 @@ class TestBengali(unittest.TestCase):
 
     def test_the_indian_scale_counts_up_to_99_before_lakh_and_above_before_koti(self):
         self.assertEqual([self.say(n) for n in ("1500000", "1000000000", "10000000000")],
-                         ["পনেরো লাখ", "এক শ কোটি", "এক হাজার কোটি"])
+                         ["পনেরো লাখ", "একশো কোটি", "এক হাজার কোটি"])
 
     def test_the_hundreds(self):
-        self.assertEqual([self.say(n) for n in ("200", "999")], ["দুই শ", "নয় শ নিরানব্বই"])
+        # CLDR RBNF bn "100: <<শো[ >>];"
+        self.assertEqual([self.say(n) for n in ("200", "999")], ["দুইশো", "নয়শো নিরানব্বই"])
+
+    def test_every_spelling_of_the_hundred_and_of_twenty(self):
+        # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word first,
+        # the spaced "তিন শ" (en.wiktionary "শ (śo)") after; en.wiktionary row 20 "বিশ (biś), কুড়ি (kuṛi)"
+        def every(value):
+            return [s.text for s in spell(value, "bn")]
+        self.assertEqual(every("300"), ["তিনশো", "তিন শ"])
+        self.assertEqual(every("337"), ["তিনশো সাঁইত্রিশ", "তিন শ সাঁইত্রিশ"])
+        self.assertEqual(every("20"), ["বিশ", "কুড়ি"])
 
     def test_the_reader_reads_the_one_word_hundred_before_a_rest(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("একশ এক", "bn")], [("একশ এক", "101")])
@@ -733,7 +743,7 @@ class TestBengali(unittest.TestCase):
     def test_decimals_read_each_digit_after_doshomik(self):
         # CLDR RBNF bn x.x: "<< দশমিক >>": 337 then 9 and 7; 20 then 3 and 8; 0 then 5
         self.assertEqual([self.say(n) for n in ("337.97", "20.38", "0.5")],
-                         ["তিন শ সাঁইত্রিশ দশমিক নয় সাত", "কুড়ি দশমিক তিন আট", "শূন্য দশমিক পাঁচ"])
+                         ["তিনশো সাঁইত্রিশ দশমিক নয় সাত", "বিশ দশমিক তিন আট", "শূন্য দশমিক পাঁচ"])
 
     def test_negatives_take_rin(self):
         # CLDR RBNF bn -x: "ঋণ >>"

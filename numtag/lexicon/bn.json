@@ -1863,7 +1863,7 @@
         {"value": "17", "text": "সতেরো;"},
         {"value": "18", "text": "আঠারো;"},
         {"value": "19", "text": "উনিশ;"},
-        {"value": "20", "text": "কুড়ি;"},
+        {"value": "20", "text": "বিশ;", "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\": বিশ first; the rule set cardinal-kuri gives কুড়ি"},
         {"value": "21", "text": "একুশ;"},
         {"value": "22", "text": "বাইশ;"},
         {"value": "23", "text": "তেইশ;"},
@@ -1943,7 +1943,44 @@
         {"value": "97", "text": "সাতানব্বই;"},
         {"value": "98", "text": "আটানব্বই;"},
         {"value": "99", "text": "নিরানব্বই;"},
+        {"value": "100", "text": "←%hundreds←[ →→];", "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the hundred is one word; the rule sets cardinal-spaced and cardinal-spaced-kuri give the spaced form \"তিন শ\""},
+        {"value": "1000", "text": "←← হাজার[ →→];"},
+        {"value": "100000", "text": "←← লাখ[ →→];"},
+        {"value": "10000000", "text": "←← কোটি[ →→];"}
+      ]},
+      "hundreds": {"source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\" with \"1: এক;\" to \"9: নয়;\": the count of hundreds and শো as one word", "rules": [
+        {"value": "1", "text": "একশো;"},
+        {"value": "2", "text": "দুইশো;"},
+        {"value": "3", "text": "তিনশো;"},
+        {"value": "4", "text": "চারশো;"},
+        {"value": "5", "text": "পাঁচশো;"},
+        {"value": "6", "text": "ছয়শো;"},
+        {"value": "7", "text": "সাতশো;"},
+        {"value": "8", "text": "আটশো;"},
+        {"value": "9", "text": "নয়শো;"}
+      ]},
+      "cardinal-kuri": {"source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"20 bis/kuri\": the cardinal with কুড়ি for 20", "rules": [
+        {"value": "-x", "text": "ঋণ →→;"},
+        {"value": "0", "text": "=%cardinal=;"},
+        {"value": "20", "text": "কুড়ি;"},
+        {"value": "21", "text": "=%cardinal=;"},
+        {"value": "100", "text": "←%hundreds←[ →→];"},
+        {"value": "1000", "text": "←← হাজার[ →→];"},
+        {"value": "100000", "text": "←← লাখ[ →→];"},
+        {"value": "10000000", "text": "←← কোটি[ →→];"}
+      ]},
+      "cardinal-spaced": {"source": "The spaced hundred: see the rule 100 below", "rules": [
+        {"value": "-x", "text": "ঋণ →→;"},
+        {"value": "0", "text": "=%cardinal=;"},
         {"value": "100", "text": "←← শ[ →→];", "source": "SILVER: a count of hundreds reads the unit, a space and \"শ\" (\"দুই শ\"). en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100: \"একশ (ekoś), শ (śo)\" writes the one word \"একশ\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"100 zk so\", \"200 du $6\" writes two words in roman script and \"du\" for 2. No saved source writes 200 in Bengali script"},
+        {"value": "1000", "text": "←← হাজার[ →→];"},
+        {"value": "100000", "text": "←← লাখ[ →→];"},
+        {"value": "10000000", "text": "←← কোটি[ →→];"}
+      ]},
+      "cardinal-spaced-kuri": {"source": "The rule sets cardinal-kuri and cardinal-spaced together: কুড়ি for 20 and the spaced hundred", "rules": [
+        {"value": "-x", "text": "ঋণ →→;"},
+        {"value": "0", "text": "=%cardinal-kuri=;"},
+        {"value": "100", "text": "←← শ[ →→];"},
         {"value": "1000", "text": "←← হাজার[ →→];"},
         {"value": "100000", "text": "←← লাখ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
@@ -2068,7 +2105,7 @@
         {"value": "10000000", "text": "←← কোটি[ →→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
     "decimal": {"word": "দশমিক", "places": 3, "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark."},
     "fraction": null
   }
