@@ -480,6 +480,11 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
     ordinal and a ``ruleset`` reading take the plural ending after a numerator other than 1."""
     if (word := spec.get("words", {}).get(f"{top}/{bottom}")) is not None:  # bn "আধা" is 1/2
         return word
+    whole, rest = digits.divide_whole(top, bottom)
+    if whole != "0" and (form := spec.get("mixed_words", {}).get(f"{rest}/{bottom}")):  # hi "सवा दो" is 9/4
+        number = digits.add(whole, "1") if "{next}" in form else whole
+        if digits.compare(number, "100") < 0:  # before a hundred the word counts the scale: "सवा सौ" is 125
+            return form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))
     count = writer.render(spec.get("numerator", ruleset), top)
     single = spec.get("single", "")
     if bottom not in spec["named"] and "by_count" in spec:  # the case of the part follows the numerator (pl, cs)

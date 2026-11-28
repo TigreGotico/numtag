@@ -7,7 +7,7 @@ import pytest
 from helpers import read
 from numtag import tag_numbers
 
-C, O, D = "cardinal", "ordinal", "decimal"
+C, O, D, F = "cardinal", "ordinal", "decimal", "fraction"
 
 
 def hi(text: str) -> list[tuple[str, str, str]]:
@@ -159,6 +159,44 @@ class TestTraditionalScaleWords(unittest.TestCase):
     def test_mahashankh_is_10_to_the_19(self):
         # महाशंख 10^19
         self.assertEqual(hi("गिनती महाशंख तक"), [("महाशंख", "1" + "0" * 19, C)])
+
+
+class TestFractions(unittest.TestCase):
+    # KHN 2016 §5.3 p. 53 and Guru 1927 §174-176; the values are the printed ones.
+
+    def test_named_fractions_alone(self):
+        # ½ ¾ 1¼ 1½ 2½
+        self.assertEqual(hi("आधा"), [("आधा", "0.5", F)])
+        self.assertEqual(hi("पौन घंटा"), [("पौन", "0.75", F)])
+        self.assertEqual(hi("सवा"), [("सवा", "1.25", F)])
+        self.assertEqual(hi("डेढ़ घंटा"), [("डेढ़", "1.5", F)])
+        self.assertEqual(hi("ढाई"), [("ढाई", "2.5", F)])
+        self.assertEqual(hi("अढ़ाई"), [("अढ़ाई", "2.5", F)])
+
+    def test_a_prefix_adds_to_the_number_after_it(self):
+        # 2 + 1/4, 3 + 1/2, 2 - 1/4
+        self.assertEqual(hi("सवा दो"), [("सवा दो", "2.25", F)])
+        self.assertEqual(hi("साढ़े तीन"), [("साढ़े तीन", "3.5", F)])
+        self.assertEqual(hi("पौने दो बजे हैं"), [("पौने दो", "1.75", F)])
+
+    def test_a_named_fraction_counts_a_scale(self):
+        # 2.5 x 100, 1.25 x 100, 3.5 x 1000, 4.75 x 100000 (Guru §176)
+        self.assertEqual(hi("मेरे पास ढाई सौ रुपये हैं"), [("ढाई सौ", "250", C)])
+        self.assertEqual(hi("सवा सौ"), [("सवा सौ", "125", C)])
+        self.assertEqual(hi("साढ़े तीन हज़ार"), [("साढ़े तीन हज़ार", "3500", C)])
+        self.assertEqual(hi("पौने पाँच लाख"), [("पौने पाँच लाख", "475000", C)])
+
+    def test_a_prefix_alone_is_no_number(self):
+        # Guru §175: "पौने" और "साढ़े" शब्द कभी अकेले नहीं आते
+        self.assertEqual(hi("साढ़े"), [])
+        self.assertEqual(hi("पौने"), [])
+
+    def test_a_count_and_a_part_word(self):
+        # 1/4, 1/3, 2/3, 3/4: the part word keeps one form
+        self.assertEqual(hi("एक चौथाई हिस्सा"), [("एक चौथाई", "0.25", F)])
+        self.assertEqual(hi("एक तिहाई फसल"), [("एक तिहाई", "1/3", F)])
+        self.assertEqual(hi("दो-तिहाई लोग"), [("दो-तिहाई", "2/3", F)])
+        self.assertEqual(hi("तीन-चौथाई हिस्सा"), [("तीन-चौथाई", "0.75", F)])
 
 
 class TestArabSenseOfArab(unittest.TestCase):

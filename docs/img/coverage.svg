@@ -606,7 +606,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_56">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #666666" x="87.942427" y="89.138104" transform="rotate(-0 87.942427 89.138104)">fractions (51/53)</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #666666" x="87.942427" y="89.138104" transform="rotate(-0 87.942427 89.138104)">fractions (52/53)</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -779,6 +779,7 @@ z
      <use xlink:href="#m6416982f88" x="339.412353" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="349.5986" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="359.784847" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
+     <use xlink:href="#m6416982f88" x="369.971094" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="380.157341" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="390.343588" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="400.529834" y="85.338885" style="fill: #257de0; stroke: #257de0"/>
@@ -807,13 +808,6 @@ z
     </g>
    </g>
    <g id="PathCollection_6">
-    <path d="M 366.09811 89.211869 
-L 373.844077 89.211869 
-L 373.844077 81.465902 
-L 366.09811 81.465902 
-L 366.09811 89.211869 
-z
-" clip-path="url(#pa522ee8b82)" style="fill: none; stroke: #666666"/>
     <path d="M 590.195542 89.211869 
 L 597.941509 89.211869 
 L 597.941509 81.465902 
