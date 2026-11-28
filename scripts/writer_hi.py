@@ -26,8 +26,14 @@ SILVER_FEMININE = ("SILVER: the feminine ordinal ends in -वीं, with the na
                    "CLDR hi writes -वी")
 KHN_SCALE = KHN + ", p. 53: \"हज़ार, लाख, करोड़, अरब (सौ करोड़ नहीं), साठ अरब (छह हज़ार करोड़ नहीं) पाँच खरब\""
 SILVER_FRACTION = ("SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); "
-                   "no saved source. The named words of " + KHN + ", §5.3 p. 53 (\"एक चौथाई\", \"आधा\", \"पौन\", \"सवा\", "
-                   "\"डेढ़\", \"ढाई\", \"साढ़े तीन\") need a fraction form that the writer has no rule for (#364)")
+                   "no saved source")
+GURU = "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf)"
+KHN_FRACTION = (KHN + ", §5.3 p. 53 (rendered page): \"एक चौथाई ¼\", \"आधा ½\", \"पौन ¾\", \"सवा (सवा एक नहीं) 1¼\", "
+                "\"डेढ़ (साढ़े एक नहीं) 1½\", \"पौने दो 1¾\", \"सवा दो 2¼\", \"ढाई (साढ़े दो नहीं) 2½\", \"पौने तीन 2¾\", "
+                "\"सवा तीन 3¼\", \"साढ़े तीन 3½ आदि।\". " + GURU + ", §175 (आ) p. 128: \"तीन और उससे ऊपर की संख्याओं में "
+                "आधे की अधिकता सूचित करने के लिये \"साढ़े\" का उपयोग होता है\"; §174 (अ) p. 127: \"तीसरे हिस्से को "
+                "\"तिहाई\" और चौथे हिस्से को \"चौथाई\" भी कहते हैं।\"; §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\". "
+                "SILVER: \"एक तिहाई\" and \"दो-तिहाई\", which no saved file prints, follow \"एक चौथाई\" and \"तीन-चौथाई\"")
 
 # 0 to 99: the standard list of KHN, which wins over CLDR where the two differ.
 WORDS = ("शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस "
@@ -80,7 +86,10 @@ block = {
     },
     "decimal": {"word": "दशमलव", "places": 3, "source": CLDR + ", %spellout-cardinal x.x: \"←← दशमलव →→\"."},
     "fraction": {"mixed": False, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {},
+                 "words": {"1/2": "आधा", "1/3": "एक तिहाई", "2/3": "दो-तिहाई", "1/4": "एक चौथाई", "3/4": "पौन",
+                           "5/4": "सवा", "3/2": "डेढ़", "5/2": "ढाई"},
+                 "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढ़े {whole}", "3/4": "पौने {next}"},
                  "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal",
-                 "source": SILVER_FRACTION + "."},
+                 "source": KHN_FRACTION + ". " + SILVER_FRACTION + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

@@ -231,7 +231,31 @@ class TestHindi(unittest.TestCase):
                          ["पहली", "पाँचवीं", "इक्कीसवीं"])
 
     def test_a_fraction_reads_over(self):
-        self.assertEqual([self.say(f) for f in ("1/3", "13/47")], ["एक बटा तीन", "तेरह बटा सैंतालीस"])
+        self.assertEqual([self.say(f) for f in ("1/5", "13/47")], ["एक बटा पाँच", "तेरह बटा सैंतालीस"])
+
+    def test_the_fraction_words_of_khn(self):
+        """KHN 2016 §5.3 p. 53: ¼ ½ ¾ 1¼ 1½ 1¾ 2¼ 2½ 2¾ 3¼ 3½; Guru 1927 §174 "तिहाई"."""
+        values = ("1/4", "1/2", "3/4", "5/4", "3/2", "7/4", "9/4", "5/2", "11/4", "13/4", "7/2", "1/3", "2/3")
+        self.assertEqual([self.say(v) for v in values],
+                         ["एक चौथाई", "आधा", "पौन", "सवा", "डेढ़", "पौने दो", "सवा दो", "ढाई", "पौने तीन", "सवा तीन",
+                          "साढ़े तीन", "एक तिहाई", "दो-तिहाई"])
+
+    def test_a_quarter_word_before_a_hundred_waits_for_the_scale(self):
+        # "सवा सौ" is 125 (Guru §176), so 100¼ and 99¾ (पौने सौ would be 75) read over
+        self.assertEqual([self.say(v) for v in ("401/4", "399/4", "199/2")],
+                         ["चार सौ एक बटा चार", "तीन सौ निन्यानवे बटा चार", "साढ़े निन्यानवे"])
+
+    def test_the_reader_reads_every_fraction_spelling_back(self):
+        failures = []
+        for bottom in range(2, 13):
+            for top in range(1, 5 * bottom):
+                if top % bottom == 0:
+                    continue
+                for spelling in spell(f"{top}/{bottom}", "hi"):
+                    found = [(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(spelling.text, "hi")]
+                    if found != [(spelling.text, Fraction(top, bottom), "fraction")]:
+                        failures.append((top, bottom, spelling.text, found))
+        self.assertEqual(failures[:5], [])
 
     def test_the_maximum_waits_for_the_reader(self):
         with self.assertRaises(ValueError):

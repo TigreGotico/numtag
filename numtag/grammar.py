@@ -514,6 +514,12 @@ class Grammar:
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)
         if self._is_word(i, self.lex.articles):
             counts.append((i + 1, "1"))
+        # "ढाई सौ" is 250, "सवा सौ" 125: a count that is no whole number makes whole hundreds
+        for end, count in self._part_counts(i):
+            for multiplier in self._readings(end, "hundred_multiplier"):
+                hundreds = count.scaled(multiplier.exponent)
+                if (not multiplier.plural or multiplier.counted) and hundreds.is_whole():
+                    found.append((end + 1, _whole(hundreds), False))
         for end, count in counts:
             for multiplier in self._readings(end, "hundred_multiplier"):
                 if not multiplier.plural or multiplier.counted:
@@ -523,6 +529,23 @@ class Grammar:
                 found += [(after + 1, digits.add(digits.shift(count, multiplier.exponent),
                                                  digits.shift("5", multiplier.exponent - 1)), False)
                           for multiplier in self._readings(after, "hundred_multiplier") if multiplier.counted]
+        return found
+
+    def _part_counts(self, i: int) -> list[tuple[int, Rational]]:
+        """One word whose value is no whole number ("δυόμισι", "полтора"), or
+        a prefix addend and a number below a hundred ("साढ़े तीन" is 7/2,
+        "पौने दो" is 7/4)."""
+        found = [(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
+        found += [(i + 1, _rational(e.value)) for e in self._readings(i, "rational") + self._readings(i, "value_word")
+                  if not _rational(e.value).is_whole()]
+        return found + self._addend_counts(i)
+
+    def _addend_counts(self, i: int) -> list[tuple[int, Rational]]:
+        found = []
+        for e in self._readings(i, "prefix_addend"):
+            addend = _rational(e.value.removeprefix("-"))
+            addend = -addend if e.value.startswith("-") else addend
+            found += [(end, Rational(value) + addend) for end, value in self.tens_units(i + 1, nonzero=True)]
         return found
 
     def _bound_units(self, i: int) -> list[tuple[int, str]]:
@@ -765,8 +788,9 @@ class Grammar:
                 found += [Count(e, Rational(value) + HALF, needs_multiplier=True, parts=whole + half)
                           for half, e in self._halves_after(end)]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._bound_units(i)]
-        # "δυόμισι": a unit and a half in one word
+        # "δυόμισι": a unit and a half in one word; "साढ़े तीन": a prefix addend and a number
         found += [count(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
+        found += [count(end, value) for end, value in self._addend_counts(i)]
         if read := self._digit_value(i):
             # after the first group, digits only count a scale word: "2
             # milhões e 500 mil" is one number, "2 milhões e 500" two

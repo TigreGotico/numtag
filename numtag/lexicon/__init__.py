@@ -74,9 +74,10 @@ class TensOrder(str, Enum):
 # ("δυόμισι"); a "rational" word is a number that is no whole number
 # ("полтора" is 3/2); a "teen_suffix" adds its value to the unit before it
 # ("dua belas" is 12); an "article_collective" is a collective that only the
-# article counts ("a couple", never "one couple").
+# article counts ("a couple", never "one couple"); a "prefix_addend" adds its
+# signed fraction to the number below a hundred after it ("साढ़े तीन" is 7/2).
 VALUE_ROLES = ("unit", "ten", "hundred", "collective", "article_collective", "denominator", "ordinal", "fraction",
-               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix")
+               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix", "prefix_addend")
 # Roles whose value is a power of ten. A "ten_multiplier" counts tens
 # ("kaksi" "kymmentä" is 20), as a hundred multiplier counts hundreds.
 SCALE_ROLES = ("hundred_multiplier", "scale_numeral", "scale_noun", "ten_multiplier")
@@ -658,6 +659,7 @@ FRACTION_KEYS = frozenset((
     "ordinal",
     "joiner",
     "words",
+    "mixed_words",
     "mixed_named",
     "denominator",
     "single",

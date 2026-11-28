@@ -1,6 +1,7 @@
 {
  "format_version": 2,
  "settings": {
+  "fraction_agreement": {"value": false, "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\"; Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"एक चौथाई ¼\": the part word keeps one form after one and after three."},
   "one_before_ordinal_scale_is_fraction": {"value": false, "source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine \"7: =%spellout-cardinal=वाँ;\" and %spellout-ordinal-feminine \"7: =%spellout-cardinal=वी;\", with %spellout-cardinal \"100: ←← सौ[ →→];\": the ordinal of 100 is \"एक सौवाँ\", so \"एक\" before an ordinal scale word is the count of the ordinal."},
   "scale": {
    "value": "short",
@@ -740,6 +741,79 @@
    "role": "unit",
    "value": "99",
    "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml), %spellout-cardinal: \"99: निन्यानबे;\""
+  },
+  {
+   "word": "आधा",
+   "role": "half",
+   "ambiguous": true,
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"आधा ½\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 p. 127: \"आधा = ॥, ½\". The word is also the adjective 'half' (\"आधा कप\")."
+  },
+  {
+   "word": "तिहाई",
+   "role": "denominator",
+   "value": "3",
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 (अ) p. 127: \"तीसरे हिस्से को \"तिहाई\" और चौथे हिस्से को \"चौथाई\" भी कहते हैं।\""
+  },
+  {
+   "word": "चौथाई",
+   "role": "denominator",
+   "value": "4",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"एक चौथाई ¼\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"पाव = चौथाई भाग\"; §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\""
+  },
+  {
+   "word": "पाव",
+   "role": "fraction",
+   "value": "1/4",
+   "ambiguous": true,
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"पाव = चौथाई भाग\"; §175: \"पाव = ।, ¼\". The word is also a weight, a quarter ser."
+  },
+  {
+   "word": "पौन",
+   "role": "fraction",
+   "value": "3/4",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"पौन ¾\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 p. 127: \"पौन = ।।।, ¾\""
+  },
+  {
+   "word": "सवा",
+   "role": "value_word",
+   "value": "5/4",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"सवा (सवा एक नहीं) 1¼\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 p. 128: \"\"सवा\" अकेला 1¼ के लिए आता है।\"; §176: \"\"सवा सौ\" = १२५\""
+  },
+  {
+   "word": "डेढ़",
+   "role": "unit_and_half",
+   "value": "1",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"डेढ़ (साढ़े एक नहीं) 1½\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 p. 127: \"डेढ़ = १॥, 1½\""
+  },
+  {
+   "word": "ढाई",
+   "role": "unit_and_half",
+   "value": "2",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"ढाई (साढ़े दो नहीं) 2½\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 p. 128: \"अढ़ाई या ढाई = २॥, 2½\"; §176: \"ढाई सौ = २५०\""
+  },
+  {
+   "word": "अढ़ाई",
+   "role": "unit_and_half",
+   "value": "2",
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"अढ़ाई = दो पूर्णांक और आधा\"; §175 p. 128: \"अढ़ाई या ढाई = २॥, 2½\""
+  },
+  {
+   "word": "सवा",
+   "role": "prefix_addend",
+   "value": "1/4",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"सवा दो 2¼\", \"सवा तीन 3¼\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 (अ) p. 128: \"\"सवा दो\" = 2¼\""
+  },
+  {
+   "word": "साढ़े",
+   "role": "prefix_addend",
+   "value": "1/2",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"साढ़े तीन 3½ आदि।\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 (आ) p. 128: \"तीन और उससे ऊपर की संख्याओं में आधे की अधिकता सूचित करने के लिये \"साढ़े\" का उपयोग होता है; जैसे, \"साढ़े चार\" = 4½\"; §176: \"\"साढ़े तीन हजार\" = ३५००\""
+  },
+  {
+   "word": "पौने",
+   "role": "prefix_addend",
+   "value": "-1/4",
+   "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"पौने दो 1¾\", \"पौने तीन 2¾\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 (अ) p. 128: \"\"पौने तीन\" = 2¾\"; §176: \"\"पौने पाँच लाख\" = ४७५०००\""
   },
   {
    "word": "सौ",
@@ -3305,12 +3379,12 @@
         {"value": "9", "text": "नवीं;"},
         {"value": "10", "text": "=%cardinal=वीं;"}
       ]},
-      "over": {"source": "SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); no saved source. The named words of Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (\"एक चौथाई\", \"आधा\", \"पौन\", \"सवा\", \"डेढ़\", \"ढाई\", \"साढ़े तीन\") need a fraction form that the writer has no rule for (#364)", "rules": [
+      "over": {"source": "SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); no saved source", "rules": [
         {"value": "0", "text": "बटा =%cardinal=;"}
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "9999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "0", "maximum": "9999999999999999"}},
     "decimal": {"word": "दशमलव", "places": 3, "source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← दशमलव →→\"."},
-    "fraction": {"mixed": false, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {}, "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal", "source": "SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); no saved source. The named words of Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (\"एक चौथाई\", \"आधा\", \"पौन\", \"सवा\", \"डेढ़\", \"ढाई\", \"साढ़े तीन\") need a fraction form that the writer has no rule for (#364)."}
+    "fraction": {"mixed": false, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {}, "words": {"1/2": "आधा", "1/3": "एक तिहाई", "2/3": "दो-तिहाई", "1/4": "एक चौथाई", "3/4": "पौन", "5/4": "सवा", "3/2": "डेढ़", "5/2": "ढाई"}, "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढ़े {whole}", "3/4": "पौने {next}"}, "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal", "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"एक चौथाई ¼\", \"आधा ½\", \"पौन ¾\", \"सवा (सवा एक नहीं) 1¼\", \"डेढ़ (साढ़े एक नहीं) 1½\", \"पौने दो 1¾\", \"सवा दो 2¼\", \"ढाई (साढ़े दो नहीं) 2½\", \"पौने तीन 2¾\", \"सवा तीन 3¼\", \"साढ़े तीन 3½ आदि।\". Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 (आ) p. 128: \"तीन और उससे ऊपर की संख्याओं में आधे की अधिकता सूचित करने के लिये \"साढ़े\" का उपयोग होता है\"; §174 (अ) p. 127: \"तीसरे हिस्से को \"तिहाई\" और चौथे हिस्से को \"चौथाई\" भी कहते हैं।\"; §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\". SILVER: \"एक तिहाई\" and \"दो-तिहाई\", which no saved file prints, follow \"एक चौथाई\" and \"तीन-चौथाई\". SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); no saved source."}
   }
 }
