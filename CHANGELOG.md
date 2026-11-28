@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.3a1](https://github.com/TigreGotico/numtag/tree/0.51.3a1) (2026-11-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.2a1...0.51.3a1)
+
+**Merged pull requests:**
+
+- fix: read and write Bengali fractions [\#454](https://github.com/TigreGotico/numtag/pull/454) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.2a1](https://github.com/TigreGotico/numtag/tree/0.51.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.1a1...0.51.2a1)
@@ -777,7 +785,6 @@
 **Merged pull requests:**
 
 - feat\(sr\): add a Serbian lexicon [\#245](https://github.com/TigreGotico/numtag/pull/245) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(lt\): add a Lithuanian lexicon [\#242](https://github.com/TigreGotico/numtag/pull/242) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.16.1a1](https://github.com/TigreGotico/numtag/tree/0.16.1a1) (2026-11-19)
 
