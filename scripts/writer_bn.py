@@ -30,6 +30,10 @@ ORDINAL = (WIKT + ": the Ordinal column, rows 1 to 10, \"প্রথম (protho
              "\"আটান্নতম (aṭannotom)\", row 100,000: \"লাখতম (lakhtom)\"")
 ORDINAL_COUNT = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\": the cardinal before তম writes the hundred as one "
                  "word (\"একশো\"), as the ordinal rule of CLDR does")
+TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; " + THOMPSON + ": \"20 bis/kuri\""
+FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
+                 "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
+                 "“চারশত'র কথ্য\"")
 MINUS = CLDR + ", %spellout-cardinal: \"-x: ঋণ >>;\""
 DECIMAL = (CLDR + ", %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one "
            "cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark.")
@@ -54,9 +58,24 @@ def R(value, text, source=None):
     return rule
 
 
+HUNDREDS = {}
+for e in lexicon["entries"]:
+    if e["role"] == "hundred" and e["word"].endswith("শো"):
+        HUNDREDS.setdefault(e["value"], e["word"])
+FUSED = [HUNDREDS[str(i * 100)] for i in range(1, 10)]
+assert FUSED[1] == "দুইশো"  # CLDR "2: দুই;" with "100: <<শো[ >>];"; দুশো is Thompson's spoken form
+SCALE_RULES = [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
+
 cardinal = [R("-x", "ঋণ →→", MINUS), *(R(i, w) for i, w in enumerate(WORDS))]
-cardinal += [R(100, "←← শ[ →→]", SILVER_HUNDRED)]
-cardinal += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
+cardinal[1 + 20] = R(20, "বিশ", TWENTY + ": বিশ first; the rule set cardinal-kuri gives কুড়ি")
+cardinal += [R(100, "←%hundreds←[ →→]", FUSED_HUNDRED + ": the hundred is one word; the rule sets cardinal-spaced "
+               "and cardinal-spaced-kuri give the spaced form \"তিন শ\"")]
+cardinal += SCALE_RULES
+hundreds = [R(i, w) for i, w in enumerate(FUSED, 1)]
+cardinal_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(20, WORDS[20]), R(21, "=%cardinal="),
+                 R(100, "←%hundreds←[ →→]"), *SCALE_RULES]
+cardinal_spaced = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(100, "←← শ[ →→]", SILVER_HUNDRED), *SCALE_RULES]
+cardinal_spaced_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal-kuri="), R(100, "←← শ[ →→]"), *SCALE_RULES]
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
 ordinal_count += [R(100, "←←শো[ →→]")]
 ordinal_count += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
@@ -65,11 +84,19 @@ ordinal = [R(i + 1, w) for i, w in enumerate(FIRST)] + [R(11, "=%ordinal-count=�
 maximum = "9" * 12  # the reader takes a count of কোটি below one লাখ
 block = {
     "source": WIKT + "; " + THOMPSON + ". Bengali counts in the Indian scale: লাখ for 10^5, কোটি for 10^7.",
-    "rulesets": {"cardinal": {"source": WORDS_SOURCE + ". " + SILVER_HUNDRED + ". " + SCALE, "rules": cardinal},
+    "rulesets": {"cardinal": {"source": WORDS_SOURCE + ". " + FUSED_HUNDRED + ". " + SCALE, "rules": cardinal},
+                 "hundreds": {"source": FUSED_HUNDRED + ": the count of hundreds and শো as one word", "rules": hundreds},
+                 "cardinal-kuri": {"source": TWENTY + ": the cardinal with কুড়ি for 20", "rules": cardinal_kuri},
+                 "cardinal-spaced": {"source": SILVER_HUNDRED, "rules": cardinal_spaced},
+                 "cardinal-spaced-kuri": {"source": TWENTY + ". " + SILVER_HUNDRED, "rules": cardinal_spaced_kuri},
                  "ordinal": {"source": ORDINAL, "rules": ordinal},
                  "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count}},
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
+                                  {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
+                                  {"ruleset": "cardinal-spaced", "reason": "variant_spelling"},
+                                  {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}],
+                     "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": maximum},
     },
     "decimal": {"word": "দশমিক", "places": 3, "source": DECIMAL},
