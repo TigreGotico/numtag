@@ -88,6 +88,12 @@ def _sv_fused(lang: str, word: str) -> bool:
     return lang == "sv" and word == "et"
 
 
+def _bn_rin(lang: str, word: str) -> bool:
+    """bn "ঋণ" is the minus word of the writer (CLDR bn "-x: ঋণ >>;") and also the noun 'loan, debt', so the
+    reader does not take it as minus."""
+    return lang == "bn" and word == "ঋণ"
+
+
 def _issue_373(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/373: the kab bound words read only inside a number."""
     return lang == "kab" and text in ("juǧ", "wis", "tis", "n")
@@ -133,6 +139,7 @@ def _issue_339(lang: str, text: str) -> bool:
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
+    "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),
     "fr": (_issue_325,),
