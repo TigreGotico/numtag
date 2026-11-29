@@ -122,6 +122,64 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(bn("এক দশমাংশ"), [("এক দশমাংশ", "0.1", F)])
 
 
+class TestClassifierCases(unittest.TestCase):
+    def test_the_classifier_takes_case_endings(self):
+        # the number keeps its value under -টায়, -টার, -টোয়, -টোর, -টেয়
+        self.assertEqual(bn("বারোটায়"), [("বারোটায়", "12", C)])
+        self.assertEqual(bn("তিনটোর"), [("তিনটোর", "3", C)])
+        self.assertEqual(bn("একটোয়"), [("একটোয়", "1", C)])
+        self.assertEqual(bn("পাঁচটেয়"), [("পাঁচটেয়", "5", C)])
+        self.assertEqual(bn("পাঁচটার সময় আসব"), [("পাঁচটার", "5", C)])
+
+    def test_the_short_stems_take_every_classifier_form(self):
+        # দু 2, ছ 6, ন 9 occur only with a classifier
+        self.assertEqual(bn("ছটা বাজে"), [("ছটা", "6", C)])
+        self.assertEqual(bn("দুটা"), [("দুটা", "2", C)])
+        self.assertEqual(bn("নটায়"), [("নটায়", "9", C)])
+        self.assertEqual(bn("দু"), [])
+
+
+class TestHourAddends(unittest.TestCase):
+    def test_a_quarter_or_a_half_before_a_count(self):
+        # 2 + 1/4 = 2.25; 5 + 1/2 = 5.5; 7 - 1/4 = 6.75
+        self.assertEqual(bn("সোয়া দুটোয়"), [("সোয়া দুটোয়", "2.25", F)])
+        self.assertEqual(bn("সওয়া বারোটায় ট্রেন আসবে।"), [("সওয়া বারোটায়", "12.25", F)])
+        self.assertEqual(bn("আজ সকাল সাড়ে পাঁচটায় হাঁটতে বেরোব।"), [("সাড়ে পাঁচটায়", "5.5", F)])
+        self.assertEqual(bn("আজ সন্ধ্যা পৌনে সাতটায় দোকানে যাব।"), [("পৌনে সাতটায়", "6.75", F)])
+        self.assertEqual(bn("সোয়া দুই ঘণ্টা"), [("সোয়া দুই", "2.25", F)])
+
+    def test_one_and_a_half_and_two_and_a_half(self):
+        # দেড় 1 1/2, আড়াই 2 1/2, with the classifier
+        self.assertEqual(bn("দেড়টায়"), [("দেড়টায়", "1.5", F)])
+        self.assertEqual(bn("আজ দুপুর আড়াইটেয় ডাক্তারের কাছে যাব।"), [("আড়াইটেয়", "2.5", F)])
+
+    def test_sowa_alone_is_one_and_a_quarter(self):
+        # 1 + 1/4 = 1.25
+        self.assertEqual(bn("সওয়া ঘন্টা"), [("সওয়া", "1.25", F)])
+
+    def test_the_case_and_the_emphatic_ending_keep_the_addend(self):
+        # 4 + 1/4 = 4.25; 6 + 1/4 = 6.25; 9 - 1/4 = 8.75
+        self.assertEqual(bn("আজ ভোর সোয়া চারটেকেই"), [("সোয়া চারটেকেই", "4.25", F)])
+        self.assertEqual(bn("আজ সকাল সওয়া ছটাতেই"), [("সওয়া ছটাতেই", "6.25", F)])
+        self.assertEqual(bn("আজ রাত পৌনে ন'টায়"), [("পৌনে ন'টায়", "8.75", F)])
+
+
+class TestDaysOfTheMonth(unittest.TestCase):
+    def test_day_words_are_ordinals(self):
+        self.assertEqual(bn("পয়লা"), [("পয়লা", "1", O)])
+        self.assertEqual(bn("দোসরা"), [("দোসরা", "2", O)])
+        self.assertEqual(bn("তেসরা"), [("তেসরা", "3", O)])
+        self.assertEqual(bn("পাঁচই"), [("পাঁচই", "5", O)])
+        self.assertEqual(bn("বিশে"), [("বিশে", "20", O)])
+        self.assertEqual(bn("একুশে"), [("একুশে", "21", O)])
+
+
+class TestLakhCountsKoti(unittest.TestCase):
+    def test_a_count_of_lakhs_counts_koti(self):
+        # 2 x 10^5 x 10^7 = 2 x 10^12
+        self.assertEqual(bn("দুই লাখ কোটি"), [("দুই লাখ কোটি", "2000000000000", C)])
+
+
 class TestDigitGrouping(unittest.TestCase):
     def test_indian_digit_grouping(self):
         # 1,00,000 is one lakh: 100000

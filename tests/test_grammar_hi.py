@@ -147,9 +147,17 @@ class TestSpellingsOfOneToNinetyNine(unittest.TestCase):
         self.assertEqual(hi("निनानवे लाख"), [("निनानवे लाख", "9900000", C)])
         self.assertEqual(hi("बिरासी हजार"), [("बिरासी हजार", "82000", C)])
 
-    def test_chhai_is_no_number_because_it_is_also_a_copula(self):
-        # "छै" is 6 in one text and "is" in another, so no entry holds it
+    def test_chhai_at_the_end_of_a_clause_is_the_copula(self):
+        # "छै" is 6 in one text and "is" in another
         self.assertEqual(hi("देखै छै"), [])
+
+    def test_chhai_alone_is_six(self):
+        self.assertEqual(hi("छै"), [("छै", "6", C)])
+
+    def test_chhai_before_a_noun_is_six_with_a_low_confidence(self):
+        mentions = tag_numbers("छै लोग आए", "hi")
+        self.assertEqual([(m.text, m.value) for m in mentions], [("छै", "6")])
+        self.assertLess(mentions[0].confidence, 0.5)
 
 
 class TestDevanagariDigits(unittest.TestCase):
@@ -278,3 +286,211 @@ class TestArabSenseOfArab(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/302")
     def test_a_year_before_the_arab_league(self):
         self.assertEqual(hi("1970 अरब लीग शिखर सम्मेलन"), [("1970", "1970", C)])
+
+
+class TestOrdinalSpellings(unittest.TestCase):
+    """Guru §180 (आ): a cardinal from 5 up takes -वाँ; §343: the ordinal
+    inflects like पहला/पहले/पहली. The value is the cardinal of the stem."""
+
+    def test_chhathvan_is_the_sixth_in_all_three_forms(self):
+        # Guru §180: "छः =( छठवाँ ) छठा"
+        self.assertEqual(hi("छठवाँ"), [("छठवाँ", "6", O)])
+        self.assertEqual(hi("छठवें"), [("छठवें", "6", O)])
+        self.assertEqual(hi("छठवीं"), [("छठवीं", "6", O)])
+
+    def test_the_anusvara_spelling_of_the_ending(self):
+        # सात 7, आठ 8
+        self.assertEqual(hi("सातवां"), [("सातवां", "7", O)])
+        self.assertEqual(hi("आठवां"), [("आठवां", "8", O)])
+
+    def test_the_oblique_and_feminine_of_every_stem(self):
+        # नौ 9, पंद्रह 15, सौ 100
+        self.assertEqual(hi("नवें"), [("नवें", "9", O)])
+        self.assertEqual(hi("पंद्रहवें"), [("पंद्रहवें", "15", O)])
+        self.assertEqual(hi("पन्द्रहवीं"), [("पन्द्रहवीं", "15", O)])
+        self.assertEqual(hi("सौवें"), [("सौवें", "100", O)])
+
+    def test_variant_spellings_of_the_cardinal_stem(self):
+        # पन्दरह 15, सत्तरह 17, इकत्तीस 31
+        self.assertEqual(hi("पन्दरहवाँ"), [("पन्दरहवाँ", "15", O)])
+        self.assertEqual(hi("पन्दरहवें"), [("पन्दरहवें", "15", O)])
+        self.assertEqual(hi("पन्दरहवीं"), [("पन्दरहवीं", "15", O)])
+        self.assertEqual(hi("सत्तरहवाँ"), [("सत्तरहवाँ", "17", O)])
+        self.assertEqual(hi("सत्तरहवें"), [("सत्तरहवें", "17", O)])
+        self.assertEqual(hi("सत्तरहवीं"), [("सत्तरहवीं", "17", O)])
+        self.assertEqual(hi("इकत्तीसवाँ"), [("इकत्तीसवाँ", "31", O)])
+        self.assertEqual(hi("इकत्तीसवें"), [("इकत्तीसवें", "31", O)])
+        self.assertEqual(hi("इकत्तीसवीं"), [("इकत्तीसवीं", "31", O)])
+
+    def test_a_spelled_ordinal_in_a_sentence(self):
+        self.assertEqual(hi("महीने के छठवें दिन बैठक है"), [("छठवें", "6", O)])
+
+    def test_sifar_is_zero(self):
+        self.assertEqual(hi("सिफ़र"), [("सिफ़र", "0", C)])
+
+
+class TestDoAsAVerb(unittest.TestCase):
+    """Guru p. 364: देना joins a stem ("कर देना"); its imperative is दो."""
+
+    def test_do_after_a_stem_at_the_end_is_the_verb(self):
+        # 7 + 1/2; "कर दो" is "do it"
+        self.assertEqual(hi("रसोई के रजिस्टर में दूधवाले की हाज़िरी आज सुबह साढ़े सात बजे की दर्ज कर दो।"),
+                         [("साढ़े सात", "7.5", F)])
+        # 3 - 1/4
+        self.assertEqual(hi("चलो, आज दोपहर पौने चार बजे वाली टीम मीटिंग पक्की कर देते हैं, सबको अभी बता दो।"),
+                         [("पौने चार", "3.75", F)])
+
+    def test_do_after_a_stem_before_ki_is_the_verb(self):
+        # 8 + 1/4
+        self.assertEqual(hi("डायरी में दर्ज कर दो कि दादी ने आज सुबह सवा आठ बजे अपनी दवा ले ली थी।"),
+                         [("सवा आठ", "8.25", F)])
+        # 7 + 1/4
+        self.assertEqual(hi("बगीचे के रजिस्टर में लिख दो कि गुलाब के पौधों को आज सुबह सवा सात बजे पानी दिया गया था।"),
+                         [("सवा सात", "7.25", F)])
+
+    def test_do_before_a_noun_stays_two(self):
+        self.assertEqual(hi("दो लोग आए"), [("दो", "2", C)])
+        # the count before रुपये is 2; the last दो is the verb
+        self.assertEqual(hi("उसे दो रुपये दे दो"), [("दो", "2", C)])
+        self.assertEqual(hi("मैंने कर दो बार कहा"), [("दो", "2", C)])
+
+
+class TestPahleAsAnAdverb(unittest.TestCase):
+    """Guru §230: "यह काम जाने से पहले करना चाहिए" is the postposition."""
+
+    def test_pahle_after_se_is_before(self):
+        self.assertEqual(hi("धूप तेज़ होने से पहले पौधों को पानी मिल जाए"), [])
+
+    def test_pahle_after_a_span_of_time_is_ago(self):
+        self.assertEqual(hi("तीन दिन पहले"), [("तीन", "3", C)])
+        # chronologia test_ago_marker_is_not_the_ordinal_one
+        self.assertEqual(hi("क्रिसमस से दो दिन पहले"), [("दो", "2", C)])
+
+    def test_pahle_after_a_degree_word_is_earlier(self):
+        self.assertEqual(hi("माली थोड़ा पहले ही आ गया"), [])
+
+    def test_pahle_before_a_noun_stays_the_first(self):
+        self.assertEqual(hi("पहले दिन"), [("पहले", "1", O)])
+        self.assertEqual(hi("पहला दिन"), [("पहला", "1", O)])
+        self.assertEqual(hi("दवाई की पहली खुराक"), [("पहली", "1", O)])
+
+
+# chronologia test/nl_corpus_hi/test_hi_numtag_numbers.py (TigreGotico/chronologia#1618, 14f88150):
+# en.wiktionary.org, Category:Hindi ordinal numbers, each headword with the
+# -आ / -ए / -ई or -वाँ / -वें / -वीं forms of its {{hi-adecl}} table.
+DAY_ORDINALS = [
+    ("पहला", "1"),
+    ("पहली", "1"),
+    ("दूसरा", "2"),
+    ("दूसरी", "2"),
+    ("दूसरे", "2"),
+    ("तीसरा", "3"),
+    ("तीसरी", "3"),
+    ("तीसरे", "3"),
+    ("चौथा", "4"),
+    ("चौथी", "4"),
+    ("चौथे", "4"),
+    ("पाँचवाँ", "5"),
+    ("पाँचवीं", "5"),
+    ("पाँचवें", "5"),
+    ("छठवाँ", "6"),
+    ("छठवीं", "6"),
+    ("छठवें", "6"),
+    ("छठा", "6"),
+    ("छठी", "6"),
+    ("छठे", "6"),
+    ("सातवाँ", "7"),
+    ("सातवां", "7"),
+    ("सातवीं", "7"),
+    ("सातवें", "7"),
+    ("आठवाँ", "8"),
+    ("आठवां", "8"),
+    ("आठवीं", "8"),
+    ("आठवें", "8"),
+    ("नवाँ", "9"),
+    ("नवीं", "9"),
+    ("नवें", "9"),
+    ("नौवाँ", "9"),
+    ("नौवीं", "9"),
+    ("नौवें", "9"),
+    ("दसवाँ", "10"),
+    ("दसवीं", "10"),
+    ("दसवें", "10"),
+    ("ग्यारहवाँ", "11"),
+    ("ग्यारहवीं", "11"),
+    ("ग्यारहवें", "11"),
+    ("बारहवाँ", "12"),
+    ("बारहवीं", "12"),
+    ("बारहवें", "12"),
+    ("तेरहवाँ", "13"),
+    ("तेरहवीं", "13"),
+    ("तेरहवें", "13"),
+    ("चौदहवाँ", "14"),
+    ("चौदहवीं", "14"),
+    ("चौदहवें", "14"),
+    ("पंद्रहवाँ", "15"),
+    ("पंद्रहवीं", "15"),
+    ("पंद्रहवें", "15"),
+    ("पन्दरहवाँ", "15"),
+    ("पन्दरहवीं", "15"),
+    ("पन्दरहवें", "15"),
+    ("पन्द्रहवाँ", "15"),
+    ("पन्द्रहवीं", "15"),
+    ("पन्द्रहवें", "15"),
+    ("सोलहवाँ", "16"),
+    ("सोलहवीं", "16"),
+    ("सोलहवें", "16"),
+    ("सत्तरहवाँ", "17"),
+    ("सत्तरहवीं", "17"),
+    ("सत्तरहवें", "17"),
+    ("सत्रहवाँ", "17"),
+    ("सत्रहवीं", "17"),
+    ("सत्रहवें", "17"),
+    ("अठारहवाँ", "18"),
+    ("अठारहवीं", "18"),
+    ("अठारहवें", "18"),
+    ("उन्नीसवाँ", "19"),
+    ("उन्नीसवीं", "19"),
+    ("उन्नीसवें", "19"),
+    ("बीसवाँ", "20"),
+    ("बीसवीं", "20"),
+    ("बीसवें", "20"),
+    ("इक्कीसवाँ", "21"),
+    ("इक्कीसवीं", "21"),
+    ("इक्कीसवें", "21"),
+    ("बाईसवाँ", "22"),
+    ("बाईसवीं", "22"),
+    ("बाईसवें", "22"),
+    ("तेईसवाँ", "23"),
+    ("तेईसवीं", "23"),
+    ("तेईसवें", "23"),
+    ("चौबीसवाँ", "24"),
+    ("चौबीसवीं", "24"),
+    ("चौबीसवें", "24"),
+    ("पच्चीसवाँ", "25"),
+    ("पच्चीसवीं", "25"),
+    ("पच्चीसवें", "25"),
+    ("छब्बीसवाँ", "26"),
+    ("छब्बीसवीं", "26"),
+    ("छब्बीसवें", "26"),
+    ("सत्ताईसवाँ", "27"),
+    ("सत्ताईसवीं", "27"),
+    ("सत्ताईसवें", "27"),
+    ("अट्ठाईसवाँ", "28"),
+    ("अट्ठाईसवीं", "28"),
+    ("अट्ठाईसवें", "28"),
+    ("उनतीसवाँ", "29"),
+    ("उनतीसवीं", "29"),
+    ("उनतीसवें", "29"),
+    ("तीसवाँ", "30"),
+    ("तीसवीं", "30"),
+    ("तीसवें", "30"),
+    ("इकत्तीसवाँ", "31"),
+    ("इकत्तीसवीं", "31"),
+    ("इकत्तीसवें", "31"),
+]
+
+
+@pytest.mark.parametrize("word,value", DAY_ORDINALS)
+def test_an_ordinal_before_a_month_is_the_day(word, value):
+    assert hi(f"{word} मार्च") == [(word, value, O)]

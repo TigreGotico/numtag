@@ -1,6 +1,7 @@
 {
- "format_version": 7,
+ "format_version": 9,
  "settings": {
+  "cardinal_count_top": {"value": 5, "source": "structural, no external source: the largest scale word of bn.json is কোটি (10^7; CLDR common/rbnf/bn.xml, commit 951424004be6, Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml, \"10000000: << কোটি[ >>];\"), so a number from 10^12 up has a count of কোটি of one লাখ or more: \"দুই লাখ কোটি\" is 2 x 10^5 x 10^7"},
   "digit_grouping": {"value": "indian", "source": "CLDR common/main/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_main_bn_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\": one group of three digits, then groups of two; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450), Numeral column: \"১,০০,০০০\" for 100,000 and \"১,০০,০০,০০০\" for 10,000,000"},
   "fraction_agreement": {"value": false, "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): the part word keeps one form after one and after three, entry চৌথ: \"বি. ১ এক চতুর্থাংশ,\"; entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"."},
   "one_before_ordinal_scale_is_fraction": {
@@ -152,8 +153,8 @@
   }
  },
  "inflection": {
-  "bn.classifier": {"value": ["", "টা", "টো", "টে", "টি", "জন", "খানা", "খানি"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1 \"ta\", p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"tais added to numbers with count nouns: carta Sari four sarees, hajarta prosn6é a thousand questions, pécista narikel gach twenty-five coconut trees\"; \"ta has two allomorphs to and te which are used, mainly in West Bengal, for vowel harmony. duto two, tinte three, carte four\"; 5.2.5.2 \"ti\", p. 55; 5.2.5.3 \"jon\": \"jon comes into its own with numbers and quantifiers preceding nouns\"; 5.2.5.4 \"khana and khani\"; p. 54: \"ek-ta k316m a pen, ek-ti somdsya a word, ek-khana khata a note-book\". The Bengali spellings টা, টো, টে, টি, জন, খানা, খানি are the script forms of these transliterations."},
-  "bn.classifier.bound": {"value": ["টো", "টি", "জন"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"duto two\"; the stem দু of দুই takes a classifier only."}
+  "bn.classifier": {"value": ["", "টা", "টায়", "টার", "টো", "টোয়", "টোর", "টে", "টেয়", "টাতে", "টোতে", "টেতে", "টাকে", "টোকে", "টেকে", "টাই", "টোই", "টেই", "টাতেই", "টোতেই", "টেতেই", "টাকেই", "টোকেই", "টেকেই", "টি", "জন", "খানা", "খানি"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1 \"ta\", p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"tais added to numbers with count nouns: carta Sari four sarees, hajarta prosn6é a thousand questions, pécista narikel gach twenty-five coconut trees\"; \"ta has two allomorphs to and te which are used, mainly in West Bengal, for vowel harmony. duto two, tinte three, carte four\"; 5.2.5.2 \"ti\", p. 55; 5.2.5.3 \"jon\": \"jon comes into its own with numbers and quantifiers preceding nouns\"; 5.2.5.4 \"khana and khani\"; p. 54: \"ek-ta k316m a pen, ek-ti somdsya a word, ek-khana khata a note-book\". The Bengali spellings টা, টো, টে, টি, জন, খানা, খানি are the script forms of these transliterations. Case forms: Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"Once these derived nouns are formed they can take case endings like other nouns\"; 5.2.11.4 \"Locative\", p. 66: \"Nouns ending in a and occasionally nouns ending in 6 add -y or -te\" (locative টায়, টোয়); the genitive -r after a vowel, 5.3.6, p. 73, table: \"seta that tar, setar\" (টার, টোর); 5.6.4, p. 103, ex. 137: \"aj sokale noytay ... nine.cL.Loc at nine oclock this morning\"; p. 148: \"rat duitay ami jege gechi. I woke up at 2 oclock.\" টেয় (locative of the West Bengal allomorph টে) is SILVER: no cited page writes it; the chronologia Bengali clock corpus uses it (\"সাড়ে তিনটেয়\"). The locative -te (টাতে): p. 66, \"kélkata Kolkata kdlkatay or kdlkatate\"; the objective -ke (টাকে): 5.2.11.3, p. 65, \"The case ending for the objective is -ke\"; the emphatic -i after the classifier and its case: p. 156, ex. 112: \"oikhanatei ... that.cL.Loc.EMP\"."},
+  "bn.classifier.bound": {"value": ["টা", "টায়", "টার", "টো", "টোয়", "টোর", "টে", "টেয়", "টাতে", "টোতে", "টেতে", "টাকে", "টোকে", "টেকে", "টাই", "টোই", "টেই", "টাতেই", "টোতেই", "টেতেই", "টাকেই", "টোকেই", "টেকেই", "টি", "জন"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"duto two\"; the stem দু of দুই takes a classifier only.; the short stems ছ of ছয় and ন of নয় likewise: en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html) writes the compounds \"দুবার\", \"ছবার\", \"নবার\"; Samsad Bengali-English Dictionary (DSAL), p. 668, entry পৌনে: \"a quarter to ( পৌনে বারোটা )\". The stem takes every classifier form, never stands alone. ন' with an apostrophe for the dropped য় (\"পৌনে ন'টায়\") is SILVER: no cited page writes it; the chronologia Bengali clock corpus uses it."}
  },
  "entries": [
   {
@@ -201,7 +202,7 @@
    "word": "ছয়",
    "role": "unit",
    "value": "6",
-   "stems": {"ছয়": ["bn.classifier"]},
+   "stems": {"ছয়": ["bn.classifier"], "ছ": ["bn.classifier.bound"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 6, Cardinal: \"ছয় (choẏ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"6 choy\""
   },
   {
@@ -222,7 +223,7 @@
    "word": "নয়",
    "role": "unit",
    "value": "9",
-   "stems": {"নয়": ["bn.classifier"]},
+   "stems": {"নয়": ["bn.classifier"], "ন": ["bn.classifier.bound"], "ন'": ["bn.classifier.bound"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 9, Cardinal: \"নয় (noẏ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"9 nay\""
   },
   {
@@ -1868,6 +1869,92 @@
    "role": "denominator",
    "value": "10",
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 10, Fractional: \"দশমাংশ ( dośmaṅśo )\"."
+  },
+  {
+   "word": "দেড়",
+   "role": "unit_and_half",
+   "value": "1",
+   "stems": {"দেড়": ["bn.classifier"]},
+   "source": "Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\"; the hour classifier: 5.2.5.1 g., p. 54: \"ta is added to numbers for time references.\""
+  },
+  {
+   "word": "আড়াই",
+   "role": "unit_and_half",
+   "value": "2",
+   "stems": {"আড়াই": ["bn.classifier"]},
+   "source": "Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"two and a half arai\"; the hour classifier: 5.2.5.1 g., p. 54: \"ta is added to numbers for time references.\""
+  },
+  {
+   "word": "সাড়ে",
+   "role": "prefix_addend",
+   "value": "1/2",
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 1002, entry সাড়ে: \"including also a half. সাড়ে দশ ten and a half. সাড়ে দশটা half past ten.\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"sare plus one half\", \"sare pacta half past five\""
+  },
+  {
+   "word": "সওয়া",
+   "role": "prefix_addend",
+   "value": "1/4",
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 963, entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter. সওয়া তিনটে বাজে it is a quarter past three o'clock.\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"sdoya pron showa plus one quarter\""
+  },
+  {
+   "word": "সোয়া",
+   "role": "prefix_addend",
+   "value": "1/4",
+   "source": "Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"sdoya pron showa plus one quarter\", \"sooya dosta quarter past ten\": সোয়া is the spoken spelling of সওয়া."
+  },
+  {
+   "word": "পৌনে",
+   "role": "prefix_addend",
+   "value": "-1/4",
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 668, entry পৌনে: \"three quarters of, three-fourths ( পৌনে এক দিন ); a quarter to ( পৌনে বারোটা ).\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"poune minus one quarter\", \"poune satta quarter to seven\""
+  },
+  {
+   "word": "সওয়া",
+   "role": "value_word",
+   "value": "5/4",
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 963, entry সওয়া 2: \"one and one-fourth, one and a quarter. সওয়া ঘন্টা an hour and a quarter.\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"soya ghonta an hour and a quarter\""
+  },
+  {
+   "word": "সোয়া",
+   "role": "value_word",
+   "value": "5/4",
+   "source": "Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"soya ghonta an hour and a quarter\""
+  },
+  {
+   "word": "পয়লা",
+   "role": "ordinal",
+   "value": "1",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_poyla.html), p. 614, entry পয়লা: \"(of days of a month) first ( পয়লা আষাঢ় )\""
+  },
+  {
+   "word": "দোসরা",
+   "role": "ordinal",
+   "value": "2",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_dosra.html), p. 522, entry দোসরা: \"(of the days of a month) second\""
+  },
+  {
+   "word": "তেসরা",
+   "role": "ordinal",
+   "value": "3",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_tesra.html), p. 469, entry তেসরা: \"the third day of a month\""
+  },
+  {
+   "word": "পাঁচই",
+   "role": "ordinal",
+   "value": "5",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_panchoi.html), p. 632, entry পাঁচই: \"the fifth day of a month, the fifth\""
+  },
+  {
+   "word": "বিশে",
+   "role": "ordinal",
+   "value": "20",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_bishe.html), p. 772, entry বিশে: \"the twentieth day of a month, the twentieth\""
+  },
+  {
+   "word": "একুশে",
+   "role": "ordinal",
+   "value": "21",
+   "source": "Samsad Bengali-English Dictionary (DSAL) (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_ekush.html), p. 183, entry একুশে: \"the twenty-first day of a month\""
   }
  ],
   "writer": {
