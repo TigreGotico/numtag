@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.2a1](https://github.com/TigreGotico/numtag/tree/0.53.2a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a4...0.53.2a1)
+
+**Merged pull requests:**
+
+- fix: zh ordinal gold zero sign, abbreviated last place, natural Han carriers [\#493](https://github.com/TigreGotico/numtag/pull/493) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.1a4](https://github.com/TigreGotico/numtag/tree/0.53.1a4) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a3...0.53.1a4)
