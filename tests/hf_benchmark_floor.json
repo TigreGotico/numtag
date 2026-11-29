@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "0dae612ec1f0f33ce055a3560d9ac33018c80e7d",
+ "revision": "bd84c20a49ec05dd5ac1b609e383017254743422",
  "langs": [
   "bn",
   "da",
@@ -154,7 +154,7 @@
   "speak pt-PT fraction variant": 0.925,
   "speak pt-PT ordinal variant": 0.937,
   "speak zh cardinal canonical": 1.0,
-  "speak zh cardinal variant": 0.0,
-  "speak zh ordinal canonical": 0.937
+  "speak zh cardinal variant": 1.0,
+  "speak zh ordinal canonical": 1.0
  }
 }
