@@ -63,6 +63,8 @@ class TestIndianScale(unittest.TestCase):
         text = ("नौ लाख तीस हज़ार पाँच सौ पाँच खरब सैंतीस अरब छियानबे करोड़ ग्यारह लाख "
                 "चौवन हज़ार दो सौ उनासी")
         self.assertEqual(hi(text), [(text, "93050537961154279", C)])
+        # 2 x 10^5 x 10^7 = 2 x 10^12
+        self.assertEqual(hi("दो लाख करोड़"), [("दो लाख करोड़", "2000000000000", C)])
 
     def test_crore_is_ten_to_the_seventh(self):
         # 2 x 10^7 + 1 x 10^5

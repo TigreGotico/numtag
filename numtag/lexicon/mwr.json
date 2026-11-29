@@ -183,7 +183,7 @@
   }
  },
  "inflection": {
-  "mwr.ord.v": {"value": ["वौ", "वौं", "वों", "वो", "वीं", "वा"], "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, lines 26921-26923): \"सताईसमोौं, सताईसवौं-वि-->जो क्रम में छाईस के बाद श्राता हो ! रू भे --सत्ताईतमौ, सत्ताईसवौ\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, lines 91170-91172): \"तेईसमों, तेईसवॉ-वि०--२३ वा, तेवीसवाँ । (स्थरी० तेईसमी तेईसवी ) रूण्मे०--तेइसमौं, तेइसवौं, तेवीसमउ\"; line 87489: \"तिरेपनमोँ, तिरेपनवौं-वि०--५ ३ वा\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 10431): \"दसवौं-- देखो 'दद्यमों' (रू,भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, lines 2441 and 2452): \"वि०स्त्री ०--जिसका स्थान क्रमशः चार के बाद पड़े, पाँचवीं\", \"रू०मे०--पांचमि, पांचमी, पांचवीं\": -वौ, -वौं masculine, -वीं feminine; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"पैलो, दूजो, दसवो, हजारबो\"; line 6908: \"पाचवो, सातवो, दसवों\". SILVER: -वा, which Lalas prints only in the Hindi glosses (\"२३ वा\", \"चौबीसवा वर्ष\"); every stem past the printed ones, by the pattern of the examples; 1, 2, 3, 4 and 6 have their own ordinals (Bahal §5.2.3: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\") and get no stem. The verb infinitives in -वौ and -वो share forms with the ordinals of 5 and 13, which read as homographs: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, line 24010): \"पांचणो, पांचवौ-दिखो 'पाणों, पावौ' (रू.भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\"", "ordinal": true}
+  "mwr.ord.v": {"value": ["वौ", "वौं", "वों", "वो", "वीं", "वा"], "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, lines 26921-26923): \"सताईसमोौं, सताईसवौं-वि-->जो क्रम में छाईस के बाद श्राता हो ! रू भे --सत्ताईतमौ, सत्ताईसवौ\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, lines 91170-91172): \"तेईसमों, तेईसवॉ-वि०--२३ वा, तेवीसवाँ । (स्थरी० तेईसमी तेईसवी ) रूण्मे०--तेइसमौं, तेइसवौं, तेवीसमउ\"; line 87489: \"तिरेपनमोँ, तिरेपनवौं-वि०--५ ३ वा\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 10431): \"दसवौं-- देखो 'दद्यमों' (रू,भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, lines 2441 and 2452): \"वि०स्त्री ०--जिसका स्थान क्रमशः चार के बाद पड़े, पाँचवीं\", \"रू०मे०--पांचमि, पांचमी, पांचवीं\": -वौ, -वौं masculine, -वीं feminine; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"पैलो, दूजो, दसवो, हजारबो\"; book p. 138, read from the page scan (swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): \"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, which only the OCR of Lalas, Saṅkṣipt prints (lalas_sanshipt_vol1_djvu.txt, line 92163: \"दसवों-देखो दसमौ'\"); -वा, which Lalas prints only in the Hindi glosses (\"२३ वा\", \"चौबीसवा वर्ष\"); every stem past the printed ones, by the pattern of the examples; 1, 2, 3, 4 and 6 have their own ordinals (Bahal §5.2.3: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\") and get no stem. The verb infinitives in -वौ and -वो share forms with the ordinals of 5 and 13, which read as homographs: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, line 24010): \"पांचणो, पांचवौ-दिखो 'पाणों, पावौ' (रू.भे.)\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\". The 91-99 in -वै put -वौ in place of -वै: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt, OCR text, line 17923): \"इठाण्मो (वीं )-देखो 'अठाणवौ'\". Some forms are no ordinal and are left out: SILVER, the infinitive of वारणौ (to sacrifice, to ward off), as no saved page scan settles वारवौ against वारबौ: the OCR of Lalas pt4-2 prints \"वारणो, वारबौ\" (lines 20376 and 20424), and the OCR of the Saṅkṣipt prints the -वौ ending, Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt, OCR text, line 11890): \"भवारणो (व्ौ)-देखो 'वारणौ' (वो )\"; Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 73978): \"नीवारथो, नोवारबौ--देखो 'निवारणौ, निवारवौ!\"; and the idiom वीसवा-बीस (certainly), Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, line 75094): \"विगडी वीसवा-बीस\"", "ordinal": true}
  },
  "entries": [
   {
@@ -303,6 +303,13 @@
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"11. इगियारै~इग्यारै\""
   },
   {
+   "word": "इग्यारा",
+   "role": "unit",
+   "value": "11",
+   "stems": {"इग्यार": ["mwr.ord.v"]},
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 62427): \"इग्यारा गुणां तिनांणव सनुस्थ मारथां पछे विस्टाक्को करसू।\"; the same quote in lalas_rajasthani_sabad_kos_pt4-2_djvu.txt, line 50820: \"इग्यारा ग्रुणा निनाणत्र मनुस्य मारा पद्धे\""
+  },
+  {
    "word": "बारै",
    "role": "unit",
    "value": "12",
@@ -318,6 +325,7 @@
    "role": "unit",
    "value": "12",
    "stems": {"वार": ["mwr.ord.v"]},
+   "excluded_forms": ["वारवो", "वारवौ"],
    "context": [
     {"prev": ["रै", "सूं"], "then": "word", "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p136_postpositions.png), book p. 136, the list of compound postpositions: \"रै बारै 'के बाहर'\", \"सूं बारै 'से बाहर'\": after रै or सूं, बारै is the postposition 'outside'."},
     {"next": ["@out_verb"], "then": "word", "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, line 123011, from Nainsi): \"ग्रासियों हुय बारै नीसरियौ\" (he became a rebel and went out): बारै (outside) before a singular verb of going out."}
@@ -407,6 +415,7 @@
    "role": "unit",
    "value": "20",
    "stems": {"वीस": ["mwr.ord.v"]},
+   "excluded_forms": ["वीसवा"],
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"20. वीस\""
   },
   {
@@ -816,6 +825,13 @@
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"69. गुणन्तर~गुणसित्तर\""
   },
   {
+   "word": "गुणंतर",
+   "role": "unit",
+   "value": "69",
+   "stems": {"गुणंतर": ["mwr.ord.v"]},
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, lines 117187-117188): \"गुणंतर-वि० [सं० ऊनसप्तति, प्रा० एगूणासत्तरि, श्रप० उसांत्तरि] साठ श्रौर नो की संख्या के योग के बराबर ।\""
+  },
+  {
    "word": "गुणसित्तर",
    "role": "unit",
    "value": "69",
@@ -1141,14 +1157,14 @@
    "word": "छियाणवै",
    "role": "unit",
    "value": "96",
-   "stems": {"छियाणवै": ["mwr.ord.v"]},
+   "stems": {"छियाण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of छिन्नू (96); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"छिन्नू\" for 96"
   },
   {
    "word": "अठाणवै",
    "role": "unit",
    "value": "98",
-   "stems": {"अठाणवै": ["mwr.ord.v"]},
+   "stems": {"अठाण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of अंठाणू (98); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"अंठाणू\" for 98"
   },
   {
@@ -1327,7 +1343,7 @@
    "word": "इक्याणवै",
    "role": "unit",
    "value": "91",
-   "stems": {"इक्याणवै": ["mwr.ord.v"]},
+   "stems": {"इक्याण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of इकरांणू (91); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"इकरांणू\" for 91"
   },
   {
@@ -1355,7 +1371,7 @@
    "word": "बाणवै",
    "role": "unit",
    "value": "92",
-   "stems": {"बाणवै": ["mwr.ord.v"]},
+   "stems": {"बाण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of बराणू (92); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"बराणू\" for 92"
   },
   {
@@ -1377,7 +1393,7 @@
    "word": "निन्याणवै",
    "role": "unit",
    "value": "99",
-   "stems": {"निन्याणवै": ["mwr.ord.v"]},
+   "stems": {"निन्याण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of निनाणू (99); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"निनाणू\" for 99"
   },
   {
@@ -1447,7 +1463,7 @@
    "word": "तिराणवै",
    "role": "unit",
    "value": "93",
-   "stems": {"तिराणवै": ["mwr.ord.v"]},
+   "stems": {"तिराण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तेराणू (93); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तेराणू\" for 93"
   },
   {
@@ -1538,7 +1554,7 @@
    "word": "सत्ताणवै",
    "role": "unit",
    "value": "97",
-   "stems": {"सत्ताणवै": ["mwr.ord.v"]},
+   "stems": {"सत्ताण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of संतांणू (97); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"संतांणू\" for 97"
   },
   {
@@ -1594,14 +1610,14 @@
    "word": "चौराणवै",
    "role": "unit",
    "value": "94",
-   "stems": {"चौराणवै": ["mwr.ord.v"]},
+   "stems": {"चौराण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of चौराणू (94); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"चौराणू\" for 94"
   },
   {
    "word": "सत्याणवै",
    "role": "unit",
    "value": "97",
-   "stems": {"सत्याणवै": ["mwr.ord.v"]},
+   "stems": {"सत्याण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of संतांणू (97); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"संतांणू\" for 97"
   },
   {
@@ -1622,7 +1638,7 @@
    "word": "पिच्याणवै",
    "role": "unit",
    "value": "95",
-   "stems": {"पिच्याणवै": ["mwr.ord.v"]},
+   "stems": {"पिच्याण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
@@ -1652,6 +1668,20 @@
    "value": "43",
    "stems": {"तैंताळीस": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of तंयालीस (43); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"तंयालीस\" for 43"
+  },
+  {
+   "word": "तेंतालीस",
+   "role": "unit",
+   "value": "43",
+   "stems": {"तेंतालीस": ["mwr.ord.v"]},
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt, OCR text, lines 79287-79288): \"तयाबीस-वि०_ [स० त्रिंचत्वारिशत्‌] चालीस व तीन, तेंतालीस । -प० चालीस व तीन की संख्या, ४३ ।\". The form stands in the gloss of the entry"
+  },
+  {
+   "word": "तेंताळीस",
+   "role": "unit",
+   "value": "43",
+   "stems": {"तेंताळीस": ["mwr.ord.v"]},
+   "source": "SILVER: the ळ spelling of तेंतालीस (43), as तैंताळीस stands beside तैंतालीस; no saved text prints this form. Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt, OCR text, line 79288): \"तेंतालीस । -प० चालीस व तीन की संख्या, ४३ ।\""
   },
   {
    "word": "नवासी",
@@ -1734,7 +1764,7 @@
    "word": "पिचाणवै",
    "role": "unit",
    "value": "95",
-   "stems": {"पिचाणवै": ["mwr.ord.v"]},
+   "stems": {"पिचाण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
@@ -1866,6 +1896,10 @@
    "word": "अरब",
    "role": "scale_numeral",
    "value": 9,
+   "context": [
+    {"next": ["देस", "देश", "सागर"], "then": "word", "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_khand1_p121_arab.png), read from the page scan, book p. 121: \"अरव-सं०पु० [सं० अर्वुद] १ सौ करोड़ की संख्या ... [अ०] २ ऐशिया महाद्वीप के दक्षिण पश्चिमी भाग में स्थित एक रेगिस्तानी प्रदेश. ३ इस देश का मनुष्य. ४ इस देश का घोड़ा. ५ घोड़ा\"; lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, line 41974: \"अरविस्तांन-सं ०पु० [फा० अरविस्तान ] अरब देद्य\": before a word for land or sea, अरब is Arabia."},
+    {"next": ["रो", "रा", "री", "रै"], "then": "word", "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_khand1_p121_arab.png), read from the page scan, book p. 121: \"अरव-सं०पु० [सं० अर्वुद] १ सौ करोड़ की संख्या ... [अ०] २ ऐशिया महाद्वीप के दक्षिण पश्चिमी भाग में स्थित एक रेगिस्तानी प्रदेश. ३ इस देश का मनुष्य. ४ इस देश का घोड़ा. ५ घोड़ा\"; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp53_zoom_s138_ra.png), §138, read from the page scan: \"छठी विभक्ति विशेषण-आळी दाई काममे आवै ... नरजाति अेकवचन — रो । अनेकवचन — रा ।\": a lone अरब before the genitive is the noun of senses 2 to 5 (Arabia, an Arab, a horse); a count before it makes it 10^9. The cue also takes a bare 10^9 before the genitive as a word: \"अरब रो खजानो\" (a treasure of a hundred crore, or the treasure of Arabia) gives no mention. A count before अरब keeps the number."}
+   ],
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_khand1_p121_arab.png), read from the page scan, book p. 121: \"अरव–सं०पु० [सं० अर्बुद] १ सौ करोड़ की संख्या ।\" (the print writes ब as व); a hundred crore is 10^9"
   },
   {
@@ -1892,7 +1926,7 @@
    "word": "पचाणवै",
    "role": "unit",
    "value": "95",
-   "stems": {"पचाणवै": ["mwr.ord.v"]},
+   "stems": {"पचाण": ["mwr.ord.v"]},
    "source": "SILVER: a spoken or spelling variant of पंचाणू (95); no saved text prints this form. Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57, prints \"पंचाणू\" for 95"
   },
   {
@@ -2032,6 +2066,7 @@
    "word": "बारह",
    "role": "unit",
    "value": "12",
+   "stems": {"बारह": ["mwr.ord.v"]},
    "source": "SILVER: the Hindi spelling of बारै (12), as hi.json; no saved Marwari text prints it."
   },
   {
@@ -2135,6 +2170,24 @@
    "role": "ordinal",
    "value": "4",
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\"; \"छ से ऊपर के क्रमसूचकों की रचना गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"सात सातमौ\", \"नव नमौ\", \"दस दसमौ\", \"इगियारै इगियारमौ\", \"बारै बारमौ\", \"तेरै तेरमौ\""
+  },
+  {
+   "word": "चौथो",
+   "role": "ordinal",
+   "value": "4",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, lines 71221-71222, a folk song): \"तीजी मास उतरियो ए जच्चा नींबूड़े मन जाय। चौथो मास उतरियो ए जच्चा लाइूड़े मन जाय\""
+  },
+  {
+   "word": "तीजो",
+   "role": "ordinal",
+   "value": "3",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, line 75755): \"तीजो ठाणा अ्रग सुपतिट्ठु, सूत्र सडत्नीससै सतसट्ठि । चौथी\""
+  },
+  {
+   "word": "छठो",
+   "role": "ordinal",
+   "value": "6",
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, line 57255): \"विरति पचम परमाणो । छठो प्रमत्त पिछारु ।\""
   },
   {
    "word": "पांचमौ",
@@ -2960,7 +3013,7 @@
         {"value": "8", "text": "आठ;"},
         {"value": "9", "text": "नौ;"},
         {"value": "10", "text": "दस;"},
-        {"value": "11", "text": "इगियारै;"},
+        {"value": "11", "text": "इग्यारा;"},
         {"value": "12", "text": "बारह;"},
         {"value": "13", "text": "तेरह;"},
         {"value": "14", "text": "चऊदे;"},
@@ -2992,7 +3045,7 @@
         {"value": "40", "text": "चाळीस;"},
         {"value": "41", "text": "इकतालीस;"},
         {"value": "42", "text": "बंयालीस;"},
-        {"value": "43", "text": "तैंतालीस;"},
+        {"value": "43", "text": "तेंतालीस;"},
         {"value": "44", "text": "चम्मालीस;"},
         {"value": "45", "text": "पैतालीस;"},
         {"value": "46", "text": "छियालीस;"},
@@ -3018,7 +3071,7 @@
         {"value": "66", "text": "छासठ;"},
         {"value": "67", "text": "सड़सठ;"},
         {"value": "68", "text": "अड़सठ;"},
-        {"value": "69", "text": "उनहत्तर;"},
+        {"value": "69", "text": "गुणंतर;"},
         {"value": "70", "text": "सित्तर;"},
         {"value": "71", "text": "इकोतर;"},
         {"value": "72", "text": "बहत्तर;"},
@@ -3176,7 +3229,7 @@
         {"value": "3", "text": "तीजौ;"},
         {"value": "4", "text": "चौथौ;"},
         {"value": "5", "text": "पांचमौ;"},
-        {"value": "6", "text": "छठौ;"},
+        {"value": "6", "text": "छठो;"},
         {"value": "7", "text": "सातमौ;"},
         {"value": "8", "text": "आठमौ;"},
         {"value": "9", "text": "नमौ;"},
@@ -3294,7 +3347,7 @@
         {"value": "3", "text": "तीजौ;"},
         {"value": "4", "text": "चौथौ;"},
         {"value": "5", "text": "पाचवौ;"},
-        {"value": "6", "text": "छठौ;"},
+        {"value": "6", "text": "छठो;"},
         {"value": "7", "text": "सातवौ;"},
         {"value": "8", "text": "आठवौ;"},
         {"value": "9", "text": "नौवौ;"},
@@ -3523,14 +3576,14 @@
         {"value": "0", "text": "बो;"},
         {"value": "1", "text": " =%ordinal-f=;"}
       ]},
-      "ordinal-vo": {"source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon: Swami §100 \"दसवो\", line 6908 \"पाचवो, सातवो, दसवों\"; -वो on Bahal's stems, -वों on the stems of the rule set cardinal-hindi (scripts/ordinal_stems_mwr.py); 1 to 4 and 6 keep their own ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों", "rules": [
+      "ordinal-vo": {"source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon. -वो on Bahal's stems: Swami §100 \"दसवो\", and the page scan of book p. 138 (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): \"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, on the stems of the rule set cardinal-hindi. The OCR of that Swami line gives \"दसवों\", but the page prints दसवो; only the OCR of Lalas, Saṅkṣipt (lalas_sanshipt_vol1_djvu.txt, line 92163) prints \"दसवों-देखो दसमौ'\". The own ordinals of 1 to 4 and 6 are the ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों", "rules": [
         {"value": "-x", "text": "ऋण →→;"},
-        {"value": "1", "text": "पैलौ;", "source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon: Swami §100 \"दसवो\", line 6908 \"पाचवो, सातवो, दसवों\"; -वो on Bahal's stems, -वों on the stems of the rule set cardinal-hindi (scripts/ordinal_stems_mwr.py); 1 to 4 and 6 keep their own ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों"},
+        {"value": "1", "text": "पैलौ;", "source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon. -वो on Bahal's stems: Swami §100 \"दसवो\", and the page scan of book p. 138 (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): \"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, on the stems of the rule set cardinal-hindi. The OCR of that Swami line gives \"दसवों\", but the page prints दसवो; only the OCR of Lalas, Saṅkṣipt (lalas_sanshipt_vol1_djvu.txt, line 92163) prints \"दसवों-देखो दसमौ'\". The own ordinals of 1 to 4 and 6 are the ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों"},
         {"value": "2", "text": "दूजौ;"},
         {"value": "3", "text": "तीजौ;"},
         {"value": "4", "text": "चौथौ;"},
         {"value": "5", "text": "पाचवो;"},
-        {"value": "6", "text": "छठौ;"},
+        {"value": "6", "text": "छठो;"},
         {"value": "7", "text": "सातवो;"},
         {"value": "8", "text": "आठवो;"},
         {"value": "9", "text": "नौवो;"},
@@ -3641,20 +3694,20 @@
         {"value": "0", "text": "बो;"},
         {"value": "1", "text": " =%ordinal-vo=;"}
       ]},
-      "ordinal-von": {"source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon: Swami §100 \"दसवो\", line 6908 \"पाचवो, सातवो, दसवों\"; -वो on Bahal's stems, -वों on the stems of the rule set cardinal-hindi (scripts/ordinal_stems_mwr.py); 1 to 4 and 6 keep their own ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों", "rules": [
+      "ordinal-von": {"source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon. -वो on Bahal's stems: Swami §100 \"दसवो\", and the page scan of book p. 138 (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): \"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, on the stems of the rule set cardinal-hindi. The OCR of that Swami line gives \"दसवों\", but the page prints दसवो; only the OCR of Lalas, Saṅkṣipt (lalas_sanshipt_vol1_djvu.txt, line 92163) prints \"दसवों-देखो दसमौ'\". The own ordinals of 1 to 4 and 6 are the ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों", "rules": [
         {"value": "-x", "text": "ऋण →→;"},
-        {"value": "1", "text": "पैलौ;", "source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon: Swami §100 \"दसवो\", line 6908 \"पाचवो, सातवो, दसवों\"; -वो on Bahal's stems, -वों on the stems of the rule set cardinal-hindi (scripts/ordinal_stems_mwr.py); 1 to 4 and 6 keep their own ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों"},
+        {"value": "1", "text": "पैलौ;", "source": "the -वो and -वों ordinals of the class mwr.ord.v of the lexicon. -वो on Bahal's stems: Swami §100 \"दसवो\", and the page scan of book p. 138 (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): \"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, on the stems of the rule set cardinal-hindi. The OCR of that Swami line gives \"दसवों\", but the page prints दसवो; only the OCR of Lalas, Saṅkṣipt (lalas_sanshipt_vol1_djvu.txt, line 92163) prints \"दसवों-देखो दसमौ'\". The own ordinals of 1 to 4 and 6 are the ordinal entries. SILVER: the round hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों"},
         {"value": "2", "text": "दूजौ;"},
         {"value": "3", "text": "तीजौ;"},
         {"value": "4", "text": "चौथौ;"},
         {"value": "5", "text": "पांचवों;"},
-        {"value": "6", "text": "छठौ;"},
+        {"value": "6", "text": "छठो;"},
         {"value": "7", "text": "सातवों;"},
         {"value": "8", "text": "आठवों;"},
         {"value": "9", "text": "नौवों;"},
         {"value": "10", "text": "दसवों;"},
         {"value": "11", "text": "इगियारवों;"},
-        {"value": "12", "text": "बारवों;"},
+        {"value": "12", "text": "बारहवों;"},
         {"value": "13", "text": "तेरहवों;"},
         {"value": "14", "text": "चऊदवों;"},
         {"value": "15", "text": "पंद्रहवों;"},

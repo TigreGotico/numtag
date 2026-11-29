@@ -524,7 +524,7 @@ class TestRoundTrip(unittest.TestCase):
         for lang in WRITERS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
-                if number == 0 or lang == "mwr" and number >= 10 ** 12:  # mwr: issue 375
+                if number == 0:
                     continue
                 words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]

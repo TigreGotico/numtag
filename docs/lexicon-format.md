@@ -279,11 +279,11 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `cased` | boolean | `false` | Version 3. On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
 
-A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count` and `counted`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
+A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted` and `context`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
 
 ### Context cues
 
-The key `context` holds an ordered list of cues. A cue looks at the word right before a lone word and the word right after it, in the same run of words. Punctuation ends the run. The tagger uses the first cue that matches. A cue has no effect on a word inside a longer number: "vigésimo segundo" stays 22.
+The key `context` holds an ordered list of cues. A cue looks at the word right before a lone word and the word right after it, in the same run of words. Punctuation ends the run. The tagger uses the first cue that matches. A cue has no effect on a word inside a longer number: "vigésimo segundo" stays 22. A scale word takes cues too: mwr "अरब" is 10^9, and before "देस" it is the name Arabia.
 
 | Key | Value | Meaning |
 |---|---|---|

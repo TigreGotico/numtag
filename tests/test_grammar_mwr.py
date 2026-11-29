@@ -7,12 +7,13 @@ from helpers import read, sure
 C = "cardinal"
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#417: अरब (Arabia) reads as 10^9; a bare अरब is also a count (Lalas Khaṇḍ 1 p. 121, 'पह अरब समपी'), so the fix needs a context cue on a scale role")
 @pytest.mark.parametrize("text, expected", [
     # अरब (Arabia) before a place or people word is a word
     ("म्हैं अरब देस गयो हो।", []),
     ("अरब रा घोड़ा घणा चोखा व्है।", []),
     ("अरब सागर घणौ मोटौ है।", []),
+    # a bare अरब before a count noun is 10^9 (Lalas Khaṇḍ 1 p. 121, "पह अरब समपी")
+    ("अरब रुपिया", [("अरब", "1000000000", C)]),
 ])
 def test_mwr_arab_arabia_is_a_word(text, expected):
     assert read(text, "mwr") == expected
@@ -148,6 +149,62 @@ def test_mwr_first_and_second_part_of_a_work(text, expected):
 ])
 def test_mwr_so_is_a_homograph_alone(text, expected):
     assert sure(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # the -ो spelling of the own ordinals: 4, 3, 6
+    ("चौथो मास उतरियो।", [("चौथो", "4", O)]),
+    ("तीजो ठाणो", [("तीजो", "3", O)]),
+    ("छठो दिन", [("छठो", "6", O)]),
+    # a 91-99 in -वै puts the suffix in place of -वै: अठाणवै 98, छियाणवै 96
+    ("अठाणवों", [("अठाणवों", "98", O)]),
+    ("अठाणवौ बरस", [("अठाणवौ", "98", O)]),
+    ("छियाणवीं बरसी", [("छियाणवीं", "96", O)]),
+    # 11 × 100 + 98
+    ("इग्यारा सौ अठाणवों", [("इग्यारा सौ अठाणवों", "1198", O)]),
+    ("इग्यारा गायां", [("इग्यारा", "11", C)]),
+    # the cardinals तेंताळीस 43 and गुणंतर 69, and their ordinals
+    ("तेंताळीसवों", [("तेंताळीसवों", "43", O)]),
+    ("तेंतालीस रुपिया", [("तेंतालीस", "43", C)]),
+    ("गुणंतरवों", [("गुणंतरवों", "69", O)]),
+    ("गुणंतर गायां", [("गुणंतर", "69", C)]),
+])
+def test_mwr_ordinal_gaps(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # वारवौ, वारवो: the infinitive of वारणौ (to sacrifice), no ordinal of 12
+    ("म्हैं थां पर वारवौ हूं", []),
+    ("म्हैं थां पर वारवो हूं", []),
+    # the idiom वीसवा-बीस (certainly) is no number
+    ("विगडी वीसवा-बीस", []),
+    # the ordinal of 12 and of 20 stays: बारवौ, वारवीं, वीसवौ
+    ("बारवौ बरस", [("बारवौ", "12", O)]),
+    ("वारवीं कक्षा", [("वारवीं", "12", O)]),
+    ("वीसवौ बरस", [("वीसवौ", "20", O)]),
+])
+def test_mwr_verb_and_idiom_homographs_of_ordinals(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # पांचवौ and तेरवो are also verb infinitives: alone they keep the homograph confidence 0.4
+    ("वो पांचवौ गयो", [("पांचवौ", "5", 0.4)]),
+    ("म्हैं तेरवो सीखूं", [("तेरवो", "13", 0.4)]),
+])
+def test_mwr_verb_infinitives_are_homographs(text, expected):
+    assert sure(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # a lakh count before किरोड़: 2 × 10^5 × 10^7, 5 × 10^5 × 10^7, (5 × 10^5 + 50 × 10^3) × 10^7
+    ("दो लाख किरोड़ रुपिया", [("दो लाख किरोड़", "2000000000000", C)]),
+    ("पांच लाख किरोड़", [("पांच लाख किरोड़", "5000000000000", C)]),
+    ("पांच लाख पचास हजार किरोड़", [("पांच लाख पचास हजार किरोड़", "5500000000000", C)]),
+])
+def test_mwr_a_lakh_count_before_kirod(text, expected):
+    assert read(text, "mwr") == expected
 
 
 @pytest.mark.parametrize("text, expected", [
