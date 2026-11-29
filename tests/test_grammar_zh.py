@@ -267,3 +267,42 @@ def test_language_tags():
     # decimal); no source says the numerals are the same, so yue reads no lexicon
     with pytest.raises(UnsupportedLanguageError):
         read("三", "yue")
+
+
+# test_weekday_cjk.py, test_weekday (READS), test_weekday_trap_reads_nothing
+# (TRAPS) and test_mashang_is_no_last_week_marker: the Han digit of a weekday
+# name 星期X or 礼拜X names a day, not a count, so no number reads.
+WEEKDAY_NO_NUMBER = [
+    "我们公司的新咖啡机星期三终于要装好了。", "星期天见", "星期日见", "星期二开会", "星期一开会", "下周日开会",
+    "本周日开会", "这个星期三我们部门要搬到新办公楼去。", "这个星期天晚上我们去看电影。", "下星期三开会",
+    "上星期三他来了", "本星期三开会", "周先生来了", "周总理", "这星期四我们去爬山", "晚上周", "上周星期一他来了",
+    "下周星期三开会", "本周星期五开会", "马上星期一了"]
+
+
+@pytest.mark.parametrize("text", WEEKDAY_NO_NUMBER)
+def test_weekday_word_holds_no_number(text):
+    assert zh(text) == []
+
+
+# test_weekday_cjk.py, READS, TRAPS and test_mashang_is_no_last_week_marker:
+# 周一 to 周六 are the CLDR zh abbreviated weekday names, but numtag reads
+# their digit as a count (issue #490).
+WEEKDAY_ABBREVIATED = [
+    "我们小区周三要停水，记得提前多接几桶水备着。", "图书馆下周一终于要重新开放了。", "下周三开会", "本周三开会",
+    "本周一开会了", "上周五他来了", "上周一他来了", "这周四我们部门要去郊外爬山。", "这个周三开会", "马上周一了"]
+
+
+@pytest.mark.xfail(strict=True, reason="issue #490: 周X reads its digit as a count")
+@pytest.mark.parametrize("text", WEEKDAY_ABBREVIATED)
+def test_abbreviated_weekday_holds_no_number(text):
+    assert zh(text) == []
+
+
+# Issue #490: a count before 次 after a week word reads; 3 times a week.
+def test_count_after_zhou_reads():
+    assert zh("每周三次") == [("三", "3", C)]
+
+
+@pytest.mark.xfail(strict=True, reason="issue #490: 星期三 in unspaced_word hides the count in 每星期三次")
+def test_count_after_xingqi_reads():
+    assert zh("每星期三次") == [("三", "3", C)]
