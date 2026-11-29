@@ -56,6 +56,7 @@ Read the pages in this order.
 | [languages/baltic.md](languages/baltic.md) | Lithuanian |
 | [languages/bn.md](languages/bn.md) | Bengali |
 | [languages/hi.md](languages/hi.md) | Hindi |
+| [languages/ne.md](languages/ne.md) | Nepali |
 | [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/fr-it-ro-eu-id.md](languages/fr-it-ro-eu-id.md) | French, Italian, Romanian, Basque, Indonesian and Malay |
 | [languages/ibero.md](languages/ibero.md) | Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirandese |
