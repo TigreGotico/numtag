@@ -74,6 +74,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
 | `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). | ru: `true` |
 | `decimal_mark` | string | required | The mark before the decimals of a digit string. | pt-PT: `","` |
+| `digit_grouping` | string | `"thousands"` | Version 9. `"thousands"`: after the first group, every group holds three digits ("100,000"). `"indian"`: a digit string may also hold one group of three digits at the end and groups of two before it ("1,00,000", "12,34,56,789"). A digit string with another grouping ("1,0,00") is no number. | hi: `"indian"` |
 | `dot_ordinal` | boolean | `false` | A period right after a digit string makes it an ordinal when a lower-case word or a digit follows ("a 2. emelet"). | fi: `true` |
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
@@ -83,7 +84,6 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `glued_denominator_alone` | boolean | `false` | With `glued_denominators`: the glued part word with no number before it is one part of the product ("háromszázad" is 1/300). `false` where it names no number. | de: `true` |
 | `glued_denominator_alone_ambiguous` | boolean | `false` | With `glued_denominator_alone`: the lone reading has a second meaning, the count of parts, and has the confidence of a homograph. | de: `true` |
 | `glued_denominators` | boolean | `false` | A count glued to the part word of a hundred or more multiplies it, as it multiplies the scale word ("kétszázad" is 1/200, as "kétszáz" is 200). | de: `true` |
-| `digit_grouping` | string | `"thousands"` | Version 9. `"thousands"`: after the first group, every group holds three digits ("100,000"). `"indian"`: a digit string may also hold one group of three digits at the end and groups of two before it ("1,00,000", "12,34,56,789"). A digit string with another grouping ("1,0,00") is no number. | hi: `"indian"` |
 | `group_mark_forms` | string | `""` | Version 3. Other characters that group digits as `group_mark` does, and read as it ("1’234" is "1'234"). Whatever the mark, a form joins digits only before a group of exactly three. | fr-CH: `"’"` |
 | `group_mark` | string | required | The mark that groups the digits of a digit string. A mark other than "." or "," also stands between digits. It joins digits only before a group of exactly three: "9'58" is 9 and 58. | pt-PT: `"."` |
 | `half_of_scale` | boolean | `false` | A half after any scale word is half of that scale ("אלף וחצי" is 1500). | ar: `true` |

@@ -97,7 +97,7 @@
   }
  },
  "settings": {
-  "cardinal_count_top": {"value": 5, "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), §5.2.1, book pp. 55-57: the scale words stop at किरोड़ (\"सौ, हजार, लाख, किरोड़\"), and the writer of this file spells every number from 10^12 up with a count of किरोड़ of one लाख or more (\"दो लाख किरोड़\"); the reader takes the same count (#375)"},
+  "cardinal_count_top": {"value": 5, "source": "SILVER: no saved text prints a count of लाख before किरोड़. Structural: the largest scale word that the writer of this file uses is किरोड़ (10^7), so it spells every number from 10^12 up as \"N लाख किरोड़\" (\"दो लाख किरोड़\" is 2 x 10^12), and the reader takes the same count (#375). Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), §5.2.5, book p. 62 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p62_collectives.png), read from the rendered page: the collectives \"हजारां\", \"लाखां\", \"किरोड़ां\" attest लाख and किरोड़ as scale words."},
   "digit_grouping": {"value": "indian", "source": "CLDR common/main/hi.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Hindi/cldr_main_hi_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\"; CLDR has no mwr locale, so mwr takes the grouping of hi, as it takes its marks"},
   "part_noun_skips_ordinals": {
    "value": ["1", "2"],
