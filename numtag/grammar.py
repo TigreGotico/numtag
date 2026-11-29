@@ -1296,7 +1296,11 @@ class Grammar:
         """(end, value) of a denominator written as one word whose last part
         is a denominator and whose parts before it are number words: nb
         "trettifiredeler" is 34 and sv "tvåhundradelar" 200. The last part
-        stands for its cardinal, so the parts are a cardinal run."""
+        stands for its cardinal, so the parts are a cardinal run. The word
+        stands apart from the count: "zweizehntausendstel" and
+        "ein-Zweihundertstel" are no count and part."""
+        if i >= len(self.tokens) or not self.tokens[i].gap.isspace():
+            return []
         found = []
         k = i + 1
         while k < len(self.tokens) and self.tokens[k].glued:
