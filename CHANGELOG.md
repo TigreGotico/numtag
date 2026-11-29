@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.11a1...0.51.12a1)
+
+**Merged pull requests:**
+
+- fix: read compound -del denominators and the plural half in da, nb, nn, sv [\#475](https://github.com/TigreGotico/numtag/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.11a1](https://github.com/TigreGotico/numtag/tree/0.51.11a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.10a1...0.51.11a1)
@@ -697,10 +705,6 @@
 ## [0.19.22a4](https://github.com/TigreGotico/numtag/tree/0.19.22a4) (2026-11-24)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.22a3...0.19.22a4)
-
-**Merged pull requests:**
-
-- test: strict xfails for open issues \(160-274, lexicons\) [\#279](https://github.com/TigreGotico/numtag/pull/279) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.22a3](https://github.com/TigreGotico/numtag/tree/0.19.22a3) (2026-11-24)
 
