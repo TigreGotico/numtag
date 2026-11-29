@@ -1,5 +1,5 @@
 {
- "format_version": 6,
+ "format_version": 2,
  "settings": {
   "fraction_agreement": {"value": false, "source": "SILVER: the part word भाग keeps one form after any count (\"चार भागको एक भाग\", \"चार भागको तीन भाग\"); no saved source."},
   "one_before_ordinal_scale_is_fraction": {"value": false, "source": "CLDR 47 RBNF ne (unicode-org/cldr release-47, commit 2ef784e3a4168bc2a43cd1b5b9839b6636f5899c, common/rbnf/ne.xml; Papers/Languages/Indo-Aryan/Nepali/cldr47_rbnf_ne.xml), %spellout-ordinal-masculine, line 166: \"100: ←%spellout-numbering← सय→%%consonant-suffix→;\" with CLDR 47 RBNF ne (unicode-org/cldr release-47, commit 2ef784e3a4168bc2a43cd1b5b9839b6636f5899c, common/rbnf/ne.xml; Papers/Languages/Indo-Aryan/Nepali/cldr47_rbnf_ne.xml), %consonant-suffix, line 139: \"0: ौँ;\": the ordinal of 100 is \"एक सयौँ\", so \"एक\" before an ordinal scale word is the count of the ordinal."},
