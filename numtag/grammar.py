@@ -185,6 +185,9 @@ class Grammar:
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
         self._parses: dict[int, list[Parse]] = {}
+        # a fraction ends at or after a fraction word, so none starts after the last one
+        self._last_fraction_word = max((k for k, t in enumerate(tokens)
+                                        if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
         group, decimal = re.escape(lexicon.group_mark), re.escape(lexicon.decimal_mark)
         # a group mark that is a space joins digits in the tokenizer, so a head or a
         # space group may hold marks of its own: "1\u00a0000 000", "1 000\u00a0000"
@@ -1210,6 +1213,8 @@ class Grammar:
     def fractions(self, i: int) -> list[Parse]:
         """A numerator and a denominator: "dois terços", "a third",
         "doze vinte e cinco avos", "doze avos"."""
+        if i > self._last_fraction_word:
+            return []
         # an ordinal form counts no parts: "kahdennesta kymmenennestä" is 20th
         def below(start: int, end: int, denominator: str) -> Pieces:
             return _piece(Role.DENOMINATOR, start, end, Rational(denominator))

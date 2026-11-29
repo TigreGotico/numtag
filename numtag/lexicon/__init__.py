@@ -519,6 +519,15 @@ class Lexicon:
         return frozenset(self.readings) | self.joiners | self.and_a_half
 
     @cached_property
+    def fraction_words(self) -> frozenset[str]:
+        """Every word that a fraction needs at least one of. A parts-of or
+        per-hundred fraction closes with a ``fraction_part`` word, so its
+        other words ("में", "से") need no place here."""
+        return frozenset(w for w, entries in self.readings.items()
+                         if any(e.role in ("denominator", "denominator_prefix") for e in entries)) \
+            | self.denominator_particles | self.part_nouns | self.fraction_over | self.fraction_part
+
+    @cached_property
     def compound_parts(self) -> frozenset[str]:
         """The words a compound number word splits into: with
         compound_parts_by_role, every word with a role inside a cardinal or
