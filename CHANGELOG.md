@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.3a1](https://github.com/TigreGotico/numtag/tree/0.53.3a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.2a1...0.53.3a1)
+
+**Merged pull requests:**
+
+- fix: zh weekday words read no count, except before 次 [\#494](https://github.com/TigreGotico/numtag/pull/494) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.2a1](https://github.com/TigreGotico/numtag/tree/0.53.2a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a4...0.53.2a1)
@@ -701,10 +709,6 @@
 ## [0.23.0a2](https://github.com/TigreGotico/numtag/tree/0.23.0a2) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.23.0a1...0.23.0a2)
-
-**Merged pull requests:**
-
-- test: pin the open writer and lexicon issues as strict xfails [\#300](https://github.com/TigreGotico/numtag/pull/300) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.0a1](https://github.com/TigreGotico/numtag/tree/0.23.0a1) (2026-11-25)
 
