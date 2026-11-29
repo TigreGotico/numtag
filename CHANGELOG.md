@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.6a1](https://github.com/TigreGotico/numtag/tree/0.51.6a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.5a1...0.51.6a1)
+
+**Merged pull requests:**
+
+- fix\(hi\): read "N में से M" + part noun as a fraction [\#461](https://github.com/TigreGotico/numtag/pull/461) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.5a1](https://github.com/TigreGotico/numtag/tree/0.51.5a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.4a1...0.51.5a1)
@@ -784,10 +792,6 @@
 ## [0.18.1a1](https://github.com/TigreGotico/numtag/tree/0.18.1a1) (2026-11-19)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.18.0a1...0.18.1a1)
-
-**Merged pull requests:**
-
-- fix: read en "a couple" as a weak 2, and nl "een paar" and de "ein paar" as an amount [\#247](https://github.com/TigreGotico/numtag/pull/247) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.18.0a1](https://github.com/TigreGotico/numtag/tree/0.18.0a1) (2026-11-19)
 
