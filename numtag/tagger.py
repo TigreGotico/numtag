@@ -59,7 +59,9 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     dot_ordinal=lexicon.dot_ordinal, date_months=lexicon.date_months,
                     phrases=lexicon.phrases, group_mark=lexicon.group_mark,
                     compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".",
-                    suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms)
+                    suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms,
+                    unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
+                    unspaced_cues=lexicon.unspaced_cues)
 
 
 def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:
@@ -197,7 +199,10 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         # digit string that starts a number applies to the whole number
         signed = _signed(run[start])
         number_grammar = grammar.unsigned_at(start) if signed else grammar
-        parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)]
+        parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
+                  and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end])
+                       or _abbreviated_place(lexicon, run[start:p.end])
+                       and _gaps_marked(lexicon, run[start:p.end - 1]))]
         # a number starts and ends at the edges of a word, never inside one
         if not parses or run[i].glued:
             i += 1
@@ -218,7 +223,12 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         if cue == "word":
             i += 1
             continue
-        value = -best.value if negative != signed else best.value
+        value = best.value
+        if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
+            # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
+            digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
+            value = value + Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+        value = -value if negative != signed else value
         span = (run[i].start, run[best.end - 1].end)
         reason = _reason(number_grammar, lexicon, run, start, best, alone=text.strip() == run[start].text,
                          signed=negative, cue=cue)
@@ -300,6 +310,69 @@ def _whole_words(grammar: Grammar, run: list[Token], start: int, parse: Parse) -
     if end < len(run) and run[end].glued:
         return False
     return not any(grammar.closes(k) for k in range(start, end - 1) if k != parse.parts_at)
+
+
+_PLACE_ROLES = ("ten", "hundred", "ten_multiplier", "hundred_multiplier", "scale_numeral", "scale_noun")
+
+
+def _place(lexicon: Lexicon, token: Token) -> int | None:
+    """The power of ten that a place word names, or None for another word."""
+    for entry in lexicon.readings.get(token.norm, ()):
+        if entry.role in _PLACE_ROLES:
+            return entry.exponent if entry.exponent else len(entry.value) - 1
+    return None
+
+
+def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
+    """The place of the word before a last lone digit that takes the next
+    lower place: zh "一百五" gives 2, as 五 stands for 50."""
+    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits:
+        return None
+    if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
+        return None
+    place = _place(lexicon, words[-2])
+    return place if place and place >= 2 else None
+
+
+def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
+    """True when a joiner stands at each skipped place: zh "一百零五" is 105,
+    and "一百五" is no 105. A place word multiplies the digit before it, or 1,
+    and every term after the last place at least as high ("十二万" is 12 x
+    10^4, "三亿四千万" is 3 x 10^8 + 4000 x 10^4). Two terms in a row whose
+    places differ by more than one need a joiner between them. After a place
+    word, the rest needs a joiner only when it is below the next lower scale
+    word: "一亿一百零七万" is 101070000, "一亿零五" is 100000005."""
+    if any(t.is_digits for t in words):
+        return True
+    scales = sorted({e.exponent for entries in lexicon.readings.values() for e in entries
+                     if e.role in ("scale_numeral", "scale_noun")})
+    terms: list[tuple[int, bool, bool]] = []  # (place, a joiner stands before it, a place word ends here)
+    digit, joined = False, False
+    for token in words:
+        if token.norm in lexicon.joiners:
+            joined = True
+            continue
+        place = _place(lexicon, token)
+        if place is None:
+            if any(e.role == "unit" for e in lexicon.readings.get(token.norm, ())):
+                digit = True
+            continue
+        tail = next((k + 1 for k in range(len(terms) - 1, -1, -1) if terms[k][0] >= place), 0)
+        if digit or not terms[tail:]:
+            terms.append((0, joined, False))
+            joined = False
+        terms[tail:] = [(p + place, j, e) for p, j, e in terms[tail:]] + [(place, True, True)]
+        digit = False
+    if digit:
+        terms.append((0, joined, False))
+
+    def marked(upper: tuple[int, bool, bool], lower: tuple[int, bool, bool]) -> bool:
+        if lower[1]:
+            return True
+        if upper[2]:
+            return lower[0] >= max((s for s in scales if s < upper[0]), default=upper[0] - 1)
+        return upper[0] - lower[0] <= 1
+    return all(marked(upper, lower) for upper, lower in zip(terms, terms[1:]))
 
 
 def _ordinal_word(lexicon: Lexicon, tokens: list[Token]) -> bool:

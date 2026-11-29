@@ -131,10 +131,10 @@ numtag reads `pt-BR` as Brazilian Portuguese and every other `pt` tag as Europea
 ```python
 >>> [m.value for m in tag_numbers("dois", "pt_AO")]
 ['2']
->>> tag_numbers("二", "ja")
+>>> tag_numbers("둘", "ko")
 Traceback (most recent call last):
   ...
-numtag.lexicon.UnsupportedLanguageError: no lexicon for language 'ja'
+numtag.lexicon.UnsupportedLanguageError: no lexicon for language 'ko'
 ```
 
 ## What numtag does not read

@@ -8,6 +8,17 @@ def words(text: str, suffixes=frozenset()) -> list[tuple[str, int, int]]:
 
 
 class TestTokenize(unittest.TestCase):
+    def test_unspaced_text_cuts_at_number_words_and_listed_words(self):
+        number_words = frozenset({"一", "二", "十", "五"})
+        tokens = tokenize("我们二十五天，一共3天", number_words=number_words, unspaced=frozenset({"一共"}))
+        self.assertEqual([(t.text, t.start, t.end, t.links_to_previous()) for t in tokens],
+                         [("我", 0, 1, False), ("们", 1, 2, True), ("二", 2, 3, True), ("十", 3, 4, True),
+                          ("五", 4, 5, True), ("天", 5, 6, True), ("一共", 7, 9, False), ("3", 9, 10, True),
+                          ("天", 10, 11, True)])
+
+    def test_spaced_text_drops_digits_glued_to_a_word(self):
+        self.assertEqual([t.text for t in tokenize("mp3 3天", number_words=frozenset())], ["mp", "3", "天"])
+
     def test_a_last_part_ends_a_compound(self):
         parts = frozenset({"ien", "ienen", "en", "tweintich"})
         split = tokenize("ienentweintich", compound_words=parts, compound_inner=frozenset({"en"}))

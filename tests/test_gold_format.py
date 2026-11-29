@@ -211,3 +211,33 @@ class TestCheckerRefusesBadRows(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHanGoldSpelling(unittest.TestCase):
+    """scripts/gold_han.py rows, spelled by hand from CLDR 47 rbnf zh.xml and ja.xml."""
+
+    def _rows(self, lang):
+        return [json.loads(line) for line in (GOLD_DIR / f"{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
+
+    def test_zh_ordinal_gap_is_ling(self):
+        # English Wikipedia, Chinese numerals: "Usually 零 is preferred"; 205 is 二百零五
+        self.assertIn("他得了第二百零五名。", [r["text"] for r in self._rows("zh")])
+
+    def test_zh_large_counts_are_populations_or_sums(self):
+        texts = [r["text"] for r in self._rows("zh")]
+        self.assertIn("这个城市有九千四百一十六万二千六百六十五人。", texts)
+        self.assertIn("这家公司去年的收入是九十二亿四千五百四十四万六千六百零七元。", texts)
+
+    def test_zh_two_before_a_measure_word_is_liang(self):
+        rows = [r for r in self._rows("zh") if r["mentions"][0]["value"] == "2"]
+        self.assertEqual([r["text"] for r in rows], ["教室里有两个学生。"])
+
+    def test_zh_counts_take_a_measure_word(self):
+        texts = [r["text"] for r in self._rows("zh")]
+        self.assertFalse([t for t in texts if t.startswith("这个城市有") and len(t) < 12])
+        self.assertIn("院子里有四只猫。", texts)
+
+    def test_ja_counts_take_a_counter(self):
+        texts = [r["text"] for r in self._rows("ja")]
+        self.assertIn("鉛筆が三本あります。", texts)
+        self.assertIn("切手が六枚あります。", texts)

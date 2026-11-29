@@ -23,7 +23,6 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 | Ordinals past 10 | the cardinal and "তম": "আটান্নতম" is 58th, "একশো আটান্নতম" is 158th, "এক হাজারতম" is 1000th | CLDR RBNF `bn`: "11: =%spellout-cardinal=তম;", Wiktionary rows 31 to 98 |
 | Sanskrit ordinals | "একাদশ" to "বিংশ", 11th to 20th, and "ত্রয়োবিংশ", "অষ্টবিংশ", "ঊনত্রিংশ", "ত্রিংশ" | Wiktionary, the Ordinal column |
 | Decimals | "দশমিক" and one word for each digit: "বিশ দশমিক তিন আট" is 20.38 | CLDR RBNF `bn`: "x.x: << দশমিক >>;" |
-| Minus | "ঋণ": "ঋণ পাঁচ" is -5 | CLDR RBNF `bn`: "-x: ঋণ >>;" |
 | Half | "অর্ধেক", "আধ", "আধা" | Wiktionary, and Thompson: "adha/adh half" |
 | Fractions | the denominator, "ভাগের", the numerator and "ভাগ": "দশ ভাগের ছয় ভাগ" is 6/10. "শতকরা ছয় ভাগ" is 6/100 | Thompson, 9.3.1: "x parts y parts". Bangla Academy dictionary: "তিন ভাগের এক ভাগ", "শতকরা" |
 | Named parts | "তৃতীয়াংশ" (3), "চতুর্থাংশ" (4), "দশমাংশ" (10) after the numerator: "দুই-তৃতীয়াংশ" is 2/3, "এক চতুর্থাংশ" is 1/4 | Bangla Academy dictionary: "তিন-চতুর্থাংশ", "এক চতুর্থাংশ". Wiktionary for "দশমাংশ". No saved source prints "তৃতীয়াংশ" |
@@ -39,7 +38,7 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 ## Limits
 
 - "একটা" and "একটি" also mark an indefinite noun ("a"), but they read as the number 1.
-- Digits grouped in the Indian way ("১,০০,০০০") give no mention.
+- The reader does not read "ঋণ" as minus, because "ঋণ" also means "loan": "ঋণ পাঁচ" reads as 5. The writer writes -5 as "ঋণ পাঁচ" (CLDR RBNF `bn`: "-x: ঋণ >>;").
 - The writer writes ordinals past 10 only with "তম". It reads the Sanskrit ordinals but does not write them.
 - No saved Bengali source spells the digits after "দশমিক". The writer reads each digit as one cardinal.
 - The writer writes 1/2 as "আধা", a fraction of 3 or 4 with the named part ("দুই-তৃতীয়াংশ"), and every other fraction with "ভাগের" ("একশো ভাগের ছয় ভাগ"). It does not write "শতকরা".
