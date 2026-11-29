@@ -29,20 +29,22 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 7
+FORMAT_VERSION = 9
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
 # 6 file the entry key ``context`` and the ``cue_`` word lists, and only a
-# version 7 file the decimal key ``variant_word``.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7)
+# version 7 file or newer the decimal key ``variant_word``, and only a version
+# 9 file the keys of V9_SETTINGS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
 V5_VERSION = 5
 V6_VERSION = 6
 V7_VERSION = 7
+V9_VERSION = 9
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -467,6 +469,11 @@ class Lexicon:
     roman_ordinal_suffix: bool = False
     # fr-CH "’": other characters that group digits as group_mark does ("1’234").
     group_mark_forms: str = ""
+    # "indian": a group of three digits, then groups of two ("1,00,000").
+    digit_grouping: str = "thousands"
+    # The largest scale whose cardinal counts a larger scale word: hi 5, so
+    # "एक लाख खरब" is 10^5 x 10^11.
+    cardinal_count_top: int = 3
 
     def ordinal_suffix_fits(self, suffix: str, digits: str) -> bool:
         """True when ``suffix`` is an ordinal suffix of the language that may
@@ -589,6 +596,8 @@ DEFAULT_SETTINGS = {
     "roman_title_case_cue": True,
     "roman_ordinal_suffix": False,
     "group_mark_forms": "",
+    "digit_grouping": "thousands",
+    "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
     "decimal_fraction": False,
@@ -726,6 +735,8 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
+# Keys that only a version 9 file holds.
+V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -776,6 +787,7 @@ def _check(lang: str, data: dict) -> None:
                                  f"{', '.join(map(repr, CUE_VERDICTS))}")
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
@@ -1142,6 +1154,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         roman_title_case_cue=settings["roman_title_case_cue"],
         roman_ordinal_suffix=settings["roman_ordinal_suffix"],
         group_mark_forms=settings["group_mark_forms"],
+        digit_grouping=settings["digit_grouping"],
+        cardinal_count_top=settings["cardinal_count_top"],
     )
 
 

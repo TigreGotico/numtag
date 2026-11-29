@@ -174,8 +174,13 @@ class TestDaysOfTheMonth(unittest.TestCase):
         self.assertEqual(bn("একুশে"), [("একুশে", "21", O)])
 
 
-class TestOpenIssues(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/363")
+class TestLakhCountsKoti(unittest.TestCase):
+    def test_a_count_of_lakhs_counts_koti(self):
+        # 2 x 10^5 x 10^7 = 2 x 10^12
+        self.assertEqual(bn("দুই লাখ কোটি"), [("দুই লাখ কোটি", "2000000000000", C)])
+
+
+class TestDigitGrouping(unittest.TestCase):
     def test_indian_digit_grouping(self):
         # 1,00,000 is one lakh: 100000
         self.assertEqual(bn("১,০০,০০০"), [("১,০০,০০০", "100000", C)])

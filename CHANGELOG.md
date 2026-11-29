@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.52.0a1](https://github.com/TigreGotico/numtag/tree/0.52.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.52.0a1)
+
+**Merged pull requests:**
+
+- perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: add a Nepali \(ne\) lexicon with a reader and a writer [\#470](https://github.com/TigreGotico/numtag/pull/470) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.11a1...0.51.12a1)
@@ -674,10 +684,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.23a1...0.19.23a2)
 
-**Merged pull requests:**
-
-- refactor: simpler, faster number reading [\#283](https://github.com/TigreGotico/numtag/pull/283) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.19.23a1](https://github.com/TigreGotico/numtag/tree/0.19.23a1) (2026-11-24)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.22a7...0.19.23a1)
@@ -690,17 +696,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.22a5...0.19.22a6)
 
-**Merged pull requests:**
-
-- docs: align docs with the code, STE pass [\#280](https://github.com/TigreGotico/numtag/pull/280) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.19.22a5](https://github.com/TigreGotico/numtag/tree/0.19.22a5) (2026-11-24)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.22a4...0.19.22a5)
-
-**Merged pull requests:**
-
-- test: strict xfail for ar and he gold spans after a prefix [\#282](https://github.com/TigreGotico/numtag/pull/282) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.22a4](https://github.com/TigreGotico/numtag/tree/0.19.22a4) (2026-11-24)
 

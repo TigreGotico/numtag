@@ -257,9 +257,11 @@ class TestHindi(unittest.TestCase):
                         failures.append((top, bottom, spelling.text, found))
         self.assertEqual(failures[:5], [])
 
-    def test_the_maximum_waits_for_the_reader(self):
+    def test_the_maximum_is_the_cldr_maximum(self):
+        # CLDR RBNF hi spells words below 10^18; "एक लाख खरब" is 10^5 x 10^11
+        self.assertEqual(self.say("1" + "0" * 16), "एक लाख खरब")
         with self.assertRaises(ValueError):
-            self.say("1" + "0" * 16)
+            self.say("1" + "0" * 18)
 
 
 class TestMarwari(unittest.TestCase):
@@ -391,8 +393,6 @@ class TestRoundTrip(unittest.TestCase):
         for lang in WRITERS:
             failures = []
             for number in self.numbers(lang):
-                if lang == "mwr" and number >= 10 ** 12:  # https://github.com/TigreGotico/numtag/issues/375
-                    continue
                 words = spell(str(number), lang)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 if found != [(words, str(number), Kind.CARDINAL)]:
@@ -400,9 +400,7 @@ class TestRoundTrip(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
 
-    @unittest.expectedFailure
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
-        """https://github.com/TigreGotico/numtag/issues/375"""
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
                          [("दो लाख किरोड़", "2000000000000")])
 

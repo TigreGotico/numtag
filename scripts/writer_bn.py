@@ -88,7 +88,7 @@ ordinal_count += [R(100, "←←শো[ →→]")]
 ordinal_count += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
 ordinal = [R(i + 1, w) for i, w in enumerate(FIRST)] + [R(11, "=%ordinal-count=তম")]
 
-maximum = "9" * 12  # the reader takes a count of কোটি below one লাখ
+maximum = "9" * 12  # bn.json has no scale word above কোটি
 block = {
     "source": WIKT + "; " + THOMPSON + ". Bengali counts in the Indian scale: লাখ for 10^5, কোটি for 10^7.",
     "rulesets": {"cardinal": {"source": WORDS_SOURCE + ". " + FUSED_HUNDRED + ". " + SCALE, "rules": cardinal},
