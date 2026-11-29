@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.5a1](https://github.com/TigreGotico/numtag/tree/0.53.5a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a2...0.53.5a1)
+
+**Merged pull requests:**
+
+- fix: zh short form keeps the standard last digit \(两千二, not 两千两\) [\#501](https://github.com/TigreGotico/numtag/pull/501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.4a2](https://github.com/TigreGotico/numtag/tree/0.53.4a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a1...0.53.4a2)
@@ -697,10 +705,6 @@
 ## [0.25.0a1](https://github.com/TigreGotico/numtag/tree/0.25.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.1a1...0.25.0a1)
-
-**Merged pull requests:**
-
-- feat: numtag.spell speaks pt-PT [\#306](https://github.com/TigreGotico/numtag/pull/306) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.1a1](https://github.com/TigreGotico/numtag/tree/0.24.1a1) (2026-11-25)
 
