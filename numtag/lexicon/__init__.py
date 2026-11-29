@@ -222,6 +222,8 @@ class Lexicon:
     unit_ten_one_word: bool
     # A count of one before an ordinal scale word makes a fraction ("um milésimo").
     one_before_ordinal_scale_is_fraction: bool
+    # Ordinal values that stay ordinals before a part noun (hi "दूसरा भाग").
+    part_noun_skips_ordinals: frozenset[str]
     # The joiner before an ordinal word stands where it stands before the
     # cardinal word in that place, and none before a scale ordinal: "tjue og
     # tredje" is 20 and 3rd, "hundre og femte" is 105th.
@@ -355,7 +357,8 @@ class Lexicon:
     # Denominator first: bn "ভাগের" after the denominator cardinal and "ভাগ"
     # after the numerator, "তিন ভাগের দুই ভাগ" (2/3); "শতকরা" stands for a
     # denominator of 100 before the numerator, "শতকরা দশ ভাগ" (10/100).
-    fraction_parts_of: frozenset[str] = frozenset()
+    # A parts-of entry may hold several words (hi "भागों में से").
+    fraction_parts_of: tuple[tuple[str, ...], ...] = ()
     fraction_part: frozenset[str] = frozenset()
     fraction_per_hundred: frozenset[str] = frozenset()
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
@@ -547,6 +550,7 @@ DEFAULT_SETTINGS = {
     "tens_order": TensOrder.TEN_UNIT.value,
     "joiner_unit_ten": Joiner.REQUIRED.value,
     "one_before_ordinal_scale_is_fraction": True,
+    "part_noun_skips_ordinals": [],
     "ordinal_joiner_by_place": False,
     "ten_joins_unit_ordinal": True,
     "bare_hundred_after_scale": False,
@@ -1019,6 +1023,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiner_unit_ten=Joiner(settings["joiner_unit_ten"]),
         unit_ten_one_word=settings["unit_ten_one_word"],
         one_before_ordinal_scale_is_fraction=settings["one_before_ordinal_scale_is_fraction"],
+        part_noun_skips_ordinals=frozenset(settings["part_noun_skips_ordinals"]),
         ordinal_joiner_by_place=settings["ordinal_joiner_by_place"],
         ten_joins_unit_ordinal=settings["ten_joins_unit_ordinal"],
         bare_hundred_after_scale=settings["bare_hundred_after_scale"],
@@ -1074,7 +1079,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words=frozenset(ambiguous_words),
         ordinal_particles=frozenset(words["ordinal_particle"]),
         fraction_over=frozenset(words["fraction_over"]),
-        fraction_parts_of=frozenset(words["fraction_parts_of"]),
+        fraction_parts_of=tuple(tuple(p.split()) for p in words["fraction_parts_of"]),
         fraction_part=frozenset(words["fraction_part"]),
         fraction_per_hundred=frozenset(words["fraction_per_hundred"]),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es

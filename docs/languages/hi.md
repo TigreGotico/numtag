@@ -15,7 +15,8 @@ The `hi` lexicon reads Hindi numbers in the Devanagari script and in Devanagari 
 | Class | Words | Source |
 |---|---|---|
 | 0 to 99 | one word for each number: "इक्कीस" is 21 | CLDR 49 RBNF hi, %spellout-cardinal: "21: इक्कीस" |
-| Hundreds | a count and "सौ": "दो सौ" is 200 | CLDR 49 RBNF hi, %spellout-cardinal: "100: << सौ[ >>]" |
+| Hundreds | a count and "सौ": "दो सौ" is 200; "सौ" alone is 100 | CLDR 49 RBNF hi, %spellout-cardinal: "100: << सौ[ >>]"; Guru 1927 §172 |
+| Fractions | "एक बटा तीन" is 1/3, "तिरपन बटा सौ" 53/100, "तीसरा हिस्सा" 1/3, "पाँच भागों में से दो भाग" 2/5 | Guru 1927 §174 (अ); "बटा" is SILVER |
 | Scale words | "हज़ार" and "सहस्र" (10^3), "लाख" (10^5), "करोड़" (10^7), "अरब" (10^9), "खरब" (10^11) | CLDR 49 RBNF hi, en.wikipedia "Indian numbering system", hi.wikipedia «अंक» |
 | Ordinals | "पहला", "दूसरा", "पाँचवाँ" and the masculine, oblique and feminine forms | CLDR 49 RBNF hi, %spellout-ordinal-masculine, -masculine-oblique and -feminine |
 | Decimal and minus | "दशमलव", "ऋण" | CLDR 49 RBNF hi, %spellout-cardinal: "x.x: << दशमलव >>" and "-x: ऋण >>" |
@@ -28,7 +29,7 @@ The `hi` lexicon reads Hindi numbers in the Devanagari script and in Devanagari 
 
 ## Limits
 
-- The lexicon has no fraction words, so "आधा" gives no mention.
+- "पाँच में से चार" gives two counts, 5 and 4, because "पाँच में से चार लोग आए" counts people. Only "भागों में से" with "भाग" after the numerator makes a fraction.
 - "अरब" and "खरब" also name places and peoples, so they give a mention only after a count: "सऊदी अरब" gives no mention, and "दो अरब" is 2000000000.
 
 ---

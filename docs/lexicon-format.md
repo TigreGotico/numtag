@@ -98,6 +98,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `kept_marks` | string | `""` | Marks that are part of a letter and stay when `fold_marks` removes the others (the hamza of ar "أ"). | ar: `"ٕٓٔ"` |
 | `letter_folds` | object | `{}` | Letters that read as another letter on lookup. Each key is replaced by its value (fa "ي" as "ی"). | ar: `{"ى": "ي", "ة": "ه", "ـ": "", "ٱ": "ا"}` |
 | `native_digits` | object or null | none | The digits and digit marks of the script. `digits` lists runs of ten digits, from zero up, each read as the ASCII digit. `decimal_mark` and `group_mark` are the native marks, read as the `decimal_mark` and `group_mark` settings. `null` reads ASCII digits only. | ar: `{"digits": ["٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹"], "decimal_mark": "٫", "group_mark": "٬"}` |
+| `part_noun_skips_ordinals` | list of strings | `[]` | Ordinal values that stay ordinals before a `part_noun` word: in hi, "पहला भाग" is the first part and "दूसरा भाग" the second part, not 1/2. | hi: `["1", "2"]` |
 | `one_before_ordinal_scale_is_fraction` | boolean | `true` | A count of one before an ordinal scale word makes a fraction ("um milésimo"). | de: `false` |
 | `ordinal_form_part_takes_no_digits` | boolean | `false` | A plural part word that is also a plural ordinal form takes no count in digits: "3 пятых класса" is three fifth-grade classes. A fraction in digits is written "3/5". | ru: `true` |
 | `ordinal_joiner_by_place` | boolean | `false` | The joiner before an ordinal word stands where it stands before the cardinal word in that place, and none stands before a scale ordinal: "tjue og tredje" is 20 and 3rd, "hundre og femte" is 105th. | de: `true` |
@@ -147,7 +148,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `digit_suffix_mark` | no | Marks that glue a case ending to a digit string ("5-öt", "5'te"). | fi: `[":"]` |
 | `fraction_of` | yes | The word between a fraction and a collective ("de", "of"). | pt-PT: `["de"]` |
 | `fraction_over` | no | A word between a numerator and a denominator cardinal, as "a/b" is read aloud (eu "zati"). | eu: `["zati"]` |
-| `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). | bn: `["ভাগের"]` |
+| `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). An item may hold several words with spaces between them (hi "भागों में से"). | bn: `["ভাগের"]` |
 | `fraction_part` | no | The word after the numerator of a `fraction_parts_of` or `fraction_per_hundred` fraction. The fraction needs it. | bn: `["ভাগ"]` |
 | `fraction_per_hundred` | no | A word for a denominator of 100 before the numerator cardinal and a `fraction_part` word ("শতকরা দশ ভাগ" is 10/100). | bn: `["শতকরা"]` |
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |

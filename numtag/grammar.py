@@ -218,6 +218,10 @@ class Grammar:
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
 
+    def _is_phrase(self, i: int, phrase: tuple[str, ...]) -> bool:
+        return i + len(phrase) <= len(self.tokens) and all(
+            not token.is_digits and token.norm == word for token, word in zip(self.tokens[i:], phrase))
+
     def _after_vague(self, i: int) -> bool:
         """A vague quantity ("nekoliko") stands before position ``i``: right
         before it, with one clitic between, or before a scale word or
@@ -1234,7 +1238,7 @@ class Grammar:
         # names the part
         if self._is_word(i + 1, self.lex.part_nouns):
             found += [Parse(i + 2, Rational("1", e.value), parts=below(i, i + 2, e.value))
-                      for e in self._readings(i, "ordinal")]
+                      for e in self._readings(i, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
@@ -1249,7 +1253,7 @@ class Grammar:
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
-                          for e in self._readings(end, "ordinal")]
+                          for e in self._readings(end, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
             # "um quinto andar" is the fifth floor, "um quinto do bolo" a fifth
             ordinal_after_article = end == i + 1 and self._is_word(i, self.lex.articles) \
                 and bool(self._readings(end, "ordinal")) and bool(self.lex.partitives) \
@@ -1328,10 +1332,11 @@ class Grammar:
             return []
         heads = [(i + 1, "100", _piece(Role.DENOMINATOR, i, i + 1, Rational("100")))] \
             if self._is_word(i, self.lex.fraction_per_hundred) else []
-        heads += [(run[-1].end + 1, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, run[-1].end + 1, _sum(run)))
+        heads += [(run[-1].end + len(phrase), _whole(_sum(run)),
+                   _piece(Role.DENOMINATOR, i, run[-1].end + len(phrase), _sum(run)))
                   for run in self.cardinals(i)
                   if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) not in ("0", "1")
-                  and self._is_word(run[-1].end, self.lex.fraction_parts_of)]
+                  for phrase in self.lex.fraction_parts_of if self._is_phrase(run[-1].end, phrase)]
         return [Parse(run[-1].end + 1, Rational(_whole(_sum(run)), denominator),
                       parts=below + _piece(Role.COUNT, start, run[-1].end + 1, _sum(run)))
                 for start, denominator, below in heads for run in self.cardinals(start)
