@@ -447,6 +447,13 @@
    "source": "\"en halv\" is 1/2 (SAOL; the page needs JavaScript, so not checked against the page)"
   },
   {
+   "word": "halva",
+   "role": "denominator",
+   "value": "2",
+   "plural": true,
+   "source": "SILVER: \"tre halva\" for 3/2, the plural of \"halv\"; no saved example"
+  },
+  {
    "word": "halvannan",
    "role": "fraction",
    "value": "3/2",
@@ -866,7 +873,11 @@
   {"word": "miljontedel", "role": "denominator", "value": "1000000", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "miljontedelar", "role": "denominator", "value": "1000000", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "miljardtedel", "role": "denominator", "value": "1000000000", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
-  {"word": "miljardtedelar", "role": "denominator", "value": "1000000000", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"}
+  {"word": "miljardtedelar", "role": "denominator", "value": "1000000000", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
+  {"word": "förstadel", "role": "denominator", "value": "1", "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
+  {"word": "förstadelar", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
+  {"word": "andradel", "role": "denominator", "value": "2", "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
+  {"word": "andradelar", "role": "denominator", "value": "2", "plural": true, "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"}
  ],
   "writer": {
     "source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1). Swedish counts in the long scale of this lexicon: \"miljard\" for 10^9, \"biljon\" for 10^12.",

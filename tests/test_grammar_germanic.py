@@ -630,5 +630,34 @@ def test_fy_sechtjin_is_16(text, expected):
 
 
 
+class TestNordicFractions(unittest.TestCase):
+    """A count before the plural half, and a denominator written as one
+    word whose last part is a denominator: the parts before it are a
+    cardinal run (sv, da: the ordinal; nb, nn: the cardinal)."""
+
+    def test_count_before_the_plural_half(self):
+        # 3 halves = 3/2 = 1.5
+        for text, lang in (("tre halve", "da"), ("tre halve", "nb"), ("tre halve", "nn"), ("tre halva", "sv")):
+            with self.subTest(lang):
+                self.assertEqual(read(text, lang), [(text, "1.5", F)])
+
+    def test_compound_denominators(self):
+        # 30 + 4 = 34; 3/(2 x 100) = 0.015; 20 + 1 = 21; 100 + 1 = 101; 3/(2 x 10^6) = 0.0000015; 100 + 21 = 121
+        for text, lang, value in (("ni trettifiredeler", "nb", "9/34"), ("ni trettifiredelar", "nn", "9/34"),
+                                  ("fem tjueendeler", "nb", "5/21"), ("tre hundreogendeler", "nb", "3/101"),
+                                  ("fem tjueeindelar", "nn", "5/21"),
+                                  ("tre hundredeogførstedele", "da", "3/101"), ("tre tohundrededele", "da", "0.015"),
+                                  ("syv hundredeogenogtyvendedele", "da", "7/121"),
+                                  ("fem tjugoförstadelar", "sv", "5/21"), ("tre tvåhundradelar", "sv", "0.015"),
+                                  ("en etthundraförstadel", "sv", "1/101"), ("tre tvåmiljontedelar", "sv", "0.0000015"),
+                                  ("tre tjugoandradelar", "sv", "3/22")):
+            with self.subTest(text):
+                self.assertEqual(read(text, lang), [(text, value, F)])
+
+    def test_the_part_of_one_reads_only_inside_a_word(self):
+        # "förstadel" alone names no part
+        self.assertEqual(read("en förstadel", "sv"), [("en", "1", C)])
+
+
 if __name__ == "__main__":
     unittest.main()
