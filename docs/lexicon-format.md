@@ -1,14 +1,14 @@
 # The lexicon format
 
 <!-- agent-hint
-covers: The format of a lexicon JSON file, versions 1 to 6: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
+covers: The format of a lexicon JSON file, versions 1 to 7: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
 source: numtag/lexicon/__init__.py:load, numtag/lexicon/__init__.py:revision, numtag/lexicon.schema.json, tests/test_lexicon_format.py
 generated: no
 verify: for k in $(grep -oP '^ +"\K[a-z_]+(?=": \{"properties")' numtag/lexicon.schema.json); do grep -qF "$k" docs/lexicon-format.md || exit 1; done
 see: adding-a-language.md, design.md
 -->
 
-A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 6 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
+A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 7 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
 
 The engine has no code for a language. A language that needs new behaviour gets a new key or a new role here, and the format version goes up in the same change.
 
@@ -30,9 +30,9 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads versions 1, 2, 3, 4, 5 and 6. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads versions 1, 2, 3, 4, 5, 6 and 7. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
-A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, and a file that holds a key of version 6 moves to version 6. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5 or 6 in an older file. The error names the key and the place.
+A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, and a file whose writer block holds a key of version 7 moves to version 7. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6 or 7 in an older file. The error names the key and the place.
 
 Version 3 adds the settings `roman_ordinal_suffix` and `group_mark_forms` and the entry keys `after` and `cased` of the role `ordinal_suffix`. These are all the changes of version 3; a file that holds none of them reads the same under version 2.
 
@@ -41,6 +41,8 @@ Version 4 adds the decimal keys `variant_read` and `by_case`, the decimal read `
 Version 5 adds the setting `joiner_after_hundred_one`. It is the only change of version 5.
 
 Version 6 adds the entry key `context` and the word lists whose names start with `cue_`. These are all the changes of version 6.
+
+Version 7 adds the decimal key `variant_word`. It is the only change of version 7.
 
 ### Base lexicons
 
@@ -312,7 +314,7 @@ A script writes the writer block of a language, and a test checks that the file 
 | `source` | The quote and the file that give the rule sets. Required. |
 | `rulesets` | An object. Each key is the name of a rule set, and each value is `{"source": ..., "rules": [...]}`. Required. |
 | `forms` | An object. Each key is a form: `cardinal`, `ordinal` or `year`. Required, and it holds `cardinal`. |
-| `decimal` | `{"word": ..., "places": ..., "read": ..., "source": ...}`. Required. The word between the whole part and the decimals, and the count of decimals that a reading keeps when the caller names none. `read` is `digits` (the default: one word for each decimal), `number` (the decimals as one number, after a zero word for each leading zero) or `fraction` (version 4: the whole part, a whole word and the decimals as a fraction of a power of ten, ru "две целых двадцать пять сотых"). A `fraction` read needs `by_case` (version 4), an object from a case name, and `nominative` for a call with no case, to `{"numerator": ..., "one": ..., "other": ..., "whole": {"one": ..., "other": ...}}`. `numerator` is the rule set of the whole part and of the count of the decimals. `one` and `other` are the rule sets of the power of ten after a count of the plural category `one` and after any other. `whole` holds the whole word after a whole part of each category. So ru reads 2.5 in the instrumental "двумя целыми пятью десятыми". `variant_read` (version 4) is a list of more reads, each a `variant_spelling` after the spellings of `read`. A `decimals` argument of `spell` replaces them. |
+| `decimal` | `{"word": ..., "places": ..., "read": ..., "source": ...}`. Required. The word between the whole part and the decimals, and the count of decimals that a reading keeps when the caller names none. `read` is `digits` (the default: one word for each decimal), `number` (the decimals as one number, after a zero word for each leading zero) or `fraction` (version 4: the whole part, a whole word and the decimals as a fraction of a power of ten, ru "две целых двадцать пять сотых"). A `fraction` read needs `by_case` (version 4), an object from a case name, and `nominative` for a call with no case, to `{"numerator": ..., "one": ..., "other": ..., "whole": {"one": ..., "other": ...}}`. `numerator` is the rule set of the whole part and of the count of the decimals. `one` and `other` are the rule sets of the power of ten after a count of the plural category `one` and after any other. `whole` holds the whole word after a whole part of each category. So ru reads 2.5 in the instrumental "двумя целыми пятью десятыми". `variant_read` (version 4) is a list of more reads, each a `variant_spelling` after the spellings of `read`. A `decimals` argument of `spell` replaces them. `variant_word` (version 7) is a list of more spellings of the decimal word: each gives every reading again with that word, as a `variant_spelling` after the readings with `word` (mwr: `"word": "दसमलव", "variant_word": ["दशमलव"]`). |
 | `scientific` | `{"times": ..., "source": ...}`. Optional. The words between the mantissa and the exponent: "kali sepuluh pangkat". A lexicon with no `scientific` has no exponent reading. |
 | `fraction` | Optional. How a fraction "n/m" reads. See below. |
 | `plural` | Optional. A list of `{"category": ..., "mod10": [...], "not_mod100": [...], "source": ...}`: the CLDR plural categories of whole numbers. A number is in the first category whose `mod10` holds its last digit and whose `not_mod100` misses its last two digits. Every other number is `other`. ru: one is `mod10` [1], `not_mod100` [11]. |
