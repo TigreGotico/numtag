@@ -106,9 +106,10 @@ MARK_ROLES = ("ordinal_ending", "ordinal_prefix", "denominator_prefix")
 class Cue:
     """A neighbour that decides a word: ``prev`` holds the words that may
     stand right before it and ``next`` the words right after it, as literal
-    folded words or built-in ``@`` classes. None matches any word."""
+    folded words or built-in ``@`` classes. A ``next`` item may also be a pair
+    (members, word): one or more members, then the word. None matches any word."""
     prev: frozenset[str] | None
-    next: frozenset[str] | None
+    next: frozenset | None
     then: str
 
 
@@ -984,6 +985,11 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         for name in names:
             if name in BUILTIN_CLASSES:
                 found.add(name)
+            elif name.startswith("@") and "+" in name:
+                head, word = name.split("+", 1)
+                if head not in cue_classes:
+                    raise ValueError(f"{lang}: the cue class {head!r} has no word list 'cue_{head[1:]}'")
+                found.add((cue_classes[head], fold(word)))
             elif name.startswith("@"):
                 if name not in cue_classes:
                     raise ValueError(f"{lang}: the cue class {name!r} has no word list 'cue_{name[1:]}'")

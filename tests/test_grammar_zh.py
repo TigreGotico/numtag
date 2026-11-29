@@ -329,3 +329,21 @@ def test_word_that_starts_with_ci_after_weekday_holds_no_number(text):
 
 def test_hour_after_weekday_is_no_count():
     assert zh("下周三十点开会") == [("十", "10", C)]
+
+
+# A numeral after a weekday continues a count only when the run ends in 次.
+@pytest.mark.parametrize("text, expected", [
+    ("星期三八点", [("八", "8", C)]), ("星期二五点钟", [("五", "5", C)]), ("礼拜三四月", [("四", "4", C)]),
+    ("周三九点开会", [("九", "9", C)]), ("周五两点", [("两", "2", C)]), ("周一三点半", [("三", "3", C)]),
+    ("周三三天后", [("三", "3", C)]), ("周三两个人", [("两", "2", C)]), ("周三五个学生", [("五", "5", C)]),
+    ("周三二十号", [("二十", "20", C)]), ("每周两千次", [("两千", "2000", C)]),
+    # 三五 is no number, so the run reads 3 and 5; "5 times on Wednesdays" is
+    # also a reading, and the mechanism gives the one that dev gives.
+    ("每周三五次", [("三", "3", C), ("五", "5", C)])])
+def test_numeral_after_weekday_without_ci(text, expected):
+    assert zh(text) == expected
+
+
+def test_yizao_after_weekday_reads_only_its_own_numeral():
+    # 一早 "early morning" reading 1 is a separate unspaced_word gap.
+    assert [m[1] for m in zh("周三一早")] == ["1"]

@@ -423,7 +423,7 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
             rest = script.fold(tokens[index + 1].text)
         for cue in cues.get(key, ()):
             if ((cue.prev is None or prev in cue.prev)
-                    and (cue.next is None or any(rest.startswith(w) for w in cue.next))):
+                    and (cue.next is None or any(_starts(rest, w) for w in cue.next))):
                 return cue.then != "number"
         return True
 
@@ -445,6 +445,20 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
             after_number = key in number_words
             k += size
     return found
+
+
+def _starts(text: str, cue) -> bool:
+    """``text`` starts with the cue word, or, for a cue ``(members, word)``,
+    with one or more members and then the word."""
+    if isinstance(cue, str):
+        return text.startswith(cue)
+    members, word = cue
+    k = 0
+    while step := next((len(m) for m in members if m and text.startswith(m, k)), 0):
+        k += step
+        if text.startswith(word, k):
+            return True
+    return False
 
 
 def _note_elisions(tokens: list[Token]) -> list[Token]:
