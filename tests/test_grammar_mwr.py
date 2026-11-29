@@ -87,3 +87,43 @@ def test_mwr_ordinal_suffixes_after_the_cardinal(text, expected):
 ])
 def test_mwr_ordinal_suffixes_leave_other_words(text, expected):
     assert read(text, "mwr") == expected
+
+
+F = "fraction"
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Bahal 1964 §5.2.2 p. 60: पूणौ दो 1¾, सवा दो 2¼, साढौ तीन 3½, साढा च्यार 4½
+    ("पूणौ दो सेर", [("पूणौ दो", "1.75", F)]),
+    ("सवा दो सेर", [("सवा दो", "2.25", F)]),
+    ("साढौ तीन सेर", [("साढौ तीन", "3.5", F)]),
+    ("साढा च्यार सेर", [("साढा च्यार", "4.5", F)]),
+    # before सौ the sum counts hundreds: पूण सौ 75, सवा सौ 125, पूणौ दो सौ 175
+    ("पूण सौ रुपिया", [("पूण सौ", "75", C)]),
+    ("सवा सौ रुपिया", [("सवा सौ", "125", C)]),
+    ("पूणौ दो सौ रुपिया", [("पूणौ दो सौ", "175", C)]),
+    # a lone सौ is 100 (Bahal "100. सौ")
+    ("सौ रुपिया", [("सौ", "100", C)]),
+])
+def test_mwr_prefix_addends_and_a_lone_hundred(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # a count and a part word: 2/3, 1/3, 2/4
+    ("खेत रो दो तिहाई हिस्सो", [("दो तिहाई", "2/3", F)]),
+    ("खेत रो एक तिहाई हिस्सो", [("एक तिहाई", "1/3", F)]),
+    ("रोटी रो दोय चौथाई हिस्सो", [("दोय चौथाई", "0.5", F)]),
+    # an ordinal form and हिस्सो: 1/10, 1/5
+    ("कमाई रो दसवौ हिस्सो", [("दसवौ हिस्सो", "0.1", F)]),
+    ("खेत रो पांचवों हिस्सो", [("पांचवों हिस्सो", "0.2", F)]),
+    # the denominator, मांय सूं or में सूं, the numerator and a part word: 6/10, 5/100
+    ("दस मांय सूं छः हिस्सा", [("दस मांय सूं छः हिस्सा", "0.6", F)]),
+    ("सौ में सूं पांच भाग", [("सौ में सूं पांच भाग", "0.05", F)]),
+    # बटा before a lone सौ: 24/100
+    ("चौबीस बटा सौ हिस्सो", [("चौबीस बटा सौ", "0.24", F)]),
+    # a half before a feminine noun: 1/2
+    ("आधी रोटी", [("आधी", "0.5", F)]),
+])
+def test_mwr_fractions(text, expected):
+    assert read(text, "mwr") == expected

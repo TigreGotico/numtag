@@ -218,6 +218,12 @@ class Grammar:
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
 
+    def _phrase_ends(self, i: int, phrases: frozenset[tuple[str, ...]]) -> list[int]:
+        """The end of each phrase that starts at position ``i``."""
+        words = self.tokens[i:]
+        return [i + len(p) for p in phrases if len(words) >= len(p)
+                and all(not t.is_digits and t.norm == w for t, w in zip(words, p))]
+
     def _after_vague(self, i: int) -> bool:
         """A vague quantity ("nekoliko") stands before position ``i``: right
         before it, with one clitic between, or before a scale word or
@@ -306,6 +312,10 @@ class Grammar:
                 and any(e.fraction_case for e in entries):
             return False
         return all(e.final for e in entries)
+
+    def _part_ordinals(self, i: int) -> list[Entry]:
+        """The one-word ordinals at ``i``: an ordinal entry, or an ordinal form of a unit, ten or hundred."""
+        return [*self._readings(i, "ordinal"), *(e for e in self._entries(i) if e.ordinal and e.role in CARDINAL_ROLES)]
 
     def _ordinal_form(self, i: int) -> bool:
         """True when every reading of the word at ``i`` that can be part of
@@ -1231,10 +1241,10 @@ class Grammar:
         found += [Parse(i + 1, Rational(e.numerator, e.value), ambiguous=e.ambiguous, parts=below(i, i + 1, e.value))
                   for e in self._readings(i, "denominator") if e.numerator]
         # "a décima parte", "uma quinta parte": an ordinal before a part noun
-        # names the part
+        # names the part, also as an ordinal form of a cardinal (mwr "दसवौ हिस्सो")
         if self._is_word(i + 1, self.lex.part_nouns):
             found += [Parse(i + 2, Rational("1", e.value), parts=below(i, i + 2, e.value))
-                      for e in self._readings(i, "ordinal")]
+                      for e in self._part_ordinals(i)]
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
@@ -1249,7 +1259,7 @@ class Grammar:
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
-                          for e in self._readings(end, "ordinal")]
+                          for e in self._part_ordinals(end)]
             # "um quinto andar" is the fifth floor, "um quinto do bolo" a fifth
             ordinal_after_article = end == i + 1 and self._is_word(i, self.lex.articles) \
                 and bool(self._readings(end, "ordinal")) and bool(self.lex.partitives) \
@@ -1328,10 +1338,10 @@ class Grammar:
             return []
         heads = [(i + 1, "100", _piece(Role.DENOMINATOR, i, i + 1, Rational("100")))] \
             if self._is_word(i, self.lex.fraction_per_hundred) else []
-        heads += [(run[-1].end + 1, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, run[-1].end + 1, _sum(run)))
+        heads += [(start, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, start, _sum(run)))
                   for run in self.cardinals(i)
                   if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) not in ("0", "1")
-                  and self._is_word(run[-1].end, self.lex.fraction_parts_of)]
+                  for start in self._phrase_ends(run[-1].end, self.lex.fraction_parts_of)]
         return [Parse(run[-1].end + 1, Rational(_whole(_sum(run)), denominator),
                       parts=below + _piece(Role.COUNT, start, run[-1].end + 1, _sum(run)))
                 for start, denominator, below in heads for run in self.cardinals(start)

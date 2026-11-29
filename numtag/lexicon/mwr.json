@@ -1,6 +1,29 @@
 {
  "format_version": 6,
  "words": {
+  "part_noun": {
+   "value": [
+    "हिस्सो",
+    "हिस्सा",
+    "भाग"
+   ],
+   "source": "SILVER: an ordinal before हिस्सो names one part (\"दसवौ हिस्सो\" is 1/10); no saved text prints the phrase. Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-3_djvu.txt), OCR text, line 78040: \"वित्त रा च्यार हिस्सा कीया । एक हिस्सो ले तेजसी नू दीयो\""
+  },
+  "fraction_parts_of": {
+   "value": [
+    "में सूं",
+    "मांय सूं"
+   ],
+   "source": "SILVER: \"दस मांय सूं छः हिस्सा\" (6 of 10 parts) is 6/10; no saved text prints a fraction so. में सूं and मांय सूं are \"out of\": Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text, line 59242: \"रेल रे डब्बे री बारी में सूं\"."
+  },
+  "fraction_part": {
+   "value": [
+    "हिस्सो",
+    "हिस्सा",
+    "भाग"
+   ],
+   "source": "SILVER, as fraction_parts_of. Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-3 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-3_djvu.txt), OCR text, line 78040: \"वित्त रा च्यार हिस्सा कीया । एक हिस्सो ले तेजसी नू दीयो\""
+  },
   "cue_out_verb": {
    "value": ["गयो", "गयौ", "गई", "नीसरियौ", "नीसरियो", "निकळियौ", "निकळ्यो", "निकळ्यौ"],
    "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, Khaṇḍ 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_khand1_djvu.txt, OCR text, line 123011, the example under ग्रासियौ sense 5, from Nainsi): \"ग्रासियों हुय बारै नीसरियौ\": बारै (outside) before a verb of going out. The list holds singular past forms of going and going out; a count of twelve takes a plural verb (structural, no external source)."
@@ -74,6 +97,10 @@
   }
  },
  "settings": {
+  "fraction_agreement": {
+   "value": false,
+   "source": "Lalas, Sitaram, Saṅkṣipt Rājasthānī Sabad Kos, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text, line 60503: \"चौथाई-स्त्री० चौथा भाग ।\"; line 87998: \"३ तीन चौथाई ।\"; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100, OCR line 1717: \"चौथाई, सवायो, दुग॒णो,\": the part word keeps one form after three."
+  },
   "scale": {
    "value": "short",
    "source": "structural, no external source: no word of the lexicon is a power of a million, so the scale is never read."
@@ -1983,6 +2010,79 @@
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60: \"पाव ¼, आधौ, साढौ~साढा ½, पूंण~पूंणौ, पूणौ ¾, सवा 1¼, डोढ, डोढौ, ड्यैढ 1½, ढाई~अढाई 2½, सूटौ 3½, ढचौ 4½\"; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार, पैलो, दूजो, दसवो, हजारबो, पाव, आधो, सवा, डोढ\""
   },
   {
+   "word": "सौ",
+   "role": "hundred",
+   "value": "100",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.1, book pp. 55-57: \"100. सौ\": सौ alone is 100."
+  },
+  {
+   "word": "सो",
+   "role": "hundred",
+   "value": "100",
+   "source": "Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार\": सो alone is 100."
+  },
+  {
+   "word": "बारह",
+   "role": "unit",
+   "value": "12",
+   "source": "SILVER: the Hindi spelling of बारै (12), as hi.json; no saved Marwari text prints it."
+  },
+  {
+   "word": "सवा",
+   "role": "prefix_addend",
+   "value": "1/4",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\", \"पूणौ दो 1¾\", \"पूणौ तीन 2¾\", \"सवा दो 2¼\", \"सवा तीन 3¼\", \"साढौ तीन~साढा तीन 3½\", \"साढौ च्यार~साढा च्यार 4½\", \"पूण सौ ७५\", \"सवा सौ १२५\""
+  },
+  {
+   "word": "साढौ",
+   "role": "prefix_addend",
+   "value": "1/2",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\", \"पूणौ दो 1¾\", \"पूणौ तीन 2¾\", \"सवा दो 2¼\", \"सवा तीन 3¼\", \"साढौ तीन~साढा तीन 3½\", \"साढौ च्यार~साढा च्यार 4½\", \"पूण सौ ७५\", \"सवा सौ १२५\""
+  },
+  {
+   "word": "साढा",
+   "role": "prefix_addend",
+   "value": "1/2",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\", \"पूणौ दो 1¾\", \"पूणौ तीन 2¾\", \"सवा दो 2¼\", \"सवा तीन 3¼\", \"साढौ तीन~साढा तीन 3½\", \"साढौ च्यार~साढा च्यार 4½\", \"पूण सौ ७५\", \"सवा सौ १२५\""
+  },
+  {
+   "word": "पूणौ",
+   "role": "prefix_addend",
+   "value": "-1/4",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\", \"पूणौ दो 1¾\", \"पूणौ तीन 2¾\", \"सवा दो 2¼\", \"सवा तीन 3¼\", \"साढौ तीन~साढा तीन 3½\", \"साढौ च्यार~साढा च्यार 4½\", \"पूण सौ ७५\", \"सवा सौ १२५\""
+  },
+  {
+   "word": "पूण",
+   "role": "rational",
+   "value": "3/4",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पूण सौ ७५\": the spelling of पूंण ¾ before सौ."
+  },
+  {
+   "word": "पौण",
+   "role": "rational",
+   "value": "3/4",
+   "ambiguous": true,
+   "source": "SILVER: a spelling of पूंण ¾ (Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60: \"पूंण~पूंणौ, पूणौ ¾\"); no saved text prints पौण as a number. The word is also wind: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 4-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt4-1_djvu.txt), OCR text, line 26826: \"वाड़ी पुल ज्यू, लेग्यौ पौण लुडाय\"."
+  },
+  {
+   "word": "आधी",
+   "role": "half",
+   "ambiguous": true,
+   "source": "Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-2 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt), OCR text, line 18246: \"सो डोकरी आधी रात में\": the feminine of आधौ before a feminine noun; Lalas, Sitaram, Saṅkṣipt Rājasthānī Sabad Kos, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text, line 6581: \"अरद्धी-देखो आधी ।\". The word is also a storm: line 1882: \"ञझड-पु० आधी, तफान\"."
+  },
+  {
+   "word": "चौथाई",
+   "role": "denominator",
+   "value": "4",
+   "source": "Lalas, Sitaram, Saṅkṣipt Rājasthānī Sabad Kos, vol. 1 (Papers/Languages/Indo-Aryan/Marwari/lalas_sanshipt_vol1_djvu.txt), OCR text, line 60503: \"चौथाई-स्त्री० चौथा भाग ।\"; line 87998: \"३ तीन चौथाई ।\"; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100, OCR line 1717: \"चौथाई, सवायो, दुग॒णो,\""
+  },
+  {
+   "word": "तिहाई",
+   "role": "denominator",
+   "value": "3",
+   "source": "SILVER: only a Hindi gloss of Lalas prints the word, as चौथाई (4) is a part word: Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text, line 24120: \"पाई-सं० स्त्री ०---१ एक छोटा सिधका जो एक पैसे का तिहाई भाग\"."
+  },
+  {
    "word": "आधो",
    "role": "half",
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60: \"पाव ¼, आधौ, साढौ~साढा ½, पूंण~पूंणौ, पूणौ ¾, सवा 1¼, डोढ, डोढौ, ड्यैढ 1½, ढाई~अढाई 2½, सूटौ 3½, ढचौ 4½\"; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार, पैलो, दूजो, दसवो, हजारबो, पाव, आधो, सवा, डोढ\""
@@ -3193,9 +3293,15 @@
       "ordinal-f-group": {"source": "a part of ordinal-f", "rules": [
         {"value": "0", "text": "बो;"},
         {"value": "1", "text": " =%ordinal-f=;"}
+      ]},
+      "over": {"source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पाव ¼\", \"आधौ, साढौ~साढा ½\", \"पूंण~पूंणौ, पूणौ ¾\", \"सवा 1¼\", \"डोढ, डोढौ, ड्यैढ 1½\", \"ढाई~अढाई 2½\", \"सूटौ 3½\", \"ढचौ 4½\"; \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\": \"पूणौ दो 1¾\", \"सवा दो 2¼\", \"साढौ तीन~साढा तीन 3½\". SILVER: \"एक तिहाई\" and \"दो तिहाई\", as the part word चौथाई of the lexicon; a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal, and a lone सौ (Bahal's \"100. सौ\") after बटा (\"चौबीस बटा सौ\"); no saved source", "rules": [
+        {"value": "0", "text": "बटा =%cardinal=;"},
+        {"value": "100", "text": "बटा सौ;"},
+        {"value": "101", "text": "बटा =%cardinal=;"}
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}]}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "1"}},
-    "decimal": {"word": "दशमलव", "places": 3, "source": "SILVER: the Hindi word (hi.json); no Marwari source."}
+    "decimal": {"word": "दशमलव", "places": 3, "source": "SILVER: the Hindi word (hi.json); no Marwari source."},
+    "fraction": {"mixed": false, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {}, "words": {"1/2": "आधौ", "1/3": "एक तिहाई", "2/3": "दो तिहाई", "1/4": "पाव", "3/4": "पूणौ", "5/4": "सवा", "3/2": "डोढ", "5/2": "ढाई", "7/2": "सूटौ", "9/2": "ढचौ"}, "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढौ {whole}", "3/4": "पूणौ {next}"}, "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal", "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पाव ¼\", \"आधौ, साढौ~साढा ½\", \"पूंण~पूंणौ, पूणौ ¾\", \"सवा 1¼\", \"डोढ, डोढौ, ड्यैढ 1½\", \"ढाई~अढाई 2½\", \"सूटौ 3½\", \"ढचौ 4½\"; \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\": \"पूणौ दो 1¾\", \"सवा दो 2¼\", \"साढौ तीन~साढा तीन 3½\". SILVER: \"एक तिहाई\" and \"दो तिहाई\", as the part word चौथाई of the lexicon; a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal, and a lone सौ (Bahal's \"100. सौ\") after बटा (\"चौबीस बटा सौ\"); no saved source"}
   }
 }
