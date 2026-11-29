@@ -29,16 +29,16 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 9
+FORMAT_VERSION = 10
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
 # 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
 # a version 7 file or newer the decimal key ``variant_word``, only a version 8
-# file or newer the keys of V8_SETTINGS and V8_WORDS, and only a version 9 file
-# the keys of V9_SETTINGS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+# file or newer the keys of V8_SETTINGS and V8_WORDS, only a version 9 file or
+# newer the keys of V9_SETTINGS, and only a version 10 file the keys of V10_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -47,6 +47,7 @@ V6_VERSION = 6
 V7_VERSION = 7
 V8_VERSION = 8
 V9_VERSION = 9
+V10_VERSION = 10
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -453,6 +454,9 @@ class Lexicon:
     # run of letters at the number words and ``unspaced_words``, longest first.
     word_spaces: bool = True
     unspaced_words: frozenset[str] = frozenset()
+    # The cues of each ``unspaced_cued_word``; a "number" cue keeps the word
+    # from being cut whole ("周三" in "每周三次").
+    unspaced_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
     # is no 105.
     joiner_marks_gap: bool = False
@@ -683,6 +687,7 @@ DEFAULT_WORDS = {
     "joiner_prefix": [],
     "clitic_prefix": [],
     "unspaced_word": [],
+    "unspaced_cued_word": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -756,6 +761,8 @@ V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbrevia
 V8_WORDS = frozenset(("unspaced_word",))
 # Keys that only a version 9 file holds.
 V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
+# Keys that only a version 10 file holds.
+V10_WORDS = frozenset(("unspaced_cued_word",))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -786,7 +793,9 @@ def _check(lang: str, data: dict) -> None:
     for section, allowed in (("settings", SETTINGS), ("words", WORDS | cue_lists)):
         _refuse(lang, section, data.get(section, ()), allowed)
         for name, item in data.get(section, {}).items():
-            _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS)
+            _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in V10_WORDS else set()))
+    for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
+        _check_cue(lang, "a cue of 'unspaced_cued_word'", cue, ("number", "word"))
     for name, item in data.get("inflection", {}).items():
         _refuse(lang, f"inflection {name!r}", item, INFLECTION_KEYS)
     if native := data.get("settings", {}).get("native_digits"):
@@ -799,16 +808,20 @@ def _check(lang: str, data: dict) -> None:
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V3_ENTRY_KEYS.get(role, ()), V3_VERSION)
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, ("context",), V6_VERSION)
         for cue in spec.get("context", ()):
-            where = f"a cue of entry {spec['word']!r}"
-            _refuse(lang, where, cue, CUE_KEYS)
-            if cue.get("then") not in CUE_VERDICTS or "source" not in cue or not ("prev" in cue or "next" in cue):
-                raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
-                                 f"{', '.join(map(repr, CUE_VERDICTS))}")
+            _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V10_WORDS, V10_VERSION)
+
+
+def _check_cue(lang: str, where: str, cue: dict, verdicts) -> None:
+    _refuse(lang, where, cue, CUE_KEYS)
+    if cue.get("then") not in verdicts or "source" not in cue or not ("prev" in cue or "next" in cue):
+        raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
+                         f"{', '.join(map(repr, verdicts))}")
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
@@ -1170,7 +1183,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiner_marks_gap=settings["joiner_marks_gap"],
         last_place_abbreviated=settings["last_place_abbreviated"],
         word_spaces=settings["word_spaces"],
-        unspaced_words=frozenset(fold(w) for w in words["unspaced_word"]),
+        unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
+        unspaced_cues=dict.fromkeys((fold(w) for w in words["unspaced_cued_word"]), tuple(
+            Cue(side(c.get("prev")), side(c.get("next")), c["then"])
+            for c in data["words"].get("unspaced_cued_word", {}).get("context", ()))),
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),

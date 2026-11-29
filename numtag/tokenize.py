@@ -247,7 +247,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              phrases: frozenset[tuple[str, ...]] = frozenset(), group_mark: str = ".",
              compounds: frozenset[str] = frozenset(), day_month: bool = False,
              suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "",
-             unspaced: frozenset[str] | None = None) -> list[Token]:
+             unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -394,7 +394,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
     if unspaced is not None:
-        tokens = _split_unspaced(tokens, number_words or frozenset(), unspaced, script)
+        tokens = _split_unspaced(tokens, number_words or frozenset(), unspaced, script, unspaced_cues or {})
     if number_words is None:
         return tokens
     if script.joiner_prefixes or script.clitic_prefixes:
@@ -405,16 +405,29 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
 
 
 def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced: frozenset[str],
-                    script: Script) -> list[Token]:
+                    script: Script, cues: dict) -> list[Token]:
     """Each word cut into the longest number word or unspaced word at each
     letter, or the letter alone where none starts. An unspaced word right after
-    a number word is not cut, so "万一" stays out of "一万一千". Each piece after
-    the first links to the one before it, and a word with no gap before it
-    links to the token before it."""
+    a number word is not cut, so "万一" stays out of "一万一千", and neither is
+    a cued word whose first matching cue says "number". Each piece after the
+    first links to the one before it, and a word with no gap before it links
+    to the token before it."""
     surfaces = number_words | unspaced
     longest = max(map(len, surfaces), default=1)
     found: list[Token] = []
-    for token in tokens:
+
+    def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
+        prev = found[-1].key if found and linked else None
+        rest = script.fold(word[end:])
+        if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
+            rest = script.fold(tokens[index + 1].text)
+        for cue in cues.get(key, ()):
+            if ((cue.prev is None or prev in cue.prev)
+                    and (cue.next is None or any(rest.startswith(w) for w in cue.next))):
+                return cue.then != "number"
+        return True
+
+    for index, token in enumerate(tokens):
         if token.is_digits:
             found.append(token)
             continue
@@ -423,7 +436,8 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
         while k < len(word):
             size = next((n for n in range(min(longest, len(word) - k), 1, -1)
                          if (key := script.fold(word[k:k + n])) in number_words
-                         or (key in unspaced and not after_number)), 1)
+                         or (key in unspaced and not after_number
+                             and cut_whole(key, word, k + n, index, linked or k > 0))), 1)
             piece = word[k:k + size]
             key = script.fold(piece)
             found.append(Token(piece, token.start + k, token.start + k + size, False,

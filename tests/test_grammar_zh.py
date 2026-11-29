@@ -286,13 +286,12 @@ def test_weekday_word_holds_no_number(text):
 
 # test_weekday_cjk.py, READS, TRAPS and test_mashang_is_no_last_week_marker:
 # 周一 to 周六 are the CLDR zh abbreviated weekday names, but numtag reads
-# their digit as a count (issue #490).
+# their digit as a count only before the classifier 次 (issue #490).
 WEEKDAY_ABBREVIATED = [
     "我们小区周三要停水，记得提前多接几桶水备着。", "图书馆下周一终于要重新开放了。", "下周三开会", "本周三开会",
     "本周一开会了", "上周五他来了", "上周一他来了", "这周四我们部门要去郊外爬山。", "这个周三开会", "马上周一了"]
 
 
-@pytest.mark.xfail(strict=True, reason="issue #490: 周X reads its digit as a count")
 @pytest.mark.parametrize("text", WEEKDAY_ABBREVIATED)
 def test_abbreviated_weekday_holds_no_number(text):
     assert zh(text) == []
@@ -303,6 +302,15 @@ def test_count_after_zhou_reads():
     assert zh("每周三次") == [("三", "3", C)]
 
 
-@pytest.mark.xfail(strict=True, reason="issue #490: 星期三 in unspaced_word hides the count in 每星期三次")
 def test_count_after_xingqi_reads():
     assert zh("每星期三次") == [("三", "3", C)]
+
+
+@pytest.mark.parametrize("text", ["每礼拜三次", "每週三次", "周三次"])
+def test_count_before_ci_after_any_week_word_reads(text):
+    assert zh(text) == [("三", "3", C)]
+
+
+@pytest.mark.parametrize("text", ["周三回家", "星期三回来", "每周三开会", "週五見"])
+def test_weekday_with_no_count_after_holds_no_number(text):
+    assert zh(text) == []

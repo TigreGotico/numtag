@@ -112,7 +112,7 @@ class TestSchema(unittest.TestCase):
         bad["entries"] = [{"word": "x", "role": "unit", "value": "1", "rank": 3, "source": "s"}]
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fi")
-        bad["format_version"] = 10
+        bad["format_version"] = 11
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fr-FR")
         bad["format_version"] = 2
@@ -155,7 +155,7 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (10, 0, "1", None):
+        for version in (11, 0, "1", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
@@ -174,10 +174,10 @@ class TestVersion(unittest.TestCase):
     def test_a_base_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
         base = _file("pt-PT")
-        base["format_version"] = 10
+        base["format_version"] = 11
         variants.write("base", base)
         variants.write("variant", {**_file("pt-BR"), "extends": "base"})
-        with self.assertRaisesRegex(ValueError, "base: format_version 10 is unknown"):
+        with self.assertRaisesRegex(ValueError, "base: format_version 11 is unknown"):
             load.__wrapped__("variant")
 
     def test_a_key_of_version_3_in_an_older_file_is_refused_by_name(self):
@@ -228,6 +228,37 @@ class TestVersion(unittest.TestCase):
             with self.subTest(key=key), self.assertRaisesRegex(
                     ValueError, f"variant: the key '{key}' in settings needs format_version 9"):
                 load.__wrapped__("variant")
+
+    def test_a_word_list_of_version_10_in_an_older_file_is_refused_by_name(self):
+        variants = Variants(self)
+        data = _file("zh")
+        data["format_version"] = 9
+        variants.write("variant", data)
+        with self.assertRaisesRegex(
+                ValueError, "variant: the key 'unspaced_cued_word' in words needs format_version 10"):
+            load.__wrapped__("variant")
+
+    def test_the_schema_refuses_a_version_10_word_list_in_an_older_file(self):
+        bad = _file("zh")
+        bad["format_version"] = 9
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(bad)))
+
+    def test_a_cue_of_unspaced_cued_word_needs_a_verdict_that_it_reads(self):
+        variants = Variants(self)
+        data = _file("zh")
+        data["words"]["unspaced_cued_word"]["context"] = [{"next": ["次"], "then": "homograph", "source": "test"}]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: a cue of 'unspaced_cued_word' needs"):
+            load.__wrapped__("variant")
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_only_unspaced_cued_word_holds_a_context(self):
+        variants = Variants(self)
+        data = _file("zh")
+        data["words"]["unspaced_word"]["context"] = data["words"]["unspaced_cued_word"]["context"]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: unknown key 'context' in words 'unspaced_word'"):
+            load.__wrapped__("variant")
 
     def test_a_file_of_version_2_reads_in_version_3(self):
         variants = Variants(self)
