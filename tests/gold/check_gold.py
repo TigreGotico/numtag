@@ -22,12 +22,13 @@ REASONS = {"article", "homograph"}
 SCALES = {"long", "short"}
 WHOLE = re.compile(r"-?[0-9]+")
 #: the marks that make a value a decimal, per gold file: a digit mark or a word
+UNSPACED = {"zh", "ja"}
 DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula", "virgula"),
                  "en": (".", "point"), "de": (",", "komma"), "nl": (",", "komma"), "fy": (",", "komma"),
                  "da": (",", "komma"), "sv": (",", "komma"), "nb": (",", "komma"), "nn": (",", "komma"),
                  "fi": (",", "pilkku"), "et": (",", "koma"), "hu": (",", "egész"),
                  "tr": (",", "virgül"), "az": (",", "tam", "vergül"),
-                 "el": (",", "κόμμα"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
+                 "el": (",", "κόμμα"), "zh": (".", "点", "點"), "ja": (".", "点"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
                  "fa": (".", "٫", "ممیز"), "kab": (",",),
                  "ru": (",", "целых", "целая", "целой", "запятая"), "uk": (",", "цілих", "ціла", "цілої", "кома"),
                  "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek", "całych", "cała", "całe"),
@@ -100,9 +101,11 @@ def check_row(row, lang: str = "") -> None:
             first = span[1]
         assert not _is_edge_noise(first), f"span {span!r} starts with space, punctuation or a symbol"
         assert not _is_edge_noise(span[-1]), f"span {span!r} ends with space, punctuation or a symbol"
-        # a unit may touch digits ("3,5kg"); a letter run or a digit run may not go on
-        assert start == 0 or not _same_run(text[start - 1], span[0]), f"span {span!r} starts inside a word"
-        assert end == len(text) or not _same_run(span[-1], text[end]), f"span {span!r} ends inside a word"
+        # a unit may touch digits ("3,5kg"); a letter run or a digit run may not go on,
+        # except in scripts that write no spaces between words
+        unspaced = lang in UNSPACED and not span[0].isdigit()
+        assert unspaced or start == 0 or not _same_run(text[start - 1], span[0]), f"span {span!r} starts inside a word"
+        assert unspaced or end == len(text) or not _same_run(span[-1], text[end]), f"span {span!r} ends inside a word"
         assert not (span[-1].isdigit() and text[end:end + 1] in (",", ".")
                     and text[end + 1:end + 2].isdigit()), f"span {span!r} stops before a digit mark"
         assert not (span[0].isdigit() and start >= 2 and text[start - 1] in (",", ".")
