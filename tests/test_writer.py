@@ -1736,3 +1736,28 @@ class TestRussian(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestChinese(unittest.TestCase):
+    def _texts(self, value, form=SpokenForm.CARDINAL):
+        return [(s.text, s.reason.value) for s in spell(value, "zh", form=form)]
+
+    def test_zero_marks(self):
+        # CLDR 47 zh.xml: %%cardinal2..5 "1: 零=%spellout-numbering=;" for counts;
+        # %spellout-ordinal "第=%spellout-numbering=" with %%number2..5 "1: 〇=%spellout-numbering=;"
+        for value, cardinal, ordinal in (("205", "二百零五", "第二百〇五"), ("1005", "一千零五", "第一千〇五"),
+                                         ("10005", "一万零五", "第一万〇五"), ("100000005", "一亿零五", "第一亿〇五")):
+            self.assertEqual(self._texts(value)[0], (cardinal, "standard"))
+            self.assertEqual(self._texts(value, SpokenForm.ORDINAL), [(ordinal, "standard")])
+
+    def test_abbreviated_last_place(self):
+        # AllSet Chinese Grammar Wiki: 150 "is often read as 一百五"; after 千 and 万 SILVER
+        cases = {"150": "一百五", "110": "一百一", "2500": "二千五", "25000": "二万五", "15000": "一万五"}
+        for value, short in cases.items():
+            texts = self._texts(value)
+            self.assertEqual(texts[-1], (short, "variant_spelling"))
+            self.assertEqual([m.value for m in tag_numbers(short, "zh")], [value])
+        for value in ("1050", "50", "15", "250000", "1500000000", "105"):
+            self.assertEqual(len(self._texts(value)), 1, value)
+        self.assertEqual(len(self._texts("150", SpokenForm.ORDINAL)), 1)
+        self.assertEqual([s.text for s in spell("150", "ja")], ["百五十"])
