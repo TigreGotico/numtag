@@ -2,82 +2,82 @@
 {"text": "教室里有两个学生。", "mentions": [{"start": 4, "end": 5, "value": "2", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了三公里。", "mentions": [{"start": 4, "end": 5, "value": "3", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有四只猫。", "mentions": [{"start": 4, "end": 5, "value": "4", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第五次会议。", "mentions": [{"start": 2, "end": 4, "value": "5", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第五次会议。", "mentions": [{"start": 2, "end": 4, "value": "5", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "桌上有六张纸。", "mentions": [{"start": 3, "end": 4, "value": "6", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共七页。", "mentions": [{"start": 5, "end": 6, "value": "7", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是八元。", "mentions": [{"start": 3, "end": 4, "value": "8", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了九本书。", "mentions": [{"start": 3, "end": 4, "value": "9", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他得了第十名。", "mentions": [{"start": 3, "end": 5, "value": "10", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "他得了第十名。", "mentions": [{"start": 3, "end": 5, "value": "10", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "我们走了十一公里。", "mentions": [{"start": 4, "end": 6, "value": "11", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有十二只猫。", "mentions": [{"start": 4, "end": 6, "value": "12", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出十三台电脑。", "mentions": [{"start": 6, "end": 8, "value": "13", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有十四张纸。", "mentions": [{"start": 3, "end": 5, "value": "14", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "请看第十五章。", "mentions": [{"start": 2, "end": 5, "value": "15", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "请看第十五章。", "mentions": [{"start": 2, "end": 5, "value": "15", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "价格是十六元。", "mentions": [{"start": 3, "end": 5, "value": "16", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了十七本书。", "mentions": [{"start": 3, "end": 5, "value": "17", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有十八个学生。", "mentions": [{"start": 4, "end": 6, "value": "18", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了十九公里。", "mentions": [{"start": 4, "end": 6, "value": "19", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第二十次会议。", "mentions": [{"start": 2, "end": 5, "value": "20", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第二十次会议。", "mentions": [{"start": 2, "end": 5, "value": "20", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "今年公司卖出六十二台电脑。", "mentions": [{"start": 6, "end": 9, "value": "62", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有四十张纸。", "mentions": [{"start": 3, "end": 5, "value": "40", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共七十一页。", "mentions": [{"start": 5, "end": 8, "value": "71", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是二十七元。", "mentions": [{"start": 3, "end": 6, "value": "27", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他得了第三十名。", "mentions": [{"start": 3, "end": 6, "value": "30", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "他得了第三十名。", "mentions": [{"start": 3, "end": 6, "value": "30", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "教室里有八十九个学生。", "mentions": [{"start": 4, "end": 7, "value": "89", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了三十三公里。", "mentions": [{"start": 4, "end": 7, "value": "33", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有六十七只猫。", "mentions": [{"start": 4, "end": 7, "value": "67", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出二十八台电脑。", "mentions": [{"start": 6, "end": 9, "value": "28", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "请看第八十五章。", "mentions": [{"start": 2, "end": 6, "value": "85", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "请看第八十五章。", "mentions": [{"start": 2, "end": 6, "value": "85", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "这本书一共四十八页。", "mentions": [{"start": 5, "end": 8, "value": "48", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是二十五元。", "mentions": [{"start": 3, "end": 6, "value": "25", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了三十二本书。", "mentions": [{"start": 3, "end": 6, "value": "32", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有七十六个学生。", "mentions": [{"start": 4, "end": 7, "value": "76", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第七十四次会议。", "mentions": [{"start": 2, "end": 6, "value": "74", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第七十四次会议。", "mentions": [{"start": 2, "end": 6, "value": "74", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "院子里有二十九只猫。", "mentions": [{"start": 4, "end": 7, "value": "29", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出三十六台电脑。", "mentions": [{"start": 6, "end": 9, "value": "36", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有二十六张纸。", "mentions": [{"start": 3, "end": 6, "value": "26", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共五十六页。", "mentions": [{"start": 5, "end": 8, "value": "56", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他得了第九十四名。", "mentions": [{"start": 3, "end": 7, "value": "94", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "他得了第九十四名。", "mentions": [{"start": 3, "end": 7, "value": "94", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "他买了二十四本书。", "mentions": [{"start": 3, "end": 6, "value": "24", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有七十三个学生。", "mentions": [{"start": 4, "end": 7, "value": "73", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了五十七公里。", "mentions": [{"start": 4, "end": 7, "value": "57", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有九十一只猫。", "mentions": [{"start": 4, "end": 7, "value": "91", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "请看第三十五章。", "mentions": [{"start": 2, "end": 6, "value": "35", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "请看第三十五章。", "mentions": [{"start": 2, "end": 6, "value": "35", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "桌上有六十一张纸。", "mentions": [{"start": 3, "end": 6, "value": "61", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共九十页。", "mentions": [{"start": 5, "end": 7, "value": "90", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是五十八元。", "mentions": [{"start": 3, "end": 6, "value": "58", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了七十九本书。", "mentions": [{"start": 3, "end": 6, "value": "79", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第七十七次会议。", "mentions": [{"start": 2, "end": 6, "value": "77", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第七十七次会议。", "mentions": [{"start": 2, "end": 6, "value": "77", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "我们走了六百九十九公里。", "mentions": [{"start": 4, "end": 9, "value": "699", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有五百零六只猫。", "mentions": [{"start": 4, "end": 8, "value": "506", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出一百五十台电脑。", "mentions": [{"start": 6, "end": 10, "value": "150", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有三百二十六张纸。", "mentions": [{"start": 3, "end": 8, "value": "326", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他得了第一百四十七名。", "mentions": [{"start": 3, "end": 9, "value": "147", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "他得了第一百四十七名。", "mentions": [{"start": 3, "end": 9, "value": "147", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "价格是六百七十元。", "mentions": [{"start": 3, "end": 7, "value": "670", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了九百七十九本书。", "mentions": [{"start": 3, "end": 8, "value": "979", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有二百三十六个学生。", "mentions": [{"start": 4, "end": 9, "value": "236", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了三百九十六公里。", "mentions": [{"start": 4, "end": 9, "value": "396", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "请看第五百二十九章。", "mentions": [{"start": 2, "end": 8, "value": "529", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "请看第五百二十九章。", "mentions": [{"start": 2, "end": 8, "value": "529", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "今年公司卖出二百四十七台电脑。", "mentions": [{"start": 6, "end": 11, "value": "247", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有六百五十三张纸。", "mentions": [{"start": 3, "end": 8, "value": "653", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共二百二十页。", "mentions": [{"start": 5, "end": 9, "value": "220", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是六百八十四元。", "mentions": [{"start": 3, "end": 8, "value": "684", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第四百一十五次会议。", "mentions": [{"start": 2, "end": 8, "value": "415", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第四百一十五次会议。", "mentions": [{"start": 2, "end": 8, "value": "415", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "教室里有六百七十三个学生。", "mentions": [{"start": 4, "end": 9, "value": "673", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了九百三十五公里。", "mentions": [{"start": 4, "end": 9, "value": "935", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "院子里有七百九十八只猫。", "mentions": [{"start": 4, "end": 9, "value": "798", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出二百八十五台电脑。", "mentions": [{"start": 6, "end": 11, "value": "285", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他得了第二百〇五名。", "mentions": [{"start": 3, "end": 8, "value": "205", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "他得了第二百零五名。", "mentions": [{"start": 3, "end": 8, "value": "205", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "这本书一共六百九十五页。", "mentions": [{"start": 5, "end": 10, "value": "695", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "价格是七百五十四元。", "mentions": [{"start": 3, "end": 8, "value": "754", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "他买了二百九十二本书。", "mentions": [{"start": 3, "end": 8, "value": "292", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有四百八十一个学生。", "mentions": [{"start": 4, "end": 9, "value": "481", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "请看第一百九十九章。", "mentions": [{"start": 2, "end": 8, "value": "199", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "请看第一百九十九章。", "mentions": [{"start": 2, "end": 8, "value": "199", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "院子里有六百六十只猫。", "mentions": [{"start": 4, "end": 8, "value": "660", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出八百二十九台电脑。", "mentions": [{"start": 6, "end": 11, "value": "829", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有一百六十四张纸。", "mentions": [{"start": 3, "end": 8, "value": "164", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "这本书一共六百七十七页。", "mentions": [{"start": 5, "end": 10, "value": "677", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这是第一百六十一次会议。", "mentions": [{"start": 2, "end": 8, "value": "161", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-ordinal (zh.xml)"}
+{"text": "这是第一百六十一次会议。", "mentions": [{"start": 2, "end": 8, "value": "161", "kind": "ordinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml); 零 in an ordinal per English Wikipedia, Chinese numerals, rev 1382475013"}
 {"text": "他买了四千三百七十四本书。", "mentions": [{"start": 3, "end": 10, "value": "4374", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "教室里有九千一百三十三个学生。", "mentions": [{"start": 4, "end": 11, "value": "9133", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "我们走了九千七百一十一公里。", "mentions": [{"start": 4, "end": 11, "value": "9711", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
@@ -108,45 +108,45 @@
 {"text": "院子里有七千九百零九只猫。", "mentions": [{"start": 4, "end": 10, "value": "7909", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "今年公司卖出一千六百四十二台电脑。", "mentions": [{"start": 6, "end": 13, "value": "1642", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
 {"text": "桌上有二千二百七十一张纸。", "mentions": [{"start": 3, "end": 10, "value": "2271", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共七千四百九十一万三千六百五十九页。", "mentions": [{"start": 5, "end": 20, "value": "74913659", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是七千六百九十二万零二百三十九元。", "mentions": [{"start": 3, "end": 17, "value": "76920239", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他买了四千二百一十二万零四百七十八本书。", "mentions": [{"start": 3, "end": 17, "value": "42120478", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "教室里有四千五百六十六万零四百五十个学生。", "mentions": [{"start": 4, "end": 17, "value": "45660450", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "我们走了九千三百三十三万零九百六十四公里。", "mentions": [{"start": 4, "end": 18, "value": "93330964", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "院子里有四千七百零一万零一百四十七只猫。", "mentions": [{"start": 4, "end": 17, "value": "47010147", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "今年公司卖出七千九百七十八万四千九百七十四台电脑。", "mentions": [{"start": 6, "end": 21, "value": "79784974", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "桌上有六千六百六十七万二千五百六十二张纸。", "mentions": [{"start": 3, "end": 18, "value": "66672562", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共七千七百八十四万二千二百一十六页。", "mentions": [{"start": 5, "end": 20, "value": "77842216", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是六千一百二十四万零八百四十三元。", "mentions": [{"start": 3, "end": 17, "value": "61240843", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他买了九百二十三万九千二百零六本书。", "mentions": [{"start": 3, "end": 15, "value": "9239206", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "教室里有一千二百五十七万二千二百四十一个学生。", "mentions": [{"start": 4, "end": 19, "value": "12572241", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "我们走了三千六百二十四万零六百三十六公里。", "mentions": [{"start": 4, "end": 18, "value": "36240636", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "院子里有六千三百六十四万二千四百零一只猫。", "mentions": [{"start": 4, "end": 18, "value": "63642401", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "今年公司卖出九千三百五十六万五千四百零二台电脑。", "mentions": [{"start": 6, "end": 20, "value": "93565402", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "桌上有八千九百一十五万一千张纸。", "mentions": [{"start": 3, "end": 13, "value": "89151000", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共八百七十三万四千一百四十九页。", "mentions": [{"start": 5, "end": 18, "value": "8734149", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是八百一十五万二千九百一十二元。", "mentions": [{"start": 3, "end": 16, "value": "8152912", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他买了九千八百一十四万四千五百四十四本书。", "mentions": [{"start": 3, "end": 18, "value": "98144544", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "教室里有九千四百一十六万二千六百六十五个学生。", "mentions": [{"start": 4, "end": 19, "value": "94162665", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "我们走了四千一百五十六万四千七百九十八公里。", "mentions": [{"start": 4, "end": 19, "value": "41564798", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "院子里有八千六百八十六万六千一百六十四只猫。", "mentions": [{"start": 4, "end": 19, "value": "86866164", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "今年公司卖出七千七百五十八万零六百二十九台电脑。", "mentions": [{"start": 6, "end": 20, "value": "77580629", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "桌上有九千一百四十四万四千一百零五张纸。", "mentions": [{"start": 3, "end": 17, "value": "91444105", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共五千九百八十二万二千八百九十一页。", "mentions": [{"start": 5, "end": 20, "value": "59822891", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是三千八百二十万七千七百六十五元。", "mentions": [{"start": 3, "end": 17, "value": "38207765", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他买了九千六百一十九万四千一百五十四本书。", "mentions": [{"start": 3, "end": 18, "value": "96194154", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "教室里有五千一百七十九万零五十个学生。", "mentions": [{"start": 4, "end": 15, "value": "51790050", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "我们走了八千九百七十五万五千零四十八公里。", "mentions": [{"start": 4, "end": 18, "value": "89755048", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "院子里有四千六百五十八万四千二百五十七只猫。", "mentions": [{"start": 4, "end": 19, "value": "46584257", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "今年公司卖出六十三亿七千七百九十三万三千四百五十八台电脑。", "mentions": [{"start": 6, "end": 25, "value": "6377933458", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "桌上有九十四亿一千一百六十九万六千八百七十张纸。", "mentions": [{"start": 3, "end": 21, "value": "9411696870", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共四十八亿九千七百八十八万九千九百一十二页。", "mentions": [{"start": 5, "end": 24, "value": "4897889912", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是三亿五千三百二十万七千二百九十六元。", "mentions": [{"start": 3, "end": 19, "value": "353207296", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "他买了七十六亿九千四百五十万二千八百四十九本书。", "mentions": [{"start": 3, "end": 21, "value": "7694502849", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "教室里有九十二亿四千五百四十四万六千六百零七个学生。", "mentions": [{"start": 4, "end": 22, "value": "9245446607", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "我们走了五十四亿五千八百四十六万四千八百九十九公里。", "mentions": [{"start": 4, "end": 23, "value": "5458464899", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "院子里有八十一亿三千七百六十九万六千一百七十六只猫。", "mentions": [{"start": 4, "end": 23, "value": "8137696176", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "今年公司卖出四亿四千六百零九万四千零五十五台电脑。", "mentions": [{"start": 6, "end": 21, "value": "446094055", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "桌上有六十三亿二千四百二十一万二千四百八十二张纸。", "mentions": [{"start": 3, "end": 22, "value": "6324212482", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "这本书一共六十七亿五千四百七十九万三千七百四十五页。", "mentions": [{"start": 5, "end": 24, "value": "6754793745", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
-{"text": "价格是三十八亿九千四百一十万四千六百六十五元。", "mentions": [{"start": 3, "end": 21, "value": "3894104665", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有七千四百九十一万三千六百五十九人。", "mentions": [{"start": 5, "end": 20, "value": "74913659", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有七千六百九十二万零二百三十九人。", "mentions": [{"start": 5, "end": 19, "value": "76920239", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有四千二百一十二万零四百七十八人。", "mentions": [{"start": 5, "end": 19, "value": "42120478", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有四千五百六十六万零四百五十人。", "mentions": [{"start": 5, "end": 18, "value": "45660450", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千三百三十三万零九百六十四人。", "mentions": [{"start": 5, "end": 19, "value": "93330964", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有四千七百零一万零一百四十七人。", "mentions": [{"start": 5, "end": 18, "value": "47010147", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有七千九百七十八万四千九百七十四人。", "mentions": [{"start": 5, "end": 20, "value": "79784974", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有六千六百六十七万二千五百六十二人。", "mentions": [{"start": 5, "end": 20, "value": "66672562", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有七千七百八十四万二千二百一十六人。", "mentions": [{"start": 5, "end": 20, "value": "77842216", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有六千一百二十四万零八百四十三人。", "mentions": [{"start": 5, "end": 19, "value": "61240843", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九百二十三万九千二百零六人。", "mentions": [{"start": 5, "end": 17, "value": "9239206", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有一千二百五十七万二千二百四十一人。", "mentions": [{"start": 5, "end": 20, "value": "12572241", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有三千六百二十四万零六百三十六人。", "mentions": [{"start": 5, "end": 19, "value": "36240636", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有六千三百六十四万二千四百零一人。", "mentions": [{"start": 5, "end": 19, "value": "63642401", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千三百五十六万五千四百零二人。", "mentions": [{"start": 5, "end": 19, "value": "93565402", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有八千九百一十五万一千人。", "mentions": [{"start": 5, "end": 15, "value": "89151000", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有八百七十三万四千一百四十九人。", "mentions": [{"start": 5, "end": 18, "value": "8734149", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有八百一十五万二千九百一十二人。", "mentions": [{"start": 5, "end": 18, "value": "8152912", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千八百一十四万四千五百四十四人。", "mentions": [{"start": 5, "end": 20, "value": "98144544", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千四百一十六万二千六百六十五人。", "mentions": [{"start": 5, "end": 20, "value": "94162665", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有四千一百五十六万四千七百九十八人。", "mentions": [{"start": 5, "end": 20, "value": "41564798", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有八千六百八十六万六千一百六十四人。", "mentions": [{"start": 5, "end": 20, "value": "86866164", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有七千七百五十八万零六百二十九人。", "mentions": [{"start": 5, "end": 19, "value": "77580629", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千一百四十四万四千一百零五人。", "mentions": [{"start": 5, "end": 19, "value": "91444105", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有五千九百八十二万二千八百九十一人。", "mentions": [{"start": 5, "end": 20, "value": "59822891", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有三千八百二十万七千七百六十五人。", "mentions": [{"start": 5, "end": 19, "value": "38207765", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有九千六百一十九万四千一百五十四人。", "mentions": [{"start": 5, "end": 20, "value": "96194154", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有五千一百七十九万零五十人。", "mentions": [{"start": 5, "end": 16, "value": "51790050", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有八千九百七十五万五千零四十八人。", "mentions": [{"start": 5, "end": 19, "value": "89755048", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这个城市有四千六百五十八万四千二百五十七人。", "mentions": [{"start": 5, "end": 20, "value": "46584257", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是六十三亿七千七百九十三万三千四百五十八元。", "mentions": [{"start": 10, "end": 29, "value": "6377933458", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是九十四亿一千一百六十九万六千八百七十元。", "mentions": [{"start": 10, "end": 28, "value": "9411696870", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是四十八亿九千七百八十八万九千九百一十二元。", "mentions": [{"start": 10, "end": 29, "value": "4897889912", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是三亿五千三百二十万七千二百九十六元。", "mentions": [{"start": 10, "end": 26, "value": "353207296", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是七十六亿九千四百五十万二千八百四十九元。", "mentions": [{"start": 10, "end": 28, "value": "7694502849", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是九十二亿四千五百四十四万六千六百零七元。", "mentions": [{"start": 10, "end": 28, "value": "9245446607", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是五十四亿五千八百四十六万四千八百九十九元。", "mentions": [{"start": 10, "end": 29, "value": "5458464899", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是八十一亿三千七百六十九万六千一百七十六元。", "mentions": [{"start": 10, "end": 29, "value": "8137696176", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是四亿四千六百零九万四千零五十五元。", "mentions": [{"start": 10, "end": 25, "value": "446094055", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是六十三亿二千四百二十一万二千四百八十二元。", "mentions": [{"start": 10, "end": 29, "value": "6324212482", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是六十七亿五千四百七十九万三千七百四十五元。", "mentions": [{"start": 10, "end": 29, "value": "6754793745", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}
+{"text": "这家公司去年的收入是三十八亿九千四百一十万四千六百六十五元。", "mentions": [{"start": 10, "end": 28, "value": "3894104665", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (zh.xml)"}

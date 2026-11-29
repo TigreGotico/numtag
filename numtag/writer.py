@@ -329,8 +329,11 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
             reason = variant["reason"] if number == 0 else "variant_spelling"
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
-    if form is SpokenForm.CARDINAL and spellings and (short := _abbreviated(writer.name, value, spellings[0].text)):
-        spellings.append(Spelling(short, SpellingReason.VARIANT_SPELLING, len(spellings)))
+    if form is SpokenForm.CARDINAL:
+        for spelling in list(spellings):
+            short = _abbreviated(writer.name, value, spelling.text)
+            if short and all(short != seen.text for seen in spellings):
+                spellings.append(Spelling(short, SpellingReason.VARIANT_SPELLING, len(spellings)))
     return tuple(spellings)
 
 
