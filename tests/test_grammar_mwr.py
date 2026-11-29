@@ -127,3 +127,13 @@ def test_mwr_prefix_addends_and_a_lone_hundred(text, expected):
 ])
 def test_mwr_fractions(text, expected):
     assert read(text, "mwr") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no saved Marwari source says that पैलो and दूजो stay ordinals before a part noun, so part_noun_skips_ordinals is unset for mwr")
+@pytest.mark.parametrize("text, expected", [
+    # part 2 and part 1 of a work, not 1/2 and 1/1
+    ("किताब रो दूजो हिस्सो", [("दूजो", "2", "ordinal")]),
+    ("किताब रो पैलो भाग", [("पैलो", "1", "ordinal")]),
+])
+def test_mwr_first_and_second_part_of_a_work(text, expected):
+    assert read(text, "mwr") == expected

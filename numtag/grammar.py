@@ -218,11 +218,9 @@ class Grammar:
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
 
-    def _phrase_ends(self, i: int, phrases: frozenset[tuple[str, ...]]) -> list[int]:
-        """The end of each phrase that starts at position ``i``."""
-        words = self.tokens[i:]
-        return [i + len(p) for p in phrases if len(words) >= len(p)
-                and all(not t.is_digits and t.norm == w for t, w in zip(words, p))]
+    def _is_phrase(self, i: int, phrase: tuple[str, ...]) -> bool:
+        return i + len(phrase) <= len(self.tokens) and all(
+            not token.is_digits and token.norm == word for token, word in zip(self.tokens[i:], phrase))
 
     def _after_vague(self, i: int) -> bool:
         """A vague quantity ("nekoliko") stands before position ``i``: right
@@ -315,7 +313,8 @@ class Grammar:
 
     def _part_ordinals(self, i: int) -> list[Entry]:
         """The one-word ordinals at ``i``: an ordinal entry, or an ordinal form of a unit, ten or hundred."""
-        return [*self._readings(i, "ordinal"), *(e for e in self._entries(i) if e.ordinal and e.role in CARDINAL_ROLES)]
+        return [e for e in (*self._readings(i, "ordinal"), *(e for e in self._entries(i) if e.ordinal and e.role in CARDINAL_ROLES))
+                if e.value not in self.lex.part_noun_skips_ordinals]
 
     def _ordinal_form(self, i: int) -> bool:
         """True when every reading of the word at ``i`` that can be part of
@@ -1338,10 +1337,11 @@ class Grammar:
             return []
         heads = [(i + 1, "100", _piece(Role.DENOMINATOR, i, i + 1, Rational("100")))] \
             if self._is_word(i, self.lex.fraction_per_hundred) else []
-        heads += [(start, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, start, _sum(run)))
+        heads += [(run[-1].end + len(phrase), _whole(_sum(run)),
+                   _piece(Role.DENOMINATOR, i, run[-1].end + len(phrase), _sum(run)))
                   for run in self.cardinals(i)
                   if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) not in ("0", "1")
-                  for start in self._phrase_ends(run[-1].end, self.lex.fraction_parts_of)]
+                  for phrase in self.lex.fraction_parts_of if self._is_phrase(run[-1].end, phrase)]
         return [Parse(run[-1].end + 1, Rational(_whole(_sum(run)), denominator),
                       parts=below + _piece(Role.COUNT, start, run[-1].end + 1, _sum(run)))
                 for start, denominator, below in heads for run in self.cardinals(start)
