@@ -277,6 +277,42 @@ class TestMarwari(unittest.TestCase):
         self.assertEqual([self.say(v) for v in ("1/5", "3/8", "24/100", "101/200")],
                          ["एक बटा पाच", "तीन बटा आठ", "चौईस बटा सौ", "एक सौ एक बटा दो सौ"])
 
+    def test_the_lalas_and_hindi_spellings_follow_bahal(self):
+        # Bahal §5.2.1 "40. चालीस", "16. सोळे"; Lalas p. 393 "चाळीस", p. 5850 "सोळा"; Lalas "दोय-देखो 'दो'"
+        def every(value):
+            return [s.text for s in spell(value, "mwr")]
+        self.assertEqual(every("16"), ["सोळे", "सोळा"])
+        self.assertEqual(every("240"), ["दो सौ चालीस", "दोय सौ चाळीस"])
+        self.assertEqual(every("27000000"), ["दो किरोड़ सित्तर लाख", "दोय करोड़ सित्तर लाख", "दो करोड़ सित्तर लाख"])
+
+    def test_the_decimal_word_is_lalas_dasamlav(self):
+        # Lalas, Rajasthani Sabad Kos pt 2-2, line 10300: "दसमलव-सं०पु० [सं० दशमलव]"
+        self.assertEqual(self.say("2.5"), "दो दसमलव पाच")
+
+    def test_the_vo_and_von_ordinals(self):
+        # Swami §100 "दसवो"; line 6908 "पाचवो, सातवो, दसवों"
+        every = [s.text for s in spell("10", "mwr", form="ordinal")]
+        self.assertIn("दसवो", every)
+        self.assertIn("दसवों", every)
+
+    def test_the_reader_reads_every_cardinal_ordinal_and_decimal_spelling_back(self):
+        failures = []
+        values = [*range(0, 120), 240, 999, 1735, 50000, 1234567, 27000000, 152796498]
+        for value in values:
+            for form, kind in (("cardinal", "cardinal"), ("ordinal", "ordinal")):
+                if form == "ordinal" and value == 0:
+                    continue
+                for gender in ((None,) if form == "cardinal" else ("masculine", "feminine")):
+                    for spelling in spell(str(value), "mwr", form=form, gender=gender):
+                        found = [(m.text, m.value, m.kind.value) for m in tag_numbers(spelling.text, "mwr")]
+                        if found != [(spelling.text, str(value), kind)]:
+                            failures.append((value, spelling.text, found))
+        for spelling in spell("424.45", "mwr"):
+            found = [(m.value, m.kind.value) for m in tag_numbers(spelling.text, "mwr")]
+            if found != [("424.45", "decimal")]:
+                failures.append(("424.45", spelling.text, found))
+        self.assertEqual(failures[:5], [])
+
     def test_the_reader_reads_every_fraction_spelling_back(self):
         failures = []
         for bottom in (*range(2, 13), 100, 200):
