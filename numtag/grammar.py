@@ -34,11 +34,9 @@ from numtag.tokenize import Token
 ZERO = Rational("0")
 ONE = Rational("1")
 HALF = Rational("1", "2")
-# The power of ten of "mil" and "thousand", whose cardinal counts a larger
-# scale noun ("mil milhões", "mil biliões", "a thousand million").
+# The power of ten of "mil" and "thousand": the only scale whose cardinal
+# counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
-# The lakh also counts a larger scale word: "दो लाख करोड़" is 2 × 10^12.
-LAKH = 5
 # The most words before the suffix word of a denominator that reads as a cardinal run.
 COMPOUND_DENOMINATOR_WORDS = 8
 
@@ -187,6 +185,9 @@ class Grammar:
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
         self._parses: dict[int, list[Parse]] = {}
+        # a fraction ends at or after a fraction word, so none starts after the last one
+        self._last_fraction_word = max((k for k, t in enumerate(tokens)
+                                        if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
         group, decimal = re.escape(lexicon.group_mark), re.escape(lexicon.decimal_mark)
         # a group mark that is a space joins digits in the tokenizer, so a head or a
         # space group may hold marks of its own: "1\u00a0000 000", "1 000\u00a0000"
@@ -194,8 +195,10 @@ class Grammar:
         marks = decimal + ("." if lexicon.decimal_mark == "," else "")
         self._group_head = re.compile(rf"[1-9][0-9]{{0,2}}{joined}")
         self._group_tail = re.compile(rf"[0-9]{{3}}{joined}(?:[{marks}][0-9]+)?")
-        self._digit_pattern = re.compile(
-            rf"(?:[1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+|[0-9]+)(?:{decimal}([0-9]+))?")
+        grouped = rf"[1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+"
+        if lexicon.digit_grouping == "indian":
+            grouped += rf"|[1-9][0-9]?(?:{group}[0-9]{{2}})+{group}[0-9]{{3}}"
+        self._digit_pattern = re.compile(rf"(?:{grouped}|[0-9]+)(?:{decimal}([0-9]+))?")
         # SI 5.4.4 "43 279.168 29": where the comma marks decimals and a mark
         # other than "." groups digits, a point after the groups marks them too
         self._group_point = re.compile(rf"([1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+)\.([0-9]+)") \
@@ -850,8 +853,8 @@ class Grammar:
         return found
 
     def cardinal_counts(self, i: int, first: bool) -> list[Count]:
-        """A cardinal whose largest scale is the thousand or the lakh counts a larger scale
-        noun after it: "mil e quinhentos milhões" is 1500 x 10^6, "a thousand
+        """A cardinal whose largest scale is the thousand, or at most the
+        lexicon's ``cardinal_count_top``, counts a larger scale word after it: "mil e quinhentos milhões" is 1500 x 10^6, "a thousand
         million" is 10^9. A larger noun closes its group, so "um milhão e dois
         bilhões" is two numbers. A count with "e" after "mil" that is not
         well formed ("mil e cento e vinte" milhões) counts no noun."""
@@ -859,7 +862,7 @@ class Grammar:
         for run in self.cardinals(i, first, compound=False):
             if len(run) > 1 and not self._well_formed_after(run[0], run[1].count):
                 continue
-            if run[0].exponent in (THOUSAND, LAKH):
+            if THOUSAND <= run[0].exponent <= self.lex.cardinal_count_top:
                 single = len(run) == 1
                 found.append(Count(run[-1].end, _sum(run), needs_multiplier=True,
                                    decimal=any(g.decimal for g in run), top=run[0].exponent,
@@ -1212,6 +1215,8 @@ class Grammar:
     def fractions(self, i: int) -> list[Parse]:
         """A numerator and a denominator: "dois terços", "a third",
         "doze vinte e cinco avos", "doze avos"."""
+        if i > self._last_fraction_word:
+            return []
         # an ordinal form counts no parts: "kahdennesta kymmenennestä" is 20th
         def below(start: int, end: int, denominator: str) -> Pieces:
             return _piece(Role.DENOMINATOR, start, end, Rational(denominator))
@@ -1278,6 +1283,8 @@ class Grammar:
                     continue
                 found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
                                    parts=count + below(end, end + 1, entry.value)))
+            found += [Parse(stop, Rational(numerator, value), parts=count + below(end, stop, value))
+                      for stop, value in self._glued_compound_denominators(end)]
             for after, denominator in self.small(end, nonzero=True):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
@@ -1291,6 +1298,36 @@ class Grammar:
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
         return found
+
+    def _glued_compound_denominators(self, i: int) -> list[tuple[int, str]]:
+        """(end, value) of a denominator written as one word whose last part
+        is a denominator and whose parts before it are number words: nb
+        "trettifiredeler" is 34 and sv "tvåhundradelar" 200. The last part
+        stands for its cardinal, so the parts are a cardinal run. The word
+        stands apart from the count: "zweizehntausendstel" and
+        "ein-Zweihundertstel" are no count and part."""
+        if i >= len(self.tokens) or not self.tokens[i].gap.isspace():
+            return []
+        found = []
+        k = i + 1
+        while k < len(self.tokens) and self.tokens[k].glued:
+            for entry in self._readings(k, "denominator"):
+                for word in (entry.cardinal,) if entry.cardinal else self.lex.cardinal_words.get(entry.value, ()):
+                    # a scale word spelled apart in the cardinal ("två miljoner")
+                    # stands glued inside the compound ("tvåmiljontedelar")
+                    for glued in (True, False):
+                        words = self.tokens[:k] + [replace(self.tokens[k], key=word, glued=glued)]
+                        found += [(k + 1, _whole(_sum(run))) for run in Grammar(self.lex, words).cardinals(i)
+                                  if run[-1].end == k + 1 and not run[-1].decimal and _sum(run).is_whole()]
+                # da "hundredeogenogtyvendedel": a listed compound part with no
+                # one-word cardinal adds to the round number before it
+                if entry.value not in self.lex.cardinal_words:
+                    found += [(k + 1, digits.add(_whole(_sum(run)), entry.value)) for run in self.cardinals(i)
+                              if (run[-1].end == k or run[-1].end == k - 1 and self._is_word(k - 1, self.lex.joiners))
+                              and not run[-1].decimal and _sum(run).is_whole()
+                              and len(entry.value) <= len(_whole(_sum(run))) - len(_whole(_sum(run)).rstrip("0"))]
+            k += 1
+        return list(dict.fromkeys(found))
 
     def _compound_denominators(self, i: int) -> list[Parse]:
         """A denominator of several words whose last word takes a suffix, and

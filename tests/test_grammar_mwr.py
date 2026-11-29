@@ -205,3 +205,12 @@ def test_mwr_verb_infinitives_are_homographs(text, expected):
 ])
 def test_mwr_a_lakh_count_before_kirod(text, expected):
     assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # 2 x 10^5 x 10^7 = 2 x 10^12
+    ("दो लाख करोड़", [("दो लाख करोड़", "2000000000000", "cardinal")]),
+    ("दो लाख किरोड़", [("दो लाख किरोड़", "2000000000000", "cardinal")]),
+])
+def test_mwr_a_count_of_lakhs_counts_kirod(text, expected):
+    assert read(text, "mwr") == expected

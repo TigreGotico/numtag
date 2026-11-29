@@ -18,7 +18,7 @@ CARDINAL = B + ", §5.2.1, book pp. 55-57: the cardinals 1 to 100, the first for
 GROUPS = (B + ", §5.2.2, book p. 60: \"पूणौ दो सौ\", \"साढौ तीन सौ\": a count before सौ, with no joiner; book p. 57: "
           "\"सौ से ऊपर के गणनामूलक संख्यावाचक भारतीय आर्य भाषाओं की तद्विषयक रचनाओं के अनुरूप निर्मित होते हैं\". "
           "SILVER: \"एक सौ\" for 100, where Bahal's table prints a lone \"सौ\" and Swami a lone \"सो\"; a lone हजार, लाख and किरोड़ with no count, as Swami's \"हजार\"; the order of the groups past "
-          "a thousand and the words लाख and किरोड़ (the stems of Bahal's collectives लाखां and किरोड़ां, §5.2.5)")
+          "a thousand and the words लाख and किरोड़ (the stems of Bahal's collectives लाखा and किरोड़ां, §5.2.5)")
 ORDINAL = (B + ", §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\"; \"छ से ऊपर के क्रमसूचकों की रचना "
            "गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"नव नमौ\", \"इगियारै इगियारमौ\". " + SW + ". SILVER: the "
            "forms past 13 and past 100, which only the last word makes an ordinal")
@@ -32,7 +32,8 @@ FRACTION = (B + ", §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/baha
 
 DECIMAL = ("Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-2 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_"
            "sabad_kos_pt2-2_djvu.txt), OCR text line 10300: \"दसमलव-सं०पु० [सं० दशमलव] वह भिन्न जिस के हर में दश या उत्तका\". "
-           "SILVER: each digit after दसमलव reads as one cardinal; no saved Marwari source spells the digits")
+           "SILVER: each digit after दसमलव reads as one cardinal; no saved Marwari source spells the digits. SILVER: the "
+           "variant word दशमलव is the Hindi word (hi.json), which the reader of mwr reads; no Marwari source")
 
 VARIANTS = ("the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems "
             "(scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the "
@@ -167,7 +168,7 @@ block = {
             "minimum": "1",
         },
     },
-    "decimal": {"word": "दसमलव", "places": 3, "source": DECIMAL},
+    "decimal": {"word": "दसमलव", "variant_word": ["दशमलव"], "places": 3, "source": DECIMAL},
     "fraction": {"mixed": False, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {},
                  "words": {"1/2": "आधौ", "1/3": "एक तिहाई", "2/3": "दो तिहाई", "1/4": "पाव", "3/4": "पूणौ",
                            "5/4": "सवा", "3/2": "डोढ", "5/2": "ढाई", "7/2": "सूटौ", "9/2": "ढचौ"},

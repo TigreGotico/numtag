@@ -322,9 +322,10 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     spec = writer.spec(form, scale)
     spellings: list[Spelling] = []
     reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
-    for number, read in enumerate(reads):
+    words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
+    for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for variant in writer.variants(form, gender, case, scale):
-            text = _speak(writer, variant["ruleset"], value, form, places, scientific, read, spec, case)
+            text = _speak(writer, variant["ruleset"], value, form, places, scientific, read, spec, word, case)
             reason = variant["reason"] if number == 0 else "variant_spelling"
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
@@ -332,7 +333,7 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,
-           decimals: str, spec: dict, case: str | None = None) -> str:
+           decimals: str, spec: dict, word: str | None, case: str | None = None) -> str:
     if "/" in value:
         return _fraction(writer, ruleset, value)
     negative, whole, fraction = _split(value, keep_zeros=decimals in ("number", "fraction"))
@@ -341,11 +342,11 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
     if form is SpokenForm.ORDINAL:
         return _ordinal(writer, ruleset, negative, whole, fraction, spec)
     if form is SpokenForm.DIGITS:
-        return _each_digit(writer, ruleset, negative, whole, fraction)
-    if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals)):
+        return _each_digit(writer, ruleset, negative, whole, fraction, word)
+    if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word)):
         return text
     if (maximum := spec.get("maximum")) and digits.compare(whole, maximum) > 0:
-        if text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals):
+        if text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word):
             return text
         raise ValueError(f"{writer.name}: no words name a number above {maximum}")
     if fraction and places <= 0 and digits.compare(whole, "1") < 0 and fraction[0] < "5":
@@ -358,9 +359,9 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
         whole, fraction = _round(whole, fraction, max(places, 0))
     if fraction and pad:
         fraction = fraction.ljust(pad, "0")
-    text = _plain(writer, ruleset, negative, whole, fraction, places, decimals, case)
+    text = _plain(writer, ruleset, negative, whole, fraction, places, decimals, word, case)
     if not fraction and len(whole) > BIG and _padded(writer, ruleset, text):
-        return _exponent(writer, ruleset, negative, whole, fraction, places, decimals) or text
+        return _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word) or text
     return text
 
 
@@ -371,11 +372,11 @@ def _below_quantum(fraction: str, places: int) -> bool:
 
 
 def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, places: int,
-           decimals: str = "digits", case: str | None = None) -> str:
+           decimals: str, word: str | None, case: str | None = None) -> str:
     if digits.normalise(whole) == "0" and not fraction:
         negative = False
     text = writer.render(ruleset, whole, negative)
-    if fraction and writer.decimal["word"] is None:
+    if fraction and word is None:
         raise ValueError(f"{writer.name}: no decimal word; a number with decimals has no reading")
     if fraction and decimals == "fraction":
         fraction = fraction[:places]
@@ -391,16 +392,16 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             spoken = [writer.render(ruleset, "0")] * zeros + [writer.render(ruleset, fraction[zeros:])]
         else:
             spoken = [writer.render(ruleset, d) for d in fraction]
-        text += " " + " ".join([writer.decimal["word"], *spoken])
+        text += " " + " ".join([word, *spoken])
     return text
 
 
-def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str) -> str:
+def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, word: str | None) -> str:
     words = [writer.render(ruleset, d) for d in whole]
-    if fraction and writer.decimal["word"] is None:
+    if fraction and word is None:
         raise ValueError(f"{writer.name}: no decimal word; a number with decimals has no reading")
     if fraction:
-        words += [writer.decimal["word"], *[writer.render(ruleset, d) for d in fraction]]
+        words += [word, *[writer.render(ruleset, d) for d in fraction]]
     return " ".join(([writer.minus(ruleset)] if negative else []) + words)
 
 
@@ -424,7 +425,7 @@ def _padded(writer: Writer, ruleset: str, text: str) -> bool:
 
 
 def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, places: int,
-              decimals: str) -> str | None:
+              decimals: str, word: str | None) -> str | None:
     """The scientific reading, or None when the exponent is 0 or the lexicon has no such form."""
     spec = writer.block.get("scientific")
     figures = (whole + fraction).lstrip("0")
@@ -441,7 +442,7 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
         figures = kept.rstrip("0") or "0"
     if exponent == 0:
         return None
-    mantissa = _plain(writer, ruleset, False, figures[0], figures[1:], places, decimals)
+    mantissa = _plain(writer, ruleset, False, figures[0], figures[1:], places, decimals, word)
     sign = writer.minus(ruleset) + " " if negative else ""
     power = writer.render(ruleset, str(abs(exponent)))
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""

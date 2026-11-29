@@ -257,9 +257,11 @@ class TestHindi(unittest.TestCase):
                         failures.append((top, bottom, spelling.text, found))
         self.assertEqual(failures[:5], [])
 
-    def test_the_maximum_waits_for_the_reader(self):
+    def test_the_maximum_is_the_cldr_maximum(self):
+        # CLDR RBNF hi spells words below 10^18; "एक लाख खरब" is 10^5 x 10^11
+        self.assertEqual(self.say("1" + "0" * 16), "एक लाख खरब")
         with self.assertRaises(ValueError):
-            self.say("1" + "0" * 16)
+            self.say("1" + "0" * 18)
 
 
 class TestMarwari(unittest.TestCase):
@@ -288,6 +290,13 @@ class TestMarwari(unittest.TestCase):
     def test_the_decimal_word_is_lalas_dasamlav(self):
         # Lalas, Rajasthani Sabad Kos pt 2-2, line 10300: "दसमलव-सं०पु० [सं० दशमलव]"
         self.assertEqual(self.say("2.5"), "दो दसमलव पाच")
+
+    def test_the_hindi_decimal_word_is_a_variant_spelling(self):
+        # hi.json: CLDR RBNF hi "x.x: << दशमलव >>;"; the mwr reader reads दशमलव
+        found = {s.text: s.reason.value for s in spell("2.5", "mwr")}
+        self.assertEqual(found["दो दसमलव पाच"], "standard")
+        self.assertEqual(found["दो दशमलव पाच"], "variant_spelling")
+        self.assertEqual(found["दोय दशमलव पांच"], "variant_spelling")
 
     def test_the_vo_and_von_ordinals(self):
         # Swami §100 "दसवो"; line 6908 "पाचवो, सातवो, दसवों"
@@ -392,7 +401,6 @@ class TestRoundTrip(unittest.TestCase):
                 self.assertEqual(failures[:3], [])
 
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
-        # 2 × 10^5 × 10^7
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
                          [("दो लाख किरोड़", "2000000000000")])
 
@@ -767,6 +775,13 @@ class TestDanish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("2/3", "3/4", "1/27", "1/100", "1/2")],
                          ["to tredjedele", "tre fjerdedele", "en syvogtyvendedel", "en hundrededel", "en halv"])
 
+    def test_the_count_of_million_is_common_and_of_tusind_neuter(self):
+        # CLDR da %spellout-cardinal-neuter "2000000: ←%spellout-cardinal-common← millioner";
+        # %spellout-ordinal-common "2000: ←%spellout-numbering← tusind", numbering = neuter
+        self.assertEqual(self.say("201000000", gender="neuter"), "to hundrede og en millioner")
+        self.assertEqual(self.say("501000", form=SpokenForm.ORDINAL), "fem hundrede og et tusinde")
+        self.assertEqual(self.say("501000"), "fem hundrede og et tusind")
+
 
 class TestNorwegianNynorsk(unittest.TestCase):
     """CLDR RBNF nn, Nynorskordboka and Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare»."""
@@ -785,6 +800,10 @@ class TestNorwegianNynorsk(unittest.TestCase):
 
     def test_fractions_take_the_cardinal(self):
         self.assertEqual([self.say(f) for f in ("1/3", "2/3", "8/13")], ["ein tredel", "to tredelar", "åtte trettendelar"])
+
+    def test_the_count_of_tusen_is_the_plain_count(self):
+        # CLDR nn %spellout-cardinal-neuter differs only in "1: eitt;", so 21 x 1000 counts with "tjueein"
+        self.assertEqual([self.say(n) for n in ("21000", "101000")], ["tjueein tusen", "hundre og ein tusen"])
 
 
 class TestBengali(unittest.TestCase):
@@ -900,6 +919,11 @@ class TestNorwegianBokmal(unittest.TestCase):
     def test_fractions_take_the_cardinal(self):
         self.assertEqual([self.say(f) for f in ("1/3", "2/3", "8/13", "9/34", "1/2")],
                          ["en tredel", "to tredeler", "åtte trettendeler", "ni trettifiredeler", "en halv"])
+
+    def test_the_count_of_tusen_is_neuter(self):
+        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; neuter "1: ett;", "20: tjue[­→→];"
+        self.assertEqual([self.say(n) for n in ("21000", "101000", "2000")], ["tjueett tusen", "hundre og ett tusen", "to tusen"])
+        self.assertEqual(self.say("21000", gender="feminine"), "tjueett tusen")
 
 
 class TestPolish(unittest.TestCase):
@@ -1253,6 +1277,11 @@ class TestLoader(unittest.TestCase):
         data["format_version"] = 2
         self.refused(data, "variant: the writer decimal key 'variant_read', decimal key 'by_case', decimal read "
                            "'fraction', gender 'plural' of form 'ordinal' needs format_version 4")
+
+    def test_a_variant_decimal_word_in_a_version_6_file_is_refused_by_name(self):
+        data = _file("mwr")
+        data["format_version"] = 6
+        self.refused(data, "variant: the key 'variant_word' in decimal needs format_version 7")
 
     def test_an_unknown_decimal_read_is_refused_at_load(self):
         data = _file("ru")

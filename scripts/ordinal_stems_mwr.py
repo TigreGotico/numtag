@@ -33,7 +33,9 @@ SOURCE = (
     "lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, line 24010): \"पांचणो, पांचवौ-दिखो 'पाणों, पावौ' (रू.भे.)\"; " + L +
     "lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\". The 91-99 "
     "in -वै put -वौ in place of -वै: " + L + "lalas_sanshipt_vol1_djvu.txt, OCR text, line 17923): \"इठाण्मो (वीं )-देखो "
-    "'अठाणवौ'\". Some forms are no ordinal and are left out: the infinitive of वारणौ (to sacrifice, to ward off), " + L +
+    "'अठाणवौ'\". Some forms are no ordinal and are left out: SILVER, the infinitive of वारणौ (to sacrifice, to ward off), as "
+    "no saved page scan settles वारवौ against वारबौ: the OCR of Lalas pt4-2 prints \"वारणो, वारबौ\" (lines 20376 and 20424), "
+    "and the OCR of the Saṅkṣipt prints the -वौ ending, " + L +
     "lalas_sanshipt_vol1_djvu.txt, OCR text, line 11890): \"भवारणो (व्ौ)-देखो 'वारणौ' (वो )\"; " + L +
     "lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 73978): \"नीवारथो, नोवारबौ--देखो 'निवारणौ, निवारवौ!\"; and "
     "the idiom वीसवा-बीस (certainly), " + L + "lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, line 75094): \"विगडी "
