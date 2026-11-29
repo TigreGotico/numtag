@@ -1,14 +1,25 @@
 # Changelog
 
+## [0.51.11a1](https://github.com/TigreGotico/numtag/tree/0.51.11a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.10a1...0.51.11a1)
+
+**Merged pull requests:**
+
+- fix\(bn\): classifier case forms, hour addends and day-of-month ordinals [\#466](https://github.com/TigreGotico/numtag/pull/466) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.10a1](https://github.com/TigreGotico/numtag/tree/0.51.10a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.8a1...0.51.10a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.9a1...0.51.10a1)
+
+## [0.51.9a1](https://github.com/TigreGotico/numtag/tree/0.51.9a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.8a1...0.51.9a1)
 
 **Merged pull requests:**
 
 - fix: decimal word variants, mwr दशमलव; VO source describes itself [\#468](https://github.com/TigreGotico/numtag/pull/468) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(hi\): read ordinal spellings, सिफ़र, छै, and दो/पहले as verbs [\#467](https://github.com/TigreGotico/numtag/pull/467) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(bn\): classifier case forms, hour addends and day-of-month ordinals [\#466](https://github.com/TigreGotico/numtag/pull/466) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.8a1](https://github.com/TigreGotico/numtag/tree/0.51.8a1) (2026-11-29)
 
