@@ -327,6 +327,20 @@ def test_word_that_starts_with_ci_after_weekday_holds_no_number(text):
     assert zh(text) == []
 
 
+# Issue #495: a numeral that cannot follow the day digit starts the count, and
+# the day stays whole; 十 and 几 continue the digit.
+@pytest.mark.parametrize("text, expected", [
+    ("星期二两次", [("两", "2", C)]), ("星期三一次", [("一", "1", C)]), ("周三两次", [("两", "2", C)]),
+    ("礼拜五兩次", [("兩", "2", C)]), ("周三一千次", [("一千", "1000", C)]), ("周三几次", []),
+    ("每周三十几次", [("三十", "30", C)]), ("每周三次", [("三", "3", C)]), ("每周三百次", [("三百", "300", C)])])
+def test_count_that_cannot_continue_the_day_digit(text, expected):
+    assert zh(text) == expected
+
+
+def test_approximate_count_after_week_word_reads_like_standalone():
+    assert zh("每周三十几次") == zh("三十几次")
+
+
 def test_hour_after_weekday_is_no_count():
     assert zh("下周三十点开会") == [("十", "10", C)]
 

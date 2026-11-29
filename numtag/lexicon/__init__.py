@@ -993,6 +993,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 found.add(name)
             elif name.startswith("@") and "+" in name:
                 head, word = name.split("+", 1)
+                if not word or "+" in word:
+                    raise ValueError(f"{lang}: the cue {name!r} needs one word after '+', with no '+' in it")
                 if head not in cue_classes:
                     raise ValueError(f"{lang}: the cue class {head!r} has no word list 'cue_{head[1:]}'")
                 found.add((cue_classes[head], fold(word)))

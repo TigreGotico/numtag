@@ -268,7 +268,7 @@
       "type": "object",
       "properties": {
         "prev": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-        "next": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "next": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(?!@[^+]*\\+([^+]*\\+|$))"}},
         "then": {"enum": ["number", "word", "homograph"]},
         "source": {"type": "string"}
       },
