@@ -257,9 +257,11 @@ class TestHindi(unittest.TestCase):
                         failures.append((top, bottom, spelling.text, found))
         self.assertEqual(failures[:5], [])
 
-    def test_the_maximum_waits_for_the_reader(self):
+    def test_the_maximum_is_the_cldr_maximum(self):
+        # CLDR RBNF hi spells words below 10^18; "एक लाख खरब" is 10^5 x 10^11
+        self.assertEqual(self.say("1" + "0" * 16), "एक लाख खरब")
         with self.assertRaises(ValueError):
-            self.say("1" + "0" * 16)
+            self.say("1" + "0" * 18)
 
 
 class TestMarwari(unittest.TestCase):

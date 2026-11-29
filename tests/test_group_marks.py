@@ -113,3 +113,26 @@ class TestMixedMarks(unittest.TestCase):
 ])
 def test_a_grouped_digit_ordinal_is_one_ordinal(lang, text, expected):
     assert read(text, lang) == expected
+
+
+#: CLDR common/main/{hi,bn}.xml (commit 951424004be6), latn decimalFormat "#,##,##0.###":
+#: one group of three digits, then groups of two. Each value is the digits with the marks removed.
+@pytest.mark.parametrize("lang, text, expected", [
+    ("hi", "1,00,000 रुपये", [("1,00,000", "100000", "cardinal")]),
+    ("hi", "१,००,००० रुपये", [("१,००,०००", "100000", "cardinal")]),
+    ("hi", "12,34,56,789 रुपये", [("12,34,56,789", "123456789", "cardinal")]),
+    ("hi", "1,00,000.5 किलो", [("1,00,000.5", "100000.5", "decimal")]),
+    ("hi", "1,000,000 रुपये", [("1,000,000", "1000000", "cardinal")]),
+    ("mwr", "1,00,000 रुपया", [("1,00,000", "100000", "cardinal")]),
+    ("bn", "1,00,000 টাকা", [("1,00,000", "100000", "cardinal")]),
+    ("bn", "১,০০,০০,০০০ টাকা", [("১,০০,০০,০০০", "10000000", "cardinal")]),
+])
+def test_indian_digit_grouping_reads_one_number(lang, text, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("lang, text", [
+    ("hi", "1,0,00"), ("hi", "1,00,00"), ("hi", "1,00,2"), ("bn", "১,০,০০"), ("en", "1,00,000"),
+])
+def test_another_grouping_is_no_number(lang, text):
+    assert read(text, lang) == []

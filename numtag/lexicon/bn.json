@@ -1,6 +1,7 @@
 {
- "format_version": 2,
+ "format_version": 7,
  "settings": {
+  "digit_grouping": {"value": "indian", "source": "CLDR common/main/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_main_bn_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\": one group of three digits, then groups of two; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450), Numeral column: \"১,০০,০০০\" for 100,000 and \"১,০০,০০,০০০\" for 10,000,000"},
   "fraction_agreement": {"value": false, "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): the part word keeps one form after one and after three, entry চৌথ: \"বি. ১ এক চতুর্থাংশ,\"; entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"."},
   "one_before_ordinal_scale_is_fraction": {
    "value": false,

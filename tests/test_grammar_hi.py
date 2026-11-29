@@ -55,6 +55,15 @@ class TestIndianScale(unittest.TestCase):
         # 1 x 10^5 + 25 x 1000
         self.assertEqual(hi("एक लाख पच्चीस हज़ार"), [("एक लाख पच्चीस हज़ार", "125000", C)])
 
+    def test_a_cardinal_up_to_the_lakh_counts_kharab(self):
+        # 1 x 10^5 x 10^11 = 10^16
+        self.assertEqual(hi("एक लाख खरब"), [("एक लाख खरब", "10000000000000000", C)])
+        # CLDR RBNF hi for 93050537961154279: (930505 x 10^11) + 37 x 10^9 + 96 x 10^7
+        # + 11 x 10^5 + 54 x 1000 + 279
+        text = ("नौ लाख तीस हज़ार पाँच सौ पाँच खरब सैंतीस अरब छियानबे करोड़ ग्यारह लाख "
+                "चौवन हज़ार दो सौ उनासी")
+        self.assertEqual(hi(text), [(text, "93050537961154279", C)])
+
     def test_crore_is_ten_to_the_seventh(self):
         # 2 x 10^7 + 1 x 10^5
         self.assertEqual(hi("दो करोड़ एक लाख"), [("दो करोड़ एक लाख", "20100000", C)])

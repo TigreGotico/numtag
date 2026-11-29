@@ -122,8 +122,7 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(bn("এক দশমাংশ"), [("এক দশমাংশ", "0.1", F)])
 
 
-class TestOpenIssues(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/363")
+class TestDigitGrouping(unittest.TestCase):
     def test_indian_digit_grouping(self):
         # 1,00,000 is one lakh: 100000
         self.assertEqual(bn("১,০০,০০০"), [("১,০০,০০০", "100000", C)])

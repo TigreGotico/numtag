@@ -73,7 +73,7 @@ SOURCES = {"cardinal": CLDR + ", %spellout-cardinal. " + SCALE + ". " + KHN_WORD
            "ordinal-m": ORDINAL + ". " + KHN_ORDINAL, "ordinal-f": ORDINAL_F + ". " + SILVER_FEMININE,
            "over": SILVER_FRACTION}
 rulesets = {name: {"source": SOURCES[name], "rules": rules} for name, rules in sets}
-maximum = "9" * 16  # the reader takes a count of खरब below one लाख (#361)
+maximum = "9" * 18
 block = {
     "source": CLDR + ". Hindi counts in the Indian scale: लाख for 10^5, करोड़ for 10^7. " + SCALE + ".",
     "rulesets": rulesets,

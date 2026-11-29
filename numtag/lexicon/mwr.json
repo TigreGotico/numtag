@@ -1,5 +1,5 @@
 {
- "format_version": 6,
+ "format_version": 7,
  "words": {
   "part_noun": {
    "value": [
@@ -97,6 +97,7 @@
   }
  },
  "settings": {
+  "digit_grouping": {"value": "indian", "source": "CLDR common/main/hi.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Hindi/cldr_main_hi_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\"; CLDR has no mwr locale, so mwr takes the grouping of hi, as it takes its marks"},
   "part_noun_skips_ordinals": {
    "value": ["1", "2"],
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): \"पाव ¼, आधौ, साढौ~साढा ½, पूंण~पूंणौ, पूणौ ¾, सवा 1¼\": the half is आधौ, not \"दूजो हिस्सो\", so पैलो and दूजो before a part noun name the first and second part (\"किताब रो दूजो हिस्सो\")."

@@ -192,8 +192,10 @@ class Grammar:
         marks = decimal + ("." if lexicon.decimal_mark == "," else "")
         self._group_head = re.compile(rf"[1-9][0-9]{{0,2}}{joined}")
         self._group_tail = re.compile(rf"[0-9]{{3}}{joined}(?:[{marks}][0-9]+)?")
-        self._digit_pattern = re.compile(
-            rf"(?:[1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+|[0-9]+)(?:{decimal}([0-9]+))?")
+        grouped = rf"[1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+"
+        if lexicon.digit_grouping == "indian":
+            grouped += rf"|[1-9][0-9]?(?:{group}[0-9]{{2}})+{group}[0-9]{{3}}"
+        self._digit_pattern = re.compile(rf"(?:{grouped}|[0-9]+)(?:{decimal}([0-9]+))?")
         # SI 5.4.4 "43 279.168 29": where the comma marks decimals and a mark
         # other than "." groups digits, a point after the groups marks them too
         self._group_point = re.compile(rf"([1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+)\.([0-9]+)") \
@@ -848,8 +850,8 @@ class Grammar:
         return found
 
     def cardinal_counts(self, i: int, first: bool) -> list[Count]:
-        """A cardinal whose largest scale is the thousand counts a larger scale
-        noun after it: "mil e quinhentos milhões" is 1500 x 10^6, "a thousand
+        """A cardinal whose largest scale is the thousand, or at most the
+        lexicon's ``cardinal_count_top``, counts a larger scale word after it: "mil e quinhentos milhões" is 1500 x 10^6, "a thousand
         million" is 10^9. A larger noun closes its group, so "um milhão e dois
         bilhões" is two numbers. A count with "e" after "mil" that is not
         well formed ("mil e cento e vinte" milhões) counts no noun."""
@@ -857,7 +859,7 @@ class Grammar:
         for run in self.cardinals(i, first, compound=False):
             if len(run) > 1 and not self._well_formed_after(run[0], run[1].count):
                 continue
-            if run[0].exponent == THOUSAND:
+            if THOUSAND <= run[0].exponent <= self.lex.cardinal_count_top:
                 single = len(run) == 1
                 found.append(Count(run[-1].end, _sum(run), needs_multiplier=True,
                                    decimal=any(g.decimal for g in run), top=run[0].exponent,
