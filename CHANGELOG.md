@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a2...0.53.0a1)
+
+**Merged pull requests:**
+
+- fix\(mwr\): ordinal gaps, verb homographs, lakh before किरोड़, अरब as Arabia [\#476](https://github.com/TigreGotico/numtag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: read Chinese and Japanese Han numerals [\#474](https://github.com/TigreGotico/numtag/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a1...0.52.1a2)
@@ -7,7 +16,6 @@
 **Merged pull requests:**
 
 - docs\(bn\): ঋণ is writer-only; Indian digit grouping now reads [\#485](https://github.com/TigreGotico/numtag/pull/485) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: read Chinese and Japanese Han numerals [\#474](https://github.com/TigreGotico/numtag/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.52.1a1](https://github.com/TigreGotico/numtag/tree/0.52.1a1) (2026-11-29)
 
@@ -642,7 +650,6 @@
 **Merged pull requests:**
 
 - test: the hi Arab-sense xfails cite \#302 [\#303](https://github.com/TigreGotico/numtag/pull/303) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: read language tags through linguatag [\#286](https://github.com/TigreGotico/numtag/pull/286) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.0a1](https://github.com/TigreGotico/numtag/tree/0.24.0a1) (2026-11-25)
 
