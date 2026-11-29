@@ -510,14 +510,16 @@ class Lexicon:
     def of(self, word: str, role: str, parts: bool = True) -> tuple[Entry, ...]:
         """The entries of ``word`` with ``role``; with ``parts`` False, only
         those that are no piece of a longer word."""
-        return (self._by_role if parts else self._whole_by_role).get((word, role), ())
+        return (self.by_role if parts else self.whole_by_role).get(word, _NO_ROLES).get(role, ())
 
     @cached_property
-    def _by_role(self) -> dict[tuple[str, str], tuple[Entry, ...]]:
+    def by_role(self) -> dict[str, dict[str, tuple[Entry, ...]]]:
+        """The entries of each word, by role."""
         return _group_by_role(self.readings, skip_parts=False)
 
     @cached_property
-    def _whole_by_role(self) -> dict[tuple[str, str], tuple[Entry, ...]]:
+    def whole_by_role(self) -> dict[str, dict[str, tuple[Entry, ...]]]:
+        """The entries of each word that are no piece of a longer word, by role."""
         return _group_by_role(self.readings, skip_parts=True)
 
     @cached_property
@@ -565,13 +567,17 @@ class Lexicon:
                          if (entries := self.readings.get(w)) and all(e.final for e in entries))
 
 
-def _group_by_role(readings: dict[str, tuple[Entry, ...]], skip_parts: bool) -> dict[tuple[str, str], tuple[Entry, ...]]:
-    found: dict[tuple[str, str], list[Entry]] = {}
+_NO_ROLES: dict[str, tuple[Entry, ...]] = {}
+
+
+def _group_by_role(readings: dict[str, tuple[Entry, ...]],
+                   skip_parts: bool) -> dict[str, dict[str, tuple[Entry, ...]]]:
+    found: dict[str, dict[str, list[Entry]]] = {}
     for word, entries in readings.items():
         for entry in entries:
             if not (skip_parts and entry.part):
-                found.setdefault((word, entry.role), []).append(entry)
-    return {key: tuple(entries) for key, entries in found.items()}
+                found.setdefault(word, {}).setdefault(entry.role, []).append(entry)
+    return {word: {role: tuple(entries) for role, entries in roles.items()} for word, roles in found.items()}
 
 
 # Settings and word lists that a lexicon may leave out, with the value each then has.

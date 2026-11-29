@@ -31,6 +31,8 @@ from numtag.lexicon import AMOUNT_ROLES, CARDINAL_ROLES, MARK_ROLES, SCALE_ROLES
 from numtag.mention import Kind, Role
 from numtag.tokenize import Token
 
+_NO_ROLES: dict[str, tuple[Entry, ...]] = {}
+
 ZERO = Rational("0")
 ONE = Rational("1")
 HALF = Rational("1", "2")
@@ -185,6 +187,11 @@ class Grammar:
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
         self._parses: dict[int, list[Parse]] = {}
+        self._roles = {k: (lexicon.by_role if t.part else lexicon.whole_by_role).get(t.norm, _NO_ROLES)
+                       for k, t in enumerate(tokens) if not t.is_digits}
+        # every ordinal reads a word with one of these roles at or after its start
+        self._last_ordinal_word = max((k for k, roles in self._roles.items() if not roles.keys().isdisjoint(
+            ("ordinal", "ordinal_scale", "ordinal_ending", "ordinal_prefix"))), default=-1)
         # a fraction ends at or after a fraction word, so none starts after the last one
         self._last_fraction_word = max((k for k, t in enumerate(tokens)
                                         if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
@@ -215,10 +222,7 @@ class Grammar:
         return self.lex.readings.get(self.tokens[i].norm, ())
 
     def _readings(self, i: int, role: str) -> tuple[Entry, ...]:
-        if not 0 <= i < len(self.tokens) or self.tokens[i].is_digits:
-            return ()
-        token = self.tokens[i]
-        return self.lex.of(token.norm, role, parts=token.part)
+        return self._roles.get(i, _NO_ROLES).get(role, ())
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
@@ -1492,6 +1496,8 @@ class Grammar:
 
     def ordinals(self, i: int) -> list[Parse]:
         """"vigésimo primeiro", "dois milésimo", "twenty-first", "two hundredth"."""
+        if i > self._last_ordinal_word:
+            return []
         prefixes: list[tuple[int, Rational | None, Joiner, tuple[Group, ...]]] = [(i, None, Joiner.NEVER, ())]
         prefixes += [(run[-1].end, _sum(run), self._joiner_after(run[-1]), run) for run in self.cardinals(i)
                      if not run[-1].decimal]
