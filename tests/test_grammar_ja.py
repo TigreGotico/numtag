@@ -173,3 +173,23 @@ def test_large_numbers():
     assert ja("十二万三千") == [("十二万三千", "123000", C)]
     assert ja("三千万") == [("三千万", "30000000", C)]
     assert ja("一億五") == [("一億五", "100000005", C)]
+
+
+# test_weekday_cjk.py, test_weekday (READS) and
+# test_weekday_trap_reads_nothing (TRAPS): ja weekday names X曜日 hold no Han
+# digit, and 今週, 来週, 先週 and 今度 hold no number.
+@pytest.mark.parametrize("text", [
+    "日曜日に会いましょう", "月曜日に会いましょう", "今週の木曜日に、駅前の新しいパン屋がようやく開店するらしいよ。",
+    "今週の日曜日は雨でした", "今週の土曜日に会いましょう", "来週の月曜日、駅前に新しいパン屋がようやく開店するらしいよ。",
+    "来週の日曜日に会いましょう", "先週の金曜日に会った", "先週の日曜日に会った",
+    "今度の土曜日、駅前の広場で小さな夏祭りが開かれるらしいよ。", "駅前の古本屋が今度の水曜日に閉店セールを始めるらしい。",
+    "今度の火曜日に会いましょう", "今度の日曜日に行ったら楽しいよ", "先生に会った", "今度引っ越してきた田中です",
+    "今度の旅行は楽しかった", "来週", "来週水曜日に会いましょう", "今週木曜日に会いましょう", "先週金曜日に会った",
+    "今度の日曜日に行った", "今度の日曜日に行きました", "今度の日曜日は雨でした", "今度の日曜日に本を読んだよ"])
+def test_week_words_hold_no_number(text):
+    assert ja(text) == []
+
+
+# test_weekday_cjk.py, TRAPS 週に一回: "once a week", the count 1.
+def test_count_in_once_a_week():
+    assert spans("週に一回") == [("一", "1", (2, 3))]
