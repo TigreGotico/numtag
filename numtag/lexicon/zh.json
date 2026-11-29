@@ -1,0 +1,182 @@
+{
+  "format_version": 7,
+  "settings": {
+    "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
+    "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"1000000000000000000: =#,##0=;\": a comma groups the digits."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR 47 common/main number symbols of the locale: decimal \".\"."},
+    "space_groups": {"value": false, "source": "The script writes no space between words, so a space separates two numbers."},
+    "plural_scale_needs_count": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"10000: ←←万[→→];\": 万 always takes a count."},
+    "scale_noun_agrees": {"value": false, "source": "A Han scale word has one form after every count."},
+    "joiner_tens_units": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"20: ←←十[→→];\": no word stands between the ten and the unit."},
+    "joiner_after_hundred": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark after 百 stands only before a gap."},
+    "joiner_between_groups": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark stands only before a gap."},
+    "joiner_before_round_hundred": {"value": false, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: no word stands before a round hundred."},
+    "joiner_before_last_group": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark stands only before a gap."},
+    "comma_between_classes": {"value": false, "source": "No comma stands inside a Han numeral."},
+    "small_multiplier_starts_group": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the rule of 100 \"←←百\" and of 1000 \"←←千\" take only the value below 10 on the left, and the rule of 10000 \"←←万\" the value below 10000: 十 or 百 after 千 or 万 counts no group of thousands (二千十 is 2010)."},
+    "ordinal_style": {"value": "last_word", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-ordinal: \"0: 第=%spellout-numbering=;\": 第 makes the whole cardinal after it an ordinal."},
+    "word_spaces": {"value": false, "source": "Chinese and Japanese write no space between words (Unicode Standard 16.0, section 18.1: \"Han ideographs are written without spaces between them\") [SILVER: quote not checked against the saved text]."},
+    "joiner_marks_gap": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, cardinal3: \"1: 零=%spellout-numbering=;\", \"10: 零一=%spellout-cardinal=;\", \"20: 零=%spellout-cardinal=;\", \"100: =%spellout-cardinal=;\": 零 stands before the rest below a thousand only when the hundreds place is empty."}
+  },
+  "words": {
+    "joiner": {"value": ["零", "〇"], "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, cardinal3: \"1: 零=%spellout-numbering=;\", number3: \"1: 〇=%spellout-numbering=;\": one 零 or 〇 stands before a gap below a place (一千零五)."},
+    "decimal_marker": {"value": [], "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"x.x: ←←点→→→;\". 点 is also the hour word (三点 is three o'clock), so it is not read as a decimal marker."},
+    "minus": {"value": ["负"], "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"-x: 负→→;\"."},
+    "minus_idioms": {"value": [], "source": "The tagger reads no such word for this language."},
+    "article_one": {"value": [], "source": "The tagger reads no such word for this language."},
+    "of": {"value": [], "source": "The tagger reads no such word for this language."},
+    "fraction_of": {"value": [], "source": "The tagger reads no such word for this language."},
+    "denominator_particle": {"value": [], "source": "The tagger reads no such word for this language."},
+    "class_noun": {"value": [], "source": "The tagger reads no such word for this language."},
+    "half_unit": {"value": [], "source": "The tagger reads no such word for this language."},
+    "abbreviation": {"value": [], "source": "The tagger reads no such word for this language."},
+    "lone_decimal_mark": {"value": [], "source": "The tagger reads no such word for this language."},
+    "range_cue": {"value": [], "source": "The tagger reads no such word for this language."},
+    "unspaced_word": {"value": ["一共", "一起", "一下", "一点儿", "一直", "一定", "一样", "一般", "一些", "一切", "一边", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "礼拜一", "礼拜二", "礼拜三", "礼拜四", "礼拜五", "礼拜六", "禮拜一", "禮拜二", "禮拜三", "禮拜四", "禮拜五", "禮拜六"], "source": "Words that hold a numeral and name no count. 一共 'altogether', 一起 'together', 一下 'once, a short while', 一点儿 'a little', 一直 'continuously', 一定 'surely', 一样 'the same', 一般 'usually', 一些 'some', 一切 'everything' and 一边 'at the same time' hold their numeral as no count. The weekday names 星期一 to 星期六 and 礼拜一 to 礼拜六 (Monday to Saturday) name a day, not a count [SILVER: glosses after CC-CEDICT, no saved copy quoted]."}
+  },
+  "entries": [
+    {"word": "〇", "role": "unit", "value": "0", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"0: 〇;\""},
+    {"word": "零", "role": "unit", "value": "0", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"0: 零;\""},
+    {"word": "一", "role": "unit", "value": "1", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"1: 一;\""},
+    {"word": "二", "role": "unit", "value": "2", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"2: 二;\""},
+    {"word": "三", "role": "unit", "value": "3", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"3: 三;\""},
+    {"word": "四", "role": "unit", "value": "4", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"4: 四;\""},
+    {"word": "五", "role": "unit", "value": "5", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"5: 五;\""},
+    {"word": "六", "role": "unit", "value": "6", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"6: 六;\""},
+    {"word": "七", "role": "unit", "value": "7", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"7: 七;\""},
+    {"word": "八", "role": "unit", "value": "8", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"8: 八;\""},
+    {"word": "九", "role": "unit", "value": "9", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"9: 九;\""},
+    {"word": "两", "role": "unit", "value": "2", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal-alternate2: \"2: 两;\""},
+    {"word": "兩", "role": "unit", "value": "2", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh_Hant.xml, spellout-cardinal-alternate2: \"2: 兩;\""},
+    {"word": "十", "role": "ten", "value": "10", "takes_unit": true, "context": [{"prev": ["点", "點"], "then": "number", "source": "十分 is 'very' or 'enough' and also 'ten minutes'. After the hour word the minutes read; before 分 with no hour word, 十 is no count [SILVER: glosses after CC-CEDICT and デジタル大辞泉, no saved copy quoted]."}, {"next": ["分"], "then": "word", "source": "十分 is 'very' or 'enough' and also 'ten minutes'. After the hour word the minutes read; before 分 with no hour word, 十 is no count [SILVER: glosses after CC-CEDICT and デジタル大辞泉, no saved copy quoted]."}], "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"10: 十[→→];\""},
+    {"word": "十", "role": "ten_multiplier", "value": 1, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"20: ←←十[→→];\""},
+    {"word": "百", "role": "hundred_multiplier", "value": 2, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"100: ←←百[→%%cardinal2→];\""},
+    {"word": "千", "role": "scale_numeral", "value": 3, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"1000: ←←千[→%%cardinal3→];\""},
+    {"word": "万", "role": "scale_numeral", "value": 4, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"10000: ←←万[→%%cardinal4→];\""},
+    {"word": "萬", "role": "scale_numeral", "value": 4, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh_Hant.xml, spellout-cardinal: \"10000: ←←萬[→%%cardinal4→];\""},
+    {"word": "亿", "role": "scale_numeral", "value": 8, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-cardinal: \"100000000: ←←亿[→%%cardinal5→];\""},
+    {"word": "億", "role": "scale_numeral", "value": 8, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh_Hant.xml, spellout-cardinal: \"100000000: ←←億[→%%cardinal5→];\""},
+    {"word": "第", "role": "ordinal_prefix", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-ordinal: \"0: 第=%spellout-numbering=;\""}
+  ],
+  "writer": {
+    "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml. The forms stop below 10^12: the lexicon reads no 兆 or 京.",
+    "rulesets": {
+      "spellout-numbering": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-numbering, without the decimal rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "负→→;"},
+        {"value": "0", "text": "〇;"},
+        {"value": "1", "text": "一;"},
+        {"value": "2", "text": "二;"},
+        {"value": "3", "text": "三;"},
+        {"value": "4", "text": "四;"},
+        {"value": "5", "text": "五;"},
+        {"value": "6", "text": "六;"},
+        {"value": "7", "text": "七;"},
+        {"value": "8", "text": "八;"},
+        {"value": "9", "text": "九;"},
+        {"value": "10", "text": "十[→→];"},
+        {"value": "20", "text": "←←十[→→];"},
+        {"value": "100", "text": "←←百[→%number2→];"},
+        {"value": "1000", "text": "←←千[→%number3→];"},
+        {"value": "10000", "text": "←←万[→%number4→];"},
+        {"value": "100000000", "text": "←←亿[→%number5→];"},
+        {"value": "1000000000000", "text": "←←兆[→%number8→];"},
+        {"value": "10000000000000000", "text": "←←京[→%number13→];"}
+      ]},
+      "number2": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number2, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "一=%spellout-numbering=;"},
+        {"value": "20", "text": "=%spellout-numbering=;"}
+      ]},
+      "number3": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number3, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "〇一=%spellout-numbering=;"},
+        {"value": "20", "text": "〇=%spellout-numbering=;"},
+        {"value": "100", "text": "=%spellout-numbering=;"}
+      ]},
+      "number4": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number4, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "〇一=%spellout-numbering=;"},
+        {"value": "20", "text": "〇=%spellout-numbering=;"},
+        {"value": "1000", "text": "=%spellout-numbering=;"}
+      ]},
+      "number5": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number5, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "〇一=%spellout-numbering=;"},
+        {"value": "20", "text": "〇=%spellout-numbering=;"},
+        {"value": "10000", "text": "=%spellout-numbering=;"}
+      ]},
+      "number8": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number8, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "〇一=%spellout-numbering=;"},
+        {"value": "20", "text": "〇=%spellout-numbering=;"},
+        {"value": "10000000", "text": "=%spellout-numbering=;"}
+      ]},
+      "number13": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %number13, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "〇=%spellout-numbering=;"},
+        {"value": "10", "text": "〇一=%spellout-numbering=;"},
+        {"value": "20", "text": "〇=%spellout-numbering=;"},
+        {"value": "1000000000000", "text": "=%spellout-numbering=;"}
+      ]},
+      "spellout-cardinal": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-cardinal, without the decimal rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "负→→;"},
+        {"value": "0", "text": "零;"},
+        {"value": "1", "text": "一;"},
+        {"value": "2", "text": "二;"},
+        {"value": "3", "text": "三;"},
+        {"value": "4", "text": "四;"},
+        {"value": "5", "text": "五;"},
+        {"value": "6", "text": "六;"},
+        {"value": "7", "text": "七;"},
+        {"value": "8", "text": "八;"},
+        {"value": "9", "text": "九;"},
+        {"value": "10", "text": "=%spellout-numbering=;"},
+        {"value": "100", "text": "←←百[→%cardinal2→];"},
+        {"value": "1000", "text": "←←千[→%cardinal3→];"},
+        {"value": "10000", "text": "←←万[→%cardinal4→];"},
+        {"value": "100000000", "text": "←←亿[→%cardinal5→];"},
+        {"value": "1000000000000", "text": "←←兆[→%cardinal8→];"},
+        {"value": "10000000000000000", "text": "←←京[→%cardinal13→];"}
+      ]},
+      "cardinal2": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal2, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "一=%spellout-numbering=;"},
+        {"value": "20", "text": "=%spellout-numbering=;"}
+      ]},
+      "cardinal3": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal3, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal=;"},
+        {"value": "20", "text": "零=%spellout-cardinal=;"},
+        {"value": "100", "text": "=%spellout-cardinal=;"}
+      ]},
+      "cardinal4": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal4, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal=;"},
+        {"value": "20", "text": "零=%spellout-cardinal=;"},
+        {"value": "1000", "text": "=%spellout-cardinal=;"}
+      ]},
+      "cardinal5": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal5, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal=;"},
+        {"value": "20", "text": "零=%spellout-cardinal=;"},
+        {"value": "10000", "text": "=%spellout-cardinal=;"}
+      ]},
+      "cardinal8": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal8, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal=;"},
+        {"value": "20", "text": "零=%spellout-cardinal=;"},
+        {"value": "10000000", "text": "=%spellout-cardinal=;"}
+      ]},
+      "cardinal13": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal13, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal=;"},
+        {"value": "20", "text": "零=%spellout-cardinal=;"},
+        {"value": "1000000000000", "text": "=%spellout-cardinal=;"}
+      ]},
+      "spellout-ordinal": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-ordinal, without the decimal rules and the digit fallback", "rules": [
+        {"value": "0", "text": "第=%spellout-numbering=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard"}], "maximum": "999999999999", "minimum": "0"}},
+    "decimal": {"word": null, "places": 3, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal marker, because 点 is also the hour word, so a number with decimals has no reading."}
+  }
+}

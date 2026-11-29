@@ -35,10 +35,10 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberM
 ```python
 >>> from numtag import UnsupportedLanguageError, tag_numbers, Scale
 >>> try:
-...     tag_numbers("二", "ja")
+...     tag_numbers("둘", "ko")
 ... except UnsupportedLanguageError as error:
 ...     print(error)
-no lexicon for language 'ja'
+no lexicon for language 'ko'
 >>> tag_numbers("one", "en", scale="medium")
 Traceback (most recent call last):
   ...

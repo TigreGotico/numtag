@@ -193,4 +193,4 @@ Mirandese, long scale:
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
 ---
-[← French, Italian, Romanian, Basque, Indonesian and Malay](fr-it-ro-eu-id.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)
+[← French, Italian, Romanian, Basque, Indonesian and Malay](fr-it-ro-eu-id.md) · [Home](../index.md) · [Chinese →](zh.md)

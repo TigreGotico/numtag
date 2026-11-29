@@ -1495,14 +1495,14 @@ class Grammar:
     def _ordinal_affixes(self, i: int) -> list[Parse]:
         """A cardinal with an ordinal ending on its last word ("ventitreesimo",
         "hogeita batgarren"), or an ordinal prefix on its first ("kedua",
-        "ke-2")."""
+        "ke-2", "第三")."""
         found = [Parse(run[-1].end + 1, _sum(run), Kind.ORDINAL, parts=_to(_run_parts(run), run[-1].end + 1))
                  for run in self.cardinals(i)
                  if not run[-1].decimal and self._readings(run[-1].end, "ordinal_ending")
                  and self.tokens[run[-1].end].glued]
         prefixes = self._readings(i, "ordinal_prefix")
         if prefixes and i + 1 < len(self.tokens) and (
-                self.tokens[i + 1].glued or self.tokens[i + 1].gap == "-"):
+                self.tokens[i + 1].glued or self.tokens[i + 1].gap in ("-", "")):
             # "kedua pihak": a prefixed word that starts the phrase, before a
             # word, may count a group ("both sides"); after a word it is an
             # ordinal ("anaknya yang kedua", "terbesar kedua di dunia")

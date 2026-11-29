@@ -246,7 +246,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              dot_ordinal: bool = False, date_months: frozenset[str] = frozenset(),
              phrases: frozenset[tuple[str, ...]] = frozenset(), group_mark: str = ".",
              compounds: frozenset[str] = frozenset(), day_month: bool = False,
-             suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "") -> list[Token]:
+             suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "",
+             unspaced: frozenset[str] | None = None) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -327,6 +328,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         # that is a joiner prefix alone: "و500" is "و" and "500"
         after_joiner = is_digits and gap == "" and tokens and not tokens[-1].is_digits \
             and script.fold(tokens[-1].text) in script.joiner_prefixes
+        if is_digits and gap == "" and tokens and not tokens[-1].is_digits and unspaced is not None:
+            after_joiner = True
         if is_digits and gap == "" and tokens and not tokens[-1].is_digits and not after_joiner:
             previous_end = match.end()
             continue
@@ -390,6 +393,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         previous_end = end
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
+    if unspaced is not None:
+        tokens = _split_unspaced(tokens, (number_words or frozenset()) | unspaced, script)
     if number_words is None:
         return tokens
     if script.joiner_prefixes or script.clitic_prefixes:
@@ -397,6 +402,30 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     if phrases:
         tokens = _merge_phrases(text, tokens, phrases)
     return _note_elisions(_drop_compound_nouns(text, tokens, number_words))
+
+
+def _split_unspaced(tokens: list[Token], surfaces: frozenset[str], script: Script) -> list[Token]:
+    """Each word cut into the longest of ``surfaces`` at each letter, or the
+    letter alone where none starts. Each piece after the first links to the
+    one before it, and a word with no gap before it links to the token
+    before it."""
+    longest = max(map(len, surfaces), default=1)
+    found: list[Token] = []
+    for token in tokens:
+        if token.is_digits:
+            found.append(token)
+            continue
+        word, k = token.text, 0
+        linked = token.attached or (token.gap == "" and bool(found))
+        while k < len(word):
+            size = next((n for n in range(min(longest, len(word) - k), 1, -1)
+                         if script.fold(word[k:k + n]) in surfaces), 1)
+            piece = word[k:k + size]
+            found.append(Token(piece, token.start + k, token.start + k + size, False,
+                               token.gap if k == 0 else "", key=script.fold(piece),
+                               attached=linked or k > 0))
+            k += size
+    return found
 
 
 def _note_elisions(tokens: list[Token]) -> list[Token]:

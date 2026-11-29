@@ -16,7 +16,7 @@ RESULTS = ROOT / "benchmarks" / "results.json"
 PAGE = ROOT / "docs" / "languages" / "index.md"
 LEADERS = ["pt-PT", "pt-BR", "es-CO", "fr-FR", "it-IT", "de-DE", "nl-NL", "da-DK", "kab", "hi-IN", "bn-IN", "mwr"]
 FEW_ROWS = 100
-ORDINAL_ROLES = {"ordinal", "ordinal_scale", "ordinal_suffix"}
+ORDINAL_ROLES = {"ordinal", "ordinal_scale", "ordinal_suffix", "ordinal_prefix"}
 FRACTION_ROLES = {"half", "denominator", "fraction", "rational"}
 
 HEADER = """# Supported languages

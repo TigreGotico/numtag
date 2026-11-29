@@ -29,18 +29,20 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 6
+FORMAT_VERSION = 7
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
-# 6 file the entry key ``context`` and the ``cue_`` word lists.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6)
+# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, and
+# only a version 7 file the keys of V7_SETTINGS and V7_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
 V5_VERSION = 5
 V6_VERSION = 6
+V7_VERSION = 7
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -443,6 +445,13 @@ class Lexicon:
     # Words written in several parts ("dètz-e-sèt", "bint'i un"): the
     # tokenizer reads each as one token.
     compounds: frozenset[str] = frozenset()
+    # A script with no space between words (zh, ja): the tokenizer cuts each
+    # run of letters at the number words and ``unspaced_words``, longest first.
+    word_spaces: bool = True
+    unspaced_words: frozenset[str] = frozenset()
+    # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
+    # is no 105.
+    joiner_marks_gap: bool = False
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
     roman_series_nouns: frozenset[str] = frozenset()
@@ -601,6 +610,8 @@ DEFAULT_SETTINGS = {
     "word_chars": "",
     "bidi_controls": False,
     "clitic_min_rest": 1,
+    "word_spaces": True,
+    "joiner_marks_gap": False,
 }
 DEFAULT_WORDS = {
     "and_a_half": [],
@@ -636,6 +647,7 @@ DEFAULT_WORDS = {
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
     "clitic_prefix": [],
+    "unspaced_word": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -704,6 +716,9 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
+# Keys that only a version 7 file holds.
+V7_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap"))
+V7_WORDS = frozenset(("unspaced_word",))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -753,6 +768,8 @@ def _check(lang: str, data: dict) -> None:
                                  f"{', '.join(map(repr, CUE_VERDICTS))}")
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V7_SETTINGS, V7_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V7_WORDS, V7_VERSION)
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
@@ -1111,6 +1128,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         part_glued_to_whole=settings["part_glued_to_whole"],
         fraction_of_scale=settings["fraction_of_scale"],
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
+        joiner_marks_gap=settings["joiner_marks_gap"],
+        word_spaces=settings["word_spaces"],
+        unspaced_words=frozenset(fold(w) for w in words["unspaced_word"]),
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),
