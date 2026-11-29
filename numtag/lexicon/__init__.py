@@ -531,6 +531,17 @@ class Lexicon:
                          if any(e.role in COMPOUND_ROLES for e in entries)) | self.joiners
 
     @cached_property
+    def cardinal_words(self) -> dict[str, tuple[str, ...]]:
+        """The cardinal words of each value, for a compound denominator to
+        read through: "tvåhundradelar" reads as "två" "hundra"."""
+        found: dict[str, list[str]] = {}
+        for word, entries in self.readings.items():
+            for e in entries:
+                if e.role in CARDINAL_ROLES and not (e.bound or e.part or e.ordinal or e.count):
+                    found.setdefault(e.value or "1" + "0" * e.exponent, []).append(word)
+        return {value: tuple(dict.fromkeys(words)) for value, words in found.items()}
+
+    @cached_property
     def compound_last_parts(self) -> frozenset[str]:
         """The compound parts that close a number, so they are only the last
         part of a compound: fy "fiven" is no part of "fiventweintich"."""

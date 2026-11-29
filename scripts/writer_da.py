@@ -24,6 +24,10 @@ TENS_ORD = (ARTICLE + ": \"Ordenstallet 40. skulle altså hedde fyrretyvende og 
             "mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner "
             "dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest "
             "udbredte i talesproget.\"; the writer reads the short form first and the long form second")
+SCALE_COUNT = (CLDR + ", %spellout-cardinal-neuter: \"2000000: ←%spellout-cardinal-common← millioner[ →→];\": the "
+               "count of a scale noun is common in each gender")
+ORDINAL_COUNT = (CLDR + ", %spellout-ordinal-common: \"2000: ←%spellout-numbering← tusind→%%ord-e-c→;\", and "
+                 "%spellout-numbering: \"0: =%spellout-cardinal-neuter=;\": the count of \"tusind\" is neuter")
 NEUTER = (CLDR + ", %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\": "
           "the count of \"tusind\" is neuter")
 SILVER_TENS = ("SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms "
@@ -65,7 +69,8 @@ def cardinal(name, one, count, joined):
     rules += [R(100, f"hundrede[ og →%{count}→]", HUNDRED), R(200, f"←%count-n← hundrede[ og →%{count}→]"),
               R(1000, f"tusind[ →%{joined}→]", WORDS), R(2000, f"←%count-n← tusind[ →%{joined}→]", NEUTER)]
     for exponent, singular, plural in SCALES:
-        rules += [R(10 ** exponent, f"en {singular}[ →%{name}→]"), R(2 * 10 ** exponent, f"←%{name}← {plural}[ →%{name}→]")]
+        rules += [R(10 ** exponent, f"en {singular}[ →%{name}→]"),
+                  R(2 * 10 ** exponent, f"←%cardinal-c← {plural}[ →%{name}→]", SCALE_COUNT if exponent == 6 else None)]
     return name, rules
 
 
@@ -77,7 +82,7 @@ def ordinal(name, two, long):
         word = longer if long and longer else short
         rules += [R(t, f"[→%count→og]{word}", TENS_ORD if t == 40 else SILVER_TENS if t == 50 and not long else None)]
     rules += [R(100, f"hundrede→%{name}-de→", HUNDRED), R(200, f"←%count← hundrede→%{name}-de→"),
-              R(1000, f"tusind→%{name}-group→"), R(2000, f"←%count← tusind→%{name}-group→")]
+              R(1000, f"tusind→%{name}-group→"), R(2000, f"←%count-n← tusind→%{name}-group→", ORDINAL_COUNT)]
     for exponent, singular, _ in SCALES:
         rules += [R(10 ** exponent, f"[en ]{singular}→%{name}-scale→", ORDINAL if exponent == 6 else None),
                   R(2 * 10 ** exponent, f"←%count← {singular}→%{name}-scales→")]

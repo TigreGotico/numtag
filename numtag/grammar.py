@@ -1276,6 +1276,8 @@ class Grammar:
                     continue
                 found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
                                    parts=count + below(end, end + 1, entry.value)))
+            found += [Parse(stop, Rational(numerator, value), parts=count + below(end, stop, value))
+                      for stop, value in self._glued_compound_denominators(end)]
             for after, denominator in self.small(end, nonzero=True):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
@@ -1289,6 +1291,36 @@ class Grammar:
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
         return found
+
+    def _glued_compound_denominators(self, i: int) -> list[tuple[int, str]]:
+        """(end, value) of a denominator written as one word whose last part
+        is a denominator and whose parts before it are number words: nb
+        "trettifiredeler" is 34 and sv "tvåhundradelar" 200. The last part
+        stands for its cardinal, so the parts are a cardinal run. The word
+        stands apart from the count: "zweizehntausendstel" and
+        "ein-Zweihundertstel" are no count and part."""
+        if i >= len(self.tokens) or not self.tokens[i].gap.isspace():
+            return []
+        found = []
+        k = i + 1
+        while k < len(self.tokens) and self.tokens[k].glued:
+            for entry in self._readings(k, "denominator"):
+                for word in (entry.cardinal,) if entry.cardinal else self.lex.cardinal_words.get(entry.value, ()):
+                    # a scale word spelled apart in the cardinal ("två miljoner")
+                    # stands glued inside the compound ("tvåmiljontedelar")
+                    for glued in (True, False):
+                        words = self.tokens[:k] + [replace(self.tokens[k], key=word, glued=glued)]
+                        found += [(k + 1, _whole(_sum(run))) for run in Grammar(self.lex, words).cardinals(i)
+                                  if run[-1].end == k + 1 and not run[-1].decimal and _sum(run).is_whole()]
+                # da "hundredeogenogtyvendedel": a listed compound part with no
+                # one-word cardinal adds to the round number before it
+                if entry.value not in self.lex.cardinal_words:
+                    found += [(k + 1, digits.add(_whole(_sum(run)), entry.value)) for run in self.cardinals(i)
+                              if (run[-1].end == k or run[-1].end == k - 1 and self._is_word(k - 1, self.lex.joiners))
+                              and not run[-1].decimal and _sum(run).is_whole()
+                              and len(entry.value) <= len(_whole(_sum(run))) - len(_whole(_sum(run)).rstrip("0"))]
+            k += 1
+        return list(dict.fromkeys(found))
 
     def _compound_denominators(self, i: int) -> list[Parse]:
         """A denominator of several words whose last word takes a suffix, and

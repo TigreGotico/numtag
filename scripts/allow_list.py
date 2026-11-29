@@ -511,6 +511,7 @@ SRC.update({
  "nb_gender": NB_CLDR + ", %spellout-cardinal-feminine: \"100: hundre[ og →→];\" with \"1: ei;\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": a compound ends in the 1 of its gender (\"hundre og ei\", \"tjueett\"); ovos-number-parser writes \"en\".",
  "nb_negative": "numtag/lexicon/nb.json, the nb writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nb_zero": NB_CLDR + ", %spellout-ordinal-masculine: \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
+ "nb_thousand": NB_CLDR + ", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": the count of \"tusen\" ends in the neuter 1 (\"tjueett tusen\"); ovos-number-parser writes \"en\".",
  "nb_short": "numtag/lexicon/nb.json, the setting scale: Norwegian counts in the long scale (" + NB_BM + ", «billion»: \"grunntallet 1 000 000 000 000\"); the writer has no short-scale reading.",
 })
 def category_nb(row, got):
@@ -532,6 +533,8 @@ def category_nb(row, got):
         theirs = out.removeprefix("minus ").split(" og ")[0] if top < bottom else out.removeprefix("minus ")
         same = mine.removeprefix("minus ").split()[0] == theirs.split()[0] or top > bottom
         return "nb_fraction" if same and re.search(r"(del|deler|halv|halve)$", mine) else None
+    if (plain := re.sub(r"ett tusen\b", "en tusen", mine)) != mine:
+        return "nb_thousand" if plain == out or category_nb(row, {"out": plain}) else None
     if kw.get("gender") in ("feminine", "neutral") and (plain := re.sub(r"(ei|ett)\b", "en", mine)) != mine:
         return "nb_gender" if plain == out or category_nb(row, {"out": plain}) else None
     flat = lambda t: re.sub(r"\b(én|en) (?=\w*(illion|illiard))", "", t)

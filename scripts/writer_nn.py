@@ -22,9 +22,14 @@ CARDINAL = (CLDR + ", %spellout-cardinal-reale: \"1: éin;\", \"20: tjue[­→�
 GENDER = (NO + ", «ein»: \"ein meter, ei mil, eit hekto\"; " + CLDR + ", %spellout-cardinal-neuter: \"1: eitt;\". "
           + ACCENT + " \"Det var berre eitt spørsmål han ikkje greidde å svare på.\"; the gender changes only the lone 1, "
           "as the CLDR sets do")
+THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", and "
+                  "%spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in "
+                  "the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the "
+                  "lone \"hundre\" as for the cardinal")
+SEVEN = CLDR + ", %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"
 SCALE = (NO + ", «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural "
          "\"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\"")
-ORDINAL = (NO + ", «første»: \"første · fyrste\", \"rekkjetal til éin\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: "
+ORDINAL = (NO + ", «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: "
            "\"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; "
            "«billion»: \"billionte\"; the first form listed")
 SILVER_ORD = ("SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the "
@@ -54,10 +59,10 @@ def R(value, text, source=None):
 def cardinal(name, one):
     """``one`` is the lone 1: "éin", "éi" or "eitt"; in a compound 1 is "ein" ("tjueein", "hundre og ein")."""
     rules = [R("-x", "minus →→"), R(0, "null"), R(1, one, GENDER if one != "éin" else ACCENT)]
-    rules += [R(i, w) for i, w in enumerate(UNITS) if i > 1]
+    rules += [R(i, w, SEVEN if i == 7 else None) for i, w in enumerate(UNITS) if i > 1]
     rules += [R(t, f"{w}[→%count→]") for t, w in TENS.items()]
     rules += [R(100, "hundre[ og →%count→]", CARDINAL), R(200, "←%count← hundre[ og →%count→]"),
-              R(1000, "tusen[ og →%count→]"), R(2000, "←%count← tusen[ og →%count→]")]
+              R(1000, "tusen[ og →%count→]"), R(2000, "←%count← tusen[ og →%count→]", THOUSAND_COUNT)]
     for exponent, singular, plural in SCALES:
         rules += [R(10 ** exponent, f"éin {singular}[ →%count→]", SCALE if exponent == 6 else None),
                   R(2 * 10 ** exponent, f"←%count← {plural}[ →%count→]")]

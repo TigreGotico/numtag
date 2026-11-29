@@ -475,6 +475,13 @@
    "source": "\"ein halv\" is 1/2: Nynorskordboka, \"halv\" (not checked against the page)"
   },
   {
+   "word": "halve",
+   "role": "denominator",
+   "value": "2",
+   "plural": true,
+   "source": "SILVER: \"tre halve\" for 3/2, the plural of \"halv\" as in Bokmål; no saved example"
+  },
+  {
    "word": "halvannan",
    "role": "fraction",
    "value": "3/2",
@@ -827,7 +834,9 @@
   {"word": "milliondel", "role": "denominator", "value": "1000000", "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka «tredel»: plural \"tredelar\""},
   {"word": "milliondelar", "role": "denominator", "value": "1000000", "plural": true, "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka «tredel»: plural \"tredelar\""},
   {"word": "milliarddel", "role": "denominator", "value": "1000000000", "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka «tredel»: plural \"tredelar\""},
-  {"word": "milliarddelar", "role": "denominator", "value": "1000000000", "plural": true, "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka «tredel»: plural \"tredelar\""}
+  {"word": "milliarddelar", "role": "denominator", "value": "1000000000", "plural": true, "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka «tredel»: plural \"tredelar\""},
+  {"word": "eindel", "role": "denominator", "value": "1", "part": true, "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogeindel\")"},
+  {"word": "eindelar", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogeindel\")"}
  ],
   "writer": {
     "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1). Nynorsk counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural \"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\".",
@@ -841,7 +850,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -865,7 +874,7 @@
         {"value": "100", "text": "hundre[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1: éin;\", \"20: tjue[­→→];\", \"100: ←%spellout-cardinal-neuter← hundre[ og →→];\", \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", \"1000000: éin million[ →→];\", \"2000000: ←← millionar[ →→];\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tjueein»: \"grunntalet 21\"; «hundre»: \"bli hundre år\"; «tusen»: \"fleire tusen fans møtte opp\": no count before a lone hundre or tusen"},
         {"value": "200", "text": "←%count← hundre[ og →%count→];"},
         {"value": "1000", "text": "tusen[ og →%count→];"},
-        {"value": "2000", "text": "←%count← tusen[ og →%count→];"},
+        {"value": "2000", "text": "←%count← tusen[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", and %spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the lone \"hundre\" as for the cardinal"},
         {"value": "1000000", "text": "éin million[ →%count→];", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural \"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\""},
         {"value": "2000000", "text": "←%count← millionar[ →%count→];"},
         {"value": "1000000000", "text": "éin milliard[ →%count→];"},
@@ -886,7 +895,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -910,7 +919,7 @@
         {"value": "100", "text": "hundre[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1: éin;\", \"20: tjue[­→→];\", \"100: ←%spellout-cardinal-neuter← hundre[ og →→];\", \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", \"1000000: éin million[ →→];\", \"2000000: ←← millionar[ →→];\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tjueein»: \"grunntalet 21\"; «hundre»: \"bli hundre år\"; «tusen»: \"fleire tusen fans møtte opp\": no count before a lone hundre or tusen"},
         {"value": "200", "text": "←%count← hundre[ og →%count→];"},
         {"value": "1000", "text": "tusen[ og →%count→];"},
-        {"value": "2000", "text": "←%count← tusen[ og →%count→];"},
+        {"value": "2000", "text": "←%count← tusen[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", and %spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the lone \"hundre\" as for the cardinal"},
         {"value": "1000000", "text": "éin million[ →%count→];", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural \"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\""},
         {"value": "2000000", "text": "←%count← millionar[ →%count→];"},
         {"value": "1000000000", "text": "éin milliard[ →%count→];"},
@@ -931,7 +940,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -955,7 +964,7 @@
         {"value": "100", "text": "hundre[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1: éin;\", \"20: tjue[­→→];\", \"100: ←%spellout-cardinal-neuter← hundre[ og →→];\", \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", \"1000000: éin million[ →→];\", \"2000000: ←← millionar[ →→];\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tjueein»: \"grunntalet 21\"; «hundre»: \"bli hundre år\"; «tusen»: \"fleire tusen fans møtte opp\": no count before a lone hundre or tusen"},
         {"value": "200", "text": "←%count← hundre[ og →%count→];"},
         {"value": "1000", "text": "tusen[ og →%count→];"},
-        {"value": "2000", "text": "←%count← tusen[ og →%count→];"},
+        {"value": "2000", "text": "←%count← tusen[ og →%count→];", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", and %spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the lone \"hundre\" as for the cardinal"},
         {"value": "1000000", "text": "éin million[ →%count→];", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural \"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\""},
         {"value": "2000000", "text": "←%count← millionar[ →%count→];"},
         {"value": "1000000000", "text": "éin milliard[ →%count→];"},
@@ -1011,7 +1020,7 @@
         {"value": "1000000000000000000", "text": "éin trillion[ →→];"},
         {"value": "2000000000000000000", "text": "←← trillionar[ →→];"}
       ]},
-      "ordinal": {"source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"første · fyrste\", \"rekkjetal til éin\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed. SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example", "rules": [
+      "ordinal": {"source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed. SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example", "rules": [
         {"value": "-x", "text": "minus →→;"},
         {"value": "0", "text": "nullte;"},
         {"value": "1", "text": "første;"},
@@ -1033,7 +1042,7 @@
         {"value": "17", "text": "syttande;"},
         {"value": "18", "text": "attande;"},
         {"value": "19", "text": "nittande;"},
-        {"value": "20", "text": "tjuande;", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"første · fyrste\", \"rekkjetal til éin\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed"},
+        {"value": "20", "text": "tjuande;", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed"},
         {"value": "21", "text": "tjue→%ordinal→;"},
         {"value": "30", "text": "tretti→%ordinal-ande→;"},
         {"value": "40", "text": "førti→%ordinal-ande→;"},

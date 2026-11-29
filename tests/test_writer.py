@@ -777,6 +777,13 @@ class TestDanish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("2/3", "3/4", "1/27", "1/100", "1/2")],
                          ["to tredjedele", "tre fjerdedele", "en syvogtyvendedel", "en hundrededel", "en halv"])
 
+    def test_the_count_of_million_is_common_and_of_tusind_neuter(self):
+        # CLDR da %spellout-cardinal-neuter "2000000: ←%spellout-cardinal-common← millioner";
+        # %spellout-ordinal-common "2000: ←%spellout-numbering← tusind", numbering = neuter
+        self.assertEqual(self.say("201000000", gender="neuter"), "to hundrede og en millioner")
+        self.assertEqual(self.say("501000", form=SpokenForm.ORDINAL), "fem hundrede og et tusinde")
+        self.assertEqual(self.say("501000"), "fem hundrede og et tusind")
+
 
 class TestNorwegianNynorsk(unittest.TestCase):
     """CLDR RBNF nn, Nynorskordboka and Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare»."""
@@ -795,6 +802,10 @@ class TestNorwegianNynorsk(unittest.TestCase):
 
     def test_fractions_take_the_cardinal(self):
         self.assertEqual([self.say(f) for f in ("1/3", "2/3", "8/13")], ["ein tredel", "to tredelar", "åtte trettendelar"])
+
+    def test_the_count_of_tusen_is_the_plain_count(self):
+        # CLDR nn %spellout-cardinal-neuter differs only in "1: eitt;", so 21 x 1000 counts with "tjueein"
+        self.assertEqual([self.say(n) for n in ("21000", "101000")], ["tjueein tusen", "hundre og ein tusen"])
 
 
 class TestBengali(unittest.TestCase):
@@ -910,6 +921,11 @@ class TestNorwegianBokmal(unittest.TestCase):
     def test_fractions_take_the_cardinal(self):
         self.assertEqual([self.say(f) for f in ("1/3", "2/3", "8/13", "9/34", "1/2")],
                          ["en tredel", "to tredeler", "åtte trettendeler", "ni trettifiredeler", "en halv"])
+
+    def test_the_count_of_tusen_is_neuter(self):
+        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; neuter "1: ett;", "20: tjue[­→→];"
+        self.assertEqual([self.say(n) for n in ("21000", "101000", "2000")], ["tjueett tusen", "hundre og ett tusen", "to tusen"])
+        self.assertEqual(self.say("21000", gender="feminine"), "tjueett tusen")
 
 
 class TestPolish(unittest.TestCase):

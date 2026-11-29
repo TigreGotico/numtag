@@ -493,6 +493,13 @@
    "source": "\"en halv\" is 1/2: Bokmålsordboka, \"halv\" (article 22016): \"som utgjør den ene av to (mer … mindre) like store deler\""
   },
   {
+   "word": "halve",
+   "role": "denominator",
+   "value": "2",
+   "plural": true,
+   "source": "Bokmålsordboka, «halv» (Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_halv_adj_article22016.json): {\"tags\": [\"Pos\", \"Plur\"], \"word_form\": \"halve\"}. SILVER: \"tre halve\" for 3/2; no saved example"
+  },
+  {
    "word": "halvannen",
    "role": "fraction",
    "value": "3/2",
@@ -882,7 +889,9 @@
   {"word": "milliondel", "role": "denominator", "value": "1000000", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
   {"word": "milliondeler", "role": "denominator", "value": "1000000", "plural": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
   {"word": "milliarddel", "role": "denominator", "value": "1000000000", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
-  {"word": "milliarddeler", "role": "denominator", "value": "1000000000", "plural": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""}
+  {"word": "milliarddeler", "role": "denominator", "value": "1000000000", "plural": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
+  {"word": "endel", "role": "denominator", "value": "1", "part": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogendel\")"},
+  {"word": "endeler", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogendel\")"}
  ],
   "writer": {
     "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1). Norwegian counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\".",
@@ -920,7 +929,7 @@
         {"value": "100", "text": "hundre[ og →%cardinal-m→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"100: hundre[ og →→];\" and %%and-small: \"0: og =%%spellout-cardinal-reale=;\""},
         {"value": "200", "text": "←%count← hundre[ og →%cardinal-m→];"},
         {"value": "1000", "text": "tusen[ →%and-cardinal-m→];"},
-        {"value": "2000", "text": "←%count← tusen[ →%and-cardinal-m→];"},
+        {"value": "2000", "text": "←%cardinal-n← tusen[ →%and-cardinal-m→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of \"tusen\" is neuter in each gender (\"tjueett tusen\")"},
         {"value": "1000000", "text": "én million[ →%cardinal-m→];", "source": "Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\""},
         {"value": "2000000", "text": "←%cardinal-m← millioner[ →%cardinal-m→];"},
         {"value": "1000000000", "text": "én milliard[ →%cardinal-m→];"},
@@ -965,7 +974,7 @@
         {"value": "100", "text": "hundre[ og →%cardinal-f→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"100: hundre[ og →→];\" and %%and-small: \"0: og =%%spellout-cardinal-reale=;\""},
         {"value": "200", "text": "←%count← hundre[ og →%cardinal-f→];"},
         {"value": "1000", "text": "tusen[ →%and-cardinal-f→];"},
-        {"value": "2000", "text": "←%count← tusen[ →%and-cardinal-f→];"},
+        {"value": "2000", "text": "←%cardinal-n← tusen[ →%and-cardinal-f→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of \"tusen\" is neuter in each gender (\"tjueett tusen\")"},
         {"value": "1000000", "text": "én million[ →%cardinal-f→];", "source": "Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\""},
         {"value": "2000000", "text": "←%cardinal-m← millioner[ →%cardinal-f→];"},
         {"value": "1000000000", "text": "én milliard[ →%cardinal-f→];"},
@@ -1010,7 +1019,7 @@
         {"value": "100", "text": "hundre[ og →%cardinal-n→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"100: hundre[ og →→];\" and %%and-small: \"0: og =%%spellout-cardinal-reale=;\""},
         {"value": "200", "text": "←%count← hundre[ og →%cardinal-n→];"},
         {"value": "1000", "text": "tusen[ →%and-cardinal-n→];"},
-        {"value": "2000", "text": "←%count← tusen[ →%and-cardinal-n→];"},
+        {"value": "2000", "text": "←%cardinal-n← tusen[ →%and-cardinal-n→];", "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of \"tusen\" is neuter in each gender (\"tjueett tusen\")"},
         {"value": "1000000", "text": "én million[ →%cardinal-n→];", "source": "Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\""},
         {"value": "2000000", "text": "←%cardinal-m← millioner[ →%cardinal-n→];"},
         {"value": "1000000000", "text": "én milliard[ →%cardinal-n→];"},
