@@ -314,3 +314,18 @@ def test_count_before_ci_after_any_week_word_reads(text):
 @pytest.mark.parametrize("text", ["周三回家", "星期三回来", "每周三开会", "週五見"])
 def test_weekday_with_no_count_after_holds_no_number(text):
     assert zh(text) == []
+
+
+@pytest.mark.parametrize("text, number, value", [
+    ("每周三十次", "三十", "30"), ("星期三十次", "三十", "30"), ("周三十五次", "三十五", "35"), ("每周三百次", "三百", "300")])
+def test_numeral_after_week_word_continues_the_count(text, number, value):
+    assert zh(text) == [(number, value, C)]
+
+
+@pytest.mark.parametrize("text", ["星期三次要", "星期三次日", "礼拜三次序", "周三次日"])
+def test_word_that_starts_with_ci_after_weekday_holds_no_number(text):
+    assert zh(text) == []
+
+
+def test_hour_after_weekday_is_no_count():
+    assert zh("下周三十点开会") == [("十", "10", C)]
