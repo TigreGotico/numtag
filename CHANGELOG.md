@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.4a2](https://github.com/TigreGotico/numtag/tree/0.53.4a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a1...0.53.4a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark bd84c20a \(zh gold re-import\) [\#499](https://github.com/TigreGotico/numtag/pull/499) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.4a1](https://github.com/TigreGotico/numtag/tree/0.53.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a2...0.53.4a1)
@@ -697,10 +705,6 @@
 ## [0.24.1a1](https://github.com/TigreGotico/numtag/tree/0.24.1a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.0a3...0.24.1a1)
-
-**Merged pull requests:**
-
-- fix: spell reads the scale a caller names [\#304](https://github.com/TigreGotico/numtag/pull/304) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.0a3](https://github.com/TigreGotico/numtag/tree/0.24.0a3) (2026-11-25)
 
