@@ -198,7 +198,7 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         # "-2 milhões e meio" is minus two and a half million: the sign of a
         # digit string that starts a number applies to the whole number
         signed = _signed(run[start])
-        number_grammar = Grammar(lexicon, run, unsigned=start) if signed else grammar
+        number_grammar = grammar.unsigned_at(start) if signed else grammar
         parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
                   and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end])
                        or _abbreviated_place(lexicon, run[start:p.end])
