@@ -1238,7 +1238,7 @@ class Grammar:
         # names the part
         if self._is_word(i + 1, self.lex.part_nouns):
             found += [Parse(i + 2, Rational("1", e.value), parts=below(i, i + 2, e.value))
-                      for e in self._readings(i, "ordinal")]
+                      for e in self._readings(i, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
@@ -1253,7 +1253,7 @@ class Grammar:
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
-                          for e in self._readings(end, "ordinal")]
+                          for e in self._readings(end, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
             # "um quinto andar" is the fifth floor, "um quinto do bolo" a fifth
             ordinal_after_article = end == i + 1 and self._is_word(i, self.lex.articles) \
                 and bool(self._readings(end, "ordinal")) and bool(self.lex.partitives) \

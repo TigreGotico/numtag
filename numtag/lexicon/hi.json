@@ -2,6 +2,7 @@
  "format_version": 6,
  "settings": {
   "fraction_agreement": {"value": false, "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\"; Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"एक चौथाई ¼\": the part word keeps one form after one and after three."},
+  "part_noun_skips_ordinals": {"value": ["1", "2"], "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 (अ) p. 127 gives the part noun only after \"तीसरा\": \"तीसरा हिस्सा वा तीसरा भाग\"; §175 p. 127 names the half \"आधा\". So \"पहला भाग\" and \"दूसरा भाग\" are the first and second part."},
   "one_before_ordinal_scale_is_fraction": {"value": false, "source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine \"7: =%spellout-cardinal=वाँ;\" and %spellout-ordinal-feminine \"7: =%spellout-cardinal=वी;\", with %spellout-cardinal \"100: ←← सौ[ →→];\": the ordinal of 100 is \"एक सौवाँ\", so \"एक\" before an ordinal scale word is the count of the ordinal."},
   "scale": {
    "value": "short",
@@ -827,7 +828,7 @@
    "word": "सौ",
    "role": "hundred",
    "value": "100",
-   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §172 p. 126: \"सौ से ऊपर की संख्या जताने के लिये एक से अधिक शब्दो का उपयोग किया जाता है\"; §172 (अ): \"सौ और दो सौ के बीच की संख्याएँ\": सौ alone is 100."
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §172 p. 126: \"सौ से ऊपर की संख्या जताने के लिये एक से अधिक शब्दो का उपयोग किया जाता है\"; §172 (अ): \"सौ और दो सौ के बीच की संख्याएँ\"; §172 (अ) pp. 126-127: \"“चालीसा सौ” = १४०\" (40 and सौ): सौ alone is 100."
   },
   {
    "word": "सौ",
