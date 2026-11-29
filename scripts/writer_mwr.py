@@ -23,6 +23,13 @@ ORDINAL = (B + ", §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ 
            "गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"नव नमौ\", \"इगियारै इगियारमौ\". " + SW + ". SILVER: the "
            "forms past 13 and past 100, which only the last word makes an ordinal")
 
+FRACTION = (B + ", §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png): "
+            "\"पाव ¼\", \"आधौ, साढौ~साढा ½\", \"पूंण~पूंणौ, पूणौ ¾\", \"सवा 1¼\", \"डोढ, डोढौ, ड्यैढ 1½\", \"ढाई~अढाई 2½\", "
+            "\"सूटौ 3½\", \"ढचौ 4½\"; \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\": "
+            "\"पूणौ दो 1¾\", \"सवा दो 2¼\", \"साढौ तीन~साढा तीन 3½\". SILVER: \"एक तिहाई\" and \"दो तिहाई\", as the "
+            "part word चौथाई of the lexicon; a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal, "
+            "and a lone सौ (Bahal's \"100. सौ\") after बटा (\"चौबीस बटा सौ\"); no saved source")
+
 VARIANTS = ("the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems "
             "(scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the "
             "round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं")
@@ -88,6 +95,7 @@ rulesets = {
     "ordinal-group": {"source": "a part of ordinal: " + SW + " (\"हजारबो\")", "rules": [R(0, "बो"), R(1, " =%ordinal=")]},
     **suffixed("ordinal-v", "वौ", OWN),
     **suffixed("ordinal-f", "वीं", feminine),
+    "over": {"source": FRACTION, "rules": [R(0, "बटा =%cardinal="), R(100, "बटा सौ"), R(101, "बटा =%cardinal=")]},
 }
 block = {
     "source": CARDINAL + ". Marwari counts in the Indian scale: सौ, हजार, लाख, किरोड़.",
@@ -104,5 +112,10 @@ block = {
         },
     },
     "decimal": {"word": "दशमलव", "places": 3, "source": "SILVER: the Hindi word (hi.json); no Marwari source."},
+    "fraction": {"mixed": False, "limit": 10, "single": "एक {denominator}", "plural": "", "named": {},
+                 "words": {"1/2": "आधौ", "1/3": "एक तिहाई", "2/3": "दो तिहाई", "1/4": "पाव", "3/4": "पूणौ",
+                           "5/4": "सवा", "3/2": "डोढ", "5/2": "ढाई", "7/2": "सूटौ", "9/2": "ढचौ"},
+                 "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढौ {whole}", "3/4": "पूणौ {next}"},
+                 "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal", "source": FRACTION},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

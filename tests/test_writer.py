@@ -262,6 +262,34 @@ class TestHindi(unittest.TestCase):
             self.say("1" + "0" * 16)
 
 
+class TestMarwari(unittest.TestCase):
+    def say(self, value):
+        return spell(value, "mwr")[0].text
+
+    def test_the_fraction_words_of_bahal(self):
+        """Bahal 1964 §5.2.2 p. 60: ¼ ½ ¾ 1¼ 1½ 2½ 3½ 4½, and पूणौ, सवा, साढौ before a count: 1¾ 2¼ 3½."""
+        values = ("1/4", "1/2", "3/4", "5/4", "3/2", "5/2", "7/2", "9/2", "7/4", "9/4", "11/4", "11/2")
+        self.assertEqual([self.say(v) for v in values],
+                         ["पाव", "आधौ", "पूणौ", "सवा", "डोढ", "ढाई", "सूटौ", "ढचौ", "पूणौ दो", "सवा दो", "पूणौ तीन",
+                          "साढौ पाच"])
+
+    def test_a_fraction_reads_over_and_a_lone_hundred_after_it(self):
+        self.assertEqual([self.say(v) for v in ("1/5", "3/8", "24/100", "101/200")],
+                         ["एक बटा पाच", "तीन बटा आठ", "चौईस बटा सौ", "एक सौ एक बटा दो सौ"])
+
+    def test_the_reader_reads_every_fraction_spelling_back(self):
+        failures = []
+        for bottom in (*range(2, 13), 100, 200):
+            for top in range(1, 5 * bottom):
+                if top % bottom == 0:
+                    continue
+                for spelling in spell(f"{top}/{bottom}", "mwr"):
+                    found = [(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(spelling.text, "mwr")]
+                    if found != [(spelling.text, Fraction(top, bottom), "fraction")]:
+                        failures.append((top, bottom, spelling.text, found))
+        self.assertEqual(failures[:5], [])
+
+
 class TestGolden(unittest.TestCase):
     """The words of ovos-number-parser, for every language that has a writer block."""
 

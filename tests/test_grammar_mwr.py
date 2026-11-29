@@ -2,7 +2,7 @@
 comment beside it; sources are in numtag/lexicon/mwr.json."""
 import pytest
 
-from helpers import read
+from helpers import read, sure
 
 C = "cardinal"
 
@@ -87,3 +87,64 @@ def test_mwr_ordinal_suffixes_after_the_cardinal(text, expected):
 ])
 def test_mwr_ordinal_suffixes_leave_other_words(text, expected):
     assert read(text, "mwr") == expected
+
+
+F = "fraction"
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Bahal 1964 §5.2.2 p. 60: पूणौ दो 1¾, सवा दो 2¼, साढौ तीन 3½, साढा च्यार 4½
+    ("पूणौ दो सेर", [("पूणौ दो", "1.75", F)]),
+    ("सवा दो सेर", [("सवा दो", "2.25", F)]),
+    ("साढौ तीन सेर", [("साढौ तीन", "3.5", F)]),
+    ("साढा च्यार सेर", [("साढा च्यार", "4.5", F)]),
+    # before सौ the sum counts hundreds: पूण सौ 75, सवा सौ 125, पूणौ दो सौ 175
+    ("पूण सौ रुपिया", [("पूण सौ", "75", C)]),
+    ("सवा सौ रुपिया", [("सवा सौ", "125", C)]),
+    ("पूणौ दो सौ रुपिया", [("पूणौ दो सौ", "175", C)]),
+    # a lone सौ is 100 (Bahal "100. सौ")
+    ("सौ रुपिया", [("सौ", "100", C)]),
+])
+def test_mwr_prefix_addends_and_a_lone_hundred(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # a count and a part word: 2/3, 1/3, 2/4
+    ("खेत रो दो तिहाई हिस्सो", [("दो तिहाई", "2/3", F)]),
+    ("खेत रो एक तिहाई हिस्सो", [("एक तिहाई", "1/3", F)]),
+    ("रोटी रो दोय चौथाई हिस्सो", [("दोय चौथाई", "0.5", F)]),
+    # an ordinal form and हिस्सो: 1/10, 1/5
+    ("कमाई रो दसवौ हिस्सो", [("दसवौ हिस्सो", "0.1", F)]),
+    ("खेत रो पांचवों हिस्सो", [("पांचवों हिस्सो", "0.2", F)]),
+    # the denominator, मांय सूं or में सूं, the numerator and a part word: 6/10, 5/100
+    ("दस मांय सूं छः हिस्सा", [("दस मांय सूं छः हिस्सा", "0.6", F)]),
+    ("सौ में सूं पांच भाग", [("सौ में सूं पांच भाग", "0.05", F)]),
+    # बटा before a lone सौ: 24/100
+    ("चौबीस बटा सौ हिस्सो", [("चौबीस बटा सौ", "0.24", F)]),
+    # a half before a feminine noun: 1/2
+    ("आधी रोटी", [("आधी", "0.5", F)]),
+])
+def test_mwr_fractions(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # part 2 and part 1 of a work, not 1/2 and 1/1: the half is आधौ (Bahal p. 60)
+    ("किताब रो दूजो हिस्सो", [("दूजो", "2", "ordinal")]),
+    ("किताब रो पैलो भाग", [("पैलो", "1", "ordinal")]),
+])
+def test_mwr_first_and_second_part_of_a_work(text, expected):
+    assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # सो is also "so, that" (Lalas "सो डोकरी आधी रात में"): alone it is 100 at the homograph confidence 0.4
+    ("सो वो गयो", [("सो", "100", 0.4)]),
+    ("सो बात", [("सो", "100", 0.4)]),
+    # with a count or after बटा it is sure: 100, 5/100
+    ("एक सो", [("एक सो", "100", 1.0)]),
+    ("पांच बटा सो", [("पांच बटा सो", "0.05", 1.0)]),
+])
+def test_mwr_so_is_a_homograph_alone(text, expected):
+    assert sure(text, "mwr") == expected

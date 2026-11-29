@@ -311,6 +311,11 @@ class Grammar:
             return False
         return all(e.final for e in entries)
 
+    def _part_ordinals(self, i: int) -> list[Entry]:
+        """The one-word ordinals at ``i``: an ordinal entry, or an ordinal form of a unit, ten or hundred."""
+        return [e for e in (*self._readings(i, "ordinal"), *(e for e in self._entries(i) if e.ordinal and e.role in CARDINAL_ROLES))
+                if e.value not in self.lex.part_noun_skips_ordinals]
+
     def _ordinal_form(self, i: int) -> bool:
         """True when every reading of the word at ``i`` that can be part of
         a cardinal is an ordinal form ("viides", "kolmannesta")."""
@@ -1235,10 +1240,10 @@ class Grammar:
         found += [Parse(i + 1, Rational(e.numerator, e.value), ambiguous=e.ambiguous, parts=below(i, i + 1, e.value))
                   for e in self._readings(i, "denominator") if e.numerator]
         # "a décima parte", "uma quinta parte": an ordinal before a part noun
-        # names the part
+        # names the part, also as an ordinal form of a cardinal (mwr "दसवौ हिस्सो")
         if self._is_word(i + 1, self.lex.part_nouns):
             found += [Parse(i + 2, Rational("1", e.value), parts=below(i, i + 2, e.value))
-                      for e in self._readings(i, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
+                      for e in self._part_ordinals(i)]
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
@@ -1253,7 +1258,7 @@ class Grammar:
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
-                          for e in self._readings(end, "ordinal") if e.value not in self.lex.part_noun_skips_ordinals]
+                          for e in self._part_ordinals(end)]
             # "um quinto andar" is the fifth floor, "um quinto do bolo" a fifth
             ordinal_after_article = end == i + 1 and self._is_word(i, self.lex.articles) \
                 and bool(self._readings(end, "ordinal")) and bool(self.lex.partitives) \
