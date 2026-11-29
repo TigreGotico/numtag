@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7` or `8`. Required. Only versions 2 to 8 hold `writer`. Only versions 3 to 8 hold the keys that this page marks as version 3, only versions 4 to 8 the keys that it marks as version 4, only versions 5 to 8 the keys that it marks as version 5, only versions 6 to 8 the keys that it marks as version 6, only versions 7 and 8 the keys that it marks as version 7, and only version 8 the keys that it marks as version 8. |
+| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8` or `9`. Required. Only versions 2 to 9 hold `writer`. Only versions 3 to 9 hold the keys that this page marks as version 3, only versions 4 to 9 the keys that it marks as version 4, only versions 5 to 9 the keys that it marks as version 5, only versions 6 to 9 the keys that it marks as version 6, only versions 7 to 9 the keys that it marks as version 7, only versions 8 and 9 the keys that it marks as version 8, and only version 9 the keys that it marks as version 9. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,9 +30,9 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads versions 1, 2, 3, 4, 5, 6, 7 and 8. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads versions 1, 2, 3, 4, 5, 6, 7, 8 and 9. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
-A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, and a file that holds a key of version 8 moves to version 8. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7 or 8 in an older file. The error names the key and the place.
+A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, and a file that holds a key of version 9 moves to version 9. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8 or 9 in an older file. The error names the key and the place.
 
 Version 3 adds the settings `roman_ordinal_suffix` and `group_mark_forms` and the entry keys `after` and `cased` of the role `ordinal_suffix`. These are all the changes of version 3; a file that holds none of them reads the same under version 2.
 
@@ -45,6 +45,8 @@ Version 6 adds the entry key `context` and the word lists whose names start with
 Version 7 adds the decimal key `variant_word`. It is the only change of version 7.
 
 Version 8 adds the settings `word_spaces`, `joiner_marks_gap` and `last_place_abbreviated` and the word list `unspaced_word`. These are all the changes of version 8.
+
+Version 9 adds the settings `digit_grouping` and `cardinal_count_top`. These are all the changes of version 9.
 
 ### Base lexicons
 
@@ -64,6 +66,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `bare_hundred_after_scale` | boolean | `false` | A hundred word after a group of a hundred or more starts the next group ("tusind hundrede" is 1100). | de: `true` |
 | `bare_noun_counts_one` | boolean | `false` | A singular collective or fraction noun alone counts one ("дюжина яиц"). | tr: `true` |
 | `bidi_controls` | boolean | `false` | Directional marks and embedding controls read as spaces. | ar: `true` |
+| `cardinal_count_top` | integer | `3` | Version 9. The largest scale exponent whose cardinal counts a larger scale word. With `3`, "mil e quinhentos milhões" is 1500 × 10^6. With `5`, a cardinal up to the 10^5 scale word also counts a larger one: hi "एक लाख खरब" is 10^5 × 10^11. | hi: `5` |
 | `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a prefix of `clitic_prefix` comes off. | ar: `3` |
 | `clock_half` | boolean | `false` | A half right before a number names the half hour before that hour ("halb drei" is 2:30), so the half is no number of its own. | de: `true` |
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
@@ -73,6 +76,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
 | `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). | ru: `true` |
 | `decimal_mark` | string | required | The mark before the decimals of a digit string. | pt-PT: `","` |
+| `digit_grouping` | string | `"thousands"` | Version 9. `"thousands"`: after the first group, every group holds three digits ("100,000"). `"indian"`: a digit string may also hold one group of three digits at the end and groups of two before it ("1,00,000", "12,34,56,789"). A digit string with another grouping ("1,0,00") is no number. | hi: `"indian"` |
 | `dot_ordinal` | boolean | `false` | A period right after a digit string makes it an ordinal when a lower-case word or a digit follows ("a 2. emelet"). | fi: `true` |
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |

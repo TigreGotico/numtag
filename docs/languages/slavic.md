@@ -185,4 +185,4 @@ Serbian, long scale:
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
 ---
-[← Hindi](hi.md) · [Home](../index.md) · [French, Italian, Romanian, Basque, Indonesian and Malay →](fr-it-ro-eu-id.md)
+[← Nepali](ne.md) · [Home](../index.md) · [French, Italian, Romanian, Basque, Indonesian and Malay →](fr-it-ro-eu-id.md)

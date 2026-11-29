@@ -18,7 +18,7 @@ CARDINAL = B + ", §5.2.1, book pp. 55-57: the cardinals 1 to 100, the first for
 GROUPS = (B + ", §5.2.2, book p. 60: \"पूणौ दो सौ\", \"साढौ तीन सौ\": a count before सौ, with no joiner; book p. 57: "
           "\"सौ से ऊपर के गणनामूलक संख्यावाचक भारतीय आर्य भाषाओं की तद्विषयक रचनाओं के अनुरूप निर्मित होते हैं\". "
           "SILVER: \"एक सौ\" for 100, where Bahal's table prints a lone \"सौ\" and Swami a lone \"सो\"; a lone हजार, लाख and किरोड़ with no count, as Swami's \"हजार\"; the order of the groups past "
-          "a thousand and the words लाख and किरोड़ (the stems of Bahal's collectives लाखां and किरोड़ां, §5.2.5)")
+          "a thousand and the words लाख and किरोड़ (the stems of Bahal's collectives लाखा and किरोड़ां, §5.2.5)")
 ORDINAL = (B + ", §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\"; \"छ से ऊपर के क्रमसूचकों की रचना "
            "गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"नव नमौ\", \"इगियारै इगियारमौ\". " + SW + ". SILVER: the "
            "forms past 13 and past 100, which only the last word makes an ordinal")

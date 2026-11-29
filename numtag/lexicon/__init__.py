@@ -29,15 +29,16 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 8
+FORMAT_VERSION = 9
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
 # 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
-# a version 7 file or newer the decimal key ``variant_word``, and only a
-# version 8 file the keys of V8_SETTINGS and V8_WORDS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8)
+# a version 7 file or newer the decimal key ``variant_word``, only a version 8
+# file or newer the keys of V8_SETTINGS and V8_WORDS, and only a version 9 file
+# the keys of V9_SETTINGS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -45,6 +46,7 @@ V5_VERSION = 5
 V6_VERSION = 6
 V7_VERSION = 7
 V8_VERSION = 8
+V9_VERSION = 9
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -479,6 +481,11 @@ class Lexicon:
     roman_ordinal_suffix: bool = False
     # fr-CH "’": other characters that group digits as group_mark does ("1’234").
     group_mark_forms: str = ""
+    # "indian": a group of three digits, then groups of two ("1,00,000").
+    digit_grouping: str = "thousands"
+    # The largest scale whose cardinal counts a larger scale word: hi 5, so
+    # "एक लाख खरब" is 10^5 x 10^11.
+    cardinal_count_top: int = 3
 
     def ordinal_suffix_fits(self, suffix: str, digits: str) -> bool:
         """True when ``suffix`` is an ordinal suffix of the language that may
@@ -531,6 +538,15 @@ class Lexicon:
         return frozenset(self.readings) | self.joiners | self.and_a_half
 
     @cached_property
+    def fraction_words(self) -> frozenset[str]:
+        """Every word that a fraction needs at least one of. A parts-of or
+        per-hundred fraction closes with a ``fraction_part`` word, so its
+        other words ("में", "से") need no place here."""
+        return frozenset(w for w, entries in self.readings.items()
+                         if any(e.role in ("denominator", "denominator_prefix") for e in entries)) \
+            | self.denominator_particles | self.part_nouns | self.fraction_over | self.fraction_part
+
+    @cached_property
     def compound_parts(self) -> frozenset[str]:
         """The words a compound number word splits into: with
         compound_parts_by_role, every word with a role inside a cardinal or
@@ -541,6 +557,17 @@ class Lexicon:
             return self.number_words
         return frozenset(w for w, entries in self.readings.items()
                          if any(e.role in COMPOUND_ROLES for e in entries)) | self.joiners
+
+    @cached_property
+    def cardinal_words(self) -> dict[str, tuple[str, ...]]:
+        """The cardinal words of each value, for a compound denominator to
+        read through: "tvåhundradelar" reads as "två" "hundra"."""
+        found: dict[str, list[str]] = {}
+        for word, entries in self.readings.items():
+            for e in entries:
+                if e.role in CARDINAL_ROLES and not (e.bound or e.part or e.ordinal or e.count):
+                    found.setdefault(e.value or "1" + "0" * e.exponent, []).append(word)
+        return {value: tuple(dict.fromkeys(words)) for value, words in found.items()}
 
     @cached_property
     def compound_last_parts(self) -> frozenset[str]:
@@ -581,6 +608,8 @@ DEFAULT_SETTINGS = {
     "roman_title_case_cue": True,
     "roman_ordinal_suffix": False,
     "group_mark_forms": "",
+    "digit_grouping": "thousands",
+    "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
     "decimal_fraction": False,
@@ -725,6 +754,8 @@ V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
 # Keys that only a version 8 file holds.
 V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
 V8_WORDS = frozenset(("unspaced_word",))
+# Keys that only a version 9 file holds.
+V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -777,6 +808,7 @@ def _check(lang: str, data: dict) -> None:
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
@@ -1147,6 +1179,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         roman_title_case_cue=settings["roman_title_case_cue"],
         roman_ordinal_suffix=settings["roman_ordinal_suffix"],
         group_mark_forms=settings["group_mark_forms"],
+        digit_grouping=settings["digit_grouping"],
+        cardinal_count_top=settings["cardinal_count_top"],
     )
 
 

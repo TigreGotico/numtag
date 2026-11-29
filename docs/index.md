@@ -12,7 +12,7 @@ numtag finds every number in a text and gives its exact words, its character spa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/share-dark.svg">
-  <img alt="36 of 53 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="img/share.svg">
+  <img alt="36 of 54 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="img/share.svg">
 </picture>
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of gold rows in `tests/gold/<lang>.jsonl` that numtag reads right.
@@ -56,13 +56,12 @@ Read the pages in this order.
 | [languages/baltic.md](languages/baltic.md) | Lithuanian |
 | [languages/bn.md](languages/bn.md) | Bengali |
 | [languages/hi.md](languages/hi.md) | Hindi |
+| [languages/ne.md](languages/ne.md) | Nepali |
 | [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/fr-it-ro-eu-id.md](languages/fr-it-ro-eu-id.md) | French, Italian, Romanian, Basque, Indonesian and Malay |
 | [languages/ibero.md](languages/ibero.md) | Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirandese |
-| [languages/zh.md](languages/zh.md) | Chinese |
-| [languages/ja.md](languages/ja.md) | Japanese |
 | [adding-a-language.md](adding-a-language.md) | How to add a language: the source rule, gold rows and the test gates |
-| [lexicon-format.md](lexicon-format.md) | The lexicon format, versions 1 to 8: every key with its type, default and effect, the schema, and the revision |
+| [lexicon-format.md](lexicon-format.md) | The lexicon format, versions 1 to 4: every key with its type, default and effect, the schema, and the revision |
 
 ## Inside the library
 
