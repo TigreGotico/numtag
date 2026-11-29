@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.3a2](https://github.com/TigreGotico/numtag/tree/0.53.3a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a1...0.53.3a2)
+
+**Merged pull requests:**
+
+- perf: precompute per-token readings and skip the ordinal step past the last ordinal word [\#488](https://github.com/TigreGotico/numtag/pull/488) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.3a1](https://github.com/TigreGotico/numtag/tree/0.53.3a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.2a1...0.53.3a1)
@@ -701,10 +709,6 @@
 ## [0.24.0a1](https://github.com/TigreGotico/numtag/tree/0.24.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.23.0a2...0.24.0a1)
-
-**Merged pull requests:**
-
-- feat\(hi\): add a Hindi lexicon [\#301](https://github.com/TigreGotico/numtag/pull/301) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.0a2](https://github.com/TigreGotico/numtag/tree/0.23.0a2) (2026-11-25)
 
