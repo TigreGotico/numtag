@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.51.9a1](https://github.com/TigreGotico/numtag/tree/0.51.9a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.8a1...0.51.9a1)
+
+**Merged pull requests:**
+
+- fix: decimal word variants, mwr दशमलव; VO source describes itself [\#468](https://github.com/TigreGotico/numtag/pull/468) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(hi\): read ordinal spellings, सिफ़र, छै, and दो/पहले as verbs [\#467](https://github.com/TigreGotico/numtag/pull/467) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.8a1](https://github.com/TigreGotico/numtag/tree/0.51.8a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.7a1...0.51.8a1)
@@ -693,10 +702,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.22a1...0.19.22a2)
 
-**Merged pull requests:**
-
-- test: strict xfails for open issues [\#277](https://github.com/TigreGotico/numtag/pull/277) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.19.22a1](https://github.com/TigreGotico/numtag/tree/0.19.22a1) (2026-11-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.21a1...0.19.22a1)
@@ -780,10 +785,6 @@
 ## [0.19.2a1](https://github.com/TigreGotico/numtag/tree/0.19.2a1) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.1a2...0.19.2a1)
-
-**Merged pull requests:**
-
-- fix\(ar\): read the spoken hundreds ميتين and ثلاثمية to تسعمية [\#258](https://github.com/TigreGotico/numtag/pull/258) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.1a2](https://github.com/TigreGotico/numtag/tree/0.19.1a2) (2026-11-21)
 
