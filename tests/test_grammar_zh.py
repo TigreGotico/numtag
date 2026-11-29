@@ -40,7 +40,7 @@ def test_reads_cldr_spelling(text, value):
 
 # test_numfold_han.py, test_zh_refuses_other_spelling (the list ZH_NO): no
 # mention covers the whole text.
-ZH_NO = ["十十", "百", "一百五", "一千五十", "二两", "零五", "一二", "五十零"]
+ZH_NO = ["十十", "百", "一千五十", "二两", "零五", "一二", "五十零"]
 # These read, with the value of their plain arithmetic.
 ZH_NO_READ = {
     "一十二": "CLDR writes 12 as 十二; numtag also reads 一十二 as 12 (1x10 + 2).",
@@ -48,6 +48,7 @@ ZH_NO_READ = {
     "一百十": "CLDR writes 110 as 一百一十; numtag also reads 一百十 as 110.",
     "两百": "CLDR zh spellout-cardinal-alternate2 writes 200 as 两百 (\"2: 两;\", \"100: ←←百\"), so numtag reads 200.",
     "万": "CLDR writes 10000 as 一万; numtag also reads a lone 万 as 10000.",
+    "一百五": "CLDR writes 150 as 一百五十; numtag also reads the short form 一百五 as 150 (last_place_abbreviated).",
 }
 
 
@@ -121,6 +122,18 @@ def test_liang_and_day_unit():
 @pytest.mark.parametrize("text", ["一共", "一起", "一下", "一点儿", "十分", "我们一起去", "十分好"])
 def test_words_with_a_numeral_read_nothing(text):
     assert zh(text) == []
+
+
+# Words that hold 一, 万 or 千 as no count; 万一 'in case' still reads inside a numeral.
+@pytest.mark.parametrize("text", ["国家统一了", "萬一下雨怎么办", "万一下雨", "中国万岁", "千万别去", "千萬不要忘记"])
+def test_more_words_with_a_numeral_read_nothing(text):
+    assert zh(text) == []
+
+
+@pytest.mark.parametrize("text,value", [("一万一千人", "11000"), ("三万一千", "31000"),  # 10^4+1000; 3x10^4+1000
+                                        ("三千万人", "30000000"), ("千万人", "10000000")])  # 3000x10^4; 1000x10^4
+def test_numeral_around_a_blocked_word(text, value):
+    assert [v for _, v, _ in zh(text)] == [value]
 
 
 # test_numfold_han.py, test_zh_yi_dian_folds_but_yi_dian_er_does_not
@@ -214,12 +227,18 @@ def test_digits_before_the_hour_word():
     assert spans("下午3点见") == [("3", "3", (2, 3))]
 
 
-# A place skipped with no 零 is no number of that value: 一百五 is no 105.
+# A lone digit after a place word of 100 or more takes the next lower place;
+# with 零 it is units.
 @pytest.mark.parametrize("text,found", [
-    ("一百五", [("一百", "100", (0, 2)), ("五", "5", (2, 3))]),
-    ("两万五", [("两万", "20000", (0, 2)), ("五", "5", (2, 3))]),
+    ("一百五", [("一百五", "150", (0, 3))]),  # 100 + 5x10
+    ("五万五", [("五万五", "55000", (0, 3))]),  # 5x10^4 + 5x1000
+    ("两万五", [("两万五", "25000", (0, 3))]),  # 2x10^4 + 5x1000
+    ("一万一千五", [("一万一千五", "11500", (0, 5))]),  # 10^4 + 1000 + 5x100
+    ("三千二", [("三千二", "3200", (0, 3))]),  # 3x1000 + 2x100
+    ("一百零五", [("一百零五", "105", (0, 4))]),  # 100 + 0 + 5
+    ("一万零五", [("一万零五", "10005", (0, 4))]),  # 10^4 + 0 + 5
 ])
-def test_skipped_place_needs_ling(text, found):
+def test_lone_last_digit_takes_the_next_lower_place(text, found):
     assert spans(text) == found
 
 

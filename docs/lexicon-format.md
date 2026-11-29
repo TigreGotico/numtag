@@ -44,7 +44,7 @@ Version 6 adds the entry key `context` and the word lists whose names start with
 
 Version 7 adds the decimal key `variant_word`. It is the only change of version 7.
 
-Version 8 adds the settings `word_spaces` and `joiner_marks_gap` and the word list `unspaced_word`. These are all the changes of version 8.
+Version 8 adds the settings `word_spaces`, `joiner_marks_gap` and `last_place_abbreviated` and the word list `unspaced_word`. These are all the changes of version 8.
 
 ### Base lexicons
 
@@ -95,7 +95,8 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `joiner_before_last_group` | `"required"` or `"optional"` or `"never"` | required | The same, before a last group below a hundred or a round hundred. Where it is `required`, "mil duzentos" is two numbers. | pt-PT: `"required"` |
 | `joiner_before_round_hundred` | boolean | required | A round hundred may follow the joiner after a thousand, so "mil e quinhentos" counts a larger scale noun. | pt-PT: `true` |
 | `joiner_between_groups` | `"required"` or `"optional"` or `"never"` | required | The same, between two classes of one number ("mil e duzentos"). | pt-PT: `"optional"` |
-| `joiner_marks_gap` | boolean | `false` | Version 8. The joiner stands where a place is empty, and only there: zh "一百零五" is 105, and "一百五" is 100 and 5. Two terms in a row (a digit with its place word) whose places differ by more than one need a joiner between them. A place word above every place before it multiplies those terms ("十二万" is 12 × 10^4). | zh: `true` |
+| `joiner_marks_gap` | boolean | `false` | Version 8. The joiner stands where a place is empty, and only there: zh "一百零五" is 105, and "一百五" is no 105. Two terms in a row (a digit with its place word) whose places differ by more than one need a joiner between them. A place word above every place before it multiplies those terms ("十二万" is 12 × 10^4). | zh: `true` |
+| `last_place_abbreviated` | boolean | `false` | Version 8. A lone digit right after a place word of 100 or more, with no joiner, takes the next lower place: zh "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. "一百零五" stays 105. | zh: `true` |
 | `joiner_tens_units` | `"required"` or `"optional"` or `"never"` | required | Where the joiner word stands between a ten and a unit ("vinte e um", "twenty-one"). `required`, `optional` or `never`. | pt-PT: `"required"` |
 | `joiner_thousand_hundreds` | boolean | `false` | With `joiner_thousand_one_only`: the joiner also stands between the thousands and a group of hundreds ("mil y quinientos"), except after a range cue, where it joins the two limits. | es: `true` |
 | `joiner_thousand_one_only` | boolean | `false` | The joiner between two groups stands only between a thousand and a one ("mil y una"). Before any other group the parts are two numbers. | es: `true` |

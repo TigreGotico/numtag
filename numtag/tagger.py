@@ -199,7 +199,9 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         signed = _signed(run[start])
         number_grammar = Grammar(lexicon, run, unsigned=start) if signed else grammar
         parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
-                  and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end]))]
+                  and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end])
+                       or _abbreviated_place(lexicon, run[start:p.end])
+                       and _gaps_marked(lexicon, run[start:p.end - 1]))]
         # a number starts and ends at the edges of a word, never inside one
         if not parses or run[i].glued:
             i += 1
@@ -220,7 +222,12 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         if cue == "word":
             i += 1
             continue
-        value = -best.value if negative != signed else best.value
+        value = best.value
+        if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
+            # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
+            digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
+            value = value + Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+        value = -value if negative != signed else value
         span = (run[i].start, run[best.end - 1].end)
         reason = _reason(number_grammar, lexicon, run, start, best, alone=text.strip() == run[start].text,
                          signed=negative, cue=cue)
@@ -313,6 +320,17 @@ def _place(lexicon: Lexicon, token: Token) -> int | None:
         if entry.role in _PLACE_ROLES:
             return entry.exponent if entry.exponent else len(entry.value) - 1
     return None
+
+
+def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
+    """The place of the word before a last lone digit that takes the next
+    lower place: zh "一百五" gives 2, as 五 stands for 50."""
+    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits:
+        return None
+    if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
+        return None
+    place = _place(lexicon, words[-2])
+    return place if place and place >= 2 else None
 
 
 def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:

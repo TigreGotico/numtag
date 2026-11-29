@@ -394,7 +394,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
     if unspaced is not None:
-        tokens = _split_unspaced(tokens, (number_words or frozenset()) | unspaced, script)
+        tokens = _split_unspaced(tokens, number_words or frozenset(), unspaced, script)
     if number_words is None:
         return tokens
     if script.joiner_prefixes or script.clitic_prefixes:
@@ -404,26 +404,31 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     return _note_elisions(_drop_compound_nouns(text, tokens, number_words))
 
 
-def _split_unspaced(tokens: list[Token], surfaces: frozenset[str], script: Script) -> list[Token]:
-    """Each word cut into the longest of ``surfaces`` at each letter, or the
-    letter alone where none starts. Each piece after the first links to the
-    one before it, and a word with no gap before it links to the token
-    before it."""
+def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced: frozenset[str],
+                    script: Script) -> list[Token]:
+    """Each word cut into the longest number word or unspaced word at each
+    letter, or the letter alone where none starts. An unspaced word right after
+    a number word is not cut, so "万一" stays out of "一万一千". Each piece after
+    the first links to the one before it, and a word with no gap before it
+    links to the token before it."""
+    surfaces = number_words | unspaced
     longest = max(map(len, surfaces), default=1)
     found: list[Token] = []
     for token in tokens:
         if token.is_digits:
             found.append(token)
             continue
-        word, k = token.text, 0
+        word, k, after_number = token.text, 0, False
         linked = token.attached or (token.gap == "" and bool(found))
         while k < len(word):
             size = next((n for n in range(min(longest, len(word) - k), 1, -1)
-                         if script.fold(word[k:k + n]) in surfaces), 1)
+                         if (key := script.fold(word[k:k + n])) in number_words
+                         or (key in unspaced and not after_number)), 1)
             piece = word[k:k + size]
+            key = script.fold(piece)
             found.append(Token(piece, token.start + k, token.start + k + size, False,
-                               token.gap if k == 0 else "", key=script.fold(piece),
-                               attached=linked or k > 0))
+                               token.gap if k == 0 else "", key=key, attached=linked or k > 0))
+            after_number = key in number_words
             k += size
     return found
 

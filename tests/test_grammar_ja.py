@@ -94,7 +94,13 @@ def test_numeral_before_the_day_unit():
 
 
 # test_numfold_han.py, test_ja_words_never_fold
-@pytest.mark.parametrize("text", ["十分", "一緒"])
+# Japanese writes no zero mark, so a lone digit after a place word is units (CLDR ja.xml).
+@pytest.mark.parametrize("text,value", [("百五", "105"), ("一万五", "10005")])  # 100+5; 10^4+5
+def test_lone_last_digit_is_units(text, value):
+    assert [v for _, v, _ in ja(text)] == [value]
+
+
+@pytest.mark.parametrize("text", ["十分", "一緒", "万一の場合", "国を統一した", "万歳", "一生懸命働く"])
 def test_words_with_a_numeral_read_nothing(text):
     assert ja(text) == []
 

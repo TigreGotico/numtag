@@ -3,16 +3,16 @@
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
     "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml, spellout-numbering: \"1000000000000000000: =#,##0=;\": a comma groups the digits."},
-    "decimal_mark": {"value": ".", "source": "Unicode CLDR 47 common/main number symbols of the locale: decimal \".\"."},
-    "space_groups": {"value": false, "source": "The script writes no space between words, so a space separates two numbers."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR 47 (release-47), common/main/ja.xml lines 7213-7215: the latn \"<decimal>↑↑↑</decimal>\" inherits root.xml line 3456: \"<decimal>.</decimal>\"."},
+    "space_groups": {"value": false, "source": "SILVER: the script writes no space between words, so a space separates two numbers."},
     "plural_scale_needs_count": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: \"10000: ←←万[→→];\": 万 always takes a count."},
-    "scale_noun_agrees": {"value": false, "source": "A Han scale word has one form after every count."},
+    "scale_noun_agrees": {"value": false, "source": "SILVER: a Han scale word has one form after every count."},
     "joiner_tens_units": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: \"20: ←←十[→→];\": no word stands between the ten and the unit."},
     "joiner_after_hundred": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the gap mark after 百 stands only before a gap."},
     "joiner_between_groups": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the gap mark stands only before a gap."},
     "joiner_before_round_hundred": {"value": false, "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: no word stands before a round hundred."},
     "joiner_before_last_group": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the gap mark stands only before a gap."},
-    "comma_between_classes": {"value": false, "source": "No comma stands inside a Han numeral."},
+    "comma_between_classes": {"value": false, "source": "SILVER: no comma stands inside a Han numeral."},
     "small_multiplier_starts_group": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the rule of 100 \"←←百\" and of 1000 \"←←千\" take only the value below 10 on the left, and the rule of 10000 \"←←万\" the value below 10000: 十 or 百 after 千 or 万 counts no group of thousands (二千十 is 2010)."},
     "ordinal_style": {"value": "last_word", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml, spellout-ordinal: \"0: 第=%spellout-numbering=;\": 第 makes the whole cardinal after it an ordinal."},
     "word_spaces": {"value": false, "source": "Chinese and Japanese write no space between words (Unicode Standard 16.0, section 18.1: \"Han ideographs are written without spaces between them\") [SILVER: quote not checked against the saved text]."}
@@ -31,7 +31,7 @@
     "abbreviation": {"value": [], "source": "The tagger reads no such word for this language."},
     "lone_decimal_mark": {"value": [], "source": "The tagger reads no such word for this language."},
     "range_cue": {"value": [], "source": "The tagger reads no such word for this language."},
-    "unspaced_word": {"value": ["一緒", "一昨日", "一応", "一体"], "source": "Words that hold a numeral and name no count. 一緒 'together', 一昨日 'the day before yesterday', 一応 'for now' and 一体 'on earth' hold 一 as no count [SILVER: glosses after デジタル大辞泉, no saved copy quoted]."}
+    "unspaced_word": {"value": ["一緒", "一昨日", "一応", "一体", "統一", "万一", "万歳", "一生懸命"], "source": "Words that hold a numeral and name no count. 一緒 'together', 一昨日 'the day before yesterday', 一応 'for now' and 一体 'on earth', 統一 'unify', 万一 'in case', 万歳 'long live' and 一生懸命 'with all one's might' hold their numeral as no count [SILVER: glosses after デジタル大辞泉, no saved copy quoted]."}
   },
   "entries": [
     {"word": "〇", "role": "unit", "value": "0", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml, spellout-cardinal: \"0: 〇;\""},

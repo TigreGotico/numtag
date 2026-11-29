@@ -454,6 +454,9 @@ class Lexicon:
     # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
     # is no 105.
     joiner_marks_gap: bool = False
+    # zh "一百五" is 150: a lone digit after a place word of 100 or more
+    # takes the next lower place.
+    last_place_abbreviated: bool = False
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
     roman_series_nouns: frozenset[str] = frozenset()
@@ -614,6 +617,7 @@ DEFAULT_SETTINGS = {
     "clitic_min_rest": 1,
     "word_spaces": True,
     "joiner_marks_gap": False,
+    "last_place_abbreviated": False,
 }
 DEFAULT_WORDS = {
     "and_a_half": [],
@@ -719,7 +723,7 @@ V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
 # Keys that only a version 8 file holds.
-V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap"))
+V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
 V8_WORDS = frozenset(("unspaced_word",))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
@@ -1132,6 +1136,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         fraction_of_scale=settings["fraction_of_scale"],
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
         joiner_marks_gap=settings["joiner_marks_gap"],
+        last_place_abbreviated=settings["last_place_abbreviated"],
         word_spaces=settings["word_spaces"],
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"]),
         roman_series_nouns=frozenset(words["roman_series_noun"]),

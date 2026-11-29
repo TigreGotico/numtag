@@ -40,7 +40,7 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 
 ## Limits
 
-- A place that is empty with no "零" stops the number: "一百五" is 100 and 5. In speech "一百五" is 150, but numtag does not read that short form.
+- A lone digit after a place word of 100 or more takes the next lower place: "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. With "零" the digit is units: "一百零五" is 105.
 - "点" is also the hour word, so numtag reads no decimal: "三点五" is 3 and 5.
 - numtag reads no "兆" (10^12) and no "京" (10^16). The writer writes numbers below 10^12.
 - The financial numerals ("壹", "贰", "拾", "佰", "仟") read no number.

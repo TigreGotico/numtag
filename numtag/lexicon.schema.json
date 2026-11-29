@@ -81,6 +81,7 @@
         "unit_ten_one_word": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_chars": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_marks_gap": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "last_place_abbreviated": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_spaces": {"properties": {"value": {"type": "boolean", "default": true}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
       },
       "additionalProperties": false
@@ -299,7 +300,7 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4]}}}, "then": {"properties": {"settings": {"not": {"required": ["joiner_after_hundred_one"]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5]}}}, "then": {"properties": {"entries": {"items": {"not": {"required": ["context"]}}}, "words": {"propertyNames": {"not": {"pattern": "^cue_"}}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"not": {"required": ["variant_word"]}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["word_spaces"]}, {"required": ["joiner_marks_gap"]}]}}, "words": {"not": {"required": ["unspaced_word"]}}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["word_spaces"]}, {"required": ["joiner_marks_gap"]}, {"required": ["last_place_abbreviated"]}]}}, "words": {"not": {"required": ["unspaced_word"]}}}}}
   ],
   "if": {
     "required": [

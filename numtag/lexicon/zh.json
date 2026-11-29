@@ -3,19 +3,20 @@
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
     "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"1000000000000000000: =#,##0=;\": a comma groups the digits."},
-    "decimal_mark": {"value": ".", "source": "Unicode CLDR 47 common/main number symbols of the locale: decimal \".\"."},
-    "space_groups": {"value": false, "source": "The script writes no space between words, so a space separates two numbers."},
-    "plural_scale_needs_count": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"10000: ←←万[→→];\": 万 always takes a count."},
-    "scale_noun_agrees": {"value": false, "source": "A Han scale word has one form after every count."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR 47 (release-47), common/main/zh.xml lines 8280-8282: the latn \"<decimal>↑↑↑</decimal>\" inherits root.xml line 3456: \"<decimal>.</decimal>\"."},
+    "space_groups": {"value": false, "source": "SILVER: the script writes no space between words, so a space separates two numbers."},
+    "plural_scale_needs_count": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml line 61, spellout-numbering: \"10000: ←←万[→%%number4→];\": 万 always takes a count."},
+    "scale_noun_agrees": {"value": false, "source": "SILVER: a Han scale word has one form after every count."},
     "joiner_tens_units": {"value": "never", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: \"20: ←←十[→→];\": no word stands between the ten and the unit."},
     "joiner_after_hundred": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark after 百 stands only before a gap."},
     "joiner_between_groups": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark stands only before a gap."},
     "joiner_before_round_hundred": {"value": false, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: no word stands before a round hundred."},
     "joiner_before_last_group": {"value": "optional", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the gap mark stands only before a gap."},
-    "comma_between_classes": {"value": false, "source": "No comma stands inside a Han numeral."},
+    "comma_between_classes": {"value": false, "source": "SILVER: no comma stands inside a Han numeral."},
     "small_multiplier_starts_group": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml: the rule of 100 \"←←百\" and of 1000 \"←←千\" take only the value below 10 on the left, and the rule of 10000 \"←←万\" the value below 10000: 十 or 百 after 千 or 万 counts no group of thousands (二千十 is 2010)."},
     "ordinal_style": {"value": "last_word", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-ordinal: \"0: 第=%spellout-numbering=;\": 第 makes the whole cardinal after it an ordinal."},
     "word_spaces": {"value": false, "source": "Chinese and Japanese write no space between words (Unicode Standard 16.0, section 18.1: \"Han ideographs are written without spaces between them\") [SILVER: quote not checked against the saved text]."},
+    "last_place_abbreviated": {"value": true, "source": "AllSet Learning, Chinese Grammar Wiki, Structure of numbers, section For Numbers 110 and Greater: \"a number like 150 can be read as 一百五十 (yībǎi wǔshí), but is often read as 一百五 (yībǎi wǔ). In fact, reading it as 一百五 (yībǎi wǔ) always means 150, never 105.\" The same omission after 千, 万 and 亿 is SILVER: the source quotes only 百."},
     "joiner_marks_gap": {"value": true, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, cardinal3: \"1: 零=%spellout-numbering=;\", \"10: 零一=%spellout-cardinal=;\", \"20: 零=%spellout-cardinal=;\", \"100: =%spellout-cardinal=;\": 零 stands before the rest below a thousand only when the hundreds place is empty."}
   },
   "words": {
@@ -32,7 +33,7 @@
     "abbreviation": {"value": [], "source": "The tagger reads no such word for this language."},
     "lone_decimal_mark": {"value": [], "source": "The tagger reads no such word for this language."},
     "range_cue": {"value": [], "source": "The tagger reads no such word for this language."},
-    "unspaced_word": {"value": ["一共", "一起", "一下", "一点儿", "一直", "一定", "一样", "一般", "一些", "一切", "一边", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "礼拜一", "礼拜二", "礼拜三", "礼拜四", "礼拜五", "礼拜六", "禮拜一", "禮拜二", "禮拜三", "禮拜四", "禮拜五", "禮拜六"], "source": "Words that hold a numeral and name no count. 一共 'altogether', 一起 'together', 一下 'once, a short while', 一点儿 'a little', 一直 'continuously', 一定 'surely', 一样 'the same', 一般 'usually', 一些 'some', 一切 'everything' and 一边 'at the same time' hold their numeral as no count. The weekday names 星期一 to 星期六 and 礼拜一 to 礼拜六 (Monday to Saturday) name a day, not a count [SILVER: glosses after CC-CEDICT, no saved copy quoted]."}
+    "unspaced_word": {"value": ["一共", "一起", "一下", "一点儿", "一直", "一定", "一样", "一般", "一些", "一切", "一边", "统一", "統一", "万一", "萬一", "万岁", "萬歲", "千万别", "千萬別", "千万不", "千萬不", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "礼拜一", "礼拜二", "礼拜三", "礼拜四", "礼拜五", "礼拜六", "禮拜一", "禮拜二", "禮拜三", "禮拜四", "禮拜五", "禮拜六"], "source": "Words that hold a numeral and name no count. 一共 'altogether', 一起 'together', 一下 'once, a short while', 一点儿 'a little', 一直 'continuously', 一定 'surely', 一样 'the same', 一般 'usually', 一些 'some', 一切 'everything' and 一边 'at the same time', 统一/統一 'unify', 万一/萬一 'in case' and 万岁/萬歲 'long live' hold their numeral as no count. 千万 alone is the numeral 10^7, but before 别 or 不 it is the adverb 'by all means' (千万别去 'be sure not to go'), so 千万别 and 千万不 hold no count. The weekday names 星期一 to 星期六 and 礼拜一 to 礼拜六 (Monday to Saturday) name a day, not a count [SILVER: glosses after CC-CEDICT, no saved copy quoted]."}
   },
   "entries": [
     {"word": "〇", "role": "unit", "value": "0", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, spellout-numbering: \"0: 〇;\""},
