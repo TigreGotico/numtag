@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "9c87205a8b6229a1b7a5a0783762c7a6ed4bb8d0",
+ "revision": "0dae612ec1f0f33ce055a3560d9ac33018c80e7d",
  "langs": [
   "bn",
   "da",
@@ -16,7 +16,9 @@
   "nl",
   "pt-BR",
   "pt-PT",
-  "sv"
+  "sv",
+  "zh",
+  "ja"
  ],
  "floors": {
   "read bn cardinal gold": 0.968,
@@ -53,6 +55,9 @@
   "read it decimal silver": 1.0,
   "read it fraction silver": 0.829,
   "read it ordinal silver": 1.0,
+  "read ja cardinal gold": 1.0,
+  "read ja cardinal silver": 1.0,
+  "read ja ordinal gold": 1.0,
   "read kab cardinal silver": 0.691,
   "read kab decimal silver": 0.707,
   "read kab fraction silver": 0.325,
@@ -83,6 +88,10 @@
   "read pt-PT fraction silver": 0.925,
   "read pt-PT ordinal silver": 1.0,
   "read sv fraction silver": 1.0,
+  "read zh cardinal gold": 1.0,
+  "read zh cardinal silver": 1.0,
+  "read zh ordinal gold": 1.0,
+  "read zh ordinal silver": 1.0,
   "speak bn cardinal canonical": 0.547,
   "speak bn cardinal variant": 0.0,
   "speak bn decimal variant": 0.95,
@@ -115,6 +124,8 @@
   "speak it decimal variant": 0.142,
   "speak it fraction variant": 0.804,
   "speak it ordinal variant": 0.98,
+  "speak ja cardinal canonical": 1.0,
+  "speak ja ordinal canonical": 1.0,
   "speak kab cardinal variant": 0.14,
   "speak kab decimal variant": 0.0,
   "speak kab fraction variant": 0.195,
@@ -141,6 +152,9 @@
   "speak pt-PT cardinal variant": 1.0,
   "speak pt-PT decimal variant": 1.0,
   "speak pt-PT fraction variant": 0.925,
-  "speak pt-PT ordinal variant": 0.937
+  "speak pt-PT ordinal variant": 0.937,
+  "speak zh cardinal canonical": 1.0,
+  "speak zh cardinal variant": 0.0,
+  "speak zh ordinal canonical": 0.937
  }
 }
