@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.4a1](https://github.com/TigreGotico/numtag/tree/0.53.4a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a2...0.53.4a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): weekday cue reads only the count before 两次/一次 [\#498](https://github.com/TigreGotico/numtag/pull/498) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.3a2](https://github.com/TigreGotico/numtag/tree/0.53.3a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a1...0.53.3a2)
@@ -701,10 +709,6 @@
 ## [0.24.0a2](https://github.com/TigreGotico/numtag/tree/0.24.0a2) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.0a1...0.24.0a2)
-
-**Merged pull requests:**
-
-- test: the hi Arab-sense xfails cite \#302 [\#303](https://github.com/TigreGotico/numtag/pull/303) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.0a1](https://github.com/TigreGotico/numtag/tree/0.24.0a1) (2026-11-25)
 
