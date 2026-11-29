@@ -1,0 +1,269 @@
+"""Chinese grammar rules: Han numerals in text with no spaces.
+
+The cases come from the chronologia tests of its own Han numeral fold
+(chronologia origin/dev, test/test_numfold_han.py, test/test_offset_cjk.py,
+test/test_segment_cjk.py and test/test_named_day_cjk.py). The comment above
+each group names the chronologia file and test. Each expected value is the
+plain arithmetic of the CLDR 47 rbnf rules (common/rbnf/zh.xml), worked out
+by hand; sources are in numtag/lexicon/zh.json.
+"""
+import pytest
+from helpers import read
+
+C, O = "cardinal", "ordinal"
+
+
+def zh(text: str) -> list[tuple[str, str, str]]:
+    return read(text, "zh")
+
+
+def spans(text: str) -> list[tuple[str, str, tuple[int, int]]]:
+    from numtag import tag_numbers
+    return [(m.text, m.value, m.char_span) for m in tag_numbers(text, "zh")]
+
+
+# test_numfold_han.py, test_zh_reads_cldr_spelling (the dict ZH)
+ZH = {"〇": "0", "零": "0", "一": "1", "九": "9", "十": "10", "十二": "12",  # 10 + 2
+      "二十": "20", "二十五": "25", "九十九": "99",  # 2x10; 2x10+5; 9x10+9
+      "一百": "100", "一百〇五": "105", "一百零五": "105",  # 100 + 0 + 5
+      "一百一十": "110", "一百一十二": "112", "三百": "300",  # 100+1x10; 100+10+2; 3x100
+      "一千": "1000", "三千": "3000", "一千零五": "1005", "一千零一十": "1010",  # 1000+5; 1000+10
+      "一千零五十": "1050", "一千一百": "1100", "两": "2",  # 1000+5x10; 1000+100
+      "一万": "10000", "一万零五": "10005", "十二万": "120000",  # 10^4+5; (10+2)x10^4
+      "二千零二十六": "2026"}  # 2x1000 + 2x10 + 6
+
+
+@pytest.mark.parametrize("text,value", ZH.items())
+def test_reads_cldr_spelling(text, value):
+    assert zh(text) == [(text, value, C)]
+
+
+# test_numfold_han.py, test_zh_refuses_other_spelling (the list ZH_NO): no
+# mention covers the whole text.
+ZH_NO = ["十十", "百", "一千五十", "二两", "零五", "一二", "五十零"]
+# These read, with the value of their plain arithmetic.
+ZH_NO_READ = {
+    "一十二": "CLDR writes 12 as 十二; numtag also reads 一十二 as 12 (1x10 + 2).",
+    "千": "CLDR writes 1000 as 一千; numtag also reads a lone 千 as 1000.",
+    "一百十": "CLDR writes 110 as 一百一十; numtag also reads 一百十 as 110.",
+    "两百": "CLDR zh spellout-cardinal-alternate2 writes 200 as 两百 (\"2: 两;\", \"100: ←←百\"), so numtag reads 200.",
+    "万": "CLDR writes 10000 as 一万; numtag also reads a lone 万 as 10000.",
+    "一百五": "CLDR writes 150 as 一百五十; numtag also reads the short form 一百五 as 150 (last_place_abbreviated).",
+}
+
+
+def whole(text: str) -> bool:
+    return any(m[0] == text for m in zh(text))
+
+
+@pytest.mark.parametrize("text", ZH_NO)
+def test_other_spelling_is_no_whole_number(text):
+    assert not whole(text)
+
+
+@pytest.mark.parametrize("text", [pytest.param(text, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
+                                                                           reason=reason))
+                                  for text, reason in ZH_NO_READ.items()])
+def test_other_spelling_that_reads(text):
+    assert not whole(text)
+
+
+def spell(n: int, zero: str = "〇") -> str:
+    """The CLDR 47 zh spelling of ``0 <= n < 10**8``: chronologia's
+    numfold_zh.spell, an implementation of the rbnf rules apart from numtag."""
+    digits = "〇一二三四五六七八九"
+    if n < 10:
+        return zero if n == 0 else digits[n]
+    if n < 20:
+        return "十" + (digits[n - 10] if n > 10 else "")
+    if n < 100:
+        return digits[n // 10] + "十" + (digits[n % 10] if n % 10 else "")
+    for place, word in ((10000, "万"), (1000, "千"), (100, "百")):
+        if n >= place:
+            head, rest = divmod(n, place)
+            out = spell(head, zero) + word
+            if not rest:
+                return out
+            if rest < place // 10:
+                out += zero
+                if 10 <= rest < 20:
+                    out += "一"
+            elif place == 100 and rest < 20:
+                out += "一"
+            return out + spell(rest, zero)
+    raise AssertionError(n)
+
+
+# test_numfold_han.py, test_spell_and_read_agree
+SAMPLE = list(range(0, 3000)) + [10 ** k + d for k in range(4, 8) for d in (0, 5, 10, 105, 1010)]
+
+
+@pytest.mark.parametrize("zero", ["〇", "零"])
+def test_every_cldr_spelling_reads_back(zero):
+    wrong = [(n, spell(n, zero), zh(spell(n, zero))) for n in SAMPLE
+             if zh(spell(n, zero)) != [(spell(n, zero), str(n), C)]]
+    assert wrong == []
+
+
+# test_numfold_han.py, test_zh_numeral_before_unit_folds_with_offsets
+def test_numeral_in_unspaced_text_has_its_span():
+    # 100 + 0 + 5 = 105, characters 2 to 6 of 我们一百零五天
+    assert spans("我们一百零五天") == [("一百零五", "105", (2, 6))]
+
+
+# test_numfold_han.py, test_zh_liang_before_measure_word and
+# test_shipped_hook_folds_before_the_day_unit
+def test_liang_and_day_unit():
+    assert spans("两个") == [("两", "2", (0, 1))]
+    assert spans("一百零五天") == [("一百零五", "105", (0, 4))]
+
+
+# test_numfold_han.py, test_zh_words_never_fold
+@pytest.mark.parametrize("text", ["一共", "一起", "一下", "一点儿", "十分", "我们一起去", "十分好"])
+def test_words_with_a_numeral_read_nothing(text):
+    assert zh(text) == []
+
+
+# Words that hold 一, 万 or 千 as no count; 万一 'in case' still reads inside a numeral.
+@pytest.mark.parametrize("text", ["国家统一了", "萬一下雨怎么办", "万一下雨", "中国万岁", "千万别去", "千萬不要忘记"])
+def test_more_words_with_a_numeral_read_nothing(text):
+    assert zh(text) == []
+
+
+@pytest.mark.parametrize("text,value", [("一万一千人", "11000"), ("三万一千", "31000"),  # 10^4+1000; 3x10^4+1000
+                                        ("三千万人", "30000000"), ("千万人", "10000000")])  # 3000x10^4; 1000x10^4
+def test_numeral_around_a_blocked_word(text, value):
+    assert [v for _, v, _ in zh(text)] == [value]
+
+
+# test_numfold_han.py, test_zh_yi_dian_folds_but_yi_dian_er_does_not
+def test_yi_dian_reads_but_yi_dian_er_does_not():
+    assert spans("一点") == [("一", "1", (0, 1))]
+    assert zh("一点儿") == []
+
+
+# test_numfold_han.py, test_scan_numeral_run_is_one_word_and_stops_at_a_surface:
+# chronologia cuts 二十一月 as 二十 and 一月 only with a test dictionary that
+# holds 一月; its zh locale has no month word, so the run is one numeral.
+def test_numeral_run_before_month_is_one_number():
+    # 2x10 + 1 = 21
+    assert spans("二十一月") == [("二十一", "21", (0, 3))]
+    assert spans("甲二十五乙") == [("二十五", "25", (1, 4))]
+
+
+# 十分 is "very"; after the hour word 点 it is ten minutes.
+def test_shi_fen_after_the_hour_word():
+    assert spans("三点十分") == [("三", "3", (0, 1)), ("十", "10", (2, 3))]
+
+
+# test_offset_cjk.py, test_counted_day_offset and test_counted_hour_offset (READS)
+OFFSETS = [
+    ("我们的读书会定在两天后举行，记得提前把那本小说读完哦。", [("两", "2", (8, 9))]),
+    ("我们的新书发布会定在三天后举行，欢迎大家到时候来捧场。", [("三", "3", (10, 11))]),
+    ("四天后我们全家要去海边看望外婆。", [("四", "4", (0, 1))]),
+    ("我们小区的游泳池五天后就要重新开放了，孩子们都特别期待。", [("五", "5", (8, 9))]),
+    ("两天后，我们小区的游泳池就要重新开放了。", [("两", "2", (0, 1))]),
+    ("五天前他来了", [("五", "5", (0, 1))]),
+    ("十五天后见", [("十五", "15", (0, 2))]),  # 10 + 5
+    ("3天后见", [("3", "3", (0, 1))]),
+    ("我们3天后见，好吗？", [("3", "3", (2, 3))]),
+    ("三天后天气很好", [("三", "3", (0, 1))]),
+    ("两天后天就晴了", [("两", "2", (0, 1))]),
+    ("三小时后见", [("三", "3", (0, 1))]),
+    ("两小时前他来了", [("两", "2", (0, 1))]),
+]
+
+
+@pytest.mark.parametrize("text,found", OFFSETS)
+def test_count_before_a_unit(text, found):
+    assert spans(text) == found
+
+
+# test_offset_cjk.py, test_count_without_marker_reads_nothing (TRAPS): the
+# numeral reading in each; the offset is chronologia's.
+TRAPS = [
+    ("他一天到晚都在工作", [("一", "1", (1, 2))]),
+    ("我等了三天", [("三", "3", (3, 4))]),
+    ("天气很好", []),
+    ("二十五日", [("二十五", "25", (0, 3))]),  # 2x10 + 5
+    ("十分好", []),
+    ("五天以后出发", [("五", "5", (0, 1))]),
+    ("后来他走了", []),
+    ("这三天后来他一直在家", [("三", "3", (1, 2))]),
+]
+
+
+@pytest.mark.parametrize("text,found", TRAPS)
+def test_numerals_in_offset_traps(text, found):
+    assert spans(text) == found
+
+
+# test_offset_cjk.py, TRAPS 第三天后, 第三天后他走了 and 第3天后: 第 makes an ordinal
+@pytest.mark.parametrize("text,words", [("第三天后", "第三"), ("第三天后他走了", "第三"), ("第3天后", "第3")])
+def test_di_makes_an_ordinal(text, words):
+    assert zh(text) == [(words, "3", O)]
+
+
+def test_di_before_a_long_numeral():
+    # 100 + 0 + 5 = 105
+    assert zh("第一百零五") == [("第一百零五", "105", O)]
+
+
+# test_named_day_cjk.py (READS and TRAPS) and test_segment_cjk.py,
+# test_extract_reads_nothing_yet and test_weekday_is_one_token_and_binds_nothing
+@pytest.mark.parametrize("text", [
+    "我们明天要去公园野餐，记得带上防晒霜。", "后天见", "今天天气很好", "昨天他来了", "前天他来了",
+    "大后天见", "大前天他来了", "你也有今天", "春节快乐", "我们星期三见面吧"])
+def test_day_words_hold_no_number(text):
+    assert zh(text) == []
+
+
+def test_count_before_a_day_word():
+    # test_named_day_cjk.py TRAPS: 后天性 is "acquired"; 一种 is "one kind"
+    assert spans("这是一种后天性疾病") == [("一", "1", (2, 3))]
+
+
+def test_digits_before_the_hour_word():
+    assert spans("下午3点见") == [("3", "3", (2, 3))]
+
+
+# A lone digit after a place word of 100 or more takes the next lower place;
+# with 零 it is units.
+@pytest.mark.parametrize("text,found", [
+    ("一百五", [("一百五", "150", (0, 3))]),  # 100 + 5x10
+    ("五万五", [("五万五", "55000", (0, 3))]),  # 5x10^4 + 5x1000
+    ("两万五", [("两万五", "25000", (0, 3))]),  # 2x10^4 + 5x1000
+    ("一万一千五", [("一万一千五", "11500", (0, 5))]),  # 10^4 + 1000 + 5x100
+    ("三千二", [("三千二", "3200", (0, 3))]),  # 3x1000 + 2x100
+    ("一百零五", [("一百零五", "105", (0, 4))]),  # 100 + 0 + 5
+    ("一万零五", [("一万零五", "10005", (0, 4))]),  # 10^4 + 0 + 5
+])
+def test_lone_last_digit_takes_the_next_lower_place(text, found):
+    assert spans(text) == found
+
+
+def test_large_numbers():
+    # (10+2)x10^4 + 3x1000 = 123000; 3x1000 x 10^4 = 30000000; 10^8 + 5
+    assert zh("十二万三千") == [("十二万三千", "123000", C)]
+    assert zh("三千万") == [("三千万", "30000000", C)]
+    assert zh("一亿零五") == [("一亿零五", "100000005", C)]
+    # CLDR %%cardinal5 "10000: =%spellout-cardinal=;": no 零 after 亿 before a rest of 10^4 or more
+    # 10^8 + (100 + 7) x 10^4 = 101070000
+    assert zh("一亿一百零七万") == [("一亿一百零七万", "101070000", C)]
+
+
+def test_traditional_forms():
+    # zh_Hant: 兩 is 2; 3 x 10^4 = 30000
+    assert zh("兩個") == [("兩", "2", C)]
+    assert zh("三萬") == [("三萬", "30000", C)]
+
+
+def test_language_tags():
+    from numtag import UnsupportedLanguageError
+    # 3 x 10^4 = 30000 in every Chinese tag that numtag reads
+    for tag in ("zh-CN", "zh-TW", "zh-Hans", "zh-Hant"):
+        assert read("三萬", tag) == [("三萬", "30000", C)]
+    # CLDR 47 has its own rbnf/yue.xml (Traditional characters, 點 for the
+    # decimal); no source says the numerals are the same, so yue reads no lexicon
+    with pytest.raises(UnsupportedLanguageError):
+        read("三", "yue")

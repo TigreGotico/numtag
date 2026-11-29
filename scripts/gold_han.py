@@ -1,0 +1,91 @@
+"""Write tests/gold/zh.jsonl and tests/gold/ja.jsonl.
+
+usage: python scripts/gold_han.py tests/gold
+
+The spellings come from the CLDR 47 rbnf spellout-numbering rules
+(scripts/cldr/zh.xml, scripts/cldr/ja.xml), coded here by hand.
+This script imports nothing from numtag, so the gold stays independent of the engine.
+"""
+import json
+import random
+import sys
+
+DIGITS = "一二三四五六七八九"
+PLACES = ((1000, "千"), (100, "百"), (10, "十"), (1, ""))
+
+
+def zh_group(n: int, first: bool) -> str:
+    """One group below 10000. 零 marks an empty place; 一十 is 十 only at the start."""
+    text, gap, started = "", False, False
+    for place, word in PLACES:
+        digit = n // place % 10
+        if digit:
+            if gap and started:
+                text += "零"
+            if not (place == 10 and digit == 1 and first and not started):
+                text += DIGITS[digit - 1]
+            text += word
+            started, gap = True, False
+        elif started:
+            gap = True
+    return text
+
+
+def zh(n: int) -> str:
+    text, first, empty_group = "", True, False
+    for scale, word in ((10**8, "亿"), (10**4, "万"), (1, "")):
+        group = n // scale % 10000
+        if group:
+            if text and (empty_group or group < 1000):
+                text += "零"
+            text += zh_group(group, first) + word
+            first, empty_group = False, False
+        elif text:
+            empty_group = True
+    return text
+
+
+def ja_group(n: int) -> str:
+    """One group below 10000. No zero mark; 一 drops before 十, 百 and 千."""
+    return "".join(("" if digit == 1 and place > 1 else DIGITS[digit - 1]) + word
+                   for place, word in PLACES if (digit := n // place % 10))
+
+
+def ja(n: int) -> str:
+    text = ""
+    for scale, word in ((10**8, "億"), (10**4, "万"), (1, "")):
+        group = n // scale % 10000
+        if group:
+            text += ("一" if group == 1000 and scale > 1 else "") + ja_group(group) + word
+    return text
+
+
+ZH = ["他买了{}本书。", "这个城市有{}人。", "我们走了{}公里。", "仓库里有{}个箱子。", "今年公司卖出{}台电脑。",
+      "会场来了{}位客人。", "这本书一共{}页。", "价格是{}元。"]
+ZH_ORDINAL = ["他得了第{}名。", "这是第{}次会议。", "请看第{}章。"]
+JA = ["本が{}冊あります。", "この町には{}人が住んでいます。", "会場に{}人が来ました。", "値段は{}円です。",
+      "今年は車を{}台売りました。", "全部で{}ページです。"]
+JA_ORDINAL = ["第{}回の大会です。", "彼は第{}位でした。", "第{}章を読んでください。"]
+
+
+def rows(lang, spell, cardinal, ordinal_templates, seed):
+    rnd = random.Random(seed)
+    numbers = (list(range(1, 21)) + rnd.sample(range(21, 100), 30) + rnd.sample(range(100, 1000), 30)
+               + [rnd.choice(r) for r in [range(1000, 10**4)] * 30 + [range(10**4, 10**8)] * 30
+                  + [range(10**8, 10**10)] * 12])
+    for i, n in enumerate(numbers):
+        ordinal = i % 5 == 4 and n < 1000
+        templates = ordinal_templates if ordinal else cardinal
+        template = templates[i % len(templates)]
+        words, before = spell(n), template.split("{}")[0]
+        mention = {"start": len(before) - ordinal, "end": len(before) + len(words), "value": str(n),
+                   "kind": "ordinal" if ordinal else "cardinal"}
+        yield {"text": template.format(words), "mentions": [mention],
+               "source": f"arithmetic; spelling per CLDR 47 rbnf spellout-numbering ({lang}.xml)"}
+
+
+if __name__ == "__main__":
+    for lang, spell, cardinal, ordinal, seed in (("zh", zh, ZH, ZH_ORDINAL, 7), ("ja", ja, JA, JA_ORDINAL, 11)):
+        with open(f"{sys.argv[1]}/{lang}.jsonl", "w", encoding="utf-8") as f:
+            for row in rows(lang, spell, cardinal, ordinal, seed):
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")

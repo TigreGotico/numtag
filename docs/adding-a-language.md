@@ -204,4 +204,4 @@ A language passes these gates before it merges.
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
 
 ---
-[← Iberian languages and Occitan](languages/ibero.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)
+[← Japanese](languages/ja.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

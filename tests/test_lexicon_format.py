@@ -66,7 +66,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 54)
+        self.assertEqual(len(NAMES), 56)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -367,6 +367,7 @@ class TestReadOrRefuse(unittest.TestCase):
             def edit(data, key=key):
                 item = data["words"].setdefault(key, {"source": "test"})
                 item["value"] = _different(_value_spec("words", key), item.get("value", []))
+                data["format_version"] = max(data["format_version"], expected_version(data))
 
             with self.subTest(words=key):
                 self.assertTrue(self.changes(variants, edit))

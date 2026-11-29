@@ -1,14 +1,14 @@
 # The lexicon format
 
 <!-- agent-hint
-covers: The format of a lexicon JSON file, versions 1 to 7: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
+covers: The format of a lexicon JSON file, versions 1 to 8: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
 source: numtag/lexicon/__init__.py:load, numtag/lexicon/__init__.py:revision, numtag/lexicon.schema.json, tests/test_lexicon_format.py
 generated: no
 verify: for k in $(grep -oP '^ +"\K[a-z_]+(?=": \{"properties")' numtag/lexicon.schema.json); do grep -qF "$k" docs/lexicon-format.md || exit 1; done
 see: adding-a-language.md, design.md
 -->
 
-A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 7 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
+A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 8 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
 
 The engine has no code for a language. A language that needs new behaviour gets a new key or a new role here, and the format version goes up in the same change.
 
@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, `2`, `3`, `4`, `5` or `6`. Required. Only versions 2 to 6 hold `writer`. Only versions 3 to 6 hold the keys that this page marks as version 3, only versions 4 to 6 the keys that it marks as version 4, only versions 5 and 6 the keys that it marks as version 5, and only version 6 the keys that it marks as version 6. |
+| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8` or `9`. Required. Only versions 2 to 9 hold `writer`. Only versions 3 to 9 hold the keys that this page marks as version 3, only versions 4 to 9 the keys that it marks as version 4, only versions 5 to 9 the keys that it marks as version 5, only versions 6 to 9 the keys that it marks as version 6, only versions 7 to 9 the keys that it marks as version 7, only versions 8 and 9 the keys that it marks as version 8, and only version 9 the keys that it marks as version 9. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -32,7 +32,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 The loader reads `format_version` first. It reads versions 1, 2, 3, 4, 5, 6, 7, 8 and 9. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
-A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, and a file that holds a key of version 9 moves to version 9. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7 or 9 in an older file. The error names the key and the place.
+A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, and a file that holds a key of version 9 moves to version 9. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8 or 9 in an older file. The error names the key and the place.
 
 Version 3 adds the settings `roman_ordinal_suffix` and `group_mark_forms` and the entry keys `after` and `cased` of the role `ordinal_suffix`. These are all the changes of version 3; a file that holds none of them reads the same under version 2.
 
@@ -43,6 +43,8 @@ Version 5 adds the setting `joiner_after_hundred_one`. It is the only change of 
 Version 6 adds the entry key `context` and the word lists whose names start with `cue_`. These are all the changes of version 6.
 
 Version 7 adds the decimal key `variant_word`. It is the only change of version 7.
+
+Version 8 adds the settings `word_spaces`, `joiner_marks_gap` and `last_place_abbreviated` and the word list `unspaced_word`. These are all the changes of version 8.
 
 Version 9 adds the settings `digit_grouping` and `cardinal_count_top`. These are all the changes of version 9.
 
@@ -97,6 +99,8 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `joiner_before_last_group` | `"required"` or `"optional"` or `"never"` | required | The same, before a last group below a hundred or a round hundred. Where it is `required`, "mil duzentos" is two numbers. | pt-PT: `"required"` |
 | `joiner_before_round_hundred` | boolean | required | A round hundred may follow the joiner after a thousand, so "mil e quinhentos" counts a larger scale noun. | pt-PT: `true` |
 | `joiner_between_groups` | `"required"` or `"optional"` or `"never"` | required | The same, between two classes of one number ("mil e duzentos"). | pt-PT: `"optional"` |
+| `joiner_marks_gap` | boolean | `false` | Version 8. The joiner stands where a place is empty, and only there: zh "一百零五" is 105, and "一百五" is no 105. Two terms in a row (a digit with its place word) whose places differ by more than one need a joiner between them. A place word above every place before it multiplies those terms ("十二万" is 12 × 10^4). | zh: `true` |
+| `last_place_abbreviated` | boolean | `false` | Version 8. A lone digit right after a place word of 100 or more, with no joiner, takes the next lower place: zh "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. "一百零五" stays 105. | zh: `true` |
 | `joiner_tens_units` | `"required"` or `"optional"` or `"never"` | required | Where the joiner word stands between a ten and a unit ("vinte e um", "twenty-one"). `required`, `optional` or `never`. | pt-PT: `"required"` |
 | `joiner_thousand_hundreds` | boolean | `false` | With `joiner_thousand_one_only`: the joiner also stands between the thousands and a group of hundreds ("mil y quinientos"), except after a range cue, where it joins the two limits. | es: `true` |
 | `joiner_thousand_one_only` | boolean | `false` | The joiner between two groups stands only between a thousand and a one ("mil y una"). Before any other group the parts are two numbers. | es: `true` |
@@ -129,6 +133,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `tens_order` | `"ten_unit"` or `"unit_ten"` or `"both"` | `"ten_unit"` | The order of a ten and a unit: `ten_unit` ("twenty-one"), `unit_ten` ("einundzwanzig") or `both` (nb "tjueen" and "enogtjue"). | de: `"unit_ten"` |
 | `unit_ten_one_word` | boolean | `false` | A unit before the ten is one written word with it: "zwei und vierzig" is two numbers. | de: `true` |
 | `word_chars` | string | `""` | Characters that stand inside a word and are dropped on lookup (the zero-width non-joiner of fa). | fa: `"‌"` |
+| `word_spaces` | boolean | `true` | Version 8. `false` for a script that writes no space between words. The tokenizer cuts each run of letters into the longest number words and words of `unspaced_word`, from left to right, and every other letter is a word of its own ("三天后" is "三", "天" and "后"). The pieces of one run link to each other, and so do digits right after a letter ("第3"). | zh: `false` |
 
 The `joiner_*` settings and `inverted_tens` take `required`, `optional` or `never`. `required` means the joiner word must stand there, `optional` that it may, and `never` that it may not.
 
@@ -183,6 +188,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `roman_title` | no | Regnal titles before a name that a numeral follows ("rei"). | pt-PT: `["rei", "rainha", "papa"]` |
 | `roman_word` | no | Roman numerals that are also a word or a common abbreviation, which read only after a strong cue ("CD", "MIX"). | pt-PT: `["cd", "cv", "cc"]` |
 | `cue_<name>` | no | Version 6. A class of words that a `context` cue names as `@<name>`. | pt-PT: `"cue_determiner": ["o", "a", "os", "as"]` |
+| `unspaced_word` | no | Version 8. With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `vague_clitic` | no | A clitic that may stand between a vague quantifier and the scale word ("je" in "nekoliko je tisuća"). | hr: `["sam", "si", "je"]` |
 | `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
 

@@ -34,9 +34,10 @@ FORMAT_VERSION = 9
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
-# 6 file the entry key ``context`` and the ``cue_`` word lists, and only a
-# version 7 file or newer the decimal key ``variant_word``, and only a version
-# 9 file the keys of V9_SETTINGS.
+# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
+# a version 7 file or newer the decimal key ``variant_word``, only a version 8
+# file or newer the keys of V8_SETTINGS and V8_WORDS, and only a version 9 file
+# the keys of V9_SETTINGS.
 READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
 WRITER_VERSION = 2
 V3_VERSION = 3
@@ -44,6 +45,7 @@ V4_VERSION = 4
 V5_VERSION = 5
 V6_VERSION = 6
 V7_VERSION = 7
+V8_VERSION = 8
 V9_VERSION = 9
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
@@ -447,6 +449,16 @@ class Lexicon:
     # Words written in several parts ("dètz-e-sèt", "bint'i un"): the
     # tokenizer reads each as one token.
     compounds: frozenset[str] = frozenset()
+    # A script with no space between words (zh, ja): the tokenizer cuts each
+    # run of letters at the number words and ``unspaced_words``, longest first.
+    word_spaces: bool = True
+    unspaced_words: frozenset[str] = frozenset()
+    # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
+    # is no 105.
+    joiner_marks_gap: bool = False
+    # zh "一百五" is 150: a lone digit after a place word of 100 or more
+    # takes the next lower place.
+    last_place_abbreviated: bool = False
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
     roman_series_nouns: frozenset[str] = frozenset()
@@ -632,6 +644,9 @@ DEFAULT_SETTINGS = {
     "word_chars": "",
     "bidi_controls": False,
     "clitic_min_rest": 1,
+    "word_spaces": True,
+    "joiner_marks_gap": False,
+    "last_place_abbreviated": False,
 }
 DEFAULT_WORDS = {
     "and_a_half": [],
@@ -667,6 +682,7 @@ DEFAULT_WORDS = {
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
     "clitic_prefix": [],
+    "unspaced_word": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -735,6 +751,9 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
+# Keys that only a version 8 file holds.
+V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
+V8_WORDS = frozenset(("unspaced_word",))
 # Keys that only a version 9 file holds.
 V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
@@ -787,6 +806,8 @@ def _check(lang: str, data: dict) -> None:
                                  f"{', '.join(map(repr, CUE_VERDICTS))}")
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
 
 
@@ -1146,6 +1167,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         part_glued_to_whole=settings["part_glued_to_whole"],
         fraction_of_scale=settings["fraction_of_scale"],
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
+        joiner_marks_gap=settings["joiner_marks_gap"],
+        last_place_abbreviated=settings["last_place_abbreviated"],
+        word_spaces=settings["word_spaces"],
+        unspaced_words=frozenset(fold(w) for w in words["unspaced_word"]),
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),
