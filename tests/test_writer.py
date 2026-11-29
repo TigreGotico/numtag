@@ -1736,3 +1736,37 @@ class TestRussian(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestChinese(unittest.TestCase):
+    def _texts(self, value, form=SpokenForm.CARDINAL):
+        return [(s.text, s.reason.value) for s in spell(value, "zh", form=form)]
+
+    def test_zero_marks(self):
+        # CLDR 47 zh.xml %%cardinal2..5 "1: 零=%spellout-numbering=;"; English Wikipedia, Chinese
+        # numerals: "Usually 零 is preferred"; CLDR %spellout-ordinal with %%number2 "1: 〇=" is the variant
+        for value, cardinal in (("205", "二百零五"), ("1005", "一千零五"), ("10005", "一万零五"),
+                                ("100000005", "一亿零五")):
+            self.assertEqual(self._texts(value)[0], (cardinal, "standard"))
+            self.assertEqual(self._texts(value, SpokenForm.ORDINAL),
+                             [("第" + cardinal, "standard"), ("第" + cardinal.replace("零", "〇"), "variant_spelling")])
+
+    def test_abbreviated_last_place(self):
+        # AllSet Chinese Grammar Wiki: 150 "is often read as 一百五"; after 千 and 万 SILVER
+        cases = {"150": "一百五", "110": "一百一", "15000": "一万五"}
+        for value, short in cases.items():
+            texts = self._texts(value)
+            self.assertEqual(texts[-1], (short, "variant_spelling"))
+            self.assertEqual([m.value for m in tag_numbers(short, "zh")], [value])
+        # CLDR 47 zh.xml %spellout-cardinal-alternate2 "2: 两;"
+        self.assertEqual(self._texts("2500"), [("二千五百", "standard"), ("两千五百", "variant_spelling"),
+                                               ("二千五", "variant_spelling"), ("两千五", "variant_spelling")])
+        self.assertEqual(self._texts("25000"), [("二万五千", "standard"), ("两万五千", "variant_spelling"),
+                                                ("二万五", "variant_spelling"), ("两万五", "variant_spelling")])
+        for value in ("2500", "25000", "250", "2", "200000000"):
+            for text, _ in self._texts(value):
+                self.assertEqual([m.value for m in tag_numbers(text, "zh")], [value], text)
+        for value in ("1050", "50", "15", "150000", "1500000000", "105"):
+            self.assertEqual(len(self._texts(value)), 1, value)
+        self.assertEqual(self._texts("150", SpokenForm.ORDINAL), [("第一百五十", "standard")])
+        self.assertEqual([s.text for s in spell("150", "ja")], ["百五十"])

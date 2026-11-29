@@ -18,10 +18,12 @@ from splice_writer import splice
 RULESETS = {
     "zh": ["spellout-numbering", "number2", "number3", "number4", "number5", "number8", "number13",
            "spellout-cardinal", "cardinal2", "cardinal3", "cardinal4", "cardinal5", "cardinal8", "cardinal13",
-           "spellout-ordinal"],
+           "spellout-cardinal-alternate2", "cardinal-alternate2-2", "cardinal-alternate2-3", "cardinal-alternate2-4",
+           "cardinal-alternate2-5", "cardinal-alternate2-8", "cardinal-alternate2-13", "spellout-ordinal"],
     "ja": ["spellout-numbering", "spellout-cardinal", "spellout-ordinal"],
 }
 MAXIMUM = "9" * 12
+WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
 
 
 def form(name: str) -> dict:
@@ -43,6 +45,20 @@ def write(lang: str, check: bool) -> None:
         rulesets[name] = {"source": f"{cldr} %{name}, without the decimal rules and the digit fallback", "rules": rules}
 
     forms = {"cardinal": form("spellout-cardinal"), "ordinal": form("spellout-ordinal")}
+    if lang == "zh":
+        rulesets["spellout-ordinal-zero"] = {
+            "source": f"{WIKI}, line 37: \"Usually 零 is preferred, but in some areas, 〇 may be a more common informal "
+                      "way to represent zero.\" Line 924: \"205 || [2] [100] [0] [5] || 二百零五\". The ordinal "
+                      "prefix 第 follows " + cldr + " %spellout-ordinal, with %spellout-cardinal for the number.",
+            "rules": [{"value": "0", "text": "第=%spellout-cardinal="}]}
+        forms["cardinal"]["variants"].append({
+            "ruleset": "spellout-cardinal-alternate2", "reason": "variant_spelling",
+            "source": f"{cldr} %spellout-cardinal-alternate2: \"2: 两;\""})
+        forms["ordinal"]["variants"] = [
+            {"ruleset": "spellout-ordinal-zero", "reason": "standard", "source": f"{WIKI}, lines 37 and 924"},
+            {"ruleset": "spellout-ordinal", "reason": "variant_spelling",
+             "source": f"{cldr} %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): "
+                       "\"1: 〇=%spellout-numbering=;\""}]
     forms["ordinal"]["minimum"] = "0"
     block = {"source": cldr + ". The forms stop below 10^12: the lexicon reads no 兆 or 京.",
              "rulesets": rulesets, "forms": forms,
