@@ -286,13 +286,12 @@ def test_weekday_word_holds_no_number(text):
 
 # test_weekday_cjk.py, READS, TRAPS and test_mashang_is_no_last_week_marker:
 # 周一 to 周六 are the CLDR zh abbreviated weekday names, but numtag reads
-# their digit as a count (issue #490).
+# their digit as a count only before the classifier 次 (issue #490).
 WEEKDAY_ABBREVIATED = [
     "我们小区周三要停水，记得提前多接几桶水备着。", "图书馆下周一终于要重新开放了。", "下周三开会", "本周三开会",
     "本周一开会了", "上周五他来了", "上周一他来了", "这周四我们部门要去郊外爬山。", "这个周三开会", "马上周一了"]
 
 
-@pytest.mark.xfail(strict=True, reason="issue #490: 周X reads its digit as a count")
 @pytest.mark.parametrize("text", WEEKDAY_ABBREVIATED)
 def test_abbreviated_weekday_holds_no_number(text):
     assert zh(text) == []
@@ -303,6 +302,48 @@ def test_count_after_zhou_reads():
     assert zh("每周三次") == [("三", "3", C)]
 
 
-@pytest.mark.xfail(strict=True, reason="issue #490: 星期三 in unspaced_word hides the count in 每星期三次")
 def test_count_after_xingqi_reads():
     assert zh("每星期三次") == [("三", "3", C)]
+
+
+@pytest.mark.parametrize("text", ["每礼拜三次", "每週三次", "周三次"])
+def test_count_before_ci_after_any_week_word_reads(text):
+    assert zh(text) == [("三", "3", C)]
+
+
+@pytest.mark.parametrize("text", ["周三回家", "星期三回来", "每周三开会", "週五見"])
+def test_weekday_with_no_count_after_holds_no_number(text):
+    assert zh(text) == []
+
+
+@pytest.mark.parametrize("text, number, value", [
+    ("每周三十次", "三十", "30"), ("星期三十次", "三十", "30"), ("周三十五次", "三十五", "35"), ("每周三百次", "三百", "300")])
+def test_numeral_after_week_word_continues_the_count(text, number, value):
+    assert zh(text) == [(number, value, C)]
+
+
+@pytest.mark.parametrize("text", ["星期三次要", "星期三次日", "礼拜三次序", "周三次日"])
+def test_word_that_starts_with_ci_after_weekday_holds_no_number(text):
+    assert zh(text) == []
+
+
+def test_hour_after_weekday_is_no_count():
+    assert zh("下周三十点开会") == [("十", "10", C)]
+
+
+# A numeral after a weekday continues a count only when the run ends in 次.
+@pytest.mark.parametrize("text, expected", [
+    ("星期三八点", [("八", "8", C)]), ("星期二五点钟", [("五", "5", C)]), ("礼拜三四月", [("四", "4", C)]),
+    ("周三九点开会", [("九", "9", C)]), ("周五两点", [("两", "2", C)]), ("周一三点半", [("三", "3", C)]),
+    ("周三三天后", [("三", "3", C)]), ("周三两个人", [("两", "2", C)]), ("周三五个学生", [("五", "5", C)]),
+    ("周三二十号", [("二十", "20", C)]), ("每周两千次", [("两千", "2000", C)]),
+    # 三五 is no number, so the run reads 3 and 5; "5 times on Wednesdays" is
+    # also a reading, and the mechanism gives the one that dev gives.
+    ("每周三五次", [("三", "3", C), ("五", "5", C)])])
+def test_numeral_after_weekday_without_ci(text, expected):
+    assert zh(text) == expected
+
+
+def test_yizao_after_weekday_reads_only_its_own_numeral():
+    # 一早 "early morning" reading 1 is a separate unspaced_word gap.
+    assert [m[1] for m in zh("周三一早")] == ["1"]

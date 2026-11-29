@@ -60,7 +60,8 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     phrases=lexicon.phrases, group_mark=lexicon.group_mark,
                     compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".",
                     suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms,
-                    unspaced=None if lexicon.word_spaces else lexicon.unspaced_words)
+                    unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
+                    unspaced_cues=lexicon.unspaced_cues)
 
 
 def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:

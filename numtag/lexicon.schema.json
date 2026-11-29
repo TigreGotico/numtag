@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     },
     "extends": {
       "type": "string"
@@ -137,7 +137,8 @@
         "roman_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "vague_clitic": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_apostrophe": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
-        "unspaced_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
+        "unspaced_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
       },
       "patternProperties": {"^cue_[a-z_]+$": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}},
       "additionalProperties": false
@@ -294,7 +295,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -303,7 +304,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5]}}}, "then": {"properties": {"entries": {"items": {"not": {"required": ["context"]}}}, "words": {"propertyNames": {"not": {"pattern": "^cue_"}}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"not": {"required": ["variant_word"]}}}}]}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["word_spaces"]}, {"required": ["joiner_marks_gap"]}, {"required": ["last_place_abbreviated"]}]}}, "words": {"not": {"required": ["unspaced_word"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["digit_grouping"]}, {"required": ["cardinal_count_top"]}]}}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["digit_grouping"]}, {"required": ["cardinal_count_top"]}]}}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9]}}}, "then": {"properties": {"words": {"not": {"required": ["unspaced_cued_word"]}}}}}
   ],
   "if": {
     "required": [
