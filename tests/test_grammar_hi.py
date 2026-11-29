@@ -244,6 +244,11 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(hi("बारह भागों में से सात भाग"), [("बारह भागों में से सात भाग", "7/12", F)])
         self.assertEqual(hi("पाँच भागों में से चार भाग"), [("पाँच भागों में से चार भाग", "0.8", F)])
 
+    def test_m_out_of_n_with_a_part_noun_is_a_fraction(self):
+        # numtag-benchmark hi rows: 7/12; 4/5 = 0.8
+        self.assertEqual(hi("बारह में से सात हिस्सा"), [("बारह में से सात हिस्सा", "7/12", F)])
+        self.assertEqual(hi("पाँच में से चार हिस्से"), [("पाँच में से चार हिस्से", "0.8", F)])
+
     def test_m_out_of_n_with_no_part_noun_is_two_counts(self):
         # "पाँच में से चार लोग आए": four of five people, a count, no fraction
         self.assertEqual(hi("पाँच में से चार लोग आए"), [("पाँच", "5", C), ("चार", "4", C)])
