@@ -14,7 +14,7 @@
     "में सूं",
     "मांय सूं"
    ],
-   "source": "SILVER: \"दस मांय सूं छः हिस्सा\" (6 of 10 parts) is 6/10; no saved text prints a fraction so. में सूं and मांय सूं are \"out of\": Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 3-1 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt3-1_djvu.txt), OCR text, line 59242: \"रेल रे डब्बे री बारी में सूं\"."
+   "source": "SILVER: \"दस मांय सूं छः हिस्सा\" (6 of 10 parts) is 6/10; no saved text prints a fraction so. में सूं and मांय सूं are \"out of\": Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-2 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt), OCR text, line 59242: \"रेल रे डब्बे री बारी में सूं\"."
   },
   "fraction_part": {
    "value": [
@@ -2023,7 +2023,8 @@
    "word": "सो",
    "role": "hundred",
    "value": "100",
-   "source": "Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार\": सो alone is 100."
+   "ambiguous": true,
+   "source": "Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_vyakaran_djvu.txt), §100: \"अंक, दो, वीस, सो, हजार\": सो alone is 100. The word is also the pronoun and conjunction \"so, that\": Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-2 (Papers/Languages/Indo-Aryan/Marwari/lalas_rajasthani_sabad_kos_pt2-2_djvu.txt), OCR text, line 18246: \"सो डोकरी आधी रात में\"."
   },
   {
    "word": "बारह",

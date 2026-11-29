@@ -2,7 +2,7 @@
 comment beside it; sources are in numtag/lexicon/mwr.json."""
 import pytest
 
-from helpers import read
+from helpers import read, sure
 
 C = "cardinal"
 
@@ -136,3 +136,15 @@ def test_mwr_fractions(text, expected):
 ])
 def test_mwr_first_and_second_part_of_a_work(text, expected):
     assert read(text, "mwr") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # सो is also "so, that" (Lalas "सो डोकरी आधी रात में"): alone it is 100 at the homograph confidence 0.4
+    ("सो वो गयो", [("सो", "100", 0.4)]),
+    ("सो बात", [("सो", "100", 0.4)]),
+    # with a count or after बटा it is sure: 100, 5/100
+    ("एक सो", [("एक सो", "100", 1.0)]),
+    ("पांच बटा सो", [("पांच बटा सो", "0.05", 1.0)]),
+])
+def test_mwr_so_is_a_homograph_alone(text, expected):
+    assert sure(text, "mwr") == expected
