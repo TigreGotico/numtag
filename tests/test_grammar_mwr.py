@@ -129,9 +129,8 @@ def test_mwr_fractions(text, expected):
     assert read(text, "mwr") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no saved Marwari source says that पैलो and दूजो stay ordinals before a part noun, so part_noun_skips_ordinals is unset for mwr")
 @pytest.mark.parametrize("text, expected", [
-    # part 2 and part 1 of a work, not 1/2 and 1/1
+    # part 2 and part 1 of a work, not 1/2 and 1/1: the half is आधौ (Bahal p. 60)
     ("किताब रो दूजो हिस्सो", [("दूजो", "2", "ordinal")]),
     ("किताब रो पैलो भाग", [("पैलो", "1", "ordinal")]),
 ])
