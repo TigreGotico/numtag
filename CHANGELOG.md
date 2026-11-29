@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.1a4](https://github.com/TigreGotico/numtag/tree/0.53.1a4) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a3...0.53.1a4)
+
+**Merged pull requests:**
+
+- test: port the zh/ja weekday numeral cases from chronologia [\#492](https://github.com/TigreGotico/numtag/pull/492) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.1a3](https://github.com/TigreGotico/numtag/tree/0.53.1a3) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a2...0.53.1a3)
@@ -701,10 +709,6 @@
 ## [0.21.0a1](https://github.com/TigreGotico/numtag/tree/0.21.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.20.0a2...0.21.0a1)
-
-**Merged pull requests:**
-
-- feat\(sq\): add an Albanian lexicon [\#289](https://github.com/TigreGotico/numtag/pull/289) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.20.0a2](https://github.com/TigreGotico/numtag/tree/0.20.0a2) (2026-11-25)
 
