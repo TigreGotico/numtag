@@ -1,12 +1,19 @@
 # Changelog
 
+## [0.53.1a2](https://github.com/TigreGotico/numtag/tree/0.53.1a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a1...0.53.1a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 9c87205a, add ne [\#484](https://github.com/TigreGotico/numtag/pull/484) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.1a1](https://github.com/TigreGotico/numtag/tree/0.53.1a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.0a1...0.53.1a1)
 
 **Merged pull requests:**
 
-- test: pin numtag-benchmark 9c87205a, add ne [\#484](https://github.com/TigreGotico/numtag/pull/484) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(mwr\): ordinal gaps, verb homographs, lakh before किरोड़, अरब as Arabia [\#476](https://github.com/TigreGotico/numtag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
