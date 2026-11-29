@@ -17,6 +17,10 @@ TJUENDE = BM + ", «tjuende»: \"ordenstall til 20\""
 TJUEEN = BM + ", «tjueen»: \"grunntallet 21\": the tens and the units are one word"
 ETT = ("Språkrådet, «Et eller ett?» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_et-eller-ett.html): \"Når du "
        "sikter til tallet 1 (i motsetning til 2 eller flere), har ordet trykk og skrives ett\"")
+THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", "
+                  "%spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", "
+                  "%spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of "
+                  "\"tusen\" is neuter in each gender (\"tjueett tusen\")")
 SCALE = (BM + ", «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet "
          "1 000 000 000 000\"")
 ORDINAL = (CLDR + ", %spellout-ordinal-masculine: \"13: =%spellout-cardinal-neuter=de;\", \"20: tjue→%%ord-masc-nde→;\". "
@@ -54,7 +58,7 @@ def cardinal(name, one):
     rules += [R(i, w) for i, w in enumerate(UNITS) if i > 1]
     rules += [R(t, f"{w}[→%{tail}→]", TJUEEN if t == 20 else None) for t, w in TENS.items()]
     rules += [R(100, f"hundre[ og →%{name}→]", AND), R(200, f"←%count← hundre[ og →%{name}→]"),
-              R(1000, f"tusen[ →%and-{name}→]"), R(2000, f"←%count← tusen[ →%and-{name}→]")]
+              R(1000, f"tusen[ →%and-{name}→]"), R(2000, f"←%cardinal-n← tusen[ →%and-{name}→]", THOUSAND_COUNT)]
     for exponent, singular, plural in SCALES:
         rules += [R(10 ** exponent, f"én {singular}[ →%{name}→]", SCALE if exponent == 6 else None),
                   R(2 * 10 ** exponent, f"←%cardinal-m← {plural}[ →%{name}→]")]
