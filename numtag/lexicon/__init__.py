@@ -29,20 +29,22 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 7
+FORMAT_VERSION = 8
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
-# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, and
-# only a version 7 file the keys of V7_SETTINGS and V7_WORDS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7)
+# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
+# a version 7 file or newer the decimal key ``variant_word``, and only a
+# version 8 file the keys of V8_SETTINGS and V8_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
 V5_VERSION = 5
 V6_VERSION = 6
 V7_VERSION = 7
+V8_VERSION = 8
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -667,7 +669,7 @@ RULE_KEYS = frozenset(("value", "radix", "text", "round", "source"))
 FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scale"))
 VARIANT_KEYS = frozenset(("ruleset", "reason", "source"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
-DECIMAL_KEYS = frozenset(("word", "places", "read", "variant_read", "by_case", "source"))
+DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "by_case", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source"))
 FRACTION_KEYS = frozenset((
     "limit",
@@ -716,9 +718,9 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
-# Keys that only a version 7 file holds.
-V7_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap"))
-V7_WORDS = frozenset(("unspaced_word",))
+# Keys that only a version 8 file holds.
+V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap"))
+V8_WORDS = frozenset(("unspaced_word",))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -741,6 +743,7 @@ def _check(lang: str, data: dict) -> None:
             _check_writer(lang, data["writer"])
             if data["format_version"] < V4_VERSION and (keys := _v4_keys(data["writer"])):
                 raise ValueError(f"{lang}: the writer {', '.join(keys)} needs format_version {V4_VERSION}")
+            _needs(lang, data, "decimal", data["writer"]["decimal"], ("variant_word",), V7_VERSION)
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}
@@ -768,8 +771,8 @@ def _check(lang: str, data: dict) -> None:
                                  f"{', '.join(map(repr, CUE_VERDICTS))}")
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V7_SETTINGS, V7_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V7_WORDS, V7_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:

@@ -289,6 +289,13 @@ class TestMarwari(unittest.TestCase):
         # Lalas, Rajasthani Sabad Kos pt 2-2, line 10300: "दसमलव-सं०पु० [सं० दशमलव]"
         self.assertEqual(self.say("2.5"), "दो दसमलव पाच")
 
+    def test_the_hindi_decimal_word_is_a_variant_spelling(self):
+        # hi.json: CLDR RBNF hi "x.x: << दशमलव >>;"; the mwr reader reads दशमलव
+        found = {s.text: s.reason.value for s in spell("2.5", "mwr")}
+        self.assertEqual(found["दो दसमलव पाच"], "standard")
+        self.assertEqual(found["दो दशमलव पाच"], "variant_spelling")
+        self.assertEqual(found["दोय दशमलव पांच"], "variant_spelling")
+
     def test_the_vo_and_von_ordinals(self):
         # Swami §100 "दसवो"; line 6908 "पाचवो, सातवो, दसवों"
         every = [s.text for s in spell("10", "mwr", form="ordinal")]
@@ -1256,6 +1263,11 @@ class TestLoader(unittest.TestCase):
         data["format_version"] = 2
         self.refused(data, "variant: the writer decimal key 'variant_read', decimal key 'by_case', decimal read "
                            "'fraction', gender 'plural' of form 'ordinal' needs format_version 4")
+
+    def test_a_variant_decimal_word_in_a_version_6_file_is_refused_by_name(self):
+        data = _file("mwr")
+        data["format_version"] = 6
+        self.refused(data, "variant: the key 'variant_word' in decimal needs format_version 7")
 
     def test_an_unknown_decimal_read_is_refused_at_load(self):
         data = _file("ru")

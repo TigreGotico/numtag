@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.8a1](https://github.com/TigreGotico/numtag/tree/0.51.8a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.7a1...0.51.8a1)
+
+**Merged pull requests:**
+
+- fix\(mwr\): writer offers the Lalas and Hindi spellings and दसमलव [\#463](https://github.com/TigreGotico/numtag/pull/463) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.7a1](https://github.com/TigreGotico/numtag/tree/0.51.7a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.6a1...0.51.7a1)
@@ -780,10 +788,6 @@
 ## [0.19.1a2](https://github.com/TigreGotico/numtag/tree/0.19.1a2) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.1a1...0.19.1a2)
-
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and agent hints [\#257](https://github.com/TigreGotico/numtag/pull/257) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.1a1](https://github.com/TigreGotico/numtag/tree/0.19.1a1) (2026-11-21)
 
