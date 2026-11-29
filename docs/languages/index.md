@@ -19,7 +19,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/share-dark.svg">
-  <img alt="34 of 51 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="../img/share.svg">
+  <img alt="34 of 52 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="../img/share.svg">
 </picture>
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
@@ -69,7 +69,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `mt` | yes | yes | yes | no | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `mwl` | yes | yes | yes | no | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
 | `nb` | yes | yes | yes | yes | 178 | 178 | 100.0% | [germanic.md](germanic.md) |
-| `ne` | yes | yes | yes | yes | - | - | - | [ne.md](ne.md) |
+| `ne` | yes | yes | yes | yes | 159 | 158 | 99.4% | [ne.md](ne.md) |
 | `nn` | yes | yes | yes | yes | 157 | 157 | 100.0% | [germanic.md](germanic.md) |
 | `oc` | yes | yes | yes | no | 174 | 174 | 100.0% | [ibero.md](ibero.md) |
 | `pl` | yes | yes | yes | yes | 167 | 167 | 100.0% | [slavic.md](slavic.md) |
