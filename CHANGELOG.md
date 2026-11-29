@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.7a1](https://github.com/TigreGotico/numtag/tree/0.51.7a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.6a1...0.51.7a1)
+
+**Merged pull requests:**
+
+- fix\(mwr\): read and write Marwari fractions [\#458](https://github.com/TigreGotico/numtag/pull/458) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.6a1](https://github.com/TigreGotico/numtag/tree/0.51.6a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.5a1...0.51.6a1)
@@ -780,10 +788,6 @@
 ## [0.19.1a1](https://github.com/TigreGotico/numtag/tree/0.19.1a1) (2026-11-21)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.0a1...0.19.1a1)
-
-**Merged pull requests:**
-
-- fix: read a clock-shaped point decimal as a decimal without a clock word [\#255](https://github.com/TigreGotico/numtag/pull/255) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.0a1](https://github.com/TigreGotico/numtag/tree/0.19.0a1) (2026-11-19)
 
