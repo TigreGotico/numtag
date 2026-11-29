@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.6a1](https://github.com/TigreGotico/numtag/tree/0.53.6a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.5a1...0.53.6a1)
+
+**Merged pull requests:**
+
+- fix: zh weekday stays whole before a digit that cannot continue it [\#502](https://github.com/TigreGotico/numtag/pull/502) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.5a1](https://github.com/TigreGotico/numtag/tree/0.53.5a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a2...0.53.5a1)
@@ -697,10 +705,6 @@
 ## [0.25.1a1](https://github.com/TigreGotico/numtag/tree/0.25.1a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.25.0a1...0.25.1a1)
-
-**Merged pull requests:**
-
-- fix: decimals as one number keep the written trailing zeros [\#307](https://github.com/TigreGotico/numtag/pull/307) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.0a1](https://github.com/TigreGotico/numtag/tree/0.25.0a1) (2026-11-25)
 
