@@ -1769,4 +1769,14 @@ class TestChinese(unittest.TestCase):
         for value in ("1050", "50", "15", "150000", "1500000000", "105"):
             self.assertEqual(len(self._texts(value)), 1, value)
         self.assertEqual(self._texts("150", SpokenForm.ORDINAL), [("第一百五十", "standard")])
+
+    def test_abbreviated_keeps_standard_last_digit(self):
+        # issue #496: a final 两 reads as the unit 两 (tael); speakers shorten 两千两百 to 两千二
+        self.assertEqual(self._texts("2200"), [("二千二百", "standard"), ("两千两百", "variant_spelling"),
+                                               ("二千二", "variant_spelling"), ("两千二", "variant_spelling")])
+        self.assertEqual([t for t, _ in self._texts("22000")], ["二万二千", "两万两千", "二万二", "两万二"])
+        for value in ("2200", "22000", "220000000"):
+            for text, _ in self._texts(value):
+                self.assertFalse(text.endswith("两"), text)
+                self.assertEqual([m.value for m in tag_numbers(text, "zh")], [value], text)
         self.assertEqual([s.text for s in spell("150", "ja")], ["百五十"])
