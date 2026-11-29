@@ -1,5 +1,5 @@
 {
- "format_version": 2,
+ "format_version": 6,
  "settings": {
   "fraction_agreement": {"value": false, "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\"; Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"एक चौथाई ¼\": the part word keeps one form after one and after three."},
   "one_before_ordinal_scale_is_fraction": {"value": false, "source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine \"7: =%spellout-cardinal=वाँ;\" and %spellout-ordinal-feminine \"7: =%spellout-cardinal=वी;\", with %spellout-cardinal \"100: ←← सौ[ →→];\": the ordinal of 100 is \"एक सौवाँ\", so \"एक\" before an ordinal scale word is the count of the ordinal."},
@@ -79,6 +79,10 @@
   }
  },
  "words": {
+  "fraction_parts_of": {"value": ["भागों में से"], "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 (अ) p. 127: \"भाग वा हिस्सा (फ़ा०) शब्द के उपयोग से सूचित होते हैं, जैसे, तृतीयांश वा तीसरा हिस्सा वा तीसरा भाग\", \"पाँच भागों में से दो भाग\"."},
+  "fraction_part": {"value": ["भाग"], "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 (अ) p. 127: \"भाग वा हिस्सा (फ़ा०) शब्द के उपयोग से सूचित होते हैं, जैसे, तृतीयांश वा तीसरा हिस्सा वा तीसरा भाग\", \"पाँच भागों में से दो भाग\"."},
+  "part_noun": {"value": ["हिस्सा", "हिस्से", "भाग"], "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 (अ) p. 127: \"भाग वा हिस्सा (फ़ा०) शब्द के उपयोग से सूचित होते हैं, जैसे, तृतीयांश वा तीसरा हिस्सा वा तीसरा भाग\", \"पाँच भागों में से दो भाग\"; \"तीसरे हिस्से को \"तिहाई\" और चौथे हिस्से को \"चौथाई\" भी कहते हैं।\". SILVER: the oblique \"हिस्से\" before a postposition; the source prints it only in \"तीसरे हिस्से को\"."},
+  "cue_possessive": {"value": ["उसका", "उसके", "इसका", "इसके", "मेरा", "मेरे", "तेरा", "तेरे", "अपना", "अपने", "हमारा", "हमारे", "तुम्हारा", "तुम्हारे", "आपका", "आपके"], "source": "Structural, no external source: the masculine possessive pronouns."},
   "fraction_over": {"value": ["बटा"], "source": "SILVER: a fraction read aloud as numerator, \"बटा\" and denominator (\"एक बटा तीन\"); no saved source."},
   "joiner": {
    "value": [],
@@ -765,7 +769,11 @@
    "role": "fraction",
    "value": "1/4",
    "ambiguous": true,
-   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"पाव = चौथाई भाग\"; §175: \"पाव = ।, ¼\". The word is also a weight, a quarter ser."
+   "context": [
+    {"prev": ["@possessive"], "then": "word", "source": "SILVER: after a possessive, पाव is the foot (a spelling of पाँव), as in \"उसका पाव टूट गया\"; no saved source."},
+    {"next": ["रोटी", "भाजी"], "then": "word", "source": "SILVER: पाव is a bread roll in \"पाव रोटी\" and \"पाव भाजी\"; no saved source."}
+   ],
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"पाव = चौथाई भाग\"; §175: \"पाव = ।, ¼\". The word is also a weight, a quarter ser. SILVER, no saved source: the word also names the foot (a spelling of पाँव) and a bread roll (\"पाव रोटी\")."
   },
   {
    "word": "पौन",
@@ -795,7 +803,7 @@
    "word": "अढ़ाई",
    "role": "unit_and_half",
    "value": "2",
-   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"अढ़ाई = दो पूर्णांक और आधा\"; §175 p. 128: \"अढ़ाई या ढाई = २॥, 2½\""
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §174 p. 127: \"अढाई = दो पूर्णांक और आधा\"; §175 p. 128: \"अढ़ाई या ढाई = २॥, 2½\""
   },
   {
    "word": "सवा",
@@ -814,6 +822,12 @@
    "role": "prefix_addend",
    "value": "-1/4",
    "source": "Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.3 p. 53 (rendered page): \"पौने दो 1¾\", \"पौने तीन 2¾\"; Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §175 (अ) p. 128: \"\"पौने तीन\" = 2¾\"; §176: \"\"पौने पाँच लाख\" = ४७५०००\""
+  },
+  {
+   "word": "सौ",
+   "role": "hundred",
+   "value": "100",
+   "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §172 p. 126: \"सौ से ऊपर की संख्या जताने के लिये एक से अधिक शब्दो का उपयोग किया जाता है\"; §172 (अ): \"सौ और दो सौ के बीच की संख्याएँ\": सौ alone is 100."
   },
   {
    "word": "सौ",

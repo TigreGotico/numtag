@@ -147,7 +147,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `digit_suffix_mark` | no | Marks that glue a case ending to a digit string ("5-öt", "5'te"). | fi: `[":"]` |
 | `fraction_of` | yes | The word between a fraction and a collective ("de", "of"). | pt-PT: `["de"]` |
 | `fraction_over` | no | A word between a numerator and a denominator cardinal, as "a/b" is read aloud (eu "zati"). | eu: `["zati"]` |
-| `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). | bn: `["ভাগের"]` |
+| `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). An item may hold several words with spaces between them (hi "भागों में से"). | bn: `["ভাগের"]` |
 | `fraction_part` | no | The word after the numerator of a `fraction_parts_of` or `fraction_per_hundred` fraction. The fraction needs it. | bn: `["ভাগ"]` |
 | `fraction_per_hundred` | no | A word for a denominator of 100 before the numerator cardinal and a `fraction_part` word ("শতকরা দশ ভাগ" is 10/100). | bn: `["শতকরা"]` |
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |

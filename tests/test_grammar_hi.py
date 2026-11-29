@@ -30,8 +30,10 @@ class TestCardinals(unittest.TestCase):
         # 25 x 100
         self.assertEqual(hi("पच्चीस सौ"), [("पच्चीस सौ", "2500", C)])
 
-    def test_sau_alone_is_no_number(self):
-        self.assertEqual(hi("सौ"), [])
+    def test_sau_alone_is_a_hundred(self):
+        # Guru §172: "सौ से ऊपर की संख्या", "सौ और दो सौ के बीच"
+        self.assertEqual(hi("सौ"), [("सौ", "100", C)])
+        self.assertEqual(hi("सौ रुपये"), [("सौ", "100", C)])
 
     def test_so_is_not_sau(self):
         # "सो" (sleep) has another vowel sign
@@ -173,6 +175,14 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(hi("ढाई"), [("ढाई", "2.5", F)])
         self.assertEqual(hi("अढ़ाई"), [("अढ़ाई", "2.5", F)])
 
+    def test_pav_as_foot_or_bread_is_no_number(self):
+        # पाव is also the foot (after a possessive) and a bread roll
+        self.assertEqual(hi("उसका पाव टूट गया"), [])
+        self.assertEqual(hi("मुझे पाव भाजी पसंद है"), [])
+        self.assertEqual(hi("पाव रोटी"), [])
+        # the quarter stays: 1/4
+        self.assertEqual(hi("पाव किलो"), [("पाव", "0.25", F)])
+
     def test_a_prefix_adds_to_the_number_after_it(self):
         # 2 + 1/4, 3 + 1/2, 2 - 1/4
         self.assertEqual(hi("सवा दो"), [("सवा दो", "2.25", F)])
@@ -197,6 +207,30 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(hi("एक तिहाई फसल"), [("एक तिहाई", "1/3", F)])
         self.assertEqual(hi("दो-तिहाई लोग"), [("दो-तिहाई", "2/3", F)])
         self.assertEqual(hi("तीन-चौथाई हिस्सा"), [("तीन-चौथाई", "0.75", F)])
+
+
+    def test_a_cardinal_over_a_hundred(self):
+        # 53/100 = 0.53, 49/100 = 0.49
+        self.assertEqual(hi("तिरपन बटा सौ"), [("तिरपन बटा सौ", "0.53", F)])
+        self.assertEqual(hi("उनचास बटा सौ लोग"), [("उनचास बटा सौ", "0.49", F)])
+
+    def test_an_ordinal_and_a_part_noun(self):
+        # Guru §174 (अ): "तीसरा हिस्सा वा तीसरा भाग"; 1/8 = 0.125
+        self.assertEqual(hi("तीसरा हिस्सा"), [("तीसरा हिस्सा", "1/3", F)])
+        self.assertEqual(hi("तीसरा भाग"), [("तीसरा भाग", "1/3", F)])
+        self.assertEqual(hi("आठवाँ हिस्सा"), [("आठवाँ हिस्सा", "0.125", F)])
+        self.assertEqual(hi("तीसरे हिस्से को"), [("तीसरे हिस्से", "1/3", F)])
+
+    def test_m_parts_out_of_n_parts(self):
+        # Guru §174 (अ): "पाँच भागों में से दो भाग" = 2/5 = 0.4; 7/12; 4/5 = 0.8
+        self.assertEqual(hi("पाँच भागों में से दो भाग"), [("पाँच भागों में से दो भाग", "0.4", F)])
+        self.assertEqual(hi("बारह भागों में से सात भाग"), [("बारह भागों में से सात भाग", "7/12", F)])
+        self.assertEqual(hi("पाँच भागों में से चार भाग"), [("पाँच भागों में से चार भाग", "0.8", F)])
+
+    def test_m_out_of_n_with_no_part_noun_is_two_counts(self):
+        # "पाँच में से चार लोग आए": four of five people, a count, no fraction
+        self.assertEqual(hi("पाँच में से चार लोग आए"), [("पाँच", "5", C), ("चार", "4", C)])
+        self.assertEqual(hi("बारह में से सात"), [("बारह", "12", C), ("सात", "7", C)])
 
 
 class TestArabSenseOfArab(unittest.TestCase):

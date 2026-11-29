@@ -218,6 +218,10 @@ class Grammar:
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
 
+    def _is_phrase(self, i: int, phrase: tuple[str, ...]) -> bool:
+        return i + len(phrase) <= len(self.tokens) and all(
+            not token.is_digits and token.norm == word for token, word in zip(self.tokens[i:], phrase))
+
     def _after_vague(self, i: int) -> bool:
         """A vague quantity ("nekoliko") stands before position ``i``: right
         before it, with one clitic between, or before a scale word or
@@ -1328,10 +1332,11 @@ class Grammar:
             return []
         heads = [(i + 1, "100", _piece(Role.DENOMINATOR, i, i + 1, Rational("100")))] \
             if self._is_word(i, self.lex.fraction_per_hundred) else []
-        heads += [(run[-1].end + 1, _whole(_sum(run)), _piece(Role.DENOMINATOR, i, run[-1].end + 1, _sum(run)))
+        heads += [(run[-1].end + len(phrase), _whole(_sum(run)),
+                   _piece(Role.DENOMINATOR, i, run[-1].end + len(phrase), _sum(run)))
                   for run in self.cardinals(i)
                   if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) not in ("0", "1")
-                  and self._is_word(run[-1].end, self.lex.fraction_parts_of)]
+                  for phrase in self.lex.fraction_parts_of if self._is_phrase(run[-1].end, phrase)]
         return [Parse(run[-1].end + 1, Rational(_whole(_sum(run)), denominator),
                       parts=below + _piece(Role.COUNT, start, run[-1].end + 1, _sum(run)))
                 for start, denominator, below in heads for run in self.cardinals(start)

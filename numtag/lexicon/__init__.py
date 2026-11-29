@@ -355,7 +355,8 @@ class Lexicon:
     # Denominator first: bn "ভাগের" after the denominator cardinal and "ভাগ"
     # after the numerator, "তিন ভাগের দুই ভাগ" (2/3); "শতকরা" stands for a
     # denominator of 100 before the numerator, "শতকরা দশ ভাগ" (10/100).
-    fraction_parts_of: frozenset[str] = frozenset()
+    # A parts-of entry may hold several words (hi "भागों में से").
+    fraction_parts_of: tuple[tuple[str, ...], ...] = ()
     fraction_part: frozenset[str] = frozenset()
     fraction_per_hundred: frozenset[str] = frozenset()
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
@@ -1074,7 +1075,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words=frozenset(ambiguous_words),
         ordinal_particles=frozenset(words["ordinal_particle"]),
         fraction_over=frozenset(words["fraction_over"]),
-        fraction_parts_of=frozenset(words["fraction_parts_of"]),
+        fraction_parts_of=tuple(tuple(p.split()) for p in words["fraction_parts_of"]),
         fraction_part=frozenset(words["fraction_part"]),
         fraction_per_hundred=frozenset(words["fraction_per_hundred"]),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
