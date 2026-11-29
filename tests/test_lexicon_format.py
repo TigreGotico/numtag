@@ -260,6 +260,17 @@ class TestVersion(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "variant: the cue class '@missing' has no word list 'cue_missing'"):
             load.__wrapped__("variant")
 
+    def test_a_class_then_word_cue_needs_one_word(self):
+        for item in ("@zh_numeral+", "@zh_numeral+次+日"):
+            with self.subTest(item=item):
+                variants = Variants(self)
+                data = _file("zh")
+                data["words"]["unspaced_cued_word"]["context"] = [{"next": [item], "then": "number", "source": "test"}]
+                variants.write("variant", data)
+                with self.assertRaisesRegex(ValueError, "variant: the cue .* needs one word after"):
+                    load.__wrapped__("variant")
+                self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)
         data = _file("zh")
