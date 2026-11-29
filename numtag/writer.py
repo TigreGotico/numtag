@@ -347,7 +347,7 @@ def _place_of(lexicon, word: str) -> int | None:
 def _abbreviated(name: str, value: str, text: str) -> str | None:
     """``text`` without its last place word, where the lexicon setting
     last_place_abbreviated reads a last digit after a place word as the next
-    lower place: zh "一百五十" gives "一百五"."""
+    lower place: zh "一百五十" gives "一百五", and "两千两百" gives "两千二"."""
     lexicon = load(name)
     if not lexicon.last_place_abbreviated or not _is_digits(value):
         return None
@@ -364,7 +364,10 @@ def _abbreviated(name: str, value: str, text: str) -> str | None:
     for start in range(len(short) - 1, 0, -1):
         digit = [e for e in lexicon.readings.get(short[start:], ()) if e.role == "unit" and e.value != "0"]
         if digit:
-            return short if _place_of(lexicon, short[:start][-1:]) == place + 1 else None
+            if _place_of(lexicon, short[:start][-1:]) != place + 1:
+                return None
+            # zh "两千两" ends on the alternate digit, heard as the unit 两 (tael): keep the standard digit word
+            return short[:start] + spell(digit[0].value, name)[0].text
     return None
 
 
