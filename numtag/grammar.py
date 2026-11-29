@@ -21,6 +21,7 @@ milhão" is two numbers. Where two numbers could also split at another
 joiner, the split with the fewest significant digits wins: "mil milhões e
 mil e quinhentos milhões" is 1000000000 and 1500000000.
 """
+import copy
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field, replace
@@ -210,6 +211,15 @@ class Grammar:
         # other than "." groups digits, a point after the groups marks them too
         self._group_point = re.compile(rf"([1-9][0-9]{{0,2}}(?:{group}[0-9]{{3}})+)\.([0-9]+)") \
             if lexicon.decimal_mark == "," and lexicon.group_mark != "." else None
+
+    def unsigned_at(self, start: int) -> "Grammar":
+        """This grammar with the signed digit string at ``start`` read
+        without its sign. It shares the per-token tables, which a scan of
+        every token builds, and starts with empty memos."""
+        grammar = copy.copy(self)
+        grammar.unsigned = start
+        grammar._groups, grammar._cardinals, grammar._vague, grammar._parses = {}, {}, {}, {}
+        return grammar
 
     # Token access -----------------------------------------------------
     # A position before the first token reads as no word: "i - 1" at the
