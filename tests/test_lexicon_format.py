@@ -271,6 +271,29 @@ class TestVersion(unittest.TestCase):
                     load.__wrapped__("variant")
                 self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
 
+    def test_schema_refuses_a_cue_with_no_class_name(self):
+        def errors(item):
+            data = _file("zh")
+            data["words"]["unspaced_cued_word"]["context"] = [{"next": [item], "then": "number", "source": "test"}]
+            return list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data))
+        self.assertTrue(errors("@+次"))
+        for item in ("C++", "a+b", "@zh_numeral+次"):
+            with self.subTest(item=item):
+                self.assertFalse(errors(item))
+
+    def test_a_cue_with_words_applies_only_to_those_words(self):
+        variants = Variants(self)
+        data = _file("zh")
+        data["words"]["unspaced_cued_word"]["context"] = [{"words": ["周一"], "next": ["次"], "then": "number", "source": "test"}]
+        self.assertFalse(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+        variants.write("variant", data)
+        cues = load.__wrapped__("variant").unspaced_cues
+        self.assertEqual((len(cues["周一"]), len(cues["周二"])), (1, 0))
+        data["words"]["unspaced_cued_word"]["context"][0]["words"] = ["周八"]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the cue words '周八' are not in 'unspaced_cued_word'"):
+            load.__wrapped__("variant")
+
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)
         data = _file("zh")

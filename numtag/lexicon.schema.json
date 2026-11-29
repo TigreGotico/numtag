@@ -138,7 +138,7 @@
         "vague_clitic": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_apostrophe": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "unspaced_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
-        "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
+        "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue_words"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
       },
       "patternProperties": {"^cue_[a-z_]+$": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}},
       "additionalProperties": false
@@ -268,9 +268,22 @@
       "type": "object",
       "properties": {
         "prev": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-        "next": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(?!@[^+]*\\+([^+]*\\+|$))"}},
+        "next": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(?!@(\\+|[^+]*\\+([^+]*\\+|$)))"}},
         "then": {"enum": ["number", "word", "homograph"]},
         "source": {"type": "string"}
+      },
+      "required": ["then", "source"],
+      "anyOf": [{"required": ["prev"]}, {"required": ["next"]}],
+      "additionalProperties": false
+    },
+    "cue_words": {
+      "type": "object",
+      "properties": {
+        "prev": {"$ref": "#/$defs/cue/properties/prev"},
+        "next": {"$ref": "#/$defs/cue/properties/next"},
+        "then": {"$ref": "#/$defs/cue/properties/then"},
+        "source": {"type": "string"},
+        "words": {"type": "array", "minItems": 1, "items": {"type": "string"}}
       },
       "required": ["then", "source"],
       "anyOf": [{"required": ["prev"]}, {"required": ["next"]}],

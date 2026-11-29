@@ -802,7 +802,9 @@ def _check(lang: str, data: dict) -> None:
         for name, item in data.get(section, {}).items():
             _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in V10_WORDS else set()))
     for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
-        _check_cue(lang, "a cue of 'unspaced_cued_word'", cue, ("number", "word"))
+        _check_cue(lang, "a cue of 'unspaced_cued_word'", cue, ("number", "word"), CUE_KEYS | {"words"})
+        if unknown := sorted(set(cue.get("words", ())) - set(data["words"]["unspaced_cued_word"]["value"])):
+            raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are not in 'unspaced_cued_word'")
     for name, item in data.get("inflection", {}).items():
         _refuse(lang, f"inflection {name!r}", item, INFLECTION_KEYS)
     if native := data.get("settings", {}).get("native_digits"):
@@ -824,8 +826,8 @@ def _check(lang: str, data: dict) -> None:
     _needs(lang, data, "words", data.get("words", {}), V10_WORDS, V10_VERSION)
 
 
-def _check_cue(lang: str, where: str, cue: dict, verdicts) -> None:
-    _refuse(lang, where, cue, CUE_KEYS)
+def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
+    _refuse(lang, where, cue, keys)
     if cue.get("then") not in verdicts or "source" not in cue or not ("prev" in cue or "next" in cue):
         raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
                          f"{', '.join(map(repr, verdicts))}")
@@ -1198,9 +1200,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         last_place_abbreviated=settings["last_place_abbreviated"],
         word_spaces=settings["word_spaces"],
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
-        unspaced_cues=dict.fromkeys((fold(w) for w in words["unspaced_cued_word"]), tuple(
+        unspaced_cues={fold(w): tuple(
             Cue(side(c.get("prev")), side(c.get("next")), c["then"])
-            for c in data["words"].get("unspaced_cued_word", {}).get("context", ()))),
+            for c in data["words"].get("unspaced_cued_word", {}).get("context", ()) if w in c.get("words", (w,)))
+            for w in words["unspaced_cued_word"]},
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),

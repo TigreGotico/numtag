@@ -337,6 +337,29 @@ def test_count_that_cannot_continue_the_day_digit(text, expected):
     assert zh(text) == expected
 
 
+# Issue #500: no digit from 二 to 九 continues the day digit, so the day stays
+# whole; 〇 and 零 stay out, as 三〇 is a digit-by-digit year form.
+@pytest.mark.parametrize("text, expected", [
+    ("周三二十次", [("二十", "20", C)]), ("周三三次", [("三", "3", C)]), ("周三六次", [("六", "6", C)]),
+    ("周三九次", [("九", "9", C)]), ("周一三次", [("三", "3", C)]), ("周一二十次", [("二十", "20", C)]),
+    ("周四四次", [("四", "4", C)]), ("周三四十次", [("四十", "40", C)]), ("周日二十次", [("二十", "20", C)]),
+    ("周三十次", [("三十", "30", C)]), ("周三十五次", [("三十五", "35", C)]), ("周三次", [("三", "3", C)]),
+    ("每周两千次", [("两千", "2000", C)]), ("周三九点开会", [("九", "9", C)])])
+def test_digit_that_cannot_continue_the_day_digit(text, expected):
+    assert zh(text) == expected
+
+
+# Issue #500: two neighbour digits before 次 are an approximate count, which the
+# tagger reads as two numbers; after a weekday they read the same as alone.
+@pytest.mark.parametrize("text, alone", [("每周三四次", "三四次"), ("每周三五次", "三五次"), ("周四五次", "四五次"), ("星期一二次", "一二次")])
+def test_neighbour_digits_after_weekday_read_like_standalone(text, alone):
+    assert zh(alone) == [(alone[0], _DIGIT[alone[0]], C), (alone[1], _DIGIT[alone[1]], C)]
+    assert zh(text) == zh(alone)
+
+
+_DIGIT = dict(zip("一二三四五六七八九", "123456789"))
+
+
 def test_approximate_count_after_week_word_reads_like_standalone():
     assert zh("每周三十几次") == zh("三十几次")
 
