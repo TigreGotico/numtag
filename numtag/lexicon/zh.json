@@ -173,11 +173,69 @@
         {"value": "20", "text": "零=%spellout-cardinal=;"},
         {"value": "1000000000000", "text": "=%spellout-cardinal=;"}
       ]},
+      "spellout-cardinal-alternate2": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-cardinal-alternate2, without the decimal rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "负→→;"},
+        {"value": "0", "text": "零;"},
+        {"value": "1", "text": "一;"},
+        {"value": "2", "text": "两;"},
+        {"value": "3", "text": "三;"},
+        {"value": "4", "text": "四;"},
+        {"value": "5", "text": "五;"},
+        {"value": "6", "text": "六;"},
+        {"value": "7", "text": "七;"},
+        {"value": "8", "text": "八;"},
+        {"value": "9", "text": "九;"},
+        {"value": "10", "text": "=%spellout-numbering=;"},
+        {"value": "100", "text": "←←百[→%cardinal-alternate2-2→];"},
+        {"value": "1000", "text": "←←千[→%cardinal-alternate2-3→];"},
+        {"value": "10000", "text": "←←万[→%cardinal-alternate2-4→];"},
+        {"value": "100000000", "text": "←←亿[→%cardinal-alternate2-5→];"},
+        {"value": "1000000000000", "text": "←←兆[→%cardinal-alternate2-8→];"},
+        {"value": "10000000000000000", "text": "←←京[→%cardinal-alternate2-13→];"}
+      ]},
+      "cardinal-alternate2-2": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-2, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "一=%spellout-numbering=;"},
+        {"value": "20", "text": "=%spellout-numbering=;"}
+      ]},
+      "cardinal-alternate2-3": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-3, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal-alternate2=;"},
+        {"value": "20", "text": "零=%spellout-cardinal-alternate2=;"},
+        {"value": "100", "text": "=%spellout-cardinal-alternate2=;"}
+      ]},
+      "cardinal-alternate2-4": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-4, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal-alternate2=;"},
+        {"value": "20", "text": "零=%spellout-cardinal-alternate2=;"},
+        {"value": "1000", "text": "=%spellout-cardinal-alternate2=;"}
+      ]},
+      "cardinal-alternate2-5": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-5, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal-alternate2=;"},
+        {"value": "20", "text": "零=%spellout-cardinal-alternate2=;"},
+        {"value": "10000", "text": "=%spellout-cardinal-alternate2=;"}
+      ]},
+      "cardinal-alternate2-8": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-8, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal-alternate2=;"},
+        {"value": "20", "text": "零=%spellout-cardinal-alternate2=;"},
+        {"value": "10000000", "text": "=%spellout-cardinal-alternate2=;"}
+      ]},
+      "cardinal-alternate2-13": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %cardinal-alternate2-13, without the decimal rules and the digit fallback", "rules": [
+        {"value": "1", "text": "零=%spellout-numbering=;"},
+        {"value": "10", "text": "零一=%spellout-cardinal-alternate2=;"},
+        {"value": "20", "text": "零=%spellout-cardinal-alternate2=;"},
+        {"value": "1000000000000", "text": "=%spellout-cardinal-alternate2=;"}
+      ]},
       "spellout-ordinal": {"source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-ordinal, without the decimal rules and the digit fallback", "rules": [
         {"value": "0", "text": "第=%spellout-numbering=;"}
+      ]},
+      "spellout-ordinal-zero": {"source": "English Wikipedia, Chinese numerals, revision 1382475013, line 37: \"Usually 零 is preferred, but in some areas, 〇 may be a more common informal way to represent zero.\" Line 924: \"205 || [2] [100] [0] [5] || 二百零五\". The ordinal prefix 第 follows Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-ordinal, with %spellout-cardinal for the number.", "rules": [
+        {"value": "0", "text": "第=%spellout-cardinal="}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard"}], "maximum": "999999999999", "minimum": "0"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}, {"ruleset": "spellout-cardinal-alternate2", "reason": "variant_spelling", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-cardinal-alternate2: \"2: 两;\""}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal-zero", "reason": "standard", "source": "English Wikipedia, Chinese numerals, revision 1382475013, lines 37 and 924"}, {"ruleset": "spellout-ordinal", "reason": "variant_spelling", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): \"1: 〇=%spellout-numbering=;\""}], "maximum": "999999999999", "minimum": "0"}},
     "decimal": {"word": null, "places": 3, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal marker, because 点 is also the hour word, so a number with decimals has no reading."}
   }
 }
