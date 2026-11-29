@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.5a1](https://github.com/TigreGotico/numtag/tree/0.51.5a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.4a1...0.51.5a1)
+
+**Merged pull requests:**
+
+- fix\(hi\): read "N बटा सौ", ordinal part nouns and "भागों में से" fractions [\#459](https://github.com/TigreGotico/numtag/pull/459) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.51.4a1](https://github.com/TigreGotico/numtag/tree/0.51.4a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.3a1...0.51.4a1)
@@ -788,10 +796,6 @@
 ## [0.17.0a1](https://github.com/TigreGotico/numtag/tree/0.17.0a1) (2026-11-19)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.16.1a1...0.17.0a1)
-
-**Merged pull requests:**
-
-- feat\(sr\): add a Serbian lexicon [\#245](https://github.com/TigreGotico/numtag/pull/245) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.16.1a1](https://github.com/TigreGotico/numtag/tree/0.16.1a1) (2026-11-19)
 
