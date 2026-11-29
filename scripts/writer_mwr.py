@@ -126,8 +126,12 @@ cardinal_lalas[1]["source"] = LALAS_SET
 cardinal_hindi[1]["source"] = HINDI_SET
 
 OWN = {n: ordinals[n] for n in ("1", "2", "3", "4", "6")}
-VO = ("the -वो and -वों ordinals of the class mwr.ord.v of the lexicon: Swami §100 \"दसवो\", line 6908 \"पाचवो, "
-      "सातवो, दसवों\"; -वो on Bahal's stems, -वों on the stems of the rule set cardinal-hindi. " + VARIANTS)
+VO = ("the -वो and -वों ordinals of the class mwr.ord.v of the lexicon. -वो on Bahal's stems: Swami §100 \"दसवो\", and "
+      "the page scan of book p. 138 (Papers/Languages/Indo-Aryan/Marwari/swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): "
+      "\"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, on the stems of the rule set cardinal-hindi. The OCR of that Swami line "
+      "gives \"दसवों\", but the page prints दसवो; only the OCR of Lalas, Saṅkṣipt (lalas_sanshipt_vol1_djvu.txt, line "
+      "92163) prints \"दसवों-देखो दसमौ'\". The own ordinals of 1 to 4 and 6 are the ordinal entries. SILVER: the round "
+      "hundreds and scale words keep -मौ and -बो, as no source prints them with -वो or -वों")
 hindi_stems = {v: word_stems.get(hindi.get(v), stems.get(v)) for v in stems}
 
 rulesets = {

@@ -384,8 +384,6 @@ class TestRoundTrip(unittest.TestCase):
         for lang in WRITERS:
             failures = []
             for number in self.numbers(lang):
-                if lang == "mwr" and number >= 10 ** 12:  # https://github.com/TigreGotico/numtag/issues/375
-                    continue
                 words = spell(str(number), lang)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 if found != [(words, str(number), Kind.CARDINAL)]:
@@ -393,9 +391,8 @@ class TestRoundTrip(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
 
-    @unittest.expectedFailure
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
-        """https://github.com/TigreGotico/numtag/issues/375"""
+        # 2 × 10^5 × 10^7
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
                          [("दो लाख किरोड़", "2000000000000")])
 
@@ -519,7 +516,7 @@ class TestRoundTrip(unittest.TestCase):
         for lang in WRITERS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
-                if number == 0 or lang == "mwr" and number >= 10 ** 12:  # mwr: issue 375
+                if number == 0:
                     continue
                 words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]

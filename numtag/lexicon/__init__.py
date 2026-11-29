@@ -691,7 +691,7 @@ _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_uni
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
-    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted"}),
+    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context"}),
     **dict.fromkeys(MARK_ROLES, _FORM_KEYS),
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},

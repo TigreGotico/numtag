@@ -34,9 +34,11 @@ from numtag.tokenize import Token
 ZERO = Rational("0")
 ONE = Rational("1")
 HALF = Rational("1", "2")
-# The power of ten of "mil" and "thousand": the only scale whose cardinal
-# counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
+# The power of ten of "mil" and "thousand", whose cardinal counts a larger
+# scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
+# The lakh also counts a larger scale word: "दो लाख करोड़" is 2 × 10^12.
+LAKH = 5
 # The most words before the suffix word of a denominator that reads as a cardinal run.
 COMPOUND_DENOMINATOR_WORDS = 8
 
@@ -848,7 +850,7 @@ class Grammar:
         return found
 
     def cardinal_counts(self, i: int, first: bool) -> list[Count]:
-        """A cardinal whose largest scale is the thousand counts a larger scale
+        """A cardinal whose largest scale is the thousand or the lakh counts a larger scale
         noun after it: "mil e quinhentos milhões" is 1500 x 10^6, "a thousand
         million" is 10^9. A larger noun closes its group, so "um milhão e dois
         bilhões" is two numbers. A count with "e" after "mil" that is not
@@ -857,7 +859,7 @@ class Grammar:
         for run in self.cardinals(i, first, compound=False):
             if len(run) > 1 and not self._well_formed_after(run[0], run[1].count):
                 continue
-            if run[0].exponent == THOUSAND:
+            if run[0].exponent in (THOUSAND, LAKH):
                 single = len(run) == 1
                 found.append(Count(run[-1].end, _sum(run), needs_multiplier=True,
                                    decimal=any(g.decimal for g in run), top=run[0].exponent,

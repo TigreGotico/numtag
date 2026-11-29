@@ -2,7 +2,9 @@
 
 The class goes in "inflection", and each cardinal from 5 up gets a "stems" line.
 A teen that ends in a vowel sign drops it (इग्यारै gives इग्यार-), as before -मौ
-(Bahal §5.2.3: "इगियारै इगियारमौ"). Every other cardinal is its own stem.
+(Bahal §5.2.3: "इगियारै इगियारमौ"). A 91-99 in -वै drops -वै, and -वौ takes
+its place (Lalas, lalas_sanshipt_vol1 OCR line 17923: "इठाण्मो (वीं )-देखो 'अठाणवौ'"). Every
+other cardinal is its own stem.
 
 usage: python scripts/ordinal_stems_mwr.py [--check]
 """
@@ -22,14 +24,23 @@ SOURCE = (
     "\"दसवौं-- देखो 'दद्यमों' (रू,भे.)\"; " + L + "lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, lines 2441 and 2452): "
     "\"वि०स्त्री ०--जिसका स्थान क्रमशः चार के बाद पड़े, पाँचवीं\", \"रू०मे०--पांचमि, पांचमी, पांचवीं\": -वौ, -वौं masculine, "
     "-वीं feminine; Swami, Narottamdas, Rājasthānī Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/swami_narottamdas_rajasthani_"
-    "vyakaran_djvu.txt), §100: \"पैलो, दूजो, दसवो, हजारबो\"; line 6908: \"पाचवो, सातवो, दसवों\". SILVER: -वा, which Lalas "
+    "vyakaran_djvu.txt), §100: \"पैलो, दूजो, दसवो, हजारबो\"; book p. 138, read from the page scan (swami_nd_pdfp148_bookp138_zoom_vo_dasvo.png): "
+    "\"वो —पाचवो, सातवो, दसवो\". SILVER: -वों, which only the OCR of Lalas, Saṅkṣipt prints (lalas_sanshipt_vol1_djvu.txt, "
+    "line 92163: \"दसवों-देखो दसमौ'\"); -वा, which Lalas "
     "prints only in the Hindi glosses (\"२३ वा\", \"चौबीसवा वर्ष\"); every stem past the printed ones, by the pattern of the "
     "examples; 1, 2, 3, 4 and 6 have their own ordinals (Bahal §5.2.3: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\") and get no stem. "
     "The verb infinitives in -वौ and -वो share forms with the ordinals of 5 and 13, which read as homographs: " + L +
     "lalas_rajasthani_sabad_kos_pt3-1_djvu.txt, OCR text, line 24010): \"पांचणो, पांचवौ-दिखो 'पाणों, पावौ' (रू.भे.)\"; " + L +
-    "lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\""
+    "lalas_rajasthani_sabad_kos_pt2-1_djvu.txt, OCR text, line 87284): \"तरणी, तरबो, ते रणो, तेरवो -- रू० मे०\". The 91-99 "
+    "in -वै put -वौ in place of -वै: " + L + "lalas_sanshipt_vol1_djvu.txt, OCR text, line 17923): \"इठाण्मो (वीं )-देखो "
+    "'अठाणवौ'\". Some forms are no ordinal and are left out: the infinitive of वारणौ (to sacrifice, to ward off), " + L +
+    "lalas_sanshipt_vol1_djvu.txt, OCR text, line 11890): \"भवारणो (व्ौ)-देखो 'वारणौ' (वो )\"; " + L +
+    "lalas_rajasthani_sabad_kos_pt2-2_djvu.txt, OCR text, line 73978): \"नीवारथो, नोवारबौ--देखो 'निवारणौ, निवारवौ!\"; and "
+    "the idiom वीसवा-बीस (certainly), " + L + "lalas_rajasthani_sabad_kos_pt4-3_djvu.txt, OCR text, line 75094): \"विगडी "
+    "वीसवा-बीस\""
 )
 AMBIGUOUS = {"पांचवौ", "पांचवो", "तेरवौ", "तेरवो"}
+EXCLUDED = {"वारवौ", "वारवो", "वीसवा"}
 SUFFIXES = ["वौ", "वौं", "वों", "वो", "वीं", "वा"]
 OWN_ORDINAL = {"0", "1", "2", "3", "4", "6"}
 # नव + वौ is the infinitive नववौ (to bow, Lalas "विनववौ"); 9 takes the stem नौ.
@@ -42,12 +53,14 @@ def stem(word: str, value: str) -> str | None:
         return None
     if 11 <= int(value) <= 18 and word[-1] in DROP:
         return word[:-1]
+    if 91 <= int(value) <= 99 and word.endswith("वै"):
+        return word[:-2]
     return word
 
 
 def render(text: str) -> str:
     text = re.sub(r'\n {3}"stems": \{"[^"]+": \["' + re.escape(CLASS) + r'"\]\},', "", text)
-    text = re.sub(r'\n {3}"ambiguous_forms": \[[^\]]*\],(?=\n {3}"source")', "", text)
+    text = re.sub(r'\n {3}"(ambiguous|excluded)_forms": \[[^\]]*\],', "", text)
     text = re.sub(r'\n "inflection": \{\n  "' + re.escape(CLASS) + r'": .*\n \},', "", text)
     entry = re.compile(r'(\n {2}\{\n {3}"word": "([^"]+)",\n {3}"role": "(unit|ten)",\n {3}"value": "(\d+)",)')
 
@@ -56,9 +69,9 @@ def render(text: str) -> str:
         if s is None:
             return match.group(1)
         keys = {"stems": {s: [CLASS]}}
-        ambiguous = sorted(s + x for x in SUFFIXES if s + x in AMBIGUOUS)
-        if ambiguous:
-            keys["ambiguous_forms"] = ambiguous
+        for key, forms in (("excluded_forms", EXCLUDED), ("ambiguous_forms", AMBIGUOUS)):
+            if found := sorted(s + x for x in SUFFIXES if s + x in forms):
+                keys[key] = found
         return match.group(1) + "".join(f"\n   {json.dumps({k: v}, ensure_ascii=False)[1:-1]}," for k, v in keys.items())
 
     text = entry.sub(add, text)
