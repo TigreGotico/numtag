@@ -1,13 +1,24 @@
 # Changelog
 
+## [0.52.1a1](https://github.com/TigreGotico/numtag/tree/0.52.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.0a1...0.52.1a1)
+
+**Merged pull requests:**
+
+- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.52.0a1](https://github.com/TigreGotico/numtag/tree/0.52.0a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.52.0a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a2...0.52.0a1)
+
+## [0.51.12a2](https://github.com/TigreGotico/numtag/tree/0.51.12a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.51.12a2)
 
 **Merged pull requests:**
 
 - perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: add a Nepali \(ne\) lexicon with a reader and a writer [\#470](https://github.com/TigreGotico/numtag/pull/470) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
