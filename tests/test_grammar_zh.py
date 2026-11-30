@@ -384,3 +384,28 @@ def test_numeral_after_weekday_without_ci(text, expected):
 def test_yizao_after_weekday_reads_only_its_own_numeral():
     # 一早 "early morning" reading 1 is a separate unspaced_word gap.
     assert [m[1] for m in zh("周三一早")] == ["1"]
+
+
+
+# A bare 百 reads only after a cue of cued_number: before a scale word or
+# 余/多, or after 数/上/几. Attested rows from UD_Chinese-GSDSimp (master
+# b79a1c2f, CC BY-SA 4.0): train-s1332, train-s597, train-s440. Values:
+# 百 = 100; 百亿 = 100 x 10^8; 百万 = 100 x 10^4.
+@pytest.mark.parametrize("text, expected", [
+    ("连坐者达百余人", [("百", "100", C)]),
+    ("总预算超过百亿美元", [("百亿", "10000000000", C)]),
+    ("百万的坦克雄师", [("百万", "1000000", C)]),
+    ("数百个", [("百", "100", C)]),
+    ("上百个", [("百", "100", C)])])
+def test_cued_bare_bai_reads_100(text, expected):
+    assert zh(text) == expected
+
+
+# With no cue, 百 is part of a word and reads nothing; 百分之 is a fraction
+# marker, so only 58 reads.
+@pytest.mark.parametrize("text, expected", [
+    ("老百姓", []), ("百姓", []), ("百货", []), ("百度", []), ("百合", []),
+    ("百分比", []), ("百家", []), ("百花齐放", []), ("千百", [("千", "1000", C)]),
+    ("百分之五十八", [("五十八", "58", C)])])
+def test_uncued_bai_is_no_count(text, expected):
+    assert zh(text) == expected
