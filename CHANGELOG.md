@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.53.14a1](https://github.com/TigreGotico/numtag/tree/0.53.14a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.14a1)
+
+**Merged pull requests:**
+
+- fix\(da, nb, nn, sv\): glue the denominator count and read fractions after a count [\#517](https://github.com/TigreGotico/numtag/pull/517) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a cs scale ordinal after a larger scale word starts a group of one [\#513](https://github.com/TigreGotico/numtag/pull/513) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.13a1](https://github.com/TigreGotico/numtag/tree/0.53.13a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.12a1...0.53.13a1)
+
+## [0.53.12a1](https://github.com/TigreGotico/numtag/tree/0.53.12a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.11a1...0.53.12a1)
+
+## [0.53.11a1](https://github.com/TigreGotico/numtag/tree/0.53.11a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.10a1...0.53.11a1)
+
+**Merged pull requests:**
+
+- fix\(pt,it\): «segundo»/«secondo» before a personal pronoun is not ordinal 2 [\#512](https://github.com/TigreGotico/numtag/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(bn\): read নটে, ছটা and নটি alone as homographs [\#511](https://github.com/TigreGotico/numtag/pull/511) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ru\): read a bare genitive тысячи before another number word [\#510](https://github.com/TigreGotico/numtag/pull/510) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.10a1](https://github.com/TigreGotico/numtag/tree/0.53.10a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.9a1...0.53.10a1)
@@ -666,17 +693,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.28.2a1...0.29.0a1)
 
-**Merged pull requests:**
-
-- feat: French writer \(fr-FR, fr-BE, fr-CH\) [\#326](https://github.com/TigreGotico/numtag/pull/326) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.28.2a1](https://github.com/TigreGotico/numtag/tree/0.28.2a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.28.1a1...0.28.2a1)
-
-**Merged pull requests:**
-
-- fix: it writes the Treccani euphony ordinals spaced [\#324](https://github.com/TigreGotico/numtag/pull/324) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.28.1a1](https://github.com/TigreGotico/numtag/tree/0.28.1a1) (2026-11-26)
 
