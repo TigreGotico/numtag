@@ -1,8 +1,8 @@
 # Changelog
 
-## [0.53.14a1](https://github.com/TigreGotico/numtag/tree/0.53.14a1) (2026-11-30)
+## [0.53.15a1](https://github.com/TigreGotico/numtag/tree/0.53.15a1) (2026-11-30)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.14a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.15a1)
 
 **Merged pull requests:**
 
