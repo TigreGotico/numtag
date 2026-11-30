@@ -189,6 +189,26 @@ class TestScales(unittest.TestCase):
         self.assertEqual(read("тысячи людей", "ru"), [])
         self.assertEqual(read("tisuće ljudi", "hr"), [])
 
+    def test_a_bare_case_form_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the case forms of «тысяча двести восемьдесят семь»
+        for text in ("тысяче двумстам восьмидесяти семи", "тысячу двести восемьдесят семь",
+                     "тысячью двумястами восемьюдесятью семью"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [(text, "1287", C)])
+
+    def test_a_bare_genitive_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the genitive of «тысяча двести восемьдесят семь»
+        for text, value in (("тысячи двухсот восьмидесяти семи", "1287"), ("тысячи двухсот", "1200"),
+                            ("тысячи двухсот тридцати четырёх", "1234")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [(text, value, C)])
+
+    def test_a_bare_genitive_of_thousand_alone_is_no_number(self):
+        for text in ("тысячи людей", "около тысячи", "Тысячи людей вышли на улицы."):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [])
+        self.assertEqual(read("две тысячи", "ru"), [("две тысячи", "2000", C)])
+
     def test_a_singular_scale_noun_alone_is_one_of_it(self):
         self.assertEqual(read("тысячу рублей", "ru"), [("тысячу", "1000", C)])
         self.assertEqual(read("tisuća", "hr"), [("tisuća", "1000", C)])

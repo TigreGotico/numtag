@@ -855,12 +855,16 @@ class Grammar:
         A noun needs a count, and so does a plural scale word when the
         language says so. A singular noun that ``starts`` the number counts
         one before "de": "milhão de pessoas" is 1000000. A dual holds its
-        count ("ألفان" is two thousand) and takes none."""
+        count ("ألفان" is two thousand) and takes none. A ``weak_alone``
+        scale word reads only before another number word: ru "тысячи
+        двухсот" is 1200, and "тысячи людей" holds no number."""
         if self.closes(i - 1):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
             for entry in self._readings(i, role):
+                if entry.weak_alone and not self.starts_number(i + 1):
+                    continue
                 noun = role == "scale_noun"
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):
