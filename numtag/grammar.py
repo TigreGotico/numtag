@@ -1282,6 +1282,13 @@ class Grammar:
                   for e in self._readings(i, "denominator")
                   if not e.plural and self._is_word(i + 1, self.lex.one_after_noun)]
         for end, numerator in numerators:
+            # a count glued to its part word lies inside that word: "tre og
+            # trettifiredeler" has no count "tre og tretti", and in nb
+            # "trettifiredeler" the whole word is the part of 34
+            if end < len(self.tokens) and self.tokens[end].glued and (
+                    not all(self.tokens[k].glued for k in range(i + 1, end))
+                    or self._glued_compound_denominators(i)):
+                continue
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
@@ -1326,7 +1333,7 @@ class Grammar:
         stands for its cardinal, so the parts are a cardinal run. The word
         stands apart from the count: "zweizehntausendstel" and
         "ein-Zweihundertstel" are no count and part."""
-        if i >= len(self.tokens) or not self.tokens[i].gap.isspace():
+        if i >= len(self.tokens) or not (self.tokens[i].gap.isspace() or i == 0 and not self.tokens[i].gap):
             return []
         found = []
         k = i + 1
@@ -1803,6 +1810,16 @@ class Grammar:
             return True
         words = re.findall(r"[^\W\d_]+", self.tokens[i].gap)
         return bool(words) and words[-1].casefold() in self.lex.ordinal_articles
+
+    def _counts_next_part(self, run: tuple[Group, ...]) -> bool:
+        """True when the last word of the run counts the parts of the word
+        after it: "ett tusen to hundredeler" is 1000 and 2/100, not 1002."""
+        if len(run) < 2 or run[-1].decimal or run[-1].end - run[-2].end != 1:
+            return False
+        k = run[-2].end
+        return any(not f.ambiguous and f.parts and f.parts[0][0] == Role.COUNT and f.parts[0][2] == k + 1
+                   and f.end > k + 1 for f in self.fractions(k))
+
     def _ambiguous_cardinal(self, i: int) -> bool:
         """True when every cardinal reading of the word at ``i`` is also a
         common word that is no number: "семью" is 7 and "family"."""
@@ -1857,6 +1874,8 @@ class Grammar:
                           if p.end == i + 1]
         found += self.scale_fractions(i)
         for run in self.cardinals(i):
+            if self._counts_next_part(run):
+                continue
             # a lone homograph ("نه": nine or "no", "семью": 7 or "family",
             # "neuf" at the end: new) is a low-confidence number
             lone = run[-1].end == i + 1 and (

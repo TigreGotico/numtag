@@ -86,10 +86,16 @@ def denominator():
     rules = [R(i, f"{w}del") for i, w in enumerate(UNITS) if i > 1]
     rules += [R(t, f"{w}[→%count→]del") for t, w in TENS.items()]
     rules += [R(100, "hundre[og→%count→]del", SILVER_FRACTION), R(200, "←%count←hundre[og→%count→]del"),
-              R(1000, "tusen[og→%count→]del"), R(2000, "←%count←tusen[og→%count→]del")]
+              R(1000, "tusen[og→%count→]del"), R(2000, "←%denominator-count←tusen[og→%count→]del")]
     for exponent, singular, _ in SCALES:
-        rules += [R(10 ** exponent, f"{singular}[og→%count→]del"), R(2 * 10 ** exponent, f"←%count←{singular}[og→%count→]del")]
+        rules += [R(10 ** exponent, f"{singular}[og→%count→]del"), R(2 * 10 ** exponent, f"←%denominator-count←{singular}[og→%count→]del")]
     return "denominator", rules
+
+
+def denominator_count():
+    """The count of a scale word inside a denominator, one word with it ("tohundretusendel")."""
+    rules = [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"{w}[→→]") for t, w in TENS.items()]
+    return "denominator-count", rules + [R(100, "hundre[og→→]"), R(200, "←←hundre[og→→]")]
 
 
 sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"),
@@ -97,7 +103,7 @@ sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("ca
          + [R(100, "hundre[ og →→]"), R(200, "←← hundre[ og →→]"), R(1000, "tusen[ →%and→]"), R(2000, "←← tusen[ →%and→]")]),
         ("and", [R(0, "og =%count="), R(100, "=%count=")])]
 sets += [(f"and-{name}", [R(0, f"og =%{name}="), R(100, f"=%{name}=")]) for name in ("cardinal-m", "cardinal-f", "cardinal-n")]
-sets += ordinal() + [denominator()]
+sets += ordinal() + [denominator(), denominator_count()]
 SOURCES = {
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine, with the scale words of this lexicon. " + AND + ". " + TJUEEN,
     "cardinal-f": CLDR + ", %spellout-cardinal-feminine: \"1: ei;\", \"100: hundre[ og →→];\", \"1000: tusen[ "
@@ -108,6 +114,7 @@ SOURCES = {
     "and": CLDR + ", %%and-small: \"0: og =%%spellout-cardinal-reale=;\", \"100: =%%spellout-cardinal-reale=;\"",
     "ordinal": ORDINAL + ". " + SILVER_ORD,
     "denominator": FRACTION + ". " + SILVER_FRACTION,
+    "denominator-count": SILVER_FRACTION,
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
