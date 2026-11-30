@@ -29,22 +29,27 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 9
+FORMAT_VERSION = 11
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
 # only a version 5 file or newer the keys of V5_SETTINGS, and only a version
-# 6 file the entry key ``context`` and the ``cue_`` word lists, and only a
-# version 7 file or newer the decimal key ``variant_word``, and only a version
-# 9 file the keys of V9_SETTINGS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
+# a version 7 file or newer the decimal key ``variant_word``, only a version 8
+# file or newer the keys of V8_SETTINGS and V8_WORDS, only a version 9 file or
+# newer the keys of V9_SETTINGS, only a version 10 file or newer the keys of
+# V10_WORDS, and only a version 11 file the cue keys of V11_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
 V5_VERSION = 5
 V6_VERSION = 6
 V7_VERSION = 7
+V8_VERSION = 8
 V9_VERSION = 9
+V10_VERSION = 10
+V11_VERSION = 11
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -103,9 +108,10 @@ MARK_ROLES = ("ordinal_ending", "ordinal_prefix", "denominator_prefix")
 class Cue:
     """A neighbour that decides a word: ``prev`` holds the words that may
     stand right before it and ``next`` the words right after it, as literal
-    folded words or built-in ``@`` classes. None matches any word."""
+    folded words or built-in ``@`` classes. A ``next`` item may also be a pair
+    (members, word): one or more members, then the word. None matches any word."""
     prev: frozenset[str] | None
-    next: frozenset[str] | None
+    next: frozenset | None
     then: str
 
 
@@ -447,6 +453,19 @@ class Lexicon:
     # Words written in several parts ("dètz-e-sèt", "bint'i un"): the
     # tokenizer reads each as one token.
     compounds: frozenset[str] = frozenset()
+    # A script with no space between words (zh, ja): the tokenizer cuts each
+    # run of letters at the number words and ``unspaced_words``, longest first.
+    word_spaces: bool = True
+    unspaced_words: frozenset[str] = frozenset()
+    # The cues of each ``unspaced_cued_word``; a "number" cue keeps the word
+    # from being cut whole ("周三" in "每周三次").
+    unspaced_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
+    # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
+    # is no 105.
+    joiner_marks_gap: bool = False
+    # zh "一百五" is 150: a lone digit after a place word of 100 or more
+    # takes the next lower place.
+    last_place_abbreviated: bool = False
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
     roman_series_nouns: frozenset[str] = frozenset()
@@ -510,14 +529,16 @@ class Lexicon:
     def of(self, word: str, role: str, parts: bool = True) -> tuple[Entry, ...]:
         """The entries of ``word`` with ``role``; with ``parts`` False, only
         those that are no piece of a longer word."""
-        return (self._by_role if parts else self._whole_by_role).get((word, role), ())
+        return (self.by_role if parts else self.whole_by_role).get(word, _NO_ROLES).get(role, ())
 
     @cached_property
-    def _by_role(self) -> dict[tuple[str, str], tuple[Entry, ...]]:
+    def by_role(self) -> dict[str, dict[str, tuple[Entry, ...]]]:
+        """The entries of each word, by role."""
         return _group_by_role(self.readings, skip_parts=False)
 
     @cached_property
-    def _whole_by_role(self) -> dict[tuple[str, str], tuple[Entry, ...]]:
+    def whole_by_role(self) -> dict[str, dict[str, tuple[Entry, ...]]]:
+        """The entries of each word that are no piece of a longer word, by role."""
         return _group_by_role(self.readings, skip_parts=True)
 
     @cached_property
@@ -565,13 +586,17 @@ class Lexicon:
                          if (entries := self.readings.get(w)) and all(e.final for e in entries))
 
 
-def _group_by_role(readings: dict[str, tuple[Entry, ...]], skip_parts: bool) -> dict[tuple[str, str], tuple[Entry, ...]]:
-    found: dict[tuple[str, str], list[Entry]] = {}
+_NO_ROLES: dict[str, tuple[Entry, ...]] = {}
+
+
+def _group_by_role(readings: dict[str, tuple[Entry, ...]],
+                   skip_parts: bool) -> dict[str, dict[str, tuple[Entry, ...]]]:
+    found: dict[str, dict[str, list[Entry]]] = {}
     for word, entries in readings.items():
         for entry in entries:
             if not (skip_parts and entry.part):
-                found.setdefault((word, entry.role), []).append(entry)
-    return {key: tuple(entries) for key, entries in found.items()}
+                found.setdefault(word, {}).setdefault(entry.role, []).append(entry)
+    return {word: {role: tuple(entries) for role, entries in roles.items()} for word, roles in found.items()}
 
 
 # Settings and word lists that a lexicon may leave out, with the value each then has.
@@ -632,6 +657,9 @@ DEFAULT_SETTINGS = {
     "word_chars": "",
     "bidi_controls": False,
     "clitic_min_rest": 1,
+    "word_spaces": True,
+    "joiner_marks_gap": False,
+    "last_place_abbreviated": False,
 }
 DEFAULT_WORDS = {
     "and_a_half": [],
@@ -667,6 +695,8 @@ DEFAULT_WORDS = {
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
     "clitic_prefix": [],
+    "unspaced_word": [],
+    "unspaced_cued_word": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -722,7 +752,7 @@ _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_uni
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
-    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted"}),
+    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context"}),
     **dict.fromkeys(MARK_ROLES, _FORM_KEYS),
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
@@ -735,8 +765,15 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
+# Keys that only a version 8 file holds.
+V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
+V8_WORDS = frozenset(("unspaced_word",))
 # Keys that only a version 9 file holds.
 V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
+# Keys that only a version 10 file holds.
+V10_WORDS = frozenset(("unspaced_cued_word",))
+# The keys of a cue of ``unspaced_cued_word`` that only version 11 reads.
+V11_WORDS = frozenset(("words",))
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
@@ -767,7 +804,11 @@ def _check(lang: str, data: dict) -> None:
     for section, allowed in (("settings", SETTINGS), ("words", WORDS | cue_lists)):
         _refuse(lang, section, data.get(section, ()), allowed)
         for name, item in data.get(section, {}).items():
-            _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS)
+            _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in V10_WORDS else set()))
+    for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
+        _check_cue(lang, "a cue of 'unspaced_cued_word'", cue, ("number", "word"), CUE_KEYS | V11_WORDS)
+        if unknown := sorted(set(cue.get("words", ())) - set(data["words"]["unspaced_cued_word"]["value"])):
+            raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are not in 'unspaced_cued_word'")
     for name, item in data.get("inflection", {}).items():
         _refuse(lang, f"inflection {name!r}", item, INFLECTION_KEYS)
     if native := data.get("settings", {}).get("native_digits"):
@@ -780,14 +821,22 @@ def _check(lang: str, data: dict) -> None:
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V3_ENTRY_KEYS.get(role, ()), V3_VERSION)
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, ("context",), V6_VERSION)
         for cue in spec.get("context", ()):
-            where = f"a cue of entry {spec['word']!r}"
-            _refuse(lang, where, cue, CUE_KEYS)
-            if cue.get("then") not in CUE_VERDICTS or "source" not in cue or not ("prev" in cue or "next" in cue):
-                raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
-                                 f"{', '.join(map(repr, CUE_VERDICTS))}")
+            _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V10_WORDS, V10_VERSION)
+    for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
+        _needs(lang, data, "a cue of 'unspaced_cued_word'", cue, V11_WORDS, V11_VERSION)
+
+
+def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
+    _refuse(lang, where, cue, keys)
+    if cue.get("then") not in verdicts or "source" not in cue or not ("prev" in cue or "next" in cue):
+        raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
+                         f"{', '.join(map(repr, verdicts))}")
 
 
 def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
@@ -950,6 +999,13 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         for name in names:
             if name in BUILTIN_CLASSES:
                 found.add(name)
+            elif name.startswith("@") and "+" in name:
+                head, word = name.split("+", 1)
+                if not word or "+" in word:
+                    raise ValueError(f"{lang}: the cue {name!r} needs one word after '+', with no '+' in it")
+                if head not in cue_classes:
+                    raise ValueError(f"{lang}: the cue class {head!r} has no word list 'cue_{head[1:]}'")
+                found.add((cue_classes[head], fold(word)))
             elif name.startswith("@"):
                 if name not in cue_classes:
                     raise ValueError(f"{lang}: the cue class {name!r} has no word list 'cue_{name[1:]}'")
@@ -1146,6 +1202,14 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         part_glued_to_whole=settings["part_glued_to_whole"],
         fraction_of_scale=settings["fraction_of_scale"],
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
+        joiner_marks_gap=settings["joiner_marks_gap"],
+        last_place_abbreviated=settings["last_place_abbreviated"],
+        word_spaces=settings["word_spaces"],
+        unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
+        unspaced_cues={fold(w): tuple(
+            Cue(side(c.get("prev")), side(c.get("next")), c["then"])
+            for c in data["words"].get("unspaced_cued_word", {}).get("context", ()) if w in c.get("words", (w,)))
+            for w in words["unspaced_cued_word"]},
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),

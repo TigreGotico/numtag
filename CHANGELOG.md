@@ -1,13 +1,128 @@
 # Changelog
 
+## [0.53.6a1](https://github.com/TigreGotico/numtag/tree/0.53.6a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.5a1...0.53.6a1)
+
+**Merged pull requests:**
+
+- fix: zh weekday stays whole before a digit that cannot continue it [\#502](https://github.com/TigreGotico/numtag/pull/502) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.5a1](https://github.com/TigreGotico/numtag/tree/0.53.5a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a2...0.53.5a1)
+
+**Merged pull requests:**
+
+- fix: zh short form keeps the standard last digit \(两千二, not 两千两\) [\#501](https://github.com/TigreGotico/numtag/pull/501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.4a2](https://github.com/TigreGotico/numtag/tree/0.53.4a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a1...0.53.4a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark bd84c20a \(zh gold re-import\) [\#499](https://github.com/TigreGotico/numtag/pull/499) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.4a1](https://github.com/TigreGotico/numtag/tree/0.53.4a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a2...0.53.4a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): weekday cue reads only the count before 两次/一次 [\#498](https://github.com/TigreGotico/numtag/pull/498) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.3a2](https://github.com/TigreGotico/numtag/tree/0.53.3a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a1...0.53.3a2)
+
+**Merged pull requests:**
+
+- perf: precompute per-token readings and skip the ordinal step past the last ordinal word [\#488](https://github.com/TigreGotico/numtag/pull/488) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.3a1](https://github.com/TigreGotico/numtag/tree/0.53.3a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.2a1...0.53.3a1)
+
+**Merged pull requests:**
+
+- fix: zh weekday words read no count, except before 次 [\#494](https://github.com/TigreGotico/numtag/pull/494) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.2a1](https://github.com/TigreGotico/numtag/tree/0.53.2a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a4...0.53.2a1)
+
+**Merged pull requests:**
+
+- fix: zh ordinal gold zero sign, abbreviated last place, natural Han carriers [\#493](https://github.com/TigreGotico/numtag/pull/493) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.1a4](https://github.com/TigreGotico/numtag/tree/0.53.1a4) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a3...0.53.1a4)
+
+**Merged pull requests:**
+
+- test: port the zh/ja weekday numeral cases from chronologia [\#492](https://github.com/TigreGotico/numtag/pull/492) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.1a3](https://github.com/TigreGotico/numtag/tree/0.53.1a3) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a2...0.53.1a3)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 0dae612, add zh and ja floors [\#491](https://github.com/TigreGotico/numtag/pull/491) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.1a2](https://github.com/TigreGotico/numtag/tree/0.53.1a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a1...0.53.1a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 9c87205a, add ne [\#484](https://github.com/TigreGotico/numtag/pull/484) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.1a1](https://github.com/TigreGotico/numtag/tree/0.53.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.0a1...0.53.1a1)
+
+**Merged pull requests:**
+
+- fix\(mwr\): ordinal gaps, verb homographs, lakh before किरोड़, अरब as Arabia [\#476](https://github.com/TigreGotico/numtag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a2...0.53.0a1)
+
+**Merged pull requests:**
+
+- feat: read Chinese and Japanese Han numerals [\#474](https://github.com/TigreGotico/numtag/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a1...0.52.1a2)
+
+**Merged pull requests:**
+
+- docs\(bn\): ঋণ is writer-only; Indian digit grouping now reads [\#485](https://github.com/TigreGotico/numtag/pull/485) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.52.1a1](https://github.com/TigreGotico/numtag/tree/0.52.1a1) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.0a1...0.52.1a1)
+
+**Merged pull requests:**
+
+- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.52.0a1](https://github.com/TigreGotico/numtag/tree/0.52.0a1) (2026-11-29)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.52.0a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a2...0.52.0a1)
+
+## [0.51.12a2](https://github.com/TigreGotico/numtag/tree/0.51.12a2) (2026-11-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.51.12a2)
 
 **Merged pull requests:**
 
 - perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: add a Nepali \(ne\) lexicon with a reader and a writer [\#470](https://github.com/TigreGotico/numtag/pull/470) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
@@ -591,25 +706,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.25.0a1...0.25.1a1)
 
-**Merged pull requests:**
-
-- fix: decimals as one number keep the written trailing zeros [\#307](https://github.com/TigreGotico/numtag/pull/307) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.25.0a1](https://github.com/TigreGotico/numtag/tree/0.25.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.1a1...0.25.0a1)
 
-**Merged pull requests:**
-
-- feat: numtag.spell speaks pt-PT [\#306](https://github.com/TigreGotico/numtag/pull/306) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.24.1a1](https://github.com/TigreGotico/numtag/tree/0.24.1a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.0a3...0.24.1a1)
-
-**Merged pull requests:**
-
-- fix: spell reads the scale a caller names [\#304](https://github.com/TigreGotico/numtag/pull/304) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.24.0a3](https://github.com/TigreGotico/numtag/tree/0.24.0a3) (2026-11-25)
 
@@ -619,66 +722,33 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.24.0a1...0.24.0a2)
 
-**Merged pull requests:**
-
-- test: the hi Arab-sense xfails cite \#302 [\#303](https://github.com/TigreGotico/numtag/pull/303) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: read language tags through linguatag [\#286](https://github.com/TigreGotico/numtag/pull/286) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.24.0a1](https://github.com/TigreGotico/numtag/tree/0.24.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.23.0a2...0.24.0a1)
-
-**Merged pull requests:**
-
-- feat\(hi\): add a Hindi lexicon [\#301](https://github.com/TigreGotico/numtag/pull/301) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.23.0a2](https://github.com/TigreGotico/numtag/tree/0.23.0a2) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.23.0a1...0.23.0a2)
 
-**Merged pull requests:**
-
-- test: pin the open writer and lexicon issues as strict xfails [\#300](https://github.com/TigreGotico/numtag/pull/300) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.23.0a1](https://github.com/TigreGotico/numtag/tree/0.23.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.22.0a1...0.23.0a1)
-
-**Merged pull requests:**
-
-- feat: write numbers as words from a writer block of the lexicon [\#288](https://github.com/TigreGotico/numtag/pull/288) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.22.0a1](https://github.com/TigreGotico/numtag/tree/0.22.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.21.0a1...0.22.0a1)
 
-**Merged pull requests:**
-
-- feat\(eo\): add an Esperanto lexicon [\#287](https://github.com/TigreGotico/numtag/pull/287) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.21.0a1](https://github.com/TigreGotico/numtag/tree/0.21.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.20.0a2...0.21.0a1)
-
-**Merged pull requests:**
-
-- feat\(sq\): add an Albanian lexicon [\#289](https://github.com/TigreGotico/numtag/pull/289) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.20.0a2](https://github.com/TigreGotico/numtag/tree/0.20.0a2) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.20.0a1...0.20.0a2)
 
-**Merged pull requests:**
-
-- docs: no per-language code; behaviour extends the lexicon format [\#284](https://github.com/TigreGotico/numtag/pull/284) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.20.0a1](https://github.com/TigreGotico/numtag/tree/0.20.0a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.19.23a2...0.20.0a1)
-
-**Merged pull requests:**
-
-- feat: versioned lexicon format with schema and revision [\#285](https://github.com/TigreGotico/numtag/pull/285) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.19.23a2](https://github.com/TigreGotico/numtag/tree/0.19.23a2) (2026-11-25)
 

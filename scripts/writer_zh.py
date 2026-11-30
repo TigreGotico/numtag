@@ -1,0 +1,72 @@
+"""Write the writer block of zh from CLDR 47 RBNF; scripts/writer_ja.py calls it for ja.
+
+usage: python scripts/writer_zh.py zh [--check]
+
+scripts/cldr/<lang>.xml is common/rbnf/<lang>.xml of the CLDR release-47 tag. The
+rule sets are copied rule by rule, without the decimal rules and the digit
+fallback. The lexicon reads no word above 億/亿 (10^8), so the forms stop
+below 兆 (10^12).
+"""
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from splice_writer import splice
+
+RULESETS = {
+    "zh": ["spellout-numbering", "number2", "number3", "number4", "number5", "number8", "number13",
+           "spellout-cardinal", "cardinal2", "cardinal3", "cardinal4", "cardinal5", "cardinal8", "cardinal13",
+           "spellout-cardinal-alternate2", "cardinal-alternate2-2", "cardinal-alternate2-3", "cardinal-alternate2-4",
+           "cardinal-alternate2-5", "cardinal-alternate2-8", "cardinal-alternate2-13", "spellout-ordinal"],
+    "ja": ["spellout-numbering", "spellout-cardinal", "spellout-ordinal"],
+}
+MAXIMUM = "9" * 12
+WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
+
+
+def form(name: str) -> dict:
+    return {"variants": [{"ruleset": name, "reason": "standard"}], "maximum": MAXIMUM}
+
+
+def write(lang: str, check: bool) -> None:
+    cldr = f"Unicode CLDR 47 (release-47), common/rbnf/{lang}.xml"
+    xml = Path(__file__).parent / "cldr" / f"{lang}.xml"
+    found = {rs.get("type"): rs for rs in ET.parse(xml).getroot().iter("ruleset")}
+    rulesets = {}
+    for name in RULESETS[lang]:
+        rules = []
+        for rule in found[name].iter("rbnfrule"):
+            value, text = rule.get("value"), rule.text
+            if value in ("x.x", "x,x", "Inf", "NaN", "0.x", "x.0") or "#" in text:
+                continue
+            rules.append({"value": value, "text": re.sub(r"%%?([\w-]+)", r"%\1", text)})
+        rulesets[name] = {"source": f"{cldr} %{name}, without the decimal rules and the digit fallback", "rules": rules}
+
+    forms = {"cardinal": form("spellout-cardinal"), "ordinal": form("spellout-ordinal")}
+    if lang == "zh":
+        rulesets["spellout-ordinal-zero"] = {
+            "source": f"{WIKI}, line 37: \"Usually 零 is preferred, but in some areas, 〇 may be a more common informal "
+                      "way to represent zero.\" Line 924: \"205 || [2] [100] [0] [5] || 二百零五\". The ordinal "
+                      "prefix 第 follows " + cldr + " %spellout-ordinal, with %spellout-cardinal for the number.",
+            "rules": [{"value": "0", "text": "第=%spellout-cardinal="}]}
+        forms["cardinal"]["variants"].append({
+            "ruleset": "spellout-cardinal-alternate2", "reason": "variant_spelling",
+            "source": f"{cldr} %spellout-cardinal-alternate2: \"2: 两;\""})
+        forms["ordinal"]["variants"] = [
+            {"ruleset": "spellout-ordinal-zero", "reason": "standard", "source": f"{WIKI}, lines 37 and 924"},
+            {"ruleset": "spellout-ordinal", "reason": "variant_spelling",
+             "source": f"{cldr} %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): "
+                       "\"1: 〇=%spellout-numbering=;\""}]
+    forms["ordinal"]["minimum"] = "0"
+    block = {"source": cldr + ". The forms stop below 10^12: the lexicon reads no 兆 or 京.",
+             "rulesets": rulesets, "forms": forms,
+             "decimal": {"word": None, "places": 3,
+                         "source": f"{cldr}, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal "
+                                   "marker, because 点 is also the hour word, so a number with decimals has no reading."}}
+    splice(Path(f"numtag/lexicon/{lang}.json"), block, check=check)
+
+
+if __name__ == "__main__":
+    write(sys.argv[1], "--check" in sys.argv)

@@ -9,13 +9,12 @@ a language. docs/lexicon-format.md specifies the block.
 import re
 from dataclasses import dataclass
 from enum import Enum
-from fractions import Fraction
 from functools import cache
 
 from numtag import digits
 from numtag.mention import Scale
 from numtag.lexicon import UnsupportedLanguageError, load, writer_block
-from numtag.tagger import lexicon_name
+from numtag.tagger import _PLACE_ROLES, lexicon_name
 
 SOFT_HYPHEN = "­"
 QUOTIENT, REMAINDER, CALL = "←", "→", "="
@@ -335,6 +334,11 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for text in _fraction_words(writer, ruleset, value):
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
+    if form is SpokenForm.CARDINAL:
+        for spelling in list(spellings):
+            short = _abbreviated(writer.name, value, spelling.text)
+            if short and all(short != seen.text for seen in spellings):
+                spellings.append(Spelling(short, SpellingReason.VARIANT_SPELLING, len(spellings)))
     return tuple(spellings)
 
 
@@ -345,15 +349,52 @@ def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
     if not spec or not decimals or not _is_digits(whole) or not _is_digits(decimals):
         return []
     whole = digits.normalise(whole)
-    rest = Fraction(int(decimals), 10 ** len(decimals))
-    total = int(whole) + rest
-    if (word := spec.get("words", {}).get(f"{total.numerator}/{total.denominator}")) is not None:
+    denominator = "1" + "0" * len(decimals)
+    common = digits.gcd(decimals, denominator)
+    numerator = digits.divide_whole(decimals, common)[0]
+    denominator = digits.divide_whole(denominator, common)[0]
+    total = digits.add(digits.multiply(whole, denominator), numerator)
+    if (word := spec.get("words", {}).get(f"{total}/{denominator}")) is not None:
         return [word]  # a named word replaces the mixed form: hi "डेढ़ (साढ़े एक नहीं)"
-    form = spec.get("mixed_words", {}).get(f"{rest.numerator}/{rest.denominator}")
+    form = spec.get("mixed_words", {}).get(f"{numerator}/{denominator}")
     number = digits.add(whole, "1") if form and "{next}" in form else whole
     if form and number != "0" and digits.compare(number, "100") < 0:
         return [form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))]
     return []
+
+
+def _place_of(lexicon, word: str) -> int | None:
+    for entry in lexicon.readings.get(word, ()):
+        if entry.role in _PLACE_ROLES:
+            return entry.exponent if entry.exponent else len(entry.value) - 1
+    return None
+
+
+def _abbreviated(name: str, value: str, text: str) -> str | None:
+    """``text`` without its last place word, where the lexicon setting
+    last_place_abbreviated reads a last digit after a place word as the next
+    lower place: zh "一百五十" gives "一百五", and "两千两百" gives "两千二"."""
+    lexicon = load(name)
+    if not lexicon.last_place_abbreviated or not _is_digits(value):
+        return None
+    whole = digits.normalise(value)
+    place = len(whole) - len(whole.rstrip("0"))
+    if place < 1 or len(whole) < place + 2 or whole[-place - 2] == "0":
+        return None
+    for cut in range(len(text) - 1, 0, -1):
+        if _place_of(lexicon, text[cut:]) == place:
+            short = text[:cut]
+            break
+    else:
+        return None
+    for start in range(len(short) - 1, 0, -1):
+        digit = [e for e in lexicon.readings.get(short[start:], ()) if e.role == "unit" and e.value != "0"]
+        if digit:
+            if _place_of(lexicon, short[:start][-1:]) != place + 1:
+                return None
+            # zh "两千两" ends on the alternate digit, heard as the unit 两 (tael): keep the standard digit word
+            return short[:start] + spell(digit[0].value, name)[0].text
+    return None
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,

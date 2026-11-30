@@ -1,0 +1,42 @@
+# Japanese
+
+<!-- agent-hint
+covers: What numtag reads and writes in Japanese: the Han numerals, the words that hold a numeral and name no number, and the sources for each.
+source: numtag/lexicon/ja.json, tests/test_grammar_ja.py
+generated: no
+verify: python -c "from numtag import spell, tag_numbers; assert spell('105', 'ja')[0].text == '百五'; assert tag_numbers('百五', 'ja')[0].value == '105'"
+see: index.md, zh.md, ../lexicon-format.md
+-->
+
+The `ja` lexicon reads Japanese numbers written in Han numerals and in digits. Japanese writes no space between words, so the lexicon sets `word_spaces` to `false`, as the Chinese lexicon does. The tags `ja` and `ja-JP` read this lexicon. The lexicon also has a writer: `spell("2026", "ja")` gives "二千二十六".
+
+## Words
+
+| Class | Words | Source |
+|---|---|---|
+| Digits | "〇" (0), "一" to "九" (1 to 9); "零" (0) | CLDR 47 RBNF `ja`, `%spellout-cardinal`. "零" from `%spellout-cardinal-financial` |
+| Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `ja`: "10: 十[→→];", "20: ←←十[→→];" |
+| Places | "百" (100) and "千" (1000), alone or after a digit; "万" (10^4) and "億" (10^8) after a count | CLDR 47 RBNF `ja`: "100: 百[→→];", "200: ←←百[→→];", "10000: ←←万[→→];" |
+| Empty places | no mark: "百五" is 105, "千十" is 1010 | CLDR 47 RBNF `ja`: "100: 百[→→];" |
+| Ordinals | "第" before a number: "第三" is 3rd | CLDR 47 RBNF `ja`: "0: 第=%spellout-numbering=;" |
+| Minus | "マイナス" | CLDR 47 RBNF `ja`: "-x: マイナス→→;" |
+
+```python
+>>> from numtag import tag_numbers
+>>> [(m.text, m.value) for m in tag_numbers("三日後に新しい図書館が開館します。", "ja")]
+[('三', '3')]
+>>> [(m.text, m.value) for m in tag_numbers("百五人と一緒に来ました。", "ja")]
+[('百五', '105')]
+```
+
+A word that holds a numeral and names no number reads nothing. The lexicon lists these words in `unspaced_word`: "一緒" (together), "一昨日" (the day before yesterday), "一応" and "一体". "十分" (enough) reads no number, except after the hour word "時": "3時十分" holds 3 and 10.
+
+## Limits
+
+- "・" is the decimal mark of CLDR, and numtag reads no decimal.
+- numtag reads no "兆" (10^12) and no "京" (10^16). The writer writes numbers below 10^12.
+- The financial numerals ("壱", "弐", "参", "拾") read no number.
+- The words of `unspaced_word` are glosses after デジタル大辞泉, with no saved copy quoted. They are marked SILVER in the lexicon.
+
+---
+[← Chinese](zh.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)
