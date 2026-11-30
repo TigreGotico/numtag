@@ -225,8 +225,8 @@
    "role": "unit",
    "value": "9",
    "stems": {"নয়": ["bn.classifier"], "ন": ["bn.classifier.bound"], "ন'": ["bn.classifier.bound"]},
-   "ambiguous_forms": ["নটে", "নটি"],
-   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 9, Cardinal: \"নয় (noẏ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"9 nay\"; Samsad Bengali-English Dictionary (DSAL), p. 552 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_na.html): \"নটে naṭe n . a kind of pot-herb or spinach having different species.\"; \"নট 2 naṭa n . a professional dancer, a ballet-dancer; an actor. নটী fem . a dancing-girl, a ballerina; an actress.\" নটি as a spelling of নটী is SILVER: no cited page writes it. Alone নটে and নটি are weak numbers."
+   "ambiguous_forms": ["নটে"],
+   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 9, Cardinal: \"নয় (noẏ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"9 nay\"; Samsad Bengali-English Dictionary (DSAL), p. 552 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_na.html): \"নটে naṭe n . a kind of pot-herb or spinach having different species.\"; \"নট 2 naṭa n . a professional dancer, a ballet-dancer; an actor. নটী fem . a dancing-girl, a ballerina; an actress.\" Alone নটে is a weak number."
   },
   {
    "word": "দশ",

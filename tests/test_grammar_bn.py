@@ -139,11 +139,14 @@ class TestClassifierCases(unittest.TestCase):
         self.assertEqual(bn("দু"), [])
 
     def test_classifier_forms_with_another_sense_are_homographs(self):
-        # Samsad p. 552 নটে "a kind of pot-herb", p. 374 ছটা "glow, shine, lustre",
-        # p. 552 নটী "an actress" (নটি is SILVER): alone each reads at the homograph score
+        # Samsad p. 552 নটে "a kind of pot-herb", p. 374 ছটা "glow, shine, lustre";
+        # alone each reads at the homograph score
         self.assertEqual(sure("নটে শাক খেতে ভালো লাগে।", "bn"), [("নটে", "9", 0.4)])
         self.assertEqual(sure("রূপের ছটা দেখো", "bn"), [("ছটা", "6", 0.4)])
-        self.assertEqual(sure("নটি নাচছে", "bn"), [("নটি", "9", 0.4)])
+        # নটি is the formal count of 9; its sense নটী "actress" has no source
+        self.assertEqual(sure("নটি আপেল", "bn"), [("নটি", "9", 1.0)])
+        # a count noun gives no lift yet: #514 (count-noun or clock cue)
+        self.assertEqual(sure("ছটা আপেল", "bn"), [("ছটা", "6", 0.4)])
         # the case forms have no other sense: 9, 6, 2
         self.assertEqual(sure("নটার সময়", "bn"), [("নটার", "9", 1.0)])
         self.assertEqual(sure("ছটায়", "bn"), [("ছটায়", "6", 1.0)])
