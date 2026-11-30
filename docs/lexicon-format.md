@@ -1,14 +1,14 @@
 # The lexicon format
 
 <!-- agent-hint
-covers: The format of a lexicon JSON file, versions 1 to 12: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
+covers: The format of a lexicon JSON file, versions 1 to 13: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
 source: numtag/lexicon/__init__.py:load, numtag/lexicon/__init__.py:revision, numtag/lexicon.schema.json, tests/test_lexicon_format.py
 generated: no
 verify: for k in $(grep -oP '^ +"\K[a-z_]+(?=": \{"properties")' numtag/lexicon.schema.json); do grep -qF "$k" docs/lexicon-format.md || exit 1; done
 see: adding-a-language.md, design.md
 -->
 
-A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 12 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
+A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 13 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
 
 The engine has no code for a language. A language that needs new behaviour gets a new key or a new role here, and the format version goes up in the same change.
 
@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11` or `12`. Required. Only versions 2 to 12 hold `writer`. Only versions 3 to 12 hold the keys that this page marks as version 3, only versions 4 to 12 the keys that it marks as version 4, only versions 5 to 12 the keys that it marks as version 5, only versions 6 to 12 the keys that it marks as version 6, only versions 7 to 12 the keys that it marks as version 7, only versions 8 to 12 the keys that it marks as version 8, only versions 9 to 12 the keys that it marks as version 9, only versions 10 to 12 the keys that it marks as version 10, only versions 11 and 12 the keys that it marks as version 11, and only version 12 the keys that it marks as version 12. |
+| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` or `13`. Required. Only versions 2 to 13 hold `writer`. Only versions 3 to 13 hold the keys that this page marks as version 3, only versions 4 to 13 the keys that it marks as version 4, only versions 5 to 13 the keys that it marks as version 5, only versions 6 to 13 the keys that it marks as version 6, only versions 7 to 13 the keys that it marks as version 7, only versions 8 to 13 the keys that it marks as version 8, only versions 9 to 13 the keys that it marks as version 9, only versions 10 to 13 the keys that it marks as version 10, only versions 11 to 13 the keys that it marks as version 11, only versions 12 and 13 the keys that it marks as version 12, and only version 13 the keys that it marks as version 13. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,9 +30,9 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads versions 1 to 12. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads versions 1 to 13. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
-A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, a file that holds a key of version 9 moves to version 9, a file that holds a key of version 10 moves to version 10, a file that holds a key of version 11 moves to version 11, and a file that holds a key of version 12 moves to version 12. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8, 9, 10, 11 or 12 in an older file. The error names the key and the place.
+A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, a file that holds a key of version 9 moves to version 9, a file that holds a key of version 10 moves to version 10, a file that holds a key of version 11 moves to version 11, a file that holds a key of version 12 moves to version 12, and a file that holds a key of version 13 moves to version 13. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8, 9, 10, 11, 12 or 13 in an older file. The error names the key and the place.
 
 Version 3 adds the settings `roman_ordinal_suffix` and `group_mark_forms` and the entry keys `after` and `cased` of the role `ordinal_suffix`. These are all the changes of version 3; a file that holds none of them reads the same under version 2.
 
@@ -53,6 +53,8 @@ Version 10 adds the word list `unspaced_cued_word`. These are all the changes of
 Version 11 adds the key `words` to a cue of `unspaced_cued_word`. These are all the changes of version 11.
 
 Version 12 adds the word list `cued_number`. These are all the changes of version 12.
+
+Version 13 adds the key `weak_alone` to a scale entry. It is the only change of version 13.
 
 ### Base lexicons
 
@@ -270,7 +272,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `case` | list of strings | `[]` | The grammatical cases that the form stands in. A ten with no nominative form takes only a unit that shares a case with it. | ru: `{"word": "один", "role": "unit", "case": ["accusative", "nominative"]}` |
 | `ordinal_unit` | boolean | `false` | A teen that also follows the ordinal form of its unit (fi "yhdes" "toista" is 11th). | fi: `{"word": "toista", "role": "teen", "ordinal_unit": true}` |
 | `numerator` | string | `""` | A denominator that stands alone as this numerator over it (ar "ربع" is 1/4). | ar: `{"word": "ثلث", "role": "denominator", "numerator": "1"}` |
-| `weak_alone` | boolean | `false` | A denominator that also names one part alone, with no count and no article, at the confidence of a homograph (eu "laurden"). | eu: `{"word": "heren", "role": "denominator", "weak_alone": true}` |
+| `weak_alone` | boolean | `false` | A denominator that also names one part alone, with no count and no article, at the confidence of a homograph (eu "laurden"). Version 13, on a scale entry: the scale word reads only when another number word follows it in the same number. Alone, it gives no mention (ru "тысячи двухсот" is 1200, "тысячи людей" holds no number). | eu: `{"word": "heren", "role": "denominator", "weak_alone": true}` |
 | `invariant` | boolean | `false` | A denominator with one form for every numerator (fa "سوم" in "دو سوم"). | fr-FR: `{"word": "tiers", "role": "denominator", "invariant": true}` |
 | `cardinal` | string | `""` | On a `denominator`: the cardinal word that it ends in when its last word takes a suffix (eu "hamarren" has "hamar"). | eu: `{"word": "bosten", "role": "denominator", "cardinal": "bost"}` |
 | `teens` | boolean | `false` | A ten that takes a number from ten to nineteen after it, as well as a unit ("soixante-dix" is 70). | fr-FR: `{"word": "soixante", "role": "ten", "teens": true}` |
@@ -287,7 +289,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `cased` | boolean | `false` | Version 3. On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
 
-A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted` and `context`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
+A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and, from version 13, `weak_alone`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
 
 ### Context cues
 

@@ -1,7 +1,7 @@
 from numtag import tag_numbers
 from numtag.lexicon import (V3_ENTRY_KEYS, V3_SETTINGS, V3_VERSION, V4_VERSION, V5_SETTINGS, V5_VERSION, V6_VERSION, V7_VERSION,
                             V8_SETTINGS, V8_VERSION, V8_WORDS, V9_SETTINGS, V9_VERSION, V10_VERSION, V10_WORDS, V11_VERSION, V11_WORDS,
-                            V12_VERSION, V12_WORDS,
+                            V12_VERSION, V12_WORDS, V13_SCALE_KEYS, V13_VERSION, SCALE_ROLES,
                             WRITER_VERSION, _v4_keys)
 
 
@@ -29,7 +29,9 @@ def expected_version(data: dict) -> int:
     """The lowest version that reads the file: 5 for a setting of version 5, 4 for a writer key of version 4, 3 for
     a key of version 3, 2 for a writer block, else 1; 6 for a context cue or a cue word list; 7 for a decimal
     variant_word; 8 for a key of version 8; 9 for a setting of version 9; 10 for a word list of version 10; 11 for a cue key of version 11;
-    12 for a word list of version 12."""
+    12 for a word list of version 12; 13 for a scale entry key of version 13."""
+    if any(e["role"] in SCALE_ROLES and set(e) & V13_SCALE_KEYS for e in data.get("entries", ())):
+        return V13_VERSION
     if set(data.get("words", {})) & V12_WORDS:
         return V12_VERSION
     if any(set(c) & V11_WORDS for c in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ())):
