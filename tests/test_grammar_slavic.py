@@ -636,6 +636,26 @@ def test_pl_the_ordinals_of_50_60_and_90(text, expected):
     assert read(text, "pl") == expected
 
 
+@pytest.mark.parametrize("text, lang, expected", [
+    ('jeden milion tisící', 'cs', [('jeden milion tisící', '1001000', O)]),
+    ('jeden bilion miliontý', 'cs', [('jeden bilion miliontý', '1000001000000', O)]),
+    ('dva miliony tisící', 'cs', [('dva miliony tisící', '2001000', O)]),
+    ('dva miliony dva tisící', 'cs', [('dva miliony dva tisící', '2002000', O)]),
+    ('jeden milion tysięczny', 'pl', [('jeden milion tysięczny', '1001000', O)]),
+])
+def test_a_scale_ordinal_after_a_larger_scale_word_starts_a_group_of_one(text, lang, expected):
+    # https://github.com/TigreGotico/numtag/issues/367; "jeden milion tisíc" is 1001000 as a cardinal:
+    # 10^6 + 10^3 = 1001000; cs long scale bilion 10^12 + 10^6 = 1000001000000;
+    # 2 x 10^6 + 10^3 = 2001000; 2 x 10^6 + 2 x 10^3 = 2002000
+    assert read(text, lang) == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/368")
+def test_cs_a_fraction_part_above_99_is_one_mention():
+    # 1/150 = 0.00(6), one fraction mention
+    assert len(read("jedna stá padesátá", "cs")) == 1
+
+
 
 if __name__ == "__main__":
     unittest.main()
