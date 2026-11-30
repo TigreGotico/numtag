@@ -425,7 +425,7 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
     found: list[Token] = []
 
     def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
-        prev = found[-1].key if found and linked else None
+        prev = found[-1].norm if found and linked else None
         rest = script.fold(word[end:])
         if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
             rest = script.fold(tokens[index + 1].text)
