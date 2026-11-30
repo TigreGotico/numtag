@@ -9,6 +9,7 @@ by hand; sources are in numtag/lexicon/zh.json.
 """
 import pytest
 from helpers import read
+from numtag import tag_numbers
 
 C, O = "cardinal", "ordinal"
 
@@ -240,6 +241,17 @@ def test_digits_before_the_hour_word():
 ])
 def test_lone_last_digit_takes_the_next_lower_place(text, found):
     assert spans(text) == found
+
+
+@pytest.mark.parametrize("text, parts", [
+    ("三百五", [("三百五", "350")]),  # 3x100 + 5x10
+    ("一百一", [("一百一", "110")]),  # 100 + 1x10
+    ("两千三", [("两", "2"), ("千", "1000"), ("三", "300")]),  # 三 stands for 3x100
+    ("一万五", [("一", "1"), ("万", "10000"), ("五", "5000")]),  # 五 stands for 5x1000
+])
+def test_lone_last_digit_part_takes_the_next_lower_place(text, parts):
+    [mention] = tag_numbers(text, "zh")
+    assert [(p.text, p.value) for p in mention.parts] == parts
 
 
 def test_large_numbers():

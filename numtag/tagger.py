@@ -224,17 +224,21 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             i += 1
             continue
         value = best.value
+        pieces = best.parts
         if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
             # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
             digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
-            value = value + Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+            shift = Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+            value = value + shift
+            # the part that holds the digit takes the same shift
+            role, first_index, end, part_value = pieces[-1]
+            pieces = pieces[:-1] + ((role, first_index, end, part_value + shift),)
         value = -value if negative != signed else value
         span = (run[i].start, run[best.end - 1].end)
         reason = _reason(number_grammar, lexicon, run, start, best, alone=text.strip() == run[start].text,
                          signed=negative, cue=cue)
         words = run[start:best.end]
         kind = _kind(lexicon, words, best)
-        pieces = best.parts
         if signed:
             # the digit string is one part with its sign: "-2" is -2
             role, first_index, end, part_value = pieces[0]
