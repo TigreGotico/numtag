@@ -831,9 +831,11 @@ class Grammar:
                 found += [Count(e, value + HALF, needs_multiplier=True, parts=whole + half)
                           for half, e in self._halves_after(end) if half[0][0] == Role.JOINER]
             # a counted hundred noun takes digits below a thousand as it takes
-            # a word count: "3 מאות" is 300, as "שלוש מאות" is
+            # a word count: "3 מאות" is 300, as "שלוש מאות" is; digits glued
+            # to the scale word before them continue its number: "7千6百"
             if len(_whole(value)) <= 3 and not value.is_zero():
-                found += [count(end + 1, value.scaled(m.exponent), needs_multiplier=not first, decimal=decimal)
+                found += [count(end + 1, value.scaled(m.exponent), decimal=decimal,
+                                needs_multiplier=not first and not self.tokens[i].attached)
                           for m in self._readings(end, "hundred_multiplier") if m.counted or decimal and not m.plural]
             if not decimal:
                 whole = _piece(Role.COUNT, i, end, value)

@@ -409,3 +409,25 @@ def test_cued_bare_bai_reads_100(text, expected):
     ("百分之五十八", [("五十八", "58", C)])])
 def test_uncued_bai_is_no_count(text, expected):
     assert zh(text) == expected
+
+
+# An Arabic digit counts the 百 after it, as a numeral word does. Rows from
+# UD_Chinese-GSDSimp (master b79a1c2f, CC BY-SA 4.0): train-s2525 and
+# train-s783. Values: 4百万 = 4 x 100 x 10^4; 6百万 = 6 x 100 x 10^4;
+# 1亿7千6百万 = (1 x 10^4 + 7 x 1000 + 6 x 100) x 10^4; 3亿5千3百万 =
+# (3 x 10^4 + 5 x 1000 + 3 x 100) x 10^4; 7千6百 = 7 x 1000 + 6 x 100.
+@pytest.mark.parametrize("text, expected", [
+    ("列斯联开价4百万镑但摩纳哥要求6百万镑。", [("4百万", "4000000", C), ("6百万", "6000000", C)]),
+    ("缔造了1亿7千6百万美元的美国国内票房与3亿5千3百万美元的全球票房",
+     [("1亿7千6百万", "176000000", C), ("3亿5千3百万", "353000000", C)]),
+    ("3百", [("3百", "300", C)]),
+    ("7千6百", [("7千6百", "7600", C)])])
+def test_digit_counts_bai(text, expected):
+    assert zh(text) == expected
+
+
+# train-s2180 "该车在10年间销售了3百多万辆": 3百多万 is "more than 3 x 100 x
+# 10^4". zh reads no approximate 多 inside a number, also not in 三百多万.
+@pytest.mark.xfail(strict=True, reason="zh reads no approximate 多 between 百 and 万")
+def test_digit_bai_duo_wan_is_approximate_3000000():
+    assert [m[:2] for m in zh("该车在10年间销售了3百多万辆。")] == [("10", "10"), ("3百多万", "3000000")]
