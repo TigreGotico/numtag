@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.7a1](https://github.com/TigreGotico/numtag/tree/0.53.7a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.6a1...0.53.7a1)
+
+**Merged pull requests:**
+
+- fix: offer fraction words as variants of a decimal [\#487](https://github.com/TigreGotico/numtag/pull/487) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.6a1](https://github.com/TigreGotico/numtag/tree/0.53.6a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.5a1...0.53.6a1)
@@ -697,10 +705,6 @@
 ## [0.25.2a1](https://github.com/TigreGotico/numtag/tree/0.25.2a1) (2026-11-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.25.1a1...0.25.2a1)
-
-**Merged pull requests:**
-
-- fix: a counted fraction over 1 raises ValueError [\#308](https://github.com/TigreGotico/numtag/pull/308) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.1a1](https://github.com/TigreGotico/numtag/tree/0.25.1a1) (2026-11-25)
 
