@@ -329,12 +329,38 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
             reason = variant["reason"] if number == 0 else "variant_spelling"
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
+    if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
+        ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
+        for text in _fraction_words(writer, ruleset, value):
+            if all(text != seen.text for seen in spellings):
+                spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
     if form is SpokenForm.CARDINAL:
         for spelling in list(spellings):
             short = _abbreviated(writer.name, value, spelling.text)
             if short and all(short != seen.text for seen in spellings):
                 spellings.append(Spelling(short, SpellingReason.VARIANT_SPELLING, len(spellings)))
     return tuple(spellings)
+
+
+def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
+    """The fraction words of a positive decimal that the lexicon names: ne "सवा दुई" is 2.25."""
+    spec = writer.block.get("fraction")
+    whole, _, decimals = value.partition(".")
+    if not spec or not decimals or not _is_digits(whole) or not _is_digits(decimals):
+        return []
+    whole = digits.normalise(whole)
+    denominator = "1" + "0" * len(decimals)
+    common = digits.gcd(decimals, denominator)
+    numerator = digits.divide_whole(decimals, common)[0]
+    denominator = digits.divide_whole(denominator, common)[0]
+    total = digits.add(digits.multiply(whole, denominator), numerator)
+    if (word := spec.get("words", {}).get(f"{total}/{denominator}")) is not None:
+        return [word]  # a named word replaces the mixed form: hi "डेढ़ (साढ़े एक नहीं)"
+    form = spec.get("mixed_words", {}).get(f"{numerator}/{denominator}")
+    number = digits.add(whole, "1") if form and "{next}" in form else whole
+    if form and number != "0" and digits.compare(number, "100") < 0:
+        return [form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))]
+    return []
 
 
 def _place_of(lexicon, word: str) -> int | None:

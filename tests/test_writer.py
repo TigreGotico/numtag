@@ -208,6 +208,35 @@ def _tiny(rules: list[dict], **forms) -> dict:
     return data
 
 
+class TestDecimalFractionWords(unittest.TestCase):
+    """https://github.com/TigreGotico/numtag/issues/486: a decimal that the lexicon names as a fraction word
+    also takes that word, after the decimal spellings."""
+
+    CASES = [
+        ("ne", "2.25", ["दुई दशमलव दुई पाँच", "सवा दुई"]),
+        ("ne", "11.5", ["एघार दशमलव पाँच", "साढे एघार"]),
+        ("ne", "10.75", ["दस दशमलव सात पाँच", "पौने एघार"]),
+        ("ne", "0.5", ["शुन्य दशमलव पाँच", "आधा"]),
+        ("ne", "1.25", ["एक दशमलव दुई पाँच", "सवा"]),
+        ("ne", "1.5", ["एक दशमलव पाँच", "डेढ"]),
+        ("ne", "2.5", ["दुई दशमलव पाँच", "अढाई"]),
+        ("hi", "2.5", ["दो दशमलव पाँच", "ढाई"]),
+        ("hi", "3.5", ["तीन दशमलव पाँच", "साढ़े तीन"]),
+    ]
+
+    def test_fraction_word_variants(self):
+        for lang, value, expected in self.CASES:
+            with self.subTest(lang=lang, value=value):
+                spellings = spell(value, lang)
+                self.assertEqual([s.text for s in spellings], expected)
+                self.assertEqual(spellings[-1].reason, SpellingReason.VARIANT_SPELLING)
+                self.assertEqual([m.value for m in tag_numbers(expected[-1], lang)], [value])
+
+    def test_explicit_decimals_keep_digits(self):
+        self.assertEqual([s.text for s in spell("2.25", "ne", decimals="digits")], ["दुई दशमलव दुई पाँच"])
+        self.assertEqual([s.text for s in spell("2.25", "ne", places=2)], ["दुई दशमलव दुई पाँच"])
+
+
 class TestHindi(unittest.TestCase):
     """CLDR RBNF hi: the Indian scale and the ordinal endings."""
 
