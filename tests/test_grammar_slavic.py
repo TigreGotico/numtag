@@ -189,6 +189,19 @@ class TestScales(unittest.TestCase):
         self.assertEqual(read("тысячи людей", "ru"), [])
         self.assertEqual(read("tisuće ljudi", "hr"), [])
 
+    def test_a_bare_case_form_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the case forms of «тысяча двести восемьдесят семь»
+        for text in ("тысяче двумстам восьмидесяти семи", "тысячу двести восемьдесят семь",
+                     "тысячью двумястами восемьюдесятью семью"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [(text, "1287", C)])
+
+    @pytest.mark.xfail(strict=True, reason="numtag#403: the genitive \"тысячи\" with no count is read only as the plural")
+    def test_a_bare_genitive_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the genitive of «тысяча двести восемьдесят семь»
+        self.assertEqual(read("тысячи двухсот восьмидесяти семи", "ru"),
+                         [("тысячи двухсот восьмидесяти семи", "1287", C)])
+
     def test_a_singular_scale_noun_alone_is_one_of_it(self):
         self.assertEqual(read("тысячу рублей", "ru"), [("тысячу", "1000", C)])
         self.assertEqual(read("tisuća", "hr"), [("tisuća", "1000", C)])
