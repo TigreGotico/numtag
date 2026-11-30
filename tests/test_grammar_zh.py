@@ -40,14 +40,13 @@ def test_reads_cldr_spelling(text, value):
 
 # test_numfold_han.py, test_zh_refuses_other_spelling (the list ZH_NO): no
 # mention covers the whole text.
-ZH_NO = ["十十", "一千五十", "二两", "零五", "一二", "五十零"]
+ZH_NO = ["十十", "百", "一千五十", "二两", "零五", "一二", "五十零"]
 # These read, with the value of their plain arithmetic.
 ZH_NO_READ = {
     "一十二": "CLDR writes 12 as 十二; numtag also reads 一十二 as 12 (1x10 + 2).",
     "千": "CLDR writes 1000 as 一千; numtag also reads a lone 千 as 1000.",
     "一百十": "CLDR writes 110 as 一百一十; numtag also reads 一百十 as 110.",
     "两百": "CLDR zh spellout-cardinal-alternate2 writes 200 as 两百 (\"2: 两;\", \"100: ←←百\"), so numtag reads 200.",
-    "百": "CLDR writes 100 as 一百; numtag also reads a lone 百 as 100 (UD_Chinese-GSDSimp train-s1332 连坐者达百余人).",
     "万": "CLDR writes 10000 as 一万; numtag also reads a lone 万 as 10000.",
     "一百五": "CLDR writes 150 as 一百五十; numtag also reads the short form 一百五 as 150 (last_place_abbreviated).",
 }
@@ -387,21 +386,26 @@ def test_yizao_after_weekday_reads_only_its_own_numeral():
     assert [m[1] for m in zh("周三一早")] == ["1"]
 
 
-# Bare 百 is a count of 100, like bare 千 and 万. Attested rows from
-# UD_Chinese-GSDSimp (master b79a1c2f, CC BY-SA 4.0): train-s1332,
-# train-s3019, train-s597, train-s440. Values: 百 = 100; 百亿 = 100 x 10^8;
-# 百万 = 100 x 10^4.
+
+# A bare 百 reads only after a cue of cued_number: before a scale word or
+# 余/多, or after 数/上/几. Attested rows from UD_Chinese-GSDSimp (master
+# b79a1c2f, CC BY-SA 4.0): train-s1332, train-s597, train-s440. Values:
+# 百 = 100; 百亿 = 100 x 10^8; 百万 = 100 x 10^4.
 @pytest.mark.parametrize("text, expected", [
-    ("百", [("百", "100", C)]),
     ("连坐者达百余人", [("百", "100", C)]),
-    ("以百位以上的初赛参赛者", [("百", "100", C)]),
     ("总预算超过百亿美元", [("百亿", "10000000000", C)]),
-    ("百万的坦克雄师", [("百万", "1000000", C)])])
-def test_bare_bai_reads_100(text, expected):
+    ("百万的坦克雄师", [("百万", "1000000", C)]),
+    ("数百个", [("百", "100", C)]),
+    ("上百个", [("百", "100", C)])])
+def test_cued_bare_bai_reads_100(text, expected):
     assert zh(text) == expected
 
 
-# Words that start with 百 and name no count.
-@pytest.mark.parametrize("text", ["百科", "百强", "百折裙"])
-def test_bai_word_is_no_count(text):
-    assert zh(text) == []
+# With no cue, 百 is part of a word and reads nothing; 百分之 is a fraction
+# marker, so only 58 reads.
+@pytest.mark.parametrize("text, expected", [
+    ("老百姓", []), ("百姓", []), ("百货", []), ("百度", []), ("百合", []),
+    ("百分比", []), ("百家", []), ("百花齐放", []), ("千百", [("千", "1000", C)]),
+    ("百分之五十八", [("五十八", "58", C)])])
+def test_uncued_bai_is_no_count(text, expected):
+    assert zh(text) == expected

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format versions 1 to 11",
+  "title": "numtag lexicon, format versions 1 to 12",
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     },
     "extends": {
       "type": "string"
@@ -138,7 +138,8 @@
         "vague_clitic": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_apostrophe": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "unspaced_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
-        "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue_words"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
+        "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue_words"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "cued_number": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue_words"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
       },
       "patternProperties": {"^cue_[a-z_]+$": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}},
       "additionalProperties": false
@@ -308,7 +309,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -319,7 +320,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["word_spaces"]}, {"required": ["joiner_marks_gap"]}, {"required": ["last_place_abbreviated"]}]}}, "words": {"not": {"required": ["unspaced_word"]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["digit_grouping"]}, {"required": ["cardinal_count_top"]}]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9]}}}, "then": {"properties": {"words": {"not": {"required": ["unspaced_cued_word"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}}, "then": {"properties": {"words": {"properties": {"unspaced_cued_word": {"properties": {"context": {"items": {"not": {"required": ["words"]}}}}}}}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}}, "then": {"properties": {"words": {"properties": {"unspaced_cued_word": {"properties": {"context": {"items": {"not": {"required": ["words"]}}}}}}}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}, "then": {"properties": {"words": {"not": {"required": ["cued_number"]}}}}}
   ],
   "if": {
     "required": [

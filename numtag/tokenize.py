@@ -247,7 +247,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              phrases: frozenset[tuple[str, ...]] = frozenset(), group_mark: str = ".",
              compounds: frozenset[str] = frozenset(), day_month: bool = False,
              suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "",
-             unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None) -> list[Token]:
+             unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None,
+             cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -394,7 +395,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
     if unspaced is not None:
-        tokens = _split_unspaced(tokens, number_words or frozenset(), unspaced, script, unspaced_cues or {})
+        tokens = _split_unspaced(tokens, number_words or frozenset(), unspaced, script, unspaced_cues or {},
+                                 cued_numbers)
     if number_words is None:
         return tokens
     if script.joiner_prefixes or script.clitic_prefixes:
@@ -404,12 +406,18 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     return _note_elisions(_drop_compound_nouns(text, tokens, number_words))
 
 
+# A key suffix that no lexicon word holds, so the piece reads as a word.
+WORD_ONLY = "\0"
+
+
 def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced: frozenset[str],
-                    script: Script, cues: dict) -> list[Token]:
+                    script: Script, cues: dict, cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
     """Each word cut into the longest number word or unspaced word at each
     letter, or the letter alone where none starts. An unspaced word right after
     a number word is not cut, so "万一" stays out of "一万一千", and neither is
-    a cued word whose first matching cue says "number". Each piece after the
+    a cued word whose first matching cue says "number". A cued number word
+    with no "number" cue reads as a word.
+    Each piece after the
     first links to the one before it, and a word with no gap before it links
     to the token before it."""
     surfaces = number_words | unspaced
@@ -440,9 +448,11 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
                              and cut_whole(key, word, k + n, index, linked or k > 0))), 1)
             piece = word[k:k + size]
             key = script.fold(piece)
+            after_number = key in number_words
+            if key in cued_numbers and cut_whole(key, word, k + size, index, linked or k > 0):
+                key, after_number = key + WORD_ONLY, False
             found.append(Token(piece, token.start + k, token.start + k + size, False,
                                token.gap if k == 0 else "", key=key, attached=linked or k > 0))
-            after_number = key in number_words
             k += size
     return found
 
