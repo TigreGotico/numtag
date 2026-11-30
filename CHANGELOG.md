@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.9a1](https://github.com/TigreGotico/numtag/tree/0.53.9a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.8a1...0.53.9a1)
+
+**Merged pull requests:**
+
+- fix: zh short form shifts the value of its last Part [\#507](https://github.com/TigreGotico/numtag/pull/507) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.8a1](https://github.com/TigreGotico/numtag/tree/0.53.8a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.7a1...0.53.8a1)
@@ -697,10 +705,6 @@
 ## [0.26.0a2](https://github.com/TigreGotico/numtag/tree/0.26.0a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.26.0a1...0.26.0a2)
-
-**Merged pull requests:**
-
-- chore: commit the writer and allow-list generators with a check [\#314](https://github.com/TigreGotico/numtag/pull/314) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.0a1](https://github.com/TigreGotico/numtag/tree/0.26.0a1) (2026-11-26)
 
