@@ -668,6 +668,15 @@ A glued part word with no count before it can be a plural with no determiner, as
 
 > Wiktionary de, "Zehntausendstel": "der zehntausendste Teil von etwas", "Als Bruchzahl ist ein ''Zehntausendstel'' <sup>1</sup>/<sub>10000</sub> und als Kommazahl 0,0001."; DWDS, "Zehntausendstel": "das sind fünf Zehntausendstel Millimeter".
 
+The last count of a cardinal counts the parts of a part word after it. So "ett tusen to hundredeler" is 1000 and 2/100, not 1002 and a part word with no number. A count never ends inside a word that is one compound denominator: in nb "trettifiredeler" is the part of 34, so "tre og trettifiredeler" has no mixed reading. This rule is structural, with no outside source.
+
+```python
+>>> read("ett tusen to hundredeler", "nb")
+[('ett tusen', '1000'), ('to hundredeler', '0.02')]
+>>> read("tre og trettifiredeler", "nb")
+[('tre', '3')]
+```
+
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
 
 ```python

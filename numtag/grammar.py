@@ -855,12 +855,16 @@ class Grammar:
         A noun needs a count, and so does a plural scale word when the
         language says so. A singular noun that ``starts`` the number counts
         one before "de": "milhão de pessoas" is 1000000. A dual holds its
-        count ("ألفان" is two thousand) and takes none."""
+        count ("ألفان" is two thousand) and takes none. A ``weak_alone``
+        scale word reads only before another number word: ru "тысячи
+        двухсот" is 1200, and "тысячи людей" holds no number."""
         if self.closes(i - 1):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
             for entry in self._readings(i, role):
+                if entry.weak_alone and not self.starts_number(i + 1):
+                    continue
                 noun = role == "scale_noun"
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):
@@ -1278,6 +1282,13 @@ class Grammar:
                   for e in self._readings(i, "denominator")
                   if not e.plural and self._is_word(i + 1, self.lex.one_after_noun)]
         for end, numerator in numerators:
+            # a count glued to its part word lies inside that word: "tre og
+            # trettifiredeler" has no count "tre og tretti", and in nb
+            # "trettifiredeler" the whole word is the part of 34
+            if end < len(self.tokens) and self.tokens[end].glued and (
+                    not all(self.tokens[k].glued for k in range(i + 1, end))
+                    or self._glued_compound_denominators(i)):
+                continue
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             if self._is_word(end + 1, self.lex.part_nouns):
                 found += [Parse(end + 2, Rational(numerator, e.value), parts=count + below(end, end + 2, e.value))
@@ -1322,7 +1333,7 @@ class Grammar:
         stands for its cardinal, so the parts are a cardinal run. The word
         stands apart from the count: "zweizehntausendstel" and
         "ein-Zweihundertstel" are no count and part."""
-        if i >= len(self.tokens) or not self.tokens[i].gap.isspace():
+        if i >= len(self.tokens) or not (self.tokens[i].gap.isspace() or i == 0 and not self.tokens[i].gap):
             return []
         found = []
         k = i + 1
@@ -1599,7 +1610,8 @@ class Grammar:
         for scale in self._readings(j, "ordinal_scale") if scales else ():
             if scale.plural or (one_is_fraction and prefix is not None and prefix.canonical() == "1"):
                 continue  # "dois milésimos" and "um milésimo" are fractions
-            if prefix is not None and scale.exponent < top and scale.alone and self.lex.ordinal_style == "last_word":
+            if prefix is not None and scale.exponent < top and scale.alone \
+                    and self.lex.ordinal_style in ("last_word", "tail_words"):
                 value = prefix + ONE.scaled(scale.exponent)
                 parts = before + _piece(Role.SCALE if scale.exponent >= THOUSAND else Role.COUNT, j, j + 1,
                                         ONE.scaled(scale.exponent))
@@ -1799,6 +1811,16 @@ class Grammar:
             return True
         words = re.findall(r"[^\W\d_]+", self.tokens[i].gap)
         return bool(words) and words[-1].casefold() in self.lex.ordinal_articles
+
+    def _counts_next_part(self, run: tuple[Group, ...]) -> bool:
+        """True when the last word of the run counts the parts of the word
+        after it: "ett tusen to hundredeler" is 1000 and 2/100, not 1002."""
+        if len(run) < 2 or run[-1].decimal or run[-1].end - run[-2].end != 1:
+            return False
+        k = run[-2].end
+        return any(not f.ambiguous and f.parts and f.parts[0][0] == Role.COUNT and f.parts[0][2] == k + 1
+                   and f.end > k + 1 for f in self.fractions(k))
+
     def _ambiguous_cardinal(self, i: int) -> bool:
         """True when every cardinal reading of the word at ``i`` is also a
         common word that is no number: "семью" is 7 and "family"."""
@@ -1853,6 +1875,8 @@ class Grammar:
                           if p.end == i + 1]
         found += self.scale_fractions(i)
         for run in self.cardinals(i):
+            if self._counts_next_part(run):
+                continue
             # a lone homograph ("نه": nine or "no", "семью": 7 or "family",
             # "neuf" at the end: new) is a low-confidence number
             lone = run[-1].end == i + 1 and (

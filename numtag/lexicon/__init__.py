@@ -29,7 +29,7 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 12
+FORMAT_VERSION = 13
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -38,9 +38,10 @@ FORMAT_VERSION = 12
 # a version 7 file or newer the decimal key ``variant_word``, only a version 8
 # file or newer the keys of V8_SETTINGS and V8_WORDS, only a version 9 file or
 # newer the keys of V9_SETTINGS, only a version 10 file or newer the keys of
-# V10_WORDS, only a version 11 file or newer the cue keys of V11_WORDS, and
-# only a version 12 file the keys of V12_WORDS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+# V10_WORDS, only a version 11 file or newer the cue keys of V11_WORDS, only a
+# version 12 file or newer the keys of V12_WORDS, and only a version 13 file
+# the scale entry keys of V13_SCALE_KEYS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -52,6 +53,7 @@ V9_VERSION = 9
 V10_VERSION = 10
 V11_VERSION = 11
 V12_VERSION = 12
+V13_VERSION = 13
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -758,7 +760,7 @@ _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_uni
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
-    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context"}),
+    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context", "weak_alone"}),
     **dict.fromkeys(MARK_ROLES, _FORM_KEYS),
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
@@ -782,6 +784,8 @@ V10_WORDS = frozenset(("unspaced_cued_word",))
 V11_WORDS = frozenset(("words",))
 # Keys that only a version 12 file holds.
 V12_WORDS = frozenset(("cued_number",))
+# The keys of a scale entry that only version 13 reads.
+V13_SCALE_KEYS = frozenset(("weak_alone",))
 # The word lists whose item holds cues.
 CUED_WORDS = V10_WORDS | V12_WORDS
 V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
@@ -831,6 +835,8 @@ def _check(lang: str, data: dict) -> None:
             _refuse(lang, f"entry {spec['word']!r} of role {role!r}", spec, allowed)
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V3_ENTRY_KEYS.get(role, ()), V3_VERSION)
         _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, ("context",), V6_VERSION)
+        if role in SCALE_ROLES:
+            _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V13_SCALE_KEYS, V13_VERSION)
         for cue in spec.get("context", ()):
             _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
     _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
@@ -1079,7 +1085,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
                             standalone=spec.get("standalone", False), **facts))
         elif role in SCALE_ROLES:
-            facts.update(count=spec.get("count", ""), counted=spec.get("counted", False))
+            facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
+                         weak_alone=spec.get("weak_alone", False))
             if "value" in spec:
                 put(spec, Entry(role, exponent=spec["value"], **facts))
             else:

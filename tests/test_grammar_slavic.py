@@ -189,6 +189,26 @@ class TestScales(unittest.TestCase):
         self.assertEqual(read("тысячи людей", "ru"), [])
         self.assertEqual(read("tisuće ljudi", "hr"), [])
 
+    def test_a_bare_case_form_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the case forms of «тысяча двести восемьдесят семь»
+        for text in ("тысяче двумстам восьмидесяти семи", "тысячу двести восемьдесят семь",
+                     "тысячью двумястами восемьюдесятью семью"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [(text, "1287", C)])
+
+    def test_a_bare_genitive_of_thousand_starts_a_number(self):
+        # Гр-80 § 1378: the genitive of «тысяча двести восемьдесят семь»
+        for text, value in (("тысячи двухсот восьмидесяти семи", "1287"), ("тысячи двухсот", "1200"),
+                            ("тысячи двухсот тридцати четырёх", "1234")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [(text, value, C)])
+
+    def test_a_bare_genitive_of_thousand_alone_is_no_number(self):
+        for text in ("тысячи людей", "около тысячи", "Тысячи людей вышли на улицы."):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "ru"), [])
+        self.assertEqual(read("две тысячи", "ru"), [("две тысячи", "2000", C)])
+
     def test_a_singular_scale_noun_alone_is_one_of_it(self):
         self.assertEqual(read("тысячу рублей", "ru"), [("тысячу", "1000", C)])
         self.assertEqual(read("tisuća", "hr"), [("tisuća", "1000", C)])
@@ -614,6 +634,26 @@ def test_cs_a_scale_word_above_million_scales_the_count(text, expected):
 def test_pl_the_ordinals_of_50_60_and_90(text, expected):
     # 900 + 90 + 1000 + 1 = 1991; 1000 + 900 + 90 = 1990
     assert read(text, "pl") == expected
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    ('jeden milion tisící', 'cs', [('jeden milion tisící', '1001000', O)]),
+    ('jeden bilion miliontý', 'cs', [('jeden bilion miliontý', '1000001000000', O)]),
+    ('dva miliony tisící', 'cs', [('dva miliony tisící', '2001000', O)]),
+    ('dva miliony dva tisící', 'cs', [('dva miliony dva tisící', '2002000', O)]),
+    ('jeden milion tysięczny', 'pl', [('jeden milion tysięczny', '1001000', O)]),
+])
+def test_a_scale_ordinal_after_a_larger_scale_word_starts_a_group_of_one(text, lang, expected):
+    # https://github.com/TigreGotico/numtag/issues/367; "jeden milion tisíc" is 1001000 as a cardinal:
+    # 10^6 + 10^3 = 1001000; cs long scale bilion 10^12 + 10^6 = 1000001000000;
+    # 2 x 10^6 + 10^3 = 2001000; 2 x 10^6 + 2 x 10^3 = 2002000
+    assert read(text, lang) == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/368")
+def test_cs_a_fraction_part_above_99_is_one_mention():
+    # 1/150 = 0.00(6), one fraction mention
+    assert len(read("jedna stá padesátá", "cs")) == 1
 
 
 

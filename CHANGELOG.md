@@ -682,17 +682,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.28.0a1...0.28.1a1)
 
-**Merged pull requests:**
-
-- fix: it compounds after mille and mila end in tré [\#322](https://github.com/TigreGotico/numtag/pull/322) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.28.0a1](https://github.com/TigreGotico/numtag/tree/0.28.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.27.0a1...0.28.0a1)
-
-**Merged pull requests:**
-
-- feat: Italian writer [\#319](https://github.com/TigreGotico/numtag/pull/319) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.27.0a1](https://github.com/TigreGotico/numtag/tree/0.27.0a1) (2026-11-26)
 
@@ -701,10 +693,6 @@
 ## [0.26.0a3](https://github.com/TigreGotico/numtag/tree/0.26.0a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.26.0a2...0.26.0a3)
-
-**Merged pull requests:**
-
-- test: drop the linguatag\#78 strict xfail [\#317](https://github.com/TigreGotico/numtag/pull/317) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.0a2](https://github.com/TigreGotico/numtag/tree/0.26.0a2) (2026-11-26)
 

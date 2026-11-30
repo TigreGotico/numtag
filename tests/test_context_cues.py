@@ -18,6 +18,14 @@ C = "cardinal"
     ("Segundo este estudo, o consumo caiu.", "pt-BR", []),
     ("Secondo il rapporto, la cooperativa ha venduto.", "it", []),
     ("Secondo questa ricerca, i prezzi salgono.", "it", []),
+    # before a personal pronoun it is "according to" too (#434)
+    ("Segundo ele, choveu.", "pt-PT", []),
+    ("Segundo eles, choveu.", "pt-PT", []),
+    ("Segundo ela, o comboio atrasou.", "pt-PT", []),
+    ("Segundo você, quem ganhou?", "pt-BR", []),
+    ("Secondo me è tardi.", "it", []),
+    ("Secondo lui, la cooperativa ha venduto.", "it", []),
+    ("Secondo te, cosa dovrei fare?", "it", []),
     # the plural time unit after a cardinal: 66 seconds, no ordinal 2 (#313)
     ("Esperou sessenta e seis segundos.", "pt-PT", [("sessenta e seis", "66", 1.0)]),
     ("A cozinha ficou pronta em 30 segundos.", "pt-BR", [("30", "30", 1.0)]),
