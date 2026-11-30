@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.10a1](https://github.com/TigreGotico/numtag/tree/0.53.10a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.9a1...0.53.10a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): an Arabic digit before 百 counts the hundreds [\#508](https://github.com/TigreGotico/numtag/pull/508) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.9a1](https://github.com/TigreGotico/numtag/tree/0.53.9a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.8a1...0.53.9a1)
@@ -689,10 +697,6 @@
 ## [0.27.0a1](https://github.com/TigreGotico/numtag/tree/0.27.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.26.0a3...0.27.0a1)
-
-**Merged pull requests:**
-
-- feat: Spanish writer [\#316](https://github.com/TigreGotico/numtag/pull/316) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.26.0a3](https://github.com/TigreGotico/numtag/tree/0.26.0a3) (2026-11-26)
 
