@@ -101,11 +101,18 @@ def denominator():
     rules += [R(13, "=%count=dedel")]
     rules += [R(t, f"[→%count→og]{short}del") for t, (short, _) in TENS_ORDINAL.items()]
     rules += [R(100, "hundrede[og→%ordinal-c→]del", SILVER_FRACTION), R(200, "←%count←hundrede[og→%ordinal-c→]del"),
-              R(1000, "tusinde[og→%ordinal-c→]del"), R(2000, "←%count←tusinde[og→%ordinal-c→]del")]
+              R(1000, "tusinde[og→%ordinal-c→]del"), R(2000, "←%denominator-count←tusinde[og→%ordinal-c→]del")]
     for exponent, singular, _ in SCALES:
         rules += [R(10 ** exponent, f"{singular}te[og→%ordinal-c→]del"),
-                  R(2 * 10 ** exponent, f"←%count←{singular}te[og→%ordinal-c→]del")]
+                  R(2 * 10 ** exponent, f"←%denominator-count←{singular}te[og→%ordinal-c→]del")]
     return "denominator", rules
+
+
+def denominator_count():
+    """The count of a scale word inside a denominator, one word with it ("tohundredetusindedel")."""
+    rules = [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"[→→og]{w}") for t, w in TENS.items()]
+    rules[1] = R(1, "en")
+    return "denominator-count", rules + [R(100, "hundrede[og→→]"), R(200, "←←hundrede[og→→]")]
 
 
 def count(name, one, joined):
@@ -120,7 +127,7 @@ sets = ([cardinal("cardinal-c", "en", "count", "and"), cardinal("cardinal-n", "e
          count("count", "en", "and"), count("count-n", "et", "and-n"),
          ("and", [R(0, "og =%count="), R(100, "=%count=")]), ("and-n", [R(0, "og =%count-n="), R(100, "=%count-n=")])]
         + ordinal("ordinal-c", "anden", False) + ordinal("ordinal-n", "andet", False)
-        + ordinal("ordinal-long", "anden", True) + [denominator()])
+        + ordinal("ordinal-long", "anden", True) + [denominator(), denominator_count()])
 SOURCES = {
     "cardinal-c": CLDR + ", %spellout-cardinal-common, with the scale words of this lexicon. " + WORDS + ". " + HUNDRED,
     "cardinal-n": CLDR + ", %spellout-cardinal-neuter: \"1: et;\"",
@@ -130,6 +137,7 @@ SOURCES = {
     "ordinal-n": CLDR + ", %spellout-ordinal-neuter: \"2: andet;\". " + ORDINAL,
     "ordinal-long": TENS_ORD,
     "denominator": FRACTION + ". " + SILVER_FRACTION,
+    "denominator-count": SILVER_FRACTION,
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}

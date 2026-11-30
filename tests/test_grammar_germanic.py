@@ -7,7 +7,7 @@ import unittest
 import pytest
 
 from helpers import read, sure
-from numtag import Scale, tag_numbers
+from numtag import Scale, spell, tag_numbers
 from numtag.lexicon import load
 from numtag.tokenize import tokenize
 
@@ -657,6 +657,44 @@ class TestNordicFractions(unittest.TestCase):
     def test_the_part_of_one_reads_only_inside_a_word(self):
         # "förstadel" alone names no part
         self.assertEqual(read("en förstadel", "sv"), [("en", "1", C)])
+
+    def test_the_last_count_of_a_cardinal_counts_the_parts_after_it(self):
+        # issue 479: 2/100 = 0.02, 3/100 = 0.03; 3/4 = 0.75
+        self.assertEqual(read("ett tusen to hundredeler", "nb"),
+                         [("ett tusen", "1000", C), ("to hundredeler", "0.02", F)])
+        self.assertEqual(read("två tusen tre hundradelar", "sv"),
+                         [("två tusen", "2000", C), ("tre hundradelar", "0.03", F)])
+        self.assertEqual(read("one thousand three quarters", "en"),
+                         [("one thousand", "1000", C), ("three quarters", "0.75", F)])
+        # 200 + 3 = 203: no part word follows
+        self.assertEqual(read("to hundre og tre", "nb"), [("to hundre og tre", "203", C)])
+
+    def test_a_count_never_ends_inside_a_compound_denominator(self):
+        # issue 479: "trettifiredeler" is the part of 34, not 30 quarters; with
+        # no count it gives no mixed number
+        self.assertEqual(read("tre og trettifiredeler", "nb"), [("tre", "3", C)])
+        self.assertEqual(read("to trettifiredeler", "nb"), [("to trettifiredeler", "1/17", F)])
+
+    def test_the_long_tens_make_denominators(self):
+        # issue 479, sproget.dk: "Ordenstallet 40. skulle altså hedde fyrretyvende og 99.
+        # nioghalvfemsindstyvende"; 2/50 = 0.04, 2/40 = 0.05, 1/52, 3/99 = 1/33
+        for text, value in (("to halvtredsindstyvendedele", "0.04"), ("to fyrretyvendedele", "0.05"),
+                            ("en tooghalvtredsindstyvendedel", "1/52"), ("tre nioghalvfemsindstyvendedele", "1/33")):
+            with self.subTest(text):
+                self.assertEqual(read(text, "da"), [(text, value, F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/479")
+    def test_halve_before_a_noun_is_an_adjective(self):
+        self.assertEqual(read("to halve priser", "da"), [("to", "2", C)])
+
+    def test_the_writer_glues_the_count_of_a_scale_word_in_a_denominator(self):
+        # issue 478: 1/(2 x 100 x 1000) = 0.000005, 1/(250 x 1000) = 0.000004
+        for lang, text in (("da", "en tohundredetusindedel"), ("nb", "en tohundretusendel"),
+                           ("nn", "ein tohundretusendel")):
+            with self.subTest(lang):
+                self.assertEqual(spell("1/200000", lang)[0].text, text)
+                self.assertEqual(read(text, lang), [(text, "0.000005", F)])
+        self.assertEqual(spell("1/250000", "nb")[0].text, "en tohundreogfemtitusendel")
 
 
 if __name__ == "__main__":
