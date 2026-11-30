@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.8a1](https://github.com/TigreGotico/numtag/tree/0.53.8a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.7a1...0.53.8a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): read bare 百 as 100 like bare 千 and 万 [\#503](https://github.com/TigreGotico/numtag/pull/503) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.7a1](https://github.com/TigreGotico/numtag/tree/0.53.7a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.6a1...0.53.7a1)
@@ -697,10 +705,6 @@
 ## [0.26.0a1](https://github.com/TigreGotico/numtag/tree/0.26.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.25.2a1...0.26.0a1)
-
-**Merged pull requests:**
-
-- feat: pt-BR writer [\#310](https://github.com/TigreGotico/numtag/pull/310) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.25.2a1](https://github.com/TigreGotico/numtag/tree/0.25.2a1) (2026-11-25)
 
