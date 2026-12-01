@@ -476,8 +476,6 @@
         {"value": "80", "text": "=%count-mila=;"},
         {"value": "90", "text": "o=%count-mila=;"}
       ]},
-      "ordinal-m-decimoprimo": {"source": "Treccani, Vocabolario, ordinale (Papers: Languages/Romance/Italian/treccani_vocabolario_ordinale.html): «decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme latineggianti: undecimo, duodecimo, vigesimo».", "rules": [{"value": "-x", "text": "meno →→;"}, {"value": "0", "text": "=%ordinal-m=;"}, {"value": "11", "text": "decimoprimo;"}, {"value": "12", "text": "=%ordinal-m=;"}]},
-      "ordinal-m-undecimo": {"source": "Treccani, Vocabolario, ordinale (Papers: Languages/Romance/Italian/treccani_vocabolario_ordinale.html): «decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme latineggianti: undecimo, duodecimo, vigesimo».", "rules": [{"value": "-x", "text": "meno →→;"}, {"value": "0", "text": "=%ordinal-m=;"}, {"value": "11", "text": "undecimo;"}, {"value": "12", "text": "=%ordinal-m=;"}]},
       "ordinal-m": {"source": "CLDR RBNF it (common/rbnf/it.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine (\"2000: ←%spellout-cardinal-masculine←mille→%%ordinal-esimo→\": \"duemillesimo\"), with \"centoottesimo\" from the cardinal \"centootto\". Accademia della Crusca, consulenza 1077: \"108: centootto, meno bene centotto\", and \"101: centouno o, ormai abbastanza raro, centuno\"; Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali», ex. 29: \"centootto [raramente centotto]\"", "rules": [
         {"value": "-x", "text": "meno →→;"},
         {"value": "0", "text": "zeresimo;"},
@@ -709,6 +707,18 @@
         {"value": "8", "text": "ottesima;"},
         {"value": "9", "text": "novesima;"},
         {"value": "10", "text": "=%ordinal-f=;"}
+      ]},
+      "ordinal-m-decimoprimo": {"source": "Treccani, Vocabolario, ordinale (Papers: Languages/Romance/Italian/treccani_vocabolario_ordinale.html): «decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme latineggianti: undecimo, duodecimo, vigesimo».", "rules": [
+        {"value": "-x", "text": "meno →→;"},
+        {"value": "0", "text": "=%ordinal-m=;"},
+        {"value": "11", "text": "decimoprimo;"},
+        {"value": "12", "text": "=%ordinal-m=;"}
+      ]},
+      "ordinal-m-undecimo": {"source": "Treccani, Vocabolario, ordinale (Papers: Languages/Romance/Italian/treccani_vocabolario_ordinale.html): «decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme latineggianti: undecimo, duodecimo, vigesimo».", "rules": [
+        {"value": "-x", "text": "meno →→;"},
+        {"value": "0", "text": "=%ordinal-m=;"},
+        {"value": "11", "text": "undecimo;"},
+        {"value": "12", "text": "=%ordinal-m=;"}
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-decimoprimo", "reason": "variant_spelling"}, {"ruleset": "ordinal-m-undecimo", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-decimoprimo", "reason": "variant_spelling"}, {"ruleset": "ordinal-m-undecimo", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999999999999"}},
