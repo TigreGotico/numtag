@@ -984,6 +984,12 @@
         {"value": "1000000000000000000", "text": "←← triljoen[ →→];"},
         {"value": "1000000000000000000000", "text": "←← triljard[ →→];"}
       ]},
+      "hundreds-year": {"source": "Taaladvies, «Uitspraak 2020» (Papers/Languages/Germanic/Dutch/taaladvies-uitspraak-2020-twintig-twintig-of-tweeduizend-twintig.html): \"Jaartallen uit de twaalfde tot en met de twintigste eeuw worden vrijwel altijd uitgesproken als een honderdtal: 1250 als ’twaalfhonderdvijftig’, 1694 als ‘zestienhonderdvierennegentig’, 1914 als ‘negentienhonderdveertien’\"; Taaladvies, «Jaartallen voluit» (Papers/Languages/Germanic/Dutch/taaladvies-jaartallen-voluit.html): \"negentienhonderddrieënnegentig\"; so 1100 to 1999 has the hundreds reading", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%stressed=;"},
+        {"value": "1100", "radix": 100, "text": "←%cardinal←honderd[→%cardinal→];"},
+        {"value": "2000", "text": "=%stressed=;"}
+      ]},
       "stressed": {"source": "Taaladvies.net, «Eén / een van de» (Papers/Languages/Germanic/Dutch/taaladvies-een-of-een-van-de.html): \"komen er bijvoorbeeld uitspraaktekens op een als men een precies aantal bedoelt: Hij heeft nog één rekening (en geen twee rekeningen) te betalen\"; a lone 1 and the count of a scale word are a precise number (\"één\", \"één miljoen\"); inside a word 1 stays \"een\" (\"eenentwintig\", \"honderdeen\")", "rules": [
         {"value": "-x", "text": "min →→;"},
         {"value": "0", "text": "=%cardinal=;"},
@@ -1127,7 +1133,7 @@
         {"value": "1", "text": " =%ordinal=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← komma →→\"."},
     "scientific": {"times": "maal tien tot de macht", "source": "Not checked against a grammar."},
     "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". SILVER: 1/2 reads \"een half\" and n/2 \"halve\"; no saved rule."}

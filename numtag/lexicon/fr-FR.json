@@ -525,6 +525,18 @@
         {"value": "0", "text": ";"},
         {"value": "1", "text": " =%count=;"}
       ]},
+      "ordinal-m-second": {"source": "TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Second et deuxième peuvent être empl. l'un à la place de l'autre, sauf dans les syntagmes figés, les loc. et les adj. numéraux ordinaux comp. (où second n'est jamais empl.)\"; so only 2 has the variant, never a compound such as 22", "rules": [
+        {"value": "-x", "text": "moins →→;"},
+        {"value": "0", "text": "=%ordinal-m=;"},
+        {"value": "2", "text": "second;"},
+        {"value": "3", "text": "=%ordinal-m=;"}
+      ]},
+      "ordinal-f-second": {"source": "TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Second et deuxième peuvent être empl. l'un à la place de l'autre, sauf dans les syntagmes figés, les loc. et les adj. numéraux ordinaux comp. (où second n'est jamais empl.)\"; so only 2 has the variant, never a compound such as 22", "rules": [
+        {"value": "-x", "text": "moins →→;"},
+        {"value": "0", "text": "=%ordinal-f=;"},
+        {"value": "2", "text": "seconde;"},
+        {"value": "3", "text": "=%ordinal-f=;"}
+      ]},
       "ordinal-m": {"source": "CLDR RBNF fr (common/rbnf as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-m. Académie française, «Questions de langue: nombres»: the traditional spelling joins with a hyphen the numerals below one hundred and links the others with a space; \"il est également possible, en accord avec les Rectifications de l'orthographe ... de lier par un trait d'union tous les éléments qui composent le nombre\". The writer prints the traditional spelling; the reader reads both", "rules": [
         {"value": "-x", "text": "moins →→;"},
         {"value": "0", "text": "zéroième;"},
@@ -1578,7 +1590,7 @@
         {"value": "2", "text": "e =%ordinal-f-unit=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-second", "reason": "variant_spelling"}]}, "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "virgule", "places": 3, "source": "CLDR RBNF fr (common/rbnf as shipped in unicode-rbnf 2.5.1), %spellout-numbering x,x: \"←← virgule →→\"."},
     "scientific": {"times": "fois dix puissance", "source": "Not checked against a grammar: the phrase of ovos-number-parser 0.31.5a2 numbers_fr.py, \"un fois dix puissance quinze\"."},
     "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"s": "s", "": "s"}, "named": {"2": "demi", "3": "tiers", "4": "quart"}, "denominator": "{cardinal}ièmes", "ruleset": "ordinal-m", "numerator": "cardinal-m", "source": "OQLF, Banque de dépannage linguistique 23494, «Pluriel des fractions»: the fractions \"sont formées d’un déterminant numéral, qui est le numérateur ( trois ), et d’un nom, qui est le dénominateur ( cinquièmes ). Ce dernier prend la marque du pluriel comme tout autre nom\". SILVER, not in a saved source: \"demi\", \"tiers\" and \"quart\" for 2, 3 and 4, and the plural after \"zéro\"."}
