@@ -222,7 +222,17 @@ class TestDecimalFractionWords(unittest.TestCase):
         ("ne", "2.5", ["दुई दशमलव पाँच", "अढाई"]),
         ("hi", "2.5", ["दो दशमलव पाँच", "ढाई"]),
         ("hi", "3.5", ["तीन दशमलव पाँच", "साढ़े तीन"]),
+        ("bn", "3.25", ["তিন দশমিক দুই পাঁচ", "সওয়া তিন"]),
+        ("bn", "10.5", ["দশ দশমিক পাঁচ", "সাড়ে দশ"]),
+        ("bn", "1.5", ["এক দশমিক পাঁচ", "দেড়"]),
     ]
+
+    def test_bn_fraction_words_are_canonical(self):
+        # Samsad p. 963 "সওয়া তিন three and a quarter", p. 1002 "সাড়ে দশ ten and a half", p. 515 দেড় 1 1/2
+        for value, text, decimal in (("13/4", "সওয়া তিন", "3.25"), ("21/2", "সাড়ে দশ", "10.5"), ("3/2", "দেড়", "1.5")):
+            with self.subTest(value=value):
+                self.assertEqual(spell(value, "bn")[0].text, text)
+                self.assertEqual([m.value for m in tag_numbers(text, "bn")], [decimal])
 
     def test_fraction_word_variants(self):
         for lang, value, expected in self.CASES:
