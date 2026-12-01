@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.21a1](https://github.com/TigreGotico/numtag/tree/0.53.21a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.20a1...0.53.21a1)
+
+**Merged pull requests:**
+
+- fix\(bn\): spell সওয়া, সাড়ে, পৌনে, দেড় and আড়াই fraction words [\#529](https://github.com/TigreGotico/numtag/pull/529) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.20a1](https://github.com/TigreGotico/numtag/tree/0.53.20a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a2...0.53.20a1)
@@ -689,10 +697,6 @@
 ## [0.33.0a1](https://github.com/TigreGotico/numtag/tree/0.33.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.32.1a1...0.33.0a1)
-
-**Merged pull requests:**
-
-- feat: German writer [\#337](https://github.com/TigreGotico/numtag/pull/337) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.1a1](https://github.com/TigreGotico/numtag/tree/0.32.1a1) (2026-11-26)
 
