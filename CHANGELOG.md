@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.54.0a1](https://github.com/TigreGotico/numtag/tree/0.54.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.21a1...0.54.0a1)
+
+**Merged pull requests:**
+
+- feat: fraction variant\_words in the writer \(format 14\) [\#535](https://github.com/TigreGotico/numtag/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.21a1](https://github.com/TigreGotico/numtag/tree/0.53.21a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.20a1...0.53.21a1)
@@ -681,10 +689,6 @@
 ## [0.34.0a1](https://github.com/TigreGotico/numtag/tree/0.34.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.33.1a1...0.34.0a1)
-
-**Merged pull requests:**
-
-- feat: Dutch writer [\#338](https://github.com/TigreGotico/numtag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.33.1a1](https://github.com/TigreGotico/numtag/tree/0.33.1a1) (2026-11-26)
 
