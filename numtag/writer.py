@@ -14,7 +14,7 @@ from functools import cache
 from numtag import digits
 from numtag.mention import Scale
 from numtag.lexicon import UnsupportedLanguageError, load, writer_block
-from numtag.tagger import _PLACE_ROLES, lexicon_name, tag_numbers
+from numtag.tagger import _PLACE_ROLES, lexicon_name
 
 SOFT_HYPHEN = "­"
 QUOTIENT, REMAINDER, CALL = "←", "→", "="
@@ -331,7 +331,7 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
                 spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
-        extra = _fraction_variants(writer, value) if "/" in value else _scale_fractions(writer, value)
+        extra = _scale_fractions(writer, ruleset, value)
         for text in [*_fraction_words(writer, ruleset, value), *extra]:
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
@@ -364,53 +364,37 @@ def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
     return []
 
 
-_FRACTION_WORD_ROLES = ("fraction", "rational", "value_word", "unit_and_half")
+@cache
+def _place_words(name: str) -> tuple[tuple[int, str], ...]:
+    """The writer's own place words that "one" counts, by exponent: hi (2, "सौ"), (3, "हज़ार"), (5, "लाख")."""
+    writer = _writer(name)
+    ruleset = writer.variants(SpokenForm.CARDINAL, None, None)[0]["ruleset"]
+    one = writer.render(ruleset, "1") + " "
+    places = []
+    for exponent in range(2, 19):
+        try:
+            text = writer.render(ruleset, "1" + "0" * exponent)
+        except ValueError:
+            break
+        if text.startswith(one) and " " not in text[len(one):]:
+            places.append((exponent, text[len(one):]))
+    return tuple(places)
 
 
-def _reads_as(name: str, text: str, value: str) -> bool:
-    mentions = tag_numbers(text, name)
-    return (len(mentions) == 1 and mentions[0].char_span == (0, len(text))
-            and as_fraction(mentions[0].value) == as_fraction(value))
-
-
-def _fraction_variants(writer: Writer, value: str) -> list[str]:
-    """The one-word fraction readings of the lexicon that read back as ``value``: mwr "पूंणौ" is 3/4."""
-    lexicon = load(writer.name)
-    words = [word for word, entries in lexicon.readings.items() if any(e.role in _FRACTION_WORD_ROLES for e in entries)]
-    return [word for word in words if _reads_as(writer.name, word, value)]
-
-
-def _scale_fractions(writer: Writer, value: str) -> list[str]:
-    """A whole number as a fraction reading that counts a place word, where the reader reads it back:
-    hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000, mwr "पूण सौ" is 75."""
+def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
+    """A whole number as a fraction word of one or more that counts a place word:
+    hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000 (Guru 1927 §176)."""
     spec = writer.block.get("fraction")
     if not spec or not spec.get("mixed_words") or not _is_digits(value):
         return []
     value = digits.normalise(value)
-    lexicon = load(writer.name)
-    places: dict[int, list[str]] = {}
-    for word, entries in lexicon.readings.items():
-        for entry in entries:
-            if entry.role in ("hundred_multiplier", "scale_numeral", "scale_noun") and entry.exponent >= 2 and not entry.ambiguous:
-                places.setdefault(entry.exponent, []).append(word)
-    denominators = {key.partition("/")[2] for key in (*spec.get("words", {}), *spec["mixed_words"])}
     found = []
-    for exponent, scale_words in sorted(places.items()):
+    for exponent, place in _place_words(writer.name):
         padded = value.zfill(exponent + 1)
         whole, rest = padded[:-exponent], padded[-exponent:].rstrip("0")
-        if not rest:
+        if not rest or whole == "0":  # below one, the word is a part of a whole: no source puts पाव before a scale
             continue
-        count = as_fraction(f"{whole}.{rest}")
-        if count.partition("/")[2] not in denominators:
-            continue
-        ambiguous = {word for word, entries in lexicon.readings.items() if any(e.ambiguous for e in entries)}
-        for spelling in spell(count, writer.name):
-            if spelling.text in ambiguous:  # hi "पाव" is also the foot
-                continue
-            for word in scale_words:
-                text = f"{spelling.text} {word}"
-                if text not in found and _reads_as(writer.name, text, value):
-                    found.append(text)
+        found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
     return found
 
 
