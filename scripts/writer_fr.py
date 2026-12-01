@@ -141,6 +141,12 @@ for name, rules in sets:
         "a part of " + name.rsplit("-", 1)[0]
     rulesets[name] = {"source": f"{source}. {ACADEMIE}" + (f". {SOURCE_CH}" if variety == "fr-CH" else ""),
                       "rules": rules}
+SECOND = ("TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Second et deuxième peuvent être empl. "
+          "l'un à la place de l'autre, sauf dans les syntagmes figés, les loc. et les adj. numéraux ordinaux comp. "
+          "(où second n'est jamais empl.)\"; so only 2 has the variant, never a compound such as 22")
+for name, word in (("ordinal-m", "second"), ("ordinal-f", "seconde")):
+    rulesets[f"{name}-second"] = {"source": SECOND, "rules": [R("-x", "moins →→"), R(0, f"=%{name}="), R(2, word),
+                                                               R(3, f"=%{name}=")]}
 maximum = "9" * 24
 gender = {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
           "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}
@@ -149,9 +155,12 @@ block = {
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": gender, "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
-                    "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
-                               "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
+        "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
+                                 {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}],
+                    "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
+                                             {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}],
+                               "feminine": [{"ruleset": "ordinal-f", "reason": "standard"},
+                                            {"ruleset": "ordinal-f-second", "reason": "variant_spelling"}]},
                     "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "virgule", "places": 3, "source": CLDR + ", %spellout-numbering x,x: \"←← virgule →→\"."},

@@ -662,6 +662,24 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("2/3", "1/200", "3/56", "21/50")],
                          ["dos tercios", "un doscientosavo", "tres cincuentaiseisavos", "veintiún cincuentavos"])
 
+    def test_the_apocopated_ordinal_is_a_variant_after_the_full_form(self):
+        # issue #522, DPD «ordinales» §1: "primero (apocopado primer)", "tercero (apocopado tercer)",
+        # "apocopado decimoprimer", "vigesimoprimero [...] (apocopado vigesimoprimer"
+        for value, full, short in (("1", "primero", "primer"), ("3", "tercero", "tercer"),
+                                   ("11", "undécimo", "decimoprimer"), ("21", "vigesimoprimero", "vigesimoprimer"),
+                                   # §4: "también se produce cuando forman parte de ordinales complejos"
+                                   ("13", "decimotercero", "decimotercer"), ("23", "vigesimotercero", "vigesimotercer"),
+                                   ("31", "trigésimo primero", "trigésimo primer"),
+                                   ("41", "cuadragésimo primero", "cuadragésimo primer"),
+                                   ("101", "centésimo primero", "centésimo primer")):
+            for gender in (None, "masculine"):
+                with self.subTest(value=value, gender=gender):
+                    self.assertEqual([(s.text, s.reason.value) for s in spell(value, "es", form=SpokenForm.ORDINAL, gender=gender)],
+                                     [(full, "standard"), (short, "variant_spelling")])
+        # no apocope for the other numbers or for the feminine
+        self.assertEqual([s.text for s in spell("2", "es", form=SpokenForm.ORDINAL)], ["segundo"])
+        self.assertEqual([s.text for s in spell("3", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["tercera"])
+        self.assertEqual([s.text for s in spell("41", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["cuadragésima primera"])
 
 class TestItalian(unittest.TestCase):
     """Values from Accademia della Crusca (consulenza 1077), Treccani «numerali»
@@ -1853,3 +1871,29 @@ class TestChinese(unittest.TestCase):
                 self.assertFalse(text.endswith("两"), text)
                 self.assertEqual([m.value for m in tag_numbers(text, "zh")], [value], text)
         self.assertEqual([s.text for s in spell("150", "ja")], ["百五十"])
+
+
+class CitedVariants(unittest.TestCase):
+    """Variants that numtag-benchmark rows cite; the standard spelling stays first."""
+
+    def _spelled(self, value, lang, form=SpokenForm.CARDINAL, gender=None):
+        return [(s.text, s.reason.value) for s in spell(value, lang, form=form, gender=gender)]
+
+    def test_french_second_is_a_variant_of_two_only(self):
+        # TLFi, SECOND: second and deuxième interchange, but second is never used in compound ordinals
+        self.assertEqual(self._spelled("2", "fr", SpokenForm.ORDINAL),
+                         [("deuxième", "standard"), ("second", "variant_spelling")])
+        self.assertEqual(self._spelled("2", "fr", SpokenForm.ORDINAL, "feminine"),
+                         [("deuxième", "standard"), ("seconde", "variant_spelling")])
+        self.assertEqual(self._spelled("22", "fr", SpokenForm.ORDINAL), [("vingt-deuxième", "standard")])
+        self.assertEqual(self._spelled("102", "fr", SpokenForm.ORDINAL), [("cent deuxième", "standard")])
+
+    def test_dutch_years_read_as_hundreds(self):
+        # Taaladvies: 1914 "negentienhonderdveertien", 1993 "negentienhonderddrieënnegentig"
+        self.assertEqual(self._spelled("1914", "nl"), [("duizend negenhonderdveertien", "standard"),
+                                                       ("negentienhonderdveertien", "variant_spelling")])
+        self.assertEqual(self._spelled("1993", "nl")[-1], ("negentienhonderddrieënnegentig", "variant_spelling"))
+        self.assertEqual(self._spelled("2020", "nl"), [("tweeduizend twintig", "standard")])
+        self.assertEqual(self._spelled("1099", "nl"), [("duizend negenennegentig", "standard")])
+        for text, value in (("negentienhonderdveertien", "1914"), ("negentienhonderddrieënnegentig", "1993")):
+            self.assertEqual([m.value for m in tag_numbers(text, "nl")], [value], text)

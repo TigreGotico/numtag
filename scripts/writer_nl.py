@@ -45,8 +45,10 @@ FIRST = {0: "nulste", 1: "eerste", 2: "tweede", 3: "derde", 8: "achtste"}
 SCALES = [(6, "miljoen"), (9, "miljard"), (12, "biljoen"), (15, "biljard"), (18, "triljoen"), (21, "triljard")]
 
 
-def R(value, text, source=None):
+def R(value, text, source=None, radix=None):
     rule = {"value": str(value), "text": text + ";"}
+    if radix:
+        rule["radix"] = radix
     if source:
         rule["source"] = source
     return rule
@@ -70,6 +72,9 @@ stressed = [R(1, "één", ONE), R(100, "=%cardinal="), R(1000, "duizend[ →%str
             R(2000, "←%cardinal←duizend[ →%stressed→]")]
 stressed += [R(10 ** e, f"←%stressed← {w}[ →%stressed→]") for e, w in SCALES]
 stressed = [R("-x", "min →→"), R(0, "=%cardinal=")] + stressed[:1] + [R(2, "=%cardinal=")] + stressed[1:]
+# Years 1100 to 1999 as hundreds: "negentienhonderdveertien".
+hundreds_year = [R("-x", "min →→"), R(0, "=%stressed="), R(1100, "←%cardinal←honderd[→%cardinal→]", radix=100),
+                 R(2000, "=%stressed=")]
 
 ordinal = [R("-x", "min →→")] + [R(i, FIRST.get(i) or w + "de") for i, w in enumerate(UNITS)]
 ordinal[1]["source"] = ORDINAL
@@ -83,6 +88,7 @@ for exponent, word in SCALES:
 sets = [
     ("cardinal", cardinal),
     ("stressed", stressed),
+    ("hundreds-year", hundreds_year),
     ("ordinal", ordinal),
     ("ordinal-hundred", [R(0, "ste"), R(1, "=%ordinal=")]),
     ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal=")]),
@@ -90,6 +96,12 @@ sets = [
 SOURCES = {
     "cardinal": CLDR + ", %spellout-cardinal, with the scale words of this lexicon. " + SPACING,
     "stressed": ONE,
+    "hundreds-year": "Taaladvies, «Uitspraak 2020» (Papers/Languages/Germanic/Dutch/taaladvies-uitspraak-2020-twintig-"
+                     "twintig-of-tweeduizend-twintig.html): \"Jaartallen uit de twaalfde tot en met de twintigste eeuw "
+                     "worden vrijwel altijd uitgesproken als een honderdtal: 1250 als ’twaalfhonderdvijftig’, 1694 als "
+                     "‘zestienhonderdvierennegentig’, 1914 als ‘negentienhonderdveertien’\"; Taaladvies, «Jaartallen "
+                     "voluit» (Papers/Languages/Germanic/Dutch/taaladvies-jaartallen-voluit.html): "
+                     "\"negentienhonderddrieënnegentig\"",
     "ordinal": CLDR + ", %spellout-ordinal. " + ORDINAL + ". " + SILVER_ONE,
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of ordinal", "rules": rules} for name, rules in sets}
@@ -100,7 +112,8 @@ block = {
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"},
-                                  {"ruleset": "cardinal", "reason": "variant_spelling"}], "maximum": maximum},
+                                  {"ruleset": "cardinal", "reason": "variant_spelling"},
+                                  {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "komma", "places": 3, "source": CLDR + ", %spellout-cardinal x.x: \"←← komma →→\"."},
