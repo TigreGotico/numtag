@@ -388,10 +388,10 @@ def _place_words(name: str) -> tuple[tuple[int, str], ...]:
 
 @cache
 def _named_decimals(name: str) -> frozenset[str]:
-    """The decimals of the parts that the fraction block names: hi "25", "5", "75"."""
-    spec = _writer(name).block["fraction"]
+    """The decimals of the parts that ``scale_words`` names: hi "25", "5", "75"."""
+    allowed = _writer(name).block["fraction"]["scale_words"]
     found = set()
-    for key in (*spec.get("words", {}), *spec["mixed_words"]):
+    for key in (*allowed.get("words", ()), *allowed.get("mixed_words", ())):
         top, bottom = key.split("/")
         rest = digits.divide_whole(top, bottom)[1]
         for places in (1, 2):
@@ -404,20 +404,35 @@ def _named_decimals(name: str) -> frozenset[str]:
 
 
 def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
-    """A whole number as a fraction word of one or more that counts a place word:
-    hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000 (Guru 1927 §176)."""
+    """A whole number as a fraction word that counts a place word, for the fractions that
+    ``scale_words`` lists: hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000 (Guru 1927 §176)."""
     spec = writer.block.get("fraction")
-    if not spec or not spec.get("mixed_words") or not _is_digits(value):
+    if not spec or "scale_words" not in spec or not _is_digits(value):
         return []
+    allowed = spec["scale_words"]
     value = digits.normalise(value)
+    places = _place_words(writer.name)
     found = []
-    for exponent, place in _place_words(writer.name):
-        if exponent >= len(value):  # below one, the word is a part of a whole: no source puts पाव before a scale
+    for k, (exponent, place) in enumerate(places):
+        if exponent >= len(value) + 2:
             break
-        whole, rest = value[:-exponent], value[-exponent:].rstrip("0")
+        if "places" in allowed and exponent not in allowed["places"]:
+            continue
+        padded = value.zfill(exponent + 1)
+        whole, rest = padded[:-exponent], padded[-exponent:].rstrip("0")
         if rest not in _named_decimals(writer.name):
             continue
-        found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
+        top, bottom = as_fraction(f"{whole}.{rest}").split("/")
+        part = f"{digits.divide_whole(top, bottom)[1]}/{bottom}"
+        count = digits.add(whole, "1") if "{next}" in spec["mixed_words"].get(part, "") else whole
+        if k + 1 < len(places) and len(count) > places[k + 1][0] - exponent:  # the count stays below the next place
+            continue
+        if f"{top}/{bottom}" in spec.get("words", {}):
+            if f"{top}/{bottom}" in allowed.get("words", ()):
+                found.append(f"{spec['words'][f'{top}/{bottom}']} {place}")
+            continue
+        if whole != "0" and part in allowed.get("mixed_words", ()):
+            found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
     return found
 
 

@@ -343,12 +343,13 @@ class TestHindi(unittest.TestCase):
         self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "hi")] for _, t in cases],
                          [[(t, v)] for v, t in cases])
 
-    def test_a_part_of_a_whole_counts_no_scale_word(self):
-        # no saved source prints "पाव हजार" or "पौन सौ"
-        self.assertEqual([[s.text for s in spell(v, "hi")] for v in ("250", "75", "500")],
-                         [["दो सौ पचास", "ढाई सौ"], ["पचहत्तर"], ["पाँच सौ"]])
+    def test_only_a_sourced_fraction_word_counts_a_scale_word(self):
+        # no saved source prints "पाव हजार", "पौन सौ", "डेढ़ सौ", "सवा दो सौ", "पौने दस सौ" or "सवा दस सौ"
+        values = ("250", "75", "500", "150", "225", "975", "1025", "1250")
+        self.assertEqual([[s.text for s in spell(v, "hi")] for v in values],
+                         [["दो सौ पचास", "ढाई सौ"], ["पचहत्तर"], ["पाँच सौ"], ["एक सौ पचास"], ["दो सौ पच्चीस"],
+                          ["नौ सौ पचहत्तर"], ["एक हज़ार पच्चीस"], ["एक हज़ार दो सौ पचास", "सवा हज़ार"]])
 
-    @pytest.mark.xfail(strict=True, reason="#531: पाव waits for writer.fraction.variant_words (#535)")
     def test_pav_is_a_variant_of_a_quarter(self):
         # Guru 1927 §175 p. 127: "पाव = ¼"
         self.assertEqual([s.text for s in spell("1/4", "hi")], ["एक चौथाई", "पाव"])
@@ -373,17 +374,25 @@ class TestMarwari(unittest.TestCase):
 
     def test_a_fraction_word_counts_a_hundred(self):
         """Bahal 1964 §5.2.2 p. 60: "सवा सौ 125", "डोढ सौ 150"."""
-        cases = (("125", "सवा सौ"), ("150", "डोढ सौ"))
+        cases = (("125", "सवा सौ"), ("150", "डोढ सौ"), ("175", "पूणौ दो सौ"))
         self.assertEqual([[s.text for s in spell(v, "mwr")][-1] for v, _ in cases], [t for _, t in cases])
         self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "mwr")] for _, t in cases],
                          [[(t, v)] for v, t in cases])
 
-    @pytest.mark.xfail(strict=True, reason="#531: पूण before सौ and पूंणौ need writer data that the lexicon does not have")
     def test_the_three_quarter_variants_of_bahal(self):
-        """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾", "पूण सौ 75", "साढौ तीन~साढा तीन 3½"."""
-        self.assertIn("पूंणौ", [s.text for s in spell("3/4", "mwr")])
+        """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾"."""
+        self.assertEqual([s.text for s in spell("3/4", "mwr")], ["पूणौ", "पूंणौ", "पूंण"])
+
+    @pytest.mark.xfail(strict=True, reason="#531: पूण and साढौ तीन are not the writer's words for ¾ and 3½")
+    def test_the_other_scale_forms_of_bahal(self):
+        """Bahal 1964 §5.2.2 p. 60: "पूण सौ 75", "साढौ तीन~साढा तीन 3½", "साढौ तीन सौ"."""
         self.assertIn("पूण सौ", [s.text for s in spell("75", "mwr")])
         self.assertIn("साढौ तीन", [s.text for s in spell("7/2", "mwr")])
+        self.assertIn("साढौ तीन सौ", [s.text for s in spell("350", "mwr")])
+
+    def test_nepali_has_no_scale_form(self):
+        # no saved ne source prints a fraction word before a place word
+        self.assertEqual([s.text for s in spell("125", "ne")], ["एक सय पच्चिस"])
 
     def test_a_fraction_reads_over_and_a_lone_hundred_after_it(self):
         self.assertEqual([self.say(v) for v in ("1/5", "3/8", "24/100", "101/200")],

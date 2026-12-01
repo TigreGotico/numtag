@@ -28,6 +28,15 @@ KHN_SCALE = KHN + ", p. 53: \"हज़ार, लाख, करोड़, अ�
 SILVER_FRACTION = ("SILVER: a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal (\"एक बटा तीन\"); "
                    "no saved source")
 GURU = "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf)"
+SCALE_FRACTION = ("scale_words: " + GURU + ", §176 p. 128 (Papers/Languages/Indo-Aryan/Hindi/guru1927_p127-128_fractions_excerpt.md): "
+                  "\"सौ, हजार, लाख, इत्यादि संख्याओं में भी अपूर्णांक-बोधक शब्द जोड़े जाते हैं, जैसे, \"सवा सौ\" = 125; ढाई सौ = 250; "
+                  "\"साढ़े तीन हजार\" = 3500; \"पौने पाँच लाख\" = 475000\". Bahri, Learners' Hindi-English Dictionary "
+                  "(Papers/Languages/Indo-Aryan/Hindi/bahri-lhed-bh_sadhe.html), p. 650: \"~ चार सौ four hundred and fifty; ~ चार "
+                  "हज़ार four thousand and five hundred\"; (bahri-lhed-bh_paune.html) p. 405: \"~ तीन सौ two hundred and seventy-five\". "
+                  "McGregor, The Oxford Hindi-English Dictionary (Papers/Languages/Indo-Aryan/Hindi/mcgregor-ohed-mc_sava.html), "
+                  "p. 995: \"(w. सौ , हज़ार , लाख , करोड़ ) one and a quarter times. ~ हज़ार , twelve hundred and fifty\". "
+                  "variant_words: " + GURU + ", §175 p. 127: \"पाव = ¼\". "
+                  "SILVER, so not listed: डेढ़ and सवा with a count before a place word, and a count of ten or more before सौ; no saved source")
 KHN_FRACTION = (KHN + ", §5.3 p. 53 (rendered page): \"एक चौथाई ¼\", \"आधा ½\", \"पौन ¾\", \"सवा (सवा एक नहीं) 1¼\", "
                 "\"डेढ़ (साढ़े एक नहीं) 1½\", \"पौने दो 1¾\", \"सवा दो 2¼\", \"ढाई (साढ़े दो नहीं) 2½\", \"पौने तीन 2¾\", "
                 "\"सवा तीन 3¼\", \"साढ़े तीन 3½ आदि।\". " + GURU + ", §175 (आ) p. 128: \"तीन और उससे ऊपर की संख्याओं में "
@@ -90,6 +99,8 @@ block = {
                            "5/4": "सवा", "3/2": "डेढ़", "5/2": "ढाई"},
                  "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढ़े {whole}", "3/4": "पौने {next}"},
                  "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal",
-                 "source": KHN_FRACTION + ". " + SILVER_FRACTION + "."},
+                 "variant_words": {"1/4": ["पाव"]},
+                 "scale_words": {"words": ["5/4", "5/2"], "mixed_words": ["1/2", "3/4"]},
+                 "source": KHN_FRACTION + ". " + SILVER_FRACTION + ". " + SCALE_FRACTION + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
