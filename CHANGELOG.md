@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.53.16a2](https://github.com/TigreGotico/numtag/tree/0.53.16a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a1...0.53.16a2)
+
+**Merged pull requests:**
+
+- fix\(hi\): read the Sanskrit ordinals from Guru §180 [\#527](https://github.com/TigreGotico/numtag/pull/527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: pin numtag-benchmark 6bfc658 \(cited variant rows\) [\#521](https://github.com/TigreGotico/numtag/pull/521) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.15a1...0.53.16a1)
@@ -681,17 +690,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.29.1a1...0.30.0a1)
 
-**Merged pull requests:**
-
-- feat: Romanian writer [\#330](https://github.com/TigreGotico/numtag/pull/330) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.29.1a1](https://github.com/TigreGotico/numtag/tree/0.29.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.29.0a2...0.29.1a1)
-
-**Merged pull requests:**
-
-- fix: fr writes "cent et unième" and "mille et unième" [\#328](https://github.com/TigreGotico/numtag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.29.0a2](https://github.com/TigreGotico/numtag/tree/0.29.0a2) (2026-11-26)
 
