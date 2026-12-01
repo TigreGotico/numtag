@@ -5,6 +5,7 @@ import unittest
 import pytest
 from helpers import read
 from numtag import tag_numbers
+from numtag.writer import spell
 
 C, O = "cardinal", "ordinal"
 
@@ -52,6 +53,19 @@ class TestOrdinalEnding(unittest.TestCase):
         self.assertEqual(it("ventitreesimo"), [("ventitreesimo", "23", O)])
         self.assertEqual(it("trentottesimo"), [("trentottesimo", "38", O)])
         self.assertEqual(it("centesimo"), [("centesimo", "100", O)])
+
+    def test_11th_has_three_spellings(self):
+        # Treccani, ordinale: "undicesimo o undecimo o decimoprimo"; 10 + 1 = 11
+        for text in ("undicesimo", "undecimo", "decimoprimo"):
+            with self.subTest(text=text):
+                self.assertEqual(it(f"È il {text} capitolo."), [(text, "11", O)])
+        self.assertEqual(it("un decimo"), [("un decimo", "0.1", "fraction")])
+
+    def test_spell_offers_the_11th_variants_after_the_canonical(self):
+        texts = [(s.text, s.reason.value) for s in spell("11", "it", form="ordinal")]
+        self.assertEqual(texts, [("undicesimo", "standard"), ("decimoprimo", "variant_spelling"),
+                                 ("undecimo", "variant_spelling")])
+        self.assertEqual([s.text for s in spell("12", "it", form="ordinal")], ["dodicesimo"])
 
     def test_a_latin_unit_ordinal_ends_no_longer_ordinal(self):
         # 22nd is "ventiduesimo" and 103rd "centotreesimo": "dieci secondi"

@@ -222,7 +222,17 @@ class TestDecimalFractionWords(unittest.TestCase):
         ("ne", "2.5", ["दुई दशमलव पाँच", "अढाई"]),
         ("hi", "2.5", ["दो दशमलव पाँच", "ढाई"]),
         ("hi", "3.5", ["तीन दशमलव पाँच", "साढ़े तीन"]),
+        ("bn", "3.25", ["তিন দশমিক দুই পাঁচ", "সওয়া তিন"]),
+        ("bn", "10.5", ["দশ দশমিক পাঁচ", "সাড়ে দশ"]),
+        ("bn", "1.5", ["এক দশমিক পাঁচ", "দেড়"]),
     ]
+
+    def test_bn_fraction_words_are_canonical(self):
+        # Samsad p. 963 "সওয়া তিন three and a quarter", p. 1002 "সাড়ে দশ ten and a half", p. 515 দেড় 1 1/2
+        for value, text, decimal in (("13/4", "সওয়া তিন", "3.25"), ("21/2", "সাড়ে দশ", "10.5"), ("3/2", "দেড়", "1.5")):
+            with self.subTest(value=value):
+                self.assertEqual(spell(value, "bn")[0].text, text)
+                self.assertEqual([m.value for m in tag_numbers(text, "bn")], [decimal])
 
     def test_fraction_word_variants(self):
         for lang, value, expected in self.CASES:
@@ -234,6 +244,46 @@ class TestDecimalFractionWords(unittest.TestCase):
 
     def test_explicit_decimals_keep_digits(self):
         self.assertEqual([s.text for s in spell("2.25", "ne", decimals="digits")], ["दुई दशमलव दुई पाँच"])
+
+
+class TestFractionVariantWords(unittest.TestCase):
+    """The ``variant_words`` of the fraction block follow the canonical form (#522, #523, #526)."""
+
+    CASES = [
+        # Priberam, meio: «metade de um todo»
+        ("pt-PT", "1/2", ["um meio", "meio"]),
+        ("pt-BR", "1/2", ["um meio", "meio"]),
+        # DPD «fraccionarios»: «1/2 mitad o medio medio», «1/3 tercio tercera (parte)»
+        ("es-CO", "1/2", ["un medio", "medio"]),
+        ("es-CO", "1/3", ["un tercio", "una tercera parte"]),
+        # Amtliches Regelwerk § 56 (6.1): «nach drei viertel Stunden», «ein zehntel Millimeter»,
+        # «in fünf hundertstel Sekunden»
+        ("de", "3/4", ["drei Viertel", "drei viertel"]),
+        ("de", "1/10", ["ein Zehntel", "ein zehntel"]),
+        ("de", "5/100", ["fünf Hundertstel", "fünf hundertstel"]),
+        # e-ANS § 7.3: «een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))»
+        ("nl", "1/4", ["een vierde", "een kwart"]),
+        ("nl", "2/4", ["twee vierde", "twee kwart"]),
+        ("nl", "3/4", ["drie vierde", "drie kwart"]),
+    ]
+
+    def test_variants_follow_the_canonical(self):
+        for lang, value, expected in self.CASES:
+            with self.subTest(lang=lang, value=value):
+                spellings = spell(value, lang)
+                self.assertEqual([s.text for s in spellings], expected)
+                self.assertEqual([s.reason for s in spellings[1:]], [SpellingReason.VARIANT_SPELLING])
+
+    def test_every_variant_reads_back(self):
+        for lang, value, expected in self.CASES:
+            with self.subTest(lang=lang, value=value):
+                mentions = tag_numbers(expected[-1], lang)
+                self.assertEqual([m.text for m in mentions], [expected[-1]])
+                self.assertEqual(Fraction(mentions[0].value), Fraction(value))
+
+    def test_a_pattern_skips_an_improper_or_negative_fraction(self):
+        self.assertEqual([s.text for s in spell("5/4", "nl")], ["vijf vierde"])
+        self.assertEqual([s.text for s in spell("-3/4", "nl")], ["min drie vierde"])
         self.assertEqual([s.text for s in spell("2.25", "ne", places=2)], ["दुई दशमलव दुई पाँच"])
 
 
@@ -653,6 +703,24 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("2/3", "1/200", "3/56", "21/50")],
                          ["dos tercios", "un doscientosavo", "tres cincuentaiseisavos", "veintiún cincuentavos"])
 
+    def test_the_apocopated_ordinal_is_a_variant_after_the_full_form(self):
+        # issue #522, DPD «ordinales» §1: "primero (apocopado primer)", "tercero (apocopado tercer)",
+        # "apocopado decimoprimer", "vigesimoprimero [...] (apocopado vigesimoprimer"
+        for value, full, short in (("1", "primero", "primer"), ("3", "tercero", "tercer"),
+                                   ("11", "undécimo", "decimoprimer"), ("21", "vigesimoprimero", "vigesimoprimer"),
+                                   # §4: "también se produce cuando forman parte de ordinales complejos"
+                                   ("13", "decimotercero", "decimotercer"), ("23", "vigesimotercero", "vigesimotercer"),
+                                   ("31", "trigésimo primero", "trigésimo primer"),
+                                   ("41", "cuadragésimo primero", "cuadragésimo primer"),
+                                   ("101", "centésimo primero", "centésimo primer")):
+            for gender in (None, "masculine"):
+                with self.subTest(value=value, gender=gender):
+                    self.assertEqual([(s.text, s.reason.value) for s in spell(value, "es", form=SpokenForm.ORDINAL, gender=gender)],
+                                     [(full, "standard"), (short, "variant_spelling")])
+        # no apocope for the other numbers or for the feminine
+        self.assertEqual([s.text for s in spell("2", "es", form=SpokenForm.ORDINAL)], ["segundo"])
+        self.assertEqual([s.text for s in spell("3", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["tercera"])
+        self.assertEqual([s.text for s in spell("41", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["cuadragésima primera"])
 
 class TestItalian(unittest.TestCase):
     """Values from Accademia della Crusca (consulenza 1077), Treccani «numerali»
@@ -1844,3 +1912,29 @@ class TestChinese(unittest.TestCase):
                 self.assertFalse(text.endswith("两"), text)
                 self.assertEqual([m.value for m in tag_numbers(text, "zh")], [value], text)
         self.assertEqual([s.text for s in spell("150", "ja")], ["百五十"])
+
+
+class CitedVariants(unittest.TestCase):
+    """Variants that numtag-benchmark rows cite; the standard spelling stays first."""
+
+    def _spelled(self, value, lang, form=SpokenForm.CARDINAL, gender=None):
+        return [(s.text, s.reason.value) for s in spell(value, lang, form=form, gender=gender)]
+
+    def test_french_second_is_a_variant_of_two_only(self):
+        # TLFi, SECOND: second and deuxième interchange, but second is never used in compound ordinals
+        self.assertEqual(self._spelled("2", "fr", SpokenForm.ORDINAL),
+                         [("deuxième", "standard"), ("second", "variant_spelling")])
+        self.assertEqual(self._spelled("2", "fr", SpokenForm.ORDINAL, "feminine"),
+                         [("deuxième", "standard"), ("seconde", "variant_spelling")])
+        self.assertEqual(self._spelled("22", "fr", SpokenForm.ORDINAL), [("vingt-deuxième", "standard")])
+        self.assertEqual(self._spelled("102", "fr", SpokenForm.ORDINAL), [("cent deuxième", "standard")])
+
+    def test_dutch_years_read_as_hundreds(self):
+        # Taaladvies: 1914 "negentienhonderdveertien", 1993 "negentienhonderddrieënnegentig"
+        self.assertEqual(self._spelled("1914", "nl"), [("duizend negenhonderdveertien", "standard"),
+                                                       ("negentienhonderdveertien", "variant_spelling")])
+        self.assertEqual(self._spelled("1993", "nl")[-1], ("negentienhonderddrieënnegentig", "variant_spelling"))
+        self.assertEqual(self._spelled("2020", "nl"), [("tweeduizend twintig", "standard")])
+        self.assertEqual(self._spelled("1099", "nl"), [("duizend negenennegentig", "standard")])
+        for text, value in (("negentienhonderdveertien", "1914"), ("negentienhonderddrieënnegentig", "1993")):
+            self.assertEqual([m.value for m in tag_numbers(text, "nl")], [value], text)

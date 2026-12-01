@@ -1,5 +1,66 @@
 # Changelog
 
+## [0.54.0a1](https://github.com/TigreGotico/numtag/tree/0.54.0a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.21a1...0.54.0a1)
+
+**Merged pull requests:**
+
+- feat: fraction variant\_words in the writer \(format 14\) [\#535](https://github.com/TigreGotico/numtag/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.21a1](https://github.com/TigreGotico/numtag/tree/0.53.21a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.20a1...0.53.21a1)
+
+**Merged pull requests:**
+
+- fix\(bn\): spell সওয়া, সাড়ে, পৌনে, দেড় and আড়াই fraction words [\#529](https://github.com/TigreGotico/numtag/pull/529) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.20a1](https://github.com/TigreGotico/numtag/tree/0.53.20a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a2...0.53.20a1)
+
+**Merged pull requests:**
+
+- fix\(it\): read and spell decimoprimo and undecimo as ordinal 11 [\#528](https://github.com/TigreGotico/numtag/pull/528) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.19a2](https://github.com/TigreGotico/numtag/tree/0.53.19a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a1...0.53.19a2)
+
+## [0.53.19a1](https://github.com/TigreGotico/numtag/tree/0.53.19a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.18a1...0.53.19a1)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark db92babb \(cited rows pt, it, bn, hi, mwr, kab\) [\#536](https://github.com/TigreGotico/numtag/pull/536) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(es\): una tercera parte reads 1/3, apocopated ordinals as variants [\#530](https://github.com/TigreGotico/numtag/pull/530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.17a1...0.53.18a1)
+
+**Merged pull requests:**
+
+- fix: spell fr «second» and nl hundreds years as cited variants [\#533](https://github.com/TigreGotico/numtag/pull/533) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.17a1](https://github.com/TigreGotico/numtag/tree/0.53.17a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a2...0.53.17a1)
+
+**Merged pull requests:**
+
+- fix\(hi\): read the Sanskrit ordinals from Guru §180 [\#527](https://github.com/TigreGotico/numtag/pull/527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.53.16a2](https://github.com/TigreGotico/numtag/tree/0.53.16a2) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a1...0.53.16a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 6bfc658 \(cited variant rows\) [\#521](https://github.com/TigreGotico/numtag/pull/521) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.15a1...0.53.16a1)
@@ -577,10 +638,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.1a1...0.37.1a2)
 
-**Merged pull requests:**
-
-- test: strict xfails name the AssertionError they expect [\#333](https://github.com/TigreGotico/numtag/pull/333) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.37.1a1](https://github.com/TigreGotico/numtag/tree/0.37.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.0a1...0.37.1a1)
@@ -633,10 +690,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.33.1a1...0.34.0a1)
 
-**Merged pull requests:**
-
-- feat: Dutch writer [\#338](https://github.com/TigreGotico/numtag/pull/338) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.33.1a1](https://github.com/TigreGotico/numtag/tree/0.33.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.33.0a1...0.33.1a1)
@@ -649,49 +702,25 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.32.1a1...0.33.0a1)
 
-**Merged pull requests:**
-
-- feat: German writer [\#337](https://github.com/TigreGotico/numtag/pull/337) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.32.1a1](https://github.com/TigreGotico/numtag/tree/0.32.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.32.0a1...0.32.1a1)
-
-**Merged pull requests:**
-
-- fix: ca allow-list checks numtag's text; gl -avo of hundreds is SILVER [\#336](https://github.com/TigreGotico/numtag/pull/336) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.0a1](https://github.com/TigreGotico/numtag/tree/0.32.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.31.0a1...0.32.0a1)
 
-**Merged pull requests:**
-
-- feat: Catalan writer [\#334](https://github.com/TigreGotico/numtag/pull/334) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.31.0a1](https://github.com/TigreGotico/numtag/tree/0.31.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.30.0a1...0.31.0a1)
-
-**Merged pull requests:**
-
-- feat: Galician writer [\#332](https://github.com/TigreGotico/numtag/pull/332) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.0a1](https://github.com/TigreGotico/numtag/tree/0.30.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.29.1a1...0.30.0a1)
 
-**Merged pull requests:**
-
-- feat: Romanian writer [\#330](https://github.com/TigreGotico/numtag/pull/330) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.29.1a1](https://github.com/TigreGotico/numtag/tree/0.29.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.29.0a2...0.29.1a1)
-
-**Merged pull requests:**
-
-- fix: fr writes "cent et unième" and "mille et unième" [\#328](https://github.com/TigreGotico/numtag/pull/328) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.29.0a2](https://github.com/TigreGotico/numtag/tree/0.29.0a2) (2026-11-26)
 

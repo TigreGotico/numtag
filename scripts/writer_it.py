@@ -107,6 +107,14 @@ def ordinal(name, e):
 
 sets = (cardinal("numbering", "uno") + cardinal("cardinal-m", "un") + [("cardinal-f", [R("-x", "meno →→"), R(0, "zero"), R(1, "una"), R(2, "=%numbering=")])]
         + cardinal("count-mila", "uno", three="tre") + ordinal("ordinal-m", "o") + ordinal("ordinal-f", "a"))
+# 11th has two more spellings; each set follows ordinal-m apart from 11
+ELEVENTH = ("decimoprimo", "undecimo")
+sets += [(f"ordinal-m-{word}", [R("-x", "meno →→"), R(0, "=%ordinal-m="), R(11, word), R(12, "=%ordinal-m=")]) for word in ELEVENTH]
+TRECCANI_ORDINALE = ("Treccani, Vocabolario, ordinale (Papers: Languages/Romance/Italian/treccani_vocabolario_ordinale.html): "
+                     "«decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme "
+                     "latineggianti: undecimo, duodecimo, vigesimo».")
+ORDINAL_M = [{"ruleset": "ordinal-m", "reason": "standard"}] + [
+    {"ruleset": f"ordinal-m-{word}", "reason": "variant_spelling"} for word in ELEVENTH]
 SOURCES = {
     "numbering": CLDR + ", %spellout-numbering, with the scale words of this lexicon. " + CRUSCA_108,
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine: \"un\" and \"ventun\" before a noun",
@@ -118,6 +126,7 @@ SOURCES = {
     "ordinal-m": CLDR + ", %spellout-ordinal-masculine (\"2000: ←%spellout-cardinal-masculine←mille→%%ordinal-esimo→\": "
                  "\"duemillesimo\"), with \"centoottesimo\" from the cardinal \"centootto\". " + CRUSCA_108,
     "ordinal-f": CLDR + ", %spellout-ordinal-feminine, with the changes of ordinal-m",
+    **{f"ordinal-m-{word}": TRECCANI_ORDINALE for word in ELEVENTH},
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a tail of " + SOURCES[name.rsplit("-", 1)[0]].split(",")[0],
                    "rules": rules} for name, rules in sets}
@@ -130,8 +139,8 @@ block = {
                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]},
                      "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
-                    "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
+        "ordinal": {"variants": ORDINAL_M,
+                    "gender": {"masculine": ORDINAL_M,
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
                     "minimum": "0", "maximum": maximum},
     },

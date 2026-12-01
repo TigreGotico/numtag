@@ -1,14 +1,14 @@
 # The lexicon format
 
 <!-- agent-hint
-covers: The format of a lexicon JSON file, versions 1 to 13: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
+covers: The format of a lexicon JSON file, versions 1 to 14: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
 source: numtag/lexicon/__init__.py:load, numtag/lexicon/__init__.py:revision, numtag/lexicon.schema.json, tests/test_lexicon_format.py
 generated: no
 verify: for k in $(grep -oP '^ +"\K[a-z_]+(?=": \{"properties")' numtag/lexicon.schema.json); do grep -qF "$k" docs/lexicon-format.md || exit 1; done
 see: adding-a-language.md, design.md
 -->
 
-A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 13 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
+A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 14 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
 
 The engine has no code for a language. A language that needs new behaviour gets a new key or a new role here, and the format version goes up in the same change.
 
@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` or `13`. Required. Only versions 2 to 13 hold `writer`. Only versions 3 to 13 hold the keys that this page marks as version 3, only versions 4 to 13 the keys that it marks as version 4, only versions 5 to 13 the keys that it marks as version 5, only versions 6 to 13 the keys that it marks as version 6, only versions 7 to 13 the keys that it marks as version 7, only versions 8 to 13 the keys that it marks as version 8, only versions 9 to 13 the keys that it marks as version 9, only versions 10 to 13 the keys that it marks as version 10, only versions 11 to 13 the keys that it marks as version 11, only versions 12 and 13 the keys that it marks as version 12, and only version 13 the keys that it marks as version 13. |
+| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13` or `14`. Required. Only versions 2 to 14 hold `writer`. Only versions 3 to 14 hold the keys that this page marks as version 3, only versions 4 to 14 the keys that it marks as version 4, only versions 5 to 14 the keys that it marks as version 5, only versions 6 to 14 the keys that it marks as version 6, only versions 7 to 14 the keys that it marks as version 7, only versions 8 to 14 the keys that it marks as version 8, only versions 9 to 14 the keys that it marks as version 9, only versions 10 to 14 the keys that it marks as version 10, only versions 11 to 14 the keys that it marks as version 11, only versions 12 to 14 the keys that it marks as version 12, only versions 13 and 14 the keys that it marks as version 13, and only version 14 the keys that it marks as version 14. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,9 +30,9 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads versions 1 to 13. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads versions 1 to 14. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
-A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, a file that holds a key of version 9 moves to version 9, a file that holds a key of version 10 moves to version 10, a file that holds a key of version 11 moves to version 11, a file that holds a key of version 12 moves to version 12, and a file that holds a key of version 13 moves to version 13. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8, 9, 10, 11, 12 or 13 in an older file. The error names the key and the place.
+A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, a file that holds a key of version 9 moves to version 9, a file that holds a key of version 10 moves to version 10, a file that holds a key of version 11 moves to version 11, a file that holds a key of version 12 moves to version 12, a file that holds a key of version 13 moves to version 13, and a file whose writer block holds a key of version 14 moves to version 14. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 or 14 in an older file. The error names the key and the place.
 
 Version 3 adds the settings `roman_ordinal_suffix` and `group_mark_forms` and the entry keys `after` and `cased` of the role `ordinal_suffix`. These are all the changes of version 3; a file that holds none of them reads the same under version 2.
 
@@ -55,6 +55,8 @@ Version 11 adds the key `words` to a cue of `unspaced_cued_word`. These are all 
 Version 12 adds the word list `cued_number`. These are all the changes of version 12.
 
 Version 13 adds the key `weak_alone` to a scale entry. It is the only change of version 13.
+
+Version 14 adds the key `variant_words` to the writer `fraction` block. It is the only change of version 14.
 
 ### Base lexicons
 
@@ -385,6 +387,7 @@ The `fraction` object holds these keys, one option in each item:
 - `plural` (optional): a suffix ("s") or a map from a word ending to its plural ending. In it, `{"o": "i", "a": "e"}` reads 2/3 as "due terzi".
 - `by_count` (optional): a list of `{"count": ..., "ruleset": ...}`. With `mixed` set to `false`, a denominator that `named` does not hold reads with the rule set of the first item whose `count`, a regular expression, matches the whole numerator digit string. The rule set gives the case and number of the part: pl "dwie trzecie", "pięć trzecich". No plural ending is added.
 - `ruleset` (optional, `"mixed": false` only): names a rule set that spells each denominator that `named` does not hold, with the `plural` ending after a numerator other than 1: in es, 3/56 reads "tres cincuentaiseisavos". With a `ruleset`, a `single` text that starts with `{denominator}` reads a numerator of 1 after the word of the part: in eu, `"{denominator} bat"` reads 1/3 as "heren bat". With a `ruleset`, a `denominator` text that holds `{numerator}` reads a fraction whose part is more than one word and whose numerator is not 1: in eu, `"{numerator} zati {cardinal}"` reads 13/47 as "hamahiru zati berrogeita zazpi".
+- `variant_words` (optional, version 14): an object from a fraction to a list of more spellings. Each spelling is a `variant_spelling` after the spellings of the fraction, in the order of the list, and a spelling that is already in the result is not added again. A key `n/m` holds the forms of that exact fraction: in es, `"1/2": ["medio"]`. A key `/m` holds the forms of each fraction over `m` with a numerator from 1 to `m` - 1. In these forms, `{num}` is the numerator in the rule set of `numerator`: in nl, `"/4": ["{num} kwart"]` gives "drie kwart" for 3/4. A key `n/m` comes before a key `/m`. A negative fraction gets no variant. Each form reads back to its fraction.
 - `numerator` (optional, `"mixed": false` only): names the rule set of the numerator, in place of the cardinal: in es, `cardinal-m` reads 21/50 as "veintiún cincuentavos".
 - `ordinal` (optional, `"mixed": false` only): `false` reads every denominator that `named` does not hold with the `denominator` text, also when its ordinal is one word: in bn, `"{cardinal} ভাগের {numerator} ভাগ"` reads 6/10 as "দশ ভাগের ছয় ভাগ".
 - `joiner` (optional, `"mixed": false` only): the text between the numerator and the word of the denominator, a space by default: in bn, `"-"` reads 2/3 as "দুই-তৃতীয়াংশ".

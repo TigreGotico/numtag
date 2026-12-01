@@ -23,6 +23,13 @@ class TestSpanish(unittest.TestCase):
         # the counting form "uno" is a numeral there
         self.assertEqual(sure("quedó uno", "es"), [("uno", "1", 1.0)])
 
+    def test_an_ordinal_before_parte_is_the_fraction(self):
+        # issue #522, DPD «fraccionarios» §1: "la tercera parte de los presentes"; "1/3 tercio tercera (parte)"
+        self.assertEqual(read("Votó una tercera parte de la sala.", "es-CO"), [("una tercera parte", "1/3", F)])
+        self.assertEqual(read("dos quintas partes", "es"), [("dos quintas partes", "0.4", F)])
+        # the half is "media", so the second part is an ordinal
+        self.assertEqual(read("Es la segunda parte de la saga.", "es"), [("segunda", "2", O)])
+
     def test_veintiuno_is_one_word_in_its_three_forms(self):
         for text in ("veintiuno", "veintiún", "veintiuna"):
             with self.subTest(text=text):

@@ -17,9 +17,15 @@ DPD_UNO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «uno»: the apoc
            "\"Tengo veintiún años\"")
 DPD_CIENTO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «ciento»: \"se apocopa en la forma cien cuando "
               "antecede al sustantivo\", and in compounds it \"solo se apocopa ante mil\"")
+DPD_FRACTION_VARIANTS = ("RAE/ASALE, Diccionario panhispánico de dudas, «fraccionarios» (Papers/Languages/Iberian/Spanish/rae_dpd_fraccionarios.html), "
+                         "table: \"1/2 mitad o medio medio, fem. media\", \"1/3 tercio tercera (parte)\": the variants \"medio\" and \"una tercera parte\". ")
 DPD_AVO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 "
            "doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\"")
 ONP = "ovos-number-parser 0.31.5a2 numbers_es.py"
+DPD_APOCOPE = ("RAE, Diccionario panhispánico de dudas, «ordinales» §1 table: \"primero (apocopado primer)\", "
+               "\"tercero (apocopado tercer)\", \"apocopado decimoprimer o décimo primer\"; §4: \"esta apócope "
+               "también se produce cuando forman parte de ordinales complejos: el primer ministro, mi tercer gran "
+               "amor; el vigesimoprimer aniversario, el cuadragésimo primer presidente\"")
 
 UNITS = ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis "
          "diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco "
@@ -109,10 +115,13 @@ def avo_rest():
     return "avo-rest", [R(0, "ésimo"), R(1, "=%avo=")]
 
 
-def ordinal(name, gender):
+def ordinal(name, gender, apocope=False):
     g = feminine if gender == "f" else (lambda w: w)
-    rules = [R("-x", "menos →→"), R(0, "cero")] + [R(i, g(w)) for i, w in enumerate(ORD_UNITS) if i]
-    rules += [R(10, g("décimo")), R(11, g("undécimo"), ONP), R(12, g("duodécimo"), ONP),
+    units = list(ORD_UNITS)
+    if apocope:  # the last element before a masculine noun: "vigesimoprimer", "cuadragésimo primer"
+        units[1], units[3] = "primer", "tercer"
+    rules = [R("-x", "menos →→"), R(0, "cero")] + [R(i, g(w)) for i, w in enumerate(units) if i]
+    rules += [R(10, g("décimo")), R(11, "decimoprimer") if apocope else R(11, g("undécimo"), ONP), R(12, g("duodécimo"), ONP),
               R(13, "decimo→→"), R(18, g("decimoctavo"), ONP), R(19, "decimo→→"),
               R(20, g("vigésimo")), R(21, "vigesimo→→", ONP), R(28, g("vigesimoctavo"), ONP), R(29, "vigesimo→→")]
     rules += [R(30 + 10 * i, f"{g(w)}[ →→]") for i, w in enumerate(ORD_TENS)]
@@ -126,7 +135,7 @@ def ordinal(name, gender):
 
 
 sets = [cardinal("numbering", None), cardinal("cardinal-m", "m"), cardinal("cardinal-f", "f"),
-        ordinal("ordinal-m", "m"), ordinal("ordinal-f", "f"), fused(), avo(), avo_rest()]
+        ordinal("ordinal-m", "m"), ordinal("ordinal-m-apocope", "m", apocope=True), ordinal("ordinal-f", "f"), fused(), avo(), avo_rest()]
 SOURCES = {
     "numbering": CLDR + ", %spellout-numbering, with the -illion words of this lexicon",
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine: \"un\" and \"veintiún\" before a noun. " + DPD_UNO,
@@ -134,6 +143,7 @@ SOURCES = {
     "ordinal-m": CLDR + ", %spellout-ordinal-masculine. Changed from it, as " + ONP + " writes it: 11.º and "
                  "12.º are \"undécimo\" and \"duodécimo\", 21.º to 29.º are one word (\"vigesimoprimero\"), and "
                  "18.º and 28.º drop one o (\"decimoctavo\"), and the count before a scale ordinal joins it (\"dosmilésimo\", \"veintidosmilésimo\")",
+    "ordinal-m-apocope": "ordinal-m with the apocopated last element before a masculine noun. " + DPD_APOCOPE,
     "ordinal-f": CLDR + ", %spellout-ordinal-feminine, with the changes of ordinal-m",
     "fused": ONP + ": the count of a fused ordinal and of an -avo word has no written accent and no space, and \"y\" becomes \"i\" (\"noventainueve\")",
     "avo-rest": "the rest of an -avo word after a count of thousands",
@@ -145,8 +155,10 @@ forms = {
                  "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                             "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]},
                  "maximum": maximum},
-    "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
-                "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
+    "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
+                             {"ruleset": "ordinal-m-apocope", "reason": "variant_spelling"}],
+                "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
+                                         {"ruleset": "ordinal-m-apocope", "reason": "variant_spelling"}],
                            "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
                 "minimum": "0", "maximum": maximum},
 }
@@ -163,6 +175,7 @@ block = {
     "scientific": {"times": "por diez elevado a", "source": ONP + ": 10^300 reads \"uno por diez elevado a trescientos\"."},
     "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": "s", "named": NAMED,
                  "denominator": "{cardinal}avos", "ruleset": "avo", "numerator": "cardinal-m",
-                 "source": DPD_AVO + ". " + ONP + " writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."},
+                 "variant_words": {"1/2": ["medio"], "1/3": ["una tercera parte"]},
+                 "source": DPD_FRACTION_VARIANTS + DPD_AVO + ". " + ONP + " writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

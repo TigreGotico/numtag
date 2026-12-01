@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format versions 1 to 13",
+  "title": "numtag lexicon, format versions 1 to 14",
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     },
     "extends": {
       "type": "string"
@@ -242,6 +242,7 @@
             "joiner": {"type": "string"},
             "words": {"type": "object", "propertyNames": {"pattern": "^[1-9][0-9]*/[1-9][0-9]*$"}, "additionalProperties": {"type": "string"}}, "mixed_words": {"type": "object", "propertyNames": {"pattern": "^[1-9][0-9]*/[1-9][0-9]*$"}, "additionalProperties": {"type": "string"}},
             "ruleset": {"type": "string"},
+            "variant_words": {"type": "object", "propertyNames": {"pattern": "^([1-9][0-9]*)?/[1-9][0-9]*$"}, "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}},
             "by_count": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {"count": {"type": "string"}, "ruleset": {"type": "string"}}, "required": ["count", "ruleset"], "additionalProperties": false}},
             "numerator": {"type": "string"},
             "plural": {"oneOf": [{"type": "string"}, {"type": "object", "additionalProperties": {"type": "string"}}]},
@@ -309,7 +310,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -322,7 +323,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9]}}}, "then": {"properties": {"words": {"not": {"required": ["unspaced_cued_word"]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}}, "then": {"properties": {"words": {"properties": {"unspaced_cued_word": {"properties": {"context": {"items": {"not": {"required": ["words"]}}}}}}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}, "then": {"properties": {"words": {"not": {"required": ["cued_number"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}, "then": {"properties": {"entries": {"items": {"not": {"properties": {"role": {"enum": ["hundred_multiplier", "scale_noun", "scale_numeral", "ten_multiplier"]}}, "required": ["role", "weak_alone"]}}}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}, "then": {"properties": {"entries": {"items": {"not": {"properties": {"role": {"enum": ["hundred_multiplier", "scale_noun", "scale_numeral", "ten_multiplier"]}}, "required": ["role", "weak_alone"]}}}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}}
   ],
   "if": {
     "required": [
