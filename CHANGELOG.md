@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.53.20a1](https://github.com/TigreGotico/numtag/tree/0.53.20a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a2...0.53.20a1)
+
+**Merged pull requests:**
+
+- fix\(it\): read and spell decimoprimo and undecimo as ordinal 11 [\#528](https://github.com/TigreGotico/numtag/pull/528) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.19a2](https://github.com/TigreGotico/numtag/tree/0.53.19a2) (2026-12-01)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.18a1...0.53.19a2)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a1...0.53.19a2)
+
+## [0.53.19a1](https://github.com/TigreGotico/numtag/tree/0.53.19a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.18a1...0.53.19a1)
 
 **Merged pull requests:**
 
@@ -685,10 +697,6 @@
 ## [0.32.1a1](https://github.com/TigreGotico/numtag/tree/0.32.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.32.0a1...0.32.1a1)
-
-**Merged pull requests:**
-
-- fix: ca allow-list checks numtag's text; gl -avo of hundreds is SILVER [\#336](https://github.com/TigreGotico/numtag/pull/336) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.32.0a1](https://github.com/TigreGotico/numtag/tree/0.32.0a1) (2026-11-26)
 
