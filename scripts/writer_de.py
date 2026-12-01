@@ -140,6 +140,7 @@ block = {
                  "capitalise": True,
                  "named": {"2": "halb", "100": "hundertstel", "1000": "tausendstel", "1000000": "millionstel"},
                  "denominator": "{cardinal}stel", "ruleset": "fraction", "numerator": "cardinal-m",
-                 "source": FRACTION + "; \"in fünf hundertstel Sekunden\" (6.1). " + SILVER_HALF + "."},
+                 "variant_words": {"/4": ["{num} viertel"], "/10": ["{num} zehntel"], "/100": ["{num} hundertstel"]},
+                 "source": "Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024), § 56 (6.1) (Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2024.pdf): \"vor Maßangaben (→ § 37 E5): ein zehntel Millimeter, ein viertel Kilogramm, in fünf hundertstel Sekunden, nach drei viertel Stunden\": before a measure the fraction is written small, a variant of the capital form. § 56(6) E5, p. 87" + FRACTION.split("§ 56(6) E5, p. 87", 1)[1] + "; \"in fünf hundertstel Sekunden\" (6.1). " + SILVER_HALF + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

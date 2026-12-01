@@ -17,6 +17,8 @@ DPD_UNO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «uno»: the apoc
            "\"Tengo veintiún años\"")
 DPD_CIENTO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «ciento»: \"se apocopa en la forma cien cuando "
               "antecede al sustantivo\", and in compounds it \"solo se apocopa ante mil\"")
+DPD_FRACTION_VARIANTS = ("RAE/ASALE, Diccionario panhispánico de dudas, «fraccionarios» (Papers/Languages/Iberian/Spanish/rae_dpd_fraccionarios.html), "
+                         "table: \"1/2 mitad o medio medio, fem. media\", \"1/3 tercio tercera (parte)\": the variants \"medio\" and \"una tercera parte\". ")
 DPD_AVO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 "
            "doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\"")
 ONP = "ovos-number-parser 0.31.5a2 numbers_es.py"
@@ -163,6 +165,7 @@ block = {
     "scientific": {"times": "por diez elevado a", "source": ONP + ": 10^300 reads \"uno por diez elevado a trescientos\"."},
     "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": "s", "named": NAMED,
                  "denominator": "{cardinal}avos", "ruleset": "avo", "numerator": "cardinal-m",
-                 "source": DPD_AVO + ". " + ONP + " writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."},
+                 "variant_words": {"1/2": ["medio"], "1/3": ["una tercera parte"]},
+                 "source": DPD_FRACTION_VARIANTS + DPD_AVO + ". " + ONP + " writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
