@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.53.19a1](https://github.com/TigreGotico/numtag/tree/0.53.19a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.18a1...0.53.19a1)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark db92babb \(cited rows pt, it, bn, hi, mwr, kab\) [\#536](https://github.com/TigreGotico/numtag/pull/536) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(es\): una tercera parte reads 1/3, apocopated ordinals as variants [\#530](https://github.com/TigreGotico/numtag/pull/530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.17a1...0.53.18a1)
@@ -601,10 +610,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.1a1...0.37.1a2)
 
-**Merged pull requests:**
-
-- test: strict xfails name the AssertionError they expect [\#333](https://github.com/TigreGotico/numtag/pull/333) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.37.1a1](https://github.com/TigreGotico/numtag/tree/0.37.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.0a1...0.37.1a1)
@@ -688,10 +693,6 @@
 ## [0.32.0a1](https://github.com/TigreGotico/numtag/tree/0.32.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.31.0a1...0.32.0a1)
-
-**Merged pull requests:**
-
-- feat: Catalan writer [\#334](https://github.com/TigreGotico/numtag/pull/334) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.31.0a1](https://github.com/TigreGotico/numtag/tree/0.31.0a1) (2026-11-26)
 
