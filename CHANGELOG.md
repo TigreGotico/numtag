@@ -1,8 +1,20 @@
 # Changelog
 
+## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.15a1...0.53.16a1)
+
+**Merged pull requests:**
+
+- fix\(ms\): write the CLDR decimal word perpuluhan [\#515](https://github.com/TigreGotico/numtag/pull/515) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.15a1](https://github.com/TigreGotico/numtag/tree/0.53.15a1) (2026-11-30)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.15a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.14a1...0.53.15a1)
+
+## [0.53.14a1](https://github.com/TigreGotico/numtag/tree/0.53.14a1) (2026-11-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.14a1)
 
 **Merged pull requests:**
 
@@ -684,10 +696,6 @@
 ## [0.29.0a2](https://github.com/TigreGotico/numtag/tree/0.29.0a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.29.0a1...0.29.0a2)
-
-**Merged pull requests:**
-
-- docs: fr-CH huitante cites the OFS main-language figures [\#327](https://github.com/TigreGotico/numtag/pull/327) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.29.0a1](https://github.com/TigreGotico/numtag/tree/0.29.0a1) (2026-11-26)
 
