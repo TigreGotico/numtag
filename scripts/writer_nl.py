@@ -120,6 +120,7 @@ block = {
     "scientific": {"times": "maal tien tot de macht", "source": "Not checked against a grammar."},
     "fraction": {"mixed": False, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"},
                  "named": {"2": "half", **{str(10 ** e): w + "ste" for e, w in SCALES}}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal",
-                 "source": FRACTION + ". " + SILVER_HALF + "."},
+                 "variant_words": {"/4": ["{num} kwart"]},
+                 "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". " + FRACTION + ". " + SILVER_HALF + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

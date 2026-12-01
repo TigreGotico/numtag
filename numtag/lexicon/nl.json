@@ -1,5 +1,5 @@
 {
-  "format_version": 2,
+  "format_version": 14,
  "settings": {
   "scale": {
    "value": "long",
@@ -1136,6 +1136,6 @@
     "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← komma →→\"."},
     "scientific": {"times": "maal tien tot de macht", "source": "Not checked against a grammar."},
-    "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". SILVER: 1/2 reads \"een half\" and n/2 \"halve\"; no saved rule."}
+    "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "variant_words": {"/4": ["{num} kwart"]}, "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". SILVER: 1/2 reads \"een half\" and n/2 \"halve\"; no saved rule."}
   }
 }

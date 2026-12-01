@@ -244,6 +244,46 @@ class TestDecimalFractionWords(unittest.TestCase):
 
     def test_explicit_decimals_keep_digits(self):
         self.assertEqual([s.text for s in spell("2.25", "ne", decimals="digits")], ["दुई दशमलव दुई पाँच"])
+
+
+class TestFractionVariantWords(unittest.TestCase):
+    """The ``variant_words`` of the fraction block follow the canonical form (#522, #523, #526)."""
+
+    CASES = [
+        # Priberam, meio: «metade de um todo»
+        ("pt-PT", "1/2", ["um meio", "meio"]),
+        ("pt-BR", "1/2", ["um meio", "meio"]),
+        # DPD «fraccionarios»: «1/2 mitad o medio medio», «1/3 tercio tercera (parte)»
+        ("es-CO", "1/2", ["un medio", "medio"]),
+        ("es-CO", "1/3", ["un tercio", "una tercera parte"]),
+        # Amtliches Regelwerk § 56 (6.1): «nach drei viertel Stunden», «ein zehntel Millimeter»,
+        # «in fünf hundertstel Sekunden»
+        ("de", "3/4", ["drei Viertel", "drei viertel"]),
+        ("de", "1/10", ["ein Zehntel", "ein zehntel"]),
+        ("de", "5/100", ["fünf Hundertstel", "fünf hundertstel"]),
+        # e-ANS § 7.3: «een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))»
+        ("nl", "1/4", ["een vierde", "een kwart"]),
+        ("nl", "2/4", ["twee vierde", "twee kwart"]),
+        ("nl", "3/4", ["drie vierde", "drie kwart"]),
+    ]
+
+    def test_variants_follow_the_canonical(self):
+        for lang, value, expected in self.CASES:
+            with self.subTest(lang=lang, value=value):
+                spellings = spell(value, lang)
+                self.assertEqual([s.text for s in spellings], expected)
+                self.assertEqual([s.reason for s in spellings[1:]], [SpellingReason.VARIANT_SPELLING])
+
+    def test_every_variant_reads_back(self):
+        for lang, value, expected in self.CASES:
+            with self.subTest(lang=lang, value=value):
+                mentions = tag_numbers(expected[-1], lang)
+                self.assertEqual([m.text for m in mentions], [expected[-1]])
+                self.assertEqual(Fraction(mentions[0].value), Fraction(value))
+
+    def test_a_pattern_skips_an_improper_or_negative_fraction(self):
+        self.assertEqual([s.text for s in spell("5/4", "nl")], ["vijf vierde"])
+        self.assertEqual([s.text for s in spell("-3/4", "nl")], ["min drie vierde"])
         self.assertEqual([s.text for s in spell("2.25", "ne", places=2)], ["दुई दशमलव दुई पाँच"])
 
 
@@ -650,13 +690,6 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual([s.text for s in spell("2", "es", form=SpokenForm.ORDINAL)], ["segundo"])
         self.assertEqual([s.text for s in spell("3", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["tercera"])
         self.assertEqual([s.text for s in spell("41", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["cuadragésima primera"])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/522")
-    def test_the_fraction_variants_medio_and_tercera_parte(self):
-        # DPD «fraccionarios» table: "1/2 mitad o medio", "1/3 tercio tercera (parte)"
-        self.assertEqual([s.text for s in spell("1/2", "es")], ["un medio", "medio"])
-        self.assertEqual([s.text for s in spell("1/3", "es")], ["un tercio", "una tercera parte"])
-
 
 class TestItalian(unittest.TestCase):
     """Values from Accademia della Crusca (consulenza 1077), Treccani «numerali»
@@ -1874,10 +1907,3 @@ class CitedVariants(unittest.TestCase):
         self.assertEqual(self._spelled("1099", "nl"), [("duizend negenennegentig", "standard")])
         for text, value in (("negentienhonderdveertien", "1914"), ("negentienhonderddrieënnegentig", "1993")):
             self.assertEqual([m.value for m in tag_numbers(text, "nl")], [value], text)
-
-
-@pytest.mark.xfail(strict=True, reason="issue #523: the fraction spec has no variant words")
-@pytest.mark.parametrize("lang, text", [("de", "drei viertel"), ("nl", "drie kwart")])
-def test_three_quarters_variant(lang, text):
-    # Amtliches Regelwerk 2024 § 56 (6.1) "nach drei viertel Stunden"; e-ANS § 7.3 "drie kwart (3/4)"
-    assert text in [s.text for s in spell("3/4", lang)]
