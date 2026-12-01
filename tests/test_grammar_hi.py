@@ -331,6 +331,32 @@ class TestOrdinalSpellings(unittest.TestCase):
         self.assertEqual(hi("सिफ़र"), [("सिफ़र", "0", C)])
 
 
+class TestSanskritOrdinals(unittest.TestCase):
+    """Guru §180 (ई): Hindi also uses the Sanskrit ordinals; the value is
+    the native ordinal that Guru gives in brackets."""
+
+    def test_each_sanskrit_ordinal_in_a_sentence(self):
+        # प्रथम (पहला) 1, द्वितीय (दूसरा) 2, तृतीय (तीसरा) 3, चतुर्थ (चौथा) 4,
+        # पंचम (पाँचवाँ) 5, षष्ठ (छठा) 6, दशम (दसवाँ) 10
+        self.assertEqual(hi("वह परीक्षा में प्रथम आया।"), [("प्रथम", "1", O)])
+        self.assertEqual(hi("उसे द्वितीय स्थान मिला।"), [("द्वितीय", "2", O)])
+        self.assertEqual(hi("यह तृतीय अध्याय है।"), [("तृतीय", "3", O)])
+        self.assertEqual(hi("चतुर्थ श्रेणी के कर्मचारी आए।"), [("चतुर्थ", "4", O)])
+        self.assertEqual(hi("पंचम वेद का नाम सुनो।"), [("पंचम", "5", O)])
+        self.assertEqual(hi("षष्ठ खंड पढ़ो।"), [("षष्ठ", "6", O)])
+        self.assertEqual(hi("दशम ग्रंथ प्रसिद्ध है।"), [("दशम", "10", O)])
+
+    def test_words_that_contain_an_ordinal_are_not_numbers(self):
+        # द्वितीयक "secondary", अद्वितीय "unique", दशमलव "decimal point"
+        self.assertEqual(hi("यह द्वितीयक स्रोत है।"), [])
+        self.assertEqual(hi("उसका काम अद्वितीय है।"), [])
+        self.assertEqual(hi("दशमलव के बाद दो अंक लिखो।"), [("दो", "2", C)])
+
+    def test_tritiyansh_is_unchanged(self):
+        # तृतीयांश "one third" is one word; the reader gives no number for it
+        self.assertEqual(hi("तृतीयांश"), [])
+
+
 class TestDoAsAVerb(unittest.TestCase):
     """Guru p. 364: देना joins a stem ("कर देना"); its imperative is दो."""
 
