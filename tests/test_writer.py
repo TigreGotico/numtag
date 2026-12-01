@@ -330,9 +330,10 @@ class TestMarwari(unittest.TestCase):
 
     @pytest.mark.xfail(strict=True, reason="#531: पूण before सौ and पूंणौ need writer data that the lexicon does not have")
     def test_the_three_quarter_variants_of_bahal(self):
-        """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾", "पूण सौ 75"."""
+        """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾", "पूण सौ 75", "साढौ तीन~साढा तीन 3½"."""
         self.assertIn("पूंणौ", [s.text for s in spell("3/4", "mwr")])
         self.assertIn("पूण सौ", [s.text for s in spell("75", "mwr")])
+        self.assertIn("साढौ तीन", [s.text for s in spell("7/2", "mwr")])
 
     def test_a_fraction_reads_over_and_a_lone_hundred_after_it(self):
         self.assertEqual([self.say(v) for v in ("1/5", "3/8", "24/100", "101/200")],
