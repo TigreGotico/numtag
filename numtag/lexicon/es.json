@@ -1,5 +1,5 @@
 {
-  "format_version": 6,
+  "format_version": 14,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -149,6 +149,13 @@
     "avos"
    ],
    "source": "DPD \"fraccionarios\" §2: \"El resto se forma hoy añadiendo el sufijo -ava al numeral cardinal escrito en una sola palabra: treceava, catorceava\"; §1 table \"1/13 treceavo\", \"1/14 catorceavo\"; \"avos\" is the plural of the suffix used as a word, as ovos-number-parser numbers_es.py DENOMINATOR_PARTICLE reads it."
+  },
+  "part_noun": {
+   "value": [
+    "parte",
+    "partes"
+   ],
+   "source": "RAE/ASALE, Diccionario panhispánico de dudas, «fraccionarios» (Papers/Languages/Iberian/Spanish/rae_dpd_fraccionarios.html): \"Los numerales fraccionarios pueden ser adjetivos ( la tercera parte de los presentes ) o sustantivos ( un tercio de los presentes )\"; table: \"1/3 tercio tercera (parte)\". The ordinal before \"parte\" names the part, so \"una tercera parte\" is 1/3."
   },
   "class_noun": {
    "value": [
@@ -3816,6 +3823,6 @@
     "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999999999999999999999999999999999999999999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999999999999999999999999999999999999999999999999999999999999"}},
     "decimal": {"word": "coma", "places": 3, "source": "CLDR RBNF es (common/rbnf/es.xml as shipped in unicode-rbnf 2.5.1), %spellout-numbering x,x: \"←← coma →→\". ovos-number-parser 0.31.5a2 numbers_es.py reads each decimal digit (\"dos coma dos cinco\")."},
     "scientific": {"times": "por diez elevado a", "source": "ovos-number-parser 0.31.5a2 numbers_es.py: 10^300 reads \"uno por diez elevado a trescientos\"."},
-    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": "s", "named": {"2": "medio", "3": "tercio", "4": "cuarto", "5": "quinto", "6": "sexto", "7": "séptimo", "8": "octavo", "9": "noveno", "10": "décimo", "100": "centésimo", "1000": "milésimo", "10000": "diezmilésimo", "100000": "cienmilésimo", "1000000": "millonésimo"}, "denominator": "{cardinal}avos", "ruleset": "avo", "numerator": "cardinal-m", "source": "RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\". ovos-number-parser 0.31.5a2 numbers_es.py writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."}
+    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": "s", "named": {"2": "medio", "3": "tercio", "4": "cuarto", "5": "quinto", "6": "sexto", "7": "séptimo", "8": "octavo", "9": "noveno", "10": "décimo", "100": "centésimo", "1000": "milésimo", "10000": "diezmilésimo", "100000": "cienmilésimo", "1000000": "millonésimo"}, "denominator": "{cardinal}avos", "ruleset": "avo", "numerator": "cardinal-m", "variant_words": {"1/2": ["medio"], "1/3": ["una tercera parte"]}, "source": "RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios» (Papers/Languages/Iberian/Spanish/rae_dpd_fraccionarios.html), table: \"1/2 mitad o medio medio, fem. media\", \"1/3 tercio tercera (parte)\": the variants \"medio\" and \"una tercera parte\". \"1/11 onceavo … 1/200 doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\". ovos-number-parser 0.31.5a2 numbers_es.py writes \"un medio\", \"dos tercios\" and \"tres milésimos\"."}
   }
 }

@@ -334,6 +334,11 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for text in _fraction_words(writer, ruleset, value):
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
+    if form is SpokenForm.CARDINAL and "/" in value:
+        ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
+        for text in _fraction_variants(writer, ruleset, value):
+            if all(text != seen.text for seen in spellings):
+                spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
     if form is SpokenForm.CARDINAL:
         for spelling in list(spellings):
             short = _abbreviated(writer.name, value, spelling.text)
@@ -512,6 +517,21 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
     power = writer.render(ruleset, str(abs(exponent)))
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""
     return f"{sign}{mantissa} {spec['times']} {sign_power}{power}"
+
+
+def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:
+    """The ``variant_words`` of a positive fraction: the forms of the exact value ("1/2"), then the
+    forms of its denominator ("/4") with ``{num}`` the spelled numerator, for a numerator below it."""
+    variants = (writer.block.get("fraction") or {}).get("variant_words", {})
+    top, _, bottom = value.partition("/")
+    if not (_is_digits(top) and _is_digits(bottom)):
+        return []
+    top, bottom = digits.normalise(top), digits.normalise(bottom)
+    forms = list(variants.get(f"{top}/{bottom}", []))
+    if top != "0" and digits.compare(top, bottom) < 0:
+        count = writer.render(writer.block["fraction"].get("numerator", ruleset), top) if variants else ""
+        forms += [form.replace("{num}", count) for form in variants.get(f"/{bottom}", [])]
+    return forms
 
 
 def _fraction(writer: Writer, ruleset: str, value: str) -> str:
