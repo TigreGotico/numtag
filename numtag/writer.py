@@ -381,6 +381,23 @@ def _place_words(name: str) -> tuple[tuple[int, str], ...]:
     return tuple(places)
 
 
+@cache
+def _named_decimals(name: str) -> frozenset[str]:
+    """The decimals of the parts that the fraction block names: hi "25", "5", "75"."""
+    spec = _writer(name).block["fraction"]
+    found = set()
+    for key in (*spec.get("words", {}), *spec["mixed_words"]):
+        top, bottom = key.split("/")
+        rest = digits.divide_whole(top, bottom)[1]
+        for places in (1, 2):
+            whole, left = digits.divide_whole(digits.shift(rest, places), bottom)
+            if left == "0":
+                found.add(whole.zfill(places).rstrip("0"))
+                break
+    found.discard("")
+    return frozenset(found)
+
+
 def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
     """A whole number as a fraction word of one or more that counts a place word:
     hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000 (Guru 1927 §176)."""
@@ -390,9 +407,10 @@ def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
     value = digits.normalise(value)
     found = []
     for exponent, place in _place_words(writer.name):
-        padded = value.zfill(exponent + 1)
-        whole, rest = padded[:-exponent], padded[-exponent:].rstrip("0")
-        if not rest or whole == "0":  # below one, the word is a part of a whole: no source puts पाव before a scale
+        if exponent >= len(value):  # below one, the word is a part of a whole: no source puts पाव before a scale
+            break
+        whole, rest = value[:-exponent], value[-exponent:].rstrip("0")
+        if rest not in _named_decimals(writer.name):
             continue
         found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
     return found
