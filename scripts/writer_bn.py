@@ -34,13 +34,23 @@ TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi
 FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
                  "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
                  "“চারশত'র কথ্য\"")
+SAMSAD = "Samsad Bengali-English Dictionary (DSAL)"
 BA = "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR)"
 FRACTION = (BA + ", entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 "
             "(Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other "
             "fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". " + BA + ", entry পাদৌন: "
             "\"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. "
             "অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". SILVER: তৃতীয়াংশ, which no saved source prints, is তৃতীয় and অংশ as "
-            "চতুর্থাংশ is চতুর্থ and অংশ")
+            "চতুর্থাংশ is চতুর্থ and অংশ. " + SAMSAD + ", p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), "
+            "entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter.\"; p. 1002 "
+            "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_sare.html), entry সাড়ে: \"including also a half. সাড়ে দশ ten "
+            "and a half.\"; p. 668 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_paune.html), entry পৌনে: \"three "
+            "quarters of, three-fourths ( পৌনে এক দিন ); a quarter to ( পৌনে বারোটা ).\"; p. 515 "
+            "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_der.html), entry দেড়: \"one and a half (of)\"; p. 106 "
+            "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_arai.html), entry আড়াই: \"two and a half times.\" "
+            "Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 "
+            "(Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\", "
+            "\"two and a half arai\".")
 MINUS = CLDR + ", %spellout-cardinal: \"-x: ঋণ >>;\""
 DECIMAL = (CLDR + ", %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one "
            "cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark.")
@@ -108,7 +118,8 @@ block = {
     },
     "decimal": {"word": "দশমিক", "places": 3, "source": DECIMAL},
     "fraction": {"mixed": False, "limit": 2, "ordinal": False, "joiner": "-", "plural": "", "single": "",
-                 "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা"},
+                 "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা", "5/4": "সওয়া", "3/2": "দেড়", "5/2": "আড়াই"},
+                 "mixed_words": {"1/4": "সওয়া {whole}", "1/2": "সাড়ে {whole}", "3/4": "পৌনে {next}"},
                  "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": FRACTION},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
