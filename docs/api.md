@@ -400,7 +400,7 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 >>> [s.text for s in spell("21", "id")]
 ['dua puluh satu']
 >>> spell("2.25", "ms")[0].text, spell("-1500", "id")[0].text
-('dua koma dua lima', 'minus seribu lima ratus')
+('dua perpuluhan dua lima', 'minus seribu lima ratus')
 >>> spell("2", "id", form=SpokenForm.ORDINAL)[0].text, spell("1", "id", form=SpokenForm.ORDINAL)[0].text
 ('kedua', 'pertama')
 >>> spell("21", "id", form=SpokenForm.DIGITS)[0].text
@@ -408,7 +408,7 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 >>> spell("2/3", "id")[0].text, spell("-1/4", "id")[0].text
 ('dua pertiga', 'minus seperempat')
 >>> spell("1500000000", "ms", scientific=True)[0].text
-'satu koma lima kali sepuluh pangkat sembilan'
+'satu perpuluhan lima kali sepuluh pangkat sembilan'
 ```
 
 A fraction reads its numerator and its denominator in the nominative. For another case, spell the two numbers: the cardinal in the case, and the ordinal with `gender="plural"` in the same case.

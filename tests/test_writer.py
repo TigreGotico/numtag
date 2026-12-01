@@ -447,10 +447,14 @@ class TestRoundTrip(unittest.TestCase):
     def test_the_reader_reads_every_decimal_back_in_id(self):
         self.assertEqual(self.decimal_failures("id"), [])
 
-    @unittest.expectedFailure
     def test_the_reader_reads_every_decimal_back_in_ms(self):
-        """The writer says "koma", which the Malay lexicon does not read as a decimal mark: it says "perpuluhan"."""
         self.assertEqual(self.decimal_failures("ms"), [])
+
+    def test_ms_writes_the_cldr_decimal_word(self):
+        """CLDR 48 RBNF ms x.x: "<< perpuluhan >>"."""
+        self.assertEqual(spell("2.5", "ms")[0].text, "dua perpuluhan lima")
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("dua perpuluhan lima", "ms")],
+                         [("dua perpuluhan lima", "2.5")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="a denominator over 20 is written as a cardinal and an ordinal that the reader "
                        "splits https://github.com/TigreGotico/numtag/issues/295")

@@ -653,6 +653,12 @@ def category_fr(row, got):
     return None
 def category_digits(row, got):
     return "digits_number" if row.get("kw", {}).get("digits") == "number" else None
+SRC["ms_decimal"] = ("CLDR RBNF ms (rbnf/ms.xml as shipped in unicode-rbnf 2.4.0): \"x.x: ←← perpuluhan →→;\"; "
+                     "ovos-number-parser writes the Indonesian decimal word \"koma\".")
+def category_ms(row, got):
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row.get("kw", {}).get("digits") == "number": return "digits_number"
+    return "ms_decimal" if " koma " in out and out.replace(" koma ", " perpuluhan ") == mine else None
 SV_CLDR = "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1)"
 SRC.update({
  "sv_space": "ovos-number-parser numbers_sv.py leaves a space at the end of the text (\"en miljard \"); numtag writes the same words with no trailing space.",
@@ -734,7 +740,7 @@ def category(row, got):
         if "ésim" in mine.split()[-1]: return "ordinal_denominator"
     return None
 # fr-* finds category_fr by name; pt-* has no category_pt and takes category.
-categorize = {"id": category_digits, "ms": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
+categorize = {"id": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()
