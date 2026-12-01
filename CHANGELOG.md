@@ -1,12 +1,19 @@
 # Changelog
 
+## [0.53.17a1](https://github.com/TigreGotico/numtag/tree/0.53.17a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a2...0.53.17a1)
+
+**Merged pull requests:**
+
+- fix\(hi\): read the Sanskrit ordinals from Guru §180 [\#527](https://github.com/TigreGotico/numtag/pull/527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.16a2](https://github.com/TigreGotico/numtag/tree/0.53.16a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a1...0.53.16a2)
 
 **Merged pull requests:**
 
-- fix\(hi\): read the Sanskrit ordinals from Guru §180 [\#527](https://github.com/TigreGotico/numtag/pull/527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: pin numtag-benchmark 6bfc658 \(cited variant rows\) [\#521](https://github.com/TigreGotico/numtag/pull/521) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
