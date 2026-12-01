@@ -286,6 +286,23 @@ class TestHindi(unittest.TestCase):
                         failures.append((top, bottom, spelling.text, found))
         self.assertEqual(failures[:5], [])
 
+    def test_a_fraction_word_counts_a_scale_word(self):
+        """Guru 1927 §176 p. 128: "सवा सौ" = 125; ढाई सौ = 250; "साढ़े तीन हजार" = 3500; "पौने पाँच लाख" = 475000."""
+        for value, text in (("125", "सवा सौ"), ("250", "ढाई सौ"), ("3500", "साढ़े तीन हजार"), ("475000", "पौने पाँच लाख")):
+            every = [s.text for s in spell(value, "hi")]
+            self.assertIn(text, every[1:])
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "hi")], [(text, value)])
+
+    def test_pav_is_a_variant_of_a_quarter(self):
+        # Guru 1927 §175 p. 127: "पाव = ¼"
+        self.assertEqual([s.text for s in spell("1/4", "hi")], ["एक चौथाई", "पाव"])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("पाव किलो", "hi")], [("पाव", "0.25")])
+
+    def test_a_quarter_word_is_no_count_of_a_scale_word(self):
+        # no saved source prints "पाव हजार" or "पौन सौ"; पाव is also the foot
+        self.assertEqual([s.text for s in spell("250", "hi")], ["दो सौ पचास", "ढाई सौ", "अढ़ाई सौ"])
+        self.assertEqual([s.text for s in spell("75", "hi")], ["पचहत्तर"])
+
     def test_the_maximum_is_the_cldr_maximum(self):
         # CLDR RBNF hi spells words below 10^18; "एक लाख खरब" is 10^5 x 10^11
         self.assertEqual(self.say("1" + "0" * 16), "एक लाख खरब")
@@ -303,6 +320,13 @@ class TestMarwari(unittest.TestCase):
         self.assertEqual([self.say(v) for v in values],
                          ["पाव", "आधौ", "पूणौ", "सवा", "डोढ", "ढाई", "सूटौ", "ढचौ", "पूणौ दो", "सवा दो", "पूणौ तीन",
                           "साढौ पाच"])
+
+    def test_the_variant_fraction_words_of_bahal(self):
+        """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾", "पूण सौ 75", "सवा सौ 125", "डोढ सौ 150"."""
+        self.assertIn("पूंणौ", [s.text for s in spell("3/4", "mwr")][1:])
+        for value, text in (("75", "पूण सौ"), ("125", "सवा सौ"), ("150", "डोढ सौ")):
+            self.assertIn(text, [s.text for s in spell(value, "mwr")][1:])
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "mwr")], [(text, value)])
 
     def test_a_fraction_reads_over_and_a_lone_hundred_after_it(self):
         self.assertEqual([self.say(v) for v in ("1/5", "3/8", "24/100", "101/200")],

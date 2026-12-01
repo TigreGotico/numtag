@@ -2015,6 +2015,12 @@
    "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.2, book p. 60: \"पाव ¼, आधौ, साढौ~साढा ½, पूंण~पूंणौ, पूणौ ¾, सवा 1¼, डोढ, डोढौ, ड्यैढ 1½, ढाई~अढाई 2½, सूटौ 3½, ढचौ 4½\""
   },
   {
+   "word": "डोडौ",
+   "role": "rational",
+   "value": "3/2",
+   "source": "Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), §5.2.2, book p. 60, typed excerpt (Papers/Languages/Indo-Aryan/Marwari/mwr_numerals_ordinals_fractions_excerpt.md): \"1½ डोड, डोडौ\"; the page scan (Papers/Languages/Indo-Aryan/Marwari/bahal_1964_p60_zoom_fractions_poonau.png) prints ड, not ढ, in this list"
+  },
+  {
    "word": "ड्यैढ",
    "role": "rational",
    "value": "3/2",
