@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.17a1...0.53.18a1)
+
+**Merged pull requests:**
+
+- fix: spell fr «second» and nl hundreds years as cited variants [\#533](https://github.com/TigreGotico/numtag/pull/533) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.53.17a1](https://github.com/TigreGotico/numtag/tree/0.53.17a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a2...0.53.17a1)
@@ -688,10 +696,6 @@
 ## [0.31.0a1](https://github.com/TigreGotico/numtag/tree/0.31.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.30.0a1...0.31.0a1)
-
-**Merged pull requests:**
-
-- feat: Galician writer [\#332](https://github.com/TigreGotico/numtag/pull/332) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.30.0a1](https://github.com/TigreGotico/numtag/tree/0.30.0a1) (2026-11-26)
 
