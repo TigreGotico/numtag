@@ -626,7 +626,12 @@ class TestSpanish(unittest.TestCase):
         # issue #522, DPD «ordinales» §1: "primero (apocopado primer)", "tercero (apocopado tercer)",
         # "apocopado decimoprimer", "vigesimoprimero [...] (apocopado vigesimoprimer"
         for value, full, short in (("1", "primero", "primer"), ("3", "tercero", "tercer"),
-                                   ("11", "undécimo", "decimoprimer"), ("21", "vigesimoprimero", "vigesimoprimer")):
+                                   ("11", "undécimo", "decimoprimer"), ("21", "vigesimoprimero", "vigesimoprimer"),
+                                   # §4: "también se produce cuando forman parte de ordinales complejos"
+                                   ("13", "decimotercero", "decimotercer"), ("23", "vigesimotercero", "vigesimotercer"),
+                                   ("31", "trigésimo primero", "trigésimo primer"),
+                                   ("41", "cuadragésimo primero", "cuadragésimo primer"),
+                                   ("101", "centésimo primero", "centésimo primer")):
             for gender in (None, "masculine"):
                 with self.subTest(value=value, gender=gender):
                     self.assertEqual([(s.text, s.reason.value) for s in spell(value, "es", form=SpokenForm.ORDINAL, gender=gender)],
@@ -634,6 +639,7 @@ class TestSpanish(unittest.TestCase):
         # no apocope for the other numbers or for the feminine
         self.assertEqual([s.text for s in spell("2", "es", form=SpokenForm.ORDINAL)], ["segundo"])
         self.assertEqual([s.text for s in spell("3", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["tercera"])
+        self.assertEqual([s.text for s in spell("41", "es", form=SpokenForm.ORDINAL, gender="feminine")], ["cuadragésima primera"])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/522")
     def test_the_fraction_variants_medio_and_tercera_parte(self):
