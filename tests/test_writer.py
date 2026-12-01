@@ -1865,6 +1865,21 @@ class CitedVariants(unittest.TestCase):
         self.assertEqual(self._spelled("22", "fr", SpokenForm.ORDINAL), [("vingt-deuxième", "standard")])
         self.assertEqual(self._spelled("102", "fr", SpokenForm.ORDINAL), [("cent deuxième", "standard")])
 
+    def test_hindi_sanskrit_ordinals_are_variants_of_seven_values(self):
+        # Guru 1927 §180 (ई): प्रथम (पहला), द्वितीय (दूसरा), तृतीय (तीसरा), चतुर्थ (चौथा), पंचम (पाँचवाँ), षष्ठ (छठा), दशम (दसवाँ)
+        for value, native, sanskrit in (("1", "पहला", "प्रथम"), ("2", "दूसरा", "द्वितीय"), ("3", "तीसरा", "तृतीय"),
+                                        ("4", "चौथा", "चतुर्थ"), ("5", "पाँचवाँ", "पंचम"), ("6", "छठा", "षष्ठ"),
+                                        ("10", "दसवाँ", "दशम")):
+            expected = [(native, "standard"), (sanskrit, "variant_spelling")]
+            self.assertEqual(self._spelled(value, "hi", SpokenForm.ORDINAL), expected)
+            self.assertEqual(self._spelled(value, "hi", SpokenForm.ORDINAL, "masculine"), expected)
+            self.assertEqual([m.value for m in tag_numbers(sanskrit, "hi")], [value], sanskrit)
+        self.assertEqual(self._spelled("2", "hi", SpokenForm.ORDINAL, "feminine"), [("दूसरी", "standard")])
+        self.assertEqual(self._spelled("7", "hi", SpokenForm.ORDINAL), [("सातवाँ", "standard")])
+        self.assertEqual(self._spelled("12", "hi", SpokenForm.ORDINAL), [("बारहवाँ", "standard")])
+        self.assertEqual(self._spelled("22", "hi", SpokenForm.ORDINAL), [("बाईसवाँ", "standard")])
+        self.assertEqual(self._spelled("102", "hi", SpokenForm.ORDINAL), [("एक सौ दोवाँ", "standard")])
+
     def test_dutch_years_read_as_hundreds(self):
         # Taaladvies: 1914 "negentienhonderdveertien", 1993 "negentienhonderddrieënnegentig"
         self.assertEqual(self._spelled("1914", "nl"), [("duizend negenhonderdveertien", "standard"),
