@@ -3639,6 +3639,7 @@
         {"value": "2000000000000000000000000000000000000000000000000000000000000000000000000", "text": "←%fused←duodecillonésimo[ →→];"}
       ]},
       "ordinal-m-apocope": {"source": "RAE, Diccionario panhispánico de dudas, «ordinales» §1 table: \"primero (apocopado primer)\", \"tercero (apocopado tercer)\", \"apocopado decimoprimer o décimo primer\", \"vigesimoprimero o vigésimo primero (apocopado vigesimoprimer o vigésimo primer)\". The apocopated form stands before a masculine noun; every other number reads as ordinal-m", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "=%ordinal-m=;"},
         {"value": "1", "text": "primer;"},
         {"value": "2", "text": "=%ordinal-m=;"},
