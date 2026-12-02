@@ -28,7 +28,7 @@ FRACTION = (B + ", §5.2.2, book p. 60 (Papers/Languages/Indo-Aryan/Marwari/baha
             "\"सूटौ 3½\", \"ढचौ 4½\"; \"पूणौ, सवा तथा साढौ के योग से अन्य प्रभागक संख्यावाचक भी निर्मित होते हैं\": "
             "\"पूणौ दो 1¾\", \"सवा दो 2¼\", \"साढौ तीन~साढा तीन 3½\". SILVER: \"एक तिहाई\" and \"दो तिहाई\", as the "
             "part word चौथाई of the lexicon; a fraction reads the numerator, \"बटा\" and the denominator, each a cardinal, "
-            "and a lone सौ (Bahal's \"100. सौ\") after बटा (\"चौबीस बटा सौ\"); no saved source. variant_words: \"पूंण~पूंणौ, पूणौ ¾\". "
+            "and a lone सौ (Bahal's \"100. सौ\") after बटा (\"चौबीस बटा सौ\"); no saved source. variant_words: \"पूंण~पूंणौ, पूणौ ¾\", \"साढौ तीन~साढा तीन 3½\"; \"डोडौ\" 1½ as the print spells it (\"डोड, डोडौ\"). "
             "scale_words: \"सवा सौ 125\", \"डोढ सौ 150\", \"पूणौ दो सौ\", \"साढौ तीन सौ\" (book p. 60). SILVER, so not "
             "listed: the other fraction words before a place word, and any fraction word before हजार, लाख or किरोड़; Bahal's \"पूण सौ 75\" uses पूण, which is not the writer's word for ¾")
 
@@ -176,7 +176,7 @@ block = {
                            "5/4": "सवा", "3/2": "डोढ", "5/2": "ढाई", "7/2": "सूटौ", "9/2": "ढचौ"},
                  "mixed_words": {"1/4": "सवा {whole}", "1/2": "साढौ {whole}", "3/4": "पूणौ {next}"},
                  "denominator": "बटा {cardinal}", "ruleset": "over", "numerator": "cardinal",
-                 "variant_words": {"3/4": ["पूंणौ", "पूंण"]},
+                 "variant_words": {"3/4": ["पूंणौ", "पूंण"], "3/2": ["डोडौ"], "7/2": ["साढौ तीन", "साढा तीन"]},
                  "scale_words": {"words": ["5/4", "3/2"], "mixed_words": ["1/2", "3/4"], "places": [2]}, "source": FRACTION},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
