@@ -126,7 +126,7 @@ def test_each_group_reaches_its_floor():
                                   os.environ.get("NUMTAG_BENCH_LOWER", "").split(";"))
         print("\ngroup | floor old | floor new | rows old | rows new")
         for group in scores:
-            if (old_floors.get(group), old_rows.get(group)) != (floors[group], counts[group]):
+            if group in refused or (old_floors.get(group), old_rows.get(group)) != (floors[group], counts[group]):
                 note = "  REFUSED" if group in refused else "  re-based" if floors[group] < old_floors[group] else ""
                 print(f"{group} | {old_floors.get(group)} | {floors[group]} | {old_rows.get(group)} | {counts[group]}{note}")
         assert not refused, "floor would go down with the same rows: " + "; ".join(
