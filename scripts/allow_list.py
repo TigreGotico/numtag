@@ -433,7 +433,7 @@ SRC.update({
  "cs_ordinal": CS_IJP + ": \"čtyřstý sedmdesátý osmý, tisící devítistý padesátý šestý\": each word of the ordinal is a separate word; ovos-number-parser joins a count and a scale word into one word (\"dvousetdvacetijednamiliontý\"). SILVER: above the thousands, the scale words stay cardinals before a rest (\"jeden milion první\").",
  "cs_fraction": "Internetová jazyková příručka (ÚJČ AV ČR), «Členění čísel»: \"tisíc celých pět setin\", \"nula celá jedna (desetina)\": a fraction is a feminine count and the part in \"-ina\", \"-iny\", \"-in\"; ovos-number-parser drops \"jedna\" (\"šestnáctina\"), writes a masculine ordinal (\"dva dvacátý první\") or the part of another value (\"jedna setina\" for 1/500).",
  "cs_minus": CLDR_CS + ", %spellout-cardinal-masculine: \"-x: minus →→;\"; ovos-number-parser writes \"mínus\".",
- "cs_decimal": CLDR_CS + ", %spellout-cardinal-masculine: \"x.x: ←← čárka →→;\"; " + CS_IJP + ": \"desetinné čárky\"; ovos-number-parser writes \"tečka\".",
+ "cs_decimal": CS_IJP + ": \"2,3 – dvě celé tři (desetiny)\", \"5,1 – pět celých jedna (desetina)\", \"1000,05 – tisíc celých pět setin\": a decimal reads as a feminine whole part, \"celá\", \"celé\" or \"celých\", and the decimals as one feminine count with its part word; ovos-number-parser writes \"tečka\" and one word for each digit.",
  "cs_zero": "CLDR RBNF cs has no ordinal; the ordinal \"nultý\" of the reader entries of numtag/lexicon/cs.json; ovos-number-parser writes nothing for the ordinal 0.",
  "cs_compound_one": CS_IJP + ": \"dvacet jedna\", \"dva tisíce dvě stě třicet jedna\": 1 after a number word is \"jedna\" in each gender; ovos-number-parser writes the neuter \"dvacet jedno\".",
  "cs_ordinal_367": "The cs writer (\"jeden bilion miliontý\", SILVER as cs_ordinal); the reader multiplies the second scale word (#367), so the round trip of this row waits for that fix.",
@@ -457,8 +457,7 @@ def category_cs(row, got):
     if out in ("", "ValueError") and mine.startswith("nult"): return "cs_zero"
     if out.startswith("mínus ") and mine.startswith("minus "):
         return category_cs({**row, "out": out.replace("mínus", "minus", 1)}, got) or "cs_minus"
-    if row["fn"] == "number" and " tečka " in out and " čárka " in mine:
-        return category_cs({**row, "out": out.replace(" tečka ", " čárka ")}, got) or "cs_decimal"
+    if row["fn"] == "number" and " tečka " in out and re.search(" (celá|celé|celých) ", mine): return "cs_decimal"
     if row["fn"] == "number":
         bare = re.sub(r"\b(jeden|jedna) (?=(milion|miliard|bilion|biliard))", "", mine)
         flat = out.replace(",", "")

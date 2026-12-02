@@ -31,6 +31,19 @@ SILVER_PART = ("SILVER: a part from 11 to 99 is one word, with the units first a
 FRACTION = ("Internetová jazyková příručka (ÚJČ AV ČR), «Členění čísel»: \"1000,05 – tisíc celých pět setin\", "
             "\"0,1 – nula celá jedna (desetina)\", \"0,2 – nula celá dvě (desetiny)\", \"0,5 – nula celá pět (desetin)\": "
             "the part is \"-ina\" after 1, \"-iny\" after 2 to 4 and \"-in\" after 5 or more")
+DECIMAL = (IJP + ": \"1,2 – jedna celá dvě (desetiny)\", \"2,3 – dvě celé tři (desetiny)\", \"5,1 – pět celých jedna "
+           "(desetina)\", \"25,4 – dvacet pět celých čtyři (desetiny)\", \"103,8 – sto tři celé/celých osm (desetin)\", "
+           "\"1000,05 – tisíc celých pět setin\", \"0,1 – nula/žádná celá jedna (desetina)\": the whole part and the "
+           "decimals are feminine cardinals, and the whole word agrees with the whole part")
+DECIMAL_WRITTEN = ("Written: the denominator that the page shows in parentheses, and the first form of \"celé/celých\". "
+                   "Attested and not written: \"žádná\" for \"nula\", \"jedna celá dva\" with no denominator, "
+                   "\"celých\" after 103 and 1024")
+DECIMAL_SILVER = ("SILVER: the whole word and the denominator of a number that ends in 1 (21, 101) follow the last "
+                  "numeral as in \"sto tři celé\" (the page gives no such number), 3,14 as \"tři celé čtrnáct setin\" "
+                  "by the pattern of \"pět setin\", and any reading with four or more decimals")
+AGREE = (IJP + ": \"dvě celé tři\", \"pět celých jedna\", \"sto tři celé/celých osm\": the whole word agrees with the "
+         "last numeral, \"celé\" after 2 to 4. SILVER: the singular after 21 and 101, and \"celých\" after 12 to 14, "
+         "that the page does not show")
 
 UNITS = ("nula jedna dva tři čtyři pět šest sedm osm devět deset jedenáct dvanáct třináct čtrnáct patnáct šestnáct "
          "sedmnáct osmnáct devatenáct").split()
@@ -173,8 +186,12 @@ block = {
                                "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]},
                     "minimum": "0", "maximum": maximum},
     },
-    "decimal": {"word": "čárka", "places": 3,
-                "source": CLDR + ", %spellout-cardinal-masculine x.x: \"←← čárka →→\"."},
+    "decimal": {"word": "celá", "places": 3, "read": "fraction", "by_case": {"nominative": {
+        "numerator": "cardinal-f", "one": "part-1", "few": "part-2", "other": "part-5",
+        "whole": {"zero": "celá", "one": "celá", "few": "celé", "other": "celých"}}},
+                "source": DECIMAL + ". " + DECIMAL_WRITTEN + ". " + DECIMAL_SILVER},
+    "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": AGREE},
+               {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": AGREE}],
     "scientific": {"times": "krát deset na", "source": "Not checked against a grammar."},
     "fraction": {"mixed": False, "limit": 10, "single": "jedna {denominator}", "named": {},
                  "denominator": "{cardinal}", "numerator": "cardinal-f",
