@@ -30,6 +30,8 @@ ORDINAL = (WIKT + ": the Ordinal column, rows 1 to 10, \"প্রথম (protho
              "\"আটান্নতম (aṭannotom)\", row 100,000: \"লাখতম (lakhtom)\"")
 ORDINAL_COUNT = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\": the cardinal before তম writes the hundred as one "
                  "word (\"একশো\"), as the ordinal rule of CLDR does")
+LAKKHO = (WIKT + ", row 100,000, Sanskritic cardinal: \"লক্ষ (lokkho)\"; row 1,000,000: \"দশ লক্ষ (doś lokkho)\"; Samsad Bengali-English Dictionary (DSAL), p. 921 "
+          "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_laksha.html), entry লক্ষ 2: \"one hundred thousand, lakh, lac.\"")
 TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; " + THOMPSON + ": \"20 bis/kuri\""
 FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
                  "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
@@ -91,6 +93,8 @@ cardinal += SCALE_RULES
 hundreds = [R(i, w) for i, w in enumerate(FUSED, 1)]
 cardinal_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(20, WORDS[20]), R(21, "=%cardinal="),
                  R(100, "←%hundreds←[ →→]"), *SCALE_RULES]
+cardinal_lakkho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(10 ** 5, "←%cardinal← লক্ষ[ →%cardinal→]"),
+                   R(10 ** 7, "←← কোটি[ →→]")]
 cardinal_spaced = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(100, "←← শ[ →→]", SILVER_HUNDRED), *SCALE_RULES]
 cardinal_spaced_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal-kuri="), R(100, "←← শ[ →→]"), *SCALE_RULES]
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
@@ -103,6 +107,7 @@ block = {
     "source": WIKT + "; " + THOMPSON + ". Bengali counts in the Indian scale: লাখ for 10^5, কোটি for 10^7.",
     "rulesets": {"cardinal": {"source": WORDS_SOURCE + ". " + FUSED_HUNDRED + ". " + SCALE, "rules": cardinal},
                  "hundreds": {"source": FUSED_HUNDRED + ": the count of hundreds and শো as one word", "rules": hundreds},
+                 "cardinal-lakkho": {"source": LAKKHO + ": the cardinal with লক্ষ for লাখ", "rules": cardinal_lakkho},
                  "cardinal-kuri": {"source": TWENTY + ": the cardinal with কুড়ি for 20", "rules": cardinal_kuri},
                  "cardinal-spaced": {"source": SILVER_HUNDRED, "rules": cardinal_spaced},
                  "cardinal-spaced-kuri": {"source": TWENTY + ". " + SILVER_HUNDRED, "rules": cardinal_spaced_kuri},
@@ -110,6 +115,7 @@ block = {
                  "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count}},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
+                                  {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"},
                                   {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
                                   {"ruleset": "cardinal-spaced", "reason": "variant_spelling"},
                                   {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}],

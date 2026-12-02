@@ -1031,6 +1031,43 @@ class TestBengali(unittest.TestCase):
     def test_the_reader_reads_the_one_word_hundred_before_a_rest(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("একশ এক", "bn")], [("একশ এক", "101")])
 
+    def test_lakkho_comes_after_lakh(self):
+        # CLDR RBNF bn "100000: << লাখ[ >>];": লাখ first; en.wiktionary row 100,000 "লক্ষ (lokkho)" and Samsad
+        # p. 921 "লক্ষ 2 ... one hundred thousand, lakh" after it
+        def every(value):
+            return [(s.text, s.reason) for s in spell(value, "bn")]
+        variant = SpellingReason.VARIANT_SPELLING
+        self.assertEqual(every("100000"), [("এক লাখ", SpellingReason.STANDARD), ("এক লক্ষ", variant)])
+        self.assertEqual(every("250000"), [("দুই লাখ পঞ্চাশ হাজার", SpellingReason.STANDARD),
+                                           ("দুই লক্ষ পঞ্চাশ হাজার", variant)])
+        self.assertEqual(every("1500000"), [("পনেরো লাখ", SpellingReason.STANDARD), ("পনেরো লক্ষ", variant)])
+        self.assertEqual(every("12300000"), [("এক কোটি তেইশ লাখ", SpellingReason.STANDARD),
+                                             ("এক কোটি তেইশ লক্ষ", variant)])
+        self.assertEqual(every("-300000"), [("ঋণ তিন লাখ", SpellingReason.STANDARD), ("ঋণ তিন লক্ষ", variant)])
+
+    def test_a_number_below_one_lakh_has_no_lakkho_spelling(self):
+        self.assertEqual([s.text for s in spell("1000", "bn")], ["এক হাজার"])
+        self.assertEqual([s.text for s in spell("99999", "bn")],
+                         ["নিরানব্বই হাজার নয়শো নিরানব্বই", "নিরানব্বই হাজার নয় শ নিরানব্বই"])
+
+    def test_the_reader_reads_every_cardinal_spelling_back(self):
+        values = [100000, 250000, 1500000, 12300000, 302833465, 100020, 99999999999, 120, 1000]
+        values += random.Random(5).sample(range(10 ** 5, 10 ** 12), 200)
+        failures = []
+        for value in values:
+            spellings = [s.text for s in spell(str(value), "bn")]
+            # below 10^12 the count of কোটি is below one লাখ, so লাখ is in the words when its two digits are not 00
+            lakh = value // 10 ** 5 % 100 != 0
+            lakkho = [spellings[0].replace("লাখ", "লক্ষ")] if lakh else []
+            if ("লাখ" in spellings[0]) != lakh or [text for text in spellings if "লক্ষ" in text] != lakkho \
+                    or lakh and spellings[1] != lakkho[0]:
+                failures.append((value, spellings))
+            for text in spellings:
+                found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "bn")]
+                if found != [(text, str(value), Kind.CARDINAL)]:
+                    failures.append((value, text, found))
+        self.assertEqual(failures[:5], [])
+
     def test_ordinals_from_one_to_ten(self):
         self.assertEqual([self.say(str(n), form=SpokenForm.ORDINAL) for n in range(1, 11)],
                          ["প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "পঞ্চম", "ষষ্ঠ", "সপ্তম", "অষ্টম", "নবম", "দশম"])

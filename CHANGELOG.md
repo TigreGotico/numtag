@@ -1,12 +1,23 @@
 # Changelog
 
+## [0.54.4a1](https://github.com/TigreGotico/numtag/tree/0.54.4a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.3a2...0.54.4a1)
+
+**Merged pull requests:**
+
+- fix\(pt\): write "e" before a round last class [\#545](https://github.com/TigreGotico/numtag/pull/545) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.54.3a2](https://github.com/TigreGotico/numtag/tree/0.54.3a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.3a1...0.54.3a2)
+
 ## [0.54.3a1](https://github.com/TigreGotico/numtag/tree/0.54.3a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.2a1...0.54.3a1)
 
 **Merged pull requests:**
 
-- fix\(pt\): write "e" before a round last class [\#545](https://github.com/TigreGotico/numtag/pull/545) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: pin numtag-benchmark 941cc079 \(nl, da, bn canonical rows\) [\#541](https://github.com/TigreGotico/numtag/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(writer\): mwr offers डोडौ, साढौ तीन and साढौ तीन सौ [\#540](https://github.com/TigreGotico/numtag/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
