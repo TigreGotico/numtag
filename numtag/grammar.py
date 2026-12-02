@@ -636,6 +636,10 @@ class Grammar:
         so "zero vírgula vinte e cinco cem" is 0.25 and 100. A multiplier
         ("hundred") makes no digits: it multiplies the decimal number, so
         "one point two hundred" is 120."""
+        if self._is_word(i, self.lex.decimal_unit_words):
+            # "deux unités et quinze centièmes": only a power-of-ten fraction follows
+            return [(start, end, written) for start in self._after_joiner(i + 1, Joiner.OPTIONAL)
+                    for end, written in self._decimal_fractions(start)]
         if not self._is_word(i, self.lex.decimal_markers):
             return []
         starts = self._after_joiner(i + 1, self.lex.joiner_after_decimal_marker)
@@ -1832,7 +1836,7 @@ class Grammar:
         token = self.tokens[i]
         lex = self.lex
         return (token.is_digits or token.norm in lex.readings or token.norm in lex.joiners
-                or token.norm in lex.of_words or token.norm in lex.decimal_markers or token.norm in lex.articles)
+                or token.norm in lex.of_words or token.norm in lex.decimal_markers or token.norm in lex.decimal_unit_words or token.norm in lex.articles)
 
     def _numbers(self, i: int) -> list[Parse]:
         if i in self._parses:

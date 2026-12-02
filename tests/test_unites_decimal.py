@@ -28,14 +28,15 @@ def values(text: str, lang: str) -> list[tuple[str, str]]:
     ("quinze centièmes", "fr-FR", [("quinze centièmes", "0.15")]),
     ("dezaseis unidades", "gl", [("dezaseis", "16")]),
     ("setecentas vinte e cinco milésimas", "gl", [("setecentas vinte e cinco milésimas", "0.725")]),
+    # the unit word is no decimal marker: no noun, bare number or digit string joins it
+    ("deux unités et quatre boîtes", "fr-FR", [("deux", "2"), ("quatre", "4")]),
+    ("il reste trois unités quinze minutes", "fr-FR", [("trois", "3"), ("quinze", "15")]),
+    ("dúas unidades e catro caixas", "gl", [("dúas", "2"), ("catro", "4")]),
+    ("deux unités et quinze", "fr-FR", [("deux", "2"), ("quinze", "15")]),
+    # cinquième is no power of ten
+    ("trois unités et deux cinquièmes", "fr-FR", [("trois", "3"), ("deux cinquièmes", "0.4")]),
     # the decimal marker is unchanged
     ("deux virgule quinze", "fr-FR", [("deux virgule quinze", "2.15")]),
 ])
 def test_units_and_decimal_fraction(text, lang, expected):
     assert values(text, lang) == expected
-
-
-@pytest.mark.xfail(strict=True, reason="numtag#565: \"unités\" is a decimal marker, so digits after it read as decimals; "
-                   "it needs a marker that takes fractions only")
-def test_units_and_bare_number_is_no_decimal():
-    assert values("deux unités et quinze", "fr-FR") == [("deux", "2"), ("quinze", "15")]
