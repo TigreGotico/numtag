@@ -6,7 +6,7 @@ import unittest
 import pytest
 
 from helpers import read, sure
-from numtag import Scale, tag_numbers
+from numtag import Scale, spell, tag_numbers
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 
@@ -655,6 +655,34 @@ def test_cs_a_fraction_part_above_99_is_one_mention():
     # 1/150 = 0.00(6), one fraction mention
     assert len(read("jedna stá padesátá", "cs")) == 1
 
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#369: a denominator of two words reads as two numbers")
+def test_pl_a_two_word_denominator_is_one_fraction():
+    # 1/20 counted in the ordinal twenty-first: 1/21
+    assert read("jedna dwudziesta pierwsza", "pl") == [("jedna dwudziesta pierwsza", "1/21", F)]
+
+
+def test_ru_masculine_prepositional_of_21_declines_the_ten():
+    # о двадцати одном: the ten declines like a third-declension noun
+    assert spell("21", "ru", gender="masculine", case="prepositional")[0].text == "двадцати одном"
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#516: тысячи тысяч (thousands of thousands) reads a number")
+def test_ru_thousands_of_thousands_reads_no_number():
+    assert read("тысячи тысяч", "ru") == []
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#519: dwie tysięczne is the fraction 2/1000")
+def test_pl_dwie_tysieczne_is_two_thousandths():
+    # 2/1000 = 0.002
+    assert read("dwie tysięczne", "pl") == [("dwie tysięczne", "0.002", F)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#520: a whole count with a fraction word reads 1.75")
+def test_ru_a_whole_one_with_three_quarters_is_one_point_seven_five():
+    # 1 + 3/4 = 1.75
+    assert read("одна целая три четверти", "ru") == [("одна целая три четверти", "1.75", F)]
 
 
 if __name__ == "__main__":
