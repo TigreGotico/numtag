@@ -121,7 +121,7 @@
   "read zh ordinal gold": 1.0,
   "read zh ordinal silver": 1.0,
   "speak bn cardinal canonical": 0.983,
-  "speak bn cardinal variant": 0.0,
+  "speak bn cardinal variant": 0.661,
   "speak bn decimal variant": 0.95,
   "speak bn fraction variant": 0.967,
   "speak bn ordinal variant": 0.746,
