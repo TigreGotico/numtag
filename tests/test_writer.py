@@ -1467,6 +1467,7 @@ class TestAragonese(unittest.TestCase):
                          ["vintitrés", "decinueu", "once", "trenta y uno", "cuaranta y cuatro", "ciento diez",
                           "cuaranta mil", "mil cincocientos", "cincocientos"])
         self.assertEqual(self.say("35000000"), "trenta y cinco millons")
+        self.assertEqual(self.say("14"), "catorce")  # AAL 7.4 "catorcecientos"
 
     def test_a_bare_one_is_uno_and_a_one_before_a_noun_is_un(self):
         self.assertEqual([self.say(n) for n in ("1", "21", "101", "1001")], ["uno", "vintiuno", "ciento uno", "mil uno"])

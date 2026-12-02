@@ -758,7 +758,7 @@ def category_ar(row, got):
     return None
 AAL_AN = "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf)"
 SRC.update({
- "an_forms": AAL_AN + ": \"cuaranta y cuatro trallos\" (7.4) and \"Lo capítol siete\" (p. 52), so 4 is \"cuatro\" and 7 is \"siete\", and the 4 of 400 is the same word as in \"cincocientos\" (SILVER: no saved source writes 400); ovos-number-parser writes \"cuatre\", \"siet\" and \"cuatrecientos\".",
+ "an_forms": AAL_AN + ": \"cuaranta y cuatro trallos\" (7.4) and \"Lo capítol siete\" (p. 52), so 4 is \"cuatro\" and 7 is \"siete\", 14 is \"catorce\" (AAL 7.4 \"catorcecientos\"), and the 4 of 400 is the same word as in \"cincocientos\" (SILVER: no saved source writes 400); ovos-number-parser writes \"catorze\", \"cuatre\", \"siet\" and \"cuatrecientos\".",
  "an_uno": AAL_AN + ", 7.4: \"trenta y uno\", so a bare number ends in \"uno\"; ovos-number-parser writes \"un\" for it. Aragonese has no neuter numeral, so a call for the neuter reads the bare number. The masculine form before a noun is \"un\".",
  "an_vintiun": AAL_AN + ", 3.4: \"vintiun\", written with no accent; ovos-number-parser writes \"vintiún\".",
  "an_joiner": AAL_AN + ", 7.4: \"cuaranta mil, mil cincocientos\" and \"ciento diez\" write no joiner between two groups or after a hundred; numtag/lexicon/an.json, the setting joiner_between_groups \"never\". ovos-number-parser writes \"mil y un\".",
@@ -783,7 +783,7 @@ def an_tokens(onp, ours, gender):
     reasons = []
     if len(onp) != len(ours): return None
     for t, m in zip(onp, ours):
-        spelled = re.sub(r"cuatre", "cuatro", re.sub(r"siet\b", "siete", t))
+        spelled = re.sub(r"catorze", "catorce", re.sub(r"cuatre", "cuatro", re.sub(r"siet\b", "siete", t)))
         if spelled != t: reasons.append("an_forms")
         t = spelled
         if t == m: continue

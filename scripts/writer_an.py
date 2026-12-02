@@ -18,9 +18,13 @@ AAL_74 = (AAL + ", 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tre
 AAL_UNITS = AAL + ": \"cuaranta y cuatro trallos\" (7.4), \"Lo capítol siete\" (p. 52), \"de 8 (de ueito)\" (2.6), \"uitanta\" (1.2), \"vintiun\" (3.4)"
 SILVER = ("SILVER: no saved source names this form; the lexicon entry cites Omniglot, \"Numbers in Aragonese\", or "
           "Wikipedia (an), \"Cardinals en aragonés\"")
+STEMS = (AAL + ", 7.4 (PDF p. 19): \"oncecientos, docecientos, trececientos, catorcecientos, quincecientos y sececientos\", "
+         "which imply the stems doce, trece, catorce and quince (PARTIAL: no bare numeral is quoted); quince is also in Omniglot")
+OMNIGLOT = ("Omniglot, \"Numbers in Aragonese\" (learner tier) is the only source of deciueito (18), decisiete (17), "
+            "sixanta (60), novanta (90) and the hundreds docientos to noucientos")
 SILVER_FEMININE = "SILVER: the feminine ends in -as, as in \"una\" (lexicon entry docientas); no saved source writes it"
 
-UNITS = ("zero uno dos tres cuatro cinco seis siete ueito nueu diez once doce trece catorze quince deciséis decisiete "
+UNITS = ("zero uno dos tres cuatro cinco seis siete ueito nueu diez once doce trece catorce quince deciséis decisiete "
          "deciueito decinueu vinte vintiuno vintidós vintitrés vinticuatro vinticinco vintiséis vintisiete vintiueito "
          "vintinueu").split()
 TENS = "trenta cuaranta cincuanta sixanta setanta uitanta novanta".split()
@@ -69,9 +73,9 @@ SOURCES = {
                  "\"ciento\" and the rest (\"ciento diez\", 7.4). No joiner stands after a hundred or between two "
                  "groups, and \"y\" joins a ten and a unit from 31 (\"trenta y uno\"). The count before \"mil\" is "
                  "the masculine form, and the scale nouns are the lexicon's long scale: \"millón\", \"billón\", "
-                 "\"trillón\", plural \"-ons\" (AAL: \"35 millons\"), so 10^9 is \"mil millons\". " + SILVER,
-    "cardinal-m": AAL_74 + ". " + UNO + ". " + SILVER,
-    "cardinal-f": AAL_74 + ". " + SILVER_FEMININE + ". The count before \"mil\" takes the feminine, as in Spanish (SILVER) "
+                 "\"trillón\", plural \"-ons\" (AAL: \"35 millons\"), so 10^9 is \"mil millons\". " + STEMS + ". " + OMNIGLOT + ". " + SILVER,
+    "cardinal-m": AAL_74 + ". " + UNO + ". " + STEMS + ". " + OMNIGLOT + ". " + SILVER,
+    "cardinal-f": AAL_74 + ". " + SILVER_FEMININE + ". " + OMNIGLOT + ". The count before \"mil\" takes the feminine, as in Spanish (SILVER) "
                   "and the count before a scale noun is masculine, as the noun is",
 }
 maximum = "9" * (6 * TOP + 6)

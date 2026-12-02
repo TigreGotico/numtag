@@ -2002,7 +2002,7 @@
   "writer": {
     "source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4 and the forms of this lexicon. The block spells the cardinals in the long scale: the scale nouns of this lexicon, 10^(6 × rank), and a count up to 999999 before each.",
     "rulesets": {
-      "numbering": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf): \"cuaranta y cuatro trallos\" (7.4), \"Lo capítol siete\" (p. 52), \"de 8 (de ueito)\" (2.6), \"uitanta\" (1.2), \"vintiun\" (3.4). AAL 7.4 writes \"trenta y uno\", so a bare number ends in \"uno\"; before a noun the numeral is \"un\" (lexicon entries un, una, vintiun: AAL 3.4 \"vintiun\"). SILVER: \"un\" before a noun, \"una\" and \"vintiuna\" are lexicon entries with no quoted usage. The tens, hundreds and teens follow the lexicon: AAL 1.2.17 lists \"cient\" among the apocopated forms, so a bare 100 is \"cient\" and 101 to 199 are \"ciento\" and the rest (\"ciento diez\", 7.4). No joiner stands after a hundred or between two groups, and \"y\" joins a ten and a unit from 31 (\"trenta y uno\"). The count before \"mil\" is the masculine form, and the scale nouns are the lexicon's long scale: \"millón\", \"billón\", \"trillón\", plural \"-ons\" (AAL: \"35 millons\"), so 10^9 is \"mil millons\". SILVER: no saved source names this form; the lexicon entry cites Omniglot, \"Numbers in Aragonese\", or Wikipedia (an), \"Cardinals en aragonés\"", "rules": [
+      "numbering": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf): \"cuaranta y cuatro trallos\" (7.4), \"Lo capítol siete\" (p. 52), \"de 8 (de ueito)\" (2.6), \"uitanta\" (1.2), \"vintiun\" (3.4). AAL 7.4 writes \"trenta y uno\", so a bare number ends in \"uno\"; before a noun the numeral is \"un\" (lexicon entries un, una, vintiun: AAL 3.4 \"vintiun\"). SILVER: \"un\" before a noun, \"una\" and \"vintiuna\" are lexicon entries with no quoted usage. The tens, hundreds and teens follow the lexicon: AAL 1.2.17 lists \"cient\" among the apocopated forms, so a bare 100 is \"cient\" and 101 to 199 are \"ciento\" and the rest (\"ciento diez\", 7.4). No joiner stands after a hundred or between two groups, and \"y\" joins a ten and a unit from 31 (\"trenta y uno\"). The count before \"mil\" is the masculine form, and the scale nouns are the lexicon's long scale: \"millón\", \"billón\", \"trillón\", plural \"-ons\" (AAL: \"35 millons\"), so 10^9 is \"mil millons\". Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4 (PDF p. 19): \"oncecientos, docecientos, trececientos, catorcecientos, quincecientos y sececientos\", which imply the stems doce, trece, catorce and quince (PARTIAL: no bare numeral is quoted); quince is also in Omniglot. Omniglot, \"Numbers in Aragonese\" (learner tier) is the only source of deciueito (18), decisiete (17), sixanta (60), novanta (90) and the hundreds docientos to noucientos. SILVER: no saved source names this form; the lexicon entry cites Omniglot, \"Numbers in Aragonese\", or Wikipedia (an), \"Cardinals en aragonés\"", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "zero;"},
         {"value": "1", "text": "uno;"},
@@ -2018,7 +2018,7 @@
         {"value": "11", "text": "once;"},
         {"value": "12", "text": "doce;"},
         {"value": "13", "text": "trece;"},
-        {"value": "14", "text": "catorze;"},
+        {"value": "14", "text": "catorce;"},
         {"value": "15", "text": "quince;"},
         {"value": "16", "text": "deciséis;"},
         {"value": "17", "text": "decisiete;"},
@@ -2060,7 +2060,7 @@
         {"value": "1000000000000000000", "text": "un trillón[ →→];"},
         {"value": "2000000000000000000", "text": "←%cardinal-m← trillons[ →→];"}
       ]},
-      "cardinal-m": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". AAL 7.4 writes \"trenta y uno\", so a bare number ends in \"uno\"; before a noun the numeral is \"un\" (lexicon entries un, una, vintiun: AAL 3.4 \"vintiun\"). SILVER: \"un\" before a noun, \"una\" and \"vintiuna\" are lexicon entries with no quoted usage. SILVER: no saved source names this form; the lexicon entry cites Omniglot, \"Numbers in Aragonese\", or Wikipedia (an), \"Cardinals en aragonés\"", "rules": [
+      "cardinal-m": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". AAL 7.4 writes \"trenta y uno\", so a bare number ends in \"uno\"; before a noun the numeral is \"un\" (lexicon entries un, una, vintiun: AAL 3.4 \"vintiun\"). SILVER: \"un\" before a noun, \"una\" and \"vintiuna\" are lexicon entries with no quoted usage. Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4 (PDF p. 19): \"oncecientos, docecientos, trececientos, catorcecientos, quincecientos y sececientos\", which imply the stems doce, trece, catorce and quince (PARTIAL: no bare numeral is quoted); quince is also in Omniglot. Omniglot, \"Numbers in Aragonese\" (learner tier) is the only source of deciueito (18), decisiete (17), sixanta (60), novanta (90) and the hundreds docientos to noucientos. SILVER: no saved source names this form; the lexicon entry cites Omniglot, \"Numbers in Aragonese\", or Wikipedia (an), \"Cardinals en aragonés\"", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "zero;"},
         {"value": "1", "text": "un;"},
@@ -2076,7 +2076,7 @@
         {"value": "11", "text": "once;"},
         {"value": "12", "text": "doce;"},
         {"value": "13", "text": "trece;"},
-        {"value": "14", "text": "catorze;"},
+        {"value": "14", "text": "catorce;"},
         {"value": "15", "text": "quince;"},
         {"value": "16", "text": "deciséis;"},
         {"value": "17", "text": "decisiete;"},
@@ -2118,7 +2118,7 @@
         {"value": "1000000000000000000", "text": "un trillón[ →→];"},
         {"value": "2000000000000000000", "text": "←%cardinal-m← trillons[ →→];"}
       ]},
-      "cardinal-f": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". SILVER: the feminine ends in -as, as in \"una\" (lexicon entry docientas); no saved source writes it. The count before \"mil\" takes the feminine, as in Spanish (SILVER) and the count before a scale noun is masculine, as the noun is", "rules": [
+      "cardinal-f": {"source": "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf), 7.4: \"Los numeros comprendius entre lo zero y lo trenta: tres, once, decinueu, vintitrés\"; \"Los demás numeros s'escriben con mas d'una parola y sin guions: trenta y uno, ciento diez, cuaranta mil, mil cincocientos\". SILVER: the feminine ends in -as, as in \"una\" (lexicon entry docientas); no saved source writes it. Omniglot, \"Numbers in Aragonese\" (learner tier) is the only source of deciueito (18), decisiete (17), sixanta (60), novanta (90) and the hundreds docientos to noucientos. The count before \"mil\" takes the feminine, as in Spanish (SILVER) and the count before a scale noun is masculine, as the noun is", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "zero;"},
         {"value": "1", "text": "una;"},
@@ -2134,7 +2134,7 @@
         {"value": "11", "text": "once;"},
         {"value": "12", "text": "doce;"},
         {"value": "13", "text": "trece;"},
-        {"value": "14", "text": "catorze;"},
+        {"value": "14", "text": "catorce;"},
         {"value": "15", "text": "quince;"},
         {"value": "16", "text": "deciséis;"},
         {"value": "17", "text": "decisiete;"},
