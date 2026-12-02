@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a1...0.59.1a2)
+
+**Merged pull requests:**
+
+- fix\(fr, gl\): a whole number in units and a decimal fraction is one number [\#568](https://github.com/TigreGotico/numtag/pull/568) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: benchmark and gold floors only go up [\#557](https://github.com/TigreGotico/numtag/pull/557) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.59.1a1](https://github.com/TigreGotico/numtag/tree/0.59.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.0a1...0.59.1a1)
+
+**Merged pull requests:**
+
+- fix: an article before a half word is one fraction [\#564](https://github.com/TigreGotico/numtag/pull/564) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.59.0a1](https://github.com/TigreGotico/numtag/tree/0.59.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.1a2...0.59.0a1)
@@ -695,25 +712,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.41.0a3...0.42.0a1)
 
-**Merged pull requests:**
-
-- feat: bn writer for cardinals and ordinals 1-10 [\#390](https://github.com/TigreGotico/numtag/pull/390) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.41.0a3](https://github.com/TigreGotico/numtag/tree/0.41.0a3) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.41.0a2...0.41.0a3)
 
-**Merged pull requests:**
-
-- docs: generated per-language support table [\#389](https://github.com/TigreGotico/numtag/pull/389) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.41.0a2](https://github.com/TigreGotico/numtag/tree/0.41.0a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.41.0a1...0.41.0a2)
-
-**Merged pull requests:**
-
-- test: derive the writer language lists from the data [\#388](https://github.com/TigreGotico/numtag/pull/388) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.41.0a1](https://github.com/TigreGotico/numtag/tree/0.41.0a1) (2026-11-26)
 
