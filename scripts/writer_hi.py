@@ -35,6 +35,11 @@ KHN_FRACTION = (KHN + ", §5.3 p. 53 (rendered page): \"एक चौथाई �
                 "\"तिहाई\" और चौथे हिस्से को \"चौथाई\" भी कहते हैं।\"; §263 p. 226: \"हिंदी मे तीन-चौथाई शब्द संस्कृत के हैं\". "
                 "SILVER: \"एक तिहाई\" and \"दो-तिहाई\", which no saved file prints, follow \"एक चौथाई\" and \"तीन-चौथाई\"")
 
+SANSKRIT = (GURU + ", §180 (ई) p. 130 (Papers/Languages/Indo-Aryan/Hindi/guru1927_p130_kramvachak_ordinals_excerpt.md): "
+            "\"कभी कभी संस्कृत क्रम-वाचक विशेषणों का भी उपयोग होता है; जैसे प्रथम (पहला), द्वितीय (दूसरा), तृतीय (तीसरा), "
+            "चतुर्थ (चौथा), पंचम (पाँचवाँ), षष्ठ (छठा), दशम (दसवाँ)\"; only these values, never a compound, and no "
+            "feminine: the Sanskrit -आ feminines are date words")
+
 # 0 to 99: the standard list of KHN, which wins over CLDR where the two differ.
 WORDS = ("शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस "
          "इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस "
@@ -68,10 +73,13 @@ def ordinal(gender):
 
 
 sets = [("cardinal", cardinal), ("ordinal-m", ordinal("masculine")), ("ordinal-f", ordinal("feminine")),
+        ("ordinal-m-sanskrit", [R("-x", "ऋण →→"), R(0, "=%ordinal-m="),
+                                *(R(i + 1, w) for i, w in enumerate("प्रथम द्वितीय तृतीय चतुर्थ पंचम षष्ठ".split())),
+                                R(7, "=%ordinal-m="), R(10, "दशम"), R(11, "=%ordinal-m=")]),
         ("over", [R(0, "बटा =%cardinal=")])]
 SOURCES = {"cardinal": CLDR + ", %spellout-cardinal. " + SCALE + ". " + KHN_WORDS + ". " + KHN_SCALE,
            "ordinal-m": ORDINAL + ". " + KHN_ORDINAL, "ordinal-f": ORDINAL_F + ". " + SILVER_FEMININE,
-           "over": SILVER_FRACTION}
+           "ordinal-m-sanskrit": SANSKRIT, "over": SILVER_FRACTION}
 rulesets = {name: {"source": SOURCES[name], "rules": rules} for name, rules in sets}
 maximum = "9" * 18
 block = {
@@ -79,8 +87,10 @@ block = {
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
-                    "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
+        "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
+                                 {"ruleset": "ordinal-m-sanskrit", "reason": "variant_spelling"}],
+                    "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
+                                             {"ruleset": "ordinal-m-sanskrit", "reason": "variant_spelling"}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
                     "minimum": "0", "maximum": maximum},
     },
