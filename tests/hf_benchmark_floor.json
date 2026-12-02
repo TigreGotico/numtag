@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "941cc079617cdcf8a740ef072f9b41e8b5980407",
+ "revision": "531e4ce7fa73b5441485c0f9460063dca1270265",
  "langs": [
   "bn",
   "da",
@@ -161,7 +161,7 @@
   "speak mwr cardinal canonical": 0.944,
   "speak mwr cardinal variant": 0.306,
   "speak mwr decimal variant": 0.404,
-  "speak mwr fraction variant": 0.361,
+  "speak mwr fraction variant": 0.404,
   "speak mwr ordinal variant": 0.514,
   "speak nb cardinal canonical": 1.0,
   "speak ne cardinal canonical": 1.0,
