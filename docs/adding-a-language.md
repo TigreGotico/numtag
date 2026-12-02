@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, or `2` for a file with a `writer` block, or `3` for a file that holds a key of version 3 ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `1`, or `2` for a file with a `writer` block. A file that holds a key of a later version takes that version, up to 15 ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -198,6 +198,17 @@ A language passes these gates before it merges.
 | Mutation | For each engine mechanism that a change adds, one mutation of the engine makes the tests fail. Run it with `PYTHONDONTWRITEBYTECODE=1`, and run a control without the mutation. |
 | Quote check | The reviewer finds every quote of every source field on a saved copy of the cited page. |
 | Docs | `tests/test_docs.py` passes. |
+
+## The writer block
+
+A language that numtag also writes needs a `writer` block, which `numtag.spell` runs. A script writes the block, and a test checks that the file holds what the script writes. A hand edit of the block turns the test red.
+
+1. Copy the script of a language that is close to yours: `scripts/writer_<lang>.py`. Its first lines say how to run it. It builds the rule sets, gives each rule set a `source`, and calls `splice` from `scripts/splice_writer.py`, which puts the block at the end of the lexicon file.
+2. Run the script to write the block into `numtag/lexicon/<lang>.json`, and run it again with `--check`. The check changes nothing and exits 1 when the file differs from the script. A language that has a `writer` block takes format version 2 or later ([lexicon-format.md](lexicon-format.md#the-writer-block)).
+3. Run `python scripts/allow_list.py <lang>` for a language that has rows in `tests/golden/onp-writers.jsonl.gz`. It writes the rows where an ovos-number-parser writer says a known defect, each with the output of numtag and the source of its category. A row with no category stops the script.
+4. Run `tests/test_writer.py` and `tests/test_writer_scripts.py`. The first checks the interpreter, the round trip and the stored rows of each lexicon, which `tests/golden_writers.py` runs through `numtag.spell`. The second checks that each file holds what its script writes.
+
+A rule of the block comes from CLDR (`common/rbnf/<lang>.xml`, Unicode License v3) or from a source that you quote in its `source` field. Mark a form that no source supports as SILVER.
 
 ## Engine features
 

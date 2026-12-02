@@ -110,7 +110,7 @@ The words are case-insensitive. Digits use "." to group and "," for decimals: "1
 
 ## Known misreadings
 
-The European Portuguese gold corpus has 479 rows, and numtag reads 473 of them right. The Brazilian corpus has 470 rows, and numtag reads 464 right. The same six sentences fail in both.
+The European Portuguese gold corpus has 479 rows, and numtag reads 474 of them right. The Brazilian corpus has 470 rows, and numtag reads 465 right. The same five sentences fail in both.
 
 | Sentence | Gold | numtag |
 |---|---|---|
@@ -119,14 +119,13 @@ The European Portuguese gold corpus has 479 rows, and numtag reads 473 of them r
 | O apartamento tem três quartos e uma sala. | 3, and "uma" at a low score | 0.75 at 0.4, and "uma" at 0.3 |
 | Está no meio da sala. | no number | 0.5 at 0.4 |
 | Dormiu no quarto dos fundos. | no number | 4 at 0.4 |
-| Segundo o jornal, choveu muito. | no number | 2 at 0.4 |
 
 ```python
 >>> read("Ele tem menos dois anos do que eu.")
 [('menos dois', '-2')]
 ```
 
-Five of the six get the low score 0.4, so a caller that drops weak mentions loses the wrong reading. Read [../confidence-and-homographs.md](../confidence-and-homographs.md).
+Four of the five get the low score 0.4, so a caller that drops weak mentions loses the wrong reading. Read [../confidence-and-homographs.md](../confidence-and-homographs.md).
 
 "a menos" before a number is read as the comparing idiom, so a minus sign after it is lost. In CETEMPúblico, 33 of 60 hits of "a menos" and a number compare ("o que corresponde a menos 2243 empresas"). 16 have the sign. A temperature unit after the number marks only 2 of the 16 sign hits.
 

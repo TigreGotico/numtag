@@ -8,7 +8,7 @@ verify: diff <(awk '/^\x60\x60\x60python/{n++;f=(n==1);next} /^\x60\x60\x60/{f=0
 see: docs/index.md, docs/getting-started.md, AGENTS.md
 -->
 
-numtag finds every number in a text. For each number it gives the exact words, their character offsets, an exact value, the kind of number and how it is written. It reads number words ("duas dúzias"), digits ("1.234,5") and both together ("2 milhões"), in more than 50 lexicons.
+numtag finds every number in a text. For each number it gives the exact words, their character offsets, an exact value, the kind of number and how it is written. It reads number words ("duas dúzias"), digits ("1.234,5") and both together ("2 milhões"), in more than 50 lexicons. In many of them it also writes a value as words with `spell`.
 
 Try it in the browser: [TigreGotico/numtag Space](https://huggingface.co/spaces/TigreGotico/numtag).
 
@@ -46,6 +46,7 @@ A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an
 | [docs/values.md](docs/values.md) | The value strings and how to convert them |
 | [docs/number-scale.md](docs/number-scale.md) | Long and short scale |
 | [docs/confidence-and-homographs.md](docs/confidence-and-homographs.md) | Articles, words with two meanings, low scores |
+| [docs/lexicon-format.md](docs/lexicon-format.md) | The format of a lexicon file, version by version |
 | [docs/rulings.md](docs/rulings.md) | The reading rules, each with its source |
 | [docs/languages/index.md](docs/languages/index.md) | The support table and the score of each language |
 | [docs/adding-a-language.md](docs/adding-a-language.md) | How to add a language: the source rule, gold rows and test gates |
