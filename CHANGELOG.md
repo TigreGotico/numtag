@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.54.2a1](https://github.com/TigreGotico/numtag/tree/0.54.2a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.1a1...0.54.2a1)
+
+**Merged pull requests:**
+
+- fix\(hi, mwr\): offer fraction words before a scale word [\#532](https://github.com/TigreGotico/numtag/pull/532) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.54.1a1](https://github.com/TigreGotico/numtag/tree/0.54.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.0a1...0.54.1a1)
+
+**Merged pull requests:**
+
+- fix: offer the hi Sanskrit ordinals as variant spellings [\#539](https://github.com/TigreGotico/numtag/pull/539) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.54.0a1](https://github.com/TigreGotico/numtag/tree/0.54.0a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.21a1...0.54.0a1)
@@ -673,10 +689,6 @@
 ## [0.36.0a1](https://github.com/TigreGotico/numtag/tree/0.36.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.35.0a1...0.36.0a1)
-
-**Merged pull requests:**
-
-- feat: Valencian Catalan \(ca-ES-valencia\) lexicon and writer [\#341](https://github.com/TigreGotico/numtag/pull/341) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.35.0a1](https://github.com/TigreGotico/numtag/tree/0.35.0a1) (2026-11-26)
 
