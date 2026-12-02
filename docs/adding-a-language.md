@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, or `2` for a file with a `writer` block. A file that holds a key of a later version takes that version, up to 15 ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `1`, or `2` for a file with a `writer` block. A file that holds a key of a later version takes that version, up to 16 ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -209,6 +209,18 @@ A language that numtag also writes needs a `writer` block, which `numtag.spell` 
 4. Run `tests/test_writer.py` and `tests/test_writer_scripts.py`. The first checks the interpreter, the round trip and the stored rows of each lexicon, which `tests/golden_writers.py` runs through `numtag.spell`. The second checks that each file holds what its script writes.
 
 A rule of the block comes from CLDR (`common/rbnf/<lang>.xml`, Unicode License v3) or from a source that you quote in its `source` field. Mark a form that no source supports as SILVER.
+
+## Generated files
+
+A change to a gold row, a lexicon or a writer rule can leave a generated file out of date. One command rebuilds all of them:
+
+```bash
+python scripts/regen.py
+```
+
+It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/`, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the SVG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
+
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `golden-readings`, `language-table`, `figures` and `revisions`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ## Engine features
 

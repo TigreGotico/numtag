@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format versions 1 to 15",
+  "title": "numtag lexicon, format versions 1 to 16",
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     },
     "extends": {
       "type": "string"
@@ -217,7 +217,7 @@
         },
         "decimal": {
           "type": "object",
-          "properties": {"word": {"type": ["string", "null"]}, "variant_word": {"type": "array", "items": {"type": "string"}}, "places": {"type": "integer", "minimum": 0}, "read": {"enum": ["digits", "number", "fraction"]}, "variant_read": {"type": "array", "items": {"enum": ["digits", "number", "fraction"]}}, "by_case": {"type": "object", "additionalProperties": {"type": "object", "properties": {"numerator": {"type": "string"}, "one": {"type": "string"}, "other": {"type": "string"}, "whole": {"type": "object", "properties": {"one": {"type": "string"}, "other": {"type": "string"}}, "required": ["one", "other"], "additionalProperties": false}}, "required": ["numerator", "one", "other", "whole"], "additionalProperties": false}}, "source": {"type": "string"}},
+          "properties": {"word": {"type": ["string", "null"]}, "variant_word": {"type": "array", "items": {"type": "string"}}, "places": {"type": "integer", "minimum": 0}, "read": {"enum": ["digits", "number", "fraction"]}, "variant_read": {"type": "array", "items": {"enum": ["digits", "number", "fraction"]}}, "by_case": {"type": "object", "additionalProperties": {"type": "object", "properties": {"numerator": {"type": "string"}, "one": {"type": "string"}, "other": {"type": "string"}, "whole": {"type": "object", "properties": {"one": {"type": "string"}, "other": {"type": "string"}}, "required": ["one", "other"], "additionalProperties": {"type": "string"}}}, "required": ["numerator", "one", "other", "whole"], "additionalProperties": {"type": "string"}}}, "source": {"type": "string"}},
           "required": ["word", "places", "source"],
           "anyOf": [{"properties": {"read": {"const": "fraction"}}, "required": ["read", "by_case"]}, {"properties": {"variant_read": {"contains": {"const": "fraction"}}}, "required": ["variant_read", "by_case"]}, {"not": {"anyOf": [{"properties": {"read": {"const": "fraction"}}, "required": ["read"]}, {"properties": {"variant_read": {"contains": {"const": "fraction"}}}, "required": ["variant_read"]}]}}],
           "additionalProperties": false
@@ -312,7 +312,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -327,7 +327,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}, "then": {"properties": {"words": {"not": {"required": ["cued_number"]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}, "then": {"properties": {"entries": {"items": {"not": {"properties": {"role": {"enum": ["hundred_multiplier", "scale_noun", "scale_numeral", "ten_multiplier"]}}, "required": ["role", "weak_alone"]}}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"properties": {"by_case": {"additionalProperties": {"propertyNames": {"enum": ["numerator", "one", "other", "whole"]}, "properties": {"whole": {"propertyNames": {"enum": ["one", "other"]}}}}}}}}}]}}}}
   ],
   "if": {
     "required": [

@@ -240,6 +240,7 @@
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}, {"ruleset": "spellout-cardinal-alternate2", "reason": "variant_spelling", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-cardinal-alternate2: \"2: 两;\""}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal-zero", "reason": "standard", "source": "English Wikipedia, Chinese numerals, revision 1382475013, lines 37 and 924"}, {"ruleset": "spellout-ordinal", "reason": "variant_spelling", "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): \"1: 〇=%spellout-numbering=;\""}], "maximum": "999999999999", "minimum": "0"}},
-    "decimal": {"word": null, "places": 3, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal marker, because 点 is also the hour word, so a number with decimals has no reading."}
+    "decimal": {"word": null, "places": 3, "source": "Unicode CLDR 47 (release-47), common/rbnf/zh.xml, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal marker, because 点 is also the hour word, so a number with decimals has no reading."},
+    "fraction": {"limit": 2, "mixed": false, "ordinal": false, "named": {}, "single": "", "denominator": "{cardinal}分之{numerator}", "source": "GB/T 15835—2011 (Papers/Languages/Chinese/gbt15835-2011_chubanwu_shuzi_yongfa.pdf), section 4.3: \"1/3 （三分之一）\". The same pattern for other fractions is SILVER: no saved source shows another."}
   }
 }

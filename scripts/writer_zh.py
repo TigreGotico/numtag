@@ -22,6 +22,15 @@ RULESETS = {
            "cardinal-alternate2-5", "cardinal-alternate2-8", "cardinal-alternate2-13", "spellout-ordinal"],
     "ja": ["spellout-numbering", "spellout-cardinal", "spellout-ordinal"],
 }
+FRACTION = {
+    "zh": ("{cardinal}分之{numerator}",
+           "GB/T 15835—2011 (Papers/Languages/Chinese/gbt15835-2011_chubanwu_shuzi_yongfa.pdf), section 4.3: "
+           "\"1/3 （三分之一）\". The same pattern for other fractions is SILVER: no saved source shows another."),
+    "ja": ("{cardinal}分の{numerator}",
+           "MEXT 2017, Shogakko gakushu shido yoryo kaisetsu sansu-hen (Papers/Languages/Japonic/Japanese/"
+           "mext2017_shogakko_gakushu_shido_yoryo_kaisetsu_sansu.pdf), printed page 106: \"は「二分の一」と読む\". "
+           "The same pattern for other fractions is SILVER: no saved source shows another."),
+}
 MAXIMUM = "9" * 12
 WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
 
@@ -64,7 +73,9 @@ def write(lang: str, check: bool) -> None:
              "rulesets": rulesets, "forms": forms,
              "decimal": {"word": None, "places": 3,
                          "source": f"{cldr}, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal "
-                                   "marker, because 点 is also the hour word, so a number with decimals has no reading."}}
+                                   "marker, because 点 is also the hour word, so a number with decimals has no reading."},
+             "fraction": {"limit": 2, "mixed": False, "ordinal": False, "named": {}, "single": "",
+                          "denominator": FRACTION[lang][0], "source": FRACTION[lang][1]}}
     splice(Path(f"numtag/lexicon/{lang}.json"), block, check=check)
 
 

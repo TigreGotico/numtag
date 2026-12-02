@@ -42,6 +42,8 @@ uv pip install -p .venv/bin/python --prerelease=allow -e ".[test]"
 .venv/bin/python -m pytest tests
 ```
 
+`python scripts/regen.py` rebuilds every generated file. `python scripts/regen.py --check` lists the stale ones.
+
 The full suite takes several minutes. `tests/test_docs.py` runs every example in `README.md` and `docs/`, so run it after any docs edit:
 
 ```bash

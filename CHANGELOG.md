@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.56.1a1](https://github.com/TigreGotico/numtag/tree/0.56.1a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.56.0a2...0.56.1a1)
+
+**Merged pull requests:**
+
+- feat\(hi\): offer हजार without the nukta as a variant of हज़ार [\#554](https://github.com/TigreGotico/numtag/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(format 16\): plural categories for the decimal whole word; cs says "celá" [\#553](https://github.com/TigreGotico/numtag/pull/553) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ro\): read the named fractions the writer writes [\#547](https://github.com/TigreGotico/numtag/pull/547) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.56.0a2](https://github.com/TigreGotico/numtag/tree/0.56.0a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.56.0a1...0.56.0a2)
+
+## [0.56.0a1](https://github.com/TigreGotico/numtag/tree/0.56.0a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.55.0a1...0.56.0a1)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 531e4ce7 \(variant row sources\) [\#552](https://github.com/TigreGotico/numtag/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(zh, ja\): write fractions denominator first [\#551](https://github.com/TigreGotico/numtag/pull/551) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.55.0a1](https://github.com/TigreGotico/numtag/tree/0.55.0a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.4a1...0.55.0a1)
+
+**Merged pull requests:**
+
+- feat\(bn\): offer the লক্ষ spelling as a variant of লাখ [\#549](https://github.com/TigreGotico/numtag/pull/549) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.54.4a1](https://github.com/TigreGotico/numtag/tree/0.54.4a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.3a2...0.54.4a1)
@@ -638,10 +669,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.40.0a1...0.41.0a1)
 
-**Merged pull requests:**
-
-- feat: Danish writer [\#355](https://github.com/TigreGotico/numtag/pull/355) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.40.0a1](https://github.com/TigreGotico/numtag/tree/0.40.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.39.0a1...0.40.0a1)
@@ -653,23 +680,14 @@
 **Merged pull requests:**
 
 - feat: Bengali reader [\#372](https://github.com/TigreGotico/numtag/pull/372) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: Norwegian Nynorsk writer; nb compounds take gender [\#354](https://github.com/TigreGotico/numtag/pull/354) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.38.1a1](https://github.com/TigreGotico/numtag/tree/0.38.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.38.0a1...0.38.1a1)
 
-**Merged pull requests:**
-
-- fix: allow-list labels for it spacing, en and+hyphen, ro DOOM [\#353](https://github.com/TigreGotico/numtag/pull/353) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.38.0a1](https://github.com/TigreGotico/numtag/tree/0.38.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.1a2...0.38.0a1)
-
-**Merged pull requests:**
-
-- feat: de case and gender for cardinals and ordinals [\#351](https://github.com/TigreGotico/numtag/pull/351) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.37.1a2](https://github.com/TigreGotico/numtag/tree/0.37.1a2) (2026-11-26)
 
@@ -679,17 +697,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.0a1...0.37.1a1)
 
-**Merged pull requests:**
-
-- fix: nl writes één for a one of its own [\#350](https://github.com/TigreGotico/numtag/pull/350) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.37.0a1](https://github.com/TigreGotico/numtag/tree/0.37.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.36.2a1...0.37.0a1)
-
-**Merged pull requests:**
-
-- feat: Norwegian Bokmål writer [\#348](https://github.com/TigreGotico/numtag/pull/348) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.36.2a1](https://github.com/TigreGotico/numtag/tree/0.36.2a1) (2026-11-26)
 
