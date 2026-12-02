@@ -96,7 +96,7 @@
       "cardinal-m-long-e": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1), %%spellout-cardinal-*-with-e", "rules": [
         {"value": "0", "text": " e =%cardinal-m-long=;"},
         {"value": "100", "text": "→%optional-e→=%cardinal-m-long=;"},
-        {"value": "1000", "text": " =%cardinal-m-long=;"}
+        {"value": "1000", "text": "[ |←%class-e←]=%cardinal-m-long=;"}
       ]},
       "ordinal-m-long": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1)", "rules": [
         {"value": "-x", "text": "menos →→;"},
@@ -261,7 +261,7 @@
       "cardinal-f-long-e": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1), %%spellout-cardinal-*-with-e", "rules": [
         {"value": "0", "text": " e =%cardinal-f-long=;"},
         {"value": "100", "text": "→%optional-e→=%cardinal-f-long=;"},
-        {"value": "1000", "text": " =%cardinal-f-long=;"}
+        {"value": "1000", "text": "[ |←%class-e←]=%cardinal-f-long=;"}
       ]},
       "ordinal-f-long": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1)", "rules": [
         {"value": "-x", "text": "menos →→;"},
@@ -426,7 +426,7 @@
       "cardinal-m-short-e": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1), %%spellout-cardinal-*-with-e", "rules": [
         {"value": "0", "text": " e =%cardinal-m-short=;"},
         {"value": "100", "text": "→%optional-e→=%cardinal-m-short=;"},
-        {"value": "1000", "text": " =%cardinal-m-short=;"}
+        {"value": "1000", "text": "[ |←%class-e←]=%cardinal-m-short=;"}
       ]},
       "ordinal-m-short": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1)", "rules": [
         {"value": "-x", "text": "menos →→;"},
@@ -591,7 +591,7 @@
       "cardinal-f-short-e": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1), %%spellout-cardinal-*-with-e", "rules": [
         {"value": "0", "text": " e =%cardinal-f-short=;"},
         {"value": "100", "text": "→%optional-e→=%cardinal-f-short=;"},
-        {"value": "1000", "text": " =%cardinal-f-short=;"}
+        {"value": "1000", "text": "[ |←%class-e←]=%cardinal-f-short=;"}
       ]},
       "ordinal-f-short": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1)", "rules": [
         {"value": "-x", "text": "menos →→;"},
@@ -671,6 +671,11 @@
       "optional-e": {"source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1), %%optional-e", "rules": [
         {"value": "0", "text": " e ;"},
         {"value": "1", "text": " ;"}
+      ]},
+      "class-e": {"source": "Gramática do Português (2013-2020), p. 932/933, as the joiner_before_last_group feature of this lexicon quotes it: the conjunction joins the two rightmost classes with a value when the last one is below 100 or a round hundred («2 300 000 – dois milhões e trezentos mil», «2 007 000 – dois milhões e sete mil»). This rule set reads the count of a last class that has only zeros after it.", "rules": [
+        {"value": "0", "text": " e ;"},
+        {"value": "100", "text": "→%optional-e→;"},
+        {"value": "1000", "text": "[ |←%class-e←];"}
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m-long", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m-long", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f-long", "reason": "standard"}]}, "scale": {"short": {"variants": [{"ruleset": "cardinal-m-short", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m-short", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f-short", "reason": "standard"}]}, "maximum": "999999999999999999999999999999999999999999999999999999999999999999999"}}, "maximum": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m-long", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m-long", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f-long", "reason": "standard"}]}, "scale": {"short": {"variants": [{"ruleset": "ordinal-m-short", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m-short", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f-short", "reason": "standard"}]}, "maximum": "999999999999999999999999999999999999999999999999999999999999999999999"}}, "minimum": "0", "maximum": "999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"}},
