@@ -2,6 +2,8 @@
 comment beside it; sources are in numtag/lexicon/ms.json."""
 import unittest
 
+import pytest
+
 from helpers import read
 from numtag import tag_numbers, tag_vague_quantities
 
@@ -71,6 +73,12 @@ class TestVague(unittest.TestCase):
         text = "Ada beberapa orang yang datang."
         self.assertEqual([(q.text, q.kind.value) for q in tag_vague_quantities(text, "ms")],
                          [("beberapa", "amount")])
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#265: spoken koma is not read as a decimal mark")
+def test_ms_koma_is_the_decimal_mark():
+    # 2 + 5/10 = 2.5, one decimal mention
+    assert read("dua koma lima", "ms") == [("dua koma lima", "2.5", D)]
 
 
 if __name__ == "__main__":

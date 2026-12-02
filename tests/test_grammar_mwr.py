@@ -216,3 +216,8 @@ def test_mwr_a_lakh_count_before_kirod(text, expected):
 ])
 def test_mwr_a_count_of_lakhs_counts_kirod(text, expected):
     assert read(text, "mwr") == expected
+
+
+def test_mwr_arab_and_baarai_stay_words_without_a_number_word():
+    assert read("म्हैं अरब देस गयो हो", "mwr") == []
+    assert read("वो बारै गयो", "mwr") == []

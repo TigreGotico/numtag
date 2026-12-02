@@ -84,17 +84,13 @@ def _suffix_cue(lexicon: Lexicon, tokens: list[Token], k: int, listed: bool) -> 
     if any(t is not None and t.norm in lexicon.roman_series_nouns for t in (before, after)):
         return True
     name = _gap_name(tokens[k].gap) if before is None else None
-    if not listed and lexicon.roman_title_case_cue and (before is not None and _title_case(before) or name):
+    if not listed and lexicon.roman_title_case_cue and (before is not None and _title_case(before.text) or name):
         return True
     regnal = _regnal(lexicon, tokens, k) if before is not None else name is not None and _regnal_name(lexicon, tokens, k)
     return "\n" not in tokens[k].gap and regnal
 
 
-def _title_case(token: Token) -> bool:
-    return _title_case_word(token.text)
-
-
-def _title_case_word(word: str) -> bool:
+def _title_case(word: str) -> bool:
     return word[:1].isupper() and any(c.islower() for c in word[1:])
 
 
@@ -107,7 +103,7 @@ def _gap_name(gap: str) -> str | None:
     """The hyphenated name right before a numeral, each part in title case:
     "Jean-Paul" in "Jean-Paul II"."""
     match = _GAP_NAME.search(gap)
-    return match[1] if match and all(_title_case_word(part) for part in match[1].split("-")) else None
+    return match[1] if match and all(_title_case(part) for part in match[1].split("-")) else None
 
 
 def _spaced(tokens: list[Token], k: int) -> bool:
@@ -142,7 +138,7 @@ def _cue(lexicon: Lexicon, tokens: list[Token], k: int, word: bool, upper: bool,
     # a hyphenated name before the numeral is one title-case word: "Jean-Paul II"
     name = None if before is not None else _gap_name(tokens[k].gap)
     if before is not None and before.norm in lexicon.roman_series_nouns:
-        return not (word and lexicon.roman_pronoun_letters) or _title_case(before)
+        return not (word and lexicon.roman_pronoun_letters) or _title_case(before.text)
     if not word:
         # a German ordinal period may stand between: "im XIX. Jahrhundert"
         gaps = {"", "."} if lexicon.period_ordinals else {""}
@@ -150,7 +146,7 @@ def _cue(lexicon: Lexicon, tokens: list[Token], k: int, word: bool, upper: bool,
             and tokens[k + 1].gap[-1:].isspace() else None
         if after is not None and after.norm in lexicon.roman_series_nouns:
             return True
-        if upper and lexicon.roman_title_case_cue and (before is not None and _title_case(before) or name) \
+        if upper and lexicon.roman_title_case_cue and (before is not None and _title_case(before.text) or name) \
                 and len(value) <= _TITLE_CASE_CUE_DIGITS:
             return True
     regnal = _regnal(lexicon, tokens, k) if before is not None else name is not None and _regnal_name(lexicon, tokens, k)
@@ -165,7 +161,7 @@ def _regnal(lexicon: Lexicon, tokens: list[Token], k: int) -> bool:
     for words in (1, 2):
         first = k - words
         name = tokens[first:k]
-        if first < 1 or not all(_title_case(t) for t in name):
+        if first < 1 or not all(_title_case(t.text) for t in name):
             return False
         title, title_gap = tokens[first - 1], name[0].gap
         joined = title_gap.isspace() or title_gap.strip() == "." and len(title.text) == 1
@@ -195,7 +191,7 @@ def _initial(tokens: list[Token], k: int) -> bool:
     after, gap = tokens[k + 1], tokens[k + 1].gap
     if len(after.text) == 1 and after.text.isupper():
         return gap.strip(". ") == ""
-    return gap.isspace() and _title_case(after)
+    return gap.isspace() and _title_case(after.text)
 
 
 def _in_word(text: str, token: Token) -> bool:
