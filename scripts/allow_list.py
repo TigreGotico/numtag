@@ -756,6 +756,77 @@ def category_ar(row, got):
     if "سالب" in out: return "ar_minus"
     if "فاصلة" in out: return "ar_decimal"
     return None
+AAL_AN = "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf)"
+SRC.update({
+ "an_forms": AAL_AN + ": \"cuaranta y cuatro trallos\" (7.4) and \"Lo capítol siete\" (p. 52), so 4 is \"cuatro\" and 7 is \"siete\", 14 is \"catorce\" (AAL 7.4 \"catorcecientos\"), and the 4 of 400 is the same word as in \"cincocientos\" (SILVER: no saved source writes 400); ovos-number-parser writes \"catorze\", \"cuatre\", \"siet\" and \"cuatrecientos\".",
+ "an_uno": AAL_AN + ", 7.4: \"trenta y uno\", so a bare number ends in \"uno\"; ovos-number-parser writes \"un\" for it. Aragonese has no neuter numeral, so a call for the neuter reads the bare number. The masculine form before a noun is \"un\".",
+ "an_vintiun": AAL_AN + ", 3.4: \"vintiun\", written with no accent; ovos-number-parser writes \"vintiún\".",
+ "an_joiner": AAL_AN + ", 7.4: \"cuaranta mil, mil cincocientos\" and \"ciento diez\" write no joiner between two groups or after a hundred; numtag/lexicon/an.json, the setting joiner_between_groups \"never\". ovos-number-parser writes \"mil y un\".",
+ "an_millons": AAL_AN + ", 7.4: \"M'han tocau 35 millons en a lotería\"; ovos-number-parser writes \"millones\".",
+ "an_feminine": "numtag/lexicon/an.json, the entries una, vintiuna and docientas to noucientas (SILVER: the feminine of a hundred ends in -as, as in \"una\"; no saved source writes it). ovos-number-parser changes the last \"o\" of each word to \"a\" (\"zera\", \"das\", \"cinca\") and keeps \"vintiún\" and \"un\" after \"mil\" and \"ciento\".",
+ "an_short": "numtag/lexicon/an.json, the setting scale: Aragonese counts in the long scale only (AAL 7.4 \"millón, billón, trillón\"; the Wikipedia (an) «Millón» entry gives \"billón\" as 10^12), so a call for the short scale reads the long one.",
+ "an_range": "numtag/lexicon/an.json, the an writer: a number goes up to 999999999999999999999999, below the scale noun that the lexicon lacks (\"cuatrillón\"); past it spell raises ValueError, and ovos-number-parser writes a power of ten (\"un por diez elevau a trenta\").",
+ "an_scientific": "ovos-number-parser 0.31.5a2 numbers_an.py writes a power of ten from 10^15 (\"un por diez elevau a quince\"); numtag/lexicon/an.json, the an writer, reads the number in words with the scale nouns of the lexicon (\"mil billons\").",
+ "an_decimal": "numtag/lexicon/an.json, the an writer: the decimal part is read digit by digit (SILVER: no saved source reads a decimal part); ovos-number-parser reads a decimal part of several digits as one number.",
+ "an_no_ordinal": "numtag/lexicon/an.json, the an writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
+ "an_no_fraction": "numtag/lexicon/an.json, the an writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+})
+AN_TENS = {"trenta", "cuaranta", "cincuanta", "sixanta", "setanta", "uitanta", "novanta"}
+AN_TENS_ALL = AN_TENS | {t[:-1] + "o" for t in AN_TENS}
+def an_swap(word):
+    """The word with its last a or o (before a plural s) changed to the other, as ovos-number-parser changes the gender."""
+    stem, s = (word[:-1], "s") if word.endswith(("as", "os")) else (word, "")
+    return stem[:-1] + {"a": "o", "o": "a"}.get(stem[-1:], stem[-1:]) + s
+def an_tokens(onp, ours, gender):
+    """The reasons that turn the ovos-number-parser tokens into ours, or None when a token has no reason."""
+    onp = [t for i, t in enumerate(onp) if not (t == "y" and i and onp[i - 1] not in AN_TENS_ALL)]
+    reasons = []
+    if len(onp) != len(ours): return None
+    for t, m in zip(onp, ours):
+        spelled = re.sub(r"catorze", "catorce", re.sub(r"cuatre", "cuatro", re.sub(r"siet\b", "siete", t)))
+        if spelled != t: reasons.append("an_forms")
+        t = spelled
+        if t == m: continue
+        if t == "millones" and m == "millons": r = "an_millons"
+        elif t in ("un", "vintiún") and m in ("uno", "vintiuno"): r = "an_uno"
+        elif t == "vintiún" and m == "vintiun": r = "an_vintiun"
+        elif gender == "feminine" and (an_swap(t) == m or t.endswith("os") and t[:-2] + "as" == m or m in ("una", "vintiuna") and t in ("un", "vintiún")): r = "an_feminine"
+        elif gender == "neutral" and an_swap(t) == m: r = "an_feminine"
+        else: return None
+        reasons.append(r)
+    return reasons
+def category_an(row, got):
+    kw = row.get("kw", {})
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
+        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+    if "por diez elevau" in out: return "an_scientific" if got.get("out") else "an_range"
+    if got == {"err": "ValueError"}:
+        if row["fn"] == "ordinal" or kw.get("ordinals"): return "an_no_ordinal"
+        if row["fn"] == "fraction": return "an_no_fraction"
+        return "an_range"
+    words = out.split(), mine.split()
+    joined = [t for i, t in enumerate(words[0]) if not (t == "y" and i and words[0][i - 1] not in AN_TENS_ALL)]
+    reasons = ["an_joiner"] if len(joined) != len(words[0]) else []
+    head_onp, _, tail_onp = " ".join(joined).partition(" coma ")
+    head_mine, _, tail_mine = mine.partition(" coma ")
+    found = an_tokens(head_onp.split(), head_mine.split(), kw.get("gender"))
+    if found is None:
+        if kw.get("scale") == "short": return "an_short"
+        return "scientific" if kw.get("scientific") else None
+    reasons += found
+    if tail_onp != tail_mine:
+        digits = an_tokens(tail_onp.split(), tail_mine.split(), kw.get("gender"))
+        if digits is None and not (kw.get("digits") == "number" or "coma" in out): return None
+        reasons += digits or ["an_decimal"]
+    if kw.get("scientific"): reasons.insert(0, "scientific")
+    if kw.get("digits") == "number": reasons.insert(0, "digits_number")
+    if not reasons: return None
+    reasons = sorted(set(reasons))
+    key = "+".join(reasons)
+    SRC[key] = " ".join(SRC[r] for r in reasons)
+    return key
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
