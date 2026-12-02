@@ -10,10 +10,7 @@ from numtag.lexicon import CARDINAL_ROLES, LEXICONS, Lexicon, Scale, Unsupported
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import Form, Kind, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import PeriodCues, Token, fold, tokenize
-
-# The hyphen-minus and the minus sign that start a signed digit string.
-SIGNS = "-\u2212"
+from numtag.tokenize import SIGNS, PeriodCues, Token, fold, tokenize
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -183,6 +180,7 @@ def _comma_between_classes(lexicon: Lexicon, previous: Token, token: Token) -> b
 
 def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     grammar = Grammar(lexicon, run)
+    stripped = text.strip()
     mentions = []
     number_end = -1  # the run index after the last number
     count_end = -1  # the run index after the last sure cardinal
@@ -235,7 +233,7 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             pieces = pieces[:-1] + ((role, first_index, end, part_value + shift),)
         value = -value if negative != signed else value
         span = (run[i].start, run[best.end - 1].end)
-        reason = _reason(number_grammar, lexicon, run, start, best, alone=text.strip() == run[start].text,
+        reason = _reason(number_grammar, lexicon, run, start, best, alone=stripped == run[start].text,
                          signed=negative, cue=cue)
         words = run[start:best.end]
         kind = _kind(lexicon, words, best)
@@ -338,6 +336,19 @@ def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
     return place if place and place >= 2 else None
 
 
+_SCALE_EXPONENTS: dict[int, tuple[Lexicon, list[int]]] = {}
+
+
+def _scale_exponents(lexicon: Lexicon) -> list[int]:
+    """The sorted powers of ten of the scale words of ``lexicon``, kept per lexicon (a Lexicon is
+    unhashable, so the key is its id and the entry holds the lexicon alive)."""
+    if id(lexicon) not in _SCALE_EXPONENTS:
+        _SCALE_EXPONENTS[id(lexicon)] = lexicon, sorted(
+            {e.exponent for entries in lexicon.readings.values() for e in entries
+             if e.role in ("scale_numeral", "scale_noun")})
+    return _SCALE_EXPONENTS[id(lexicon)][1]
+
+
 def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
     """True when a joiner stands at each skipped place: zh "一百零五" is 105,
     and "一百五" is no 105. A place word multiplies the digit before it, or 1,
@@ -348,8 +359,7 @@ def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
     word: "一亿一百零七万" is 101070000, "一亿零五" is 100000005."""
     if any(t.is_digits for t in words):
         return True
-    scales = sorted({e.exponent for entries in lexicon.readings.values() for e in entries
-                     if e.role in ("scale_numeral", "scale_noun")})
+    scales = _scale_exponents(lexicon)
     terms: list[tuple[int, bool, bool]] = []  # (place, a joiner stands before it, a place word ends here)
     digit, joined = False, False
     for token in words:

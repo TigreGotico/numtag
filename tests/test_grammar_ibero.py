@@ -683,6 +683,12 @@ def test_es_the_fused_ordinals_of_19_23_and_31_to_39(text, expected):
     assert read(text, "es") == expected
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#342: a Catalan article with a fraction word splits")
+def test_ca_un_mig_and_un_dissete_are_fractions():
+    # 1/2 = 0.5; 1/17
+    assert read("un mig", "ca") == [("un mig", "0.5", F)]
+    assert read("un dissetè", "ca") == [("un dissetè", "1/17", F)]
+
 
 if __name__ == "__main__":
     unittest.main()

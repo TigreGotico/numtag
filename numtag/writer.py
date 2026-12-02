@@ -527,9 +527,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
         fraction = fraction[:places]
         top, bottom = fraction.lstrip("0"), "1" + "0" * len(fraction)
         spec = writer.decimal["by_case"][case or "nominative"]
-        category = lambda number: "one" if writer.plural_category(number) == "one" else "other"
-        return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][category(whole)],
-                         writer.render(spec["numerator"], top), writer.render(spec[category(top)], bottom)])
+        return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][_category(writer, spec["whole"], whole)],
+                         writer.render(spec["numerator"], top), writer.render(spec[_category(writer, spec, top)], bottom)])
     if fraction:
         fraction = fraction[:places]
         if decimals == "number":
@@ -539,6 +538,14 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             spoken = [writer.render(ruleset, d) for d in fraction]
         text += " " + " ".join([word, *spoken])
     return text
+
+
+def _category(writer: Writer, forms: dict, number: str) -> str:
+    """The key of ``forms`` for a number: ``zero`` for 0, else its plural category when ``forms`` has it, else ``other``."""
+    if number == "0" and "zero" in forms:
+        return "zero"
+    category = writer.plural_category(number)
+    return category if category in forms else "other"
 
 
 def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, word: str | None) -> str:
