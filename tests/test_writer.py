@@ -298,6 +298,37 @@ class TestHindi(unittest.TestCase):
                          ["इक्कीस", "एक सौ एक", "एक लाख पचास हज़ार", "दस लाख",
                           "बारह करोड़ चौंतीस लाख छप्पन हज़ार सात सौ नवासी"])
 
+    def test_hajar_without_the_nukta_comes_after_hazar(self):
+        # CLDR RBNF hi "1000: ←← हज़ार[ →→];" first; Guru 1927 §176 p. 128 prints "साढ़े तीन हजार" = 3500 without the nukta
+        def every(value):
+            return [s.text for s in spell(value, "hi")]
+        self.assertEqual(every("1000"), ["एक हज़ार", "एक हजार"])
+        self.assertEqual(every("12000"), ["बारह हज़ार", "बारह हजार"])
+        self.assertEqual(every("-3000"), ["ऋण तीन हज़ार", "ऋण तीन हजार"])
+        self.assertEqual(every("123456"), ["एक लाख तेईस हज़ार चार सौ छप्पन", "एक लाख तेईस हजार चार सौ छप्पन"])
+        self.assertEqual(every("2500")[:2], ["दो हज़ार पाँच सौ", "दो हजार पाँच सौ"])
+        self.assertEqual(every("999"), ["नौ सौ निन्यानवे"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the place word of a scale fraction comes from the first cardinal "
+                       "rule set; no format 15 key gives it a variant spelling, so साढ़े तीन हजार is not offered")
+    def test_hajar_after_a_scale_fraction(self):
+        self.assertIn("साढ़े तीन हजार", [s.text for s in spell("3500", "hi")])
+
+    def test_the_reader_reads_every_hajar_spelling_back(self):
+        values = [1000, 2500, 12000, 123456, 3500, 100000, 1000000, 99999, 123456789]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 9), 200)
+        failures = []
+        for value in values:
+            spellings = [s.text for s in spell(str(value), "hi")]
+            hajar = [spellings[0].replace("हज़ार", "हजार")] if value // 1000 % 100 else []
+            if ("हज़ार" in spellings[0]) != bool(hajar) or [t for t in spellings if "हजार" in t] != hajar:
+                failures.append((value, spellings))
+            for text in spellings:
+                found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "hi")]
+                if found != [(text, str(value), Kind.CARDINAL)]:
+                    failures.append((value, text, found))
+        self.assertEqual(failures[:5], [])
+
     def test_ordinals_by_gender(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1", "4", "6", "7", "9", "100", "101")],
                          ["पहला", "चौथा", "छठा", "सातवाँ", "नवाँ", "एक सौवाँ", "एक सौ एकवाँ"])
@@ -339,7 +370,7 @@ class TestHindi(unittest.TestCase):
     def test_a_fraction_word_counts_a_scale_word(self):
         """Guru 1927 §176 p. 128: "सवा सौ" = 125; ढाई सौ = 250; "साढ़े तीन हजार" = 3500; "पौने पाँच लाख" = 475000."""
         cases = (("125", "सवा सौ"), ("250", "ढाई सौ"), ("3500", "साढ़े तीन हज़ार"), ("475000", "पौने पाँच लाख"))
-        self.assertEqual([[s.text for s in spell(v, "hi")][1:] for v, _ in cases], [[text] for _, text in cases])
+        self.assertEqual([[s.text for s in spell(v, "hi")][-1:] for v, _ in cases], [[text] for _, text in cases])
         self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "hi")] for _, t in cases],
                          [[(t, v)] for v, t in cases])
 
@@ -348,7 +379,8 @@ class TestHindi(unittest.TestCase):
         values = ("250", "75", "500", "150", "225", "975", "1025", "1250")
         self.assertEqual([[s.text for s in spell(v, "hi")] for v in values],
                          [["दो सौ पचास", "ढाई सौ"], ["पचहत्तर"], ["पाँच सौ"], ["एक सौ पचास"], ["दो सौ पच्चीस"],
-                          ["नौ सौ पचहत्तर"], ["एक हज़ार पच्चीस"], ["एक हज़ार दो सौ पचास", "सवा हज़ार"]])
+                          ["नौ सौ पचहत्तर"], ["एक हज़ार पच्चीस", "एक हजार पच्चीस"],
+                          ["एक हज़ार दो सौ पचास", "एक हजार दो सौ पचास", "सवा हज़ार"]])
 
     def test_pav_is_a_variant_of_a_quarter(self):
         # Guru 1927 §175 p. 127: "पाव = ¼"
