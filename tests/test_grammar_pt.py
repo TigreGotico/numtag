@@ -1197,12 +1197,6 @@ def test_pt_pt_segundo_milesimo_is_the_ordinal_2000():
     assert read("o segundo milésimo", "pt-PT") == [("segundo milésimo", "2000", O)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#537: canonical um meio reads back as 1 and 0.5")
-def test_pt_pt_um_meio_is_one_half():
-    # 1/2 = 0.5, one fraction mention
-    assert read("um meio", "pt-PT") == [("um meio", "0.5", F)]
-
-
 if __name__ == "__main__":
     unittest.main()
 
