@@ -29,7 +29,7 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 14
+FORMAT_VERSION = 15
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -40,9 +40,10 @@ FORMAT_VERSION = 14
 # newer the keys of V9_SETTINGS, only a version 10 file or newer the keys of
 # V10_WORDS, only a version 11 file or newer the cue keys of V11_WORDS, only a
 # version 12 file or newer the keys of V12_WORDS, only a version 13 file or
-# newer the scale entry keys of V13_SCALE_KEYS, and only a version 14 file the
-# fraction key ``variant_words``.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
+# newer the scale entry keys of V13_SCALE_KEYS, only a version 14 file or newer
+# the fraction key ``variant_words``, and only a version 15 file the fraction
+# key ``scale_words``.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -56,6 +57,7 @@ V11_VERSION = 11
 V12_VERSION = 12
 V13_VERSION = 13
 V14_VERSION = 14
+V15_VERSION = 15
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -745,6 +747,7 @@ FRACTION_KEYS = frozenset((
     "by_count",
     "numerator",
     "variant_words",
+    "scale_words",
     "source",
 ))
 ITEM_KEYS = frozenset(("value", "source"))
@@ -815,6 +818,7 @@ def _check(lang: str, data: dict) -> None:
                 raise ValueError(f"{lang}: the writer {', '.join(keys)} needs format_version {V4_VERSION}")
             _needs(lang, data, "decimal", data["writer"]["decimal"], ("variant_word",), V7_VERSION)
             _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("variant_words",), V14_VERSION)
+            _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("scale_words",), V15_VERSION)
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}

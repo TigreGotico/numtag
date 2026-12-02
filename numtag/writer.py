@@ -331,7 +331,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
                 spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
-        for text in _fraction_words(writer, ruleset, value):
+        extra = _scale_fractions(writer, ruleset, value)
+        for text in [*_fraction_words(writer, ruleset, value), *extra]:
             if all(text != seen.text for seen in spellings):
                 spellings.append(Spelling(text, SpellingReason.VARIANT_SPELLING, len(spellings)))
     if form is SpokenForm.CARDINAL and "/" in value:
@@ -366,6 +367,73 @@ def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
     if form and number != "0" and digits.compare(number, "100") < 0:
         return [form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))]
     return []
+
+
+@cache
+def _place_words(name: str) -> tuple[tuple[int, str], ...]:
+    """The writer's own place words that "one" counts, by exponent: hi (2, "सौ"), (3, "हज़ार"), (5, "लाख")."""
+    writer = _writer(name)
+    ruleset = writer.variants(SpokenForm.CARDINAL, None, None)[0]["ruleset"]
+    one = writer.render(ruleset, "1") + " "
+    places = []
+    for exponent in range(2, 19):
+        try:
+            text = writer.render(ruleset, "1" + "0" * exponent)
+        except ValueError:
+            break
+        if text.startswith(one) and " " not in text[len(one):]:
+            places.append((exponent, text[len(one):]))
+    return tuple(places)
+
+
+@cache
+def _named_decimals(name: str) -> frozenset[str]:
+    """The decimals of the parts that ``scale_words`` names: hi "25", "5", "75"."""
+    allowed = _writer(name).block["fraction"]["scale_words"]
+    found = set()
+    for key in (*allowed.get("words", ()), *allowed.get("mixed_words", ())):
+        top, bottom = key.split("/")
+        rest = digits.divide_whole(top, bottom)[1]
+        for places in (1, 2):
+            whole, left = digits.divide_whole(digits.shift(rest, places), bottom)
+            if left == "0":
+                found.add(whole.zfill(places).rstrip("0"))
+                break
+    found.discard("")
+    return frozenset(found)
+
+
+def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
+    """A whole number as a fraction word that counts a place word, for the fractions that
+    ``scale_words`` lists: hi "सवा सौ" is 125, "पौने पाँच लाख" is 475000 (Guru 1927 §176)."""
+    spec = writer.block.get("fraction")
+    if not spec or "scale_words" not in spec or not _is_digits(value):
+        return []
+    allowed = spec["scale_words"]
+    value = digits.normalise(value)
+    places = _place_words(writer.name)
+    found = []
+    for k, (exponent, place) in enumerate(places):
+        if exponent >= len(value) + 2:
+            break
+        if "places" in allowed and exponent not in allowed["places"]:
+            continue
+        padded = value.zfill(exponent + 1)
+        whole, rest = padded[:-exponent], padded[-exponent:].rstrip("0")
+        if rest not in _named_decimals(writer.name):
+            continue
+        top, bottom = as_fraction(f"{whole}.{rest}").split("/")
+        part = f"{digits.divide_whole(top, bottom)[1]}/{bottom}"
+        count = digits.add(whole, "1") if "{next}" in spec["mixed_words"].get(part, "") else whole
+        if k + 1 < len(places) and len(count) > places[k + 1][0] - exponent:  # the count stays below the next place
+            continue
+        if f"{top}/{bottom}" in spec.get("words", {}):
+            if f"{top}/{bottom}" in allowed.get("words", ()):
+                found.append(f"{spec['words'][f'{top}/{bottom}']} {place}")
+            continue
+        if whole != "0" and part in allowed.get("mixed_words", ()):
+            found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
+    return found
 
 
 def _place_of(lexicon, word: str) -> int | None:

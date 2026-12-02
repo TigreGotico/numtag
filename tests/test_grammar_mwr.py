@@ -123,6 +123,8 @@ def test_mwr_prefix_addends_and_a_lone_hundred(text, expected):
     ("सौ में सूं पांच भाग", [("सौ में सूं पांच भाग", "0.05", F)]),
     # बटा before a lone सौ: 24/100
     ("चौबीस बटा सौ हिस्सो", [("चौबीस बटा सौ", "0.24", F)]),
+    # Bahal p. 60 prints "1½ डोड, डोडौ"
+    ("डोडौ सेर घी", [("डोडौ", "1.5", F)]),
     # a half before a feminine noun: 1/2
     ("आधी रोटी", [("आधी", "0.5", F)]),
 ])

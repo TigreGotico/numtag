@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format versions 1 to 14",
+  "title": "numtag lexicon, format versions 1 to 15",
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     },
     "extends": {
       "type": "string"
@@ -243,6 +243,7 @@
             "words": {"type": "object", "propertyNames": {"pattern": "^[1-9][0-9]*/[1-9][0-9]*$"}, "additionalProperties": {"type": "string"}}, "mixed_words": {"type": "object", "propertyNames": {"pattern": "^[1-9][0-9]*/[1-9][0-9]*$"}, "additionalProperties": {"type": "string"}},
             "ruleset": {"type": "string"},
             "variant_words": {"type": "object", "propertyNames": {"pattern": "^([1-9][0-9]*)?/[1-9][0-9]*$"}, "additionalProperties": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}},
+            "scale_words": {"type": "object", "properties": {"words": {"$ref": "#/$defs/fractions"}, "mixed_words": {"$ref": "#/$defs/fractions"}, "places": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 2}}}, "additionalProperties": false},
             "by_count": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {"count": {"type": "string"}, "ruleset": {"type": "string"}}, "required": ["count", "ruleset"], "additionalProperties": false}},
             "numerator": {"type": "string"},
             "plural": {"oneOf": [{"type": "string"}, {"type": "object", "additionalProperties": {"type": "string"}}]},
@@ -266,6 +267,7 @@
     }
   },
   "$defs": {
+    "fractions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[1-9][0-9]*/[1-9][0-9]*$"}},
     "cue": {
       "type": "object",
       "properties": {
@@ -310,7 +312,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -324,7 +326,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}}, "then": {"properties": {"words": {"properties": {"unspaced_cued_word": {"properties": {"context": {"items": {"not": {"required": ["words"]}}}}}}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}, "then": {"properties": {"words": {"not": {"required": ["cued_number"]}}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}, "then": {"properties": {"entries": {"items": {"not": {"properties": {"role": {"enum": ["hundred_multiplier", "scale_noun", "scale_numeral", "ten_multiplier"]}}, "required": ["role", "weak_alone"]}}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}}
   ],
   "if": {
     "required": [
