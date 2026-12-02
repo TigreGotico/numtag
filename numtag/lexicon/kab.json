@@ -54,8 +54,8 @@
       "source": "Tatoeba sentence 11376255 \"alef u tesεemya u xemsin\", 11387744 \"zuǧ alaf u rebεa\": these write \"u\" after the thousands. No saved page shows the last group after the thousands without \"u\", so the reader takes both forms."
     },
     "tens_order": {
-      "value": "unit_ten",
-      "source": "languagesandnumbers.com, \"Counting in Kabyle\": \"starting with the unit, followed by the conjunction u , then the ten\"."
+      "value": "both",
+      "source": "languagesandnumbers.com, \"Counting in Kabyle\": \"starting with the unit, followed by the conjunction u , then the ten\"; the writer keeps that order. SILVER for the reader taking the ten first: Tatoeba sentence 12709086 \"mraw d yiwen\" (\"eleven\") writes the Berber ten first, and the benchmark rows \"ɛecrin d rebɛa\" (24), \"tesɛin d tlata\" (93) write every ten first; no saved page shows \"ɛecrin d\" and a unit."
     },
     "ordinal_style": {
       "value": "last_word",
