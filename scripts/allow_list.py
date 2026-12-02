@@ -756,6 +756,61 @@ def category_ar(row, got):
     if "سالب" in out: return "ar_minus"
     if "فاصلة" in out: return "ar_decimal"
     return None
+ALLA_AST = "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80)"
+SRC.update({
+ "ast_cientu": ALLA_AST + ", 2.7.1.3: \"cientu un, cientu venti\"; 2.7.1.1 lists \"cien ~ cientu\"; ovos-number-parser writes \"ciento\" before a rest.",
+ "ast_joiner": ALLA_AST + ", 2.7.1.3: \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\" write no \"y\" after a hundred or after mil, and 2.7.1.2 puts \"y\" only between a ten and a unit; ovos-number-parser writes \"mil y un\" and \"trescientos y cuarenta\".",
+ "ast_feminine": ALLA_AST + ", 2.7.1.1: \"un ~ unu (una)\" and \"doscientos -es\" give the feminine of one and of the hundreds only (\"mil doscientes\", 2.7.1.3); ventiuna is SILVER (lexicon numtag/lexicon/ast.json, the entry ventiuna); ovos-number-parser changes the last vowel of other words (\"cera\", \"das\", \"doscientas\").",
+ "ast_neuter": ALLA_AST + ", 2.7.1.1 lists no neuter numeral, so a call for the neuter reads the bare number; ovos-number-parser changes the last vowel of some words (\"tros\").",
+ "ast_decimal": "numtag/lexicon/ast.json, words.decimal_marker: the decimal marker is \"coma\" and \"puntu\" is no decimal marker (SILVER: a lead from ovos-number-parser numbers_ast.py, which also writes \"punto\"); each decimal digit is read on its own.",
+ "ast_short": "numtag/lexicon/ast.json, the setting scale: Asturian counts in the long scale only (en.wiktionary, Asturian \"billón\": \"trillion; 10^12\"), so a call for the short scale reads the long one.",
+ "ast_range": "numtag/lexicon/ast.json, the ast writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trillón\"); past it spell raises ValueError.",
+ "ast_no_ordinal": "numtag/lexicon/ast.json, the ast writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
+ "ast_no_fraction": "numtag/lexicon/ast.json, the ast writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+})
+AST_TENS = {"trenta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"}
+AST_TENS |= {w[:-1] + "u" for w in AST_TENS}
+def ast_swapped(m, t):
+    """True when the two words differ only in the vowel that ends the word (before a plural s)."""
+    tail = (lambda w: (w[:-2], w[-2], w[-1]) if w.endswith("s") else (w[:-1], w[-1], ""))
+    (hm, vm, sm), (ht, vt, st) = tail(m), tail(t)
+    return hm == ht and sm == st and vm != vt and vm in "aeou" and vt in "aeou"
+def ast_tokens(onp, ours, gender):
+    """The reasons that turn the ovos-number-parser tokens into ours, or None when a token has no reason."""
+    reasons = []
+    kept = [t for i, t in enumerate(onp) if not (t == "y" and i and onp[i - 1] not in AST_TENS)]
+    if len(kept) != len(onp): reasons.append("ast_joiner")
+    if len(kept) != len(ours): return None
+    for t, m in zip(kept, ours):
+        if t == m: continue
+        if t == "ciento" and m == "cientu": r = "ast_cientu"
+        elif gender == "feminine" and (m in ("una", "ventiuna") or m.endswith("ientes")) or gender == "feminine" and ast_swapped(m, t): r = "ast_feminine"
+        elif gender == "neutral" and ast_swapped(m, t): r = "ast_neuter"
+        else: return None
+        reasons.append(r)
+    return reasons
+def category_ast(row, got):
+    kw = row.get("kw", {})
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
+        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+    if got == {"err": "ValueError"}:
+        if row["fn"] == "ordinal" or kw.get("ordinals"): return "ast_no_ordinal"
+        if row["fn"] == "fraction": return "ast_no_fraction"
+        return "ast_range"
+    head_onp, _, tail_onp = out.partition(" punto ")
+    head_mine, _, tail_mine = mine.partition(" coma ")
+    reasons = ["ast_decimal"] if " punto " in out else []
+    found = ast_tokens(head_onp.split(), head_mine.split(), kw.get("gender"))
+    if found is None:
+        return "ast_short" if kw.get("scale") == "short" else None
+    reasons += found
+    if kw.get("scientific"): reasons.insert(0, "scientific")
+    if not reasons: return None
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
