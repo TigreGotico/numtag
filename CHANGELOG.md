@@ -1,8 +1,31 @@
 # Changelog
 
+## [0.58.0a6](https://github.com/TigreGotico/numtag/tree/0.58.0a6) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a5...0.58.0a6)
+
+**Merged pull requests:**
+
+- test: strict xfail hygiene and full-value assertions [\#563](https://github.com/TigreGotico/numtag/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(kab\): tens and units joined by d are one number [\#562](https://github.com/TigreGotico/numtag/pull/562) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(ar\): cardinal writer with gender [\#561](https://github.com/TigreGotico/numtag/pull/561) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: README, docs index, navigation and agent hints [\#555](https://github.com/TigreGotico/numtag/pull/555) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.58.0a5](https://github.com/TigreGotico/numtag/tree/0.58.0a5) (2026-12-02)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a1...0.58.0a5)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a4...0.58.0a5)
+
+## [0.58.0a4](https://github.com/TigreGotico/numtag/tree/0.58.0a4) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a3...0.58.0a4)
+
+## [0.58.0a3](https://github.com/TigreGotico/numtag/tree/0.58.0a3) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a2...0.58.0a3)
+
+## [0.58.0a2](https://github.com/TigreGotico/numtag/tree/0.58.0a2) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a1...0.58.0a2)
 
 **Merged pull requests:**
 
@@ -641,10 +664,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.45.0a1...0.46.0a1)
 
-**Merged pull requests:**
-
-- feat: Marwari \(mwr\) lexicon, reader and writer [\#384](https://github.com/TigreGotico/numtag/pull/384) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.45.0a1](https://github.com/TigreGotico/numtag/tree/0.45.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.44.0a1...0.45.0a1)
@@ -664,8 +683,6 @@
 **Merged pull requests:**
 
 - feat: bn writer for cardinals and ordinals 1-10 [\#390](https://github.com/TigreGotico/numtag/pull/390) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: Kabyle writer [\#379](https://github.com/TigreGotico/numtag/pull/379) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: Hindi writer [\#378](https://github.com/TigreGotico/numtag/pull/378) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.41.0a3](https://github.com/TigreGotico/numtag/tree/0.41.0a3) (2026-11-26)
 
