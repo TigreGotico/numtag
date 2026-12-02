@@ -127,7 +127,7 @@ def test_each_group_reaches_its_floor():
         print("\ngroup | floor old | floor new | rows old | rows new")
         for group in scores:
             if group in refused or (old_floors.get(group), old_rows.get(group)) != (floors[group], counts[group]):
-                note = "  REFUSED" if group in refused else "  re-based" if floors[group] < old_floors[group] else ""
+                note = "  REFUSED" if group in refused else "  re-based" if floors[group] < old_floors.get(group, 0) else ""
                 print(f"{group} | {old_floors.get(group)} | {floors[group]} | {old_rows.get(group)} | {counts[group]}{note}")
         assert not refused, "floor would go down with the same rows: " + "; ".join(
             f"{g!r} floor {old_floors[g]} score {scores[g]:.4f} rows {counts[g]}" for g in refused)
