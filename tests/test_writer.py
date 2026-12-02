@@ -246,6 +246,49 @@ class TestDecimalFractionWords(unittest.TestCase):
         self.assertEqual([s.text for s in spell("2.25", "ne", decimals="digits")], ["दुई दशमलव दुई पाँच"])
 
 
+# Internetová jazyková příručka §791 (Papers/Languages/Slavic/ijc_prirucka_791_viceslovne_cislovkove_vyrazy.html),
+# the first form of each example, with the part word that the page shows in parentheses.
+CS_PAGE = {"0.1": "nula celá jedna desetina", "0.2": "nula celá dvě desetiny", "0.5": "nula celá pět desetin",
+           "1.2": "jedna celá dvě desetiny", "1.4": "jedna celá čtyři desetiny", "1.9": "jedna celá devět desetin",
+           "2.3": "dvě celé tři desetiny", "5.1": "pět celých jedna desetina",
+           "25.4": "dvacet pět celých čtyři desetiny", "100.6": "sto celých šest desetin",
+           "103.8": "sto tři celé osm desetin", "1000.05": "tisíc celých pět setin",
+           "1024.007": "tisíc dvacet čtyři celé sedm tisícin"}
+CS_SILVER = {"1.5": "jedna celá pět desetin", "-1.5": "minus jedna celá pět desetin",
+             "3.14": "tři celé čtrnáct setin", "12.25": "dvanáct celých dvacet pět setin"}
+
+
+class TestCzechDecimal(unittest.TestCase):
+    def test_a_decimal_reads_as_the_examples_of_the_page(self):
+        for value, text in CS_PAGE.items():
+            with self.subTest(value):
+                self.assertEqual(spell(value, "cs")[0].text, text)
+
+    def test_a_decimal_that_the_page_does_not_show_follows_its_pattern(self):
+        for value, text in CS_SILVER.items():
+            with self.subTest(value):
+                self.assertEqual(spell(value, "cs")[0].text, text)
+
+    def test_a_decimal_reads_back_as_one_mention_of_its_value(self):
+        for value in (*CS_PAGE, *CS_SILVER):
+            with self.subTest(value):
+                found = tag_numbers(spell(value, "cs")[0].text, "cs")
+                self.assertEqual([(m.kind, m.value) for m in found], [(Kind.DECIMAL, value)])
+
+    def test_the_short_form_of_the_page_reads_back(self):
+        for text, value in (("jedna celá dvě", "1.2"), ("jedna celá dva", "1.2"), ("dvě celé tři", "2.3"),
+                            ("pět celých jedna", "5.1"), ("nula celá pět", "0.5"), ("sto tři celých osm", "103.8")):
+            with self.subTest(text):
+                self.assertEqual([(m.kind, m.value) for m in tag_numbers(text, "cs")], [(Kind.DECIMAL, value)])
+
+
+class TestDecimalPlural(unittest.TestCase):
+    def test_a_lexicon_with_two_categories_reads_as_before(self):
+        self.assertEqual(spell("2.5", "ru")[0].text, "две целых пять десятых")
+        self.assertEqual(spell("1.5", "ru")[0].text, "одна целая пять десятых")
+        self.assertEqual(spell("0.5", "ru")[0].text, "ноль целых пять десятых")
+
+
 class TestFractionVariantWords(unittest.TestCase):
     """The ``variant_words`` of the fraction block follow the canonical form (#522, #523, #526)."""
 

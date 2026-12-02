@@ -41,9 +41,10 @@ FORMAT_VERSION = 15
 # V10_WORDS, only a version 11 file or newer the cue keys of V11_WORDS, only a
 # version 12 file or newer the keys of V12_WORDS, only a version 13 file or
 # newer the scale entry keys of V13_SCALE_KEYS, only a version 14 file or newer
-# the fraction key ``variant_words``, and only a version 15 file the fraction
-# key ``scale_words``.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+# the fraction key ``variant_words``, only a version 15 file or newer the
+# fraction key ``scale_words``, and only a version 16 file the plural category
+# keys of a decimal case and the key ``zero`` of its whole word.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -58,6 +59,7 @@ V12_VERSION = 12
 V13_VERSION = 13
 V14_VERSION = 14
 V15_VERSION = 15
+V16_VERSION = 16
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -819,6 +821,8 @@ def _check(lang: str, data: dict) -> None:
             _needs(lang, data, "decimal", data["writer"]["decimal"], ("variant_word",), V7_VERSION)
             _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("variant_words",), V14_VERSION)
             _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("scale_words",), V15_VERSION)
+            if data["format_version"] < V16_VERSION and (keys := _v16_keys(data["writer"]["decimal"])):
+                raise ValueError(f"{lang}: the decimal key {', '.join(map(repr, keys))} needs format_version {V16_VERSION}")
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}
@@ -871,6 +875,14 @@ def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> 
         raise ValueError(f"{lang}: the key {', '.join(map(repr, keys))} in {where} needs format_version {version}")
 
 
+def _v16_keys(decimal: dict) -> list[str]:
+    """The keys of a decimal case and of its whole word that only version 16 reads."""
+    found = set()
+    for spec in decimal.get("by_case", {}).values():
+        found |= (set(spec) - DECIMAL_CASE_KEYS) | (set(spec["whole"]) - {"one", "other"})
+    return sorted(found)
+
+
 def _v4_keys(writer: dict) -> list[str]:
     """The keys and values of the writer block that only version 4 reads."""
     decimal = writer["decimal"]
@@ -921,8 +933,10 @@ def _check_writer(lang: str, writer: dict) -> None:
         if "by_case" not in writer["decimal"]:
             raise ValueError(f"{lang}: the decimal read 'fraction' needs 'by_case'")
         for case, spec in writer["decimal"]["by_case"].items():
-            _refuse(lang, f"decimal case {case!r}", spec, DECIMAL_CASE_KEYS)
-            for key in ("numerator", "one", "other"):
+            categories = {entry["category"] for entry in writer.get("plural", ())}
+            _refuse(lang, f"decimal case {case!r}", spec, DECIMAL_CASE_KEYS | categories)
+            _refuse(lang, f"the whole word of decimal case {case!r}", spec["whole"], categories | {"zero", "one", "other"})
+            for key in spec.keys() - {"whole"}:
                 if spec[key] not in writer["rulesets"]:
                     raise ValueError(f"{lang}: decimal case {case!r} names the unknown rule set {spec[key]!r}")
     _refuse(lang, "scientific", writer.get("scientific", {}), SCIENTIFIC_KEYS)
