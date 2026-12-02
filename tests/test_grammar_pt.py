@@ -67,6 +67,19 @@ class TestBindingRulings(unittest.TestCase):
                          [("dois milhões de dúzias", "24000000", C), ("três milhões", "3000000", C)])
 
 
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "meio" is the count of one half, as "um terço" is one third.
+    def test_um_meio_is_one_half_in_both_variants(self):
+        for lang in ("pt-PT", "pt-BR"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("um meio", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("Misture um meio de cada.", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("meio", lang), [("meio", "0.5", F)])
+
+    def test_um_meio_dia_is_still_the_article_and_noon(self):
+        self.assertEqual(read("um meio-dia", "pt-PT"), [("um", "1", C)])
+
+
 class TestHalves(unittest.TestCase):
     def test_a_half_after_a_collective_is_half_a_group(self):
         # 2 x 12 + 12 / 2 = 30

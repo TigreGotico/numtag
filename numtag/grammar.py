@@ -1199,8 +1199,9 @@ class Grammar:
             lone = self._lone_glued_denominator(j)
             found += [replace(f, value=_sum(run) + f.value, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts)
                       for f in self.fractions(j)]
-            # "dois mil e terço", "dois milhões e quarto"
-            if not self.lex.part_after_joiner_needs_article:
+            # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
+            # also keeps "meio quilo" apart from the whole
+            if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half"):
                 found += [Parse(j + 1, _sum(run) + Rational("1", e.value),
                                 parts=parts + _piece(Role.DENOMINATOR, j, j + 1, Rational(e.value)))
                           for e in self._readings(j, "denominator") if not e.plural]

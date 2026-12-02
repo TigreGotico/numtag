@@ -7,7 +7,7 @@ from helpers import read
 from numtag import tag_numbers
 from numtag.writer import spell
 
-C, O = "cardinal", "ordinal"
+C, O, F = "cardinal", "ordinal", "fraction"
 
 
 def it(text: str) -> list[tuple[str, str, str]]:
@@ -16,6 +16,15 @@ def it(text: str) -> list[tuple[str, str, str]]:
 
 def confidence(text: str, lang: str) -> list[tuple[str, float]]:
     return [(m.text, m.confidence) for m in tag_numbers(text, lang)]
+
+
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "mezzo" is the count of one half, as "un terzo" is one third.
+    def test_un_mezzo_is_one_half(self):
+        self.assertEqual(it("un mezzo"), [("un mezzo", "0.5", F)])
+        self.assertEqual(it("Aggiungi un mezzo di zucchero."), [("un mezzo", "0.5", F)])
+        self.assertEqual(it("mezzo"), [("mezzo", "0.5", F)])
+        self.assertEqual(it("un mezzogiorno"), [("un", "1", C)])
 
 
 class TestCompoundWords(unittest.TestCase):
