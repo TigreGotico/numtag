@@ -930,6 +930,13 @@ class TestGalician(unittest.TestCase):
         self.assertEqual(self.say("0.0183", places=4), "cento oitenta e tres dez milésimas")
         self.assertEqual(self.say("1.00001", places=5), "unha unidade e unha cenmilésima")
 
+    def test_the_hundred_thousandth_reads_back(self):
+        # Xunta unidade 8, exercise 2: "unha unidade e unha cenmilésima" is 1,00001
+        self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "gl")] for t in
+                          ("unha unidade e unha cenmilésima", "cinco unidades e tres cenmilésimas")],
+                         [[("unha unidade e unha cenmilésima", "1.00001")],
+                          [("cinco unidades e tres cenmilésimas", "5.00003")]])
+
     def test_the_digit_reading_is_the_second_form(self):
         self.assertEqual([s.text for s in spell("2.5", "gl")], ["dúas unidades e cinco décimas", "dous coma cinco"])
         self.assertEqual([s.text for s in spell("16.725", "gl")][1], "dezaseis coma sete dous cinco")

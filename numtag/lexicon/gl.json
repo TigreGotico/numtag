@@ -1201,6 +1201,21 @@
    "source": "RAG Normas 16.4 Partitivos: \"medio, -a\", \"terzo, -a\", \"cuarto, -a\", \"onceavo, -a\", \"doceavo, -a\", \"centésimo, -a\", \"milésimo, -a\", \"millonésimo, -a\"; \"a partir de 1/11 [...] o partitivo faise engadindo ao cardinal o sufixo -avo: (1/16) un dezaseisavo\""
   },
   {
+   "word": "cenmilésima",
+   "role": "denominator",
+   "value": "100000",
+   "gender": "feminine",
+   "source": "Xunta de Galicia, Matemáticas, unidade 8, «Números racionais decimais», exercise 2 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"unha unidade e unha cenmilésima\" is 1,00001; the plural follows the other part words"
+  },
+  {
+   "word": "cenmilésimas",
+   "role": "denominator",
+   "value": "100000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Xunta de Galicia, Matemáticas, unidade 8, «Números racionais decimais», exercise 2 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"unha unidade e unha cenmilésima\" is 1,00001; the plural follows the other part words"
+  },
+  {
    "word": "millonésimo",
    "role": "denominator",
    "value": "1000000",
