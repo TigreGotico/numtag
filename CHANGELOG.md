@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.54.3a1](https://github.com/TigreGotico/numtag/tree/0.54.3a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.2a1...0.54.3a1)
+
+**Merged pull requests:**
+
+- fix\(pt\): write "e" before a round last class [\#545](https://github.com/TigreGotico/numtag/pull/545) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: pin numtag-benchmark 941cc079 \(nl, da, bn canonical rows\) [\#541](https://github.com/TigreGotico/numtag/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(writer\): mwr offers डोडौ, साढौ तीन and साढौ तीन सौ [\#540](https://github.com/TigreGotico/numtag/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.54.2a1](https://github.com/TigreGotico/numtag/tree/0.54.2a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.1a1...0.54.2a1)
@@ -674,17 +684,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.36.1a1...0.36.2a1)
 
-**Merged pull requests:**
-
-- fix: ar reader reads Levantine pre-noun احدعشر, تنعشر, تلات [\#346](https://github.com/TigreGotico/numtag/pull/346) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.36.1a1](https://github.com/TigreGotico/numtag/tree/0.36.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.36.0a1...0.36.1a1)
-
-**Merged pull requests:**
-
-- fix: ar reader reads Levantine تنعش \(12\) [\#345](https://github.com/TigreGotico/numtag/pull/345) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.36.0a1](https://github.com/TigreGotico/numtag/tree/0.36.0a1) (2026-11-26)
 
@@ -693,10 +695,6 @@
 ## [0.35.0a1](https://github.com/TigreGotico/numtag/tree/0.35.0a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.34.0a1...0.35.0a1)
-
-**Merged pull requests:**
-
-- feat: English writer [\#344](https://github.com/TigreGotico/numtag/pull/344) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.34.0a1](https://github.com/TigreGotico/numtag/tree/0.34.0a1) (2026-11-26)
 
