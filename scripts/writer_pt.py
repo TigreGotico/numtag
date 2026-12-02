@@ -51,9 +51,10 @@ rs = {}
 for scale in ("long", "short"):
     for g in "mf":
         rs[f"cardinal-{g}-{scale}"] = {"source": SRC, "rules": cardinal(g, scale)[0]}
-        rs[f"cardinal-{g}-{scale}-e"] = {"source": SRC + ", %%spellout-cardinal-*-with-e", "rules": [R(0, f" e =%cardinal-{g}-{scale}="), R(100, f"→%optional-e→=%cardinal-{g}-{scale}="), R(1000, f" =%cardinal-{g}-{scale}=")]}
+        rs[f"cardinal-{g}-{scale}-e"] = {"source": SRC + ", %%spellout-cardinal-*-with-e", "rules": [R(0, f" e =%cardinal-{g}-{scale}="), R(100, f"→%optional-e→=%cardinal-{g}-{scale}="), R(1000, f"[ |←%class-e←]=%cardinal-{g}-{scale}=")]}
         rs[f"ordinal-{g}-{scale}"] = {"source": SRC, "rules": ordinal(g, scale)}
 rs["optional-e"] = {"source": SRC + ", %%optional-e", "rules": [R(0, " e "), R(1, " ")]}
+rs["class-e"] = {"source": "Gramática do Português (2013-2020), p. 932/933, as the joiner_before_last_group feature of this lexicon quotes it: the conjunction joins the two rightmost classes with a value when the last one is below 100 or a round hundred («2 300 000 – dois milhões e trezentos mil», «2 007 000 – dois milhões e sete mil»). This rule set reads the count of a last class that has only zeros after it.", "rules": [R(0, " e "), R(100, "→%optional-e→"), R(1000, "[ |←%class-e←]")]}
 def form(kind, scale):
     v = lambda g: [{"ruleset": f"{kind}-{g}-{scale}", "reason": "standard"}]
     return {"variants": v("m"), "gender": {"masculine": v("m"), "feminine": v("f")}}
