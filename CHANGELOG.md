@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.56.0a1](https://github.com/TigreGotico/numtag/tree/0.56.0a1) (2026-12-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.55.0a1...0.56.0a1)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 531e4ce7 \(variant row sources\) [\#552](https://github.com/TigreGotico/numtag/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(zh, ja\): write fractions denominator first [\#551](https://github.com/TigreGotico/numtag/pull/551) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.55.0a1](https://github.com/TigreGotico/numtag/tree/0.55.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.4a1...0.55.0a1)
@@ -675,10 +684,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.1a2...0.38.0a1)
 
-**Merged pull requests:**
-
-- feat: de case and gender for cardinals and ordinals [\#351](https://github.com/TigreGotico/numtag/pull/351) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.37.1a2](https://github.com/TigreGotico/numtag/tree/0.37.1a2) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.1a1...0.37.1a2)
@@ -686,10 +691,6 @@
 ## [0.37.1a1](https://github.com/TigreGotico/numtag/tree/0.37.1a1) (2026-11-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.37.0a1...0.37.1a1)
-
-**Merged pull requests:**
-
-- fix: nl writes één for a one of its own [\#350](https://github.com/TigreGotico/numtag/pull/350) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.37.0a1](https://github.com/TigreGotico/numtag/tree/0.37.0a1) (2026-11-26)
 
