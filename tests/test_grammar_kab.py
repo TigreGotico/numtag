@@ -18,6 +18,25 @@ class TestKabyle(unittest.TestCase):
         self.assertEqual(kab("setta u ɛecrin"), [("setta u ɛecrin", "26", C)])
         self.assertEqual(kab("waḥed u ɛecrin"), [("waḥed u ɛecrin", "21", C)])
 
+    def test_a_ten_and_a_unit_join_with_d(self):
+        # 20 + 4; 20 + 1; 20 + 8; 11 = 10 + 1 already read before
+        self.assertEqual(kab("ɛecrin d rebɛa"), [("ɛecrin d rebɛa", "24", C)])
+        self.assertEqual(kab("ɛecrin d yiwen"), [("ɛecrin d yiwen", "21", C)])
+        self.assertEqual(kab("ɛecrin d tmanya"), [("ɛecrin d tmanya", "28", C)])
+        # 405,000 + 800 + 70 + 2 = 405872
+        text = "rebɛa mya d xemsa alef d tmanya mya d sebɛin d sin"
+        self.assertEqual(kab(text), [(text, "405872", C)])
+
+    def test_an_ordinal_ten_and_unit_join_with_d(self):
+        # 90 + 3; 20 + 3; 30 + 1; 200 + 30 + 3; 90 + 2; 20 + 8; 70 + 4
+        for text, value in [("wis tesɛin d tlata", "93"), ("wis ɛecrin d tlata", "23"), ("wis tlatin d yiwen", "31"),
+                            ("wis mitin d tlatin d tlata", "233"), ("wis tesɛin d sin", "92"),
+                            ("wis ɛecrin d tmanya", "28"), ("wis sebɛin d rebɛa", "74")]:
+            self.assertEqual(kab(text), [(text, value, O)], text)
+
+    def test_mraw_and_a_unit(self):
+        self.assertEqual(kab("mraw d yiwen"), [("mraw d yiwen", "11", C)])
+
     def test_wahed_also_stands_alone(self):
         # 1 alone, as in counting "waḥed, sin, tlata"; 100 + 1 = 101
         self.assertEqual(kab("waḥed"), [("waḥed", "1", C)])
