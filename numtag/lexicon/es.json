@@ -1402,6 +1402,14 @@
    "source": "DPD \"fraccionarios\" §1 table: \"1/2 mitad o medio\", \"1/3 tercio\", \"1/4 cuarto\", \"1/10 décimo o décima\", \"1/11 onceavo o undécimo\", \"1/20 veinteavo o vigésimo\", \"1/100 centésimo o centésima\", \"1/1000 milésimo o milésima\", \"1/1 000 000 millonésimo o millonésima\"; DPD \"fraccionarios\" §2: \"únicamente medio puede modificar directamente al sustantivo [...] medio libro, media tortilla\"; \"medio\" is also a noun (\"en medio\"), so it is ambiguous"
   },
   {
+   "word": "medio",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "DPD \"fraccionarios\" §1 table: \"1/2 mitad o medio\": \"medio\" is the denominator of 1/2, as \"tercio\" is of 1/3. SILVER: no quote for the article \"un medio\" was checked."
+  },
+  {
    "word": "media",
    "role": "half",
    "gender": "feminine",

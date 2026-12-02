@@ -67,6 +67,19 @@ class TestBindingRulings(unittest.TestCase):
                          [("dois milhões de dúzias", "24000000", C), ("três milhões", "3000000", C)])
 
 
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "meio" is the count of one half, as "um terço" is one third.
+    def test_um_meio_is_one_half_in_both_variants(self):
+        for lang in ("pt-PT", "pt-BR"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("um meio", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("Misture um meio de cada.", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("meio", lang), [("meio", "0.5", F)])
+
+    def test_um_meio_dia_is_still_the_article_and_noon(self):
+        self.assertEqual(read("um meio-dia", "pt-PT"), [("um", "1", C)])
+
+
 class TestHalves(unittest.TestCase):
     def test_a_half_after_a_collective_is_half_a_group(self):
         # 2 x 12 + 12 / 2 = 30
@@ -1182,12 +1195,6 @@ def test_pt_a_million_count_then_a_round_hundred_then_mil():
 def test_pt_pt_segundo_milesimo_is_the_ordinal_2000():
     # 2 x 1000 = 2000, ordinal
     assert read("o segundo milésimo", "pt-PT") == [("segundo milésimo", "2000", O)]
-
-
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#537: canonical um meio reads back as 1 and 0.5")
-def test_pt_pt_um_meio_is_one_half():
-    # 1/2 = 0.5, one fraction mention
-    assert read("um meio", "pt-PT") == [("um meio", "0.5", F)]
 
 
 if __name__ == "__main__":

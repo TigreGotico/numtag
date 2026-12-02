@@ -575,6 +575,14 @@
    "source": "RAG Normas 16.4 Partitivos: \"medio, -a\", \"terzo, -a\", \"cuarto, -a\", \"onceavo, -a\", \"doceavo, -a\", \"centésimo, -a\", \"milésimo, -a\", \"millonésimo, -a\"; \"a partir de 1/11 [...] o partitivo faise engadindo ao cardinal o sufixo -avo: (1/16) un dezaseisavo\"; \"medio\" is also a noun, so it is ambiguous"
   },
   {
+   "word": "medio",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "SILVER: \"medio\" is the partitive of 1/2 (RAG Normas 16.4 Partitivos: \"medio, -a\"), so \"un medio\" is 1/2 as \"un terzo\" is 1/3. No quote for the article was checked."
+  },
+  {
    "word": "media",
    "role": "half",
    "gender": "feminine",
