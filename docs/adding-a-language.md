@@ -209,7 +209,7 @@ python scripts/regen.py
 
 It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/`, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the SVG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
 
-`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `golden-readings`, `language-table`, `figures` and `revisions`. The full check takes about fifteen minutes, because each allow list takes 30 seconds.
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `golden-readings`, `language-table`, `figures` and `revisions`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ## Engine features
 
