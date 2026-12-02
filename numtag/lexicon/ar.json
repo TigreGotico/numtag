@@ -1,5 +1,5 @@
 {
-  "format_version": 2,
+  "format_version": 19,
   "settings": {
     "scale": {
       "value": "short",
@@ -1908,7 +1908,7 @@
     }
   ],
   "writer": {
-    "source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml) and Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, in the nominative. The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10; the oblique forms (اثنين, مئتين, ألفين) are not written. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
+    "source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml) and Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
     "rulesets": {
       "unit-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §319 p. 254: \"The cardinal numbers from 3 to 10 take the fem. form, when the objects numbered are of the masc. gender; and conversely, the masc. form, when the objects numbered are fem.\". Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §318 p. 253, the Fem. column: \"ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة\" for 3 to 10, which a masculine noun takes, and \"واحد\", \"اثنان\" for 1 and 2, which agree. SILVER: the numeral with no noun reads as for a masculine noun, with the -a forms (ثلاثة); no saved source states the bare form", "rules": [
         {"value": "1", "text": "واحد;"},
@@ -1968,7 +1968,7 @@
         {"value": "80", "text": "[→%unit-m→ و]ثمانون;"},
         {"value": "90", "text": "[→%unit-m→ و]تسعون;"}
       ]},
-      "below-1000-mm": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مئة, the form of the Academy", "rules": [
+      "below-1000-mm": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مئة, the form of the Academy", "rules": [
         {"value": "1", "text": "=%below-100-mm=;"},
         {"value": "100", "text": "مئة[ و→%below-100-mm→];"},
         {"value": "200", "text": "مئتان[ و→%below-100-mm→];"},
@@ -1980,7 +1980,19 @@
         {"value": "800", "text": "ثماني مئة[ و→%below-100-mm→];"},
         {"value": "900", "text": "تسع مئة[ و→%below-100-mm→];"}
       ]},
-      "below-1000-mm-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
+      "below-1000-mm-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مئة, the form of the Academy", "rules": [
+        {"value": "1", "text": "=%below-100-mm=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm→];"},
+        {"value": "200", "text": "مئتان[ و→%below-100-mm→];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-mm→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-mm→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-mm→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-mm→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-mm→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-mm→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-mm→];"}
+      ]},
+      "below-1000-mm-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
         {"value": "1", "text": "=%below-100-mm=;"},
         {"value": "100", "text": "مائة[ و→%below-100-mm→];"},
         {"value": "200", "text": "مائتان[ و→%below-100-mm→];"},
@@ -1991,6 +2003,18 @@
         {"value": "700", "text": "سبع مائة[ و→%below-100-mm→];"},
         {"value": "800", "text": "ثماني مائة[ و→%below-100-mm→];"},
         {"value": "900", "text": "تسع مائة[ و→%below-100-mm→];"}
+      ]},
+      "below-1000-mm-maia-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
+        {"value": "1", "text": "=%below-100-mm=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm→];"},
+        {"value": "200", "text": "مائتان[ و→%below-100-mm→];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-mm→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-mm→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-mm→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-mm→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-mm→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-mm→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-mm→];"}
       ]},
       "below-100-ff": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §323 p. 257 (the tens \"عشرون\" to \"تسعون\", nominative) and §324: \"prefixing the unit to the ten, and uniting them by the conjunction و\" (\"أحد وعشرون\"); CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-numbering: \"20: [>%spellout-numbering> و]عشرون;\". The unit stands in the form that agrees with the noun, as when it stands alone. SILVER: Wright §324 does not state the gender of the unit", "rules": [
         {"value": "1", "text": "=%unit-f=;"},
@@ -2004,7 +2028,7 @@
         {"value": "80", "text": "[→%unit-f→ و]ثمانون;"},
         {"value": "90", "text": "[→%unit-f→ و]تسعون;"}
       ]},
-      "below-1000-ff": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مئة, the form of the Academy", "rules": [
+      "below-1000-ff": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مئة, the form of the Academy", "rules": [
         {"value": "1", "text": "=%below-100-ff=;"},
         {"value": "100", "text": "مئة[ و→%below-100-ff→];"},
         {"value": "200", "text": "مئتان[ و→%below-100-ff→];"},
@@ -2016,7 +2040,19 @@
         {"value": "800", "text": "ثماني مئة[ و→%below-100-ff→];"},
         {"value": "900", "text": "تسع مئة[ و→%below-100-ff→];"}
       ]},
-      "below-1000-ff-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
+      "below-1000-ff-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مئة, the form of the Academy", "rules": [
+        {"value": "1", "text": "=%below-100-ff=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-ff→];"},
+        {"value": "200", "text": "مئتان[ و→%below-100-ff→];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-ff→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-ff→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-ff→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-ff→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-ff→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-ff→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-ff→];"}
+      ]},
+      "below-1000-ff-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
         {"value": "1", "text": "=%below-100-ff=;"},
         {"value": "100", "text": "مائة[ و→%below-100-ff→];"},
         {"value": "200", "text": "مائتان[ و→%below-100-ff→];"},
@@ -2027,6 +2063,18 @@
         {"value": "700", "text": "سبع مائة[ و→%below-100-ff→];"},
         {"value": "800", "text": "ثماني مائة[ و→%below-100-ff→];"},
         {"value": "900", "text": "تسع مائة[ و→%below-100-ff→];"}
+      ]},
+      "below-1000-ff-maia-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
+        {"value": "1", "text": "=%below-100-ff=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-ff→];"},
+        {"value": "200", "text": "مائتان[ و→%below-100-ff→];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-ff→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-ff→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-ff→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-ff→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-ff→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-ff→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-ff→];"}
       ]},
       "below-100-fm": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §323 p. 257 (the tens \"عشرون\" to \"تسعون\", nominative) and §324: \"prefixing the unit to the ten, and uniting them by the conjunction و\" (\"أحد وعشرون\"); CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-numbering: \"20: [>%spellout-numbering> و]عشرون;\". The unit stands in the masculine form, which CLDR %spellout-cardinal-feminine uses for every feminine unit before a ten", "rules": [
         {"value": "1", "text": "=%unit-f=;"},
@@ -2040,7 +2088,7 @@
         {"value": "80", "text": "[→%unit-m→ و]ثمانون;"},
         {"value": "90", "text": "[→%unit-m→ و]تسعون;"}
       ]},
-      "below-1000-fm": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مئة, the form of the Academy", "rules": [
+      "below-1000-fm": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مئة, the form of the Academy", "rules": [
         {"value": "1", "text": "=%below-100-fm=;"},
         {"value": "100", "text": "مئة[ و→%below-100-fm→];"},
         {"value": "200", "text": "مئتان[ و→%below-100-fm→];"},
@@ -2052,7 +2100,7 @@
         {"value": "800", "text": "ثماني مئة[ و→%below-100-fm→];"},
         {"value": "900", "text": "تسع مئة[ و→%below-100-fm→];"}
       ]},
-      "below-1000-fm-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands apart in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; the joined forms \"ثلاثمئة\" are left to the reader; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
+      "below-1000-fm-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مائة, which Wright §325 Rem. a gives as the older form", "rules": [
         {"value": "1", "text": "=%below-100-fm=;"},
         {"value": "100", "text": "مائة[ و→%below-100-fm→];"},
         {"value": "200", "text": "مائتان[ و→%below-100-fm→];"},
@@ -2076,6 +2124,18 @@
         {"value": "800", "text": "ثماني مئة[ و→%below-100-mm→];"},
         {"value": "900", "text": "تسع مئة[ و→%below-100-mm→];"}
       ]},
+      "count-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it", "rules": [
+        {"value": "1", "text": "=%below-100-mm=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm→];"},
+        {"value": "200", "text": "[مئتان و→%below-100-mm→|مئتا];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-mm→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-mm→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-mm→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-mm→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-mm→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-mm→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-mm→];"}
+      ]},
       "count-maia": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print", "rules": [
         {"value": "1", "text": "=%below-100-mm=;"},
         {"value": "100", "text": "مائة[ و→%below-100-mm→];"},
@@ -2087,6 +2147,232 @@
         {"value": "700", "text": "سبع مائة[ و→%below-100-mm→];"},
         {"value": "800", "text": "ثماني مائة[ و→%below-100-mm→];"},
         {"value": "900", "text": "تسع مائة[ و→%below-100-mm→];"}
+      ]},
+      "count-maia-joined": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it", "rules": [
+        {"value": "1", "text": "=%below-100-mm=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm→];"},
+        {"value": "200", "text": "[مائتان و→%below-100-mm→|مائتا];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-mm→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-mm→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-mm→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-mm→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-mm→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-mm→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-mm→];"}
+      ]},
+      "unit-m-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §319 p. 254: \"The cardinal numbers from 3 to 10 take the fem. form, when the objects numbered are of the masc. gender; and conversely, the masc. form, when the objects numbered are fem.\". Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §318 p. 253, the Fem. column: \"ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة\" for 3 to 10, which a masculine noun takes, and \"واحد\", \"اثنان\" for 1 and 2, which agree. SILVER: the numeral with no noun reads as for a masculine noun, with the -a forms (ثلاثة); no saved source states the bare form. Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §308 (2) pp. 234-235: the dual ends in -āni in the nominative and in -ayni in the genitive and accusative. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "واحد;"},
+        {"value": "2", "text": "اثنين;"},
+        {"value": "3", "text": "ثلاثة;"},
+        {"value": "4", "text": "أربعة;"},
+        {"value": "5", "text": "خمسة;"},
+        {"value": "6", "text": "ستة;"},
+        {"value": "7", "text": "سبعة;"},
+        {"value": "8", "text": "ثمانية;"},
+        {"value": "9", "text": "تسعة;"},
+        {"value": "10", "text": "عشرة;"}
+      ]},
+      "teen-m-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §322 p. 256, the Masc. column: \"أحد عشر\", \"اثنا عشر\", \"ثلاثة عشر\", \"أربعة عشر\" to \"تسعة عشر\"; Rem. b: \"the ten ... has here the form عَشَرَ with masculine nouns\". Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity. Rem. c: the numerals 11 to 19 are indeclinable \"except 12\", whose oblique is \"اثني عشر\" (fem. \"اثنتي عشرة\")", "rules": [
+        {"value": "11", "text": "أحد عشر;"},
+        {"value": "12", "text": "اثني عشر;"},
+        {"value": "13", "text": "ثلاثة عشر;"},
+        {"value": "14", "text": "أربعة عشر;"},
+        {"value": "15", "text": "خمسة عشر;"},
+        {"value": "16", "text": "ستة عشر;"},
+        {"value": "17", "text": "سبعة عشر;"},
+        {"value": "18", "text": "ثمانية عشر;"},
+        {"value": "19", "text": "تسعة عشر;"}
+      ]},
+      "unit-f-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §319 p. 254: \"The cardinal numbers from 3 to 10 take the fem. form, when the objects numbered are of the masc. gender; and conversely, the masc. form, when the objects numbered are fem.\". Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §318 p. 253, the Masc. column: \"ثلاث أربع خمس ست سبع ثمان تسع عشر\" for 3 to 10, which a feminine noun takes, and \"واحدة\", \"اثنتان\" for 1 and 2, which agree. Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §308 (2) pp. 234-235: the dual ends in -āni in the nominative and in -ayni in the genitive and accusative. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "واحدة;"},
+        {"value": "2", "text": "اثنتين;"},
+        {"value": "3", "text": "ثلاث;"},
+        {"value": "4", "text": "أربع;"},
+        {"value": "5", "text": "خمس;"},
+        {"value": "6", "text": "ست;"},
+        {"value": "7", "text": "سبع;"},
+        {"value": "8", "text": "ثمان;"},
+        {"value": "9", "text": "تسع;"},
+        {"value": "10", "text": "عشر;"}
+      ]},
+      "teen-f-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §322 p. 256, the Fem. column: \"إحدى عشرة\", \"اثنتا عشرة\", \"ثلاث عشرة\", \"أربع عشرة\", \"ثماني عشرة\", \"تسع عشرة\"; Rem. b: \"عَشْرَةَ with feminine\", the units 3 to 9 by the rule of §319. Rem. a gives \"ثمان عشرة\" as a second form of 18, which this writer leaves out. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity. Rem. c: the numerals 11 to 19 are indeclinable \"except 12\", whose oblique is \"اثني عشر\" (fem. \"اثنتي عشرة\")", "rules": [
+        {"value": "11", "text": "إحدى عشرة;"},
+        {"value": "12", "text": "اثنتي عشرة;"},
+        {"value": "13", "text": "ثلاث عشرة;"},
+        {"value": "14", "text": "أربع عشرة;"},
+        {"value": "15", "text": "خمس عشرة;"},
+        {"value": "16", "text": "ست عشرة;"},
+        {"value": "17", "text": "سبع عشرة;"},
+        {"value": "18", "text": "ثماني عشرة;"},
+        {"value": "19", "text": "تسع عشرة;"}
+      ]},
+      "below-100-mm-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §323 p. 257 (the tens \"عشرون\" to \"تسعون\", nominative; Rem. b: the oblique ends in -īna, \"عشرين\") and §324: \"prefixing the unit to the ten, and uniting them by the conjunction و\" (\"أحد وعشرون\"); CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-numbering: \"20: [>%spellout-numbering> و]عشرون;\". The unit stands in the form that agrees with the noun, as when it stands alone. SILVER: Wright §324 does not state the gender of the unit. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%unit-m-o=;"},
+        {"value": "11", "text": "=%teen-m-o=;"},
+        {"value": "20", "text": "[→%unit-m-o→ و]عشرين;"},
+        {"value": "30", "text": "[→%unit-m-o→ و]ثلاثين;"},
+        {"value": "40", "text": "[→%unit-m-o→ و]أربعين;"},
+        {"value": "50", "text": "[→%unit-m-o→ و]خمسين;"},
+        {"value": "60", "text": "[→%unit-m-o→ و]ستين;"},
+        {"value": "70", "text": "[→%unit-m-o→ و]سبعين;"},
+        {"value": "80", "text": "[→%unit-m-o→ و]ثمانين;"},
+        {"value": "90", "text": "[→%unit-m-o→ و]تسعين;"}
+      ]},
+      "below-1000-mm-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مئة, the form of the Academy; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "مئتين[ و→%below-100-mm-o→];"},
+        {"value": "300", "text": "ثلاث مئة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربع مئة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمس مئة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ست مئة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبع مئة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثماني مئة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسع مئة[ و→%below-100-mm-o→];"}
+      ]},
+      "below-1000-mm-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مئة, the form of the Academy; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "مئتين[ و→%below-100-mm-o→];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-mm-o→];"}
+      ]},
+      "below-1000-mm-maia-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مائة, which Wright §325 Rem. a gives as the older form; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "مائتين[ و→%below-100-mm-o→];"},
+        {"value": "300", "text": "ثلاث مائة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربع مائة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمس مائة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ست مائة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبع مائة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثماني مائة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسع مائة[ و→%below-100-mm-o→];"}
+      ]},
+      "below-1000-mm-maia-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مائة, which Wright §325 Rem. a gives as the older form; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "مائتين[ و→%below-100-mm-o→];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-mm-o→];"}
+      ]},
+      "below-100-ff-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §323 p. 257 (the tens \"عشرون\" to \"تسعون\", nominative; Rem. b: the oblique ends in -īna, \"عشرين\") and §324: \"prefixing the unit to the ten, and uniting them by the conjunction و\" (\"أحد وعشرون\"); CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-numbering: \"20: [>%spellout-numbering> و]عشرون;\". The unit stands in the form that agrees with the noun, as when it stands alone. SILVER: Wright §324 does not state the gender of the unit. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%unit-f-o=;"},
+        {"value": "11", "text": "=%teen-f-o=;"},
+        {"value": "20", "text": "[→%unit-f-o→ و]عشرين;"},
+        {"value": "30", "text": "[→%unit-f-o→ و]ثلاثين;"},
+        {"value": "40", "text": "[→%unit-f-o→ و]أربعين;"},
+        {"value": "50", "text": "[→%unit-f-o→ و]خمسين;"},
+        {"value": "60", "text": "[→%unit-f-o→ و]ستين;"},
+        {"value": "70", "text": "[→%unit-f-o→ و]سبعين;"},
+        {"value": "80", "text": "[→%unit-f-o→ و]ثمانين;"},
+        {"value": "90", "text": "[→%unit-f-o→ و]تسعين;"}
+      ]},
+      "below-1000-ff-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مئة, the form of the Academy; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "مئتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلاث مئة[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "أربع مئة[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمس مئة[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ست مئة[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبع مئة[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثماني مئة[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسع مئة[ و→%below-100-ff-o→];"}
+      ]},
+      "below-1000-ff-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مئة, the form of the Academy; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "مئتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-ff-o→];"}
+      ]},
+      "below-1000-ff-maia-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes them apart; this rule set spells مائة, which Wright §325 Rem. a gives as the older form; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "مائتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلاث مائة[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "أربع مائة[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمس مائة[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ست مائة[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبع مائة[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثماني مائة[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسع مائة[ و→%below-100-ff-o→];"}
+      ]},
+      "below-1000-ff-maia-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §325 p. 258 and §327: \"ثلاث مائة\", \"سبع مائة\"; Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة». The unit of 300 to 900 stands in the masculine form (§319, مئة is feminine); 200 is \"مئتان\" (Wright: \"مائتان\"). The tens and units join with و after the hundreds (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «ألفٌ وثلاثُمائةٍ وخمسون»). 800 is \"ثماني مئة\": Wright §325 Rem. b, in the bracket of the editor, \"the correct form is ثَمَانِي مِائَة\"; this rule set writes the unit and the hundred as one word, ثلاثمئة, with ثمانمئة for 800. SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; this rule set spells مائة, which Wright §325 Rem. a gives as the older form; the oblique of 200 is \"مئتين\" (\"مائتين\"). SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "مائتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-ff-o→];"}
+      ]},
+      "count-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; the oblique of the construct مئتا is مئتي. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "[مئتين و→%below-100-mm-o→|مئتي];"},
+        {"value": "300", "text": "ثلاث مئة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربع مئة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمس مئة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ست مئة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبع مئة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثماني مئة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسع مئة[ و→%below-100-mm-o→];"}
+      ]},
+      "count-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; the oblique of the construct مئتا is مئتي. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مئة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "[مئتين و→%below-100-mm-o→|مئتي];"},
+        {"value": "300", "text": "ثلاثمئة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربعمئة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمسمئة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ستمئة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبعمئة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثمانمئة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسعمئة[ و→%below-100-mm-o→];"}
+      ]},
+      "count-maia-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; the oblique of the construct مئتا is مئتي. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "[مائتين و→%below-100-mm-o→|مائتي];"},
+        {"value": "300", "text": "ثلاث مائة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربع مائة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمس مائة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ست مائة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبع مائة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثماني مائة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسع مائة[ و→%below-100-mm-o→];"}
+      ]},
+      "count-maia-joined-o": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326 p. 259: \"200,000\" is \"مائتا ألف\", \"100,000\" \"مائة ألف\", \"300,000\" \"ثلثمائة ألف\"; the count before a scale word is masculine (ألف is masculine). SILVER: the count \"مئتا\" before مليون and مليار, which Wright does not print; SILVER: the joined hundreds (ثلاثمئة) follow the Academy's mention of ثلاثمائة and the rows ar-041, ar-310, ar-358, ar-366 and ar-371 of the text2spoken ar gold set, which cite Ryding, A Reference Grammar of Modern Standard Arabic (2005), pp. 348 and 350; no saved file holds Ryding, so the joined spellings are not quoted from it; the oblique of the construct مئتا is مئتي. SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule", "rules": [
+        {"value": "1", "text": "=%below-100-mm-o=;"},
+        {"value": "100", "text": "مائة[ و→%below-100-mm-o→];"},
+        {"value": "200", "text": "[مائتين و→%below-100-mm-o→|مائتي];"},
+        {"value": "300", "text": "ثلاثمائة[ و→%below-100-mm-o→];"},
+        {"value": "400", "text": "أربعمائة[ و→%below-100-mm-o→];"},
+        {"value": "500", "text": "خمسمائة[ و→%below-100-mm-o→];"},
+        {"value": "600", "text": "ستمائة[ و→%below-100-mm-o→];"},
+        {"value": "700", "text": "سبعمائة[ و→%below-100-mm-o→];"},
+        {"value": "800", "text": "ثمانمائة[ و→%below-100-mm-o→];"},
+        {"value": "900", "text": "تسعمائة[ و→%below-100-mm-o→];"}
       ]},
       "cardinal-m": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
@@ -2104,6 +2390,23 @@
         {"value": "2000000000", "text": "ملياران[ و→→];"},
         {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
         {"value": "11000000000", "text": "←%count← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-m-joined": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined← مليار[ و→→];", "radix": 1000000000}
       ]},
       "cardinal-m-cldr-scale": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). CLDR writes the count before مليون and مليار as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
@@ -2135,6 +2438,23 @@
         {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
         {"value": "11000000000", "text": "←%count-maia← مليار[ و→→];", "radix": 1000000000}
       ]},
+      "cardinal-m-maia-joined": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined← مليار[ و→→];", "radix": 1000000000}
+      ]},
       "cardinal-m-maia-cldr-scale": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). CLDR writes the count before مليون and مليار as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
@@ -2164,6 +2484,23 @@
         {"value": "2000000000", "text": "ملياران[ و→→];"},
         {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
         {"value": "11000000000", "text": "←%count← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-f-joined": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined← مليار[ و→→];", "radix": 1000000000}
       ]},
       "cardinal-f-cldr-scale": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). CLDR writes the count before مليون and مليار as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". A feminine noun takes the feminine form of the last group only. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
@@ -2225,6 +2562,23 @@
         {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
         {"value": "11000000000", "text": "←%count-maia← مليار[ و→→];", "radix": 1000000000}
       ]},
+      "cardinal-f-maia-joined": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined← مليار[ و→→];", "radix": 1000000000}
+      ]},
       "cardinal-f-maia-cldr-scale": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). CLDR writes the count before مليون and مليار as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". A feminine noun takes the feminine form of the last group only. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
@@ -2267,9 +2621,145 @@
         {"value": "2000000", "text": "←%count-maia← مليون[ و→→];"},
         {"value": "1000000000", "text": "مليار[ و→→];"},
         {"value": "2000000000", "text": "←%count-maia← مليار[ و→→];"}
+      ]},
+      "cardinal-m-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-m-joined-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-m-maia-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-m-maia-joined-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-f-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-f-joined-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-f-maia-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "cardinal-f-maia-joined-o": {"source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و (Arabic Language Academy fatwa 1383 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa1383_number_order.html): «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. A feminine noun takes the feminine form of the last group only. The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". SILVER: Wright prints the oblique اثني عشر and اثنتي عشرة only; the oblique اثنين, اثنتين, the tens in -īna, مئتين and ألفين follow from the dual and sound plural endings of §308 and §323 Rem. b, and the construct مئتي and the duals مليونين and مليارين from the same rule. CLDR has no oblique form, so no CLDR variant is written for it. Where Wright and CLDR differ, the writer takes the modern form: CLDR has \"إحدى عشر\" and \"إثنتان\" with a hamza of kasra and gives the feminine 3 to 10 the masculine form, and Wright gives the polarity", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined-o=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o← مليار[ و→→];", "radix": 1000000000}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}]}, "maximum": "999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}]}, "case": {"nominative": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}]}, "genitive": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}, "accusative": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}}, "maximum": "999999999999"}},
     "decimal": {"word": "فاصل", "places": 3, "read": "digits", "source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; the lexicon lists the word \"فاصلة\" with en.wiktionary \"فاصلة\": \"comma\", \"decimal point\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals"}
   }
 }

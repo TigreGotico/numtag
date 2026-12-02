@@ -112,7 +112,7 @@ class TestSchema(unittest.TestCase):
         bad["entries"] = [{"word": "x", "role": "unit", "value": "1", "rank": 3, "source": "s"}]
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fi")
-        bad["format_version"] = 18
+        bad["format_version"] = 20
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fr-FR")
         bad["format_version"] = 2
@@ -155,7 +155,7 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (18, 0, "1", None):
+        for version in (20, 0, "1", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
@@ -174,10 +174,10 @@ class TestVersion(unittest.TestCase):
     def test_a_base_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
         base = _file("pt-PT")
-        base["format_version"] = 18
+        base["format_version"] = 20
         variants.write("base", base)
         variants.write("variant", {**_file("pt-BR"), "extends": "base"})
-        with self.assertRaisesRegex(ValueError, "base: format_version 18 is unknown"):
+        with self.assertRaisesRegex(ValueError, "base: format_version 20 is unknown"):
             load.__wrapped__("variant")
 
     def test_a_key_of_version_3_in_an_older_file_is_refused_by_name(self):
@@ -346,6 +346,14 @@ class TestVersion(unittest.TestCase):
         data["format_version"] = 16
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: the key 'decimal_unit_word' in words needs format_version 17"):
+            load.__wrapped__("variant")
+
+    def test_a_version_18_file_with_a_case_variants_key_is_refused(self):
+        variants = Variants(self)
+        data = _file("ar")
+        data["format_version"] = 18
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the key 'variants' in a case of a form needs format_version 19"):
             load.__wrapped__("variant")
 
     def test_a_version_15_file_with_decimal_categories_is_refused(self):

@@ -29,7 +29,7 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 17
+FORMAT_VERSION = 19
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -42,9 +42,10 @@ FORMAT_VERSION = 17
 # version 12 file or newer the keys of V12_WORDS, only a version 13 file or
 # newer the scale entry keys of V13_SCALE_KEYS, only a version 14 file or newer
 # the fraction key ``variant_words``, only a version 15 file or newer the
-# fraction key ``scale_words``, and only a version 16 file the plural category
-# keys of a decimal case and the key ``zero`` of its whole word.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17)
+# fraction key ``scale_words``, only a version 16 file the plural category
+# keys of a decimal case and the key ``zero`` of its whole word, and only a
+# version 19 file the key ``variants`` in a case of a form.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -61,6 +62,7 @@ V14_VERSION = 14
 V15_VERSION = 15
 V16_VERSION = 16
 V17_VERSION = 17
+V19_VERSION = 19
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -826,6 +828,10 @@ def _check(lang: str, data: dict) -> None:
             _needs(lang, data, "decimal", data["writer"]["decimal"], ("variant_word",), V7_VERSION)
             _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("variant_words",), V14_VERSION)
             _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("scale_words",), V15_VERSION)
+            if data["format_version"] < V19_VERSION and any(
+                    "variants" in by for form in data["writer"]["forms"].values()
+                    for by in form.get("case", {}).values() if isinstance(by, dict)):
+                raise ValueError(f"{lang}: the key 'variants' in a case of a form needs format_version {V19_VERSION}")
             if data["format_version"] < V16_VERSION and (keys := _v16_keys(data["writer"]["decimal"])):
                 raise ValueError(f"{lang}: the decimal key {', '.join(map(repr, keys))} needs format_version {V16_VERSION}")
         elif "extends" not in data:
