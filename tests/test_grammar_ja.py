@@ -39,11 +39,11 @@ def test_reads_cldr_spelling(text, value):
 JA_NO = ["一百零五", "百〇五", "两", "十十"]
 # These read, with the value of their plain arithmetic.
 JA_NO_READ = {
-    "一十": "CLDR writes 10 as 十; numtag also reads 一十 as 10.",
-    "一百": "CLDR writes 100 as 百; numtag also reads 一百 as 100.",
-    "一千": "CLDR writes 1000 as 千; numtag also reads 一千 as 1000.",
-    "万": "CLDR writes 10000 as 一万; numtag also reads a lone 万 as 10000.",
-    "零": "CLDR ja spellout-cardinal-financial writes 0 as 零 (\"0: 零;\"), so numtag reads 0.",
+    "一十": "10",  # CLDR writes 10 as 十
+    "一百": "100",  # CLDR writes 100 as 百
+    "一千": "1000",  # CLDR writes 1000 as 千
+    "万": "10000",  # CLDR writes 10000 as 一万
+    "零": "0",  # CLDR ja spellout-cardinal-financial writes 0 as 零 ("0: 零;")
 }
 
 
@@ -56,11 +56,9 @@ def test_other_spelling_is_no_whole_number(text):
     assert not whole(text)
 
 
-@pytest.mark.parametrize("text", [pytest.param(text, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
-                                                                           reason=reason))
-                                  for text, reason in JA_NO_READ.items()])
-def test_other_spelling_that_reads(text):
-    assert not whole(text)
+@pytest.mark.parametrize("text, value", JA_NO_READ.items())
+def test_other_spelling_that_reads(text, value):
+    assert ja(text) == [(text, value, C)]
 
 
 def spell(n: int) -> str:

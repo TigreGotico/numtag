@@ -82,7 +82,7 @@ class TestOrdinalsAndHalf(unittest.TestCase):
                          [("বিশ দশমিক তিন আট", "20.38", "decimal")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError,
-                       reason="ঋণ is also 'loan, debt', so the reader does not take it as minus")
+                       reason="TigreGotico/numtag#455: ঋণ is also 'loan, debt', so the reader does not take it as minus")
     def test_a_negative_takes_rin(self):
         # -(5) = -5
         self.assertEqual(bn("তাপমাত্রা ঋণ পাঁচ ডিগ্রি"), [("ঋণ পাঁচ", "-5", C)])

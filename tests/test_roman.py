@@ -27,6 +27,11 @@ def _read(text: str, lang: str) -> list[tuple]:
     return [(m.text, m.value, m.kind, m.reasons) for m in tag_numbers(text, lang) if m.form == Form.ROMAN]
 
 
+def _roman_mentions(text: str) -> list[tuple]:
+    return [(m.text, m.value, m.kind, m.reasons, m.gender, m.confidence)
+            for m in tag_numbers(text, "fr-FR") if m.form == Form.ROMAN]
+
+
 SURE = frozenset()
 HOMOGRAPH = frozenset({Reason.HOMOGRAPH})
 
@@ -393,15 +398,17 @@ class TestFrenchOrdinalSuffix(unittest.TestCase):
             ("le IIIe Reich", "IIIe", "3", None), ("François Ier", "Ier", "1", "masculine"),
             ("la Ire République", "Ire", "1", "feminine"), ("la IIde République", "IIde", "2", "feminine"),
             ("le Xe arrondissement", "Xe", "10", None), ("au Xe siècle", "Xe", "10", None),
-            ("les IXe et Xe siècles", "Xe", "10", None), ("Jean-Paul Ier", "Ier", "1", "masculine"),
+            ("Jean-Paul Ier", "Ier", "1", "masculine"),
             ("le XLe chapitre", "XLe", "40", None),
             ("les XIXes siècles", "XIXes", "19", None), ("L’EUROPE AU XXe SIÈCLE", "XXe", "20", None),
         ]
         for text, numeral, value, gender in rows:
             with self.subTest(text=text):
-                self.assertEqual([(m.text, m.value, m.kind, m.reasons, m.gender, m.confidence)
-                                  for m in tag_numbers(text, "fr-FR") if m.form == Form.ROMAN][-1:],
+                self.assertEqual(_roman_mentions(text),
                                  [(numeral, value, Kind.ORDINAL, SURE, gender, 1.0)])
+        # IX = 9
+        self.assertEqual(_roman_mentions("les IXe et Xe siècles"),
+                         [("IXe", "9", Kind.ORDINAL, SURE, None, 1.0), ("Xe", "10", Kind.ORDINAL, SURE, None, 1.0)])
 
     def test_a_single_letter_with_a_suffix_and_no_cue_is_weak(self):
         # "Ire" is also "ire" (anger); I = 1, V = 5
