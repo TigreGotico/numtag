@@ -30,7 +30,7 @@ from numtag import digits
 from numtag.digits import Rational
 from numtag.lexicon import AMOUNT_ROLES, CARDINAL_ROLES, MARK_ROLES, SCALE_ROLES, Entry, Joiner, Lexicon, TensOrder
 from numtag.mention import Kind, Role
-from numtag.tokenize import Token
+from numtag.tokenize import SIGNS, Token
 
 _NO_ROLES: dict[str, tuple[Entry, ...]] = {}
 
@@ -403,7 +403,7 @@ class Grammar:
         if token is None or not token.is_digits or token.suffix or token.period_ordinal:
             return None
         end, text = i + 1, self.tokens[i].latin
-        if text[0] in "-\u2212":
+        if text[0] in SIGNS:
             # a sign starts a number and never stands inside one: the tagger
             # reads a signed number without its sign and negates it
             if i != self.unsigned:
