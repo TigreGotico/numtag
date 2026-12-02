@@ -30,7 +30,7 @@ from numtag import digits
 from numtag.digits import Rational
 from numtag.lexicon import AMOUNT_ROLES, CARDINAL_ROLES, MARK_ROLES, SCALE_ROLES, Entry, Joiner, Lexicon, TensOrder
 from numtag.mention import Kind, Role
-from numtag.tokenize import Token
+from numtag.tokenize import SIGNS, Token
 
 _NO_ROLES: dict[str, tuple[Entry, ...]] = {}
 
@@ -403,7 +403,7 @@ class Grammar:
         if token is None or not token.is_digits or token.suffix or token.period_ordinal:
             return None
         end, text = i + 1, self.tokens[i].latin
-        if text[0] in "-\u2212":
+        if text[0] in SIGNS:
             # a sign starts a number and never stands inside one: the tagger
             # reads a signed number without its sign and negates it
             if i != self.unsigned:
@@ -1199,8 +1199,9 @@ class Grammar:
             lone = self._lone_glued_denominator(j)
             found += [replace(f, value=_sum(run) + f.value, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts)
                       for f in self.fractions(j)]
-            # "dois mil e terço", "dois milhões e quarto"
-            if not self.lex.part_after_joiner_needs_article:
+            # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
+            # also keeps "meio quilo" apart from the whole
+            if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half"):
                 found += [Parse(j + 1, _sum(run) + Rational("1", e.value),
                                 parts=parts + _piece(Role.DENOMINATOR, j, j + 1, Rational(e.value)))
                           for e in self._readings(j, "denominator") if not e.plural]

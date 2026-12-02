@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "531e4ce7fa73b5441485c0f9460063dca1270265",
+ "revision": "48cf2fffcb2fa64cbe512fa6ebe1388450ce7968",
  "langs": [
   "bn",
   "da",
@@ -40,7 +40,7 @@
   "read de decimal gold": 1.0,
   "read de decimal silver": 1.0,
   "read de fraction gold": 1.0,
-  "read de fraction silver": 0.733,
+  "read de fraction silver": 0.75,
   "read de ordinal gold": 1.0,
   "read de ordinal silver": 1.0,
   "read es-CO cardinal gold": 1.0,
@@ -94,7 +94,7 @@
   "read ne fraction gold": 1.0,
   "read ne ordinal gold": 1.0,
   "read nl cardinal gold": 1.0,
-  "read nl cardinal silver": 0.966,
+  "read nl cardinal silver": 1.0,
   "read nl decimal silver": 1.0,
   "read nl fraction gold": 1.0,
   "read nl fraction silver": 0.658,

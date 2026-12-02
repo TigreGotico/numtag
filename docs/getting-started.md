@@ -124,6 +124,22 @@ Each language has a default scale. Pass `scale` to read the large scale words in
 
 Read [number-scale.md](number-scale.md).
 
+## Write a number as words
+
+`spell` goes the other way. It takes a value and a language tag, and returns the spellings of the number, best first. A language with no `writer` block in its lexicon raises `UnsupportedLanguageError`.
+
+```python
+>>> from numtag import SpokenForm, spell
+>>> [s.text for s in spell("1234", "pt-PT")]
+['mil duzentos e trinta e quatro']
+>>> spell("3", "pt-PT", form=SpokenForm.ORDINAL, gender="feminine")[0].text
+'terceira'
+>>> spell("2.5", "en")[0].text
+'two point five'
+```
+
+Read [api.md](api.md#spell) for the arguments and [languages/index.md](languages/index.md) for the languages that have a writer.
+
 ## Language tags
 
 numtag reads `pt-BR` as Brazilian Portuguese and every other `pt` tag as European Portuguese. Every other tag reads the lexicon of its primary subtag. `fr-BE`, `fr-CH`, `en-US` and `ca-ES-valencia` have their own lexicons, and `no` reads Norwegian Bokmål. The [support table](languages/index.md) lists the lexicons. A tag may use `-` or `_`, in any case. A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`.

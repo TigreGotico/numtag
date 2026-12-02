@@ -4,7 +4,7 @@
 covers: The repository map, the setup, the hard rules and the checks to run before a push.
 source: numtag/, tests/, tests/gold_floor.json, docs/index.md, .github/workflows/build-tests.yml
 generated: no
-verify: for p in $(grep -P '^\| \x60' AGENTS.md | cut -d'|' -f2 | grep -oP '\x60[^\x60]*\x60' | tr -d '\140' | sed 's#<lang>#en#'); do ls -d $p >/dev/null || exit 1; done
+verify: for p in $(grep -P '^\| \x60' AGENTS.md | cut -d'|' -f2 | grep -oP '\x60[^\x60]*\x60' | tr -d '\140' | sed 's#<lang>#an#'); do ls -d $p >/dev/null || exit 1; done
 see: docs/index.md, docs/adding-a-language.md, docs/rulings.md
 -->
 
@@ -41,6 +41,8 @@ uv venv .venv
 uv pip install -p .venv/bin/python --prerelease=allow -e ".[test]"
 .venv/bin/python -m pytest tests
 ```
+
+`python scripts/regen.py` rebuilds every generated file. `python scripts/regen.py --check` lists the stale ones.
 
 The full suite takes several minutes. `tests/test_docs.py` runs every example in `README.md` and `docs/`, so run it after any docs edit:
 

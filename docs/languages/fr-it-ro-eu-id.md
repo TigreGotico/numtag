@@ -16,7 +16,7 @@ numtag reads French, Italian, Romanian, Basque, Indonesian and Malay. French has
 | French (Belgium) | `fr-BE` | `numtag/lexicon/fr-BE.json` | long | 22 | 22 |
 | French (Switzerland) | `fr-CH` | `numtag/lexicon/fr-CH.json` | long | 20 | 20 |
 | Italian | every `it` tag | `numtag/lexicon/it.json` | long | 194 | 191 |
-| Romanian | every `ro` tag | `numtag/lexicon/ro.json` | long | 157 | 157 |
+| Romanian | every `ro` tag | `numtag/lexicon/ro.json` | long | 164 | 164 |
 | Basque | every `eu` tag | `numtag/lexicon/eu.json` | long | 168 | 168 |
 | Indonesian | every `id` tag | `numtag/lexicon/id.json` | short | 175 | 174 |
 | Malay | every `ms` tag | `numtag/lexicon/ms.json` | short | 162 | 161 |

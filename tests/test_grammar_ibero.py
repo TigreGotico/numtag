@@ -207,6 +207,28 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual(read("1.234,5 kilos", "es"), [("1.234,5", "1234.5", D)])
 
 
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issues #537 and #342: the article before the half word is the count of one half, as "un cuarto" is one quarter.
+    def test_spanish_un_medio(self):
+        self.assertEqual(read("un medio", "es"), [("un medio", "0.5", F)])
+        self.assertEqual(read("Añade un medio de azúcar.", "es"), [("un medio", "0.5", F)])
+        self.assertEqual(read("medio", "es"), [("medio", "0.5", F)])
+        self.assertEqual(read("un mediodía", "es"), [("un", "1", C)])
+
+    def test_galician_un_medio(self):
+        self.assertEqual(read("un medio", "gl"), [("un medio", "0.5", F)])
+        self.assertEqual(read("medio", "gl"), [("medio", "0.5", F)])
+        self.assertEqual(read("un mediodía", "gl"), [("un", "1", C)])
+
+    def test_catalan_and_valencian_un_mig(self):
+        for lang in ("ca", "ca-ES-valencia"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("un mig", lang), [("un mig", "0.5", F)])
+                self.assertEqual(read("Afegeix un mig de sucre.", lang), [("un mig", "0.5", F)])
+                self.assertEqual(read("mig", lang), [("mig", "0.5", F)])
+                self.assertEqual(read("mig dia", lang), [("mig", "0.5", F)])
+
+
 class TestGalician(unittest.TestCase):
     def test_e_joins_tens_and_units_and_cento_takes_no_e(self):
         # 200 + 30 + 4 = 234; 100 + 1 = 101
@@ -595,6 +617,15 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual(read("millonésima", "ast"), [("millonésima", "1000000", O)])
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/342")
+@pytest.mark.parametrize("text, lang, expected", [
+    ("un dissetè", "ca", [("un dissetè", "1/17", F)]),
+    ("un desseté", "ca-ES-valencia", [("un desseté", "1/17", F)]),
+])
+def test_an_article_before_a_denominator_above_ten_is_one_fraction(text, lang, expected):
+    assert read(text, lang) == expected
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/108")
 @pytest.mark.parametrize("text, expected", [
     ('cien por cien y cinco por ciento', [('cien', '100', C), ('cinco', '5', C)]),
@@ -650,7 +681,6 @@ def test_es_the_range_guard_skips_an_article_after_entre(text, expected):
 ])
 def test_es_the_fused_ordinals_of_19_23_and_31_to_39(text, expected):
     assert read(text, "es") == expected
-
 
 
 if __name__ == "__main__":

@@ -211,13 +211,6 @@
    "leader": false
   },
   {
-   "lang": "ro",
-   "rows": 157,
-   "rows_right": 157,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "el",
    "rows": 161,
    "rows_right": 161,
@@ -235,6 +228,13 @@
    "lang": "bg",
    "rows": 163,
    "rows_right": 163,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "ro",
+   "rows": 164,
+   "rows_right": 164,
    "share": 100.0,
    "leader": false
   },

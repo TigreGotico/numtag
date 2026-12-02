@@ -37,6 +37,8 @@ SCALE_FRACTION = ("scale_words: " + GURU + ", §176 p. 128 (Papers/Languages/Ind
                   "p. 995: \"(w. सौ , हज़ार , लाख , करोड़ ) one and a quarter times. ~ हज़ार , twelve hundred and fifty\". "
                   "variant_words: " + GURU + ", §175 p. 127: \"पाव = ¼\". "
                   "SILVER, so not listed: डेढ़ and सवा with a count before a place word, and a count of ten or more before सौ; no saved source")
+HAJAR = (GURU + ", §176 p. 128 (Papers/Languages/Indo-Aryan/Hindi/guru1927_p127-128_fractions_excerpt.md): "
+         "\"\"साढ़े तीन हजार\" = 3500\", written without the nukta; the other counts of हजार follow the same word")
 KHN_FRACTION = (KHN + ", §5.3 p. 53 (rendered page): \"एक चौथाई ¼\", \"आधा ½\", \"पौन ¾\", \"सवा (सवा एक नहीं) 1¼\", "
                 "\"डेढ़ (साढ़े एक नहीं) 1½\", \"पौने दो 1¾\", \"सवा दो 2¼\", \"ढाई (साढ़े दो नहीं) 2½\", \"पौने तीन 2¾\", "
                 "\"सवा तीन 3¼\", \"साढ़े तीन 3½ आदि।\". " + GURU + ", §175 (आ) p. 128: \"तीन और उससे ऊपर की संख्याओं में "
@@ -72,6 +74,8 @@ def R(value, text, source=None):
 
 cardinal = [R("-x", "ऋण →→"), *(R(i, w) for i, w in enumerate(WORDS))]
 cardinal += [R(10 ** e, f"←← {w}[ →→]", SCALE if e == 2 else None) for e, w in SCALES]
+cardinal_hajar = [R("-x", "ऋण →→"), R(0, "=%cardinal="), R(1000, "←%cardinal← हजार[ →%cardinal→]"),
+                  *(R(10 ** e, "←← " + w + "[ →→]") for e, w in SCALES[2:])]
 
 
 def ordinal(gender):
@@ -81,12 +85,13 @@ def ordinal(gender):
                     R(10, f"=%cardinal={END[gender]}")]
 
 
-sets = [("cardinal", cardinal), ("ordinal-m", ordinal("masculine")), ("ordinal-f", ordinal("feminine")),
+sets = [("cardinal", cardinal), ("cardinal-hajar", cardinal_hajar), ("ordinal-m", ordinal("masculine")), ("ordinal-f", ordinal("feminine")),
         ("ordinal-m-sanskrit", [R("-x", "ऋण →→"), R(0, "=%ordinal-m="),
                                 *(R(i + 1, w) for i, w in enumerate("प्रथम द्वितीय तृतीय चतुर्थ पंचम षष्ठ".split())),
                                 R(7, "=%ordinal-m="), R(10, "दशम"), R(11, "=%ordinal-m=")]),
         ("over", [R(0, "बटा =%cardinal=")])]
 SOURCES = {"cardinal": CLDR + ", %spellout-cardinal. " + SCALE + ". " + KHN_WORDS + ". " + KHN_SCALE,
+           "cardinal-hajar": HAJAR + ": the cardinal with हजार for हज़ार",
            "ordinal-m": ORDINAL + ". " + KHN_ORDINAL, "ordinal-f": ORDINAL_F + ". " + SILVER_FEMININE,
            "ordinal-m-sanskrit": SANSKRIT, "over": SILVER_FRACTION}
 rulesets = {name: {"source": SOURCES[name], "rules": rules} for name, rules in sets}
@@ -95,7 +100,8 @@ block = {
     "source": CLDR + ". Hindi counts in the Indian scale: लाख for 10^5, करोड़ for 10^7. " + SCALE + ".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
+                                  {"ruleset": "cardinal-hajar", "reason": "variant_spelling"}], "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
                                  {"ruleset": "ordinal-m-sanskrit", "reason": "variant_spelling"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},

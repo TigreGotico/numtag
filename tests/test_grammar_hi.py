@@ -522,3 +522,7 @@ DAY_ORDINALS = [
 @pytest.mark.parametrize("word,value", DAY_ORDINALS)
 def test_an_ordinal_before_a_month_is_the_day(word, value):
     assert hi(f"{word} मार्च") == [(word, value, O)]
+
+def test_hi_bare_sau_before_a_noun_is_one_hundred():
+    # सौ = 100
+    assert read("सौ लोग", "hi") == [("सौ", "100", C)]

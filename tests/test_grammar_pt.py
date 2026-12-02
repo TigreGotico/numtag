@@ -67,6 +67,19 @@ class TestBindingRulings(unittest.TestCase):
                          [("dois milhões de dúzias", "24000000", C), ("três milhões", "3000000", C)])
 
 
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "meio" is the count of one half, as "um terço" is one third.
+    def test_um_meio_is_one_half_in_both_variants(self):
+        for lang in ("pt-PT", "pt-BR"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("um meio", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("Misture um meio de cada.", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("meio", lang), [("meio", "0.5", F)])
+
+    def test_um_meio_dia_is_still_the_article_and_noon(self):
+        self.assertEqual(read("um meio-dia", "pt-PT"), [("um", "1", C)])
+
+
 class TestHalves(unittest.TestCase):
     def test_a_half_after_a_collective_is_half_a_group(self):
         # 2 x 12 + 12 / 2 = 30
@@ -1171,6 +1184,17 @@ def test_pt_a_group_after_a_scale_word_adds(text, expected):
     # 2 x 1000 x 1000000 + 300 x 1000 = 2000300000
     assert read(text, "pt") == expected
 
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
+def test_pt_a_million_count_then_a_round_hundred_then_mil():
+    # 2 x 10^6 + 300 x 10^3 = 2300000
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")
+def test_pt_pt_segundo_milesimo_is_the_ordinal_2000():
+    # 2 x 1000 = 2000, ordinal
+    assert read("o segundo milésimo", "pt-PT") == [("segundo milésimo", "2000", O)]
 
 
 if __name__ == "__main__":

@@ -44,12 +44,12 @@ def test_reads_cldr_spelling(text, value):
 ZH_NO = ["十十", "百", "一千五十", "二两", "零五", "一二", "五十零"]
 # These read, with the value of their plain arithmetic.
 ZH_NO_READ = {
-    "一十二": "CLDR writes 12 as 十二; numtag also reads 一十二 as 12 (1x10 + 2).",
-    "千": "CLDR writes 1000 as 一千; numtag also reads a lone 千 as 1000.",
-    "一百十": "CLDR writes 110 as 一百一十; numtag also reads 一百十 as 110.",
-    "两百": "CLDR zh spellout-cardinal-alternate2 writes 200 as 两百 (\"2: 两;\", \"100: ←←百\"), so numtag reads 200.",
-    "万": "CLDR writes 10000 as 一万; numtag also reads a lone 万 as 10000.",
-    "一百五": "CLDR writes 150 as 一百五十; numtag also reads the short form 一百五 as 150 (last_place_abbreviated).",
+    "一十二": "12",  # CLDR writes 12 as 十二 (1x10 + 2)
+    "千": "1000",  # CLDR writes 1000 as 一千
+    "一百十": "110",  # CLDR writes 110 as 一百一十
+    "两百": "200",  # CLDR zh spellout-cardinal-alternate2 writes 200 as 两百 ("2: 两;", "100: ←←百")
+    "万": "10000",  # CLDR writes 10000 as 一万
+    "一百五": "150",  # CLDR writes 150 as 一百五十; the short form 一百五 is last_place_abbreviated
 }
 
 
@@ -62,11 +62,9 @@ def test_other_spelling_is_no_whole_number(text):
     assert not whole(text)
 
 
-@pytest.mark.parametrize("text", [pytest.param(text, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
-                                                                           reason=reason))
-                                  for text, reason in ZH_NO_READ.items()])
-def test_other_spelling_that_reads(text):
-    assert not whole(text)
+@pytest.mark.parametrize("text, value", ZH_NO_READ.items())
+def test_other_spelling_that_reads(text, value):
+    assert zh(text) == [(text, value, C)]
 
 
 def spell(n: int, zero: str = "〇") -> str:
@@ -440,6 +438,19 @@ def test_digit_counts_bai(text, expected):
 
 # train-s2180 "该车在10年间销售了3百多万辆": 3百多万 is "more than 3 x 100 x
 # 10^4". zh reads no approximate 多 inside a number, also not in 三百多万.
-@pytest.mark.xfail(strict=True, reason="zh reads no approximate 多 between 百 and 万")
+@pytest.mark.xfail(strict=True, raises=AssertionError,
+                   reason="TigreGotico/numtag#509: zh reads no approximate 多 between 百 and 万")
 def test_digit_bai_duo_wan_is_approximate_3000000():
     assert [m[:2] for m in zh("该车在10年间销售了3百多万辆。")] == [("10", "10"), ("3百多万", "3000000")]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#506: a spaced 一 before 百 reads 100")
+def test_zh_a_spaced_yi_before_bai_is_one_hundred():
+    # 1 x 100 = 100
+    assert read("一 百", "zh") == [("一 百", "100", C)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#509: digits mixed with 百 and 十 read as one number")
+def test_zh_digits_mixed_with_bai_and_shi_are_one_number():
+    # 4 x 100 + 5 x 10 = 450
+    assert read("4百5十", "zh") == [("4百5十", "450", C)]

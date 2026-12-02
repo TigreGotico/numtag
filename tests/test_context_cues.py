@@ -2,6 +2,7 @@
 it (issue 407). Each expected value is the meaning of the sentence, worked
 out by hand; the sources of each cue are in numtag/lexicon/<lang>.json."""
 import json
+import re
 
 import pytest
 
@@ -78,14 +79,19 @@ def _file(**entry) -> dict:
             "entries": [{"word": "x", "role": "unit", "value": "1", "source": "s", **entry}]}
 
 
-@pytest.mark.parametrize("cue", [
-    {"prev": ["a"], "then": "word"},  # no source
-    {"prev": ["a"], "then": "maybe", "source": "s"},  # unknown verdict
-    {"then": "word", "source": "s"},  # no side
-    {"prev": ["a"], "then": "word", "source": "s", "after": ["b"]},  # unknown key
+NEEDS_SIDE = ("x: a cue of entry 'x' needs 'prev' or 'next', a 'source', and a 'then' of "
+              "'number', 'word', 'homograph'")
+
+
+@pytest.mark.parametrize("cue, message", [
+    ({"prev": ["a"], "then": "word"}, NEEDS_SIDE),  # no source
+    ({"prev": ["a"], "then": "maybe", "source": "s"}, NEEDS_SIDE),  # unknown verdict
+    ({"then": "word", "source": "s"}, NEEDS_SIDE),  # no side
+    ({"prev": ["a"], "then": "word", "source": "s", "after": ["b"]},
+     "x: unknown key 'after' in a cue of entry 'x'"),
 ])
-def test_the_loader_refuses_a_bad_cue(cue):
-    with pytest.raises(ValueError):
+def test_the_loader_refuses_a_bad_cue(cue, message):
+    with pytest.raises(ValueError, match=re.escape(message)):
         _check("x", _file(context=[cue]))
 
 

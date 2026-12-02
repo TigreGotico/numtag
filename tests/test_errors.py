@@ -7,6 +7,8 @@ from numtag import UnsupportedLanguageError, tag_numbers
 from numtag.lexicon import load
 
 LEXICONS = Path(numtag.__file__).parent / "lexicon"
+# Chinese 〇 and 零 are also the digit 0, so after a number each reads as its own 0.
+CHINESE_ZERO_WORDS = {"〇", "零"}
 
 
 def test_a_language_with_no_lexicon_raises_unsupported_language_error():
@@ -44,7 +46,8 @@ def test_a_joiner_or_a_marker_word_at_the_edge_of_the_text(lang):
     lexicon = load(lang)
     three = _three(lexicon)
     for word in sorted(lexicon.joiners | lexicon.decimal_markers):
-        assert [m.value for m in tag_numbers(f"{three} {word}", lang)][:1] == ["3"], word
+        values = [m.value for m in tag_numbers(f"{three} {word}", lang)]
+        assert values == (["3", "0"] if word in CHINESE_ZERO_WORDS else ["3"]), word
     for marker in sorted(lexicon.decimal_markers):
-        tag_numbers(marker, lang)
-        tag_numbers(f"{marker} {three}", lang)
+        assert tag_numbers(marker, lang) == []
+        assert [(m.text, m.value) for m in tag_numbers(f"{marker} {three}", lang)] == [(three, "3")]
