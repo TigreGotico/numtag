@@ -1,5 +1,5 @@
 {
-  "format_version": 6,
+  "format_version": 17,
  "settings": {
   "scale": {
    "value": "long",
@@ -79,6 +79,13 @@
     "coma"
    ],
    "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \"; \"coma\" names the decimal sign, as ovos-number-parser numbers_gl.py DECIMAL_MARKER reads it. The comma marks the decimals, so \"punto\" is no decimal marker (docs/rulings.md, \"Decimals\")."
+  },
+  "decimal_unit_word": {
+   "value": [
+    "unidade",
+    "unidades"
+   ],
+   "source": "Xunta de Galicia, Consellería de Educación, «Números racionais», Ámbito científico-tecnolóxico, Módulo 1, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\" The word joins a whole number to a decimal fraction only: \"dezaseis unidades e setecentas vinte e cinco milésimas\" is 16.725, and \"dúas unidades e catro caixas\" is two numbers."
   },
   "minus": {
    "value": [

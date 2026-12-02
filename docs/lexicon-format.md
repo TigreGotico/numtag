@@ -1,14 +1,14 @@
 # The lexicon format
 
 <!-- agent-hint
-covers: The format of a lexicon JSON file, versions 1 to 16: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
+covers: The format of a lexicon JSON file, versions 1 to 17: every key with its type, its default and what the engine does with it, and the version, schema and revision rules.
 source: numtag/lexicon/__init__.py:load, numtag/lexicon/__init__.py:revision, numtag/lexicon.schema.json, tests/test_lexicon_format.py
 generated: no
 verify: for k in $(grep -oP '^ +"\K[a-z_]+(?=": \{"properties")' numtag/lexicon.schema.json); do grep -qF "$k" docs/lexicon-format.md || exit 1; done
 see: adding-a-language.md, design.md
 -->
 
-A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 16 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
+A lexicon is one JSON file that holds the words and the settings of one language. This page defines the formats of versions 1 to 17 for a person who writes a second interpreter of it, in another language or on another runtime. It gives every key with its type, its default and what the engine does with it. The file `numtag/lexicon.schema.json` holds the same keys as a JSON Schema. [adding-a-language.md](adding-a-language.md) tells how to write a lexicon and where its sources come from.
 
 The engine has no code for a language. A language that needs new behaviour gets a new key or a new role here, and the format version goes up in the same change.
 
@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14`, `15` or `16`. Required. Only versions 2 to 16 hold `writer`. Only versions 3 to 16 hold the keys that this page marks as version 3, only versions 4 to 16 the keys that it marks as version 4, only versions 5 to 16 the keys that it marks as version 5, only versions 6 to 16 the keys that it marks as version 6, only versions 7 to 16 the keys that it marks as version 7, only versions 8 to 16 the keys that it marks as version 8, only versions 9 to 16 the keys that it marks as version 9, only versions 10 to 16 the keys that it marks as version 10, only versions 11 to 16 the keys that it marks as version 11, only versions 12 to 16 the keys that it marks as version 12, only versions 13 to 16 the keys that it marks as version 13, only versions 14 to 16 the keys that it marks as version 14, only versions 15 and 16 the keys that it marks as version 15, and only version 16 the keys that it marks as version 16. |
+| `format_version` | The integer `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14`, `15`, `16` or `17`. Required. Only versions 2 to 17 hold `writer`. Only versions 3 to 17 hold the keys that this page marks as version 3, only versions 4 to 17 the keys that it marks as version 4, only versions 5 to 17 the keys that it marks as version 5, only versions 6 to 17 the keys that it marks as version 6, only versions 7 to 17 the keys that it marks as version 7, only versions 8 to 17 the keys that it marks as version 8, only versions 9 to 17 the keys that it marks as version 9, only versions 10 to 17 the keys that it marks as version 10, only versions 11 to 17 the keys that it marks as version 11, only versions 12 to 17 the keys that it marks as version 12, only versions 13 to 17 the keys that it marks as version 13, only versions 14 to 17 the keys that it marks as version 14, only versions 15 to 17 the keys that it marks as version 15, only versions 16 and 17 the keys that it marks as version 16, and only version 17 the keys that it marks as version 17. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads versions 1 to 16. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads versions 1 to 17. It refuses a file with another version, or with none, and the error names the lexicon and the version. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format that adds a key, a role or a value, or that changes what a key does, raises the version, changes this page and changes the schema in the same commit. A file stays at version 1 until it gets a `writer` block, and then it moves to version 2, so the revision of a lexicon with no writer never changes. A file that holds a key of version 3 moves to version 3, and a file whose writer block holds a key or value of version 4 moves to version 4, a file that holds a key of version 5 moves to version 5, a file that holds a key of version 6 moves to version 6, a file whose writer block holds a key of version 7 moves to version 7, a file that holds a key of version 8 moves to version 8, a file that holds a key of version 9 moves to version 9, a file that holds a key of version 10 moves to version 10, a file that holds a key of version 11 moves to version 11, a file that holds a key of version 12 moves to version 12, a file that holds a key of version 13 moves to version 13, a file whose writer block holds a key of version 14 moves to version 14, a file whose writer block holds a key of version 15 moves to version 15, and a file whose writer block holds a key of version 16 moves to version 16. The loader refuses a `writer` block in a version 1 file, a key of version 3 in a version 1 or 2 file, and a key of version 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 or 16 in an older file. The error names the key and the place.
 
@@ -62,6 +62,8 @@ Version 15 adds the key `scale_words` to the writer `fraction` block. It is the 
 
 Version 16 adds the key `zero` and the plural categories of the lexicon's `plural` list to the `whole` word of a decimal case, and the same categories to the case itself. They are all the changes of version 16.
 
+Version 17 adds the word list `decimal_unit_word`. It is the only change of version 17.
+
 ### Base lexicons
 
 The loader reads the base first, then the file. A setting or a word list of the file replaces the one of the base. An inflection class of the file replaces the class with the same name. An entry replaces the entry of the base with the same `word` and `role`, and an entry with no match goes at the end of the list. The base can have a base of its own. The loader checks the version and the keys of each file on its own.
@@ -88,7 +90,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `compound_shared_letter` | boolean | `false` | Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen"). | sv: `true` |
 | `compound_words` | boolean | `false` | Number words are written together as one word ("zweihundert", "kaksikymmentäviisi"). The tokenizer splits such a word into the chain of number words it is made of. | de: `true` |
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
-| `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). | ru: `true` |
+| `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). A word that is no decimal sign, such as fr "unités", can be a marker: "deux unités et quinze centièmes" is 2.15. | ru, fr-FR, gl: `true` |
 | `decimal_mark` | string | required | The mark before the decimals of a digit string. | pt-PT: `","` |
 | `digit_grouping` | string | `"thousands"` | Version 9. `"thousands"`: after the first group, every group holds three digits ("100,000"). `"indian"`: a digit string may also hold one group of three digits at the end and groups of two before it ("1,00,000", "12,34,56,789"). A digit string with another grouping ("1,0,00") is no number. | hi: `"indian"` |
 | `dot_ordinal` | boolean | `false` | A period right after a digit string makes it an ordinal when a lower-case word or a digit follows ("a 2. emelet"). | fi: `true` |
@@ -204,6 +206,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `cue_<name>` | no | Version 6. A class of words that a `context` cue names as `@<name>`. | pt-PT: `"cue_determiner": ["o", "a", "os", "as"]` |
 | `unspaced_word` | no | Version 8. With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `unspaced_cued_word` | no | Version 10. Words like those of `unspaced_word` that a neighbour can turn back into a number. The item holds `value`, `source` and an optional `context`, a list of cues as in [Context cues](#context-cues), with a `then` of `"number"` or `"word"`. `prev` names the piece right before the word in the same run. `next` names words that the letters right after it start with. The tokenizer uses the first cue that matches: with `"number"` it does not cut the word whole, so the number word inside it reads. With no match, it cuts the word whole. A cue names literal words or `cue_` classes, not the built-in `@` classes. A `next` item `@<name>+<word>` matches one or more words of the class and then the word: `@zh_numeral+次` matches "十五次", not "九点". Version 11: an optional `words` list limits a cue to those words of `value`: a cue with `"words": ["周三"]` applies only after 周三. | zh: 周三 is Wednesday in "下周三开会", but before 次 it is 周 and the count 3: "每周三次" |
+| `decimal_unit_word` | no | Version 17. Words that join a whole number to a decimal fraction and nothing else. The word never marks a decimal on its own: a fraction whose denominator is a power of ten must follow it, with the joiner in between or not. So fr "deux unités et quinze centièmes" is 2.15 and "deux unités et quatre boîtes" is two numbers. | fr-FR: `["unité", "unités"]`; gl: `["unidade", "unidades"]` |
 | `cued_number` | no | Version 12. With `word_spaces` `false`: number words that read only after a cue. The item holds `value`, `source` and `context`, a list of cues as in `unspaced_cued_word`, with a `then` of `"number"` or `"word"`. The tokenizer uses the first cue that matches. With `"number"`, the word reads with its entries. With `"word"` or no match, the word reads as a word, also next to another number word. Each word also needs an entry that gives its value. | zh: 百 is 100 in "百余人" and "数百个", and a word in "百姓" |
 | `vague_clitic` | no | A clitic that may stand between a vague quantifier and the scale word ("je" in "nekoliko je tisuća"). | hr: `["sam", "si", "je"]` |
 | `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
