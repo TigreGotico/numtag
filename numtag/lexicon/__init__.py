@@ -43,8 +43,9 @@ FORMAT_VERSION = 19
 # newer the scale entry keys of V13_SCALE_KEYS, only a version 14 file or newer
 # the fraction key ``variant_words``, only a version 15 file or newer the
 # fraction key ``scale_words``, only a version 16 file the plural category
-# keys of a decimal case and the key ``zero`` of its whole word, and only a
-# version 19 file the key ``variants`` in a case of a form.
+# keys of a decimal case and the key ``zero`` of its whole word, only a
+# version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
+# and only a version 19 file the key ``variants`` in a case of a form.
 READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
 WRITER_VERSION = 2
 V3_VERSION = 3
@@ -62,6 +63,7 @@ V14_VERSION = 14
 V15_VERSION = 15
 V16_VERSION = 16
 V17_VERSION = 17
+V18_VERSION = 18
 V19_VERSION = 19
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
@@ -834,6 +836,8 @@ def _check(lang: str, data: dict) -> None:
                 raise ValueError(f"{lang}: the key 'variants' in a case of a form needs format_version {V19_VERSION}")
             if data["format_version"] < V16_VERSION and (keys := _v16_keys(data["writer"]["decimal"])):
                 raise ValueError(f"{lang}: the decimal key {', '.join(map(repr, keys))} needs format_version {V16_VERSION}")
+            if data["format_version"] < V18_VERSION and (keys := _v18_keys(data["writer"])):
+                raise ValueError(f"{lang}: the writer {', '.join(keys)} needs format_version {V18_VERSION}")
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}
@@ -885,6 +889,15 @@ def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> 
     """Refuse a key of ``version`` in a file of an older version."""
     if data["format_version"] < version and (keys := sorted(set(found) & set(new_keys))):
         raise ValueError(f"{lang}: the key {', '.join(map(repr, keys))} in {where} needs format_version {version}")
+
+
+def _v18_keys(writer: dict) -> list[str]:
+    """The keys and values of the writer block that only version 18 reads: a plural entry with ``equals``, and
+    an empty ``zero`` whole word of a decimal case."""
+    found = ["plural key 'equals'"] * any("equals" in entry for entry in writer.get("plural", ()))
+    found += ["decimal whole word '' for zero"] * any(
+        spec["whole"].get("zero") == "" for spec in writer["decimal"].get("by_case", {}).values())
+    return found
 
 
 def _v16_keys(decimal: dict) -> list[str]:

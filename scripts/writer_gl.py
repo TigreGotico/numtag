@@ -29,6 +29,15 @@ SILVER_ORD = ("SILVER: the ordinals of 200 to 900 (\"ducentésimo\") and of a co
 SILVER_SCALE = ("RAG, Dicionario, «millón»: \"Mil veces mil.\", «billón»: \"Un millón de millóns.\". SILVER: \"mil "
                 "millóns\" for 10^9 has no saved source")
 
+XUNTA = ("Xunta de Galicia, Matemáticas, unidade 8, «Números racionais decimais», sec. 1.1 (Papers: Languages/Iberian/"
+         "Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis "
+         "unidades e setecentas vinte e cinco milésimas.\"; \"Unha unidade e trescentas vinte e catro milésimas: "
+         "1,324\"; \"doce unidades e cincuenta e seis centésimas\"; \"cinco unidades e catro milésimas\"; \"unha "
+         "unidade e unha cenmilésima\"; \"Cento oitenta e tres dez milésimas: 0,0183\"")
+SILVER_DECIMAL = ("SILVER: \"dúas unidades\", the plural after a count other than 1, the part words of one and two "
+                  "decimals (\"décimas\") and of six (\"millonésimas\"), and a whole part of 0 read as the fraction "
+                  "alone (the source shows only 0,0183)")
+
 UNITS = ("cero un dous tres catro cinco seis sete oito nove dez once doce trece catorce quince dezaseis dezasete "
          "dezaoito dezanove").split()
 TENS = {20: "vinte", 30: "trinta", 40: "corenta", 50: "cincuenta", 60: "sesenta", 70: "setenta", 80: "oitenta",
@@ -95,19 +104,30 @@ def ordinal(name, gender):
     return [(name, rules), (f"{name}-tail", [R(0, g("o")), R(1, f"o =%{name}=")])]
 
 
+def parts(name, plural):
+    """The fraction of a power of ten: "milésima" after 1, "milésimas" after any other count."""
+    ending = "s" if plural else ""
+    words = {10: "décima", 100: "centésima", 1000: "milésima", 10000: "dez milésima", 100000: "cenmilésima",
+             10 ** 6: "millonésima"}
+    return name, [R(value, word + ending, XUNTA if value in (100, 1000, 10000, 100000) else SILVER_DECIMAL)
+                  for value, word in words.items()]
+
+
 def avo():
     """The partitive from 11: the cardinal and "-avo" ("onceavo", "vinte e noveavo"); 100, 1000 and 10^6 are named."""
     return "avo", [R(0, "=%cardinal-m=avo")]
 
 
 sets = [cardinal("numbering", "m"), cardinal("cardinal-m", "m"), cardinal("cardinal-f", "f"),
-        *ordinal("ordinal-m", "m"), *ordinal("ordinal-f", "f"), avo()]
+        *ordinal("ordinal-m", "m"), *ordinal("ordinal-f", "f"), avo(), parts("part-1", False), parts("part-p", True)]
 SOURCES = {
     "numbering": NORMAS_CARDINAL + ". " + NORMAS_NOUN,
     "cardinal-m": NORMAS_CARDINAL,
     "cardinal-f": NORMAS_CARDINAL + "; \"un/unha\", \"dous/dúas\"",
     "ordinal-m": NORMAS_ORDINAL + ". " + SILVER_ORD,
     "ordinal-f": NORMAS_ORDINAL + ". " + SILVER_ORD,
+    "part-1": XUNTA + ". " + SILVER_DECIMAL,
+    "part-p": XUNTA + ". " + SILVER_DECIMAL,
     "avo": NORMAS_PARTITIVE + ". SILVER: a denominator with a hundred or a thousand (\"cento unavo\", \"dous milavo\") takes -avo by the same rule; the Normas give no example",
 }
 NAMED = dict(zip(map(str, range(2, 11)), "medio terzo cuarto quinto sexto sétimo oitavo noveno décimo".split()))
@@ -128,8 +148,15 @@ block = {
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
                     "minimum": "1", "maximum": maximum},
     },
-    "decimal": {"word": "coma", "places": 3,
-                "source": "Not checked against a grammar: \"coma\" and one word for each decimal digit."},
+    "plural": [{"category": "one", "equals": [1],
+                "source": XUNTA + ": \"unha unidade\", \"unha cenmilésima\" after 1, \"unidades\" and \"milésimas\" after "
+                          "any other count. SILVER: \"vinte e unha unidades\" and \"cento unha unidades\""}],
+    "decimal": {"word": "coma", "places": 3, "read": "fraction", "variant_read": ["digits"],
+                "by_case": {"nominative": {"numerator": "cardinal-f", "one": "part-1", "other": "part-p",
+                                           "whole": {"zero": "", "one": "unidade e", "other": "unidades e"}}},
+                "source": XUNTA + ". " + SILVER_DECIMAL + ". The variant \"dous coma cinco\" is the first form of "
+                          "the RAG-era reading and is not checked against a grammar: \"coma\" and one word for "
+                          "each decimal digit"},
     "scientific": {"times": "por dez elevado a",
                    "source": "Not checked against a grammar: the phrase of ovos-number-parser 0.31.5a2 numbers_gl.py."},
     "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": "s", "named": NAMED,

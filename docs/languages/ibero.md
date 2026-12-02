@@ -13,7 +13,7 @@ numtag reads Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirand
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 237 | 235 |
-| Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 185 | 185 |
+| Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 186 | 186 |
 | Catalan | every `ca` tag except `ca-ES-valencia` | `numtag/lexicon/ca.json` | long | 228 | 226 |
 | Asturian | every `ast` tag | `numtag/lexicon/ast.json` | long | 176 | 175 |
 | Aragonese | every `an` tag | `numtag/lexicon/an.json` | long | 153 | 153 |

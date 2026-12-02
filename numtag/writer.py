@@ -226,10 +226,14 @@ class Writer:
 
     def plural_category(self, number: str) -> str:
         """The CLDR plural category of a whole number, from the ``plural`` list of the writer block: the
-        first entry whose ``mod10`` holds the last digit and whose ``not_mod100`` misses the last two."""
+        first entry whose ``equals`` holds the whole number, or whose ``mod10`` holds the last digit and whose
+        ``not_mod100`` misses the last two."""
         last, last_two = number[-1:], digits.normalise(number[-2:])
         for entry in self.block.get("plural", ()):
-            if last in map(str, entry["mod10"]) and last_two not in map(str, entry.get("not_mod100", ())):
+            if "equals" in entry:
+                if digits.normalise(number) in map(str, entry["equals"]):
+                    return entry["category"]
+            elif last in map(str, entry["mod10"]) and last_two not in map(str, entry.get("not_mod100", ())):
                 return entry["category"]
         return "other"
 
@@ -529,8 +533,10 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
         fraction = fraction[:places]
         top, bottom = fraction.lstrip("0"), "1" + "0" * len(fraction)
         spec = writer.decimal["by_case"][case or "nominative"]
-        return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][_category(writer, spec["whole"], whole)],
-                         writer.render(spec["numerator"], top), writer.render(spec[_category(writer, spec, top)], bottom)])
+        parts = [writer.render(spec["numerator"], top), writer.render(spec[_category(writer, spec, top)], bottom)]
+        if whole == "0" and spec["whole"].get("zero") == "":
+            return " ".join(([writer.minus(spec["numerator"])] if negative else []) + parts)
+        return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][_category(writer, spec["whole"], whole)], *parts])
     if fraction:
         fraction = fraction[:places]
         if decimals == "number":

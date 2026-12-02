@@ -342,10 +342,19 @@ class TestVersion(unittest.TestCase):
 
     def test_a_version_16_file_with_decimal_unit_word_is_refused(self):
         variants = Variants(self)
-        data = _file("gl")
+        data = _file("fr-FR")
         data["format_version"] = 16
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: the key 'decimal_unit_word' in words needs format_version 17"):
+            load.__wrapped__("variant")
+
+    def test_a_version_17_file_with_plural_equals_is_refused(self):
+        variants = Variants(self)
+        data = _file("gl")
+        data["format_version"] = 17
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the writer plural key 'equals', decimal whole word '' for zero needs format_version 18"):
             load.__wrapped__("variant")
 
     def test_a_version_18_file_with_a_case_variants_key_is_refused(self):
