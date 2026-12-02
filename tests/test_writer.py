@@ -919,6 +919,39 @@ class TestGalician(unittest.TestCase):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL, gender="feminine") for n in ("11", "13", "21", "3000")],
                          ["undécima", "décimo terceira", "vixésimo primeira", "tres milésima"])
 
+    def test_decimals_read_as_units_and_a_fraction(self):
+        """Xunta de Galicia, Matemáticas, unidade 8, sec. 1.1 and exercises 1 and 2 (Papers: Languages/Iberian/Galician/
+        xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf)."""
+        self.assertEqual([self.say(n) for n in ("16.725", "1.324", "12.56", "5.004", "15.11")],
+                         ["dezaseis unidades e setecentas vinte e cinco milésimas",
+                          "unha unidade e trescentas vinte e catro milésimas",
+                          "doce unidades e cincuenta e seis centésimas", "cinco unidades e catro milésimas",
+                          "quince unidades e once centésimas"])
+        self.assertEqual(self.say("0.0183", places=4), "cento oitenta e tres dez milésimas")
+        self.assertEqual(self.say("1.00001", places=5), "unha unidade e unha cenmilésima")
+
+    def test_the_hundred_thousandth_reads_back(self):
+        # Xunta unidade 8, exercise 2: "unha unidade e unha cenmilésima" is 1,00001
+        self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "gl")] for t in
+                          ("unha unidade e unha cenmilésima", "cinco unidades e tres cenmilésimas")],
+                         [[("unha unidade e unha cenmilésima", "1.00001")],
+                          [("cinco unidades e tres cenmilésimas", "5.00003")]])
+
+    def test_the_digit_reading_is_the_second_form(self):
+        self.assertEqual([s.text for s in spell("2.5", "gl")], ["dúas unidades e cinco décimas", "dous coma cinco"])
+        self.assertEqual([s.text for s in spell("16.725", "gl")][1], "dezaseis coma sete dous cinco")
+
+    def test_a_decimal_below_one_has_no_whole_part(self):
+        # SILVER: the Xunta page shows 0,0183 only as the fraction alone
+        self.assertEqual([self.say(n) for n in ("0.725", "0.5", "0.07", "-0.5")],
+                         ["setecentas vinte e cinco milésimas", "cinco décimas", "sete centésimas", "menos cinco décimas"])
+
+    def test_only_a_count_of_one_takes_the_singular(self):
+        # SILVER: the plural after 21, 101 and 100 is by the rule "unha unidade" / "unidades", not printed
+        self.assertEqual([self.say(n) for n in ("21.5", "101.5", "100.001", "1.01")],
+                         ["vinte e unha unidades e cinco décimas", "cento unha unidades e cinco décimas",
+                          "cen unidades e unha milésima", "unha unidade e unha centésima"])
+
     def test_partitives(self):
         self.assertEqual([self.say(f) for f in ("1/2", "3/2", "2/3", "1/16", "2/29", "7/345", "3/1000")],
                          ["un medio", "tres medios", "dous terzos", "un dezaseisavo", "dous vinte e noveavos",
@@ -1455,6 +1488,41 @@ class TestCatalan(unittest.TestCase):
                          ["un mig", "un terç", "dos terços", "un quart", "tres quarts", "dos cinquens", "cinc onzens"])
 
 
+class TestAragonese(unittest.TestCase):
+    """Academia Aragonesa de la Lengua, Ortografía de l'aragonés, 7.4: "trenta y uno, ciento diez, cuaranta mil,
+    mil cincocientos"; 3.4 "vintiun"; "M'han tocau 35 millons". The feminine forms are SILVER."""
+
+    def say(self, value: str, **kw) -> str:
+        return spell(value, "an", **kw)[0].text
+
+    def test_the_numbers_that_the_orthography_writes(self):
+        self.assertEqual([self.say(n) for n in ("23", "19", "11", "31", "44", "110", "40000", "1500", "500")],
+                         ["vintitrés", "decinueu", "once", "trenta y uno", "cuaranta y cuatro", "ciento diez",
+                          "cuaranta mil", "mil cincocientos", "cincocientos"])
+        self.assertEqual(self.say("35000000"), "trenta y cinco millons")
+        self.assertEqual(self.say("14"), "catorce")  # AAL 7.4 "catorcecientos"
+
+    def test_a_bare_one_is_uno_and_a_one_before_a_noun_is_un(self):
+        self.assertEqual([self.say(n) for n in ("1", "21", "101", "1001")], ["uno", "vintiuno", "ciento uno", "mil uno"])
+        self.assertEqual([self.say(n, gender="masculine") for n in ("1", "21", "31", "21000")],
+                         ["un", "vintiun", "trenta y un", "vintiun mil"])
+
+    def test_the_feminine(self):
+        self.assertEqual([self.say(n, gender="feminine") for n in ("1", "21", "200", "201", "2000", "221000")],
+                         ["una", "vintiuna", "docientas", "docientas una", "dos mil", "docientas vintiuna mil"])
+
+    def test_the_long_scale(self):
+        self.assertEqual([self.say(n) for n in ("1000000", "2000000", "1000000000", "1000000000000")],
+                         ["un millón", "dos millons", "mil millons", "un billón"])
+
+    def test_every_spelling_to_a_thousand_reads_back(self):
+        for gender in (None, "masculine", "feminine"):
+            for value in range(1001):
+                with self.subTest(gender=gender, value=value):
+                    text = self.say(str(value), gender=gender)
+                    self.assertEqual([m.value for m in tag_numbers(text, "an")], [str(value)], text)
+
+
 class TestAsturian(unittest.TestCase):
     """Academia de la Llingua Asturiana, Normes ortográfiques, 2.7.1: "un ~ unu (una)", "cien ~ cientu, doscientos -es",
     "ventiún, ventidós", "trenta y un, cuarenta y tres", "cientu un, cientu venti, mil doscientes, mil novecientos
@@ -1462,6 +1530,15 @@ class TestAsturian(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "ast", **kw)[0].text
+
+    def test_a_bare_one_has_a_second_spelling_unu(self):
+        # Normes 2.7.1.1 "un ~ unu (una)"; no compound with "unu" is printed, so 21 and 31 have one spelling.
+        self.assertEqual([s.text for s in spell("1", "ast")], ["un", "unu"])
+        self.assertEqual([s.text for s in spell("1", "ast", gender="masculine")], ["un", "unu"])
+        self.assertEqual([s.text for s in spell("1", "ast", gender="feminine")], ["una"])
+        self.assertEqual([[s.text for s in spell(n, "ast")] for n in ("21", "31", "101")],
+                         [["ventiún"], ["trenta y un"], ["cientu un"]])
+        self.assertEqual([m.value for m in tag_numbers("unu", "ast")], ["1"])
 
     def test_the_numbers_that_the_normes_write(self):
         self.assertEqual([self.say(n) for n in ("21", "22", "23", "24", "25", "26", "27", "28", "29")],
@@ -1813,6 +1890,19 @@ class TestInterpreter(unittest.TestCase):
         writer = writer_module._writer("variant")
         self.assertEqual([writer.render("cardinal", n).split()[-1] for n in ("1000", "2000", "5000", "11000", "21000", "12000", "22000")],
                          ["тысяча", "тысячи", "тысяч", "тысяч", "тысяча", "тысяч", "тысячи"])
+
+    def test_a_plural_entry_with_equals_holds_one_number(self):
+        """``equals`` is the exact number: 1 is "one", and 21, 101 and 11 are "other"."""
+        rules = [{"value": "0", "text": "n;"}, {"value": "1000",
+                  "text": "←← $(cardinal,one{a}other{b})$;"}]
+        variants = Variants(self)
+        data = _tiny(rules)
+        data["format_version"] = 18
+        data["writer"]["plural"] = [{"category": "one", "equals": [1]}]
+        variants.write("variant", data)
+        writer = writer_module._writer("variant")
+        self.assertEqual([writer.render("cardinal", n).split()[-1] for n in ("1000", "2000", "11000", "21000", "101000")],
+                         ["a", "b", "b", "b", "b"])
 
     def test_a_radix_that_is_no_power_of_ten_sets_the_divisor(self):
         rules = [{"value": "0", "text": "zero;"}, {"value": "3", "text": "three;"}, {"value": "4", "text": "four;"},

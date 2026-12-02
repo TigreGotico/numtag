@@ -12,7 +12,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 34 have a writer." src="../img/coverage.svg">
+  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 35 have a writer." src="../img/coverage.svg">
 </picture>
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
@@ -40,7 +40,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `hi-IN` (resolves to `hi`) | yes | yes | yes | yes | 284 | 284 | 100.0% | [hi.md](hi.md) |
 | `bn-IN` (resolves to `bn`) | yes | yes | yes | yes | 75 | 75 | 100.0%[^bn] | [bn.md](bn.md) |
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
-| `an` | yes | yes | yes | no | 153 | 153 | 100.0% | [ibero.md](ibero.md) |
+| `an` | yes | yes | yes | yes | 153 | 153 | 100.0% | [ibero.md](ibero.md) |
 | `ar` | yes | yes | yes | yes | 157 | 156 | 99.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `ast` | yes | yes | yes | yes | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
 | `az` | yes | yes | yes | no | 176 | 176 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
@@ -59,7 +59,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `fr-BE` | yes | yes | yes | yes | 22 | 22 | 100.0%[^fr-BE] | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
 | `fr-CH` | yes | yes | yes | yes | 20 | 20 | 100.0%[^fr-CH] | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
 | `fy` | yes | yes | yes | no | 156 | 156 | 100.0% | [germanic.md](germanic.md) |
-| `gl` | yes | yes | yes | yes | 185 | 185 | 100.0% | [ibero.md](ibero.md) |
+| `gl` | yes | yes | yes | yes | 186 | 186 | 100.0% | [ibero.md](ibero.md) |
 | `he` | yes | yes | yes | no | 160 | 157 | 98.1% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `hr` | yes | yes | yes | no | 183 | 182 | 99.5% | [slavic.md](slavic.md) |
 | `hu` | yes | yes | yes | no | 197 | 195 | 99.0% | [uralic-turkic.md](uralic-turkic.md) |

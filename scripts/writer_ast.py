@@ -44,7 +44,8 @@ def R(value, text):
     return {"value": str(value), "text": text + ";"}
 
 
-def cardinal(name, feminine):
+def cardinal(name, feminine, alt=None):
+    """The rule set `name`; with `alt`, the copy that differs from the rule set `alt` only in the bare 1."""
     units = UNITS[:]
     hundreds = HUNDREDS
     if feminine:
@@ -60,21 +61,30 @@ def cardinal(name, feminine):
         word = SCALES[rank]
         rules += [R(10 ** (6 * rank), f"un {word}[ →→]"),
                   R(2 * 10 ** (6 * rank), f"←%cardinal-m← {word[:-2]}ones[ →→]")]
+    if alt:
+        rules = [{**r, "text": r["text"].replace("→→", f"→%{alt}→")} for r in rules]
+        for r in rules:
+            if r["value"] == "1":
+                r["text"] = "unu;"
     return name, rules
 
 
-sets = [cardinal("cardinal-m", False), cardinal("cardinal-f", True)]
+sets = [cardinal("cardinal-m", False), cardinal("cardinal-f", True), cardinal("cardinal-m-alt", False, "cardinal-m")]
 SOURCES = {
     "cardinal-m": ALLA_FORMS + ". " + ALLA_JOIN + ". The scale nouns are the lexicon's long scale: \"millón\", "
                   "\"billón\", plural \"-ones\", so 10^9 is \"mil millones\". The count before a scale noun is "
                   "masculine, as the noun is. A bare number and a number before a masculine noun are the same form "
                   "(\"trenta y un\"). " + SILVER,
+    "cardinal-m-alt": ALLA + ", 2.7.1.1: \"un ~ unu (una)\": a second spelling of the bare 1. The Normes print no compound with "
+                      "\"unu\" (\"ventiún\", \"trenta y un\"), so only the bare 1 takes it. The bare \"cientu\" is no second spelling "
+                      "of 100: the reader keeps it bound, and the Normes (1.4.2.2) give it the value of a noun.",
     "cardinal-f": ALLA_FORMS + " (\"-es\" ends the hundreds in the feminine: \"mil doscientes\"). " + ALLA_JOIN + ". " + SILVER,
 }
+MASCULINE = [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}]
+FEMININE = [{"ruleset": "cardinal-f", "reason": "standard"}]
 maximum = "9" * (6 * TOP + 6)
-forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]},
+forms = {"cardinal": {"variants": MASCULINE,
+                      "gender": {"masculine": MASCULINE, "feminine": FEMININE},
                       "maximum": maximum}}
 block = {
     "source": ALLA + ", and the forms of this lexicon. The block spells the cardinals in the long scale: the scale "
