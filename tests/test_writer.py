@@ -383,12 +383,23 @@ class TestMarwari(unittest.TestCase):
         """Bahal 1964 §5.2.2 p. 60: "पूंण~पूंणौ, पूणौ ¾"."""
         self.assertEqual([s.text for s in spell("3/4", "mwr")], ["पूणौ", "पूंणौ", "पूंण"])
 
-    @pytest.mark.xfail(strict=True, reason="#531: पूण and साढौ तीन are not the writer's words for ¾ and 3½")
-    def test_the_other_scale_forms_of_bahal(self):
-        """Bahal 1964 §5.2.2 p. 60: "पूण सौ 75", "साढौ तीन~साढा तीन 3½", "साढौ तीन सौ"."""
+    def test_the_variants_of_one_and_a_half_and_three_and_a_half(self):
+        """Bahal 1964 §5.2.2 p. 60: "डोड, डोडौ 1½", "साढौ तीन~साढा तीन 3½"."""
+        cases = (("3/2", ["डोढ", "डोडौ"]), ("7/2", ["सूटौ", "साढौ तीन", "साढा तीन"]))
+        self.assertEqual([[s.text for s in spell(v, "mwr")] for v, _ in cases], [texts for _, texts in cases])
+        self.assertEqual([[(m.text, m.value) for t in texts for m in tag_numbers(t, "mwr")] for _, texts in cases],
+                         [[(t, "1.5") for t in cases[0][1]], [(t, "3.5") for t in cases[1][1]]])
+
+    def test_a_half_counts_three_hundred(self):
+        """Bahal 1964 §5.2.2 p. 60: "साढौ तीन ... ३५०"; no other form of 3½ before सौ."""
+        self.assertEqual([s.text for s in spell("350", "mwr")], ["तीन सौ पच्चास", "तीन सौ पचास", "साढौ तीन सौ"])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("साढौ तीन सौ", "mwr")], [("साढौ तीन सौ", "350")])
+        self.assertEqual([s.text for s in spell("450", "mwr")], ["च्यार सौ पच्चास", "चार सौ पचास"])
+
+    @pytest.mark.xfail(strict=True, reason="#531: पूण, Bahal's ¾ before सौ, has no place in the fraction block")
+    def test_the_three_quarter_hundred_of_bahal(self):
+        """Bahal 1964 §5.2.2 p. 60: "पूण सौ 75"."""
         self.assertIn("पूण सौ", [s.text for s in spell("75", "mwr")])
-        self.assertIn("साढौ तीन", [s.text for s in spell("7/2", "mwr")])
-        self.assertIn("साढौ तीन सौ", [s.text for s in spell("350", "mwr")])
 
     def test_nepali_has_no_scale_form(self):
         # no saved ne source prints a fraction word before a place word
