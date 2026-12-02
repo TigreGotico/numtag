@@ -17,6 +17,8 @@ left out, because spell() needs the gender to inflect for case.
 Each group must reach its floor. To move to a new revision: change
 "revision", run this file with NUMTAG_BENCH_WRITE=1 to measure the floors,
 and read the diff.
+A write run refuses to lower a floor while the row count of its group is
+unchanged. NUMTAG_BENCH_LOWER="<group>;<group>" names the reviewed exceptions.
 """
 import json
 import os
@@ -82,7 +84,7 @@ def speaks(row: dict) -> bool:
     return row["surface"].casefold() in {spelling.text.casefold() for spelling in spellings}
 
 
-def measure(rows: list[dict]) -> dict[str, float]:
+def measure(rows: list[dict]) -> tuple[dict[str, float], dict[str, int]]:
     hits, totals = Counter(), Counter()
     for row in rows:
         group = f"read {row['lang']} {row['kind']} {row['source'].split(':')[0]}"
@@ -93,15 +95,46 @@ def measure(rows: list[dict]) -> dict[str, float]:
             group = f"speak {row['lang']} {row['kind']} {tier}"
             totals[group] += 1
             hits[group] += speaks(row)
-    return {group: hits[group] / totals[group] for group in sorted(totals)}
+    groups = sorted(totals)
+    return {group: hits[group] / totals[group] for group in groups}, {group: totals[group] for group in groups}
+
+
+def ratchet(floors: dict, old_rows: dict, scores: dict, counts: dict, allowed=()) -> tuple[dict, list]:
+    """The floors a write run keeps, and the groups it refuses to lower.
+
+    A floor drops only when the group's row count changed or the group is allowed.
+    """
+    new, refused = {}, []
+    for group, score in scores.items():
+        old = floors.get(group, 0)
+        measured = int(score * 1000) / 1000
+        if score >= old:
+            new[group] = max(measured, old)
+        elif counts[group] == old_rows.get(group) and group not in allowed:
+            new[group] = old
+            refused.append(group)
+        else:
+            new[group] = measured
+    return new, refused
 
 
 def test_each_group_reaches_its_floor():
-    scores = measure(load_rows())
+    scores, counts = measure(load_rows())
     if os.environ.get("NUMTAG_BENCH_WRITE"):
-        CONFIG["floors"] = {group: int(score * 1000) / 1000 for group, score in scores.items()}
+        old_floors, old_rows = CONFIG["floors"], CONFIG.get("rows", {})
+        floors, refused = ratchet(old_floors, old_rows, scores, counts,
+                                  os.environ.get("NUMTAG_BENCH_LOWER", "").split(";"))
+        print("\ngroup | floor old | floor new | rows old | rows new")
+        for group in scores:
+            if group in refused or (old_floors.get(group), old_rows.get(group)) != (floors[group], counts[group]):
+                note = "  REFUSED" if group in refused else "  re-based" if floors[group] < old_floors.get(group, 0) else ""
+                print(f"{group} | {old_floors.get(group)} | {floors[group]} | {old_rows.get(group)} | {counts[group]}{note}")
+        assert not refused, "floor would go down with the same rows: " + "; ".join(
+            f"{g!r} floor {old_floors[g]} score {scores[g]:.4f} rows {counts[g]}" for g in refused)
+        CONFIG["floors"], CONFIG["rows"] = floors, counts
         FLOORS.write_text(json.dumps(CONFIG, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     assert scores.keys() == CONFIG["floors"].keys(), "the groups changed: measure the floors again"
+    assert counts == CONFIG["rows"], "the row counts differ from the dataset at the pinned revision"
     below = {group: (round(score, 3), CONFIG["floors"][group])
              for group, score in scores.items() if score < CONFIG["floors"][group]}
     assert not below, f"score below floor (score, floor): {below}"
