@@ -239,7 +239,7 @@ SRC.update({
  "gl_short": "numtag/lexicon/gl.json, the setting scale: Galician counts in the long scale only (RAG, Dicionario, «billón»: \"Un millón de millóns.\"), so a call for the short scale reads the long one.",
  "gl_big": "numtag/lexicon/gl.json, the gl writer: the scale words stop at trillón (10^18), so from 10^24 the writer reads the exponent; ovos-number-parser writes words such as \"sexdecillóns\".",
  "gl_range": "numtag/lexicon/gl.json, the gl writer: an ordinal goes from 1 to 10^24 - 1, and outside it spell() raises; ovos-number-parser writes these numbers.",
- "gl_decimal": "SILVER: numtag reads each decimal digit, and ovos-number-parser reads the digits as one number. No saved source.",
+ "gl_decimal": "Xunta de Galicia, Matemáticas, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\" numtag reads the whole part in units and the decimals as a fraction of a power of ten, and ovos-number-parser reads the digits as one number. SILVER: a whole part of 0 read as the fraction alone.",
 })
 GL_PAIRS = {("un", "unha"), ("dous", "dúas")}
 def gl_tokens_agree(out, mine):
