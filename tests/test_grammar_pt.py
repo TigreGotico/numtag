@@ -1172,6 +1172,23 @@ def test_pt_a_group_after_a_scale_word_adds(text, expected):
     assert read(text, "pt") == expected
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
+def test_pt_a_million_count_then_a_round_hundred_then_mil():
+    # 2 x 10^6 + 300 x 10^3 = 2300000
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")
+def test_pt_pt_segundo_milesimo_is_the_ordinal_2000():
+    # 2 x 1000 = 2000, ordinal
+    assert read("o segundo milésimo", "pt-PT") == [("segundo milésimo", "2000", O)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#537: canonical um meio reads back as 1 and 0.5")
+def test_pt_pt_um_meio_is_one_half():
+    # 1/2 = 0.5, one fraction mention
+    assert read("um meio", "pt-PT") == [("um meio", "0.5", F)]
+
 
 if __name__ == "__main__":
     unittest.main()
