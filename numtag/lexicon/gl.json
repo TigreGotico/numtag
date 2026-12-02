@@ -13,6 +13,14 @@
    "value": ",",
    "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \""
   },
+  "decimal_fractions": {
+   "value": true,
+   "source": "Xunta de Galicia, Consellería de Educación, «Números racionais», Ámbito científico-tecnolóxico, Módulo 1, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\": the decimals after \"unidades\" are a fraction whose denominator is a power of ten."
+  },
+  "joiner_after_decimal_marker": {
+   "value": "optional",
+   "source": "Xunta de Galicia, Consellería de Educación, «Números racionais», Ámbito científico-tecnolóxico, Módulo 1, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\": \"e\" follows \"unidades\" before the fraction."
+  },
   "space_groups": {
    "value": true,
    "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \": the group mark is a space, so \"1 000 000\" is one number."
@@ -76,9 +84,11 @@
   },
   "decimal_marker": {
    "value": [
-    "coma"
+    "coma",
+    "unidade",
+    "unidades"
    ],
-   "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \"; \"coma\" names the decimal sign, as ovos-number-parser numbers_gl.py DECIMAL_MARKER reads it. The comma marks the decimals, so \"punto\" is no decimal marker (docs/rulings.md, \"Decimals\")."
+   "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \"; \"coma\" names the decimal sign, as ovos-number-parser numbers_gl.py DECIMAL_MARKER reads it. The comma marks the decimals, so \"punto\" is no decimal marker (docs/rulings.md, \"Decimals\"). Xunta de Galicia, Consellería de Educación, «Números racionais», Ámbito científico-tecnolóxico, Módulo 1, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\": \"unidade(s)\" names the whole part before a decimal fraction."
   },
   "minus": {
    "value": [

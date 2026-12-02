@@ -452,6 +452,19 @@ Digits after a decimal marker are the decimal digits only when no part word foll
 
 > Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
 
+French and Galician school maths read a decimal as a whole number in units and a fraction of a power of ten: "unité(s)" and "unidade(s)" are decimal markers, and the conjunction may follow them. So "deux unités et quinze centièmes" is 2.15 and "dezaseis unidades e setecentas vinte e cinco milésimas" is 16.725. "zéro unité et cinq dixièmes" is 0.5 by the same pattern (no quote for 0,x). The whole number alone ("deux unités") and the fraction alone ("quinze centièmes") read as before. As for any marker, a bare number after "unités et" still reads as decimal digits.
+
+> Eduscol, fiche d'intervention CM2 (Papers: Languages/Romance/French/eduscol_cm2_2026_fiche_nombres_dictes_decimaux.pdf), p. 4: "il ne dit pas « deux virgule quinze », mais « deux unités et quinze centièmes »"
+
+> Xunta de Galicia, «Números racionais», unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): "Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas."
+
+```python
+>>> read("Mesure : deux unités et quinze centièmes.", "fr-FR")
+[('deux unités et quinze centièmes', '2.15')]
+>>> read("Dezaseis unidades e setecentas vinte e cinco milésimas.", "gl")
+[('Dezaseis unidades e setecentas vinte e cinco milésimas', '16.725')]
+```
+
 Where the comma marks decimals, a point between digits groups thousands. A point that cannot group digits marks decimals: the group after it does not have three digits, or the number before it is 0. A time of day also takes a point. So an hour from 0 to 23 with minutes from 00 to 59 reads no number, and "24.00" reads none either. Two cases read as decimals instead. In Spanish the point is an accepted decimal mark, so "cuesta 3.50 pesos" reads 3.5. In every locale an hour written as a bare "0" is a decimal: "0.25" reads 0.25.
 
 Both fall back to a time when a clock word of the locale stands beside the digits. The clock word can come before them ("a las", "a la", "um", "gegen", "às", "alle", "kl") or after them ("h", "Uhr", "uur"). It can also touch them ("11.30h", "14.30Uhr"). So "a las 11.30" and "um 0.30 Uhr" read no number. Other locales read a price with a point ("kostet 3.50 Euro") as no number, because they write the decimal comma. A day and a month with a period after them are a date ("24.12."), and they read no number. A decimal with that shape at the end of a sentence ("Es sind 2.5.") reads no number for the same reason.

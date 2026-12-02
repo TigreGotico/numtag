@@ -88,7 +88,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `compound_shared_letter` | boolean | `false` | Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen"). | sv: `true` |
 | `compound_words` | boolean | `false` | Number words are written together as one word ("zweihundert", "kaksikymmentäviisi"). The tokenizer splits such a word into the chain of number words it is made of. | de: `true` |
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
-| `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). | ru: `true` |
+| `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). A word that is no decimal sign, such as fr "unités", can be a marker: "deux unités et quinze centièmes" is 2.15. | ru, fr-FR, gl: `true` |
 | `decimal_mark` | string | required | The mark before the decimals of a digit string. | pt-PT: `","` |
 | `digit_grouping` | string | `"thousands"` | Version 9. `"thousands"`: after the first group, every group holds three digits ("100,000"). `"indian"`: a digit string may also hold one group of three digits at the end and groups of two before it ("1,00,000", "12,34,56,789"). A digit string with another grouping ("1,0,00") is no number. | hi: `"indian"` |
 | `dot_ordinal` | boolean | `false` | A period right after a digit string makes it an ordinal when a lower-case word or a digit follows ("a 2. emelet"). | fi: `true` |
