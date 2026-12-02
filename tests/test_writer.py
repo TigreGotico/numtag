@@ -1488,6 +1488,41 @@ class TestCatalan(unittest.TestCase):
                          ["un mig", "un terç", "dos terços", "un quart", "tres quarts", "dos cinquens", "cinc onzens"])
 
 
+class TestAragonese(unittest.TestCase):
+    """Academia Aragonesa de la Lengua, Ortografía de l'aragonés, 7.4: "trenta y uno, ciento diez, cuaranta mil,
+    mil cincocientos"; 3.4 "vintiun"; "M'han tocau 35 millons". The feminine forms are SILVER."""
+
+    def say(self, value: str, **kw) -> str:
+        return spell(value, "an", **kw)[0].text
+
+    def test_the_numbers_that_the_orthography_writes(self):
+        self.assertEqual([self.say(n) for n in ("23", "19", "11", "31", "44", "110", "40000", "1500", "500")],
+                         ["vintitrés", "decinueu", "once", "trenta y uno", "cuaranta y cuatro", "ciento diez",
+                          "cuaranta mil", "mil cincocientos", "cincocientos"])
+        self.assertEqual(self.say("35000000"), "trenta y cinco millons")
+        self.assertEqual(self.say("14"), "catorce")  # AAL 7.4 "catorcecientos"
+
+    def test_a_bare_one_is_uno_and_a_one_before_a_noun_is_un(self):
+        self.assertEqual([self.say(n) for n in ("1", "21", "101", "1001")], ["uno", "vintiuno", "ciento uno", "mil uno"])
+        self.assertEqual([self.say(n, gender="masculine") for n in ("1", "21", "31", "21000")],
+                         ["un", "vintiun", "trenta y un", "vintiun mil"])
+
+    def test_the_feminine(self):
+        self.assertEqual([self.say(n, gender="feminine") for n in ("1", "21", "200", "201", "2000", "221000")],
+                         ["una", "vintiuna", "docientas", "docientas una", "dos mil", "docientas vintiuna mil"])
+
+    def test_the_long_scale(self):
+        self.assertEqual([self.say(n) for n in ("1000000", "2000000", "1000000000", "1000000000000")],
+                         ["un millón", "dos millons", "mil millons", "un billón"])
+
+    def test_every_spelling_to_a_thousand_reads_back(self):
+        for gender in (None, "masculine", "feminine"):
+            for value in range(1001):
+                with self.subTest(gender=gender, value=value):
+                    text = self.say(str(value), gender=gender)
+                    self.assertEqual([m.value for m in tag_numbers(text, "an")], [str(value)], text)
+
+
 class TestRomanian(unittest.TestCase):
     """DOOM 3 spellings, genders and ordinal headwords, as quoted by dexonline."""
 

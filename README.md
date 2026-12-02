@@ -58,4 +58,4 @@ Contributors and agents find the setup and test commands in [AGENTS.md](AGENTS.m
 
 ## License
 
-Apache-2.0. The `writer` blocks of the lexicons hold rules from the Unicode CLDR rule-based number formats (CLDR 44), copyright Unicode, Inc., under the Unicode License v3. The text is in [LICENSE-CLDR](LICENSE-CLDR).
+Apache-2.0. Some rules in the `writer` blocks of the lexicons come from the Unicode CLDR rule-based number formats, copyright Unicode, Inc., under the Unicode License v3. The text is in [LICENSE-CLDR](LICENSE-CLDR).
