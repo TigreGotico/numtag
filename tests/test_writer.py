@@ -26,7 +26,8 @@ LEXICONS = PACKAGE / "lexicon"
 VERSION_TWO = sorted(path.stem for path in LEXICONS.glob("*.json") if "writer" in json.loads(path.read_text("utf-8")))
 WRITERS = sorted(name for name in VERSION_TWO if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"])
 FRACTION_WRITERS = [name for name in WRITERS
-                    if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction", {}) is not None]
+                    if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction") is not None]
+ORDINAL_WRITERS = [name for name in WRITERS if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -137,8 +138,14 @@ def _issue_339(lang: str, text: str) -> bool:
     return lang == "nl" and re.fullmatch(r"een \w+(joen|jard)ste", text) is not None
 
 
+def _ar_bound(lang: str, text: str) -> bool:
+    """The lexicon marks أحد and إحدى as bound: they read only before عشر or عشرة, so the bare word is no number."""
+    return lang == "ar" and text == "إحدى"
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
+    "ar": (_ar_bound,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),
@@ -548,7 +555,8 @@ class TestGolden(unittest.TestCase):
         langs = {row["lang"] for row in rows}
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
-        self.assertEqual(len(rows), 11349 * len(langs))
+        # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
+        self.assertEqual(len(rows), 11349 * len(langs) + 624 * ("ar" in langs))
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
@@ -730,7 +738,7 @@ class TestRoundTrip(unittest.TestCase):
                 yield from cls.literals(value, glued and not k)
 
     def test_the_reader_reads_every_ordinal_back(self):
-        for lang in WRITERS:
+        for lang in ORDINAL_WRITERS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
                 if number == 0:
@@ -1474,6 +1482,103 @@ class TestRomanian(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("1/2", "3/2", "2/3", "3/4", "7/100", "20/3", "3/25")],
                          ["o jumătate", "trei jumătăți", "două treimi", "trei pătrimi", "șapte sutimi",
                           "douăzeci de treimi", "trei pe douăzeci și cinci"])
+
+
+class TestArabic(unittest.TestCase):
+    """Cardinals of Modern Standard Arabic, unvocalised, nominative. Wright, A Grammar of the Arabic Language I
+    (3rd ed. 1896) §§318-327; the Cairo Arabic Language Academy fatwa 23; CLDR RBNF ar for the scale words."""
+
+    def say(self, value: str, gender: str = "masculine") -> str:
+        return spell(value, "ar", gender=gender)[0].text
+
+    def all(self, value: str, gender: str = "masculine") -> list[str]:
+        return [s.text for s in spell(value, "ar", gender=gender)]
+
+    def test_one_to_ten_agree_by_polarity(self):
+        # Wright §318 p. 253 and §319: 3 to 10 take the feminine column with a masculine noun, and the reverse
+        self.assertEqual([self.say(str(n)) for n in range(0, 11)],
+                         "صفر واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة".split())
+        self.assertEqual([self.say(str(n), "feminine") for n in range(0, 11)],
+                         "صفر واحدة اثنتان ثلاث أربع خمس ست سبع ثمان تسع عشر".split())
+
+    def test_eleven_to_nineteen(self):
+        # Wright §322 p. 256, Masc. and Fem. columns; Rem. b: عشر with masculine nouns, عشرة with feminine
+        self.assertEqual([self.say(str(n)) for n in (11, 12, 13, 14, 15, 16, 17, 18, 19)],
+                         ["أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر",
+                          "ثمانية عشر", "تسعة عشر"])
+        self.assertEqual([self.say(str(n), "feminine") for n in (11, 12, 13, 14, 15, 16, 17, 18, 19)],
+                         ["إحدى عشرة", "اثنتا عشرة", "ثلاث عشرة", "أربع عشرة", "خمس عشرة", "ست عشرة", "سبع عشرة",
+                          "ثماني عشرة", "تسع عشرة"])
+
+    def test_tens_and_the_unit_before_the_ten(self):
+        # Wright §323 p. 257 (عشرون ... تسعون) and §324: the unit, then the ten, joined by و
+        self.assertEqual([self.say(str(n)) for n in (20, 30, 40, 50, 60, 70, 80, 90)],
+                         "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split())
+        self.assertEqual([self.say(n) for n in ("21", "22", "23", "99")],
+                         ["واحد وعشرون", "اثنان وعشرون", "ثلاثة وعشرون", "تسعة وتسعون"])
+        self.assertEqual([self.say(n, "feminine") for n in ("21", "22", "23", "99")],
+                         ["واحدة وعشرون", "اثنتان وعشرون", "ثلاث وعشرون", "تسع وتسعون"])
+
+    def test_the_cldr_masculine_unit_is_a_variant_for_a_feminine_noun(self):
+        # CLDR %spellout-cardinal-feminine: "20: [>%spellout-numbering> و]عشرون;" with 1 "واحد" in %spellout-numbering
+        self.assertEqual(self.all("21", "feminine"), ["واحدة وعشرون", "واحد وعشرون"])
+        self.assertEqual(self.all("21"), ["واحد وعشرون"])
+
+    def test_hundreds_are_written_apart_with_the_academy_spelling_first(self):
+        # Cairo Academy fatwa 23: «فيكتب العدد (300) هكذا: ثلاث مئة»; Wright §325: 200 مائتان, 300 ثلاث مائة, 700 سبع مائة
+        self.assertEqual([self.say(n) for n in ("100", "101", "111", "200", "300", "700", "999")],
+                         ["مئة", "مئة وواحد", "مئة وأحد عشر", "مئتان", "ثلاث مئة", "سبع مئة", "تسع مئة وتسعة وتسعون"])
+        self.assertEqual(self.say("101", "feminine"), "مئة وواحدة")
+
+    def test_maia_is_a_variant_after_mia(self):
+        # Wright §325 Rem. a: "For مائة we also find مئة"
+        self.assertEqual(self.all("100"), ["مئة", "مائة"])
+        self.assertEqual(self.all("200"), ["مئتان", "مائتان"])
+        self.assertEqual(self.all("300"), ["ثلاث مئة", "ثلاث مائة"])
+        self.assertEqual([s.reason.value for s in spell("100", "ar")], ["standard", "variant_spelling"])
+
+    def test_thousands(self):
+        # Wright §326 p. 259: ألف, ألفان, ثلاثة آلاف (آلاف with 3 to 10), أحد عشر ألفا; 100,000 مائة ألف, 200,000 مائتا ألف
+        self.assertEqual([self.say(n) for n in ("1000", "2000", "3000", "4000", "10000", "11000", "12000", "13000")],
+                         ["ألف", "ألفان", "ثلاثة آلاف", "أربعة آلاف", "عشرة آلاف", "أحد عشر ألف", "اثنا عشر ألف",
+                          "ثلاثة عشر ألف"])
+        self.assertEqual([self.say(n) for n in ("100000", "200000")], ["مئة ألف", "مئتا ألف"])
+        self.assertEqual(self.say("21000"), "واحد وعشرون ألف")
+
+    def test_groups_run_from_large_to_small_joined_by_wa(self):
+        # Wright §327 (a): ثلاثة آلاف وسبع مائة وأحد وعشرون, 3721; Academy fatwa 1383: «ألفٌ وثلاثُمائةٍ وخمسون»
+        self.assertEqual(self.say("3721"), "ثلاثة آلاف وسبع مئة وواحد وعشرون")
+        self.assertEqual(self.say("1350"), "ألف وثلاث مئة وخمسون")
+
+    def test_the_last_group_takes_the_gender_and_the_count_stays_masculine(self):
+        self.assertEqual(self.say("1003", "feminine"), "ألف وثلاث")
+        self.assertEqual(self.say("3003", "feminine"), "ثلاثة آلاف وثلاث")
+
+    def test_millions_and_milliards(self):
+        # CLDR RBNF ar: "1000000: مليون", "1000000000: مليار"
+        self.assertEqual([self.say(n) for n in ("1000000", "1000000000", "11000000")], ["مليون", "مليار", "أحد عشر مليون"])
+        # SILVER: the dual and plural follow Wright's ألفان and آلاف; CLDR keeps the singular ("2000000: <<  مليون")
+        self.assertEqual(self.all("2000000"), ["مليونان", "اثنان مليون"])
+        self.assertEqual(self.all("3000000"), ["ثلاثة ملايين", "ثلاثة مليون"])
+        self.assertEqual(self.say("3000000000"), "ثلاثة مليارات")
+
+    def test_negative_and_the_limit(self):
+        # CLDR RBNF ar: "-x: ناقص >>;"
+        self.assertEqual(self.say("-5"), "ناقص خمسة")
+        with self.assertRaises(ValueError):
+            spell("1000000000000", "ar")
+
+    def test_the_reader_reads_every_spelling_back(self):
+        rng = random.Random(448)
+        numbers = list(range(0, 1001)) + [rng.randint(1001, 10 ** 9) for _ in range(300)]
+        failures = []
+        for number in numbers:
+            for gender in ("masculine", "feminine"):
+                for words in self.all(str(number), gender):
+                    found = [(m.text, m.value, m.kind) for m in tag_numbers(words, "ar")]
+                    if found != [(words, str(number), Kind.CARDINAL)]:
+                        failures.append((number, gender, words, found))
+        self.assertEqual(failures[:3], [])
 
 
 class TestPortugueseScales(unittest.TestCase):
