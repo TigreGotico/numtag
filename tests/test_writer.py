@@ -26,7 +26,8 @@ LEXICONS = PACKAGE / "lexicon"
 VERSION_TWO = sorted(path.stem for path in LEXICONS.glob("*.json") if "writer" in json.loads(path.read_text("utf-8")))
 WRITERS = sorted(name for name in VERSION_TWO if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"])
 FRACTION_WRITERS = [name for name in WRITERS
-                    if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction", {}) is not None]
+                    if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction") is not None]
+ORDINAL_WRITERS = [name for name in WRITERS if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -137,8 +138,14 @@ def _issue_339(lang: str, text: str) -> bool:
     return lang == "nl" and re.fullmatch(r"een \w+(joen|jard)ste", text) is not None
 
 
+def _ar_bound(lang: str, text: str) -> bool:
+    """The lexicon marks أحد and إحدى as bound: they read only before عشر or عشرة, so the bare word is no number."""
+    return lang == "ar" and text == "إحدى"
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
+    "ar": (_ar_bound,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),
@@ -473,7 +480,8 @@ class TestGolden(unittest.TestCase):
         langs = {row["lang"] for row in rows}
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
-        self.assertEqual(len(rows), 11349 * len(langs))
+        # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
+        self.assertEqual(len(rows), 11349 * len(langs) + 624 * ("ar" in langs))
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
@@ -655,7 +663,7 @@ class TestRoundTrip(unittest.TestCase):
                 yield from cls.literals(value, glued and not k)
 
     def test_the_reader_reads_every_ordinal_back(self):
-        for lang in WRITERS:
+        for lang in ORDINAL_WRITERS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
                 if number == 0:
