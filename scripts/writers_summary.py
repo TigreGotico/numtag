@@ -18,7 +18,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
 import golden_writers as gw  # noqa: E402
-from numtag.version import VERSION_STR  # noqa: E402
 
 OUT = ROOT / "benchmarks" / "writers_summary.json"
 
@@ -43,8 +42,8 @@ def rows_by_lang() -> list[dict]:
 def document() -> str:
     source = gw.GOLDEN
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
-    summary = {"numtag": VERSION_STR, "harness": "scripts/writers_summary.py",
-               "source": str(source.relative_to(ROOT)), "source_sha256": digest, "rows": rows_by_lang()}
+    summary = {"harness": "scripts/writers_summary.py", "source": str(source.relative_to(ROOT)),
+               "source_sha256": digest, "rows": rows_by_lang()}
     return json.dumps(summary, indent=1, ensure_ascii=False) + "\n"
 
 

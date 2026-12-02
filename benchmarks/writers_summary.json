@@ -1,5 +1,4 @@
 {
- "numtag": "0.59.1a2",
  "harness": "scripts/writers_summary.py",
  "source": "tests/golden/onp-writers.jsonl.gz",
  "source_sha256": "343ccf8277553761e3165f29cd931a0994bbed269d2c2d0ba84e804823a9fbc1",
