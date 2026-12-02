@@ -427,12 +427,19 @@ def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
         count = digits.add(whole, "1") if "{next}" in spec["mixed_words"].get(part, "") else whole
         if k + 1 < len(places) and len(count) > places[k + 1][0] - exponent:  # the count stays below the next place
             continue
-        if f"{top}/{bottom}" in spec.get("words", {}):
-            if f"{top}/{bottom}" in allowed.get("words", ()):
-                found.append(f"{spec['words'][f'{top}/{bottom}']} {place}")
+        key = f"{top}/{bottom}"
+        if key in spec.get("words", {}):
+            if key in allowed.get("words", ()):
+                found.append(f"{spec['words'][key]} {place}")
+                continue
+        if whole == "0" or part not in allowed.get("mixed_words", ()):
             continue
-        if whole != "0" and part in allowed.get("mixed_words", ()):
-            found += [f"{text} {place}" for text in _fraction_words(writer, ruleset, f"{whole}.{rest}")]
+        texts = _fraction_words(writer, ruleset, f"{whole}.{rest}")
+        if key in spec.get("words", {}):
+            # a named word replaces the mixed form, unless variant_words lists the mixed form: mwr "साढौ तीन"
+            mixed = spec["mixed_words"][part].replace("{whole}", writer.render(ruleset, whole))
+            texts = [text for text in spec.get("variant_words", {}).get(key, ()) if text == mixed]
+        found += [f"{text} {place}" for text in texts]
     return found
 
 
