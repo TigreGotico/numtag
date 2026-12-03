@@ -1,13 +1,32 @@
 # Changelog
 
+## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a1...1.1.2a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 0ccaa5ba \(three ambiguous ar tens move to silver\) [\#614](https://github.com/TigreGotico/numtag/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.2a1](https://github.com/TigreGotico/numtag/tree/1.1.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.1a1...1.1.2a1)
+
+## [1.1.1a1](https://github.com/TigreGotico/numtag/tree/1.1.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.0a1](https://github.com/TigreGotico/numtag/tree/1.1.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.1a1...1.1.0a1)
 
 **Merged pull requests:**
 
-- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat\(ar\): oblique ordinals [\#594](https://github.com/TigreGotico/numtag/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.1a1](https://github.com/TigreGotico/numtag/tree/1.0.1a1) (2026-12-03)
@@ -682,10 +701,6 @@
 ## [0.49.3a3](https://github.com/TigreGotico/numtag/tree/0.49.3a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.3a2...0.49.3a3)
-
-**Merged pull requests:**
-
-- test: per-language files so writer PRs do not collide \(\#394\) [\#432](https://github.com/TigreGotico/numtag/pull/432) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.49.3a2](https://github.com/TigreGotico/numtag/tree/0.49.3a2) (2026-11-27)
 
