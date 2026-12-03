@@ -56,11 +56,12 @@ def spellings(row: dict) -> list[str]:
 
 
 def result(row: dict) -> dict:
-    """``{"out": words}`` or ``{"err": exception class name}`` of the row's call through ``spell``."""
+    """``{"out": words}`` or ``{"err": exception class name}`` of the row's call through ``spell``. An error of numtag counts as
+    the builtin class that it extends."""
     try:
         return {"out": spellings(row)[0]}
     except Exception as error:
-        return {"err": type(error).__name__}
+        return {"err": next(cls for cls in type(error).__mro__ if cls.__module__ == "builtins").__name__}
 
 
 def outcome(row: dict) -> dict:

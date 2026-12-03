@@ -9,13 +9,14 @@ from pathlib import Path
 os.chdir(Path(__file__).parents[1])
 sys.path.insert(0, "tests"); import golden_writers as gw
 from numtag import spell, SpokenForm, tag_numbers
+from numtag.lexicon import writer_block
 lang = sys.argv[1]
 CIB = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/"
 SRC = {
  "quadringentesimo": "Priberam, \"quadringentésimo\": \"Que ou o que ocupa o último lugar numa série de quatrocentos\"; \"quadrigentésimo\" has no definition in Priberam.",
  "whole_float": "numtag docs/values.md: a value is a canonical digit string, and the float 2.0 of the row is the digit string \"2\", with no decimals to read.",
  "scientific": "ovos-number-parser 0.30.1a1 numbers_pt.py, pronounce_number_pt: the function has no scientific parameter, so the row reads the plain number." if lang.startswith("pt") else f"ovos-number-parser 0.31.5a2 numbers_{lang}.py: the writer has no scientific parameter, so the row reads the plain number.",
- "zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ZeroDivisionError.",
+ "zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError.",
  "negative": "Ciberdúvidas 11493 (" + CIB + "numeros-fraccionarios/11493): «um meio», «um terço»; Ciberdúvidas 4181 (" + CIB + "um-doze-avos/4181): «Avo, no singular, só em um avo e meio avo». A numerator of one takes the singular, and the minus word leads, as for a negative cardinal.",
  "avos": "Ciberdúvidas 35323 (" + CIB + "denominadores-multiplos-de-1000-10-000-100-000-1000-000/35323), after Celso Cunha: «Quando o ordinal é expresso por mais que uma palavra, usa-se … o cardinal seguido do termo avos … 10 000 → dez mil avos»; Ciberdúvidas 4181: «escreve-se um doze avos, dois treze avos, sempre com avos no plural».",
  "ordinal_denominator": "Ciberdúvidas 35323, after Celso Cunha: «pode ser usada a mesma designação para o fracionário que para ordinal, se expresso numa só palavra … 1/1000000 → milionésimo»; Ciberdúvidas 38878 (" + CIB + "a-leitura-de-15000/38878), citing Cunha & Cintra p. 375: «pelo ordinal correspondente: quarto, quinto, centésimo»; Priberam, \"quadragésimo\", sense 2: «Um quarenta avos».",
@@ -49,7 +50,7 @@ def category_es(row, got):
     if kw.get("scale") == "short" and re.search(r"(?:b|tr|cuatr|quint|sext|sept|oct|non|dec)illon", out): return "es_short"
     if row["fn"] == "fraction":
         top, bottom = (t.lstrip("-") for t in row["arg"].split("/"))
-        if bottom == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if int(top) >= int(bottom) and " y " in out: return "es_improper"
     return None
 EU_N = "Euskaltzaindia (Papers/Languages/Iberian/Basque/)"
@@ -68,11 +69,11 @@ def category_eu(row, got):
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
-    if "bider hamar ber" in mine or got == {"err": "ValueError"}: return "eu_range"
+    if "bider hamar ber" in mine or got == {"err": "ValueError"} and row["fn"] != "fraction": return "eu_range"
     if row["fn"] == "ordinal" and out == "lehenengo" and mine == "lehen": return "eu_first"
     if row["fn"] == "fraction":
         top, bottom = (t.lstrip("-") for t in row["arg"].split("/"))
-        if bottom == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         norm = re.search(r"(ren|en|erdi|heren|laurden)( bat)?$", mine) or " zati " in mine
         return "eu_fraction" if norm and (re.search(r"garren$", out) or " eta " in out) else None
     if kw.get("ordinals") and re.search(r"(garren|lehen)$", mine) and not re.search(r"(garren|lehen)$", out): return "eu_ordinals"
@@ -109,7 +110,7 @@ def category_it(row, got):
     if out == "meno mila" and mine == "meno mille": return "it_mille"
     if row["fn"] == "fraction":
         top, bottom = (t.lstrip("-") for t in row["arg"].split("/"))
-        if bottom == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         return "it_mezzi" if bottom == "2" and top not in ("0", "1") else "it_fraction"
     if kw.get("scale") == "short" and out != mine:  # the long-scale reason of the row, else spacing, else the scale
         long = category_it({**row, "kw": {k: v for k, v in kw.items() if k != "scale"}}, got)
@@ -158,7 +159,7 @@ def category_kab(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if out == "OverflowError" and not str(row["arg"]).startswith("-"): return "kab_range"
     if row["fn"] == "fraction" and row["arg"].split("/")[1] == "2" and mine.endswith("zgen"): return "kab_half"
@@ -184,7 +185,7 @@ def category_ro(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction":
-        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         return "ro_fraction"
     if row["fn"] == "number" and isinstance(row["arg"], float): return "ro_decimal"
     if row["fn"] == "ordinal" or kw.get("ordinals"):
@@ -219,7 +220,7 @@ def category_ru(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "ru_negative"
     if "умножить на десять" in mine or got == {"err": "ValueError"}: return "ru_range"
     flat = lambda t: re.sub(r"\b(один|одна) (?=(тысяч|миллион|миллиард|триллион|квадриллион))", "", t.replace("ё", "е"))
@@ -255,7 +256,7 @@ def category_gl(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction":
-        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         return "gl_fraction"
     if row["fn"] == "number" and isinstance(row["arg"], float): return "gl_decimal"
     if row["fn"] == "ordinal" or kw.get("ordinals"):
@@ -289,7 +290,7 @@ def category_ca(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction":
-        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         last = mine.split()[-1]
         one = row["arg"].lstrip("-").split("/")[0] == "1"
         named = {"mig", "terç", "quart"} if one else {"migs", "terços", "quarts"}
@@ -328,7 +329,7 @@ def category_nl(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] == "ordinal" and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nl_negative"
     if row["fn"] == "ordinal" and got == {"err": "ValueError"}: return "nl_range"
     if kw.get("ordinals") and not re.search(r"(de|ste)$", out) and re.search(r"(de|ste)$", mine): return "nl_ordinals"
@@ -368,7 +369,7 @@ def category_nn(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if "ti opphøgd i" in mine or got == {"err": "ValueError"}: return "nn_range"
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nn_negative"
     if out.replace("tusande", "tusende") == mine: return "nn_tusende"
@@ -408,7 +409,7 @@ def category_en(row, got, out=None):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if out == "NotImplementedError" or "times ten to the power of" in mine or got == {"err": "ValueError"}: return "en_range"
     if row["fn"] == "number" and kw.get("ordinals") and mine == "one " + out: return "en_one_hundredth"
     flat = mine.replace("-", " ")
@@ -452,7 +453,7 @@ def category_cs(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if "krát deset" in mine or got == {"err": "ValueError"}: return "cs_range"
     if str(row["arg"]).startswith("-") and out == "ValueError" and mine.startswith("minus "): return "cs_negative"
     if out in ("", "ValueError") and mine.startswith("nult"): return "cs_zero"
@@ -492,7 +493,7 @@ def category_pl(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if "do potęgi" in mine or got == {"err": "ValueError"}: return "pl_range"
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and out == "ValueError" and mine.startswith("minus "): return "pl_negative"
     if out in ("", "ValueError") and mine.startswith("zerow"): return "pl_zero"
@@ -509,7 +510,7 @@ SRC.update({
  "nb_groups": NB_CLDR + ", %spellout-cardinal-reale: \"2000000: ←← millioner[ →→];\" and %%and-small: \"100: =%%spellout-cardinal-reale=;\": \"og\" comes only after \"hundre\" and before a last group below 100 after \"tusen\"; ovos-number-parser writes \"og\" before every group.",
  "nb_fraction": NB_SR + ": \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\", \"en tredel eller en tredjedel\"; ovos-number-parser writes the ordinal (\"ni tredje\", \"en åttendedel\").",
  "nb_range": "numtag/lexicon/nb.json, the nb writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
- "nb_gender": NB_CLDR + ", %spellout-cardinal-feminine: \"100: hundre[ og →→];\" with \"1: ei;\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": a compound ends in the 1 of its gender (\"hundre og ei\", \"tjueett\"); ovos-number-parser writes \"en\".",
+ "nb_gender": NB_CLDR + ", %spellout-cardinal-feminine: \"100: hundre[ og →→];\" with \"1: ei;\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": a compound after \"hundre og\" ends in the 1 of its gender (\"hundre og ei\"), and after a ten the 1 is \"en\" in each gender (\"tjueen\"); ovos-number-parser writes \"en\" after \"hundre og\".",
  "nb_negative": "numtag/lexicon/nb.json, the nb writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nb_zero": NB_CLDR + ", %spellout-ordinal-masculine: \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
  "nb_thousand": NB_CLDR + ", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": the count of \"tusen\" ends in the neuter 1 (\"tjueett tusen\"); ovos-number-parser writes \"en\".",
@@ -525,7 +526,7 @@ def category_nb(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nb_negative"
     if out == "nulte" and mine == "nullte": return "nb_zero"
     if "ti opphøyd i" in mine or got == {"err": "ValueError"}: return "nb_range"
@@ -566,7 +567,7 @@ def category_da(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "da_negative"
     if " i " in mine and "gange ti" in mine or got == {"err": "ValueError"}: return "da_range"
     if kw.get("ordinals") and re.search(r"(de|te|je|en|et)$", mine) and mine != out: return "da_ordinals"
@@ -611,7 +612,7 @@ def category_de(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction":
-        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if not re.search(r" (Halbe?|[A-ZÄÖÜ]\w*s?tel)$", mine): return None
         top, bottom = (int(x.lstrip("-")) for x in row["arg"].split("/"))
         if " und " in out and top > bottom: return "de_improper"
@@ -640,7 +641,7 @@ def category_fr(row, got):
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction":
         top, bottom = (t.lstrip("-") for t in row["arg"].split("/"))
-        if bottom == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         return "fr_fraction"
     if out == "NotImplementedError": return "onp_error"
     if kw.get("ordinals") and mine == "zéroième": return "fr_zero"
@@ -698,7 +699,7 @@ def category_sv(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "sv_negative"
     if "tio upphöjt till" in mine or got == {"err": "ValueError"}: return "sv_range"
     if kw.get("ordinals") and re.search(r"(de|te|a|e)$", mine) and not re.search(r"(de|te|första|andra)$", out): return "sv_ordinals"
@@ -742,7 +743,7 @@ def category_ar(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else "ar_no_fraction" if got == {"err": "ValueError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else "ar_no_fraction" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal": return "ar_no_ordinal"
         if row["fn"] == "fraction": return "ar_no_fraction"
@@ -799,7 +800,7 @@ def category_an(row, got):
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if "por diez elevau" in out: return "an_scientific" if got.get("out") else "an_range"
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "an_no_ordinal"
@@ -844,7 +845,7 @@ def category_oc(row, got):
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "oc_no_ordinal"
         if row["fn"] == "fraction": return "oc_no_fraction"
@@ -889,7 +890,7 @@ def category_mwl(row, got):
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "mwl_no_ordinal"
         if row["fn"] == "fraction": return "mwl_no_fraction"
@@ -975,7 +976,7 @@ def category_ast(row, got):
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "ast_no_ordinal"
         if row["fn"] == "fraction": return "ast_no_fraction"
@@ -1002,7 +1003,7 @@ def category(row, got):
     if row["fn"] == "number" and out and re.sub(r"(ão|ões) e ", r"\1 ", mine, count=1) == out: return "class_e"
     if row["fn"] == "fraction":
         top, bottom = row["arg"].split("/")
-        if bottom.lstrip("-") == "0": return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        if bottom.lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if top.startswith("-") or bottom.startswith("-"): return "negative"
         if mine.endswith(" avos"): return "avos"
         if bottom == "200": return "ducentesimo"
@@ -1011,11 +1012,20 @@ def category(row, got):
 # fr-* finds category_fr by name; pt-* has no category_pt and takes category.
 SRC["above_maximum"] = (SRC["scientific"].split(":")[0] + " writes a number this large as a power of ten and drops its low digits; "
                         "numtag raises ValueError for a whole number above the largest value that its scale words name (numtag issue 579).")
+SRC["ordinal_above_maximum"] = (f"ovos-number-parser numbers_{lang}.py repeats a scale word for the part of an ordinal above the largest scale word; "
+                                "numtag raises ValueError for an ordinal above the largest value that its scale words name (numtag issue 584).")
 def above_maximum(row, got):
-    return "above_maximum" if row["fn"] == "number" and "out" in row and got == {"err": "ValueError"} else None
+    if got != {"err": "ValueError"}: return None
+    if row["fn"] == "number" and "out" in row: return "above_maximum"
+    if row["fn"] == "ordinal" and "out" in row: return "ordinal_above_maximum"
+    if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator"
 _base = {"id": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
+SRC["no_scientific"] = (f"numtag/lexicon/{lang}.json has no writer block for the scientific reading, so spell raises UnsupportedFormError, a ValueError, "
+                        f"for scientific=True; ovos-number-parser numbers_{lang}.py has no scientific parameter and reads the plain number.")
+def no_scientific(row, got):
+    return "no_scientific" if row.get("kw", {}).get("scientific") and got == {"err": "ValueError"} and "scientific" not in (writer_block(lang) or {}) else None
 def categorize(row, got):
-    return _base(row, got) or above_maximum(row, got)
+    return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()

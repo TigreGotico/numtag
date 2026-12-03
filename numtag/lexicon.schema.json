@@ -303,7 +303,7 @@
         "type": "object",
         "properties": {
           "ruleset": {"type": "string"},
-          "reason": {"enum": ["standard", "no_conjunction", "year_pairs", "plain", "counting", "variant_spelling", "strong"]},
+          "reason": {"enum": ["standard", "no_conjunction", "variant_spelling", "strong"]},
           "source": {"type": "string"}
         },
         "required": ["ruleset", "reason"],

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.2a3](https://github.com/TigreGotico/numtag/tree/1.1.2a3) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a2...1.1.2a3)
+
+**Merged pull requests:**
+
+- fix\(nb\): a ten and one is «tjueen» for every gender [\#616](https://github.com/TigreGotico/numtag/pull/616) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: one error contract for spell [\#611](https://github.com/TigreGotico/numtag/pull/611) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- refactor: the reader skips non-number text and builds the grammar once [\#609](https://github.com/TigreGotico/numtag/pull/609) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a1...1.1.2a2)
@@ -678,25 +688,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.0a2...0.50.0a3)
 
-**Merged pull requests:**
-
-- ci: release on a merged fork pull request too \(pull\_request\_target\) [\#435](https://github.com/TigreGotico/numtag/pull/435) ([goldyfruit](https://github.com/goldyfruit))
-
 ## [0.50.0a2](https://github.com/TigreGotico/numtag/tree/0.50.0a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.0a1...0.50.0a2)
 
-**Merged pull requests:**
-
-- ci: run the docs-standard check on pull requests [\#436](https://github.com/TigreGotico/numtag/pull/436) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.50.0a1](https://github.com/TigreGotico/numtag/tree/0.50.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.3a3...0.50.0a1)
-
-**Merged pull requests:**
-
-- feat: context cues decide homographs \(\#407 part 1\) [\#433](https://github.com/TigreGotico/numtag/pull/433) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.49.3a3](https://github.com/TigreGotico/numtag/tree/0.49.3a3) (2026-11-27)
 
