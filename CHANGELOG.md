@@ -1,5 +1,75 @@
 # Changelog
 
+## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a1...1.1.2a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 0ccaa5ba \(three ambiguous ar tens move to silver\) [\#614](https://github.com/TigreGotico/numtag/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.2a1](https://github.com/TigreGotico/numtag/tree/1.1.2a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.1a1...1.1.2a1)
+
+## [1.1.1a1](https://github.com/TigreGotico/numtag/tree/1.1.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.0a1](https://github.com/TigreGotico/numtag/tree/1.1.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.1a1...1.1.0a1)
+
+**Merged pull requests:**
+
+- feat\(ar\): oblique ordinals [\#594](https://github.com/TigreGotico/numtag/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.0.1a1](https://github.com/TigreGotico/numtag/tree/1.0.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a6...1.0.1a1)
+
+## [1.0.0a6](https://github.com/TigreGotico/numtag/tree/1.0.0a6) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a5...1.0.0a6)
+
+## [1.0.0a5](https://github.com/TigreGotico/numtag/tree/1.0.0a5) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a4...1.0.0a5)
+
+## [1.0.0a4](https://github.com/TigreGotico/numtag/tree/1.0.0a4) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a3...1.0.0a4)
+
+## [1.0.0a3](https://github.com/TigreGotico/numtag/tree/1.0.0a3) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a2...1.0.0a3)
+
+## [1.0.0a2](https://github.com/TigreGotico/numtag/tree/1.0.0a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.0a1...1.0.0a2)
+
+## [1.0.0a1](https://github.com/TigreGotico/numtag/tree/1.0.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.1a1...1.0.0a1)
+
+**Breaking changes:**
+
+- fix!: refuse whole numbers above the scale words instead of dropping digits [\#583](https://github.com/TigreGotico/numtag/pull/583) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- fix\(bn\): hundreds as one word, sources from the Bangla Academy dictionary [\#610](https://github.com/TigreGotico/numtag/pull/610) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: strict xfails for open issues with no test \(batch 2\) [\#608](https://github.com/TigreGotico/numtag/pull/608) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs\(lexicon\): cite the sources for da, nb, sv, es and it forms [\#607](https://github.com/TigreGotico/numtag/pull/607) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: strict xfails for the failing cited it, fr and de benchmark rows [\#599](https://github.com/TigreGotico/numtag/pull/599) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: run the tests on a push to dev [\#587](https://github.com/TigreGotico/numtag/pull/587) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: pin numtag-benchmark b0144786 \(ar, and cited it, fr, de rows\) [\#586](https://github.com/TigreGotico/numtag/pull/586) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a4...0.60.1a1)
@@ -632,10 +702,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.3a2...0.49.3a3)
 
-**Merged pull requests:**
-
-- test: per-language files so writer PRs do not collide \(\#394\) [\#432](https://github.com/TigreGotico/numtag/pull/432) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.49.3a2](https://github.com/TigreGotico/numtag/tree/0.49.3a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.3a1...0.49.3a2)
@@ -648,44 +714,21 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.2a1...0.49.2a2)
 
-**Merged pull requests:**
-
-- docs: link the demo Space in the README [\#431](https://github.com/TigreGotico/numtag/pull/431) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(kab\): writer defaults follow the native review on \#379 [\#429](https://github.com/TigreGotico/numtag/pull/429) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs\(ru\): cite § 1378 for the bare scale word [\#428](https://github.com/TigreGotico/numtag/pull/428) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.49.2a1](https://github.com/TigreGotico/numtag/tree/0.49.2a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.1a1...0.49.2a1)
-
-**Merged pull requests:**
-
-- fix\(fr\): read the French regional words \(carries \#396\) [\#427](https://github.com/TigreGotico/numtag/pull/427) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(fr\): finish \#392: suffixed Roman numerals on roman\_word, hyphenated regnal names, alternate group marks [\#410](https://github.com/TigreGotico/numtag/pull/410) ([goldyfruit](https://github.com/goldyfruit))
 
 ## [0.49.1a1](https://github.com/TigreGotico/numtag/tree/0.49.1a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.0a1...0.49.1a1)
 
-**Merged pull requests:**
-
-- fix: ru decimals=fraction keeps trailing zeros and follows places [\#426](https://github.com/TigreGotico/numtag/pull/426) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.49.0a1](https://github.com/TigreGotico/numtag/tree/0.49.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.48.0a1...0.49.0a1)
 
-**Merged pull requests:**
-
-- feat\(kab\): counts of scale nouns, fused hundreds, quarters, decimals and N seg M fractions [\#422](https://github.com/TigreGotico/numtag/pull/422) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.48.0a1](https://github.com/TigreGotico/numtag/tree/0.48.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.47.0a2...0.48.0a1)
-
-**Merged pull requests:**
-
-- feat\(ru\): name the short-scale words from 10^18 to 10^39 [\#424](https://github.com/TigreGotico/numtag/pull/424) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.47.0a2](https://github.com/TigreGotico/numtag/tree/0.47.0a2) (2026-11-27)
 
@@ -695,10 +738,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.2a1...0.47.0a1)
 
-**Merged pull requests:**
-
-- feat: mwr reads 111 more Marwari number forms, दसमलव and बटा [\#414](https://github.com/TigreGotico/numtag/pull/414) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.46.2a1](https://github.com/TigreGotico/numtag/tree/0.46.2a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.1a1...0.46.2a1)
@@ -706,10 +745,6 @@
 ## [0.46.1a1](https://github.com/TigreGotico/numtag/tree/0.46.1a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.0a4...0.46.1a1)
-
-**Merged pull requests:**
-
-- fix\(kab\): Dallet 1982 forms are the standard writer output [\#411](https://github.com/TigreGotico/numtag/pull/411) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.46.0a4](https://github.com/TigreGotico/numtag/tree/0.46.0a4) (2026-11-27)
 
