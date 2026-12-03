@@ -12,8 +12,8 @@
   {
    "lang": "ar",
    "n": 11973,
-   "agree": 1075,
-   "first_form_agree": 1075
+   "agree": 3947,
+   "first_form_agree": 1387
   },
   {
    "lang": "ast",
@@ -36,8 +36,8 @@
   {
    "lang": "ca",
    "n": 11349,
-   "agree": 8448,
-   "first_form_agree": 8448
+   "agree": 8446,
+   "first_form_agree": 8446
   },
   {
    "lang": "cs",
@@ -48,14 +48,14 @@
   {
    "lang": "da",
    "n": 11349,
-   "agree": 7727,
-   "first_form_agree": 7727
+   "agree": 7723,
+   "first_form_agree": 7723
   },
   {
    "lang": "de",
    "n": 11349,
-   "agree": 8897,
-   "first_form_agree": 8897
+   "agree": 8893,
+   "first_form_agree": 8893
   },
   {
    "lang": "el",
@@ -72,8 +72,8 @@
   {
    "lang": "es",
    "n": 11349,
-   "agree": 10627,
-   "first_form_agree": 10627
+   "agree": 10625,
+   "first_form_agree": 10625
   },
   {
    "lang": "et",
@@ -102,20 +102,20 @@
   {
    "lang": "fr-BE",
    "n": 11349,
-   "agree": 10108,
-   "first_form_agree": 10108
+   "agree": 10104,
+   "first_form_agree": 10104
   },
   {
    "lang": "fr-CH",
    "n": 11349,
-   "agree": 9990,
-   "first_form_agree": 9990
+   "agree": 9986,
+   "first_form_agree": 9986
   },
   {
    "lang": "fr-FR",
    "n": 11349,
-   "agree": 10244,
-   "first_form_agree": 10244
+   "agree": 10240,
+   "first_form_agree": 10240
   },
   {
    "lang": "fy",
@@ -150,14 +150,14 @@
   {
    "lang": "id",
    "n": 11349,
-   "agree": 11290,
-   "first_form_agree": 11290
+   "agree": 11284,
+   "first_form_agree": 11284
   },
   {
    "lang": "it",
    "n": 11349,
-   "agree": 10495,
-   "first_form_agree": 10495
+   "agree": 10493,
+   "first_form_agree": 10493
   },
   {
    "lang": "kab",
@@ -168,8 +168,8 @@
   {
    "lang": "ms",
    "n": 11349,
-   "agree": 11208,
-   "first_form_agree": 11208
+   "agree": 11202,
+   "first_form_agree": 11202
   },
   {
    "lang": "mwl",
@@ -186,8 +186,8 @@
   {
    "lang": "nl",
    "n": 11349,
-   "agree": 10952,
-   "first_form_agree": 10876
+   "agree": 10948,
+   "first_form_agree": 10872
   },
   {
    "lang": "nn",
@@ -204,26 +204,26 @@
   {
    "lang": "pl",
    "n": 11349,
-   "agree": 10948,
-   "first_form_agree": 10948
+   "agree": 10947,
+   "first_form_agree": 10947
   },
   {
    "lang": "pt-BR",
    "n": 11349,
-   "agree": 10744,
-   "first_form_agree": 10744
+   "agree": 10742,
+   "first_form_agree": 10742
   },
   {
    "lang": "pt-PT",
    "n": 11349,
-   "agree": 10746,
-   "first_form_agree": 10746
+   "agree": 10745,
+   "first_form_agree": 10745
   },
   {
    "lang": "ro",
    "n": 11349,
-   "agree": 5963,
-   "first_form_agree": 5963
+   "agree": 5960,
+   "first_form_agree": 5960
   },
   {
    "lang": "ru",
@@ -246,8 +246,8 @@
   {
    "lang": "sv",
    "n": 11349,
-   "agree": 7338,
-   "first_form_agree": 7298
+   "agree": 7335,
+   "first_form_agree": 7295
   },
   {
    "lang": "tr",

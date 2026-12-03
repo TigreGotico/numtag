@@ -60,7 +60,7 @@ SRC.update({
  "eu_decimal": EU_N + ", 203. araua: \"0,27: zero koma hogeita zazpi edo zero koma bi zazpi\": the first form reads the decimals as one number; ovos-number-parser reads each digit.",
  "eu_ordinals": "numtag.spell(form=SpokenForm.ORDINAL) reads the ordinal that the call asks for (" + EU_N + ", 203. araua: \"-garren atzizkia atxikitzen zaio zenbatzaile kardinalari\"); ovos-number-parser ignores ordinals=True and reads the cardinal.",
  "eu_first": EU_N + ", 203. araua, the ordinal table: \"1. lehen/lehenengo lehenbiziko/lehendabiziko\": the writer uses the first form; 18. araua: \"ez du Euskaltzaindiak horietako batere hobesten\".",
- "eu_range": "numtag/lexicon/eu.json, the eu writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilioi), and outside it reads the exponent form or raises ValueError.",
+ "eu_range": "numtag/lexicon/eu.json, the eu writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilioi), and outside it raises ValueError.",
  "eu_short": "numtag/lexicon/eu.json, the setting scale: " + EU_N + ", 203. araua: \"Euskaraz, eskala luzea erabiltzen da\", so a call for the short scale reads the long one.",
 })
 def category_eu(row, got):
@@ -97,7 +97,7 @@ SRC.update({
  "it_count": "Accademia della Crusca, consulenza 1077: \"21.000: ventunomila o ventunmila: entrambe le forme vanno bene\", the full form first; Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali», ex. 24-25: «uno» in a compound \"può essere apocopato\", so the apocope is optional and the full form \"ventuno\" is the unmarked one.",
  "it_mezzi": "SILVER: no saved source names the plural fraction \"mezzi\". Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali», § 2.3 gives the pattern \"un terzo, due quinti, quattro decimi\" and says \"discorso a parte va fatto per mezzo\"; the writer applies the pattern to the half (\"tre mezzi\") until a source names the form.",
  "it_fraction": TRECCANI_FRAZIONARI,
- "it_big": "numtag/lexicon/it.json, the scale_noun entries: milione 10^6, miliardo 10^9, bilione 10^12, biliardo 10^15, trilione 10^18, quadrilione 10^24 (CLDR RBNF it (unicode-rbnf 2.5.1) names up to biliardo). The lexicon has no \"triliardo\" or \"quintilione\", so 10^21 reads \"mille trilioni\" and 10^30 reads the exponent form.",
+ "it_big": "numtag/lexicon/it.json, the scale_noun entries: milione 10^6, miliardo 10^9, bilione 10^12, biliardo 10^15, trilione 10^18, quadrilione 10^24 (CLDR RBNF it (unicode-rbnf 2.5.1) names up to biliardo). The lexicon has no \"triliardo\" or \"quintilione\", so 10^21 reads \"mille trilioni\" and 10^30 raises ValueError.",
 })
 def category_it(row, got):
     kw, out, mine = row.get("kw", {}), str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -128,7 +128,7 @@ FR_ACADEMIE = "Académie française, «Questions de langue: nombres»: the tradi
 SRC.update({
  "fr_et": FR_ACADEMIE,
  "fr_fraction": "OQLF, Banque de dépannage linguistique 23494, «Pluriel des fractions»: the denominator is a noun that \"prend la marque du pluriel comme tout autre nom\" (\"deux cinquièmes\"), so \"trois demis\" and \"cinq onzièmes\"; ovos-number-parser reads an improper fraction as a mixed number. SILVER: the plural after \"zéro\".",
- "fr_big": "numtag/lexicon/fr-FR.json, the scale_noun entries: million 10^6, milliard 10^9, billion 10^12, billiard 10^15, trillion 10^18 (long scale), so 10^15 reads \"un billiard\" and the exponent form starts at 10^24.",
+ "fr_big": "numtag/lexicon/fr-FR.json, the scale_noun entries: million 10^6, milliard 10^9, billion 10^12, billiard 10^15, trillion 10^18 (long scale), so 10^15 reads \"un billiard\" and a number above the last scale word raises ValueError.",
  "fr_zero": "CLDR RBNF fr, %spellout-ordinal-masculine: \"0: zéroième\"; the call asks for the ordinal, and ovos-number-parser reads the cardinal.",
  "fr_scale_count": "Académie française, «vingt et cent»: \"Ils restent également invariables lorsqu’ils sont employés comme adjectifs numéraux ordinaux\": \"quatre-vingt millionième\"; ovos-number-parser writes the plural s before the ordinal of a scale.",
  "fr_scale_one": "CLDR RBNF fr, %spellout-ordinal-masculine reads the ordinal of 10^6 as \"millionième\" with no \"un\"; numtag reads every scale ordinal so, \"billiardième\".",
@@ -176,7 +176,7 @@ SRC.update({
  "ro_range": "numtag/lexicon/ro.json, the ro writer: an ordinal goes from 1 to 10^21 - 1, and outside it spell() raises; ovos-number-parser writes these numbers.",
  "ro_fraction": "numtag/lexicon/ro.json, the ro fraction block: DOOM 3 lists jumătate, treime, pătrime and cincime as nouns; the count agrees with the feminine noun (\"o jumătate\"). ovos-number-parser writes \"una jumătăți\" and \"trei douăzeci și cinci părți\". SILVER: the reading \"trei pe douăzeci și cinci\".",
  "ro_decimal": "SILVER: CLDR RBNF ro x.x \"←← virgulă →→\" and numtag read each decimal digit; ovos-number-parser reads the digits as one number. No saved source.",
- "ro_big": "numtag/lexicon/ro.json, the ro writer: the scale words stop at trilion (10^18), so from 10^21 the writer reads the exponent.",
+ "ro_big": "numtag/lexicon/ro.json, the ro writer: the scale words stop at trilion (10^18), so a whole number from 10^21 raises ValueError.",
 })
 def category_ro(row, got):
     kw, out, mine = row.get("kw", {}), str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -206,7 +206,7 @@ SRC.update({
  "ru_decimal": "SILVER: the decimal word \"запятая\" (CLDR ru numbers write the decimal sign \",\"); ovos-number-parser writes \"точка\" and pads the decimals with \"ноль\".",
  "ru_long": "numtag/lexicon/ru.json, the setting scale: Russian counts in the short scale (CLDR RBNF ru: \"миллиард\", \"триллион\"); the writer has no long-scale reading, and ovos-number-parser writes \"биллион\".",
  "ru_fraction": RU_ROSENTAL + ", п. 3: \"Д р о б н ы е числительные пишутся раздельно, например: две пятых ( 2/ 5)\": the numerator in the feminine and the denominator an ordinal, -ая after one and -ых after other counts; ovos-number-parser writes the masculine (\"один миллионный\"), the nominative plural (\"две девятые\") or a mixed number.",
- "ru_range": "numtag/lexicon/ru.json, the ru writer: a cardinal goes up to 10^18 - 1 and an ordinal up to 10^15 - 1; past it the cardinal spells the power of ten and the ordinal raises ValueError.",
+ "ru_range": "numtag/lexicon/ru.json, the ru writer: a cardinal goes up to 10^42 - 1 and an ordinal up to 10^15 - 1; past it both raise ValueError.",
  "ru_negative": "numtag/lexicon/ru.json, the ru writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
 })
 def category_ru(row, got):
@@ -237,7 +237,7 @@ SRC.update({
  "gl_zero": "numtag/lexicon/gl.json, the gl writer: an ordinal starts at 1, and no saved source gives an ordinal of 0.",
  "gl_fraction": GL_NORMAS + ", §16.4, p. 101: \"a partir de 1/11 ... o partitivo faise engadindo ao cardinal o sufixo -avo: (1/16) un dezaseisavo, (2/29) dous vinte e noveavos\"; ovos-number-parser writes \"un medios\" and \"un trinta\".",
  "gl_short": "numtag/lexicon/gl.json, the setting scale: Galician counts in the long scale only (RAG, Dicionario, «billón»: \"Un millón de millóns.\"), so a call for the short scale reads the long one.",
- "gl_big": "numtag/lexicon/gl.json, the gl writer: the scale words stop at trillón (10^18), so from 10^24 the writer reads the exponent; ovos-number-parser writes words such as \"sexdecillóns\".",
+ "gl_big": "numtag/lexicon/gl.json, the gl writer: the scale words stop at trillón (10^18), so a whole number from 10^24 raises ValueError; ovos-number-parser writes words such as \"sexdecillóns\".",
  "gl_range": "numtag/lexicon/gl.json, the gl writer: an ordinal goes from 1 to 10^24 - 1, and outside it spell() raises; ovos-number-parser writes these numbers.",
  "gl_decimal": "Xunta de Galicia, Matemáticas, unidade 8, sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Exemplo: 16,725 → dezaseis unidades e setecentas vinte e cinco milésimas.\" numtag reads the whole part in units and the decimals as a fraction of a power of ten, and ovos-number-parser reads the digits as one number. SILVER: a whole part of 0 read as the fraction alone.",
 })
@@ -275,7 +275,7 @@ SRC.update({
  "ca_zero": "numtag/lexicon/ca.json, the ca writer: an ordinal starts at 1.",
  "ca_gender": CA_GIEC + ", quadre 17.1: \"1 un una 2 dos dues 21 vint-i-un vint-i-una\", \"200 dos-cents dues-centes\", and the other numerals have one form; ovos-number-parser writes \"seta\", \"vinta i una\" and the masculine after mil.",
  "ca_fraction": CA_GIEC + ", §17.2.2: the fractions take the ordinal form, with mig, meitat and terç, \"dos quarts\"; ovos-number-parser writes \"un migs\", \"un trentens\" and \"un deu mil\".",
- "ca_big": "numtag/lexicon/ca.json, the scale_noun entries: milió, miliard (10^9), bilió, trilió, quadrilió, quintilió; there is no \"biliard\", so 10^15 reads \"mil bilions\", and the exponent form starts at 10^36.",
+ "ca_big": "numtag/lexicon/ca.json, the scale_noun entries: milió, miliard (10^9), bilió, trilió, quadrilió, quintilió; there is no \"biliard\", so 10^15 reads \"mil bilions\", and a whole number from 10^36 raises ValueError.",
 })
 CA_PAIRS = {("un", "una"), ("dos", "dues"), ("cents", "centes")}
 def ca_tokens(text):
@@ -352,7 +352,7 @@ SRC.update({
  "nn_groups": NN_CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\": \"og\" after \"tusen\" before every rest; ovos-number-parser drops it before a rest of 100 or more, or puts \"og\" after a scale word.",
  "nn_decimal": "numtag docs/values.md: a value is a canonical digit string, so 2.25 has two decimals; ovos-number-parser pads the decimals with \"null\".",
  "nn_fraction": NN_SR + ": \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\"; " + NN_NO + ", «tredel»: plural \"tredelar\"; the writer takes the cardinal form; ovos-number-parser writes the ordinal form.",
- "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it spells the power of ten or raises ValueError.",
+ "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
  "nn_negative": "numtag/lexicon/nn.json, the nn writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nn_zero": "SILVER: the ordinal of 0 is \"nullte\", as CLDR RBNF no %spellout-ordinal-masculine \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
  "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more.",
@@ -392,7 +392,7 @@ SRC.update({
  "en_and_last": "CLDR RBNF en (common/rbnf/en.xml as shipped in unicode-rbnf 2.5.1), %%commas: \"1: ' and =%spellout-cardinal-verbose=;\", so a last group below 100 follows \"and\" (\"ten thousand and one\"); ovos-number-parser writes a comma.",
  "en_long_ordinal": "numtag/lexicon/en.json, the en writer: an ordinal counts in the scale of the call, as the cardinal (Oxford Advanced Learner's Dictionary, «billion»: \"(British English, old-fashioned) 1 000 000 000 000; one million million\"); ovos-number-parser reads an ordinal in the short scale only.",
  "en_no_comma": "numtag/lexicon/en.json, the en writer writes the spoken form: a comma is no word, so the groups are joined by a space (OALD «and» prints \"two thousand, two hundred and sixty-four\"; the comma is print punctuation); ovos-number-parser writes the comma.",
- "en_range": "numtag/lexicon/en.json, the en writer: a number goes up to 10^33 - 1, the last scale word of this lexicon (nonillion), and outside it spells the power of ten or raises ValueError; ovos-number-parser raises NotImplementedError for an ordinal from 10^18 or writes scale words this lexicon does not list.",
+ "en_range": "numtag/lexicon/en.json, the en writer: a number goes up to 10^33 - 1, the last scale word of this lexicon (nonillion), and outside it raises ValueError; ovos-number-parser raises NotImplementedError for an ordinal from 10^18 or writes scale words this lexicon does not list.",
  "en_one_hundredth": "CLDR RBNF en (common/rbnf/en.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal: \"100: ←%spellout-numbering← hundred→%%th→;\", so 100th reads \"one hundredth\"; ovos-number-parser writes \"hundredth\".",
  "en_fraction_scale": "SILVER: a denominator 10^n drops its count (\"seven millionths\"; CLDR RBNF en %spellout-ordinal: \"1000000: ←%spellout-numbering← million→%%th→;\" gives the ordinal \"one millionth\"); no saved example; ovos-number-parser writes \"seven one millionths\".",
 })
@@ -438,7 +438,7 @@ SRC.update({
  "cs_compound_one": CS_IJP + ": \"dvacet jedna\", \"dva tisíce dvě stě třicet jedna\": 1 after a number word is \"jedna\" in each gender; ovos-number-parser writes the neuter \"dvacet jedno\".",
  "cs_ordinal_367": "The cs writer (\"jeden bilion miliontý\", SILVER as cs_ordinal); the reader multiplies the second scale word (#367), so the round trip of this row waits for that fix.",
  "cs_negative": "numtag/lexicon/cs.json, the cs writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser raises ValueError.",
- "cs_range": "numtag/lexicon/cs.json, the cs writer: a number goes up to 10^18 - 1, the last scale word of this lexicon (biliarda), and outside it reads the power of ten or raises ValueError.",
+ "cs_range": "numtag/lexicon/cs.json, the cs writer: a number goes up to 10^18 - 1, the last scale word of this lexicon (biliarda), and outside it raises ValueError.",
  "cs_short": "numtag/lexicon/cs.json, the setting scale: Czech counts in the long scale (CLDR RBNF cs: 10^9 \"miliarda\"); ovos-number-parser writes English short-scale words (\"million\", \"billion\").",
 })
 def category_cs(row, got):
@@ -478,7 +478,7 @@ SRC.update({
  "pl_improper": "SILVER: numtag reads a fraction above 1 as counted parts (\"trzy drugie\", the pattern of \"trzy czwarte\" in G. Jagodziński); ovos-number-parser writes a mixed number (\"jedna i jedna druga\"), with the whole in the feminine. Both are readings of the value; no saved rule ranks them.",
  "pl_negative": "numtag/lexicon/pl.json, the pl writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser raises ValueError.",
  "pl_zero": "CLDR RBNF pl, the ordinal \"zerowy\" of the reader entries of numtag/lexicon/pl.json; ovos-number-parser writes nothing or raises ValueError for the ordinal 0.",
- "pl_range": "numtag/lexicon/pl.json, the pl writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trylion), and outside it reads the power of ten or raises ValueError; ovos-number-parser writes scale words that the lexicon does not hold (\"sekstilion\", \"kwintylion\").",
+ "pl_range": "numtag/lexicon/pl.json, the pl writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trylion), and outside it raises ValueError; ovos-number-parser writes scale words that the lexicon does not hold (\"sekstilion\", \"kwintylion\").",
  "pl_short": "numtag/lexicon/pl.json, the setting scale: Polish counts in the long scale (CLDR RBNF pl: 10^9 \"miliard\", 10^12 \"bilion\"); the writer has no short-scale reading.",
 })
 def category_pl(row, got):
@@ -507,7 +507,7 @@ SRC.update({
  "nb_accent": NB_BM + ", «million»: \"én million\"; " + NB_CLDR + ", %spellout-cardinal-reale: \"1000000: én million[ →→];\"; ovos-number-parser writes \"en million\" or no count.",
  "nb_groups": NB_CLDR + ", %spellout-cardinal-reale: \"2000000: ←← millioner[ →→];\" and %%and-small: \"100: =%%spellout-cardinal-reale=;\": \"og\" comes only after \"hundre\" and before a last group below 100 after \"tusen\"; ovos-number-parser writes \"og\" before every group.",
  "nb_fraction": NB_SR + ": \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\", \"en tredel eller en tredjedel\"; ovos-number-parser writes the ordinal (\"ni tredje\", \"en åttendedel\").",
- "nb_range": "numtag/lexicon/nb.json, the nb writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it spells the power of ten or raises ValueError.",
+ "nb_range": "numtag/lexicon/nb.json, the nb writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
  "nb_gender": NB_CLDR + ", %spellout-cardinal-feminine: \"100: hundre[ og →→];\" with \"1: ei;\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": a compound ends in the 1 of its gender (\"hundre og ei\", \"tjueett\"); ovos-number-parser writes \"en\".",
  "nb_negative": "numtag/lexicon/nb.json, the nb writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nb_zero": NB_CLDR + ", %spellout-ordinal-masculine: \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
@@ -549,7 +549,7 @@ SRC.update({
  "da_fraction": DA_ART + ": \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; Den Danske Ordbog, «tredjedel»: \"fx to tredjedele = 2/3\"; ovos-number-parser drops \"del\" or writes \"trediedele\".",
  "da_decimal": "numtag docs/values.md: a value is a canonical digit string, so 2.25 has two decimals; ovos-number-parser pads the decimals with \"nul\".",
  "da_negative": "numtag/lexicon/da.json, the da writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
- "da_range": "numtag/lexicon/da.json, the da writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it spells the power of ten or raises ValueError.",
+ "da_range": "numtag/lexicon/da.json, the da writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
  "da_og": DA_SN + ": \"(parentes om og og flertalsbøjningen angiver at disse valgfrit kan tages med eller udelades)\"; numtag follows CLDR RBNF da, %spellout-cardinal-common: \"1000000: million[ →→];\", with no \"og\" after a scale word; ovos-number-parser writes \"og\" there.",
  "da_neuter": "CLDR RBNF da, %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\" and %spellout-cardinal-neuter: \"1: et;\", \"100: hundrede[ og →→];\": the count of tusind and a neuter number end in \"et\"; ovos-number-parser writes \"en\".",
  "da_ordinals": "numtag/lexicon/da.json, the da writer: ordinals=True reads the ordinal (\"første\", Den Danske Ordbog «anden»: \"som er nr. 2 i en rækkefølge\"); ovos-number-parser returns the cardinal.",
@@ -670,7 +670,7 @@ SRC.update({
  "sv_scale_one": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"en miljon\": a scale word is common gender, so a count that ends in 1 takes \"en\" (" + SV_CLDR + ", %spellout-numbering \"2000000: ←%spellout-cardinal-reale← miljoner[ →→];\", reale \"1: en;\"); ovos-number-parser writes \"tjugoett miljoner\".",
  "sv_improper": "numtag/lexicon/sv.json, the sv writer: a fraction above 1 reads the numerator and the plural part (\"fyra tredjedelar\"); ovos-number-parser reads a mixed number (\"ett och en tredjedel\"), another valid reading with the same part word.",
  "sv_fraction_scale": "SILVER: a denominator from 10^6 is the scale ordinal and \"del\" (\"en miljontedel\"), by the -del rule of en.wikipedia «Swedish grammar», rev. 1385083823; the same page says \"There is no ordinal for miljard\", so no source writes these parts; ovos-number-parser writes the bare ordinal.",
- "sv_range": "numtag/lexicon/sv.json, the sv writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (triljon), and outside it spells the power of ten or raises ValueError.",
+ "sv_range": "numtag/lexicon/sv.json, the sv writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (triljon), and outside it raises ValueError.",
  "sv_negative": "numtag/lexicon/sv.json, the sv writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "sv_short": "numtag/lexicon/sv.json, the setting scale: Swedish counts in the long scale (" + SV_CLDR + ", %spellout-numbering \"1000000000: en miljard[ →→];\"); the writer has no short-scale reading.",
 })
@@ -842,7 +842,13 @@ def category(row, got):
         if "ésim" in mine.split()[-1]: return "ordinal_denominator"
     return None
 # fr-* finds category_fr by name; pt-* has no category_pt and takes category.
-categorize = {"id": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
+SRC["above_maximum"] = (SRC["scientific"].split(":")[0] + " writes a number this large as a power of ten and drops its low digits; "
+                        "numtag raises ValueError for a whole number above the largest value that its scale words name (numtag issue 579).")
+def above_maximum(row, got):
+    return "above_maximum" if row["fn"] == "number" and "out" in row and got == {"err": "ValueError"} else None
+_base = {"id": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
+def categorize(row, got):
+    return _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()
