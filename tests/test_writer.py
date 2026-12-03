@@ -2009,6 +2009,32 @@ class TestArabic(unittest.TestCase):
                     mentions = tag_numbers(text, "ar")
                     self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(text, str(n), Kind.ORDINAL)], (gender, n))
 
+    def test_ordinals_in_the_oblique(self):
+        # Wright §330 p. 262 prints the accusative "الحادي والعشرين" (the twenty-first); §323 Rem. b p. 257: the tens end
+        # in -īna in the oblique. SILVER: 30 to 90 and the feminine. Units and teens do not change.
+        for case in ("genitive", "accusative"):
+            for gender, expected in (
+                ("masculine", {"1": ["الأول", "أول"], "2": ["الثاني", "ثان"], "11": ["الحادي عشر", "حادي عشر"],
+                               "20": ["العشرين"], "21": ["الحادي والعشرين", "حاد وعشرين"], "30": ["الثلاثين"],
+                               "99": ["التاسع والتسعين", "تاسع وتسعين"]}),
+                ("feminine", {"1": ["الأولى", "أولى"], "11": ["الحادية عشرة", "حادية عشرة"], "20": ["العشرين"],
+                              "21": ["الحادية والعشرين", "حادية وعشرين"], "24": ["الرابعة والعشرين", "رابعة وعشرين"],
+                              "99": ["التاسعة والتسعين", "تاسعة وتسعين"]})):
+                for value, words in expected.items():
+                    with self.subTest(case=case, gender=gender, value=value):
+                        self.assertEqual([s.text for s in spell(value, "ar", form=SpokenForm.ORDINAL, gender=gender, case=case)], words)
+        self.assertEqual(self.ordinals("21"), ["الحادي والعشرون", "حاد وعشرون"])
+        with self.assertRaisesRegex(ValueError, "above 99"):
+            spell("100", "ar", form=SpokenForm.ORDINAL, case="genitive")
+
+    def test_every_oblique_ordinal_reads_back_as_one_ordinal_mention(self):
+        for case in ("genitive", "accusative"):
+            for gender in ("masculine", "feminine"):
+                for n in range(1, 100):
+                    for s in spell(str(n), "ar", form=SpokenForm.ORDINAL, gender=gender, case=case):
+                        mentions = tag_numbers(s.text, "ar")
+                        self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), Kind.ORDINAL)], (case, gender, n))
+
     def test_ordinal_limits(self):
         # the writer covers 1 to 99; the Academy's 100 and above ("المئة والثالثة والعشرون") is no one-ordinal reading
         with self.assertRaisesRegex(ValueError, "above 99"):

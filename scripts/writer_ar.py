@@ -51,6 +51,7 @@ ORD_UNIT_M = "أول ثاني ثالث رابع خامس سادس سابع ثا�
 ORD_UNIT_F = "أولى ثانية ثالثة رابعة خامسة سادسة سابعة ثامنة تاسعة عاشرة".split()
 ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
 ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
+ORD_TENS_O = {n: word[:-2] + "ين" for n, word in ORD_TENS.items()}
 ORD_MAXIMUM = "99"
 # 10^exponent, singular, dual, plural.
 SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات")]
@@ -70,6 +71,11 @@ SILVER_ORD_TENS = ("SILVER: the tens 20 to 90 have the form of the cardinals (§
                    "the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and "
                    "CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the "
                    "article they are the cardinals")
+
+
+ORD_OBLIQUE = (WRIGHT + ", §330 p. 262 prints the accusative \"الحادي والعشرين\" (\"the twenty-first\") beside the nominative "
+               "\"الحادي والعشرون\". The units and the teens do not change in unvocalised script (§329 Rem.). SILVER: the tens 30 "
+               "to 90 take -īna by the rule of §323 Rem. b, which Wright states for the cardinals that the ordinal tens equal (§330)")
 
 
 def ordinal_source(g, bare, kind):
@@ -180,9 +186,11 @@ def ordinal_rulesets():
             rs[f"ordinal-unit-{g}{sfx}"] = {"source": ordinal_source(g, bare, "unit"), "rules": [R(n, w) for n, w in unit.items()]}
             rs[f"ordinal-ones-{g}{sfx}"] = {"source": ordinal_source(g, bare, "ones"), "rules": [R(n, w) for n, w in ones.items()]}
             rs[f"ordinal-teen-{g}{sfx}"] = {"source": ordinal_source(g, bare, "teen"), "rules": [R(n, w) for n, w in teen.items()]}
-            tens = [R(n, f"[→%ordinal-ones-{g}{sfx}→ و{al}|ال]{word}") for n, word in ORD_TENS.items()]
-            rs[f"ordinal-{g}{sfx}"] = {"source": ordinal_source(g, bare, "all"),
-                                       "rules": [R(1, f"=%ordinal-unit-{g}{sfx}="), R(11, f"=%ordinal-teen-{g}{sfx}=")] + tens}
+            for obl in (False, True):
+                tens = [R(n, f"[→%ordinal-ones-{g}{sfx}→ و{al}|ال]{word}") for n, word in (ORD_TENS_O if obl else ORD_TENS).items()]
+                rs[f"ordinal-{g}{sfx}" + ("-o" if obl else "")] = {
+                    "source": ordinal_source(g, bare, "all") + (". " + ORD_OBLIQUE if obl else ""),
+                    "rules": [R(1, f"=%ordinal-unit-{g}{sfx}="), R(11, f"=%ordinal-teen-{g}{sfx}=")] + tens}
     return rs
 
 
@@ -233,9 +241,14 @@ def build():
 
 
 def ordinal_form():
-    def variants(g):
-        return [{"ruleset": f"ordinal-{g}", "reason": "standard"}, {"ruleset": f"ordinal-{g}-bare", "reason": "variant_spelling"}]
+    def variants(g, obl=False):
+        o = "-o" if obl else ""
+        return [{"ruleset": f"ordinal-{g}{o}", "reason": "standard"}, {"ruleset": f"ordinal-{g}-bare{o}", "reason": "variant_spelling"}]
+
+    def by_gender(obl):
+        return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
     return {"variants": variants("m"), "gender": {"masculine": variants("m"), "feminine": variants("f")},
+            "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
             "minimum": "1", "maximum": ORD_MAXIMUM}
 
 
