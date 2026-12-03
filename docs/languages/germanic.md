@@ -12,13 +12,15 @@ numtag reads German, Dutch, West Frisian, Danish, Swedish and the two written fo
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| German | every `de` tag | `numtag/lexicon/de.json` | long | 200 | 200 |
+| German | every `de` tag but `de-CH` | `numtag/lexicon/de.json` | long | 200 | 200 |
 | Dutch | every `nl` tag | `numtag/lexicon/nl.json` | long | 187 | 187 |
 | West Frisian | every `fy` tag | `numtag/lexicon/fy.json` | long | 156 | 156 |
 | Danish | every `da` tag | `numtag/lexicon/da.json` | long | 181 | 181 |
 | Swedish | every `sv` tag | `numtag/lexicon/sv.json` | long | 176 | 176 |
 | Norwegian Bokmål | `nb`, `no` | `numtag/lexicon/nb.json` | long | 178 | 178 |
 | Norwegian Nynorsk | every `nn` tag | `numtag/lexicon/nn.json` | long | 157 | 157 |
+
+The tag `de-CH` has its own lexicon, `numtag/lexicon/de-CH.json`. It reads as `de` does. Its writer spells "ss" for each "ß", as the Amtliches Regelwerk (2024), § 25 E2, allows in Switzerland and Liechtenstein: `de` writes "dreißig" and `de-CH` writes "dreissig". Every other `de` tag, `de-LI` included, reads and writes the `de` lexicon.
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 

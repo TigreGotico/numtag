@@ -16,7 +16,7 @@ SLAVIC = ("ru", "uk", "bg", "pl", "cs", "sk", "sl", "hr")
 ROOT = Path(__file__).parent.parent
 LEXICONS = sorted((ROOT / "numtag" / "lexicon").glob("*.json"))
 #: each language's word for a million (hi has none, and lists lākh, 10^5)
-MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "nl": "miljoen",
+MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "de-CH": "million", "nl": "miljoen",
            "fy": "miljoen", "da": "million", "sv": "miljon", "nb": "million", "nn": "million",
            "fi": "miljoona", "et": "miljon", "hu": "millió", "tr": "milyon", "az": "milyon",
            "ar": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",

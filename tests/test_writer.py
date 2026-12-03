@@ -1465,6 +1465,47 @@ class TestGerman(unittest.TestCase):
             spell("3", "de", form=SpokenForm.ORDINAL, case="dative")
 
 
+class TestSwissGerman(unittest.TestCase):
+    """Amtliches Regelwerk (2024), § 25 E2, printed p. 48: "In der Schweiz und in Liechtenstein kann immer ss
+    geschrieben werden: Straße – Strasse." Issue 612."""
+
+    def say(self, value: str, lang="de-CH", **kw) -> list[str]:
+        return [s.text for s in spell(value, lang, **kw)]
+
+    def test_ss_where_de_writes_eszett(self):
+        self.assertEqual([self.say(n)[0] for n in ("30", "31", "36", "130", "30000")],
+                         ["dreissig", "einunddreissig", "sechsunddreissig", "einhundertdreissig", "dreissigtausend"])
+
+    def test_ordinal_and_fraction(self):
+        self.assertEqual(self.say("30", form=SpokenForm.ORDINAL)[0], "dreissigste")
+        self.assertEqual(self.say("31", form=SpokenForm.ORDINAL)[0], "einunddreissigste")
+        self.assertEqual(self.say("1/30")[0], "ein Dreissigstel")
+
+    def test_de_keeps_eszett(self):
+        self.assertEqual(self.say("30", "de")[0], "dreißig")
+        self.assertEqual(self.say("30", "de", form=SpokenForm.ORDINAL)[0], "dreißigste")
+
+    def test_the_reader_reads_both_spellings(self):
+        for lang in ("de", "de-CH"):
+            for text in ("dreissig", "dreißig"):
+                with self.subTest(lang=lang, text=text):
+                    self.assertEqual([m.value for m in tag_numbers(text, lang)], ["30"])
+
+    def test_0_to_1000_read_back(self):
+        for value in range(1001):
+            for text in self.say(str(value)):
+                with self.subTest(value=value, text=text):
+                    self.assertEqual([m.value for m in tag_numbers(text, "de-CH")], [str(value)])
+
+    def test_300_seeded_values_read_back_as_one_mention(self):
+        values = random.Random(612).sample(range(1001, 10 ** 18), 300)
+        for value in values:
+            for text in self.say(str(value)):
+                with self.subTest(value=value, text=text):
+                    self.assertNotIn("ß", text)
+                    self.assertEqual([m.value for m in tag_numbers(text, "de-CH")], [str(value)])
+
+
 class TestValencian(unittest.TestCase):
     """AVL, Diccionari normatiu valencià: the main form of each entry."""
 
