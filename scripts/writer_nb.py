@@ -14,7 +14,10 @@ BM = "Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/)
 SR = "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html)"
 AND = CLDR + ", %spellout-cardinal-reale: \"100: hundre[ og →→];\" and %%and-small: \"0: og =%%spellout-cardinal-reale=;\""
 TJUENDE = BM + ", «tjuende»: \"ordenstall til 20\""
-TJUEEN = BM + ", «tjueen»: \"grunntallet 21\": the tens and the units are one word"
+TJUEEN = (BM + ", «tjueen»: \"grunntallet 21\": the tens and the units are one word, with one form for each gender. "
+          "grammatikk.no (Papers/Languages/Germanic/Norwegian Bokmål/grammatikk-no_trettien-aar-gammel-mann-og-ett-aar.html): "
+          "\"Det er kun tallordet 1 som bøyes etter kjønn … Altså heter 21 tjueen (ikke tjueett), 31 blir trettien "
+          "(ikke trettiett)\"")
 ETT = ("Språkrådet, «Et eller ett?» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_et-eller-ett.html): \"Når du "
        "sikter til tallet 1 (i motsetning til 2 eller flere), har ordet trykk og skrives ett\"")
 THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", "
@@ -52,17 +55,24 @@ def R(value, text, source=None):
 
 def cardinal(name, one):
     """``one`` is the 1 of the gender: "en", "ei" or "ett". It ends a compound after "hundre og" and "tusen" in each
-    gender ("hundre og ei"), and after a ten only in the neuter ("tjueett", but "tjueen" for the feminine)."""
-    tail = name if one == "ett" else "count"
+    gender ("hundre og ei"); after a ten the 1 is "en" in each gender ("tjueen")."""
     rules = [R("-x", "minus →→"), R(0, "null"), R(1, one, ETT if one == "ett" else None)]
     rules += [R(i, w) for i, w in enumerate(UNITS) if i > 1]
-    rules += [R(t, f"{w}[→%{tail}→]", TJUEEN if t == 20 else None) for t, w in TENS.items()]
+    rules += [R(t, f"{w}[→%count→]", TJUEEN if t == 20 else None) for t, w in TENS.items()]
     rules += [R(100, f"hundre[ og →%{name}→]", AND), R(200, f"←%count← hundre[ og →%{name}→]"),
-              R(1000, f"tusen[ →%and-{name}→]"), R(2000, f"←%cardinal-n← tusen[ →%and-{name}→]", THOUSAND_COUNT)]
+              R(1000, f"tusen[ →%and-{name}→]"), R(2000, f"←%tusen-count← tusen[ →%and-{name}→]", THOUSAND_COUNT)]
     for exponent, singular, plural in SCALES:
         rules += [R(10 ** exponent, f"én {singular}[ →%{name}→]", SCALE if exponent == 6 else None),
                   R(2 * 10 ** exponent, f"←%cardinal-m← {plural}[ →%{name}→]")]
     return name, rules
+
+
+def tusen_count():
+    """The count of "tusen" is neuter and ends a ten in "ett" ("tjueett tusen")."""
+    rules = [R(1, "ett", ETT)] + [R(i, w) for i, w in enumerate(UNITS) if i > 1]
+    rules += [R(t, f"{w}[→%tusen-count→]") for t, w in TENS.items()]
+    rules += [R(100, "hundre[ og →%tusen-count→]"), R(200, "←%count← hundre[ og →%tusen-count→]")]
+    return "tusen-count", rules
 
 
 def ordinal():
@@ -98,7 +108,7 @@ def denominator_count():
     return "denominator-count", rules + [R(100, "hundre[og→→]"), R(200, "←←hundre[og→→]")]
 
 
-sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"),
+sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"), tusen_count(),
         ("count", [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"{w}[→→]") for t, w in TENS.items()]
          + [R(100, "hundre[ og →→]"), R(200, "←← hundre[ og →→]"), R(1000, "tusen[ →%and→]"), R(2000, "←← tusen[ →%and→]")]),
         ("and", [R(0, "og =%count="), R(100, "=%count=")])]
@@ -109,7 +119,8 @@ SOURCES = {
     "cardinal-f": CLDR + ", %spellout-cardinal-feminine: \"1: ei;\", \"100: hundre[ og →→];\", \"1000: tusen[ "
                   "→%%and-small-f→];\", and no rule for the tens, which read the cardinal (\"tjueen\")",
     "cardinal-n": CLDR + ", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\". "
-                  + ETT,
+                  + ETT + ". " + TJUEEN,
+    "tusen-count": THOUSAND_COUNT,
     "count": CLDR + ", %spellout-cardinal-reale: a count below a thousand, with \"en\" for 1 (" + TJUEEN + ")",
     "and": CLDR + ", %%and-small: \"0: og =%%spellout-cardinal-reale=;\", \"100: =%%spellout-cardinal-reale=;\"",
     "ordinal": ORDINAL + ". " + SILVER_ORD,
