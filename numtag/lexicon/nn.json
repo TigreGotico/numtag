@@ -479,7 +479,7 @@
    "role": "denominator",
    "value": "2",
    "plural": true,
-   "source": "SILVER: \"tre halve\" for 3/2, the plural of \"halv\" as in Bokmål; no saved example"
+   "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «halv» (article 28427), paradigm: \"word_form\": \"halve\" with tags Pos, Plur"
   },
   {
    "word": "halvannan",
@@ -773,9 +773,10 @@
    "value": "tusen",
    "source": "Nynorsk ordinals end in -ande: Nynorskordboka, \"tiande\" (article 78684): \"rekkjetal til ti (10.)\"; \"tjuande\" (article 79531): \"rekkjetal til 20\". CLDR has no nn ordinal rules; the other words follow the same pattern (not checked against the page)"
   },
-  {"word": "tusande", "role": "ordinal_scale", "value": "tusen", "source": "SILVER: the ordinal of tusen with the -ande of Nynorskordboka «tiande» and «tjuande» (\"rekkjetal til 20\"); no saved example"},
+  {"word": "tusande", "role": "ordinal_scale", "value": "tusen", "source": "Reader form only. Nynorskordboka (article 82574) has the headword «tusende»: \"rekkjetal til 1000\", and no «tusande» entry. SILVER: the -ande of «tiande» and «tjuande»; no saved page prints «tusande»"},
   {"word": "éi", "role": "unit", "value": "1", "gender": "feminine", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «ein»: \"ein · ei · eit · éin · éi · eitt\", \"grunntalet 1\""},
-  {"word": "nullte", "role": "ordinal", "value": "0", "source": "SILVER: the ordinal of 0, as CLDR RBNF no %spellout-ordinal-masculine \"0: nullte;\"; no Nynorsk source"},
+  {"word": "nullte", "role": "ordinal", "value": "0", "source": "Reader form only. Nynorskordboka (article 53264) has the headword «nulte»: \"rekkjetal til null (teiknet 0)\", and no «nullte» entry. SILVER: CLDR RBNF no %spellout-ordinal-masculine \"0: nullte;\""},
+  {"word": "nulte", "role": "ordinal", "value": "0", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «nulte» (article 53264): \"rekkjetal til null (teiknet 0)\""},
   {"word": "millionte", "role": "ordinal_scale", "value": "million", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"millionte\""},
   {"word": "milliardte", "role": "ordinal_scale", "value": "milliard", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «milliard»: \"milliardte\""},
   {"word": "billionte", "role": "ordinal_scale", "value": "billion", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «billion»: \"billionte\""},
@@ -850,7 +851,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -895,7 +896,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -940,7 +941,7 @@
         {"value": "4", "text": "fire;"},
         {"value": "5", "text": "fem;"},
         {"value": "6", "text": "seks;"},
-        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"},
+        {"value": "7", "text": "sju;", "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"7: sju;\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"},
         {"value": "8", "text": "åtte;"},
         {"value": "9", "text": "ni;"},
         {"value": "10", "text": "ti;"},
@@ -1020,9 +1021,9 @@
         {"value": "1000000000000000000", "text": "éin trillion[ →→];"},
         {"value": "2000000000000000000", "text": "←← trillionar[ →→];"}
       ]},
-      "ordinal": {"source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed. SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example", "rules": [
+      "ordinal": {"source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; «nulte» (article 53264): \"rekkjetal til null (teiknet 0)\"; «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «nullte» and no «tusande»; the first form listed. SILVER: \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example", "rules": [
         {"value": "-x", "text": "minus →→;"},
-        {"value": "0", "text": "nullte;"},
+        {"value": "0", "text": "nulte;"},
         {"value": "1", "text": "første;"},
         {"value": "2", "text": "andre;"},
         {"value": "3", "text": "tredje;"},
@@ -1042,7 +1043,7 @@
         {"value": "17", "text": "syttande;"},
         {"value": "18", "text": "attande;"},
         {"value": "19", "text": "nittande;"},
-        {"value": "20", "text": "tjuande;", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; the first form listed"},
+        {"value": "20", "text": "tjuande;", "source": "Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; «billion»: \"billionte\"; «nulte» (article 53264): \"rekkjetal til null (teiknet 0)\"; «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «nullte» and no «tusande»; the first form listed"},
         {"value": "21", "text": "tjue→%ordinal→;"},
         {"value": "30", "text": "tretti→%ordinal-ande→;"},
         {"value": "40", "text": "førti→%ordinal-ande→;"},
@@ -1051,7 +1052,7 @@
         {"value": "70", "text": "sytti→%ordinal-ande→;"},
         {"value": "80", "text": "åtti→%ordinal-ande→;"},
         {"value": "90", "text": "nitti→%ordinal-ande→;"},
-        {"value": "100", "text": "hundre→%ordinal-de→;", "source": "SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example"},
+        {"value": "100", "text": "hundre→%ordinal-de→;", "source": "SILVER: \"hundre og første\" and \"to millionar første\" follow the cardinal and the Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example"},
         {"value": "200", "text": "←%count← hundre→%ordinal-de→;"},
         {"value": "1000", "text": "tus→%ordinal-thousand→;"},
         {"value": "2000", "text": "←%count← tus→%ordinal-thousand→;"},
@@ -1075,7 +1076,7 @@
         {"value": "1", "text": " og =%ordinal=;"}
       ]},
       "ordinal-thousand": {"source": "a part of ordinal", "rules": [
-        {"value": "0", "text": "ande;"},
+        {"value": "0", "text": "ende;"},
         {"value": "1", "text": "en og =%ordinal=;"}
       ]},
       "ordinal-scale": {"source": "a part of ordinal", "rules": [

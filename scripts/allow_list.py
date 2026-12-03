@@ -354,8 +354,8 @@ SRC.update({
  "nn_fraction": NN_SR + ": \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\"; " + NN_NO + ", «tredel»: plural \"tredelar\"; the writer takes the cardinal form; ovos-number-parser writes the ordinal form.",
  "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it spells the power of ten or raises ValueError.",
  "nn_negative": "numtag/lexicon/nn.json, the nn writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
- "nn_zero": "SILVER: the ordinal of 0 is \"nullte\", as CLDR RBNF no %spellout-ordinal-masculine \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
- "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more.",
+ "nn_tusende": NN_NO + ", «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «tusande»; ovos-number-parser writes \"tusande\".",
+ "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more, and writes \"tusande\" for «tusende».",
  "nn_short": "numtag/lexicon/nn.json, the setting scale: Nynorsk counts in the long scale (" + NN_NO + ", «billion»: \"ein million millionar\"); the writer has no short-scale reading.",
 })
 def category_nn(row, got):
@@ -371,7 +371,8 @@ def category_nn(row, got):
         return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
     if "ti opphøgd i" in mine or got == {"err": "ValueError"}: return "nn_range"
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nn_negative"
-    if out == "nulte" and mine == "nullte": return "nn_zero"
+    if out.replace("tusande", "tusende") == mine: return "nn_tusende"
+    out = out.replace("tusande", "tusende")
     if row["fn"] == "fraction":
         top, bottom = (int(x.lstrip("-")) for x in row["arg"].split("/"))
         theirs = out.removeprefix("minus ")
