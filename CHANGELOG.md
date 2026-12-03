@@ -1,8 +1,20 @@
 # Changelog
 
+## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a1...1.1.2a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark 0ccaa5ba \(three ambiguous ar tens move to silver\) [\#614](https://github.com/TigreGotico/numtag/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.2a1](https://github.com/TigreGotico/numtag/tree/1.1.2a1) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.2a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.1a1...1.1.2a1)
+
+## [1.1.1a1](https://github.com/TigreGotico/numtag/tree/1.1.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.1a1)
 
 **Merged pull requests:**
 
@@ -689,10 +701,6 @@
 ## [0.49.3a3](https://github.com/TigreGotico/numtag/tree/0.49.3a3) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.49.3a2...0.49.3a3)
-
-**Merged pull requests:**
-
-- test: per-language files so writer PRs do not collide \(\#394\) [\#432](https://github.com/TigreGotico/numtag/pull/432) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.49.3a2](https://github.com/TigreGotico/numtag/tree/0.49.3a2) (2026-11-27)
 
