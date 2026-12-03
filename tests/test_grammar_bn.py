@@ -5,6 +5,7 @@ import unittest
 import pytest
 
 from helpers import read, sure
+from numtag import SpokenForm, spell
 
 C, O, F = "cardinal", "ordinal", "fraction"
 
@@ -199,3 +200,35 @@ class TestDigitGrouping(unittest.TestCase):
         # 1,00,000 is one lakh: 100000
         self.assertEqual(bn("১,০০,০০০"), [("১,০০,০০০", "100000", C)])
 
+
+
+class TestHundredsWrittenAsOneWord(unittest.TestCase):
+    """Bangla Academy "চারশো", CLDR "100: <<শো[ >>];" and Wiktionary "একশ" write a hundred as one
+    word; the spaced "দুই শ" is read, never written."""
+
+    def spelled(self, value, **kw):
+        return [s.text for s in spell(value, "bn", **kw)]
+
+    def test_no_spelling_of_a_hundred_has_a_space_before_sho(self):
+        self.assertEqual(self.spelled("200"), ["দুইশো"])
+        self.assertEqual(self.spelled("100"), ["একশো"])
+        self.assertEqual(self.spelled("120"), ["একশো বিশ", "একশো কুড়ি"])
+        self.assertEqual(self.spelled("350"), ["তিনশো পঞ্চাশ"])
+
+    def test_the_reader_still_reads_the_spaced_hundred(self):
+        self.assertEqual(bn("দুই শ"), [("দুই শ", "200", C)])
+        self.assertEqual(bn("তিন শ পঁচিশ"), [("তিন শ পঁচিশ", "325", C)])
+
+    def test_twenty_nine_is_written_untrisho_first(self):
+        # Bangla Academy "উনত্রিশ /উনোত্ত্রিশ/", CLDR "29: উনত্রিশ;"
+        self.assertEqual(self.spelled("29"), ["উনত্রিশ"])
+        self.assertEqual(self.spelled("29", form=SpokenForm.ORDINAL), ["উনত্রিশতম"])
+
+    def test_the_wiktionary_only_spelling_of_29_is_still_read(self):
+        self.assertEqual(bn("উনতিরিশ"), [("উনতিরিশ", "29", C)])
+
+    def test_the_apostrophe_stem_is_read_never_written(self):
+        # 9 - 1/4 = 8.75
+        self.assertEqual([m[1] for m in bn("পৌনে ন\'টায়")], ["8.75"])
+        for value in ("9", "8.75", "1/2"):
+            self.assertTrue(all("\'" not in s.text for s in spell(value, "bn")))

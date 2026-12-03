@@ -1109,12 +1109,12 @@ class TestBengali(unittest.TestCase):
         self.assertEqual([self.say(n) for n in ("200", "999")], ["দুইশো", "নয়শো নিরানব্বই"])
 
     def test_every_spelling_of_the_hundred_and_of_twenty(self):
-        # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word first,
-        # the spaced "তিন শ" (en.wiktionary "শ (śo)") after; en.wiktionary row 20 "বিশ (biś), কুড়ি (kuṛi)"
+        # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word only;
+        # en.wiktionary row 20 "বিশ (biś), কুড়ি (kuṛi)"
         def every(value):
             return [s.text for s in spell(value, "bn")]
-        self.assertEqual(every("300"), ["তিনশো", "তিন শ"])
-        self.assertEqual(every("337"), ["তিনশো সাঁইত্রিশ", "তিন শ সাঁইত্রিশ"])
+        self.assertEqual(every("300"), ["তিনশো"])
+        self.assertEqual(every("337"), ["তিনশো সাঁইত্রিশ"])
         self.assertEqual(every("20"), ["বিশ", "কুড়ি"])
 
     def test_the_reader_reads_the_one_word_hundred_before_a_rest(self):
@@ -1137,7 +1137,7 @@ class TestBengali(unittest.TestCase):
     def test_a_number_below_one_lakh_has_no_lakkho_spelling(self):
         self.assertEqual([s.text for s in spell("1000", "bn")], ["এক হাজার"])
         self.assertEqual([s.text for s in spell("99999", "bn")],
-                         ["নিরানব্বই হাজার নয়শো নিরানব্বই", "নিরানব্বই হাজার নয় শ নিরানব্বই"])
+                         ["নিরানব্বই হাজার নয়শো নিরানব্বই"])
 
     def test_the_reader_reads_every_cardinal_spelling_back(self):
         values = [100000, 250000, 1500000, 12300000, 302833465, 100020, 99999999999, 120, 1000]
