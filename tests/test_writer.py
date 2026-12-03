@@ -139,8 +139,9 @@ def _issue_339(lang: str, text: str) -> bool:
 
 
 def _ar_bound(lang: str, text: str) -> bool:
-    """The lexicon marks أحد and إحدى as bound: they read only before عشر or عشرة, so the bare word is no number."""
-    return lang == "ar" and text == "إحدى"
+    """The lexicon marks أحد, إحدى and the ordinals الحادي and حادية as bound: they read only before عشر, عشرة or a ten,
+    so the bare word is no number."""
+    return lang == "ar" and text in ("إحدى", "الحادي", "الحادية", "حادية")
 
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
@@ -1704,6 +1705,54 @@ class TestArabic(unittest.TestCase):
                     if found != [(words, str(number), Kind.CARDINAL)]:
                         failures.append((number, gender, words, found))
         self.assertEqual(failures[:3], [])
+
+    def ordinals(self, value: str, gender: str = "masculine") -> list[str]:
+        return [s.text for s in spell(value, "ar", form=SpokenForm.ORDINAL, gender=gender)]
+
+    def test_ordinals_one_to_ten(self):
+        # Wright §328 p. 260, Masc. and Fem. columns; the article form first (CLDR %spellout-ordinal, Wright's "الأول"),
+        # then Wright's list as printed ("ثان" with tanwin)
+        self.assertEqual([self.ordinals(str(n))[0] for n in range(1, 11)],
+                         "الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر".split())
+        self.assertEqual([self.ordinals(str(n))[1] for n in range(1, 11)],
+                         "أول ثان ثالث رابع خامس سادس سابع ثامن تاسع عاشر".split())
+        self.assertEqual([self.ordinals(str(n), "feminine")[0] for n in range(1, 11)],
+                         "الأولى الثانية الثالثة الرابعة الخامسة السادسة السابعة الثامنة التاسعة العاشرة".split())
+        self.assertEqual([self.ordinals(str(n), "feminine")[1] for n in range(1, 11)],
+                         "أولى ثانية ثالثة رابعة خامسة سادسة سابعة ثامنة تاسعة عاشرة".split())
+
+    def test_ordinals_eleven_to_nineteen(self):
+        # Wright §329 p. 261: "حادي عشر", "ثاني عشر", "ثالث عشر" etc.; fem. "حادية عشرة" ...; the article stays on the unit
+        self.assertEqual([self.ordinals(str(n)) for n in (11, 12, 13, 19)],
+                         [["الحادي عشر", "حادي عشر"], ["الثاني عشر", "ثاني عشر"], ["الثالث عشر", "ثالث عشر"],
+                          ["التاسع عشر", "تاسع عشر"]])
+        self.assertEqual([self.ordinals(str(n), "feminine") for n in (11, 12, 13, 19)],
+                         [["الحادية عشرة", "حادية عشرة"], ["الثانية عشرة", "ثانية عشرة"],
+                          ["الثالثة عشرة", "ثالثة عشرة"], ["التاسعة عشرة", "تاسعة عشرة"]])
+
+    def test_ordinal_tens_and_compounds(self):
+        # Wright §330 pp. 261-262: tens as the cardinals, "حاد وعشرون" 21st, fem. "حادية وعشرون"; defined: both parts take the
+        # article, "الحادي والعشرون", "الرابع والعشرون"
+        self.assertEqual([self.ordinals(str(n)) for n in (20, 30, 90)], [["العشرون"], ["الثلاثون"], ["التسعون"]])
+        self.assertEqual(self.ordinals("21"), ["الحادي والعشرون", "حاد وعشرون"])
+        self.assertEqual(self.ordinals("21", "feminine"), ["الحادية والعشرون", "حادية وعشرون"])
+        self.assertEqual(self.ordinals("24"), ["الرابع والعشرون", "رابع وعشرون"])
+        self.assertEqual(self.ordinals("99", "feminine"), ["التاسعة والتسعون", "تاسعة وتسعون"])
+
+    def test_every_ordinal_reads_back_as_one_ordinal_mention(self):
+        for gender in ("masculine", "feminine"):
+            for n in range(1, 100):
+                for text in self.ordinals(str(n), gender):
+                    mentions = tag_numbers(text, "ar")
+                    self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(text, str(n), Kind.ORDINAL)], (gender, n))
+
+    def test_ordinal_limits(self):
+        # the writer covers 1 to 99; the Academy's 100 and above ("المئة والثالثة والعشرون") is no one-ordinal reading
+        with self.assertRaisesRegex(ValueError, "above 99"):
+            spell("100", "ar", form=SpokenForm.ORDINAL)
+        for value in ("0", "-5", "2.5"):
+            with self.assertRaises(ValueError, msg=value):
+                spell(value, "ar", form=SpokenForm.ORDINAL)
 
 
 class TestPortugueseScales(unittest.TestCase):
