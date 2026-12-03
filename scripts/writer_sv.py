@@ -23,15 +23,15 @@ ONE_WORD = (MSR + ", §12.1.2: \"tvåtusenfemhundratrettiofem kronor (2 535 kr)\
             "§12.5: \"2 mdkr = två miljarder kronor\": one word below a million, a bare \"tusen\", and a scale word as a "
             "word of its own")
 ETT = ("en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) "
-       "and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". SILVER: a "
-       "secondary source; the bare \"hundra\" follows the bare \"tusen\" of " + MSR)
+       "and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". Supported by "
+       "en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of " + MSR)
 WIKI_ORD = ("en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte "
-            "(\"millionth\")\". SILVER: a secondary source; an ordinal below a million is one word, as the cardinal")
+            "(\"millionth\")\". Supported by en.wikipedia only; an ordinal below a million is one word, as the cardinal")
 SILVER_FRACTION = ("en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers "
                    "are read as the cardinal number of the numerator followed by the ordinal number of the denominator "
                    "compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that "
                    "are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", "
-                   "\"1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". SILVER: a secondary source; \"en halv\", \"tre halva\"")
+                   "\"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". Supported by en.wikipedia only; SILVER: \"tre halva\" is not shown")
 
 UNITS = "noll ett två tre fyra fem sex sju åtta nio tio elva tolv tretton fjorton femton sexton sjutton arton nitton".split()
 TENS = {20: "tjugo", 30: "trettio", 40: "fyrtio", 50: "femtio", 60: "sextio", 70: "sjuttio", 80: "åttio", 90: "nittio"}
