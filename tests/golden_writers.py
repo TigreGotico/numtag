@@ -44,16 +44,21 @@ def has_writer(tag: str) -> bool:
     return writer_block(lexicon_name(tag)) is not None
 
 
-def result(row: dict) -> dict:
-    """``{"out": words}`` or ``{"err": exception class name}`` of the row's call through ``spell``."""
+def spellings(row: dict) -> list[str]:
+    """The words of every spelling that ``spell`` gives for the row's call, best first."""
     kw = row.get("kw", {})
     arg = row["arg"] if row["fn"] == "fraction" else digit_string(row["arg"])
     options = {"gender": GENDERS[kw["gender"]] if "gender" in kw else None, "scale": kw.get("scale"),
                "case": kw.get("case"), "places": kw.get("places"), "scientific": kw.get("scientific", False),
                "form": SpokenForm.ORDINAL if row["fn"] == "ordinal" or kw.get("ordinals") else SpokenForm.CARDINAL,
                "decimals": {"digit": "digits", "number": "number"}.get(kw.get("digits"))}
+    return [spelling.text for spelling in spell(arg, row["lang"], **options)]
+
+
+def result(row: dict) -> dict:
+    """``{"out": words}`` or ``{"err": exception class name}`` of the row's call through ``spell``."""
     try:
-        return {"out": spell(arg, row["lang"], **options)[0].text}
+        return {"out": spellings(row)[0]}
     except Exception as error:
         return {"err": type(error).__name__}
 
