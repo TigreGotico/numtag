@@ -908,13 +908,15 @@ def category_mwl(row, got):
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
+ALLA_GRAM = "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf)"
 ALLA_AST = "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80)"
 SRC.update({
  "ast_cientu": ALLA_AST + ", 2.7.1.3: \"cientu un, cientu venti\"; 2.7.1.1 lists \"cien ~ cientu\"; ovos-number-parser writes \"ciento\" before a rest.",
  "ast_joiner": ALLA_AST + ", 2.7.1.3: \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\" write no \"y\" after a hundred or after mil, and 2.7.1.2 puts \"y\" only between a ten and a unit; ovos-number-parser writes \"mil y un\" and \"trescientos y cuarenta\".",
- "ast_feminine": ALLA_AST + ", 2.7.1.1: \"un ~ unu (una)\" and \"doscientos -es\" give the feminine of one and of the hundreds only (\"mil doscientes\", 2.7.1.3); ventiuna is SILVER (lexicon numtag/lexicon/ast.json, the entry ventiuna); ovos-number-parser changes the last vowel of other words (\"cera\", \"das\", \"doscientas\").",
+ "ast_feminine": ALLA_AST + ", 2.7.1.1: \"un ~ unu (una)\" and \"doscientos -es\" give the feminine of one and of the hundreds only (\"mil doscientes\", 2.7.1.3); ovos-number-parser changes the last vowel of other words (\"cera\", \"das\", \"doscientas\").",
+ "ast_feminine_one": ALLA_GRAM + ", p. 129: \"Mentanto que la unidá un una estrema xéneru, cuando s'amiesta a una decena yá non, de manera que s'emplega siempre la mesma forma pa masculín y pa femenín. Exemplos: ventiún homes, ventiún muyeres, … trenta y un gües, trenta y un vaques\"; p. 129 \"241 pesetes doscientes cuarenta y un pesetes\"; ovos-number-parser writes \"una\" after a ten or a hundred (\"trenta y una\", \"ciento una\").",
  "ast_neuter": ALLA_AST + ", 2.7.1.1 lists no neuter numeral, so a call for the neuter reads the bare number; ovos-number-parser changes the last vowel of some words (\"tros\").",
- "ast_decimal": "numtag/lexicon/ast.json, words.decimal_marker: the decimal marker is \"coma\" and \"puntu\" is no decimal marker (SILVER: a lead from ovos-number-parser numbers_ast.py, which also writes \"punto\"); each decimal digit is read on its own.",
+ "ast_decimal": ALLA_GRAM + ", p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" ovos-number-parser writes \"punto\" (and the lexicon lead \"coma\"); each decimal digit is read on its own (SILVER).",
  "ast_short": "numtag/lexicon/ast.json, the setting scale: Asturian counts in the long scale only (en.wiktionary, Asturian \"billón\": \"trillion; 10^12\"), so a call for the short scale reads the long one.",
  "ast_range": "numtag/lexicon/ast.json, the ast writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trillón\"); past it spell raises ValueError.",
  "ast_no_ordinal": "numtag/lexicon/ast.json, the ast writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
@@ -936,7 +938,8 @@ def ast_tokens(onp, ours, gender):
     for t, m in zip(kept, ours):
         if t == m: continue
         if t == "ciento" and m == "cientu": r = "ast_cientu"
-        elif gender == "feminine" and (m in ("una", "ventiuna") or m.endswith("ientes")) or gender == "feminine" and ast_swapped(m, t): r = "ast_feminine"
+        elif gender == "feminine" and (m == "una" or m.endswith("ientes")) or gender == "feminine" and ast_swapped(m, t): r = "ast_feminine"
+        elif gender == "feminine" and m == "un" and t == "una" or gender == "feminine" and m == "ventiún" and t == "ventiuna": r = "ast_feminine_one"
         elif gender == "neutral" and ast_swapped(m, t): r = "ast_neuter"
         else: return None
         reasons.append(r)
@@ -952,7 +955,7 @@ def category_ast(row, got):
         if row["fn"] == "fraction": return "ast_no_fraction"
         return "ast_range"
     head_onp, _, tail_onp = out.partition(" punto ")
-    head_mine, _, tail_mine = mine.partition(" coma ")
+    head_mine, _, tail_mine = mine.partition(" con ")
     reasons = ["ast_decimal"] if " punto " in out else []
     found = ast_tokens(head_onp.split(), head_mine.split(), kw.get("gender"))
     if found is None:

@@ -1708,7 +1708,8 @@ class TestMirandese(unittest.TestCase):
 class TestAsturian(unittest.TestCase):
     """Academia de la Llingua Asturiana, Normes ortográfiques, 2.7.1: "un ~ unu (una)", "cien ~ cientu, doscientos -es",
     "ventiún, ventidós", "trenta y un, cuarenta y tres", "cientu un, cientu venti, mil doscientes, mil novecientos
-    noventa y ocho", "dos mil, cinco mil, venti mil". The plural millones and the feminine ventiuna are SILVER."""
+    noventa y ocho", "dos mil, cinco mil, venti mil"; Gramática de la llingua asturiana, 3.ª ed., p. 128 "un millón, dos millones,
+    un billón", p. 129 "ventiún homes, ventiún muyeres, trenta y un vaques", p. 241 "dos con siete, cuatro con cinco"."""
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "ast", **kw)[0].text
@@ -1744,12 +1745,19 @@ class TestAsturian(unittest.TestCase):
 
     def test_the_feminine(self):
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "21", "31", "200", "201", "1200", "2000", "21000")],
-                         ["una", "ventiuna", "trenta y una", "doscientes", "doscientes una", "mil doscientes", "dos mil",
-                          "ventiuna mil"])
+                         ["una", "ventiún", "trenta y un", "doscientes", "doscientes un", "mil doscientes", "dos mil",
+                          "ventiún mil"])
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "21", "31", "21000")],
                          ["un", "ventiún", "trenta y un", "ventiún mil"])
         self.assertEqual(self.say("2", gender="feminine"), "dos")
         self.assertEqual(self.say("0", gender="feminine"), "cero")
+
+    def test_a_ten_or_hundred_plus_one_has_one_form_in_both_genders(self):
+        # Gramática p. 129: "ventiún muyeres", "trenta y un vaques"; p. 128 "101 cientu un"
+        for value, text in (("21", "ventiún"), ("31", "trenta y un"), ("41", "cuarenta y un"), ("101", "cientu un")):
+            self.assertEqual([self.say(value, gender="feminine"), self.say(value)], [text, text])
+        # Gramática p. 129: "doscientes cuarenta y un pesetes"
+        self.assertEqual(self.say("241", gender="feminine"), "doscientes cuarenta y un")
 
     def test_the_long_scale(self):
         self.assertEqual([self.say(n) for n in ("1000000", "2000000", "1000000000", "1000000000000", "3000000000000")],
@@ -1764,7 +1772,16 @@ class TestAsturian(unittest.TestCase):
             self.say("1000000000000000000")
 
     def test_the_decimals_are_read_digit_by_digit(self):
-        self.assertEqual([self.say(n) for n in ("1.5", "-5", "3.14")], ["un coma cinco", "menos cinco", "tres coma un cuatro"])
+        self.assertEqual([self.say(n) for n in ("1.5", "-5", "3.14")], ["un con cinco", "menos cinco", "tres con un cuatro"])
+
+    def test_con_is_the_decimal_word(self):
+        # Gramática p. 241: "dos con siete, cuatro con cinco"
+        self.assertEqual(self.say("2.7"), "dos con siete")
+        self.assertEqual(self.say("4.5"), "cuatro con cinco")
+        self.assertEqual([(m.value, m.text) for m in tag_numbers("dos con siete", "ast")], [("2.7", "dos con siete")])
+        self.assertEqual([(m.value, m.text) for m in tag_numbers("cuatro con cinco", "ast")], [("4.5", "cuatro con cinco")])
+        self.assertEqual([m.value for m in tag_numbers("café con lleche", "ast")], [])
+        self.assertEqual([m.value for m in tag_numbers("dexaron a Pedro con María", "ast")], [])
 
     def test_every_spelling_to_a_thousand_reads_back(self):
         for gender in (None, "masculine", "feminine"):
