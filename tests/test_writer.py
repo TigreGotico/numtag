@@ -150,17 +150,6 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
-OC_SCALE_WORDS = {"mila", "mil", "milion", "milions", "miliard", "miliards", "bilion", "bilions"}
-
-
-def _oc_issue_582(text: str) -> bool:
-    """Issue 582: the reader splits "cent" that follows a scale word when an earlier scale word stands before it (the
-    entry "cent" is a hundred and a hundred multiplier at once, for "dos cent vint")."""
-    words = text.split()
-    return any(w == "cent" and words[i - 1] in OC_SCALE_WORDS and any(x in OC_SCALE_WORDS for x in words[:i - 1])
-               for i, w in enumerate(words))
-
-
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
@@ -626,20 +615,19 @@ class TestRoundTrip(unittest.TestCase):
             failures = []
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
-                if lang == "oc" and _oc_issue_582(words):
-                    continue
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 if found != [(words, str(number), Kind.CARDINAL)]:
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
 
-    @unittest.expectedFailure
-    def test_issue_582_the_oc_reader_splits_cent_after_a_scale_word(self):
-        for number in self.numbers("oc"):
-            words = spell(str(number), "oc")[0].text
-            if _oc_issue_582(words):
-                self.assertEqual([(m.text, m.value) for m in tag_numbers(words, "oc")], [(words, str(number))])
+    def test_issue_582_the_oc_reader_keeps_cent_after_a_scale_word(self):
+        for text, value in (("dos miliards dos milions cent", "2002000100"),
+                            ("dos milions dos mila cent", "2002100"),
+                            ("cinquanta un milions uèch cents quaranta uèch mila cent cinquanta sèt", "51848157")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "oc")], [(text, value)])
+
 
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
@@ -1624,14 +1612,11 @@ class TestOccitan(unittest.TestCase):
         for gender in (None, "feminine"):
             for value in values:
                 for text in self.say(str(value), gender=gender):
-                    if _oc_issue_582(text):
-                        continue
                     with self.subTest(gender=gender, value=value, text=text):
                         self.assertEqual([m.value for m in tag_numbers(text, "oc")], [str(value)])
 
-    @unittest.expectedFailure
-    def test_issue_582_cent_after_a_lower_scale_word_splits_the_mention(self):
-        """Issue 582: "dos miliards dos milions cent" is 2002000100, and the reader reads two mentions."""
+    def test_issue_582_cent_after_a_lower_scale_word_stays_in_the_mention(self):
+        """Issue 582: "dos miliards dos milions cent" is 2002000100."""
         text = self.say("2002000100")[0]
         self.assertEqual(text, "dos miliards dos milions cent")
         self.assertEqual([m.value for m in tag_numbers(text, "oc")], ["2002000100"])
