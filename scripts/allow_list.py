@@ -807,8 +807,8 @@ def category_an(row, got):
     words = out.split(), mine.split()
     joined = [t for i, t in enumerate(words[0]) if not (t == "y" and i and words[0][i - 1] not in AN_TENS_ALL)]
     reasons = ["an_joiner"] if len(joined) != len(words[0]) else []
-    head_onp, _, tail_onp = " ".join(joined).partition(" con ")
-    head_mine, _, tail_mine = mine.partition(" con ")
+    head_onp, _, tail_onp = " ".join(joined).partition(" coma ")
+    head_mine, _, tail_mine = mine.partition(" coma ")
     found = an_tokens(head_onp.split(), head_mine.split(), kw.get("gender"))
     if found is None:
         if kw.get("scale") == "short": return "an_short"
