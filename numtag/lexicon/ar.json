@@ -1256,6 +1256,77 @@
       "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"%%ordinal-ones-feminine: 1: الحادية ;\", used only in \"11: الحادية عشرة;\" and \"21: >%%ordinal-ones-feminine> والعشرون;\"."
     },
     {
+      "word": "ثان",
+      "role": "ordinal",
+      "value": "2",
+      "gender": "masculine",
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, Masc. column: \"ثان\" second (printed with tanwin), and Rem. b p. 261: \"ثان makes, of course, in the construct state and with the art.\" the forms with yā (\"الثاني\")"
+    },
+    {
+      "word": "حاد",
+      "role": "ordinal",
+      "value": "1",
+      "gender": "masculine",
+      "bound": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"حاد وعشرون one and twentieth, twenty-first\" (printed with tanwin); it stands only before a ten."
+    },
+    {
+      "word": "العشرون",
+      "role": "ten",
+      "value": "20",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"20: العشرون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "الثلاثون",
+      "role": "ten",
+      "value": "30",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"30: الثلاثون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "الأربعون",
+      "role": "ten",
+      "value": "40",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"40: الأربعون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "الخمسون",
+      "role": "ten",
+      "value": "50",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"50: الخمسون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "الستون",
+      "role": "ten",
+      "value": "60",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"60: الستون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "السبعون",
+      "role": "ten",
+      "value": "70",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"70: السبعون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "الثمانون",
+      "role": "ten",
+      "value": "80",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"80: الثمانون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
+      "word": "التسعون",
+      "role": "ten",
+      "value": "90",
+      "ordinal": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"90: التسعون;\". With the article the form is the ordinal; without it, the cardinal."
+    },
+    {
       "word": "إثنان",
       "role": "unit",
       "value": "2",
@@ -1910,6 +1981,190 @@
   "writer": {
     "source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml) and Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
     "rulesets": {
+      "ordinal-unit-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Masc. column, unvocalised (the page prints the vowel marks): \"الأول\", \"ثان\", \"ثالث\", \"رابع\", \"خامس\", \"سادس\", \"سابع\", \"ثامن\", \"تاسع\", \"عاشر\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "الأول;"},
+        {"value": "2", "text": "الثاني;"},
+        {"value": "3", "text": "الثالث;"},
+        {"value": "4", "text": "الرابع;"},
+        {"value": "5", "text": "الخامس;"},
+        {"value": "6", "text": "السادس;"},
+        {"value": "7", "text": "السابع;"},
+        {"value": "8", "text": "الثامن;"},
+        {"value": "9", "text": "التاسع;"},
+        {"value": "10", "text": "العاشر;"}
+      ]},
+      "ordinal-ones-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Masc. column, unvocalised (the page prints the vowel marks): \"الأول\", \"ثان\", \"ثالث\", \"رابع\", \"خامس\", \"سادس\", \"سابع\", \"ثامن\", \"تاسع\", \"عاشر\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The unit before a ten stands in its ordinal form, with 1 as \"حاد\" (§330 p. 261: \"حاد وعشرون\"; fem. \"حادية وعشرون\"), \"الحادي\" with the article. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "الحادي;"},
+        {"value": "2", "text": "الثاني;"},
+        {"value": "3", "text": "الثالث;"},
+        {"value": "4", "text": "الرابع;"},
+        {"value": "5", "text": "الخامس;"},
+        {"value": "6", "text": "السادس;"},
+        {"value": "7", "text": "السابع;"},
+        {"value": "8", "text": "الثامن;"},
+        {"value": "9", "text": "التاسع;"}
+      ]},
+      "ordinal-teen-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §329 p. 261, the Masc. column: \"حادي عشر\", \"ثاني عشر\", \"ثالث عشر\", \"رابع عشر\" etc.. Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "11", "text": "الحادي عشر;"},
+        {"value": "12", "text": "الثاني عشر;"},
+        {"value": "13", "text": "الثالث عشر;"},
+        {"value": "14", "text": "الرابع عشر;"},
+        {"value": "15", "text": "الخامس عشر;"},
+        {"value": "16", "text": "السادس عشر;"},
+        {"value": "17", "text": "السابع عشر;"},
+        {"value": "18", "text": "الثامن عشر;"},
+        {"value": "19", "text": "التاسع عشر;"}
+      ]},
+      "ordinal-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by \"و\" (\"حاد وعشرون\" one and twentieth). Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list. SILVER: the tens 20 to 90 have the form of the cardinals (§330: \"identical in form with the cardinals\"); the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the article they are the cardinals. SILVER: Wright prints the feminine of the compound only for 21 (\"حادية وعشرون\"); the feminine unit of 22 to 29 and of the later tens follows from the rule that the ordinals of the units precede the ten and agree with the noun (§330), and from CLDR \"21: >%%ordinal-ones-feminine> والعشرون;\". The writer stops at 99: Cairo Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal", "rules": [
+        {"value": "1", "text": "=%ordinal-unit-m=;"},
+        {"value": "11", "text": "=%ordinal-teen-m=;"},
+        {"value": "20", "text": "[→%ordinal-ones-m→ وال|ال]عشرون;"},
+        {"value": "30", "text": "[→%ordinal-ones-m→ وال|ال]ثلاثون;"},
+        {"value": "40", "text": "[→%ordinal-ones-m→ وال|ال]أربعون;"},
+        {"value": "50", "text": "[→%ordinal-ones-m→ وال|ال]خمسون;"},
+        {"value": "60", "text": "[→%ordinal-ones-m→ وال|ال]ستون;"},
+        {"value": "70", "text": "[→%ordinal-ones-m→ وال|ال]سبعون;"},
+        {"value": "80", "text": "[→%ordinal-ones-m→ وال|ال]ثمانون;"},
+        {"value": "90", "text": "[→%ordinal-ones-m→ وال|ال]تسعون;"}
+      ]},
+      "ordinal-unit-m-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Masc. column, unvocalised (the page prints the vowel marks): \"الأول\", \"ثان\", \"ثالث\", \"رابع\", \"خامس\", \"سادس\", \"سابع\", \"ثامن\", \"تاسع\", \"عاشر\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". This rule set writes the form without the article. SILVER: the bare 1 (أول, أولى): Wright prints only the defined form and notes the tanwin of the noun. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "أول;"},
+        {"value": "2", "text": "ثان;"},
+        {"value": "3", "text": "ثالث;"},
+        {"value": "4", "text": "رابع;"},
+        {"value": "5", "text": "خامس;"},
+        {"value": "6", "text": "سادس;"},
+        {"value": "7", "text": "سابع;"},
+        {"value": "8", "text": "ثامن;"},
+        {"value": "9", "text": "تاسع;"},
+        {"value": "10", "text": "عاشر;"}
+      ]},
+      "ordinal-ones-m-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Masc. column, unvocalised (the page prints the vowel marks): \"الأول\", \"ثان\", \"ثالث\", \"رابع\", \"خامس\", \"سادس\", \"سابع\", \"ثامن\", \"تاسع\", \"عاشر\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The unit before a ten stands in its ordinal form, with 1 as \"حاد\" (§330 p. 261: \"حاد وعشرون\"; fem. \"حادية وعشرون\"), \"الحادي\" with the article. This rule set writes the form without the article. SILVER: the bare 1 (أول, أولى): Wright prints only the defined form and notes the tanwin of the noun. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "حاد;"},
+        {"value": "2", "text": "ثان;"},
+        {"value": "3", "text": "ثالث;"},
+        {"value": "4", "text": "رابع;"},
+        {"value": "5", "text": "خامس;"},
+        {"value": "6", "text": "سادس;"},
+        {"value": "7", "text": "سابع;"},
+        {"value": "8", "text": "ثامن;"},
+        {"value": "9", "text": "تاسع;"}
+      ]},
+      "ordinal-teen-m-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §329 p. 261, the Masc. column: \"حادي عشر\", \"ثاني عشر\", \"ثالث عشر\", \"رابع عشر\" etc.. Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "11", "text": "حادي عشر;"},
+        {"value": "12", "text": "ثاني عشر;"},
+        {"value": "13", "text": "ثالث عشر;"},
+        {"value": "14", "text": "رابع عشر;"},
+        {"value": "15", "text": "خامس عشر;"},
+        {"value": "16", "text": "سادس عشر;"},
+        {"value": "17", "text": "سابع عشر;"},
+        {"value": "18", "text": "ثامن عشر;"},
+        {"value": "19", "text": "تاسع عشر;"}
+      ]},
+      "ordinal-m-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by \"و\" (\"حاد وعشرون\" one and twentieth). Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list. SILVER: the tens 20 to 90 have the form of the cardinals (§330: \"identical in form with the cardinals\"); the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the article they are the cardinals. SILVER: Wright prints the feminine of the compound only for 21 (\"حادية وعشرون\"); the feminine unit of 22 to 29 and of the later tens follows from the rule that the ordinals of the units precede the ten and agree with the noun (§330), and from CLDR \"21: >%%ordinal-ones-feminine> والعشرون;\". The writer stops at 99: Cairo Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal", "rules": [
+        {"value": "1", "text": "=%ordinal-unit-m-bare=;"},
+        {"value": "11", "text": "=%ordinal-teen-m-bare=;"},
+        {"value": "20", "text": "[→%ordinal-ones-m-bare→ و|ال]عشرون;"},
+        {"value": "30", "text": "[→%ordinal-ones-m-bare→ و|ال]ثلاثون;"},
+        {"value": "40", "text": "[→%ordinal-ones-m-bare→ و|ال]أربعون;"},
+        {"value": "50", "text": "[→%ordinal-ones-m-bare→ و|ال]خمسون;"},
+        {"value": "60", "text": "[→%ordinal-ones-m-bare→ و|ال]ستون;"},
+        {"value": "70", "text": "[→%ordinal-ones-m-bare→ و|ال]سبعون;"},
+        {"value": "80", "text": "[→%ordinal-ones-m-bare→ و|ال]ثمانون;"},
+        {"value": "90", "text": "[→%ordinal-ones-m-bare→ و|ال]تسعون;"}
+      ]},
+      "ordinal-unit-f": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Fem. column, unvocalised (the page prints the vowel marks): \"الأولى\", \"ثانية\", \"ثالثة\", \"رابعة\", \"خامسة\", \"سادسة\", \"سابعة\", \"ثامنة\", \"تاسعة\", \"عاشرة\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "الأولى;"},
+        {"value": "2", "text": "الثانية;"},
+        {"value": "3", "text": "الثالثة;"},
+        {"value": "4", "text": "الرابعة;"},
+        {"value": "5", "text": "الخامسة;"},
+        {"value": "6", "text": "السادسة;"},
+        {"value": "7", "text": "السابعة;"},
+        {"value": "8", "text": "الثامنة;"},
+        {"value": "9", "text": "التاسعة;"},
+        {"value": "10", "text": "العاشرة;"}
+      ]},
+      "ordinal-ones-f": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Fem. column, unvocalised (the page prints the vowel marks): \"الأولى\", \"ثانية\", \"ثالثة\", \"رابعة\", \"خامسة\", \"سادسة\", \"سابعة\", \"ثامنة\", \"تاسعة\", \"عاشرة\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The unit before a ten stands in its ordinal form, with 1 as \"حاد\" (§330 p. 261: \"حاد وعشرون\"; fem. \"حادية وعشرون\"), \"الحادي\" with the article. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "الحادية;"},
+        {"value": "2", "text": "الثانية;"},
+        {"value": "3", "text": "الثالثة;"},
+        {"value": "4", "text": "الرابعة;"},
+        {"value": "5", "text": "الخامسة;"},
+        {"value": "6", "text": "السادسة;"},
+        {"value": "7", "text": "السابعة;"},
+        {"value": "8", "text": "الثامنة;"},
+        {"value": "9", "text": "التاسعة;"}
+      ]},
+      "ordinal-teen-f": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §329 p. 261, the Fem. column: \"حادية عشرة\", \"ثانية عشرة\", \"ثالثة عشرة\", \"رابعة عشرة\" etc.. Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "11", "text": "الحادية عشرة;"},
+        {"value": "12", "text": "الثانية عشرة;"},
+        {"value": "13", "text": "الثالثة عشرة;"},
+        {"value": "14", "text": "الرابعة عشرة;"},
+        {"value": "15", "text": "الخامسة عشرة;"},
+        {"value": "16", "text": "السادسة عشرة;"},
+        {"value": "17", "text": "السابعة عشرة;"},
+        {"value": "18", "text": "الثامنة عشرة;"},
+        {"value": "19", "text": "التاسعة عشرة;"}
+      ]},
+      "ordinal-f": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by \"و\" (\"حاد وعشرون\" one and twentieth). Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list. SILVER: the tens 20 to 90 have the form of the cardinals (§330: \"identical in form with the cardinals\"); the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the article they are the cardinals. SILVER: Wright prints the feminine of the compound only for 21 (\"حادية وعشرون\"); the feminine unit of 22 to 29 and of the later tens follows from the rule that the ordinals of the units precede the ten and agree with the noun (§330), and from CLDR \"21: >%%ordinal-ones-feminine> والعشرون;\". The writer stops at 99: Cairo Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal", "rules": [
+        {"value": "1", "text": "=%ordinal-unit-f=;"},
+        {"value": "11", "text": "=%ordinal-teen-f=;"},
+        {"value": "20", "text": "[→%ordinal-ones-f→ وال|ال]عشرون;"},
+        {"value": "30", "text": "[→%ordinal-ones-f→ وال|ال]ثلاثون;"},
+        {"value": "40", "text": "[→%ordinal-ones-f→ وال|ال]أربعون;"},
+        {"value": "50", "text": "[→%ordinal-ones-f→ وال|ال]خمسون;"},
+        {"value": "60", "text": "[→%ordinal-ones-f→ وال|ال]ستون;"},
+        {"value": "70", "text": "[→%ordinal-ones-f→ وال|ال]سبعون;"},
+        {"value": "80", "text": "[→%ordinal-ones-f→ وال|ال]ثمانون;"},
+        {"value": "90", "text": "[→%ordinal-ones-f→ وال|ال]تسعون;"}
+      ]},
+      "ordinal-unit-f-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Fem. column, unvocalised (the page prints the vowel marks): \"الأولى\", \"ثانية\", \"ثالثة\", \"رابعة\", \"خامسة\", \"سادسة\", \"سابعة\", \"ثامنة\", \"تاسعة\", \"عاشرة\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". This rule set writes the form without the article. SILVER: the bare 1 (أول, أولى): Wright prints only the defined form and notes the tanwin of the noun. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "أولى;"},
+        {"value": "2", "text": "ثانية;"},
+        {"value": "3", "text": "ثالثة;"},
+        {"value": "4", "text": "رابعة;"},
+        {"value": "5", "text": "خامسة;"},
+        {"value": "6", "text": "سادسة;"},
+        {"value": "7", "text": "سابعة;"},
+        {"value": "8", "text": "ثامنة;"},
+        {"value": "9", "text": "تاسعة;"},
+        {"value": "10", "text": "عاشرة;"}
+      ]},
+      "ordinal-ones-f-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §328 p. 260, the Fem. column, unvocalised (the page prints the vowel marks): \"الأولى\", \"ثانية\", \"ثالثة\", \"رابعة\", \"خامسة\", \"سادسة\", \"سابعة\", \"ثامنة\", \"تاسعة\", \"عاشرة\". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\". The unit before a ten stands in its ordinal form, with 1 as \"حاد\" (§330 p. 261: \"حاد وعشرون\"; fem. \"حادية وعشرون\"), \"الحادي\" with the article. This rule set writes the form without the article. SILVER: the bare 1 (أول, أولى): Wright prints only the defined form and notes the tanwin of the noun. The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "1", "text": "حادية;"},
+        {"value": "2", "text": "ثانية;"},
+        {"value": "3", "text": "ثالثة;"},
+        {"value": "4", "text": "رابعة;"},
+        {"value": "5", "text": "خامسة;"},
+        {"value": "6", "text": "سادسة;"},
+        {"value": "7", "text": "سابعة;"},
+        {"value": "8", "text": "ثامنة;"},
+        {"value": "9", "text": "تاسعة;"}
+      ]},
+      "ordinal-teen-f-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §329 p. 261, the Fem. column: \"حادية عشرة\", \"ثانية عشرة\", \"ثالثة عشرة\", \"رابعة عشرة\" etc.. Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list", "rules": [
+        {"value": "11", "text": "حادية عشرة;"},
+        {"value": "12", "text": "ثانية عشرة;"},
+        {"value": "13", "text": "ثالثة عشرة;"},
+        {"value": "14", "text": "رابعة عشرة;"},
+        {"value": "15", "text": "خامسة عشرة;"},
+        {"value": "16", "text": "سادسة عشرة;"},
+        {"value": "17", "text": "سابعة عشرة;"},
+        {"value": "18", "text": "ثامنة عشرة;"},
+        {"value": "19", "text": "تاسعة عشرة;"}
+      ]},
+      "ordinal-f-bare": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by \"و\" (\"حاد وعشرون\" one and twentieth). Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\"). The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine (\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. The spelling without it is Wright's printed list. SILVER: the tens 20 to 90 have the form of the cardinals (§330: \"identical in form with the cardinals\"); the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the article they are the cardinals. SILVER: Wright prints the feminine of the compound only for 21 (\"حادية وعشرون\"); the feminine unit of 22 to 29 and of the later tens follows from the rule that the ordinals of the units precede the ten and agree with the noun (§330), and from CLDR \"21: >%%ordinal-ones-feminine> والعشرون;\". The writer stops at 99: Cairo Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal", "rules": [
+        {"value": "1", "text": "=%ordinal-unit-f-bare=;"},
+        {"value": "11", "text": "=%ordinal-teen-f-bare=;"},
+        {"value": "20", "text": "[→%ordinal-ones-f-bare→ و|ال]عشرون;"},
+        {"value": "30", "text": "[→%ordinal-ones-f-bare→ و|ال]ثلاثون;"},
+        {"value": "40", "text": "[→%ordinal-ones-f-bare→ و|ال]أربعون;"},
+        {"value": "50", "text": "[→%ordinal-ones-f-bare→ و|ال]خمسون;"},
+        {"value": "60", "text": "[→%ordinal-ones-f-bare→ و|ال]ستون;"},
+        {"value": "70", "text": "[→%ordinal-ones-f-bare→ و|ال]سبعون;"},
+        {"value": "80", "text": "[→%ordinal-ones-f-bare→ و|ال]ثمانون;"},
+        {"value": "90", "text": "[→%ordinal-ones-f-bare→ و|ال]تسعون;"}
+      ]},
       "unit-m": {"source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §319 p. 254: \"The cardinal numbers from 3 to 10 take the fem. form, when the objects numbered are of the masc. gender; and conversely, the masc. form, when the objects numbered are fem.\". Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §318 p. 253, the Fem. column: \"ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة\" for 3 to 10, which a masculine noun takes, and \"واحد\", \"اثنان\" for 1 and 2, which agree. SILVER: the numeral with no noun reads as for a masculine noun, with the -a forms (ثلاثة); no saved source states the bare form", "rules": [
         {"value": "1", "text": "واحد;"},
         {"value": "2", "text": "اثنان;"},
@@ -2759,7 +3014,8 @@
         {"value": "11000000000", "text": "←%count-maia-joined-o← مليار[ و→→];", "radix": 1000000000}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}]}, "case": {"nominative": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}]}, "genitive": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}, "accusative": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}}, "maximum": "999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}]}, "case": {"nominative": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling"}]}, "genitive": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}, "accusative": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling"}]}}, "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-bare", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-bare", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-bare", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "99"}},
+    "fraction": null,
     "decimal": {"word": "فاصل", "places": 3, "read": "digits", "source": "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml), %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; the lexicon lists the word \"فاصلة\" with en.wiktionary \"فاصلة\": \"comma\", \"decimal point\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals"}
   }
 }

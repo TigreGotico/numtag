@@ -12,7 +12,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 35 have a writer." src="../img/coverage.svg">
+  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 37 have a writer." src="../img/coverage.svg">
 </picture>
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
@@ -42,7 +42,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
 | `an` | yes | yes | yes | yes | 153 | 153 | 100.0% | [ibero.md](ibero.md) |
 | `ar` | yes | yes | yes | yes | 157 | 156 | 99.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `ast` | yes | yes | yes | no | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
+| `ast` | yes | yes | yes | yes | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
 | `az` | yes | yes | yes | no | 176 | 176 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `bg` | yes | yes | yes | no | 163 | 163 | 100.0% | [slavic.md](slavic.md) |
 | `ca` | yes | yes | yes | yes | 228 | 226 | 99.1% | [ibero.md](ibero.md) |
@@ -68,7 +68,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `lt` | yes | yes | yes | no | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
 | `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
 | `mt` | yes | yes | yes | no | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `mwl` | yes | yes | yes | no | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
+| `mwl` | yes | yes | yes | yes | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
 | `nb` | yes | yes | yes | yes | 178 | 178 | 100.0% | [germanic.md](germanic.md) |
 | `ne` | yes | yes | yes | yes | 159 | 158 | 99.4% | [ne.md](ne.md) |
 | `nn` | yes | yes | yes | yes | 157 | 157 | 100.0% | [germanic.md](germanic.md) |
