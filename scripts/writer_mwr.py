@@ -156,7 +156,8 @@ block = {
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-lalas", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-hindi", "reason": "variant_spelling"}]},
+                                  {"ruleset": "cardinal-hindi", "reason": "variant_spelling"}],
+                    "maximum": "9" * 14},  # a scale word repeated past 10^14 is no reading
         "ordinal": {
             "variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-v", "reason": "variant_spelling"},
                          {"ruleset": "ordinal-vo", "reason": "variant_spelling"},

@@ -2012,10 +2012,12 @@ class TestPortugueseScales(unittest.TestCase):
         self.assertEqual(spell("1000000000", "pt-PT")[0].text, "mil milhões")
         self.assertEqual(spell("1000000000", "pt-PT", scale="short")[0].text, "um bilião")
 
-    def test_a_cardinal_past_the_scale_words_reads_the_exponent(self):
+    def test_a_cardinal_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         # the -illions run with no gap to rank 20, "vigintilhão", 10^63 in the short scale
         self.assertEqual(spell("1" + "0" * 68, "pt-BR")[0].text, "cem mil vigintilhões")
-        self.assertEqual(spell("1" + "0" * 100, "pt-BR")[0].text, "um vezes dez elevado a cem")
+        with self.assertRaisesRegex(ValueError, "pt-BR: no words name a number above"):
+            spell("1" + "0" * 100, "pt-BR")
+        self.assertEqual(spell("1" + "0" * 100, "pt-BR", scientific=True)[0].text, "um vezes dez elevado a cem")
         self.assertEqual(spell("1" + "0" * 100, "pt-PT")[0].text, "dez mil sedeciliões")
 
     def test_an_ordinal_past_the_scale_words_raises(self):
@@ -2257,9 +2259,11 @@ class TestSpell(unittest.TestCase):
         self.assertEqual(spell("-3", "id", form=SpokenForm.DIGITS)[0].text, "minus tiga")
         self.assertEqual(spell("30.5", "id", form=SpokenForm.DIGITS)[0].text, "tiga nol koma lima")
 
-    def test_a_large_number_reads_without_a_limit_and_a_repeated_scale_word_reads_scientifically(self):
+    def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
-        self.assertEqual(spell("1" + "0" * 30, "id")[0].text, "satu kali sepuluh pangkat tiga puluh")
+        with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
+            spell("1" + "0" * 30, "id")
+        self.assertEqual(spell("1" + "0" * 30, "id", scientific=True)[0].text, "satu kali sepuluh pangkat tiga puluh")
 
     def test_decimals_round_half_away_from_zero_at_places(self):
         self.assertEqual([spell("2.675", "id", places=p)[0].text for p in (0, 1, 2, 3)],
@@ -2533,9 +2537,11 @@ class TestRussian(unittest.TestCase):
                           "двадцать пять нониллионов", "сто дециллионов", "два ундециллиона", "пять дуодециллионов"])
         self.assertEqual(self.say("5" + "0" * 21, case="instrumental", gender="masculine"), "пятью секстиллионами")
 
-    def test_a_number_below_10_42_reads_as_words(self):
+    def test_a_number_below_10_42_reads_as_words_and_above_it_raises(self):
         self.assertEqual(self.say("1" + "0" * 38 + "5"), "дуодециллион пять")
-        self.assertEqual(self.say("1" + "0" * 42), "один умножить на десять в степени сорок два")
+        with self.assertRaisesRegex(ValueError, "ru: no words name a number above"):
+            self.say("1" + "0" * 42)
+        self.assertEqual(spell("1" + "0" * 42, "ru", scientific=True)[0].text, "один умножить на десять в степени сорок два")
 
 
 if __name__ == "__main__":
