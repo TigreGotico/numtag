@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     },
     "extends": {
       "type": "string"
@@ -208,7 +208,7 @@
             "properties": {
               "variants": {"$ref": "#/$defs/variants"},
               "gender": {"type": "object", "propertyNames": {"enum": ["masculine", "feminine", "neuter", "plural"]}, "additionalProperties": {"$ref": "#/$defs/variants"}},
-              "case": {"type": "object", "additionalProperties": {"anyOf": [{"$ref": "#/$defs/variants"}, {"type": "object", "propertyNames": {"enum": ["feminine", "masculine", "neuter", "plural"]}, "additionalProperties": {"$ref": "#/$defs/variants"}}]}},
+              "case": {"type": "object", "additionalProperties": {"anyOf": [{"$ref": "#/$defs/variants"}, {"type": "object", "propertyNames": {"enum": ["feminine", "masculine", "neuter", "plural", "variants"]}, "additionalProperties": {"$ref": "#/$defs/variants"}}]}},
               "minimum": {"type": "string", "pattern": "^[0-9]+$"},
               "maximum": {"type": "string", "pattern": "^[0-9]+$"},
               "scale": {"type": "object", "propertyNames": {"enum": ["short", "long"]}, "additionalProperties": {"type": "object", "required": ["variants"]}}
@@ -315,7 +315,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -332,7 +332,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"properties": {"by_case": {"additionalProperties": {"propertyNames": {"enum": ["numerator", "one", "other", "whole"]}, "properties": {"whole": {"propertyNames": {"enum": ["one", "other"]}}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"plural": {"items": {"not": {"required": ["equals"]}}}, "decimal": {"properties": {"by_case": {"additionalProperties": {"properties": {"whole": {"properties": {"zero": {"not": {"const": ""}}}}}}}}}}}]}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"plural": {"items": {"not": {"required": ["equals"]}}}, "decimal": {"properties": {"by_case": {"additionalProperties": {"properties": {"whole": {"properties": {"zero": {"not": {"const": ""}}}}}}}}}}}]}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"case": {"additionalProperties": {"not": {"type": "object", "required": ["variants"]}}}}}}}}]}}}}
   ],
   "if": {
     "required": [
