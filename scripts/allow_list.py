@@ -731,8 +731,8 @@ SRC.update({
  "ar_decimal": AR_CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; ovos-number-parser writes \"فاصلة\".",
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
  "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999, below ترليون, which the lexicon reads as 10^12 in the short scale and 10^18 in the long scale; outside it spell raises ValueError.",
- "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
- "ar_no_fraction": "numtag/lexicon/ar.json, the ar writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+ "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the ordinal form covers 1 to 99, so spell raises ValueError for an ordinal outside it.",
+ "ar_no_fraction": "numtag/lexicon/ar.json, the ar writer: the writer block sets fraction to null, since the ordinal form would otherwise read a fraction as a cardinal and an ordinal (\"تسعة الثاني عشر\"); spell raises ValueError for every fraction, also over 0.",
 })
 def category_ar(row, got):
     kw = row.get("kw", {})
@@ -741,7 +741,7 @@ def category_ar(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else "ar_no_fraction" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal": return "ar_no_ordinal"
         if row["fn"] == "fraction": return "ar_no_fraction"
