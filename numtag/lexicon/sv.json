@@ -882,7 +882,7 @@
   "writer": {
     "source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1). Swedish counts in the long scale of this lexicon: \"miljard\" for 10^9, \"biljon\" for 10^12.",
     "rulesets": {
-      "numbering": {"source": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"tvåtusenfemhundratrettiofem kronor (2 535 kr)\", \"en miljon, omkring tusen deltagare\"; §12.5: \"2 mdkr = två miljarder kronor\": one word below a million, a bare \"tusen\", and a scale word as a word of its own. en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". Supported by en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf). CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-numbering: \"1: ett;\", \"20: tjugo[­→→];\", \"100: ←%spellout-numbering←­hundra[­→→];\", \"1000: ←%%spellout-numbering-t←­tusen[ →→];\" (%%spellout-numbering-t \"1: et;\"), \"1000000: en miljon[ →→];\", \"2000000: ←%spellout-cardinal-reale← miljoner[ →→];\", with the scale words of this lexicon; the writer joins the words below a million, as Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)", "rules": [
+      "numbering": {"source": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"tvåtusenfemhundratrettiofem kronor (2 535 kr)\", \"en miljon, omkring tusen deltagare\"; §12.5: \"2 mdkr = två miljarder kronor\": one word below a million, a bare \"tusen\", and a scale word as a word of its own. en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". SILVER: en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf). CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-numbering: \"1: ett;\", \"20: tjugo[­→→];\", \"100: ←%spellout-numbering←­hundra[­→→];\", \"1000: ←%%spellout-numbering-t←­tusen[ →→];\" (%%spellout-numbering-t \"1: et;\"), \"1000000: en miljon[ →→];\", \"2000000: ←%spellout-cardinal-reale← miljoner[ →→];\", with the scale words of this lexicon; the writer joins the words below a million, as Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)", "rules": [
         {"value": "-x", "text": "minus →→;"},
         {"value": "0", "text": "noll;"},
         {"value": "1", "text": "ett;"},
@@ -912,7 +912,7 @@
         {"value": "70", "text": "sjuttio[→→];"},
         {"value": "80", "text": "åttio[→→];"},
         {"value": "90", "text": "nittio[→→];"},
-        {"value": "100", "text": "hundra;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". Supported by en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)"},
+        {"value": "100", "text": "hundra;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". SILVER: en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)"},
         {"value": "101", "text": "etthundra→%numbering-in→;"},
         {"value": "200", "text": "←%numbering-in←hundra[→%numbering-in→];"},
         {"value": "1000", "text": "tusen;", "source": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"tvåtusenfemhundratrettiofem kronor (2 535 kr)\", \"en miljon, omkring tusen deltagare\"; §12.5: \"2 mdkr = två miljarder kronor\": one word below a million, a bare \"tusen\", and a scale word as a word of its own"},
@@ -993,7 +993,7 @@
         {"value": "70", "text": "sjuttio[→→];"},
         {"value": "80", "text": "åttio[→→];"},
         {"value": "90", "text": "nittio[→→];"},
-        {"value": "100", "text": "hundra;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". Supported by en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)"},
+        {"value": "100", "text": "hundra;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"The ett preceding hundra (100) and tusen (1000) is optional, but in compounds it is usually required\", \"147 etthundrafyrtisju\". SILVER: en.wikipedia only; sv.wikipedia «Räkneord» does not cover it; the bare \"hundra\" follows the bare \"tusen\" of Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf)"},
         {"value": "101", "text": "etthundra→%cardinal-c-in→;"},
         {"value": "200", "text": "←%cardinal-c-in←hundra[→%cardinal-c-in→];"},
         {"value": "1000", "text": "tusen;", "source": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"tvåtusenfemhundratrettiofem kronor (2 535 kr)\", \"en miljon, omkring tusen deltagare\"; §12.5: \"2 mdkr = två miljarder kronor\": one word below a million, a bare \"tusen\", and a scale word as a word of its own"},
@@ -1075,7 +1075,7 @@
         {"value": "100", "text": "etthundra[→%t→];"},
         {"value": "200", "text": "←%numbering-in←hundra[→%t→];"}
       ]},
-      "ordinal": {"source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-neuter: \"1: första;\", \"2: andra;\", \"20: tjugo→%%ord-fem-nde→;\", \"100: ←%spellout-numbering←­hundra→%%ord-fem-de→;\" (%%ord-fem-de \"0: de;\", \"1: ' =%spellout-ordinal-feminine=;\"), \"1000000: en miljon→%%ord-fem-te→;\", \"2000000: ←%spellout-cardinal-reale← miljon→%%ord-fem-teer→;\". en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". Supported by en.wikipedia only; an ordinal below a million is one word, as the cardinal", "rules": [
+      "ordinal": {"source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-neuter: \"1: första;\", \"2: andra;\", \"20: tjugo→%%ord-fem-nde→;\", \"100: ←%spellout-numbering←­hundra→%%ord-fem-de→;\" (%%ord-fem-de \"0: de;\", \"1: ' =%spellout-ordinal-feminine=;\"), \"1000000: en miljon→%%ord-fem-te→;\", \"2000000: ←%spellout-cardinal-reale← miljon→%%ord-fem-teer→;\". en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". SILVER: en.wikipedia only; an ordinal below a million is one word, as the cardinal", "rules": [
         {"value": "-x", "text": "minus →→;"},
         {"value": "0", "text": "nollte;"},
         {"value": "1", "text": "första;"},
@@ -1099,7 +1099,7 @@
         {"value": "70", "text": "sjuttio→%ordinal-nde→;"},
         {"value": "80", "text": "åttio→%ordinal-nde→;"},
         {"value": "90", "text": "nittio→%ordinal-nde→;"},
-        {"value": "100", "text": "hundrade;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". Supported by en.wikipedia only; an ordinal below a million is one word, as the cardinal"},
+        {"value": "100", "text": "hundrade;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". SILVER: en.wikipedia only; an ordinal below a million is one word, as the cardinal"},
         {"value": "101", "text": "etthundra→%ordinal-in→;"},
         {"value": "200", "text": "←%numbering-in←hundra→%ordinal-de→;"},
         {"value": "1000", "text": "tusende;"},
@@ -1186,7 +1186,7 @@
         {"value": "70", "text": "sjuttio→%ordinal-m-nde→;"},
         {"value": "80", "text": "åttio→%ordinal-m-nde→;"},
         {"value": "90", "text": "nittio→%ordinal-m-nde→;"},
-        {"value": "100", "text": "hundrade;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". Supported by en.wikipedia only; an ordinal below a million is one word, as the cardinal"},
+        {"value": "100", "text": "hundrade;", "source": "en.wikipedia «Swedish grammar», rev. 1385083823: \"hundrade ( 100:e ), tusende ( 1000:e )\", \"miljonte (\"millionth\")\". SILVER: en.wikipedia only; an ordinal below a million is one word, as the cardinal"},
         {"value": "101", "text": "etthundra→%ordinal-m-in→;"},
         {"value": "200", "text": "←%numbering-in←hundra→%ordinal-m-de→;"},
         {"value": "1000", "text": "tusende;"},
@@ -1249,7 +1249,7 @@
         {"value": "0", "text": "te;"},
         {"value": "1", "text": "er =%ordinal-m=;"}
       ]},
-      "denominator": {"source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". Supported by en.wikipedia only; SILVER: \"tre halva\" is not shown", "rules": [
+      "denominator": {"source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". SILVER: en.wikipedia only; \"tre halva\" is not shown", "rules": [
         {"value": "1", "text": "=%ordinal-in=del;"},
         {"value": "2", "text": "=%ordinal-in=del;"},
         {"value": "3", "text": "tredjedel;"},
@@ -1296,6 +1296,6 @@
     "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "numbering", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal", "reason": "variant_spelling"}]}, "minimum": "0", "maximum": "999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-numbering x.x: \"←← komma →→\"."},
     "scientific": {"times": "gånger tio upphöjt till", "source": "Not checked against a grammar."},
-    "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halva", "del": "delar"}, "named": {"2": "halv", "100": "hundradel", "1000": "tusendel", "1000000": "miljontedel"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-c", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". Supported by en.wikipedia only; SILVER: \"tre halva\" is not shown."}
+    "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halva", "del": "delar"}, "named": {"2": "halv", "100": "hundradel", "1000": "tusendel", "1000000": "miljontedel"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-c", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". SILVER: en.wikipedia only; \"tre halva\" is not shown."}
   }
 }
