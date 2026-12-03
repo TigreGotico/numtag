@@ -216,8 +216,15 @@ class Grammar:
         """This grammar with the signed digit string at ``start`` read
         without its sign. It shares the per-token tables, which a scan of
         every token builds, and starts with empty memos."""
+        return self._with_empty_memos(self.tokens, start)
+
+    def prefix(self, end: int) -> "Grammar":
+        """This grammar over the first ``end`` tokens only, as a grammar built on them."""
+        return self._with_empty_memos(self.tokens[:end], self.unsigned)
+
+    def _with_empty_memos(self, tokens: list[Token], unsigned: int | None) -> "Grammar":
         grammar = copy.copy(self)
-        grammar.unsigned = start
+        grammar.tokens, grammar.unsigned = tokens, unsigned
         grammar._groups, grammar._cardinals, grammar._vague, grammar._parses = {}, {}, {}, {}
         return grammar
 
@@ -1763,7 +1770,7 @@ class Grammar:
             # e um milhão" is 100 and 1000000, not 101 and a bare "milhão"
             if inner and k != default and not any(p.end > default for p in right):
                 continue
-            left = [p for p in Grammar(self.lex, self.tokens[:k], self.unsigned)._numbers(i) if p.end == k]
+            left = [p for p in self.prefix(k)._numbers(i) if p.end == k]
             if not (left and right):
                 continue
             longest = max(right, key=lambda p: p.end)
