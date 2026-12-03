@@ -95,7 +95,7 @@
           {"value": "2", "text": "ke=%spellout-cardinal=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard"}], "minimum": "1"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999999999"}},
     "decimal": {"word": "perpuluhan", "places": 3, "source": "CLDR 48 RBNF (ICU 78) ms %spellout-cardinal: \"x.x: << perpuluhan >>;\"; Kamus Dewan Edisi Keempat, \"perpuluhan\": \"titik (tanda) ~ titik (noktah) antara angka penuh dan angka perpuluhan (spt 7.5, 8.6)\"."},
     "scientific": {"times": "kali sepuluh pangkat", "source": "ovos-number-parser 0.31.4a8 numbers_id.py, _pronounce_number: \"kali sepuluh pangkat\"."},
     "fraction": {"limit": 20, "named": {"2": "setengah"}, "denominator": "per{cardinal}", "single": "se{denominator}", "source": "ovos-number-parser 0.31.4a8 numbers_id.py, _nice_number: \"setengah\" is 1/2, \"per\" and the cardinal make the other denominators, \"se\" replaces the numerator one (\"seperempat\"). Denominators above 20 read as the cardinal numerator and the ordinal denominator."}

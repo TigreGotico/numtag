@@ -85,3 +85,96 @@ def test_every_writer_maximum_reads_back_as_one_mention():
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
     assert checked == 37
+
+
+def test_a_fraction_with_a_zero_denominator_is_a_value_error():
+    for value in ("1/0", "-1/0", "0/0"):
+        with pytest.raises(ValueError, match="^denominator is zero: "):
+            numtag.spell(value, "en")
+
+
+# languages that have a lexicon and no writer
+NO_WRITER = ["az", "fi", "tr"]
+
+
+@pytest.mark.parametrize("lang", NO_WRITER)
+def test_a_language_with_a_lexicon_and_no_writer_raises_no_writer_error(lang):
+    with pytest.raises(numtag.NoWriterError, match=f"^no writer for language '{lang}'$"):
+        numtag.spell("3", lang)
+
+
+def test_no_writer_error_is_an_unsupported_language_error():
+    assert issubclass(numtag.NoWriterError, UnsupportedLanguageError)
+    assert "NoWriterError" in numtag.__all__
+
+
+def test_a_language_with_no_lexicon_is_no_no_writer_error():
+    with pytest.raises(UnsupportedLanguageError, match="^no lexicon for language 'ko'$") as raised:
+        numtag.spell("3", "ko")
+    assert not isinstance(raised.value, numtag.NoWriterError)
+
+
+@pytest.mark.parametrize("gender", ["f", "m", "male", "Feminine", ""])
+def test_an_unknown_gender_raises_and_lists_the_accepted_values(gender):
+    with pytest.raises(ValueError, match=r"^en: no gender '.*'; use 'masculine', 'feminine', 'neuter', 'plural'$"):
+        numtag.spell("3", "en", gender=gender)
+
+
+def test_a_valid_gender_that_the_language_does_not_use_reads_the_default():
+    assert [s.text for s in numtag.spell("3", "en", gender="feminine")] == ["three"]
+    assert [s.text for s in numtag.spell("3", "en", gender="plural")] == ["three"]
+
+
+def test_an_unknown_case_raises_and_lists_the_cases_of_the_language():
+    with pytest.raises(ValueError, match=r"^en: no case 'dative'; it has \[\]$"):
+        numtag.spell("3", "en", case="dative")
+    with pytest.raises(ValueError, match=r"^ru: no case 'dativ'; it has \['ablative', 'accusative', 'dative'"):
+        numtag.spell("3", "ru", case="dativ")
+
+
+# (language, digits of the largest cardinal): hand-typed from the first value past it.
+ORDINAL_MAXIMA = [("da", 21), ("nb", 21), ("hi", 18), ("ne", 15), ("mwr", 14), ("id", 18), ("ms", 18)]
+
+
+@pytest.mark.parametrize(("lang", "figures"), ORDINAL_MAXIMA)
+def test_an_ordinal_above_the_scale_words_raises_and_names_the_maximum(lang, figures):
+    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+        numtag.spell("1" + "0" * 45, lang, form=numtag.SpokenForm.ORDINAL)
+
+
+@pytest.mark.parametrize(("lang", "figures"), ORDINAL_MAXIMA[:5])
+def test_a_negative_ordinal_above_the_scale_words_raises_and_names_the_maximum(lang, figures):
+    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+        numtag.spell("-1" + "0" * 45, lang, form=numtag.SpokenForm.ORDINAL)
+
+
+def test_a_negative_ordinal_below_the_maximum_still_spells():
+    assert numtag.spell("-3", "da", form=numtag.SpokenForm.ORDINAL)[0].text == "minus tredje"
+
+
+def test_the_largest_ordinal_of_id_spells_and_the_next_raises():
+    text = numtag.spell("9" * 18, "id", form=numtag.SpokenForm.ORDINAL)[0].text
+    assert text.startswith("kesembilan ratus sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan triliun")
+    assert text.endswith("sembilan juta sembilan ratus sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan")
+    with pytest.raises(ValueError, match="^id: no words name a number above 999999999999999999$"):
+        numtag.spell("1" + "0" * 18, "id", form=numtag.SpokenForm.ORDINAL)
+
+
+FRACTIONS_ABOVE_THE_MAXIMUM = [("1/1" + "0" * 45, "en", 33), ("1" + "0" * 45 + "/3", "en", 33),
+                               ("1" + "0" * 45 + "/2", "de", 24), ("-1/1" + "0" * 45, "da", 21),
+                               ("1/" + "9" * 19, "id", 18)]
+
+
+@pytest.mark.parametrize(("value", "lang", "figures"), FRACTIONS_ABOVE_THE_MAXIMUM)
+def test_a_fraction_with_a_term_above_the_scale_words_raises_and_names_the_maximum(value, lang, figures):
+    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+        numtag.spell(value, lang)
+
+
+def test_a_fraction_within_the_scale_words_still_spells():
+    assert numtag.spell("3/4", "en")[0].text == "three quarters"
+
+
+def test_the_spelling_reasons_are_the_ones_that_a_lexicon_uses():
+    assert [reason.value for reason in numtag.SpellingReason] == [
+        "standard", "no_conjunction", "variant_spelling", "strong"]
