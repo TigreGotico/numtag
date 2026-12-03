@@ -30,8 +30,9 @@ ORDINAL_COUNT = (CLDR + ", %spellout-ordinal-common: \"2000: ←%spellout-number
                  "%spellout-numbering: \"0: =%spellout-cardinal-neuter=;\": the count of \"tusind\" is neuter")
 NEUTER = (CLDR + ", %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\": "
           "the count of \"tusind\" is neuter")
-SILVER_TENS = ("SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms "
-               "\"fyrrende\" and \"nioghalvfemsende\"; no saved example")
+SILVER_TENS = ("Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also "
+               "dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords "
+               "\"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\"")
 ORDINAL = (DDO + ", «anden»: \"som er nr. 2 i en rækkefølge\", neuter \"andet\"; «tyvende»: \"som er nr. 20 i en "
            "rækkefølge\", near \"enogtyvende toogtyvende treogtyvende\"; «million»: \"Se også millionte\"")
 FRACTION = (DDO + ", «tredjedel»: \"fx to tredjedele = 2/3\"; «fjerdedel»: \"fx tre fjerdedele = 3/4\". " + ARTICLE
