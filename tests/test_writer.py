@@ -150,6 +150,17 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
+OC_SCALE_WORDS = {"mila", "mil", "milion", "milions", "miliard", "miliards", "bilion", "bilions"}
+
+
+def _oc_issue_582(text: str) -> bool:
+    """Issue 582: the reader splits "cent" that follows a scale word when an earlier scale word stands before it (the
+    entry "cent" is a hundred and a hundred multiplier at once, for "dos cent vint")."""
+    words = text.split()
+    return any(w == "cent" and words[i - 1] in OC_SCALE_WORDS and any(x in OC_SCALE_WORDS for x in words[:i - 1])
+               for i, w in enumerate(words))
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
@@ -615,11 +626,20 @@ class TestRoundTrip(unittest.TestCase):
             failures = []
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
+                if lang == "oc" and _oc_issue_582(words):
+                    continue
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 if found != [(words, str(number), Kind.CARDINAL)]:
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
+
+    @unittest.expectedFailure
+    def test_issue_582_the_oc_reader_splits_cent_after_a_scale_word(self):
+        for number in self.numbers("oc"):
+            words = spell(str(number), "oc")[0].text
+            if _oc_issue_582(words):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(words, "oc")], [(words, str(number))])
 
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
@@ -1529,6 +1549,92 @@ class TestAragonese(unittest.TestCase):
                 with self.subTest(gender=gender, value=value):
                     text = self.say(str(value), gender=gender)
                     self.assertEqual([m.value for m in tag_numbers(text, "an")], [str(value)], text)
+
+
+class TestOccitan(unittest.TestCase):
+    """Carrera, "Elements bàsics de llengua occitana" (2010), §11 p. 12 (classical, general Languedocian): "0 zèro",
+    "1 un, una", "2 dos, doas", "17 dètz-e-sèt", "18 dètz-e-uèch", "19 dètz-e-nòu", "1000 mila (o mil)", "Les centenes
+    no tenen femení en occità: tres cents personas."; Lamuela p. 42 (Alpine): "21 vint-e-un", "2000 dui mila",
+    "2000000 dui milions"; Wikigram rev. 7364 (Gascon): "duas cents devant un nom féminin", "Dus mila reste aussi
+    invariable devant un nom féminin"; Omniglot, "Numbers in Occitan": "1 un", "6 sièis", "7 sèt", "8 uèch", "9 nòu",
+    "21 vint e un", "30 trenta", "80 ochanta", "200 dos cents", "1 000 000 un milion", "1 000 000 000 un miliard".
+    The rest after a hundred or after "mila" and "bilion" are SILVER."""
+
+    def say(self, value: str, **kw) -> list[str]:
+        return [s.text for s in spell(value, "oc", **kw)]
+
+    def test_the_printed_table_from_zero_to_thirty(self):
+        self.assertEqual([self.say(str(n))[0] for n in range(31)],
+                         ["zèro", "un", "dos", "tres", "quatre", "cinc", "sièis", "sèt", "uèch", "nòu", "dètz",
+                          "onze", "dotze", "tretze", "catòrze", "quinze", "setze", "dètz-e-sèt", "dètz-e-uèch",
+                          "dètz-e-nòu", "vint", "vint e un", "vint e dos", "vint e tres", "vint e quatre",
+                          "vint e cinc", "vint e sièis", "vint e sèt", "vint e uèch", "vint e nòu", "trenta"])
+
+    def test_17_to_19_and_21_to_29_have_a_second_spelling(self):
+        self.assertEqual([self.say(n) for n in ("17", "18", "19")],
+                         [["dètz-e-sèt", "dètz e sèt"], ["dètz-e-uèch", "dètz e uèch"],
+                          ["dètz-e-nòu", "dètz e nòu"]])
+        self.assertEqual([self.say(n) for n in ("21", "29")],
+                         [["vint e un", "vint-e-un"], ["vint e nòu", "vint-e-nòu"]])
+
+    def test_the_tens_join_a_unit_with_no_joiner_from_thirty(self):
+        self.assertEqual([self.say(n)[0] for n in ("31", "32", "58", "99")],
+                         ["trenta un", "trenta dos", "cinquanta uèch", "nonanta nòu"])
+
+    def test_the_masculine_and_the_feminine(self):
+        self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22", "32")],
+                         [["un"], ["dos"], ["vint e un", "vint-e-un"], ["vint e dos", "vint-e-dos"], ["trenta dos"]])
+        self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22", "32")],
+                         [["una"], ["doas"], ["vint e una", "vint-e-una"], ["vint e doas", "vint-e-doas"], ["trenta doas"]])
+        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("200", gender="feminine"), ["doas cents"])
+        self.assertEqual(self.say("2000", gender="feminine"), ["dos mila", "dos mil"])
+        self.assertEqual(self.say("22000", gender="feminine")[0], "vint e doas mila")
+
+    def test_the_rest_after_a_hundred_or_a_scale_word_has_no_joiner(self):
+        self.assertEqual([self.say(n)[0] for n in ("101", "234", "1001", "1234", "2000500")],
+                         ["cent un", "dos cents trenta quatre", "mila un", "mila dos cents trenta quatre",
+                          "dos milions cinc cents"])
+
+    def test_the_long_scale(self):
+        self.assertEqual([self.say(n)[0] for n in ("2000000", "2000000000", "1000000000000", "2000000000000")],
+                         ["dos milions", "dos miliards", "un bilion", "dos bilions"])
+
+    def test_the_maximum(self):
+        group = "nòu cents nonanta nòu"
+        self.assertEqual(self.say("9" * 18)[0],
+                         f"{group} mila {group} bilions {group} miliards {group} milions {group} mila {group}")
+        for past in ("1" + "0" * 18, "1" + "0" * 40):
+            with self.assertRaises(ValueError):
+                spell(past, "oc")
+
+    def test_decimals_and_the_minus(self):
+        self.assertEqual([self.say(n)[0] for n in ("1.5", "-5", "2.25")],
+                         ["un virgula cinc", "mens cinc", "dos virgula vint e cinc"])
+
+    def test_every_spelling_to_a_thousand_reads_back(self):
+        for gender in (None, "masculine", "feminine"):
+            for value in range(1001):
+                for text in self.say(str(value), gender=gender):
+                    with self.subTest(gender=gender, value=value, text=text):
+                        self.assertEqual([m.value for m in tag_numbers(text, "oc")], [str(value)])
+
+    def test_300_seeded_values_read_back_as_one_mention(self):
+        values = random.Random(54).sample(range(1001, 10 ** 18), 300)
+        for gender in (None, "feminine"):
+            for value in values:
+                for text in self.say(str(value), gender=gender):
+                    if _oc_issue_582(text):
+                        continue
+                    with self.subTest(gender=gender, value=value, text=text):
+                        self.assertEqual([m.value for m in tag_numbers(text, "oc")], [str(value)])
+
+    @unittest.expectedFailure
+    def test_issue_582_cent_after_a_lower_scale_word_splits_the_mention(self):
+        """Issue 582: "dos miliards dos milions cent" is 2002000100, and the reader reads two mentions."""
+        text = self.say("2002000100")[0]
+        self.assertEqual(text, "dos miliards dos milions cent")
+        self.assertEqual([m.value for m in tag_numbers(text, "oc")], ["2002000100"])
 
 
 class TestMirandese(unittest.TestCase):
