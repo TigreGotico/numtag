@@ -1,5 +1,6 @@
-"""Write the writer block of oc (cardinals) from Omniglot, "Numbers in Occitan", the fr.wiktionary entries of the
-Occitan numerals and the forms of the lexicon.
+"""Write the writer block of oc (cardinals) from Carrera, "Elements bàsics de llengua occitana", Lamuela (CINLO), the
+Lo Congrès Wikigram, Omniglot, "Numbers in Occitan", the fr.wiktionary entries of the Occitan numerals and the forms
+of the lexicon.
 
 usage: python scripts/writer_oc.py oc [--check]
 """
@@ -17,15 +18,33 @@ OMNI = ("Omniglot, \"Numbers in Occitan\" (Papers/Languages/Romance/Occitan/omni
         "\"29 vint e nòu\", \"30 trenta\", \"40 quaranta\", \"50 cinquanta\", \"60 seissanta\", \"70 setanta\", "
         "\"80 ochanta\", \"90 nonanta\", \"100 cent\", \"200 dos cents\", \"300 tres cents\", \"1 000 mila\", "
         "\"2 000 dos mila\", \"10 000 dètz mila\", \"100 000 cent mila\", \"1 000 000 un milion\", "
-        "\"1 000 000 000 un miliard\". The page names no dialect; the classical orthography is the one of the "
-        "fr.wiktionary entries (\"oc-norme classique\")")
+        "\"1 000 000 000 un miliard\"")
+CARRERA = ("Carrera, \"Elements bàsics de llengua occitana\" (Generalitat de Catalunya, 2010), §11 Numerals, p. 12 "
+           "(Papers/Languages/Romance/Occitan/gencat2010_elements_basics_p12_numerals.png, read from the page image; "
+           "the classical norm, general Languedocian-based): \"0 zèro\", \"1 un, una\", \"2 dos, doas\", "
+           "\"17 dètz-e-sèt\", \"18 dètz-e-uèch\", \"19 dètz-e-nòu\", \"20 vint\", \"30 trenta\", \"100 cent\", "
+           "\"1000 mila (o mil)\", \"1.000.000 un milion\", \"1.000.000.000 un miliard\"; \"Llevat d'aquests casos "
+           "especials, l'occità no utilitza el guionet: trenta dos, quaranta cinc, nòu cents\"; \"Les centenes no "
+           "tenen femení en occità: tres cents personas.\"")
+LAMUELA = ("Lamuela, \"Nòrmas ortogràficas, chausias morfològicas e vocabulari de l'occitan alpin oriental\" (CINLO), "
+           "p. 42 (Papers/Languages/Romance/Occitan/locongres_alpin_p42_numerals.png, read from the page image; "
+           "Alpine Occitan): \"17 dètz-e-sèt\", \"21 vint-e-un\", \"31 trenta un\", \"101 cent e un\", "
+           "\"200 dui cents\", \"1000 mila, una milha\", \"1001 mila e un\", \"2000 dui mila\", "
+           "\"2000000 dui milions\", \"1000000000 un miliard\"")
+WIKIGRAM = ("Lo Congrès, Wikigram, \"3. N. Numéraux\", revision 7364 (Papers/Languages/Romance/Occitan/"
+            "wikigram_gascon_numeraux_oldid7364.txt; Gascon): \"Au-delà de 16, les composants des numéraux (dizaines "
+            "et unités) sont reliés par e de 17 à 19 et de 22 à 29, puis juxtaposés à partir de 31\"; \"Cent prend le "
+            "pluriel à partir de dus cents ; de même vint (v. ci-dessous), milion et miliard\"; \"on a duas cents "
+            "devant un nom féminin, même sous-entendu\"; \"Dus mila reste aussi invariable devant un nom féminin\"; "
+            "\"setanta ua mila liuras\"")
 WIKT = ("fr.wiktionary (Papers/Languages/Romance/Occitan/wiktionary_fr_occitan_numerals.json, refs Lo Congrès, "
-        "Cantalausa, Laux, Ubaud): \"un\" \"(f : una)\", \"dos\" \"équiv-pour des noms féminins doas\", the derived "
-        "cardinals of \"vint\" \"vint e un\", \"vint e dos, vint e doas\" and of \"trenta\" \"trenta un\", \"trenta dos, "
-        "trenta doas\", \"cent\" \"Dos cents mètres\", \"milion\" and \"miliard\" (masculine nouns)")
-SILVER = ("SILVER, with the source of the lexicon entry (ovos-number-parser numbers_oc.py, a lead that cites Lo "
-          "Congrès, dicod'Òc): \"zèro\", the rest after a hundred or after \"mila\" with no joiner (\"dos cents trenta\", "
-          "\"mila dos cents\"), \"bilion\" 10^12, and the long scale")
+        "Cantalausa, Laux, Ubaud): \"un\" \"(f : una)\", \"vint e un\", \"vint e dos, vint e doas\", \"trenta un\", "
+        "\"trenta dos, trenta doas\", \"Dos cents mètres\", \"mil\" \"variantes mila\", \"milion\" and \"miliard\" "
+        "(masculine nouns)")
+SILVER = ("SILVER: the rest after a hundred or after \"mila\" with no joiner (\"dos cents trenta\", \"mila dos cents\"): "
+          "Carrera and the Wikigram print none, and the Alpine norm prints \"cent e un\" and \"mila e un\", which "
+          "this writer does not use; \"bilion\" 10^12 (ovos-number-parser numbers_oc.py, a lead that cites Lo Congrès "
+          "dicod'Òc)")
 UNITS = "zèro un dos tres quatre cinc sièis sèt uèch nòu dètz onze dotze tretze catòrze quinze setze".split()
 TENS = "vint trenta quaranta cinquanta seissanta setanta ochanta nonanta".split()
 # 10^exponent, singular, plural: the scale_noun entries of oc.json.
@@ -39,50 +58,61 @@ def R(value, text, source=None):
     return rule
 
 
-def cardinal(name, feminine=False, mil=False):
-    """A rule set for the cardinals. The feminine takes "una" and "doas" in the compounds and before "mila"."""
+def cardinal(name, feminine=False, mil=False, spaced17=False, hyphen21=False):
+    """A rule set for the cardinals. The feminine takes "una" and "doas" in the compounds; 2000 keeps "dos"."""
     one, two = ("una", "doas") if feminine else ("un", "dos")
     units = UNITS[:]
     units[1], units[2] = one, two
     thousand = "mil" if mil else "mila"
+    teen = " e " if spaced17 else "-e-"
     rules = [R("-x", "mens →→")] + [R(i, w) for i, w in enumerate(units)]
-    rules += [R(17, "dètz e sèt"), R(18, "dètz e uèch"), R(19, "dètz e nòu")]
-    rules += [R(20, "vint[ e →→]")] + [R(30 + 10 * i, f"{w}[ →→]") for i, w in enumerate(TENS[1:])]
+    rules += [R(17, f"dètz{teen}sèt"), R(18, f"dètz{teen}uèch"), R(19, f"dètz{teen}nòu")]
+    rules += [R(20, "vint[-e-→→]" if hyphen21 else "vint[ e →→]")]
+    rules += [R(30 + 10 * i, f"{w}[ →→]") for i, w in enumerate(TENS[1:])]
     rules += [R(100, "cent[ →→]")]
     rules += [R(100 * h, f"{units[h]} cents[ →→]") for h in range(2, 10)]
-    rules += [R(1000, f"{thousand}[ →→]"), R(2000, f"←← {thousand}[ →→]")]
+    rules += [R(1000, f"{thousand}[ →→]")]
+    rules += [R(2000, f"dos {thousand}[ →→]"), R(3000, f"←← {thousand}[ →→]")]
     for exponent, singular, plural in SCALES:
         rules += [R(10 ** exponent, f"un {singular}[ →→]"), R(2 * 10 ** exponent, f"←%cardinal-m← {plural}[ →→]")]
     return name, rules
 
 
-specs = [cardinal("cardinal-m"), cardinal("cardinal-m-mil", mil=True), cardinal("cardinal-f", True),
-         cardinal("cardinal-f-mil", True, True)]
-M_SOURCE = (OMNI + ". " + WIKT + ". 17 to 19 and 21 to 29 join with \"e\" (\"dètz e sèt\", \"vint e un\"); 31 to 99 "
-            "have none (\"trenta un\"). The hundreds 200 to 900 are the count and \"cents\" (\"dos cents\"), 100 is "
-            "\"cent\", and the thousand is the invariable \"mila\" with no \"un\" before it. " + SILVER)
-SOURCES = {
-    "cardinal-m": M_SOURCE,
-    "cardinal-m-mil": M_SOURCE + ". This set writes \"mil\", the variant of \"mila\" (fr.wiktionary, \"mil\": "
-                                 "\"variantes mila\"), for the thousand",
-    "cardinal-f": (OMNI + ". " + WIKT + ". The feminine of \"un\" is \"una\" and of \"dos\" is \"doas\", in \"vint e una\", "
-                   "\"vint e doas\", \"trenta una\" and \"trenta doas\". SILVER: the feminine count before \"cents\" "
-                   "(\"doas cents\", \"cents\" invariable) and before \"mila\" (\"doas mila\") has no saved source; a "
-                   "count before a scale noun is masculine, as the noun is. " + SILVER),
-    "cardinal-f-mil": "The set cardinal-f with \"mil\", the variant of \"mila\" (fr.wiktionary, \"mil\": \"variantes mila\")",
-}
+FLAGS = {"": {}, "-mil": {"mil": True}, "-spaced17": {"spaced17": True}, "-hyphen21": {"hyphen21": True}}
+specs = [cardinal(f"cardinal-{g}{flag}", g == "f", **kw) for g in "mf" for flag, kw in FLAGS.items()]
+M_SOURCE = (CARRERA + ". " + OMNI + ". " + WIKT + ". " + WIKIGRAM + ". 17 to 19 take the hyphens that Carrera prints "
+            "(\"dètz-e-sèt\"); 21 to 29 join with \"e\" as Omniglot prints (\"vint e un\"), and 31 to 99 have none "
+            "(\"trenta un\"). The hundreds 200 to 900 are the count and \"cents\" (\"dos cents\"), 100 is \"cent\", and "
+            "the thousand is the invariable \"mila\" with no \"un\" before it. The plurals \"milions\" and \"miliards\" "
+            "follow the Wikigram and the Alpine \"dui milions\". " + SILVER)
+VARIANT = {"-mil": "This set writes \"mil\" for the thousand (Carrera: \"1000 mila (o mil)\")",
+           "-spaced17": "This set writes 17 to 19 with spaces, \"dètz e sèt\" (Omniglot)",
+           "-hyphen21": "This set writes 21 to 29 with hyphens, \"vint-e-un\" (Lamuela p. 42: \"21 vint-e-un\")"}
+FEM = (CARRERA + ". " + WIKT + ". " + WIKIGRAM + ". The feminine of \"un\" is \"una\" and of \"dos\" is \"doas\" (Carrera), "
+       "in \"vint e una\", \"vint e doas\", \"trenta una\" and \"trenta doas\"; \"doas cents\" has the feminine count "
+       "before \"cents\", which itself does not inflect (Carrera); 2000 keeps \"dos mila\" as the Wikigram and the "
+       "Alpine norm print it, and a larger count agrees (\"setanta ua mila liuras\" in the Wikigram). A count before "
+       "a scale noun is masculine, as the noun is. " + SILVER)
+SOURCES = {}
+for name, _ in specs:
+    gender, _, flag = name.removeprefix("cardinal-").partition("-")
+    flag = "-" + flag if flag else ""
+    SOURCES[name] = (M_SOURCE if gender == "m" else FEM) + (". " + VARIANT[flag] if flag else "")
 rulesets = {name: {"source": SOURCES[name], "rules": rules} for name, rules in specs}
 maximum = "9" * (6 + 12)
-forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                   {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}],
-                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                               {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}],
-                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"},
-                                              {"ruleset": "cardinal-f-mil", "reason": "variant_spelling"}]},
+
+
+def variants(gender):
+    return [{"ruleset": f"cardinal-{gender}{flag}", "reason": "standard" if not flag else "variant_spelling"}
+            for flag in FLAGS]
+
+
+forms = {"cardinal": {"variants": variants("m"),
+                      "gender": {"masculine": variants("m"), "feminine": variants("f")},
                       "maximum": maximum}}
 block = {
-    "source": OMNI + ". The block spells the cardinals in the long scale of this lexicon (milion, miliard, bilion) with "
-              "a count up to 999999 before \"bilion\", so the maximum is 999999999999999999.",
+    "source": CARRERA + ". " + OMNI + ". The block spells the cardinals in the long scale of this lexicon (milion, "
+              "miliard, bilion) with a count up to 999999 before \"bilion\", so the maximum is 999999999999999999.",
     "rulesets": rulesets,
     "forms": forms,
     "decimal": {"word": "virgula", "places": 3, "read": "number",

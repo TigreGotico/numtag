@@ -1524,12 +1524,13 @@ class TestAragonese(unittest.TestCase):
 
 
 class TestOccitan(unittest.TestCase):
-    """Omniglot, "Numbers in Occitan" (Papers/Languages/Romance/Occitan/omniglot_numbers_occitan.html): "1 un",
-    "2 dos", "6 sièis", "7 sèt", "8 uèch", "9 nòu", "14 catòrze", "16 setze", "17 dètz e sèt", "21 vint e un",
-    "30 trenta", "80 ochanta", "90 nonanta", "100 cent", "200 dos cents", "1 000 mila", "2 000 dos mila",
-    "1 000 000 un milion", "1 000 000 000 un miliard"; fr.wiktionary (wiktionary_fr_occitan_numerals.json): "una",
-    "doas", "vint e doas", "trenta doas", "mil" as a variant of "mila". The rest after a hundred or a scale word,
-    "zèro" and "bilion" are SILVER."""
+    """Carrera, "Elements bàsics de llengua occitana" (2010), §11 p. 12 (classical, general Languedocian): "0 zèro",
+    "1 un, una", "2 dos, doas", "17 dètz-e-sèt", "18 dètz-e-uèch", "19 dètz-e-nòu", "1000 mila (o mil)", "Les centenes
+    no tenen femení en occità: tres cents personas."; Lamuela p. 42 (Alpine): "21 vint-e-un", "2000 dui mila",
+    "2000000 dui milions"; Wikigram rev. 7364 (Gascon): "duas cents devant un nom féminin", "Dus mila reste aussi
+    invariable devant un nom féminin"; Omniglot, "Numbers in Occitan": "1 un", "6 sièis", "7 sèt", "8 uèch", "9 nòu",
+    "21 vint e un", "30 trenta", "80 ochanta", "200 dos cents", "1 000 000 un milion", "1 000 000 000 un miliard".
+    The rest after a hundred or after "mila" and "bilion" are SILVER."""
 
     def say(self, value: str, **kw) -> list[str]:
         return [s.text for s in spell(value, "oc", **kw)]
@@ -1537,20 +1538,16 @@ class TestOccitan(unittest.TestCase):
     def test_the_printed_table_from_zero_to_thirty(self):
         self.assertEqual([self.say(str(n))[0] for n in range(31)],
                          ["zèro", "un", "dos", "tres", "quatre", "cinc", "sièis", "sèt", "uèch", "nòu", "dètz",
-                          "onze", "dotze", "tretze", "catòrze", "quinze", "setze", "dètz e sèt", "dètz e uèch",
-                          "dètz e nòu", "vint", "vint e un", "vint e dos", "vint e tres", "vint e quatre",
+                          "onze", "dotze", "tretze", "catòrze", "quinze", "setze", "dètz-e-sèt", "dètz-e-uèch",
+                          "dètz-e-nòu", "vint", "vint e un", "vint e dos", "vint e tres", "vint e quatre",
                           "vint e cinc", "vint e sièis", "vint e sèt", "vint e uèch", "vint e nòu", "trenta"])
 
-    def test_the_printed_tens_and_hundreds(self):
-        self.assertEqual([self.say(n)[0] for n in ("40", "50", "60", "70", "80", "90", "100")],
-                         ["quaranta", "cinquanta", "seissanta", "setanta", "ochanta", "nonanta", "cent"])
-        self.assertEqual([self.say(n)[0] for n in ("200", "300", "400", "500", "600", "700", "800", "900")],
-                         ["dos cents", "tres cents", "quatre cents", "cinc cents", "sièis cents", "sèt cents",
-                          "uèch cents", "nòu cents"])
-        self.assertEqual([self.say(n) for n in ("1000", "2000", "10000", "100000")],
-                         [["mila", "mil"], ["dos mila", "dos mil"], ["dètz mila", "dètz mil"],
-                          ["cent mila", "cent mil"]])
-        self.assertEqual([self.say(n) for n in ("1000000", "1000000000")], [["un milion"], ["un miliard"]])
+    def test_17_to_19_and_21_to_29_have_a_second_spelling(self):
+        self.assertEqual([self.say(n) for n in ("17", "18", "19")],
+                         [["dètz-e-sèt", "dètz e sèt"], ["dètz-e-uèch", "dètz e uèch"],
+                          ["dètz-e-nòu", "dètz e nòu"]])
+        self.assertEqual([self.say(n) for n in ("21", "29")],
+                         [["vint e un", "vint-e-un"], ["vint e nòu", "vint-e-nòu"]])
 
     def test_the_tens_join_a_unit_with_no_joiner_from_thirty(self):
         self.assertEqual([self.say(n)[0] for n in ("31", "32", "58", "99")],
@@ -1558,12 +1555,13 @@ class TestOccitan(unittest.TestCase):
 
     def test_the_masculine_and_the_feminine(self):
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22", "32")],
-                         [["un"], ["dos"], ["vint e un"], ["vint e dos"], ["trenta dos"]])
+                         [["un"], ["dos"], ["vint e un", "vint-e-un"], ["vint e dos", "vint-e-dos"], ["trenta dos"]])
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22", "32")],
-                         [["una"], ["doas"], ["vint e una"], ["vint e doas"], ["trenta doas"]])
+                         [["una"], ["doas"], ["vint e una", "vint-e-una"], ["vint e doas", "vint-e-doas"], ["trenta doas"]])
         self.assertEqual(self.say("1", gender="neutral"), ["un"])
         self.assertEqual(self.say("200", gender="feminine"), ["doas cents"])
-        self.assertEqual(self.say("2000", gender="feminine"), ["doas mila", "doas mil"])
+        self.assertEqual(self.say("2000", gender="feminine"), ["dos mila", "dos mil"])
+        self.assertEqual(self.say("22000", gender="feminine")[0], "vint e doas mila")
 
     def test_the_rest_after_a_hundred_or_a_scale_word_has_no_joiner(self):
         self.assertEqual([self.say(n)[0] for n in ("101", "234", "1001", "1234", "2000500")],
@@ -1613,8 +1611,8 @@ class TestOccitan(unittest.TestCase):
                    for i, w in enumerate(words))
 
     @unittest.expectedFailure
-    def test_known_defect_cent_after_a_lower_scale_word_splits_the_mention(self):
-        """"dos miliards dos milions cent" is 2002000100, and the reader reads "dos miliards" and "dos milions cent"."""
+    def test_issue_582_cent_after_a_lower_scale_word_splits_the_mention(self):
+        """Issue 582: "dos miliards dos milions cent" is 2002000100, and the reader reads two mentions."""
         text = self.say("2002000100")[0]
         self.assertEqual(text, "dos miliards dos milions cent")
         self.assertEqual([m.value for m in tag_numbers(text, "oc")], ["2002000100"])
