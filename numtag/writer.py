@@ -329,7 +329,7 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     if decimals not in (None, "digits", "number", "fraction"):
         raise ValueError(f"decimals is 'digits', 'number' or 'fraction', not {decimals!r}")
     if decimals == "fraction" and "by_case" not in writer.decimal:
-        raise ValueError(f"{writer.name}: no fraction reading of decimals")
+        raise UnsupportedFormError(f"{writer.name}: no fraction reading of decimals")
     if scientific and "scientific" not in writer.block:
         raise UnsupportedFormError(f"{writer.name}: no scientific form")
     scale = scale and Scale(scale).value
@@ -703,6 +703,8 @@ def _plural(word: str, plural: str | dict) -> str:
 
 
 def _ordinal_of(writer: Writer, number: str) -> str:
+    if "ordinal" not in writer.forms:
+        raise UnsupportedFormError(f"{writer.name}: no fraction form")
     return writer.render(writer.variants(SpokenForm.ORDINAL, None, None)[0]["ruleset"], number)
 
 

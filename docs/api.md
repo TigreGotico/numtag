@@ -427,7 +427,8 @@ A whole number, a negative ordinal, or a term of a fraction above the largest va
 | `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
 | `spell("3", "fi")`, a language with a lexicon and no writer | `NoWriterError` | `no writer for language 'fi'` |
 | `spell("3", "oc", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError` | `oc: no ordinal form` |
-| `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError` | `an: no ordinal form` |
+| `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError` | `an: no fraction form` |
+| `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError` | `en: no fraction reading of decimals` |
 | `spell("3/4", "ar")`, a language with no fraction words | `UnsupportedFormError` | `ar: no fraction form` |
 | `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError` | `zh: no scientific form` |
 | `spell("1000000000000000000000000000000000", "en")`, 10^33 | `ValueError` | `en: no words name a number above 999999999999999999999999999999999` |

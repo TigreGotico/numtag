@@ -2097,7 +2097,7 @@ class TestLoader(unittest.TestCase):
         self.refused(data, "variant: the decimal read 'words' is not 'digits', 'number' or 'fraction'")
 
     def test_a_fraction_decimal_needs_a_lexicon_that_has_it(self):
-        with self.assertRaisesRegex(ValueError, "en: no fraction reading of decimals"):
+        with self.assertRaisesRegex(writer_module.UnsupportedFormError, "en: no fraction reading of decimals"):
             spell("1.5", "en", decimals="fraction")
 
     def test_a_fraction_decimal_with_no_cases_is_refused_by_name(self):

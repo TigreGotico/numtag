@@ -187,7 +187,7 @@ def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
 
 @pytest.mark.parametrize("lang", ["an", "ast", "mwl"])
 def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error(lang):
-    with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no ordinal form$"):
+    with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no fraction form$"):
         numtag.spell("3/4", lang)
 
 
@@ -213,3 +213,18 @@ def test_a_problem_of_the_value_is_no_unsupported_language_error():
         with pytest.raises(ValueError) as raised:
             call()
         assert not isinstance(raised.value, UnsupportedLanguageError)
+
+
+def test_a_zero_denominator_comes_before_the_missing_ordinal():
+    with pytest.raises(ValueError, match="^denominator is zero: 1/0$") as raised:
+        numtag.spell("1/0", "an")
+    assert not isinstance(raised.value, UnsupportedLanguageError)
+
+
+def test_decimals_as_a_fraction_in_a_language_without_the_reading_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^en: no fraction reading of decimals$"):
+        numtag.spell("2.5", "en", decimals="fraction")
+
+
+def test_decimals_as_a_fraction_in_a_language_with_the_reading_spells():
+    assert numtag.spell("0.5", "gl", decimals="fraction")[0].text
