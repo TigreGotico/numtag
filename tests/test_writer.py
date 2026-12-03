@@ -1705,6 +1705,89 @@ class TestMirandese(unittest.TestCase):
                         self.assertEqual([m.value for m in tag_numbers(text, "mwl")], [str(value)])
 
 
+class TestTurkish(unittest.TestCase):
+    """TDK, Yazım Kuralları, "Sayıların Yazılışı", rule 2: "Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz,
+    üç yüz altmış beş, bin iki yüz elli bir vb."; rule 9: "15’inci, 56’ncı, XX’nci"; the Güncel Türkçe Sözlük headwords
+    "bin" (no "bir"), "milyon", "birinci" to "altıncı", "onuncu", "yirminci". "bir milyon" and the ordinals that no
+    headword prints are SILVER and follow CLDR RBNF tr."""
+
+    def say(self, value: str, form=SpokenForm.CARDINAL) -> list[str]:
+        return [s.text for s in spell(value, "tr", form=form)]
+
+    def ordinal(self, value: str) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL)
+
+    def test_the_headwords_from_zero_to_thirty(self):
+        self.assertEqual([self.say(str(n))[0] for n in range(31)],
+                         ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on", "on bir",
+                          "on iki", "on üç", "on dört", "on beş", "on altı", "on yedi", "on sekiz", "on dokuz", "yirmi",
+                          "yirmi bir", "yirmi iki", "yirmi üç", "yirmi dört", "yirmi beş", "yirmi altı", "yirmi yedi",
+                          "yirmi sekiz", "yirmi dokuz", "otuz"])
+
+    def test_the_tens_and_the_hundred(self):
+        self.assertEqual([self.say(n)[0] for n in ("40", "50", "60", "70", "80", "90", "100")],
+                         ["kırk", "elli", "altmış", "yetmiş", "seksen", "doksan", "yüz"])
+
+    def test_numbers_of_many_words_are_written_apart(self):
+        self.assertEqual([self.say(n)[0] for n in ("101", "200", "365", "1251", "123456")],
+                         ["yüz bir", "iki yüz", "üç yüz altmış beş", "bin iki yüz elli bir",
+                          "yüz yirmi üç bin dört yüz elli altı"])
+
+    def test_a_thousand_takes_no_one(self):
+        self.assertEqual([self.say(n)[0] for n in ("1000", "1001", "2000", "100000")],
+                         ["bin", "bin bir", "iki bin", "yüz bin"])
+
+    def test_the_scale_words_take_a_count(self):
+        self.assertEqual([self.say(n)[0] for n in ("1000000", "2000000", "1000000000", "1000000000000")],
+                         ["bir milyon", "iki milyon", "bir milyar", "bir trilyon"])
+
+    def test_the_maximum(self):
+        group = "dokuz yüz doksan dokuz"
+        self.assertEqual(self.say("9" * 18),
+                         [f"{group} katrilyon {group} trilyon {group} milyar {group} milyon {group} bin {group}"])
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(ValueError):
+                spell("1" + "0" * 18, "tr", form=form)
+
+    def test_the_ordinal_headwords(self):
+        self.assertEqual([self.ordinal(str(n))[0] for n in range(1, 11)],
+                         ["birinci", "ikinci", "üçüncü", "dördüncü", "beşinci", "altıncı", "yedinci", "sekizinci",
+                          "dokuzuncu", "onuncu"])
+        self.assertEqual(self.ordinal("20"), ["yirminci"])
+
+    def test_the_ordinal_suffix_follows_the_last_word(self):
+        self.assertEqual([self.ordinal(n)[0] for n in ("15", "56", "100", "123", "1000", "1251", "2000", "1000000")],
+                         ["on beşinci", "elli altıncı", "yüzüncü", "yüz yirmi üçüncü", "bininci",
+                          "bin iki yüz elli birinci", "iki bininci", "bir milyonuncu"])
+
+    def test_the_four_way_harmony_of_the_tens(self):
+        self.assertEqual([self.ordinal(n)[0] for n in ("30", "40", "50", "60", "70", "80", "90")],
+                         ["otuzuncu", "kırkıncı", "ellinci", "altmışıncı", "yetmişinci", "sekseninci", "doksanıncı"])
+
+    def test_decimals_and_the_minus(self):
+        self.assertEqual([self.say(n)[0] for n in ("2.5", "-5", "1.05")],
+                         ["iki virgül beş", "eksi beş", "bir virgül sıfır beş"])
+
+    def test_a_fraction_has_no_reading(self):
+        with self.assertRaises(ValueError):
+            spell("1/3", "tr")
+
+    def test_every_spelling_to_a_thousand_reads_back(self):
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for value in range(1001):
+                for text in self.say(str(value), form):
+                    with self.subTest(form=form, value=value, text=text):
+                        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "tr")], [(str(value), kind)])
+
+    def test_300_seeded_values_read_back_as_one_mention(self):
+        values = random.Random(54).sample(range(1001, 10 ** 18), 300)
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for value in values:
+                for text in self.say(str(value), form):
+                    with self.subTest(form=form, value=value, text=text):
+                        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "tr")], [(str(value), kind)])
+
+
 class TestAsturian(unittest.TestCase):
     """Academia de la Llingua Asturiana, Normes ortográfiques, 2.7.1: "un ~ unu (una)", "cien ~ cientu, doscientos -es",
     "ventiún, ventidós", "trenta y un, cuarenta y tres", "cientu un, cientu venti, mil doscientes, mil novecientos

@@ -909,6 +909,32 @@ def category_mwl(row, got):
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
 ALLA_GRAM = "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf)"
+TR_CLDR = "CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml)"
+TR_TDK = "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15’inci, 56’ncı, XX’nci\""
+SRC.update({
+ "tr_ordinal_zero": TR_CLDR + ", %spellout-ordinal: \"0: sıfırıncı;\", \"-x: eksi →→;\"; ovos-number-parser raises ValueError for an ordinal of 0 or of a negative number, and reads the ordinal of 0 in `number` with ordinals as an empty text.",
+ "tr_ordinal_bare": TR_TDK + "; the saved TDK headwords (\"birinci\", \"onuncu\", \"yirminci\") end in the ordinal suffix; " + TR_CLDR + ", %spellout-ordinal: \"200: ←%spellout-numbering← yüz→%%uncu2→;\", \"1000: bin→%%inci→;\". SILVER: no saved source prints the ordinal of a hundred or a thousand as words. ovos-number-parser writes the bare cardinal (\"iki yüz\") for the ordinal of a count of hundreds.",
+ "tr_ordinal_scale": TR_CLDR + ", %spellout-ordinal: \"1000000: ←%spellout-numbering← milyon→%%uncu→;\", \"1000000000: ←%spellout-numbering← milyar→%%inci2→;\": a count stands before the scale word, also the count one (\"bir milyonuncu\"). SILVER: no saved source prints the ordinal of a scale word as words. ovos-number-parser writes \"milyonuncu\" without the count, and raises KeyError for a count above one.",
+ "tr_range": "numtag/lexicon/tr.json, the tr writer: a number goes up to 999999999999999999, below \"kentilyon\", for which CLDR RBNF tr has no rule (\"1000000000000000000: =#,##0=;\" falls back to digits); past it spell raises ValueError.",
+ "tr_no_fraction": "numtag/lexicon/tr.json, the tr writer: the writer block has no fraction words, because the part word is the locative of the denominator (\"üçte bir\", ovos-number-parser) and the case forms are no part of this writer, so spell raises ValueError for a fraction, a zero denominator included.",
+})
+def category_tr(row, got):
+    kw = row.get("kw", {})
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction": return "tr_no_fraction" if got == {"err": "ValueError"} else None
+    if kw.get("scientific"): return "scientific"
+    ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
+    if got == {"err": "ValueError"} and ordinal: return "tr_range"
+    if kw.get("digits") == "number": return "digits_number"
+    if not ordinal: return None
+    if row["arg"] in (0, "0") or str(row["arg"]).startswith("-"): return "tr_ordinal_zero"
+    cardinal = " ".join(t.text for t in spell(str(row["arg"]), "tr")).split()
+    words = mine.split()
+    if words[:-1] != cardinal[:-1] or not words[-1].startswith(cardinal[-1][:3]): return None
+    if cardinal[-1] in ("milyon", "milyar", "trilyon", "katrilyon"):
+        return "tr_ordinal_scale" if out == "KeyError" or out.split()[-1] == words[-1] else None
+    return "tr_ordinal_bare" if out == " ".join(cardinal) else None
 ALLA_AST = "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80)"
 SRC.update({
  "ast_cientu": ALLA_AST + ", 2.7.1.3: \"cientu un, cientu venti\"; 2.7.1.1 lists \"cien ~ cientu\"; ovos-number-parser writes \"ciento\" before a rest.",
