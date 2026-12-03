@@ -84,6 +84,19 @@ class TestArabic(unittest.TestCase):
         # الحادي stands only before عشر or a ten
         self.assertEqual(ar("الحادي"), [])
 
+    def test_a_bare_article_ten_reads_cardinal(self):
+        # Wright §330 p. 261: the ordinal tens are "identical in form with the cardinals"; only an ordinal unit before the
+        # ten makes the ordinal
+        self.assertEqual(ar("العشرون"), [("العشرون", "20", C)])
+        self.assertEqual(ar("العشرين"), [("العشرين", "20", C)])
+        self.assertEqual(ar("الثلاثون"), [("الثلاثون", "30", C)])
+        self.assertEqual(ar("التسعين"), [("التسعين", "90", C)])
+        self.assertEqual(ar("عشرون"), [("عشرون", "20", C)])
+        self.assertEqual(ar("عشرين"), [("عشرين", "20", C)])
+        self.assertEqual(ar("القرن الحادي والعشرين"), [("الحادي والعشرين", "21", O)])
+        self.assertEqual(ar("الحادية والعشرون"), [("الحادية والعشرون", "21", O)])
+        self.assertEqual(ar("الثلاثة والعشرون"), [("الثلاثة والعشرون", "23", C)])
+
     def test_a_half_after_a_thousand_is_half_of_it(self):
         # 1000 + 500 = 1500; 3 + 1/2 = 3.5
         self.assertEqual(ar("ألف ونصف"), [("ألف ونصف", "1500", C)])
