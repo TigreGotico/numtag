@@ -15,7 +15,7 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 | Class | Words | Source |
 |---|---|---|
 | 0 to 100 | one word for each number: "একুশ" is 21, "নিরানব্বই" is 99, "একশ" is 100 | Wiktionary, "Appendix:Bengali numerals", and Thompson, *Bengali* (2012), Appendix II |
-| Hundreds | a count and "শ": "দুই শ" is 200 | Thompson: "200 du so" |
+| Hundreds, read only | a count and "শ": "দুই শ" is 200; the writer writes "দুইশো" | Thompson: "200 du so"; the Bangla Academy dictionary, CLDR and Wiktionary write the hundred as one word |
 | Hundreds in one word | "একশো" to "নয়শো", "দুশো", "দুইশো": "সাতশো নিরানব্বই" is 799 | CLDR RBNF `bn`: "100: <<শো[ >>];", Thompson: "200 du so", Bangla Academy dictionary for "একশো" and "চারশো" |
 | Classifiers | "-টা", "-টো", "-টে", "-টি", "-জন", "-খানা", "-খানি" on the last word of a number: "সাতচল্লিশটা" is 47, "দুটো" is 2 | Thompson, 5.2.5: "tais added to numbers with count nouns" |
 | Scale words | "হাজার" (10^3), "লাখ" and "লক্ষ" (10^5), "কোটি" (10^7) | Wiktionary, and Thompson for হাজার and লাখ |

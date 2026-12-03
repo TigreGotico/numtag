@@ -154,14 +154,14 @@
  },
  "inflection": {
   "bn.classifier": {"value": ["", "টা", "টায়", "টার", "টো", "টোয়", "টোর", "টে", "টেয়", "টাতে", "টোতে", "টেতে", "টাকে", "টোকে", "টেকে", "টাই", "টোই", "টেই", "টাতেই", "টোতেই", "টেতেই", "টাকেই", "টোকেই", "টেকেই", "টি", "জন", "খানা", "খানি"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1 \"ta\", p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"tais added to numbers with count nouns: carta Sari four sarees, hajarta prosn6é a thousand questions, pécista narikel gach twenty-five coconut trees\"; \"ta has two allomorphs to and te which are used, mainly in West Bengal, for vowel harmony. duto two, tinte three, carte four\"; 5.2.5.2 \"ti\", p. 55; 5.2.5.3 \"jon\": \"jon comes into its own with numbers and quantifiers preceding nouns\"; 5.2.5.4 \"khana and khani\"; p. 54: \"ek-ta k316m a pen, ek-ti somdsya a word, ek-khana khata a note-book\". The Bengali spellings টা, টো, টে, টি, জন, খানা, খানি are the script forms of these transliterations. Case forms: Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"Once these derived nouns are formed they can take case endings like other nouns\"; 5.2.11.4 \"Locative\", p. 66: \"Nouns ending in a and occasionally nouns ending in 6 add -y or -te\" (locative টায়, টোয়); the genitive -r after a vowel, 5.3.6, p. 73, table: \"seta that tar, setar\" (টার, টোর); 5.6.4, p. 103, ex. 137: \"aj sokale noytay ... nine.cL.Loc at nine oclock this morning\"; p. 148: \"rat duitay ami jege gechi. I woke up at 2 oclock.\" টেয় (locative of the West Bengal allomorph টে) is SILVER: no cited page writes it; the chronologia Bengali clock corpus uses it (\"সাড়ে তিনটেয়\"). The locative -te (টাতে): p. 66, \"kélkata Kolkata kdlkatay or kdlkatate\"; the objective -ke (টাকে): 5.2.11.3, p. 65, \"The case ending for the objective is -ke\"; the emphatic -i after the classifier and its case: p. 156, ex. 112: \"oikhanatei ... that.cL.Loc.EMP\"."},
-  "bn.classifier.bound": {"value": ["টা", "টায়", "টার", "টো", "টোয়", "টোর", "টে", "টেয়", "টাতে", "টোতে", "টেতে", "টাকে", "টোকে", "টেকে", "টাই", "টোই", "টেই", "টাতেই", "টোতেই", "টেতেই", "টাকেই", "টোকেই", "টেকেই", "টি", "জন"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"duto two\"; the stem দু of দুই takes a classifier only.; the short stems ছ of ছয় and ন of নয় likewise: en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html) writes the compounds \"দুবার\", \"ছবার\", \"নবার\"; Samsad Bengali-English Dictionary (DSAL), p. 668, entry পৌনে: \"a quarter to ( পৌনে বারোটা )\". The stem takes every classifier form, never stands alone. ন' with an apostrophe for the dropped য় (\"পৌনে ন'টায়\") is SILVER: no cited page writes it; the chronologia Bengali clock corpus uses it."}
+  "bn.classifier.bound": {"value": ["টা", "টায়", "টার", "টো", "টোয়", "টোর", "টে", "টেয়", "টাতে", "টোতে", "টেতে", "টাকে", "টোকে", "টেকে", "টাই", "টোই", "টেই", "টাতেই", "টোতেই", "টেতেই", "টাকেই", "টোকেই", "টেকেই", "টি", "জন"], "source": "Thompson, Bengali (LOALL 18, 2012), 5.2.5.1, p. 54 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"duto two\"; the stem দু of দুই takes a classifier only.; the short stems ছ of ছয় and ন of নয় likewise: en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html) writes the compounds \"দুবার\", \"ছবার\", \"নবার\"; Samsad Bengali-English Dictionary (DSAL), p. 668, entry পৌনে: \"a quarter to ( পৌনে বারোটা )\". The stem takes every classifier form, never stands alone. ন' with an apostrophe for the dropped য় (\"পৌনে ন'টায়\") is SILVER and reader only, the writer never writes it: no saved text writes it (Samsad p. 668 prints পৌনে বারোটা only); the chronologia Bengali clock corpus uses it."}
  },
  "entries": [
   {
    "word": "শূন্য",
    "role": "unit",
    "value": "0",
-   "source": "SILVER (Wiktionary only): en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 0, Cardinal: \"শূন্য (śunno)\""
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 952 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_shunya.html), entry শূন্য: \"zero; cipher; nothing\"; CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"0: শূন্য;\"; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 0, Cardinal: \"শূন্য (śunno)\""
   },
   {
    "word": "এক",
@@ -380,7 +380,7 @@
    "role": "unit",
    "value": "29",
    "stems": {"উনতিরিশ": ["bn.classifier"]},
-   "source": "SILVER (Wiktionary only): en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 29, Cardinal: \"উনত্রিশ (untriś), উনতিরিশ (untiriś)\""
+   "source": "SILVER (Wiktionary only), reader form: the writer writes উনত্রিশ. en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 29, Cardinal: \"উনত্রিশ (untriś), উনতিরিশ (untiriś)\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 27958, and CLDR %spellout-cardinal, \"29: উনত্রিশ;\", print only উনত্রিশ; Samsad has no entry for either spelling"
   },
   {
    "word": "ত্রিশ",
@@ -394,7 +394,7 @@
    "role": "unit",
    "value": "30",
    "stems": {"তিরিশ": ["bn.classifier"]},
-   "source": "SILVER (Wiktionary only): en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 30, Cardinal: \"ত্রিশ (triś), তিরিশ (tiriś)\""
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 461 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_tirish.html), entry তিরিশ: \"coll. form of ত্রিশ ।\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 81774: \"তিরিশ /তিরিশ্/ [স. ত্রিংশৎ ৮] বি. ত্রিশ।\"; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 30, Cardinal: \"ত্রিশ (triś), তিরিশ (tiriś)\""
   },
   {
    "word": "একত্রিশ",
@@ -960,7 +960,7 @@
    "word": "শ",
    "role": "hundred_multiplier",
    "value": 2,
-   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100, Cardinal: \"একশ (ekoś), শ (śo)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"200 du $6\" (OCR of du so)"
+   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100, Cardinal: \"একশ (ekoś), শ (śo)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"200 du $6\" (OCR of du so). Reader only, the writer never writes the spaced hundred: Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 61954: \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য রূপ\", CLDR \"100: <<শো[ >>];\" and Wiktionary \"একশ\" write it as one word"
   },
   {
    "word": "হাজার",
@@ -988,7 +988,7 @@
    "role": "scale_numeral",
    "value": 7,
    "stems": {"কোটি": ["bn.classifier"]},
-   "source": "SILVER (Wiktionary only): en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 10,000,000 (107), Cardinal: \"কোটি (kōṭi)\"; row 1010: \"হাজার কোটি (hajar kōṭi)\""
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 257 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_koti.html), entry কোটি: \"ten million, a crore\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 45443: \"কোটি /কোটি/ [স. খকুট*ই] বি. ১,০০,০০,০০০\"; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 10,000,000 (107), Cardinal: \"কোটি (kōṭi)\"; row 1010: \"হাজার কোটি (hajar kōṭi)\""
   },
   {
    "word": "প্রথম",
@@ -1000,7 +1000,7 @@
    "word": "পহেলা",
    "role": "ordinal",
    "value": "1",
-   "source": "SILVER (Wiktionary only): en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 1, Ordinal: \"প্রথম (prothom), পহেলা (pohela)\""
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 631 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_pahela.html), entry পহেলা: \"for. & obs. form of পয়লা ।\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 109562: \"পহেলা /পহেলা/ [হি.] বি. মাসের প্রথম দিন বা তারিখ (পহেলা বৈশাখ)। বিণ. ১ প্রথম।\"; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 1, Ordinal: \"প্রথম (prothom), পহেলা (pohela)\""
   },
   {
    "word": "দ্বিতীয়",
@@ -1852,13 +1852,13 @@
    "word": "আধা",
    "role": "half",
    "ambiguous": true,
-   "source": "SILVER: no saved source prints the Bengali-script spelling. Thompson, Bengali (LOALL 18, 2012), Appendix II, p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"adha/adh half\", \"adha keji 500 grams\"; 9.3.1, p. 345: \"adh, adha, ordhek\". The Bengali spelling আধা is the script form of \"adha\", as আধ is of \"adh\" in en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 2, Fractional: \"অর্ধেক (ordhek), আধ (adh)\""
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), line 20719: \"আধা /আধা/ [বা.] বিণ. অর্ধ, অর্ধেক। বি. অর্ধাংশ।\"; Samsad Bengali-English Dictionary (DSAL), p. 112 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_adha.html), entry আধ, আধা: \"half\"; Thompson, Bengali (LOALL 18, 2012), Appendix II, p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"adha/adh half\""
   },
   {
    "word": "তৃতীয়াংশ",
    "role": "denominator",
    "value": "3",
-   "source": "SILVER: no saved source prints তৃতীয়াংশ. It is তৃতীয় (third) and অংশ (part), as চতুর্থাংশ is চতুর্থ and অংশ: en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), Ordinal: \"তৃতীয় ( tritiẏo )\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry অংশ: \"অংশ /অংশো/ [স্‌. খঅন্শ্+অ] বি. ১. ভাগ\"."
+   "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR, page not recoverable, OCR line given), lines 81991, 83165: \"একভাগ, এক-তৃতীয়াংশ ।\" and \"উৎপাদিত ফসলের দুই_তৃতীয়াংশের দাবি\"; Samsad has no headword তৃতীয়াংশ"
   },
   {
    "word": "চতুর্থাংশ",
@@ -1993,7 +1993,7 @@
         {"value": "26", "text": "ছাব্বিশ;"},
         {"value": "27", "text": "সাতাশ;"},
         {"value": "28", "text": "আঠাশ;"},
-        {"value": "29", "text": "উনতিরিশ;"},
+        {"value": "29", "text": "উনত্রিশ;"},
         {"value": "30", "text": "তিরিশ;"},
         {"value": "31", "text": "একত্রিশ;"},
         {"value": "32", "text": "বত্রিশ;"},
@@ -2064,7 +2064,7 @@
         {"value": "97", "text": "সাতানব্বই;"},
         {"value": "98", "text": "আটানব্বই;"},
         {"value": "99", "text": "নিরানব্বই;"},
-        {"value": "100", "text": "←%hundreds←[ →→];", "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the hundred is one word; the rule sets cardinal-spaced and cardinal-spaced-kuri give the spaced form \"তিন শ\""},
+        {"value": "100", "text": "←%hundreds←[ →→];", "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the hundred is one word, never the spaced \"তিন শ\"; Wiktionary, row 100, writes \"একশ\" as one word"},
         {"value": "1000", "text": "←← হাজার[ →→];"},
         {"value": "100000", "text": "←← লাখ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
@@ -2092,22 +2092,6 @@
         {"value": "20", "text": "কুড়ি;"},
         {"value": "21", "text": "=%cardinal=;"},
         {"value": "100", "text": "←%hundreds←[ →→];"},
-        {"value": "1000", "text": "←← হাজার[ →→];"},
-        {"value": "100000", "text": "←← লাখ[ →→];"},
-        {"value": "10000000", "text": "←← কোটি[ →→];"}
-      ]},
-      "cardinal-spaced": {"source": "SILVER: a count of hundreds reads the unit, a space and \"শ\" (\"দুই শ\"). en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100: \"একশ (ekoś), শ (śo)\" writes the one word \"একশ\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"100 zk so\", \"200 du $6\" writes two words in roman script and \"du\" for 2. No saved source writes 200 in Bengali script", "rules": [
-        {"value": "-x", "text": "ঋণ →→;"},
-        {"value": "0", "text": "=%cardinal=;"},
-        {"value": "100", "text": "←← শ[ →→];", "source": "SILVER: a count of hundreds reads the unit, a space and \"শ\" (\"দুই শ\"). en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100: \"একশ (ekoś), শ (śo)\" writes the one word \"একশ\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"100 zk so\", \"200 du $6\" writes two words in roman script and \"du\" for 2. No saved source writes 200 in Bengali script"},
-        {"value": "1000", "text": "←← হাজার[ →→];"},
-        {"value": "100000", "text": "←← লাখ[ →→];"},
-        {"value": "10000000", "text": "←← কোটি[ →→];"}
-      ]},
-      "cardinal-spaced-kuri": {"source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"20 bis/kuri\". SILVER: a count of hundreds reads the unit, a space and \"শ\" (\"দুই শ\"). en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 100: \"একশ (ekoś), শ (śo)\" writes the one word \"একশ\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"100 zk so\", \"200 du $6\" writes two words in roman script and \"du\" for 2. No saved source writes 200 in Bengali script", "rules": [
-        {"value": "-x", "text": "ঋণ →→;"},
-        {"value": "0", "text": "=%cardinal-kuri=;"},
-        {"value": "100", "text": "←← শ[ →→];"},
         {"value": "1000", "text": "←← হাজার[ →→];"},
         {"value": "100000", "text": "←← লাখ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
@@ -2155,7 +2139,7 @@
         {"value": "26", "text": "ছাব্বিশ;"},
         {"value": "27", "text": "সাতাশ;"},
         {"value": "28", "text": "আঠাশ;"},
-        {"value": "29", "text": "উনতিরিশ;"},
+        {"value": "29", "text": "উনত্রিশ;"},
         {"value": "30", "text": "তিরিশ;"},
         {"value": "31", "text": "একত্রিশ;"},
         {"value": "32", "text": "বত্রিশ;"},
@@ -2232,8 +2216,8 @@
         {"value": "10000000", "text": "←← কোটি[ →→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced", "reason": "variant_spelling"}, {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
-    "decimal": {"word": "দশমিক", "places": 3, "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark."},
-    "fraction": {"mixed": false, "limit": 2, "ordinal": false, "joiner": "-", "plural": "", "single": "", "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা", "5/4": "সওয়া", "3/2": "দেড়", "5/2": "আড়াই"}, "mixed_words": {"1/4": "সওয়া {whole}", "1/2": "সাড়ে {whole}", "3/4": "পৌনে {next}"}, "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". SILVER: তৃতীয়াংশ, which no saved source prints, is তৃতীয় and অংশ as চতুর্থাংশ is চতুর্থ and অংশ. Samsad Bengali-English Dictionary (DSAL), p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter.\"; p. 1002 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_sare.html), entry সাড়ে: \"including also a half. সাড়ে দশ ten and a half.\"; p. 668 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_paune.html), entry পৌনে: \"three quarters of, three-fourths ( পৌনে এক দিন ); a quarter to ( পৌনে বারোটা ).\"; p. 515 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_der.html), entry দেড়: \"one and a half (of)\"; p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_arai.html), entry আড়াই: \"two and a half times.\" Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\", \"two and a half arai\"."}
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
+    "decimal": {"word": "দশমিক", "places": 3, "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"x.x: << দশমিক >>;\". Each digit after দশমিক reads as one cardinal (\"দশমিক নয় সাত\" for .97): ICU4J 79 RuleBasedNumberFormat class doc, fraction rule (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"The fractional part is formatted as a series of single-digit numbers\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry দশমিক: \"দশমিক /দশোমিক/ [বা.] বি. কোনো রাশির দশমাংশের গণনাপদ্ধতিবিশেষ\"."},
+    "fraction": {"mixed": false, "limit": 2, "ordinal": false, "joiner": "-", "plural": "", "single": "", "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা", "5/4": "সওয়া", "3/2": "দেড়", "5/2": "আড়াই"}, "mixed_words": {"1/4": "সওয়া {whole}", "1/2": "সাড়ে {whole}", "3/4": "পৌনে {next}"}, "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". definitions (OCR lines 81991, 83165): \"একভাগ, এক-তৃতীয়াংশ ।\" and \"উৎপাদিত ফসলের দুই_তৃতীয়াংশের দাবি\". Samsad Bengali-English Dictionary (DSAL), p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter.\"; p. 1002 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_sare.html), entry সাড়ে: \"including also a half. সাড়ে দশ ten and a half.\"; p. 668 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_paune.html), entry পৌনে: \"three quarters of, three-fourths ( পৌনে এক দিন ); a quarter to ( পৌনে বারোটা ).\"; p. 515 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_der.html), entry দেড়: \"one and a half (of)\"; p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_arai.html), entry আড়াই: \"two and a half times.\" Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\", \"two and a half arai\"."}
   }
 }
