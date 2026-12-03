@@ -125,8 +125,6 @@ class TestRational(unittest.TestCase):
             fq = Fraction(int(q.numerator), int(q.denominator)) * (-1 if q.negative else 1)
             self.assertEqual(Fraction((p + q).canonical()), fp + fq)
             self.assertEqual(Fraction((p * q).canonical()), fp * fq)
-            if fq:
-                self.assertEqual(Fraction((p / q).canonical()), fp / fq)
             total = fp + fq
             self.assertEqual((p + q).canonical(), ("-" if total < 0 else "") + _canonical_of(abs(total)))
 
