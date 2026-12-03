@@ -53,6 +53,13 @@ class TestWholeArithmetic(unittest.TestCase):
                              str(abs(x - y)))
             self.assertEqual(digits.divide_whole(a, b[:30]), tuple(map(str, divmod(x, int(b[:30])))))
 
+    def test_divide_whole_by_a_power_of_ten(self):
+        for a in ("0", "7", "99", "100", "1234567", "000123", "1000000"):
+            for places in range(8):
+                b = "1" + "0" * places
+                with self.subTest(a=a, b=b):
+                    self.assertEqual(digits.divide_whole(a, b), tuple(map(str, divmod(int(a), int(b)))))
+
     def test_divide_whole_and_gcd(self):
         rng = random.Random(3)
         for _ in range(1000 * CASES):
@@ -105,7 +112,7 @@ class TestRational(unittest.TestCase):
                                 1000, 1024, 3125, rng.randint(1, 10 ** 6))))
             expected = Fraction(int(a), int(b))
             with self.subTest(a=a, b=b):
-                got = digits.divide(a, b)
+                got = Rational(a, b).canonical()
                 self.assertEqual(got, _canonical_of(expected))
                 self.assertEqual(Fraction(got), expected)
 
