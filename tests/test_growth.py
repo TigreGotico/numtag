@@ -80,14 +80,16 @@ class TestGrowth(unittest.TestCase):
 
     def test_plain_prose_reads_fast(self):
         # Measured on a quiet machine: 2,000 words of prose take under 20 ms.
-        # The budget is 60 ms, times 3 for a loaded CI runner. Load only makes
-        # a measure larger, so the lowest of up to ATTEMPTS counts.
+        # The budget is 60 ms, times 3 for a loaded CI runner. A linear reader
+        # gives a ratio of 2 and a quadratic one 4, so the ratio budget is 3.
+        # Load on the 4,000-word run makes the ratio larger and load on the
+        # 2,000-word run makes it smaller, so the lowest of up to ATTEMPTS counts.
         measures = []
         while len(measures) < ATTEMPTS and (not measures or min(m[0] for m in measures) >= 0.060 * 3
-                                            or min(m[1] / m[0] for m in measures) >= 2.2):
+                                            or min(m[1] / m[0] for m in measures) >= 3.0):
             measures.append((best_time(prose(2000), "en"), best_time(prose(4000), "en")))
         self.assertLess(min(m[0] for m in measures), 0.060 * 3, f"2000 words, seconds: {measures}")
-        self.assertLess(min(m[1] / m[0] for m in measures), 2.2, f"4000 words over 2000 words: {measures}")
+        self.assertLess(min(m[1] / m[0] for m in measures), 3.0, f"4000 words over 2000 words: {measures}")
 
     def test_a_long_number_run_and_a_long_digit_token(self):
         # Budgets are the dev times (224 ms and 201 ms), times 3: a reader
