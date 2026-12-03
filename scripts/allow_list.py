@@ -726,12 +726,11 @@ def category_sv(row, got):
 
 AR_CLDR = "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml)"
 SRC.update({
- "ar_joined_hundred": "Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»: the writer gives \"ثلاث مئة\" first; ovos-number-parser writes the joined form \"ثلاثمئة\", which the reader reads.",
+ "ar_joined_hundred": "Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»: the writer gives \"ثلاث مئة\" first and the joined \"ثلاثمئة\", which ovos-number-parser writes, as a later variant.",
  "ar_minus": AR_CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\"; ovos-number-parser writes \"سالب\".",
  "ar_decimal": AR_CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; ovos-number-parser writes \"فاصلة\".",
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
  "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999, below ترليون, which the lexicon reads as 10^12 in the short scale and 10^18 in the long scale; outside it spell raises ValueError.",
- "ar_case": "numtag/lexicon/ar.json, the ar writer: the cardinal form has no case forms, so a call that names a case raises ValueError (docs/lexicon-format.md, Forms); ovos-number-parser writes the oblique forms (\"اثنين\", \"ألفين\") for the accusative and the genitive; this writer gives the nominative only.",
  "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
  "ar_no_fraction": "numtag/lexicon/ar.json, the ar writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
 })
@@ -744,7 +743,6 @@ def category_ar(row, got):
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
         return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
     if got == {"err": "ValueError"}:
-        if kw.get("case"): return "ar_case"
         if row["fn"] == "ordinal": return "ar_no_ordinal"
         if row["fn"] == "fraction": return "ar_no_fraction"
         return "ar_range"

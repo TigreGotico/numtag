@@ -1681,7 +1681,7 @@ class TestArabic(unittest.TestCase):
         # Wright §325 Rem. a: "For مائة we also find مئة"
         self.assertEqual(self.all("100"), ["مئة", "مائة"])
         self.assertEqual(self.all("200"), ["مئتان", "مائتان"])
-        self.assertEqual(self.all("300"), ["ثلاث مئة", "ثلاث مائة"])
+        self.assertEqual(self.all("300"), ["ثلاث مئة", "ثلاث مائة", "ثلاثمئة", "ثلاثمائة"])
         self.assertEqual([s.reason.value for s in spell("100", "ar")], ["standard", "variant_spelling"])
 
     def test_thousands(self):
@@ -1714,6 +1714,63 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("-5"), "ناقص خمسة")
         with self.assertRaises(ValueError):
             spell("1000000000000", "ar")
+
+    def test_the_joined_hundreds_come_after_the_apart_forms(self):
+        # Cairo Academy fatwa 23 «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; SILVER for the joined مئة: the text2spoken
+        # ar rows ar-041 «خمسمئة», ar-310, ar-358 «ثلاثمئة», ar-366 and ar-371 (Ryding 2005, pp. 348 and 350)
+        self.assertEqual(self.all("500"), ["خمس مئة", "خمس مائة", "خمسمئة", "خمسمائة"])
+        self.assertEqual(self.all("500", "feminine"), ["خمس مئة", "خمس مائة", "خمسمئة", "خمسمائة"])
+        self.assertEqual([s.reason.value for s in spell("500", "ar")], ["standard"] + ["variant_spelling"] * 3)
+        self.assertEqual([self.all(str(n))[2] for n in range(300, 1000, 100)],
+                         ["ثلاثمئة", "أربعمئة", "خمسمئة", "ستمئة", "سبعمئة", "ثمانمئة", "تسعمئة"])
+        self.assertEqual(self.all("1350")[2], "ألف وثلاثمئة وخمسون")
+        self.assertEqual(self.all("300000")[2], "ثلاثمئة ألف")
+        self.assertEqual(self.all("100"), ["مئة", "مائة"])
+
+    def test_the_nominative_is_the_default(self):
+        # Wright §308 (2), §322 Rem. c, §323 Rem. b: nominative اثنان, اثنا عشر, -ūna, مئتان, ألفان
+        cases = {"2": "اثنان", "12": "اثنا عشر", "20": "عشرون", "21": "واحد وعشرون", "200": "مئتان", "2000": "ألفان",
+                 "500": "خمس مئة"}
+        for value, words in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(self.say(value), words)
+                self.assertEqual(spell(value, "ar", case="nominative")[0].text, words)
+        self.assertEqual([spell(v, "ar", gender="feminine", case="nominative")[0].text for v in ("2", "12")],
+                         ["اثنتان", "اثنتا عشرة"])
+
+    def test_the_genitive_and_the_accusative_are_the_oblique(self):
+        # Wright §308 (2) pp. 234-235 (dual -ayni), §322 Rem. c p. 256 (اثني عشر), §323 Rem. b p. 257 (tens -īna);
+        # SILVER: مئتين, ألفين and the unit 2 inside a compound
+        masculine = {"2": "اثنين", "12": "اثني عشر", "20": "عشرين", "21": "واحد وعشرين", "22": "اثنين وعشرين",
+                     "90": "تسعين", "200": "مئتين", "2000": "ألفين", "500": "خمس مئة", "13": "ثلاثة عشر",
+                     "102": "مئة واثنين", "2222": "ألفين ومئتين واثنين وعشرين", "200000": "مئتي ألف",
+                     "2000000": "مليونين"}
+        feminine = {"2": "اثنتين", "12": "اثنتي عشرة", "20": "عشرين", "21": "واحدة وعشرين", "22": "اثنتين وعشرين",
+                    "200": "مئتين", "2000": "ألفين"}
+        for case in ("genitive", "accusative"):
+            for value, words in masculine.items():
+                with self.subTest(case=case, value=value):
+                    self.assertEqual(spell(value, "ar", case=case)[0].text, words)
+                    self.assertEqual(spell(value, "ar", gender="masculine", case=case)[0].text, words)
+            for value, words in feminine.items():
+                with self.subTest(case=case, gender="feminine", value=value):
+                    self.assertEqual(spell(value, "ar", gender="feminine", case=case)[0].text, words)
+
+    def test_the_oblique_offers_maia_and_the_joined_hundreds(self):
+        self.assertEqual([s.text for s in spell("200", "ar", case="genitive")], ["مئتين", "مائتين"])
+        self.assertEqual([s.text for s in spell("500", "ar", case="genitive")],
+                         ["خمس مئة", "خمس مائة", "خمسمئة", "خمسمائة"])
+
+    def test_the_reader_reads_every_spelling_back_in_every_case(self):
+        failures = []
+        for number in [*range(0, 1001), *range(2000, 3000)]:
+            for case in ("nominative", "genitive", "accusative"):
+                for gender in ("masculine", "feminine"):
+                    for words in [s.text for s in spell(str(number), "ar", gender=gender, case=case)]:
+                        found = [(m.text, m.value, m.kind) for m in tag_numbers(words, "ar")]
+                        if found != [(words, str(number), Kind.CARDINAL)]:
+                            failures.append((number, case, gender, words, found))
+        self.assertEqual(failures[:3], [])
 
     def test_the_reader_reads_every_spelling_back(self):
         rng = random.Random(448)

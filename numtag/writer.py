@@ -260,6 +260,8 @@ class Writer:
             by_case = spec["case"][case]
             if isinstance(by_case, list):
                 return by_case
+            if gender not in by_case and "variants" in by_case:
+                return by_case["variants"]
             if gender not in by_case:
                 raise ValueError(f"{self.name}: case {case!r} needs a gender of {sorted(by_case)}, not {gender!r}")
             return by_case[gender]

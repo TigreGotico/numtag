@@ -63,6 +63,8 @@ def write_revisions() -> None:
 STEPS = [
     ("writer-blocks", writer_commands(), writer_commands(True), ["numtag/lexicon/*.json"]),
     ("allow-lists", allow_commands(), allow_commands(True), ["tests/golden/onp-writers-allow/*.json"]),
+    ("writers-summary", [[PY, "scripts/writers_summary.py"]], [[PY, "scripts/writers_summary.py", "--check"]],
+     ["benchmarks/writers_summary.json"]),
     ("golden-readings", [[PY, "tests/golden.py"]], None, ["tests/golden/readings.jsonl.gz"]),
     ("language-table", [[PY, "scripts/language_table.py", "--measure"]], None,
      ["benchmarks/results.json", "docs/languages/index.md"]),

@@ -20,6 +20,7 @@ GENERATED = [
     *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.json")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.svg")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "tests/golden/revisions").glob("*.txt")),
+    "benchmarks/writers_summary.json",
 ]
 FLOORS = ["tests/gold_floor.json", "tests/hf_benchmark_floor.json"]
 

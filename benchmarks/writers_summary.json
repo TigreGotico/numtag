@@ -1,0 +1,265 @@
+{
+ "harness": "scripts/writers_summary.py",
+ "source": "tests/golden/onp-writers.jsonl.gz",
+ "source_sha256": "343ccf8277553761e3165f29cd931a0994bbed269d2c2d0ba84e804823a9fbc1",
+ "rows": [
+  {
+   "lang": "an",
+   "n": 11349,
+   "agree": 1589,
+   "first_form_agree": 1589
+  },
+  {
+   "lang": "ar",
+   "n": 11973,
+   "agree": 1075,
+   "first_form_agree": 1075
+  },
+  {
+   "lang": "ast",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "az",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "bg",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "ca",
+   "n": 11349,
+   "agree": 8448,
+   "first_form_agree": 8448
+  },
+  {
+   "lang": "cs",
+   "n": 11349,
+   "agree": 7043,
+   "first_form_agree": 7043
+  },
+  {
+   "lang": "da",
+   "n": 11349,
+   "agree": 7727,
+   "first_form_agree": 7727
+  },
+  {
+   "lang": "de",
+   "n": 11349,
+   "agree": 8897,
+   "first_form_agree": 8897
+  },
+  {
+   "lang": "el",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "en",
+   "n": 11349,
+   "agree": 7437,
+   "first_form_agree": 3305
+  },
+  {
+   "lang": "es",
+   "n": 11349,
+   "agree": 10627,
+   "first_form_agree": 10627
+  },
+  {
+   "lang": "et",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "eu",
+   "n": 11349,
+   "agree": 10919,
+   "first_form_agree": 10919
+  },
+  {
+   "lang": "fa",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "fi",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "fr-BE",
+   "n": 11349,
+   "agree": 10108,
+   "first_form_agree": 10108
+  },
+  {
+   "lang": "fr-CH",
+   "n": 11349,
+   "agree": 9990,
+   "first_form_agree": 9990
+  },
+  {
+   "lang": "fr-FR",
+   "n": 11349,
+   "agree": 10244,
+   "first_form_agree": 10244
+  },
+  {
+   "lang": "fy",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "gl",
+   "n": 11349,
+   "agree": 5750,
+   "first_form_agree": 5718
+  },
+  {
+   "lang": "he",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "hr",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "hu",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "id",
+   "n": 11349,
+   "agree": 11290,
+   "first_form_agree": 11290
+  },
+  {
+   "lang": "it",
+   "n": 11349,
+   "agree": 10495,
+   "first_form_agree": 10495
+  },
+  {
+   "lang": "kab",
+   "n": 11349,
+   "agree": 6310,
+   "first_form_agree": 6298
+  },
+  {
+   "lang": "ms",
+   "n": 11349,
+   "agree": 11208,
+   "first_form_agree": 11208
+  },
+  {
+   "lang": "mwl",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "nb",
+   "n": 11349,
+   "agree": 8900,
+   "first_form_agree": 8900
+  },
+  {
+   "lang": "nl",
+   "n": 11349,
+   "agree": 10952,
+   "first_form_agree": 10876
+  },
+  {
+   "lang": "nn",
+   "n": 11349,
+   "agree": 7941,
+   "first_form_agree": 7941
+  },
+  {
+   "lang": "oc",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "pl",
+   "n": 11349,
+   "agree": 10948,
+   "first_form_agree": 10948
+  },
+  {
+   "lang": "pt-BR",
+   "n": 11349,
+   "agree": 10744,
+   "first_form_agree": 10744
+  },
+  {
+   "lang": "pt-PT",
+   "n": 11349,
+   "agree": 10746,
+   "first_form_agree": 10746
+  },
+  {
+   "lang": "ro",
+   "n": 11349,
+   "agree": 5963,
+   "first_form_agree": 5963
+  },
+  {
+   "lang": "ru",
+   "n": 11349,
+   "agree": 10808,
+   "first_form_agree": 10808
+  },
+  {
+   "lang": "sk",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "sl",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "sv",
+   "n": 11349,
+   "agree": 7338,
+   "first_form_agree": 7298
+  },
+  {
+   "lang": "tr",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  },
+  {
+   "lang": "uk",
+   "n": 11349,
+   "agree": 0,
+   "first_form_agree": 0
+  }
+ ]
+}

@@ -57,5 +57,7 @@ A row is right when the set of (start, end, value) that the library gives equals
 
 `python docs/img/plot_benchmarks.py --check` compares each row of the table with the two reports. A script writes [languages/index.md](languages/index.md), which gives the numtag gold score of every language. The rows that numtag misses are in [languages/pt.md](languages/pt.md) and [languages/en.md](languages/en.md). The gold values come from sources and hand arithmetic, not from either library.
 
+The writer agreement with ovos-number-parser, per language, is in `benchmarks/writers_summary.json`. `scripts/writers_summary.py` writes it from `tests/golden/onp-writers.jsonl.gz`.
+
 ---
 [← Design](design.md) · [Home](index.md) · [Roadmap →](roadmap.md)
