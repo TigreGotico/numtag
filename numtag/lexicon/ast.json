@@ -360,6 +360,13 @@
    "source": "Omniglot, \"Numbers in Asturian\" (sources: Wiktionary, languagesandnumbers.com): \"21 ventiuno\", \"31 trenta y uno\", \"101 ciento uno\"; ordinals \"primeru\", \"segundu\", \"terceru\", \"cuartu\", \"quintu\", \"sestu\", \"séptimu\", \"octavu\", \"novenu\", \"décimu\", \"ventésimu\", \"ventésimu primeru\", \"trentésimu\", \"cuarentenu\", \"cincuentenu\", \"sesentenu\", \"setentenu\", \"ochentenu\", \"noventenu\", \"centésimu\", \"milésimu\""
   },
   {
+   "word": "ventiuna",
+   "role": "ten",
+   "value": "21",
+   "gender": "feminine",
+   "source": "Not standard, kept for reading: Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 129 gives one form \"ventiún\" for both genders (\"ventiún homes, ventiún muyeres\"); the writer never writes it. en.wiktionary, Category:Asturian cardinal numbers: \"un\", \"una\", \"dos\", \"venti\", \"ventiún\", \"ventidós\", \"trenta\", \"cien\", \"doscientos\", \"doscientes\", \"cincocientos\", \"cincocientes\", \"quinientos\", \"quinientes\", \"mil\", \"millón\", \"millones\", \"billón\", \"billones\"; \"un\": alt. \"uno\"; \"una\": \"inflection of un f s\"; \"doscientes\": \"inflection of doscientos f\"; \"una\" is the feminine of \"un\", so \"ventiuna\" is the feminine of \"ventiún\""
+  },
+  {
    "word": "ventidós",
    "role": "ten",
    "value": "22",
