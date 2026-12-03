@@ -63,9 +63,10 @@
   },
   "decimal_marker": {
    "value": [
+    "con",
     "coma"
    ],
-   "source": "CLDR 48 numbers, ast (latn): decimal \",\", group \".\"; en.wiktionary, Asturian \"puntu\", noun: \"dot\", \"full stop, period\". \"coma\" comes from ovos-number-parser numbers_ast.py DECIMAL_MARKER (a lead: \"coma\", \"punto\"); en.wiktionary lists Asturian \"coma\" only as a form of \"comer\", so a native speaker must confirm it. The comma marks the decimals, so \"puntu\" is no decimal marker (docs/rulings.md, \"Decimals\")."
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" \"coma\" is a lead from ovos-number-parser numbers_ast.py that a native speaker must confirm. CLDR 48 numbers, ast (latn): decimal \",\", group \".\"; en.wiktionary, Asturian \"puntu\", noun: \"dot\", \"full stop, period\". \"coma\" comes from ovos-number-parser numbers_ast.py DECIMAL_MARKER (a lead: \"coma\", \"punto\"); en.wiktionary lists Asturian \"coma\" only as a form of \"comer\", so a native speaker must confirm it. The comma marks the decimals, so \"puntu\" is no decimal marker (docs/rulings.md, \"Decimals\")."
   },
   "minus": {
    "value": [
@@ -349,8 +350,7 @@
    "word": "ventiún",
    "role": "ten",
    "value": "21",
-   "gender": "masculine",
-   "source": "en.wiktionary, Category:Asturian cardinal numbers: \"un\", \"una\", \"dos\", \"venti\", \"ventiún\", \"ventidós\", \"trenta\", \"cien\", \"doscientos\", \"doscientes\", \"cincocientos\", \"cincocientes\", \"quinientos\", \"quinientes\", \"mil\", \"millón\", \"millones\", \"billón\", \"billones\"; \"un\": alt. \"uno\"; \"una\": \"inflection of un f s\"; \"doscientes\": \"inflection of doscientos f\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 129: \"s'emplega siempre la mesma forma pa masculín y pa femenín. Exemplos: ventiún homes, ventiún muyeres\"; en.wiktionary, Category:Asturian cardinal numbers: \"ventiún\""
   },
   {
    "word": "ventiuno",
@@ -358,13 +358,6 @@
    "value": "21",
    "gender": "masculine",
    "source": "Omniglot, \"Numbers in Asturian\" (sources: Wiktionary, languagesandnumbers.com): \"21 ventiuno\", \"31 trenta y uno\", \"101 ciento uno\"; ordinals \"primeru\", \"segundu\", \"terceru\", \"cuartu\", \"quintu\", \"sestu\", \"séptimu\", \"octavu\", \"novenu\", \"décimu\", \"ventésimu\", \"ventésimu primeru\", \"trentésimu\", \"cuarentenu\", \"cincuentenu\", \"sesentenu\", \"setentenu\", \"ochentenu\", \"noventenu\", \"centésimu\", \"milésimu\""
-  },
-  {
-   "word": "ventiuna",
-   "role": "ten",
-   "value": "21",
-   "gender": "feminine",
-   "source": "en.wiktionary, Category:Asturian cardinal numbers: \"un\", \"una\", \"dos\", \"venti\", \"ventiún\", \"ventidós\", \"trenta\", \"cien\", \"doscientos\", \"doscientes\", \"cincocientos\", \"cincocientes\", \"quinientos\", \"quinientes\", \"mil\", \"millón\", \"millones\", \"billón\", \"billones\"; \"un\": alt. \"uno\"; \"una\": \"inflection of un f s\"; \"doscientes\": \"inflection of doscientos f\"; \"una\" is the feminine of \"un\", so \"ventiuna\" is the feminine of \"ventiún\""
   },
   {
    "word": "ventidós",
@@ -570,27 +563,27 @@
    "word": "millón",
    "role": "scale_noun",
    "rank": 1,
-   "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 128: \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\""
   },
   {
    "word": "millones",
    "role": "scale_noun",
    "rank": 1,
    "plural": true,
-   "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 128: \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\""
   },
   {
    "word": "billón",
    "role": "scale_noun",
    "rank": 2,
-   "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 128: \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\""
   },
   {
    "word": "billones",
    "role": "scale_noun",
    "rank": 2,
    "plural": true,
-   "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 128: \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\""
   },
   {
    "word": "mediu",
@@ -1731,7 +1724,7 @@
   "writer": {
     "source": "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80), and the forms of this lexicon. The block spells the cardinals in the long scale: the scale nouns of this lexicon, 10^(6 × rank), and a count up to 999999 before each.",
     "rulesets": {
-      "cardinal-m": {"source": "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.1 \"un ~ unu (una), dos, tres, cuatro, cinco, seis ~ seyes, siete, ocho, nueve\"; \"diez, once, doce ~ dolce, trece ~ trelce, catorce, quince, dieciséis ~ selce, diecisiete, dieciocho, diecinueve\"; \"venti, trenta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa\"; \"cien ~ cientu, doscientos -es, trescientos -es, cuatrocientos -es, quinientos -es ~ cincocientos -es, seiscientos -es, setecientos -es, ochocientos -es, novecientos -es\"; \"mil, millón\". Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.2 \"Les combinaciones de venti + unidá escríbense xuntes y ensin conxunción: ventiún, ventidós, ventitrés, venticuatro, venticinco, ventiséis, ventisiete, ventiocho\" (the index lists \"ventinueve: 2.7.1.2\"); \"les combinaciones d'otres decenes + unidá escríbense xebraes y con conxunción: trenta y un, trenta y dos, cuarenta y tres, cincuenta y cuatro, sesenta y cinco\"; 2.7.1.3 \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\"; 2.7.1.4 \"dos mil, cinco mil, venti mil\". The scale nouns are the lexicon's long scale: \"millón\", \"billón\", plural \"-ones\", so 10^9 is \"mil millones\". The count before a scale noun is masculine, as the noun is. A bare number and a number before a masculine noun are the same form (\"trenta y un\"). SILVER: no saved source prints the plural millones, the scale noun billón, the feminine una and ventiuna outside the Normes' \"un ~ unu (una)\", or a count before mil in the feminine; the lexicon entries cite en.wiktionary (Asturian \"millón\": \"un millón llobos\", \"dos millones vaques\") and Omniglot, \"Numbers in Asturian\"; \"ventiún mil\" and \"ventiuna mil\" are the count of the lexicon before mil", "rules": [
+      "cardinal-m": {"source": "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.1 \"un ~ unu (una), dos, tres, cuatro, cinco, seis ~ seyes, siete, ocho, nueve\"; \"diez, once, doce ~ dolce, trece ~ trelce, catorce, quince, dieciséis ~ selce, diecisiete, dieciocho, diecinueve\"; \"venti, trenta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa\"; \"cien ~ cientu, doscientos -es, trescientos -es, cuatrocientos -es, quinientos -es ~ cincocientos -es, seiscientos -es, setecientos -es, ochocientos -es, novecientos -es\"; \"mil, millón\". Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.2 \"Les combinaciones de venti + unidá escríbense xuntes y ensin conxunción: ventiún, ventidós, ventitrés, venticuatro, venticinco, ventiséis, ventisiete, ventiocho\" (the index lists \"ventinueve: 2.7.1.2\"); \"les combinaciones d'otres decenes + unidá escríbense xebraes y con conxunción: trenta y un, trenta y dos, cuarenta y tres, cincuenta y cuatro, sesenta y cinco\"; 2.7.1.3 \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\"; 2.7.1.4 \"dos mil, cinco mil, venti mil\". The scale nouns are the lexicon's long scale: \"millón\", \"billón\", plural \"-ones\", so 10^9 is \"mil millones\". The count before a scale noun is masculine, as the noun is. A bare number and a number before a masculine noun are the same form (\"trenta y un\"). Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 127 \"0 cero\"; p. 128 \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\"; p. 129 \"Mentanto que la unidá un una estrema xéneru, cuando s'amiesta a una decena yá non, de manera que s'emplega siempre la mesma forma pa masculín y pa femenín. Exemplos: ventiún homes, ventiún muyeres, … trenta y un gües, trenta y un vaques\", so 21, 31 and 101 have one form in both genders and only the bare 1 has \"una\"; \"101 cientu un\". SILVER: the Gramática prints no count before mil in the feminine, so \"doscientes mil\" and \"ventiún mil\" before mil follow the rule that the count agrees with the noun; the Gramática prints \"200.000 doscientos mil\" in the masculine only", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "cero;"},
         {"value": "1", "text": "un;"},
@@ -1787,7 +1780,7 @@
         {"value": "1000000000000", "text": "un billón[ →→];"},
         {"value": "2000000000000", "text": "←%cardinal-m← billones[ →→];"}
       ]},
-      "cardinal-f": {"source": "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.1 \"un ~ unu (una), dos, tres, cuatro, cinco, seis ~ seyes, siete, ocho, nueve\"; \"diez, once, doce ~ dolce, trece ~ trelce, catorce, quince, dieciséis ~ selce, diecisiete, dieciocho, diecinueve\"; \"venti, trenta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa\"; \"cien ~ cientu, doscientos -es, trescientos -es, cuatrocientos -es, quinientos -es ~ cincocientos -es, seiscientos -es, setecientos -es, ochocientos -es, novecientos -es\"; \"mil, millón\" (\"-es\" ends the hundreds in the feminine: \"mil doscientes\"). Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.2 \"Les combinaciones de venti + unidá escríbense xuntes y ensin conxunción: ventiún, ventidós, ventitrés, venticuatro, venticinco, ventiséis, ventisiete, ventiocho\" (the index lists \"ventinueve: 2.7.1.2\"); \"les combinaciones d'otres decenes + unidá escríbense xebraes y con conxunción: trenta y un, trenta y dos, cuarenta y tres, cincuenta y cuatro, sesenta y cinco\"; 2.7.1.3 \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\"; 2.7.1.4 \"dos mil, cinco mil, venti mil\". SILVER: no saved source prints the plural millones, the scale noun billón, the feminine una and ventiuna outside the Normes' \"un ~ unu (una)\", or a count before mil in the feminine; the lexicon entries cite en.wiktionary (Asturian \"millón\": \"un millón llobos\", \"dos millones vaques\") and Omniglot, \"Numbers in Asturian\"; \"ventiún mil\" and \"ventiuna mil\" are the count of the lexicon before mil", "rules": [
+      "cardinal-f": {"source": "Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.1 \"un ~ unu (una), dos, tres, cuatro, cinco, seis ~ seyes, siete, ocho, nueve\"; \"diez, once, doce ~ dolce, trece ~ trelce, catorce, quince, dieciséis ~ selce, diecisiete, dieciocho, diecinueve\"; \"venti, trenta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa\"; \"cien ~ cientu, doscientos -es, trescientos -es, cuatrocientos -es, quinientos -es ~ cincocientos -es, seiscientos -es, setecientos -es, ochocientos -es, novecientos -es\"; \"mil, millón\" (\"-es\" ends the hundreds in the feminine: \"mil doscientes\"). Academia de la Llingua Asturiana, Normes ortográfiques, 8.ª edición (Papers/Languages/Iberian/Asturian/Normes-Ortografiques-8a-edicion-FINAL-3.pdf), 2.7.1 (p. 80): 2.7.1.2 \"Les combinaciones de venti + unidá escríbense xuntes y ensin conxunción: ventiún, ventidós, ventitrés, venticuatro, venticinco, ventiséis, ventisiete, ventiocho\" (the index lists \"ventinueve: 2.7.1.2\"); \"les combinaciones d'otres decenes + unidá escríbense xebraes y con conxunción: trenta y un, trenta y dos, cuarenta y tres, cincuenta y cuatro, sesenta y cinco\"; 2.7.1.3 \"cientu un, cientu venti, mil doscientes, mil novecientos noventa y ocho\"; 2.7.1.4 \"dos mil, cinco mil, venti mil\". Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 127 \"0 cero\"; p. 128 \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\"; p. 129 \"Mentanto que la unidá un una estrema xéneru, cuando s'amiesta a una decena yá non, de manera que s'emplega siempre la mesma forma pa masculín y pa femenín. Exemplos: ventiún homes, ventiún muyeres, … trenta y un gües, trenta y un vaques\", so 21, 31 and 101 have one form in both genders and only the bare 1 has \"una\"; \"101 cientu un\". SILVER: the Gramática prints no count before mil in the feminine, so \"doscientes mil\" and \"ventiún mil\" before mil follow the rule that the count agrees with the noun; the Gramática prints \"200.000 doscientos mil\" in the masculine only", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "cero;"},
         {"value": "1", "text": "una;"},
@@ -1810,7 +1803,63 @@
         {"value": "18", "text": "dieciocho;"},
         {"value": "19", "text": "diecinueve;"},
         {"value": "20", "text": "venti;"},
-        {"value": "21", "text": "ventiuna;"},
+        {"value": "21", "text": "ventiún;"},
+        {"value": "22", "text": "ventidós;"},
+        {"value": "23", "text": "ventitrés;"},
+        {"value": "24", "text": "venticuatro;"},
+        {"value": "25", "text": "venticinco;"},
+        {"value": "26", "text": "ventiséis;"},
+        {"value": "27", "text": "ventisiete;"},
+        {"value": "28", "text": "ventiocho;"},
+        {"value": "29", "text": "ventinueve;"},
+        {"value": "30", "text": "trenta[ y →%cardinal-f-tail→];"},
+        {"value": "40", "text": "cuarenta[ y →%cardinal-f-tail→];"},
+        {"value": "50", "text": "cincuenta[ y →%cardinal-f-tail→];"},
+        {"value": "60", "text": "sesenta[ y →%cardinal-f-tail→];"},
+        {"value": "70", "text": "setenta[ y →%cardinal-f-tail→];"},
+        {"value": "80", "text": "ochenta[ y →%cardinal-f-tail→];"},
+        {"value": "90", "text": "noventa[ y →%cardinal-f-tail→];"},
+        {"value": "100", "text": "cien;"},
+        {"value": "101", "text": "cientu →%cardinal-f-tail→;"},
+        {"value": "200", "text": "doscientes[ →%cardinal-f-tail→];"},
+        {"value": "300", "text": "trescientes[ →%cardinal-f-tail→];"},
+        {"value": "400", "text": "cuatrocientes[ →%cardinal-f-tail→];"},
+        {"value": "500", "text": "quinientes[ →%cardinal-f-tail→];"},
+        {"value": "600", "text": "seiscientes[ →%cardinal-f-tail→];"},
+        {"value": "700", "text": "setecientes[ →%cardinal-f-tail→];"},
+        {"value": "800", "text": "ochocientes[ →%cardinal-f-tail→];"},
+        {"value": "900", "text": "novecientes[ →%cardinal-f-tail→];"},
+        {"value": "1000", "text": "mil[ →%cardinal-f-tail→];"},
+        {"value": "2000", "text": "←%cardinal-f-tail← mil[ →%cardinal-f-tail→];"},
+        {"value": "1000000", "text": "un millón[ →%cardinal-f-tail→];"},
+        {"value": "2000000", "text": "←%cardinal-m← millones[ →%cardinal-f-tail→];"},
+        {"value": "1000000000000", "text": "un billón[ →%cardinal-f-tail→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billones[ →%cardinal-f-tail→];"}
+      ]},
+      "cardinal-f-tail": {"source": "The feminine of \"cardinal-f\" with \"un\" for 1: Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 127 \"0 cero\"; p. 128 \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\"; p. 129 \"Mentanto que la unidá un una estrema xéneru, cuando s'amiesta a una decena yá non, de manera que s'emplega siempre la mesma forma pa masculín y pa femenín. Exemplos: ventiún homes, ventiún muyeres, … trenta y un gües, trenta y un vaques\", so 21, 31 and 101 have one form in both genders and only the bare 1 has \"una\"; \"101 cientu un\".", "rules": [
+        {"value": "-x", "text": "menos →→;"},
+        {"value": "0", "text": "cero;"},
+        {"value": "1", "text": "un;"},
+        {"value": "2", "text": "dos;"},
+        {"value": "3", "text": "tres;"},
+        {"value": "4", "text": "cuatro;"},
+        {"value": "5", "text": "cinco;"},
+        {"value": "6", "text": "seis;"},
+        {"value": "7", "text": "siete;"},
+        {"value": "8", "text": "ocho;"},
+        {"value": "9", "text": "nueve;"},
+        {"value": "10", "text": "diez;"},
+        {"value": "11", "text": "once;"},
+        {"value": "12", "text": "doce;"},
+        {"value": "13", "text": "trece;"},
+        {"value": "14", "text": "catorce;"},
+        {"value": "15", "text": "quince;"},
+        {"value": "16", "text": "dieciséis;"},
+        {"value": "17", "text": "diecisiete;"},
+        {"value": "18", "text": "dieciocho;"},
+        {"value": "19", "text": "diecinueve;"},
+        {"value": "20", "text": "venti;"},
+        {"value": "21", "text": "ventiún;"},
         {"value": "22", "text": "ventidós;"},
         {"value": "23", "text": "ventitrés;"},
         {"value": "24", "text": "venticuatro;"},
@@ -1837,7 +1886,7 @@
         {"value": "800", "text": "ochocientes[ →→];"},
         {"value": "900", "text": "novecientes[ →→];"},
         {"value": "1000", "text": "mil[ →→];"},
-        {"value": "2000", "text": "←%cardinal-f← mil[ →→];"},
+        {"value": "2000", "text": "←%cardinal-f-tail← mil[ →→];"},
         {"value": "1000000", "text": "un millón[ →→];"},
         {"value": "2000000", "text": "←%cardinal-m← millones[ →→];"},
         {"value": "1000000000000", "text": "un billón[ →→];"},
@@ -1901,6 +1950,6 @@
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}},
-    "decimal": {"word": "coma", "places": 3, "read": "digits", "source": "numtag/lexicon/ast.json, words.decimal_marker \"coma\", a lead from ovos-number-parser numbers_ast.py that a native speaker must confirm. SILVER: each decimal digit is read on its own"}
+    "decimal": {"word": "con", "places": 3, "read": "digits", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" SILVER: each decimal digit is read on its own"}
   }
 }
