@@ -1080,6 +1080,17 @@ class TestNorwegianNynorsk(unittest.TestCase):
                          ["éin", "tjueein", "hundre og ein", "tusen og ein", "éin million", "to millionar"])
         self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["éin", "éi", "eitt"])
 
+    def test_the_lone_one_has_a_spelling_with_no_accent(self):
+        # Språkrådet «Aksentteikn»: "Aksentteikna kan sløyfast i alle ord så nær som i namn."
+        for kw in ({}, {"gender": "masculine"}):
+            self.assertEqual([s.text for s in spell("1", "nn", **kw)], ["éin", "ein"])
+            self.assertEqual([s.text for s in spell("21", "nn", **kw)], ["tjueein"])
+        self.assertEqual([s.text for s in spell("1", "nn", gender="neuter")], ["eitt"])
+
+    def test_the_article_ein_stays_an_article_for_the_reader(self):
+        [mention] = tag_numbers("ein bil", "nn")
+        self.assertEqual((mention.value, mention.confidence, {r.value for r in mention.reasons}), ("1", 0.3, {"article"}))
+
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1", "13", "20", "21", "30", "100", "1000000")],
                          ["første", "trettande", "tjuande", "tjueførste", "trettiande", "hundrede", "millionte"])
@@ -1241,8 +1252,20 @@ class TestNorwegianBokmal(unittest.TestCase):
                           "to milliarder en"])
         self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["en", "ei", "ett"])
         self.assertEqual([[self.say(n, gender=g) for n in ("21", "101", "1001")] for g in ("feminine", "neuter")],
-                         [["tjueen", "hundre og ei", "tusen og ei"], ["tjueett", "hundre og ett", "tusen og ett"]])
+                         [["tjueen", "hundre og ei", "tusen og ei"], ["tjueen", "hundre og ett", "tusen og ett"]])
         self.assertEqual(self.say("1000000"), "én million")
+
+    def test_a_ten_and_one_has_no_gender(self):
+        # grammatikk.no: "Altså heter 21 tjueen (ikke tjueett), 31 blir trettien (ikke trettiett)"
+        for gender in ("masculine", "feminine", "neuter", None):
+            kw = {"gender": gender} if gender else {}
+            self.assertEqual([self.say(n, **kw) for n in ("21", "31", "41", "91")],
+                             ["tjueen", "trettien", "førtien", "nittien"], gender)
+        self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["en", "ei", "ett"])
+
+    def test_the_reader_keeps_tjueett(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("tjueett", "nb")], [("tjueett", "21")])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("trettiett", "nb")], [("trettiett", "31")])
 
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("2", "13", "20", "21", "100", "1000", "2000001")],
@@ -1253,7 +1276,7 @@ class TestNorwegianBokmal(unittest.TestCase):
                          ["en tredel", "to tredeler", "åtte trettendeler", "ni trettifiredeler", "en halv"])
 
     def test_the_count_of_tusen_is_neuter(self):
-        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; neuter "1: ett;", "20: tjue[­→→];"
+        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; the count of tusen is neuter
         self.assertEqual([self.say(n) for n in ("21000", "101000", "2000")], ["tjueett tusen", "hundre og ett tusen", "to tusen"])
         self.assertEqual(self.say("21000", gender="feminine"), "tjueett tusen")
 
@@ -1585,7 +1608,7 @@ class TestOccitan(unittest.TestCase):
                          [["un"], ["dos"], ["vint e un", "vint-e-un"], ["vint e dos", "vint-e-dos"], ["trenta dos"]])
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22", "32")],
                          [["una"], ["doas"], ["vint e una", "vint-e-una"], ["vint e doas", "vint-e-doas"], ["trenta doas"]])
-        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("1", gender="neuter"), ["un"])
         self.assertEqual(self.say("200", gender="feminine"), ["doas cents"])
         self.assertEqual(self.say("2000", gender="feminine"), ["dos mila", "dos mil"])
         self.assertEqual(self.say("22000", gender="feminine")[0], "vint e doas mila")
@@ -1667,7 +1690,7 @@ class TestMirandese(unittest.TestCase):
                          [["un"], ["dous"], ["bint'i un"], ["bint'i dous"]])
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22")],
                          [["ũa", "ua"], ["dues"], ["bint'i ũa", "bint'i ua"], ["bint'i dues"]])
-        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("1", gender="neuter"), ["un"])
         self.assertEqual(self.say("200", gender="feminine"), ["dues ciêntas"])
 
     def test_the_joiner(self):
@@ -2140,7 +2163,7 @@ class TestLoader(unittest.TestCase):
         self.refused(data, "variant: the decimal read 'words' is not 'digits', 'number' or 'fraction'")
 
     def test_a_fraction_decimal_needs_a_lexicon_that_has_it(self):
-        with self.assertRaisesRegex(ValueError, "en: no fraction reading of decimals"):
+        with self.assertRaisesRegex(writer_module.UnsupportedFormError, "en: no fraction reading of decimals"):
             spell("1.5", "en", decimals="fraction")
 
     def test_a_fraction_decimal_with_no_cases_is_refused_by_name(self):
@@ -2210,7 +2233,7 @@ class TestInterpreter(unittest.TestCase):
         variants = Variants(self)
         variants.write("variant", data)
         writer = writer_module._writer("variant")
-        self.assertEqual([writer_module._fraction(writer, "cardinal", f) for f in ("21/3", "2/3", "1/3")],
+        self.assertEqual([writer_module._fraction(writer, "cardinal", f, None) for f in ("21/3", "2/3", "1/3")],
                          ["twenty-one third", "two thirds", "one third"])
 
     def test_a_plural_word_agrees_with_the_quotient(self):
@@ -2309,7 +2332,7 @@ class TestSpell(unittest.TestCase):
         for value in ("٣/٤", "1/ 2", "1.5/2", "1/2.5", "1/2/3", "a/b", "/2", "--1/2", "1/", "/", "1/-"):
             with self.subTest(value=value), self.assertRaises(ValueError) as caught:
                 spell(value, "id")
-            self.assertNotIsInstance(caught.exception, ZeroDivisionError)
+            self.assertNotIn("denominator is zero", str(caught.exception))
         self.assertEqual(spell("-1/2", "id")[0].text, spell("1/-2", "id")[0].text)
 
     def test_the_forms(self):
@@ -2405,7 +2428,7 @@ class TestSpell(unittest.TestCase):
                          ["satu half", "tiga halfs", "tiga dua puluh parts", "tiga dua puluh satu parts", "satu keseribu"])
 
     def test_the_fraction_of_a_zero_denominator_raises(self):
-        with self.assertRaises(ZeroDivisionError):
+        with self.assertRaisesRegex(ValueError, "^denominator is zero: 1/0$"):
             spell("1/0", "id")
 
 

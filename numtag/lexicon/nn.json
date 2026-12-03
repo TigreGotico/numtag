@@ -977,6 +977,12 @@
         {"value": "1000000000000000000", "text": "éin trillion[ →%count→];"},
         {"value": "2000000000000000000", "text": "←%count← trillionar[ →%count→];"}
       ]},
+      "cardinal-m-plain": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"; the lone 1 is \"ein\" with no accent, \"éin\" stays first as the lemma of Nynorskordboka (article 14065)", "rules": [
+        {"value": "-x", "text": "minus →→;"},
+        {"value": "0", "text": "=%cardinal-m=;"},
+        {"value": "1", "text": "ein;", "source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"; the lone 1 is \"ein\" with no accent, \"éin\" stays first as the lemma of Nynorskordboka (article 14065)"},
+        {"value": "2", "text": "=%cardinal-m=;"}
+      ]},
       "count": {"source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale: \"1: éin;\", \"20: tjue[­→→];\", \"100: ←%spellout-cardinal-neuter← hundre[ og →→];\", \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\", \"1000000: éin million[ →→];\", \"2000000: ←← millionar[ →→];\". Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tjueein»: \"grunntalet 21\"; «hundre»: \"bli hundre år\"; «tusen»: \"fleire tusen fans møtte opp\": no count before a lone hundre or tusen", "rules": [
         {"value": "0", "text": "null;"},
         {"value": "1", "text": "ein;"},
@@ -1162,7 +1168,7 @@
         {"value": "200", "text": "←←hundre[og→→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale x.x: \"←← komma →→\"."},
     "scientific": {"times": "gonger ti opphøgd i", "source": "Not checked against a grammar."},
     "fraction": {"mixed": false, "limit": 10, "single": "ein {denominator}", "plural": {"halv": "halve", "del": "delar"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "count", "source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tredel»: \"ein tredel av løna\", plural \"tredelar\"; the writer takes the cardinal form, the first form of each pair. SILVER: \"ein halv\" and \"tre halve\"; a denominator from 100 is one word with \"og\" (\"hundreogeindel\"), as in Bokmål; no saved example."}

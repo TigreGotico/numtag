@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports nineteen names: `tag_numbers`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports twenty-one names: `tag_numbers`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'Form', 'Kind', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_numbers', 'tag_vague_quantities']
+['ARTICLE_CONFIDENCE', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_numbers', 'tag_vague_quantities']
 ```
 
 ## tag_numbers
@@ -383,16 +383,16 @@ ValueError: an amount takes no scale and no lower bound
 spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None) -> tuple[Spelling, ...]
 ```
 
-`spell` writes a number as words. It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language whose lexicon has no `writer` block raises `UnsupportedLanguageError`. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
+`spell` writes a number as words. It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language with a lexicon and no `writer` block raises `NoWriterError`. A language with a writer and no rules for the requested form raises `UnsupportedFormError`. Both are subclasses of `UnsupportedLanguageError`, so a caller that falls back on that class keeps working. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
 
 | Argument | Meaning |
 |---|---|
 | `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone) |
-| `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none ignores it |
+| `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none reads the default. Any other value raises `ValueError` |
 | `case` | A case name that the lexicon lists. Any other case raises `ValueError` |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it |
 | `places` | The count of decimals read, rounded half away from zero. The default is the lexicon's |
-| `scientific` | Read a large or small value as a mantissa and an exponent, where the lexicon has the words for it |
+| `scientific` | Read a large or small value as a mantissa and an exponent. A lexicon with no words for it raises `UnsupportedFormError` |
 | `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"), with the trailing zeros as written ("1.80" reads "um vírgula oitenta"). `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written, or `places` when it is given: "2.50" and "2.5" with `places=2` both read "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
 
 ```python
@@ -420,7 +420,25 @@ A fraction reads its numerator and its denominator in the nominative. For anothe
 'двумя пятыми'
 ```
 
-A whole number above the largest value that the scale words of the lexicon name raises `ValueError`. The message names the language and that value, and `spell` never drops digits to fit. `scientific=True` reads the exponent form instead. An ordinal below its minimum raises `ValueError`, and so does a case that the lexicon lacks. A fraction with a denominator of 0 raises `ZeroDivisionError`.
+A whole number, a negative ordinal, or a term of a fraction above the largest value that the scale words of the lexicon name raises `ValueError`. The message names the language and that value, and `spell` never drops digits to fit. `scientific=True` reads the exponent form instead. Every error of `spell` is a `ValueError`. A problem of the language or the form is an `UnsupportedLanguageError` and a problem of the value is a plain `ValueError`:
+
+| Input | Exception | Message |
+|---|---|---|
+| `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
+| `spell("3", "fi")`, a language with a lexicon and no writer | `NoWriterError` | `no writer for language 'fi'` |
+| `spell("3", "oc", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError` | `oc: no ordinal form` |
+| `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError` | `an: no fraction form` |
+| `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError` | `en: no fraction reading of decimals` |
+| `spell("3/4", "ar")`, a language with no fraction words | `UnsupportedFormError` | `ar: no fraction form` |
+| `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError` | `zh: no scientific form` |
+| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `ValueError` | `en: no words name a number above 999999999999999999999999999999999` |
+| `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `ValueError` | `da: no words name a number above 999999999999999999999` |
+| `spell("1/0", "en")` | `ValueError` | `denominator is zero: 1/0` |
+| `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `ValueError` | `ordinals must be whole numbers from 1` |
+| `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |
+| `spell("3", "en", case="dative")`, a case that the lexicon lacks | `ValueError` | `en: no case 'dative'; it has []` |
+
+A `gender` that the language does not use for the form reads the default. A fraction reads each term as a cardinal, so a numerator or a denominator above the maximum of the cardinal raises as a whole number does.
 
 ```python
 >>> spell("0", "id", form=SpokenForm.ORDINAL)
@@ -434,12 +452,12 @@ ValueError: id: no case 'genitive'; it has []
 >>> spell("1", "fi")
 Traceback (most recent call last):
   ...
-numtag.lexicon.UnsupportedLanguageError: no writer for language 'fi'
+numtag.writer.NoWriterError: no writer for language 'fi'
 ```
 
 ## Spelling
 
-A `Spelling` is a frozen dataclass of `text`, `reason` and `rank`. The `rank` is the place in the list of the lexicon, from 0. The `reason` is a `SpellingReason`: `standard`, `no_conjunction`, `year_pairs`, `plain`, `counting`, `variant_spelling` or `strong` (the declension with no article before the number: de "drittem" after "dritten"). A lexicon lists the spellings of a form in the order that its sources set, and numtag computes no score. A difference of region ("dezasseis" and "dezesseis") is a different lexicon and not a rank.
+A `Spelling` is a frozen dataclass of `text`, `reason` and `rank`. The `rank` is the place in the list of the lexicon, from 0. The `reason` is a `SpellingReason`: `standard`, `no_conjunction`, `variant_spelling` or `strong` (the declension with no article before the number: de "drittem" after "dritten"). A lexicon lists the spellings of a form in the order that its sources set, and numtag computes no score. A difference of region ("dezasseis" and "dezesseis") is a different lexicon and not a rank.
 
 ## NumberMention.spoken
 
