@@ -761,7 +761,9 @@ class TestRoundTrip(unittest.TestCase):
                     continue
                 words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
-                if found != [(words, str(number), Kind.ORDINAL)] and not _skipped(ORDINAL_SKIPS, lang, words):
+                # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
+                kind = Kind.CARDINAL if lang == "ar" and number >= 20 and number % 10 == 0 else Kind.ORDINAL
+                if found != [(words, str(number), kind)] and not _skipped(ORDINAL_SKIPS, lang, words):
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
@@ -1992,7 +1994,9 @@ class TestArabic(unittest.TestCase):
             for n in range(1, 100):
                 for text in self.ordinals(str(n), gender):
                     mentions = tag_numbers(text, "ar")
-                    self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(text, str(n), Kind.ORDINAL)], (gender, n))
+                    # Wright §330: the ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
+                    kind = Kind.CARDINAL if n >= 20 and n % 10 == 0 else Kind.ORDINAL
+                    self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(text, str(n), kind)], (gender, n))
 
     def test_ordinals_in_the_oblique(self):
         # Wright §330 p. 262 prints the accusative "الحادي والعشرين" (the twenty-first); §323 Rem. b p. 257: the tens end
@@ -2018,7 +2022,9 @@ class TestArabic(unittest.TestCase):
                 for n in range(1, 100):
                     for s in spell(str(n), "ar", form=SpokenForm.ORDINAL, gender=gender, case=case):
                         mentions = tag_numbers(s.text, "ar")
-                        self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), Kind.ORDINAL)], (case, gender, n))
+                        # Wright §330: the ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
+                        kind = Kind.CARDINAL if n >= 20 and n % 10 == 0 else Kind.ORDINAL
+                        self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), kind)], (case, gender, n))
 
     def test_ordinal_limits(self):
         # the writer covers 1 to 99; the Academy's 100 and above ("المئة والثالثة والعشرون") is no one-ordinal reading

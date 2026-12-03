@@ -1274,113 +1274,97 @@
       "word": "العشرون",
       "role": "ten",
       "value": "20",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"20: العشرون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"20: العشرون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "العشرين",
       "role": "ten",
       "value": "20",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "الثلاثون",
       "role": "ten",
       "value": "30",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"30: الثلاثون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"30: الثلاثون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "الثلاثين",
       "role": "ten",
       "value": "30",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "الأربعون",
       "role": "ten",
       "value": "40",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"40: الأربعون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"40: الأربعون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "الأربعين",
       "role": "ten",
       "value": "40",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "الخمسون",
       "role": "ten",
       "value": "50",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"50: الخمسون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"50: الخمسون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "الخمسين",
       "role": "ten",
       "value": "50",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "الستون",
       "role": "ten",
       "value": "60",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"60: الستون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"60: الستون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "الستين",
       "role": "ten",
       "value": "60",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "السبعون",
       "role": "ten",
       "value": "70",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"70: السبعون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"70: السبعون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "السبعين",
       "role": "ten",
       "value": "70",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "الثمانون",
       "role": "ten",
       "value": "80",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"80: الثمانون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"80: الثمانون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "الثمانين",
       "role": "ten",
       "value": "80",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "التسعون",
       "role": "ten",
       "value": "90",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"90: التسعون;\". With the article the form is the ordinal; without it, the cardinal."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals; as عشرون twentieth, العشرون the twentieth\"; CLDR RBNF ar %spellout-ordinal-masculine: \"90: التسعون;\". Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\")."
     },
     {
       "word": "التسعين",
       "role": "ten",
       "value": "90",
-      "ordinal": true,
-      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. With the article the form is the ordinal; without it, the cardinal. SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png), §330 p. 261: \"The ordinals from twentieth to ninetieth are identical in form with the cardinals\"; §323 Rem. b p. 257: the tens end in -ūna in the nominative and in -īna in the oblique. Alone the form reads as the cardinal, as before an ordinal unit it is part of the ordinal compound (\"الحادي والعشرون\"). SILVER: Wright prints the oblique with the article only for 21 (\"الحادي والعشرين\", §330 p. 262); the other tens follow the rule of §323."
     },
     {
       "word": "إثنان",
