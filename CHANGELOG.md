@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.60.0a3](https://github.com/TigreGotico/numtag/tree/0.60.0a3) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a2...0.60.0a3)
+
+**Merged pull requests:**
+
+- feat\(mwl\): cardinal writer [\#578](https://github.com/TigreGotico/numtag/pull/578) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.60.0a2](https://github.com/TigreGotico/numtag/tree/0.60.0a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a1...0.60.0a2)
+
+**Merged pull requests:**
+
+- feat\(ast\): cardinal writer [\#576](https://github.com/TigreGotico/numtag/pull/576) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.60.0a1](https://github.com/TigreGotico/numtag/tree/0.60.0a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a2...0.60.0a1)
+
+**Merged pull requests:**
+
+- feat\(ar\): ordinals [\#580](https://github.com/TigreGotico/numtag/pull/580) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: script-written writer agreement summary [\#577](https://github.com/TigreGotico/numtag/pull/577) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(ar\): oblique case and joined hundreds [\#575](https://github.com/TigreGotico/numtag/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: remove the single CLDR version from the license paragraph [\#574](https://github.com/TigreGotico/numtag/pull/574) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(an\): cardinal writer [\#572](https://github.com/TigreGotico/numtag/pull/572) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(gl\): write decimals the Xunta way [\#569](https://github.com/TigreGotico/numtag/pull/569) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a1...0.59.1a2)
@@ -646,10 +675,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.47.0a1...0.47.0a2)
 
-**Merged pull requests:**
-
-- docs: README, docs index, navigation and plots [\#405](https://github.com/TigreGotico/numtag/pull/405) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.47.0a1](https://github.com/TigreGotico/numtag/tree/0.47.0a1) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.2a1...0.47.0a1)
@@ -669,7 +694,6 @@
 **Merged pull requests:**
 
 - fix\(kab\): Dallet 1982 forms are the standard writer output [\#411](https://github.com/TigreGotico/numtag/pull/411) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ru\): bare scale words, declined prepositional tens, plural ordinals, целых decimals [\#402](https://github.com/TigreGotico/numtag/pull/402) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.46.0a4](https://github.com/TigreGotico/numtag/tree/0.46.0a4) (2026-11-27)
 
@@ -687,10 +711,6 @@
 ## [0.46.0a2](https://github.com/TigreGotico/numtag/tree/0.46.0a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.0a1...0.46.0a2)
-
-**Merged pull requests:**
-
-- chore: integrate the fr, bn, kab, eu, pl/cs and sv reader and writer PRs [\#404](https://github.com/TigreGotico/numtag/pull/404) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.46.0a1](https://github.com/TigreGotico/numtag/tree/0.46.0a1) (2026-11-27)
 

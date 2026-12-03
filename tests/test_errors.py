@@ -84,4 +84,4 @@ def test_every_writer_maximum_reads_back_as_one_mention():
         mentions = tag_numbers(text, path.stem)
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
-    assert checked == 34
+    assert checked == 37
