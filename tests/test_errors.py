@@ -94,7 +94,7 @@ def test_a_fraction_with_a_zero_denominator_is_a_value_error():
 
 
 # languages that have a lexicon and no writer
-NO_WRITER = ["az", "fi", "tr"]
+NO_WRITER = ["az", "fi"]
 
 
 @pytest.mark.parametrize("lang", NO_WRITER)
