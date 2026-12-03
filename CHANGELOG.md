@@ -1,13 +1,20 @@
 # Changelog
 
+## [1.1.1a1](https://github.com/TigreGotico/numtag/tree/1.1.1a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.0a1](https://github.com/TigreGotico/numtag/tree/1.1.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.0.1a1...1.1.0a1)
 
 **Merged pull requests:**
 
-- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat\(ar\): oblique ordinals [\#594](https://github.com/TigreGotico/numtag/pull/594) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.0.1a1](https://github.com/TigreGotico/numtag/tree/1.0.1a1) (2026-12-03)
