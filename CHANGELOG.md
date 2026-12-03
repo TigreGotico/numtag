@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.60.0a4](https://github.com/TigreGotico/numtag/tree/0.60.0a4) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a3...0.60.0a4)
+
+**Merged pull requests:**
+
+- feat\(oc\): cardinal writer [\#581](https://github.com/TigreGotico/numtag/pull/581) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.60.0a3](https://github.com/TigreGotico/numtag/tree/0.60.0a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a2...0.60.0a3)
@@ -706,7 +714,6 @@
 **Merged pull requests:**
 
 - perf: compute radix-10 rule divisors directly [\#409](https://github.com/TigreGotico/numtag/pull/409) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: one readings accessor in the grammar, tagger tidy [\#408](https://github.com/TigreGotico/numtag/pull/408) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.46.0a2](https://github.com/TigreGotico/numtag/tree/0.46.0a2) (2026-11-27)
 
