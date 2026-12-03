@@ -12,7 +12,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 34 have a writer." src="../img/coverage.svg">
+  <img alt="Of 56 lexicons, 56 read cardinals, 55 read ordinals, 53 read fractions and 35 have a writer." src="../img/coverage.svg">
 </picture>
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
@@ -42,7 +42,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
 | `an` | yes | yes | yes | yes | 153 | 153 | 100.0% | [ibero.md](ibero.md) |
 | `ar` | yes | yes | yes | yes | 157 | 156 | 99.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `ast` | yes | yes | yes | no | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
+| `ast` | yes | yes | yes | yes | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
 | `az` | yes | yes | yes | no | 176 | 176 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `bg` | yes | yes | yes | no | 163 | 163 | 100.0% | [slavic.md](slavic.md) |
 | `ca` | yes | yes | yes | yes | 228 | 226 | 99.1% | [ibero.md](ibero.md) |
