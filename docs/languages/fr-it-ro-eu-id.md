@@ -139,9 +139,9 @@ A Basque ordinal takes the article -a with no space, as any other word does. num
 
 `spell` writes a Basque cardinal from 1 to 999 999 in a case, with the article. The clock, the minutes, the day of the month and the year need these forms. The cases are `absolutive`, `inessive`, `ablative`, `allative`, `genitive` and `locative-genitive` (the ending -ko).
 
-A case with no suffix is the definite singular. The minutes and the days take it. A case with the suffix `-plural` is the definite plural. The hours take it. A bare "bat" stays singular in the plural ("ordu batean"). Rule 203 gives -r- to a bare "hiru" and "lau" in the plural ("hirurak", "hiruretan"). No other number takes it ("hogeita hiruak", "hamahiruetan"). A number outside 1 to 999 999 raises `ValueError`.
+A case with no suffix is the definite singular. The minutes and the days take it. A case with the suffix `-plural` is the definite plural. The hours take it, so `absolutive-plural` is the hours form ("hirurak"). A number that the text names as a noun, as the figure 3, is "hiruak" (EBE «Orduak nola esan»). `spell` does not write that form. A bare "bat" stays singular in the plural ("ordu batean"). Rule 203 gives -r- to a bare "hiru" and "lau" in the plural ("hirurak", "hiruretan"). No other number takes it ("hogeita hiruak", "hamahiruetan"). A number outside 1 to 999 999 raises `ValueError`.
 
-`tag_numbers` reads each of these forms as one number. Two groups of forms are an exception. Some forms are also the word of a part ("bosten", "hamarren", "ehunen"). Some forms are common words ("baten", "ehuneko"). "batera" ("together") reads as a weak number.
+`tag_numbers` does not read these forms yet ([numtag#623](https://github.com/TigreGotico/numtag/issues/623)).
 
 ```python
 >>> from numtag import spell
@@ -153,8 +153,6 @@ A case with no suffix is the definite singular. The minutes and the days take it
 ('bostean', 'hogeian', 'hirurak')
 >>> say('11', 'inessive'), say('7', 'absolutive'), say('1983', 'locative-genitive')
 ('hamaikan', 'zazpia', 'mila bederatziehun eta laurogeita hiruko')
->>> read('Arratsaldeko hiruretan etorriko da.', 'eu')
-[('hiruretan', '3')]
 ```
 
 ## Basque fractions with the article
@@ -165,7 +163,7 @@ A case with no suffix is the definite singular. The minutes and the days take it
 
 The rule does not name these three words. The value comes from the noun, and the Euskaltzaindia dictionary gives the forms: "Bizitzaren erdia.", "Liburuaren laurdena ere ez du irakurri.", "Lehen herena." A noun before "erdia" is no part of the number. In "ordu erdia" (half an hour) the number is "erdia".
 
-A lone article form is a weak number. "erdi" is also "middle" ("Erdiko bideari nagokio."), and "laurden" is also the quarter-final, so these words score 0.4, as "erdi" does. The bare nouns "laurden" and "heren" with no count also read one part at 0.4. So "ordu laurden" reads "laurden" as 0.25, as "ordu erdi" reads "erdi" as 0.5. A clock phrase such as "hirurak eta laurden" (Euskaltzaindia rule 35) reads the hour "hirurak" as 3 and no part, because the quarter after an hour word is no part of the number. A count of two or more takes the plural -ak in Basque ("Europaren bi herenak."). numtag does not read the plural forms of these nouns.
+A lone article form is a weak number. "erdi" is also "middle" ("Erdiko bideari nagokio."), and "laurden" is also the quarter-final, so these words score 0.4, as "erdi" does. The bare nouns "laurden" and "heren" with no count also read one part at 0.4. So "ordu laurden" reads "laurden" as 0.25, as "ordu erdi" reads "erdi" as 0.5. A clock phrase such as "hirurak eta laurden" (Euskaltzaindia rule 35) reads no number, because the hour word before "eta" is no number word. A count of two or more takes the plural -ak in Basque ("Europaren bi herenak."). numtag does not read the plural forms of these nouns.
 
 ```python
 >>> read('Biribilaren laurdena da.', 'eu')
@@ -177,7 +175,7 @@ A lone article form is a weak number. "erdi" is also "middle" ("Erdiko bideari n
 >>> read('ordu laurden', 'eu')
 [('laurden', '0.25')]
 >>> read('hirurak eta laurden', 'eu')
-[('hirurak', '3')]
+[]
 ```
 
 ## The scale

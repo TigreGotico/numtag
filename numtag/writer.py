@@ -61,6 +61,14 @@ class _Rule:
     round: tuple | None = None  # the tokens read when the remainder is 0 ("dwutysięczny" beside "dwa tysiące pierwszy")
 
 
+class NoRule(ValueError):
+    """A rule set has no rule for the number, or for a negative number."""
+
+    def __init__(self, ruleset: str, number: str, negative: bool = False):
+        super().__init__(f"rule set {ruleset!r} has no rule for " + ("negative numbers" if negative else number))
+        self.number, self.negative = number, negative
+
+
 class _Ruleset:
     def __init__(self, name: str, rules: list[dict]):
         self.name = name
@@ -84,7 +92,7 @@ class _Ruleset:
                 break
             found = rule
         if found is None:
-            raise ValueError(f"rule set {self.name!r} has no rule for {number}")
+            raise NoRule(self.name, number)
         return found
 
 
@@ -203,7 +211,7 @@ class Writer:
         number = digits.normalise(number)
         if negative:
             if ruleset.negative is None:
-                raise ValueError(f"rule set {ruleset.name!r} has no rule for negative numbers")
+                raise NoRule(ruleset.name, number, negative=True)
             return self._fill(ruleset.negative, ruleset, number, "1", number)
         rule = ruleset.find(number)
         quotient, remainder = digits.divide_whole(number, rule.divisor)
@@ -345,8 +353,13 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for variant in writer.variants(form, gender, case, scale):
-            text = _speak(writer, variant["ruleset"], value, form, places, scientific, read, spec, word, case,
-                          maximum)
+            try:
+                text = _speak(writer, variant["ruleset"], value, form, places, scientific, read, spec, word, case,
+                              maximum)
+            except NoRule as error:
+                if case is None:
+                    raise
+                raise ValueError(_case_range(writer, variant["ruleset"], case, value, error)) from None
             add(text, variant["reason"] if number == 0 else "variant_spelling")
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
@@ -491,6 +504,14 @@ def _abbreviated(name: str, value: str, text: str) -> str | None:
             # zh "两千两" ends on the alternate digit, heard as the unit 两 (tael): keep the standard digit word
             return short[:start] + spell(digit[0].value, name)[0].text
     return None
+
+
+def _case_range(writer: Writer, ruleset: str, case: str, value: str, error: NoRule) -> str:
+    """The message for a number that no rule set of a case names: below its first rule, or above its last."""
+    if error.negative or digits.normalise(error.number) == "0":
+        return f"{writer.name}: case {case!r} has no form for {value}"
+    last = writer.rulesets[ruleset].rules[-1].base
+    return f"{writer.name}: no words name a number above {digits.subtract(last, '1')}"
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,

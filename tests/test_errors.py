@@ -228,3 +228,14 @@ def test_decimals_as_a_fraction_in_a_language_without_the_reading_raises_unsuppo
 
 def test_decimals_as_a_fraction_in_a_language_with_the_reading_spells():
     assert numtag.spell("0.5", "gl", decimals="fraction")[0].text
+
+
+@pytest.mark.parametrize("number, case, message", [
+    ("1000000", "inessive", "^eu: no words name a number above 999999$"),
+    ("1000000", "genitive-plural", "^eu: no words name a number above 999999$"),
+    ("0", "inessive-plural", "^eu: case 'inessive-plural' has no form for 0$"),
+    ("-3", "absolutive", "^eu: case 'absolutive' has no form for -3$"),
+])
+def test_a_case_form_outside_its_range_names_the_language_and_no_rule_set(number, case, message):
+    with pytest.raises(ValueError, match=message):
+        numtag.spell(number, "eu", case=case)
