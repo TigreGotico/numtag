@@ -46,8 +46,54 @@ TENS_O = {n: word[:-2] + "ين" for n, word in TENS.items()}
 HUNDRED_UNITS = {3: "ثلاث", 4: "أربع", 5: "خمس", 6: "ست", 7: "سبع", 8: "ثماني", 9: "تسع"}
 # Written joined, the unit loses its final ي: ثمان + مئة.
 HUNDRED_UNITS_JOINED = {**HUNDRED_UNITS, 8: "ثمان"}
+# Ordinals, the masculine and the feminine column of Wright §328 p. 260 with the article and without it.
+ORD_UNIT_M = "أول ثاني ثالث رابع خامس سادس سابع ثامن تاسع عاشر".split()
+ORD_UNIT_F = "أولى ثانية ثالثة رابعة خامسة سادسة سابعة ثامنة تاسعة عاشرة".split()
+ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
+ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
+ORD_MAXIMUM = "99"
 # 10^exponent, singular, dual, plural.
 SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات")]
+
+
+WRIGHT_ORD = WRIGHT + ", §328 p. 260"
+ORD_DEFINED = ("Wright §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\", so the "
+               "compound takes the article on the unit and on the ten (\"الحادي والعشرون\", \"الرابع والعشرون\"). "
+               "Wright §329 Rem.: the numerals 11 to 19 \"even if defined by the article ... remain unchanged\" (\"الحادي عشر\")")
+ORD_ARTICLE_FIRST = ("The spelling with the article comes first: it is the form of CLDR RBNF ar %spellout-ordinal-masculine "
+                     "(\"1: الأول;\", \"2: الثاني;\", \"21: >%%ordinal-ones-masculine> والعشرون;\") and of Wright's defined forms. "
+                     "The spelling without it is Wright's printed list")
+SILVER_ORD_FEM = ("SILVER: Wright prints the feminine of the compound only for 21 (\"حادية وعشرون\"); the feminine unit of 22 to 29 "
+                  "and of the later tens follows from the rule that the ordinals of the units precede the ten and agree "
+                  "with the noun (§330), and from CLDR \"21: >%%ordinal-ones-feminine> والعشرون;\"")
+SILVER_ORD_TENS = ("SILVER: the tens 20 to 90 have the form of the cardinals (§330: \"identical in form with the cardinals\"); "
+                   "the article makes it the ordinal, as Wright prints \"عشرون\" twentieth and \"العشرون\" the twentieth, and "
+                   "CLDR \"20: العشرون;\", \"30: الثلاثون;\". The forms 20 to 90 have no bare ordinal spelling: without the "
+                   "article they are the cardinals")
+
+
+def ordinal_source(g, bare, kind):
+    gender = "Masc." if g == "m" else "Fem."
+    if kind in ("unit", "ones"):
+        text = (WRIGHT_ORD + f", the {gender} column, unvocalised (the page prints the vowel marks): "
+                + ("\"الأول\", \"ثان\", \"ثالث\", \"رابع\", \"خامس\", \"سادس\", \"سابع\", \"ثامن\", \"تاسع\", \"عاشر\"" if g == "m" else
+                   "\"الأولى\", \"ثانية\", \"ثالثة\", \"رابعة\", \"خامسة\", \"سادسة\", \"سابعة\", \"ثامنة\", \"تاسعة\", \"عاشرة\"")
+                + ". Rem. b p. 261: ثان is the form with tanwin; \"with the art.\" it is \"الثاني\"")
+        if kind == "ones":
+            text += (". The unit before a ten stands in its ordinal form, with 1 as \"حاد\" (§330 p. 261: \"حاد وعشرون\"; fem. \"حادية وعشرون\"), "
+                     "\"الحادي\" with the article")
+        if bare:
+            text += ". This rule set writes the form without the article. SILVER: the bare 1 (أول, أولى): Wright prints only the defined form and notes the tanwin of the noun"
+        return text + ". " + ORD_ARTICLE_FIRST
+    if kind == "teen":
+        return (WRIGHT + f", §329 p. 261, the {gender} column: " + (
+            "\"حادي عشر\", \"ثاني عشر\", \"ثالث عشر\", \"رابع عشر\" etc." if g == "m" else
+            "\"حادية عشرة\", \"ثانية عشرة\", \"ثالثة عشرة\", \"رابعة عشرة\" etc.")
+                + ". " + ORD_DEFINED + ". " + ORD_ARTICLE_FIRST)
+    return (WRIGHT + ", §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by "
+            "\"و\" (\"حاد وعشرون\" one and twentieth). " + ORD_DEFINED + ". " + ORD_ARTICLE_FIRST + ". " + SILVER_ORD_TENS
+            + ". " + SILVER_ORD_FEM + ". The writer stops at 99: Cairo Academy fatwa 2091 (" + AR + "majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) "
+            "gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal")
 
 
 def R(value, text, **extra):
@@ -115,8 +161,33 @@ def name(g, ug, maia, cldr_scale, joined, obl):
             + ("-cldr-scale" if cldr_scale else "") + ("-o" if obl else ""))
 
 
-def build():
+def ordinal_rulesets():
+    """The ordinal rule sets 1 to 99: ``ordinal-<g>`` with the article, ``ordinal-<g>-bare`` without it."""
     rs = {}
+    for g, units in (("m", ORD_UNIT_M), ("f", ORD_UNIT_F)):
+        for bare in (False, True):
+            al = "" if bare else "ال"
+            sfx = "-bare" if bare else ""
+            unit = {n: al + units[n - 1] for n in range(1, 11)}
+            if bare and g == "m":
+                unit[2] = "ثان"
+            ones = {n: al + units[n - 1] for n in range(1, 10)}
+            ones[1] = al + ORD_ONES[g][1]
+            if bare and g == "m":
+                ones[1], ones[2] = "حاد", "ثان"
+            teen = {n: f"{al}{units[n - 10 - 1] if n > 11 else ORD_ONES[g][1]} " + ("عشر" if g == "m" else "عشرة")
+                    for n in range(11, 20)}
+            rs[f"ordinal-unit-{g}{sfx}"] = {"source": ordinal_source(g, bare, "unit"), "rules": [R(n, w) for n, w in unit.items()]}
+            rs[f"ordinal-ones-{g}{sfx}"] = {"source": ordinal_source(g, bare, "ones"), "rules": [R(n, w) for n, w in ones.items()]}
+            rs[f"ordinal-teen-{g}{sfx}"] = {"source": ordinal_source(g, bare, "teen"), "rules": [R(n, w) for n, w in teen.items()]}
+            tens = [R(n, f"[→%ordinal-ones-{g}{sfx}→ و{al}|ال]{word}") for n, word in ORD_TENS.items()]
+            rs[f"ordinal-{g}{sfx}"] = {"source": ordinal_source(g, bare, "all"),
+                                       "rules": [R(1, f"=%ordinal-unit-{g}{sfx}="), R(11, f"=%ordinal-teen-{g}{sfx}=")] + tens}
+    return rs
+
+
+def build():
+    rs = ordinal_rulesets()
     for obl in (False, True):
         o = "-o" if obl else ""
         for g in "mf":
@@ -152,13 +223,20 @@ def build():
             + ("" if g == "m" else "A feminine noun takes the feminine form of the last group only. " + ("The unit before a ten stands in the masculine form, as CLDR has it. " if cu else ""))
             + ("The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". " + SILVER_OBLIQUE + ". CLDR has no oblique form, so no CLDR variant is written for it. " if obl else "")
             + SILVER_CHOICE), "rules": cardinal(g, ug, maia, cs, joined, obl)}
-    used = {n for n in rs if n.startswith("cardinal-")}
+    used = {n for n in rs if n.startswith(("cardinal-", "ordinal-"))}
     while True:
         more = used | {ref for n in used for rule in rs[n]["rules"] for ref in re.findall(r"%([a-z0-9-]+)", rule["text"])}
         if more == used:
             break
         used = more
     return {n: rs[n] for n in rs if n in used}
+
+
+def ordinal_form():
+    def variants(g):
+        return [{"ruleset": f"ordinal-{g}", "reason": "standard"}, {"ruleset": f"ordinal-{g}-bare", "reason": "variant_spelling"}]
+    return {"variants": variants("m"), "gender": {"masculine": variants("m"), "feminine": variants("f")},
+            "minimum": "1", "maximum": ORD_MAXIMUM}
 
 
 def forms(rs):
@@ -171,7 +249,8 @@ def forms(rs):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
     return {"cardinal": {"variants": variants("m", False), "gender": {"masculine": variants("m", False), "feminine": variants("f", False)},
                          "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
-                         "maximum": "9" * 12}}
+                         "maximum": "9" * 12},
+            "ordinal": ordinal_form()}
 
 
 rulesets = build()
@@ -179,6 +258,7 @@ block = {
     "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
     "rulesets": rulesets,
     "forms": forms(rulesets),
+    "fraction": None,
     "decimal": {"word": "فاصل", "places": 3, "read": "digits",
                 "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; the lexicon lists the word \"فاصلة\" with en.wiktionary \"فاصلة\": \"comma\", \"decimal point\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals"},
 }
