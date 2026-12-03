@@ -1,12 +1,19 @@
 # Changelog
 
-## [1.1.3a1](https://github.com/TigreGotico/numtag/tree/1.1.3a1) (2026-12-03)
+## [1.1.4a1](https://github.com/TigreGotico/numtag/tree/1.1.4a1) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a2...1.1.3a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a3...1.1.4a1)
 
 **Merged pull requests:**
 
 - fix\(nb\): a ten and one is «tjueen» for every gender [\#616](https://github.com/TigreGotico/numtag/pull/616) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.1.2a3](https://github.com/TigreGotico/numtag/tree/1.1.2a3) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a2...1.1.2a3)
+
+**Merged pull requests:**
+
 - fix: one error contract for spell [\#611](https://github.com/TigreGotico/numtag/pull/611) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - refactor: the reader skips non-number text and builds the grammar once [\#609](https://github.com/TigreGotico/numtag/pull/609) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
