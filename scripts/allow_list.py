@@ -9,6 +9,7 @@ from pathlib import Path
 os.chdir(Path(__file__).parents[1])
 sys.path.insert(0, "tests"); import golden_writers as gw
 from numtag import spell, SpokenForm, tag_numbers
+from numtag.lexicon import writer_block
 lang = sys.argv[1]
 CIB = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/"
 SRC = {
@@ -989,8 +990,12 @@ def above_maximum(row, got):
     if row["fn"] == "ordinal" and "out" in row: return "ordinal_above_maximum"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator"
 _base = {"id": category_digits}.get(lang) or globals().get("category_" + lang.split("-")[0], category)
+SRC["no_scientific"] = (f"numtag/lexicon/{lang}.json has no writer block for the scientific reading, so spell raises UnsupportedFormError, a ValueError, "
+                        f"for scientific=True; ovos-number-parser numbers_{lang}.py has no scientific parameter and reads the plain number.")
+def no_scientific(row, got):
+    return "no_scientific" if row.get("kw", {}).get("scientific") and got == {"err": "ValueError"} and "scientific" not in (writer_block(lang) or {}) else None
 def categorize(row, got):
-    return _base(row, got) or above_maximum(row, got)
+    return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()

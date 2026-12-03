@@ -25,6 +25,10 @@ class NoWriterError(UnsupportedLanguageError):
     """The language has a lexicon and no writer."""
 
 
+class UnsupportedFormError(UnsupportedLanguageError):
+    """The language has a writer and no writer for the form that the call asks for."""
+
+
 class SpokenForm(str, Enum):
     """What the words say about the number."""
     CARDINAL = "cardinal"  # "twenty-one"
@@ -249,7 +253,7 @@ class Writer:
         if spec is None and form in (SpokenForm.YEAR, SpokenForm.DIGITS):
             spec = self.forms["cardinal"]
         if spec is None:
-            raise ValueError(f"{self.name}: no {form.value} form")
+            raise UnsupportedFormError(f"{self.name}: no {form.value} form")
         return spec.get("scale", {}).get(scale or self.scale, spec)
 
     def variants(self, form: SpokenForm, gender: str | None, case: str | None, scale: str | None = None) -> list[dict]:
@@ -326,6 +330,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         raise ValueError(f"decimals is 'digits', 'number' or 'fraction', not {decimals!r}")
     if decimals == "fraction" and "by_case" not in writer.decimal:
         raise ValueError(f"{writer.name}: no fraction reading of decimals")
+    if scientific and "scientific" not in writer.block:
+        raise UnsupportedFormError(f"{writer.name}: no scientific form")
     scale = scale and Scale(scale).value
     spec = writer.spec(form, scale)
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
@@ -620,7 +626,7 @@ def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:
 
 def _fraction(writer: Writer, ruleset: str, value: str, maximum: str | None) -> str:
     if "fraction" in writer.block and writer.block["fraction"] is None:
-        raise ValueError(f"{writer.name}: no fraction words; a fraction has no reading")
+        raise UnsupportedFormError(f"{writer.name}: no fraction form")
     spec = writer.block.get("fraction")
     top, _, bottom = value.partition("/")
     terms = top.removeprefix("-"), bottom.removeprefix("-")

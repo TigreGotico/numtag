@@ -6,10 +6,10 @@ from numtag.tagger import ARTICLE_CONFIDENCE, revision, tag_numbers
 from numtag.vague import tag_vague_quantities
 
 __all__ = ["ARTICLE_CONFIDENCE", "Form", "Kind", "NumberMention", "Part", "Reason", "NoWriterError", "Role", "Scale",
-           "Spelling", "SpellingReason", "SpokenForm", "UnsupportedLanguageError", "VagueKind", "VagueQuantity",
-           "is_canonical_value", "revision", "spell", "tag_numbers", "tag_vague_quantities"]
+           "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "UnsupportedLanguageError", "VagueKind",
+           "VagueQuantity", "is_canonical_value", "revision", "spell", "tag_numbers", "tag_vague_quantities"]
 
-_WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "spell"))
+_WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "spell"))
 
 
 def __getattr__(name: str):

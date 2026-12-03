@@ -178,3 +178,38 @@ def test_a_fraction_within_the_scale_words_still_spells():
 def test_the_spelling_reasons_are_the_ones_that_a_lexicon_uses():
     assert [reason.value for reason in numtag.SpellingReason] == [
         "standard", "no_conjunction", "variant_spelling", "strong"]
+
+
+def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^oc: no ordinal form$"):
+        numtag.spell("3", "oc", form=numtag.SpokenForm.ORDINAL)
+
+
+@pytest.mark.parametrize("lang", ["an", "ast", "mwl"])
+def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error(lang):
+    with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no ordinal form$"):
+        numtag.spell("3/4", lang)
+
+
+def test_a_language_with_no_fraction_words_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^ar: no fraction form$"):
+        numtag.spell("3/4", "ar")
+
+
+def test_a_language_with_no_scientific_reading_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^zh: no scientific form$"):
+        numtag.spell("1500", "zh", scientific=True)
+
+
+def test_an_unsupported_form_error_is_an_unsupported_language_error_and_no_writer_error_is_not_one():
+    assert issubclass(numtag.UnsupportedFormError, UnsupportedLanguageError)
+    assert not issubclass(numtag.UnsupportedFormError, numtag.NoWriterError)
+    assert "UnsupportedFormError" in numtag.__all__
+
+
+def test_a_problem_of_the_value_is_no_unsupported_language_error():
+    for call in (lambda: numtag.spell("1/0", "en"), lambda: numtag.spell("3", "en", gender="f"),
+                 lambda: numtag.spell("1" + "0" * 40, "en")):
+        with pytest.raises(ValueError) as raised:
+            call()
+        assert not isinstance(raised.value, UnsupportedLanguageError)
