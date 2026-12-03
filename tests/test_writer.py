@@ -1585,7 +1585,7 @@ class TestOccitan(unittest.TestCase):
                          [["un"], ["dos"], ["vint e un", "vint-e-un"], ["vint e dos", "vint-e-dos"], ["trenta dos"]])
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22", "32")],
                          [["una"], ["doas"], ["vint e una", "vint-e-una"], ["vint e doas", "vint-e-doas"], ["trenta doas"]])
-        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("1", gender="neuter"), ["un"])
         self.assertEqual(self.say("200", gender="feminine"), ["doas cents"])
         self.assertEqual(self.say("2000", gender="feminine"), ["dos mila", "dos mil"])
         self.assertEqual(self.say("22000", gender="feminine")[0], "vint e doas mila")
@@ -1667,7 +1667,7 @@ class TestMirandese(unittest.TestCase):
                          [["un"], ["dous"], ["bint'i un"], ["bint'i dous"]])
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22")],
                          [["ũa", "ua"], ["dues"], ["bint'i ũa", "bint'i ua"], ["bint'i dues"]])
-        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("1", gender="neuter"), ["un"])
         self.assertEqual(self.say("200", gender="feminine"), ["dues ciêntas"])
 
     def test_the_joiner(self):
@@ -2140,7 +2140,7 @@ class TestLoader(unittest.TestCase):
         self.refused(data, "variant: the decimal read 'words' is not 'digits', 'number' or 'fraction'")
 
     def test_a_fraction_decimal_needs_a_lexicon_that_has_it(self):
-        with self.assertRaisesRegex(ValueError, "en: no fraction reading of decimals"):
+        with self.assertRaisesRegex(writer_module.UnsupportedFormError, "en: no fraction reading of decimals"):
             spell("1.5", "en", decimals="fraction")
 
     def test_a_fraction_decimal_with_no_cases_is_refused_by_name(self):
@@ -2210,7 +2210,7 @@ class TestInterpreter(unittest.TestCase):
         variants = Variants(self)
         variants.write("variant", data)
         writer = writer_module._writer("variant")
-        self.assertEqual([writer_module._fraction(writer, "cardinal", f) for f in ("21/3", "2/3", "1/3")],
+        self.assertEqual([writer_module._fraction(writer, "cardinal", f, None) for f in ("21/3", "2/3", "1/3")],
                          ["twenty-one third", "two thirds", "one third"])
 
     def test_a_plural_word_agrees_with_the_quotient(self):
@@ -2309,7 +2309,7 @@ class TestSpell(unittest.TestCase):
         for value in ("٣/٤", "1/ 2", "1.5/2", "1/2.5", "1/2/3", "a/b", "/2", "--1/2", "1/", "/", "1/-"):
             with self.subTest(value=value), self.assertRaises(ValueError) as caught:
                 spell(value, "id")
-            self.assertNotIsInstance(caught.exception, ZeroDivisionError)
+            self.assertNotIn("denominator is zero", str(caught.exception))
         self.assertEqual(spell("-1/2", "id")[0].text, spell("1/-2", "id")[0].text)
 
     def test_the_forms(self):
@@ -2405,7 +2405,7 @@ class TestSpell(unittest.TestCase):
                          ["satu half", "tiga halfs", "tiga dua puluh parts", "tiga dua puluh satu parts", "satu keseribu"])
 
     def test_the_fraction_of_a_zero_denominator_raises(self):
-        with self.assertRaises(ZeroDivisionError):
+        with self.assertRaisesRegex(ValueError, "^denominator is zero: 1/0$"):
             spell("1/0", "id")
 
 

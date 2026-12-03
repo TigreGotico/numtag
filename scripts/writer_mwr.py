@@ -169,6 +169,7 @@ block = {
                 "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}],
             },
             "minimum": "1",
+            "maximum": "9" * 14,
         },
     },
     "decimal": {"word": "दसमलव", "variant_word": ["दशमलव"], "places": 3, "source": DECIMAL},
