@@ -143,6 +143,12 @@ def _ar_bound(lang: str, text: str) -> bool:
     return lang == "ar" and text == "إحدى"
 
 
+def _mwl_bint(lang: str, text: str) -> bool:
+    """The mwl lexicon holds each of 21 to 29 as one entry ("bint'i un", "bint' uito"), so the rule word "bint'i" or "bint'"
+    is part of a form and no number by itself."""
+    return lang == "mwl" and text in ("bint'", "bint'i")
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
@@ -151,6 +157,7 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
+    "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
     "sv": (_sv_fused,),
@@ -1521,6 +1528,78 @@ class TestAragonese(unittest.TestCase):
                 with self.subTest(gender=gender, value=value):
                     text = self.say(str(value), gender=gender)
                     self.assertEqual([m.value for m in tag_numbers(text, "an")], [str(value)], text)
+
+
+class TestMirandese(unittest.TestCase):
+    """Convenção Ortográfica da Língua Mirandesa (1999), "Numerais" (PDF page 55): "1 -Un, Ũa", "2 - Dous, Dues",
+    "7 - Siête", "9 - Nuôbe", "21 - Bint'i un, Bint'i ũa", "28 - Bint' uito", "100 - Cien", "200 - Duziêntos",
+    "400 - Quatro ciêntos", "500 - Cinco ciêntos / Quenhiêntos", "1 000 - Mil", "1 000 000 - Milhon". The forms
+    "ciento i un" and "mil duzientos i trinta i quatro" come from a test that a native speaker reviewed. The
+    feminine of a hundred and the scale words past "milhon" are SILVER."""
+
+    def say(self, value: str, **kw) -> list[str]:
+        return [s.text for s in spell(value, "mwl", **kw)]
+
+    def test_the_printed_table_from_zero_to_thirty(self):
+        self.assertEqual([self.say(str(n))[0] for n in range(31)],
+                         ["zero", "un", "dous", "trés", "quatro", "cinco", "seis", "siête", "uito", "nuôbe", "dieç",
+                          "onze", "doze", "treze", "catorze", "quinze", "dezasseis", "dezassiête", "dezuito",
+                          "dezanuôbe", "binte", "bint'i un", "bint'i dous", "bint'i trés", "bint'i quatro",
+                          "bint'i cinco", "bint'i seis", "bint'i siête", "bint' uito", "bint'i nuôbe", "trinta"])
+
+    def test_the_printed_tens_and_hundreds(self):
+        self.assertEqual([self.say(n)[0] for n in ("40", "50", "60", "70", "80", "90", "100")],
+                         ["quarenta", "cinquenta", "sessenta", "setenta", "uitenta", "nobenta", "cien"])
+        self.assertEqual([self.say(n)[0] for n in ("200", "300", "400", "500", "600", "700", "800", "900")],
+                         ["duziêntos", "treziêntos", "quatro ciêntos", "cinco ciêntos", "seis ciêntos",
+                          "siête ciêntos", "uito ciêntos", "nuôbe ciêntos"])
+        self.assertEqual([self.say(n) for n in ("1000", "1000000")], [["mil"], ["un milhon"]])
+
+    def test_five_hundred_has_two_printed_spellings(self):
+        self.assertEqual(self.say("500"), ["cinco ciêntos", "quenhiêntos"])
+        self.assertEqual(self.say("1500"), ["mil cinco ciêntos", "mil quenhiêntos"])
+
+    def test_the_masculine_and_the_feminine(self):
+        self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22")],
+                         [["un"], ["dous"], ["bint'i un"], ["bint'i dous"]])
+        self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22")],
+                         [["ũa", "ua"], ["dues"], ["bint'i ũa", "bint'i ua"], ["bint'i dues"]])
+        self.assertEqual(self.say("1", gender="neutral"), ["un"])
+        self.assertEqual(self.say("200", gender="feminine"), ["dues ciêntas"])
+
+    def test_the_joiner(self):
+        self.assertEqual([self.say(n)[0] for n in ("34", "101", "234", "1001", "1234", "2000500")],
+                         ["trinta i quatro", "ciento i un", "duziêntos i trinta i quatro", "mil i un",
+                          "mil duziêntos i trinta i quatro", "dous milhones i cinco ciêntos"])
+
+    def test_the_long_scale(self):
+        self.assertEqual([self.say(n)[0] for n in ("2000000", "1000000000", "1000000000000", "2000000000000")],
+                         ["dous milhones", "mil milhones", "un bilion", "dous biliones"])
+
+    def test_the_maximum(self):
+        group = "nuôbe ciêntos i nobenta i nuôbe"
+        self.assertEqual(self.say("9" * 18),
+                         [f"{group} mil {group} biliones i {group} mil {group} milhones i {group} mil {group}"])
+        with self.assertRaises(ValueError):
+            spell("1" + "0" * 18, "mwl")
+
+    def test_decimals_and_the_minus(self):
+        self.assertEqual([self.say(n)[0] for n in ("1.5", "-5", "2.25")], ["un bírgula cinco", "menos cinco", "dous bírgula bint'i cinco"])
+
+    def test_every_spelling_to_a_thousand_reads_back(self):
+        for gender in (None, "masculine", "feminine"):
+            for value in range(1001):
+                for text in self.say(str(value), gender=gender):
+                    with self.subTest(gender=gender, value=value, text=text):
+                        self.assertEqual([m.value for m in tag_numbers(text, "mwl")], [str(value)])
+
+    def test_300_seeded_values_read_back_as_one_mention(self):
+        values = random.Random(54).sample(range(1001, 10 ** 18), 300)
+        for gender in (None, "feminine"):
+            for value in values:
+                for text in self.say(str(value), gender=gender):
+                    with self.subTest(gender=gender, value=value, text=text):
+                        self.assertEqual([m.value for m in tag_numbers(text, "mwl")], [str(value)])
 
 
 class TestRomanian(unittest.TestCase):
