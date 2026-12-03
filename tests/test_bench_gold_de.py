@@ -116,7 +116,7 @@ HALB = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no issue yet: halbe, halber and halben (inflected half) are not read or offered")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#604: halbe, halber and halben (inflected half) are not read or offered")
 @pytest.mark.parametrize("row", HALB, ids=[f"{r[0]}-{i}" for i, r in enumerate(HALB)])
 def test_halb(row):
     check(row)
@@ -132,7 +132,7 @@ DREIVIERTEL = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no issue yet: dreiviertel is written «drei Viertel»")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#605: dreiviertel is written «drei Viertel»")
 @pytest.mark.parametrize("row", DREIVIERTEL, ids=[f"{r[0]}-{i}" for i, r in enumerate(DREIVIERTEL)])
 def test_dreiviertel(row):
     check(row)

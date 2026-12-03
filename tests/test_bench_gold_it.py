@@ -82,7 +82,7 @@ LATINATE = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no issue yet: archaic and Latinate number words read no number (dugento, vigesimo, decimonono)")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#601: archaic and Latinate number words read no number (dugento, vigesimo, decimonono)")
 @pytest.mark.parametrize("row", LATINATE, ids=[f"{r[0]}-{i}" for i, r in enumerate(LATINATE)])
 def test_latinate(row):
     check(row)
@@ -136,7 +136,7 @@ MEZZO = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no issue yet: the half is written «un mezzo» where the source gives bare «mezzo» and «mezza»")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#602: the half is written «un mezzo» where the source gives bare «mezzo» and «mezza»")
 @pytest.mark.parametrize("row", MEZZO, ids=[f"{r[0]}-{i}" for i, r in enumerate(MEZZO)])
 def test_mezzo(row):
     check(row)

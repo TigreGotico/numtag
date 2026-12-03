@@ -81,7 +81,7 @@ HYPHEN = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="no issue yet: all-hyphen numerals (rectifications of 1990) are not offered by the writer")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#603: all-hyphen numerals (rectifications of 1990) are not offered by the writer")
 @pytest.mark.parametrize("row", HYPHEN, ids=[f"{r[0]}-{i}" for i, r in enumerate(HYPHEN)])
 def test_hyphen(row):
     check(row)
