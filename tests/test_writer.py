@@ -1084,6 +1084,15 @@ class TestNorwegianNynorsk(unittest.TestCase):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1", "13", "20", "21", "30", "100", "1000000")],
                          ["første", "trettande", "tjuande", "tjueførste", "trettiande", "hundrede", "millionte"])
 
+    def test_ordinals_zero_and_thousand_follow_nynorskordboka(self):
+        # Nynorskordboka articles 53264 «nulte» and 82574 «tusende»; it has no «nullte» and no «tusande»
+        self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("0", "1000", "2000", "21000")],
+                         ["nulte", "tusende", "to tusende", "tjueein tusende"])
+
+    def test_the_reader_keeps_the_old_zero_and_thousand_ordinals(self):
+        for text, value in (("nullte", "0"), ("nulte", "0"), ("tusande", "1000"), ("tusende", "1000")):
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "nn")], [(text, value)])
+
     def test_fractions_take_the_cardinal(self):
         self.assertEqual([self.say(f) for f in ("1/3", "2/3", "8/13")], ["ein tredel", "to tredelar", "åtte trettendelar"])
 
