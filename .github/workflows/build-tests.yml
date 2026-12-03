@@ -3,7 +3,15 @@ name: Build Tests
 on:
   pull_request:
     branches: [dev, master]
+  push:
+    branches: [dev]
   workflow_dispatch:
+
+# A push run is keyed by branch, so a newer push cancels the older one.
+# Every other run gets its own group and is never cancelled.
+concurrency:
+  group: build-tests-${{ github.event_name == 'push' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   build:

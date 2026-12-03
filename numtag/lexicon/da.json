@@ -536,7 +536,7 @@
    "role": "denominator",
    "value": "2",
    "plural": true,
-   "source": "Den Danske Ordbog (ordnet.dk, Wayback copy in Papers/Languages/Germanic/Danish/wayback_ddo_halv.html), «halv»: \"Min madpakke bestod af to halve, en med pølse og den anden med leverpostej\". SILVER: \"tre halve\" for 3/2; the example counts halves of a thing"
+   "source": "Den Danske Ordbog (ordnet.dk, Wayback copy in Papers/Languages/Germanic/Danish/wayback_ddo_halv.html), «halv»: \"Min madpakke bestod af to halve, en med pølse og den anden med leverpostej\". Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halv.json), headword halv_adj_01: \"halve\" tagged [plur]"
   },
   {
    "word": "halvanden",
@@ -896,7 +896,7 @@
    "word": "tressende",
    "role": "ordinal",
    "value": "60",
-   "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende\"; SILVER: \"tressende\" by the pattern of the short forms"
+   "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende\"; Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_tressende.json), headword tressende_talord_01: \"tres|sen|de [talord]\""
   },
   {
    "word": "halvfemsende",
@@ -1430,7 +1430,7 @@
         {"value": "0", "text": "og =%count-n=;"},
         {"value": "100", "text": "=%count-n=;"}
       ]},
-      "ordinal-c": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-common. Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «anden»: \"som er nr. 2 i en rækkefølge\", neuter \"andet\"; «tyvende»: \"som er nr. 20 i en rækkefølge\", near \"enogtyvende toogtyvende treogtyvende\"; «million»: \"Se også millionte\". sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second. SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms \"fyrrende\" and \"nioghalvfemsende\"; no saved example", "rules": [
+      "ordinal-c": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-common. Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «anden»: \"som er nr. 2 i en rækkefølge\", neuter \"andet\"; «tyvende»: \"som er nr. 20 i en rækkefølge\", near \"enogtyvende toogtyvende treogtyvende\"; «million»: \"Se også millionte\". sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second. Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords \"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
         {"value": "0", "text": "nulte;"},
         {"value": "1", "text": "første;"},
@@ -1449,7 +1449,7 @@
         {"value": "20", "text": "[→%count→og]tyvende;"},
         {"value": "30", "text": "[→%count→og]tredivte;"},
         {"value": "40", "text": "[→%count→og]fyrrende;", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second"},
-        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms \"fyrrende\" and \"nioghalvfemsende\"; no saved example"},
+        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords \"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\""},
         {"value": "60", "text": "[→%count→og]tressende;"},
         {"value": "70", "text": "[→%count→og]halvfjerdsende;"},
         {"value": "80", "text": "[→%count→og]firsende;"},
@@ -1488,7 +1488,7 @@
         {"value": "20", "text": "[→%count→og]tyvende;"},
         {"value": "30", "text": "[→%count→og]tredivte;"},
         {"value": "40", "text": "[→%count→og]fyrrende;", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second"},
-        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms \"fyrrende\" and \"nioghalvfemsende\"; no saved example"},
+        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords \"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\""},
         {"value": "60", "text": "[→%count→og]tressende;"},
         {"value": "70", "text": "[→%count→og]halvfjerdsende;"},
         {"value": "80", "text": "[→%count→og]firsende;"},
@@ -1544,7 +1544,7 @@
         {"value": "20", "text": "[→%count→og]tyvende;"},
         {"value": "30", "text": "[→%count→og]tredivte;"},
         {"value": "40", "text": "[→%count→og]fyrrende;", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second"},
-        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms \"fyrrende\" and \"nioghalvfemsende\"; no saved example"},
+        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords \"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\""},
         {"value": "60", "text": "[→%count→og]tressende;"},
         {"value": "70", "text": "[→%count→og]halvfjerdsende;"},
         {"value": "80", "text": "[→%count→og]firsende;"},
@@ -1583,7 +1583,7 @@
         {"value": "20", "text": "[→%count→og]tyvende;"},
         {"value": "30", "text": "[→%count→og]tredivte;"},
         {"value": "40", "text": "[→%count→og]fyrrende;", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second"},
-        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "SILVER: \"halvtredsende\", \"tressende\", \"halvfjerdsende\", \"firsende\" by the pattern of the short forms \"fyrrende\" and \"nioghalvfemsende\"; no saved example"},
+        {"value": "50", "text": "[→%count→og]halvtredsende;", "source": "Retskrivningsordbogen (ordnet.dk, Papers/Languages/Germanic/Danish/dsn_ro_halvtredsende.json, also dsn_ro_tressende.json, dsn_ro_firsende.json, dsn_ro_halvfjerdsende.json) has the talord headwords \"tressende\", \"halvtredsende\", \"firsende\" and \"halvfjerdsende\", for example \"halv|tred|sen|de [talord]\""},
         {"value": "60", "text": "[→%count→og]tressende;"},
         {"value": "70", "text": "[→%count→og]halvfjerdsende;"},
         {"value": "80", "text": "[→%count→og]firsende;"},

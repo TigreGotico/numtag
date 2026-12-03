@@ -15,9 +15,6 @@ WIKT = ("en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/La
 THOMPSON = ("Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/"
             "Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR)")
 WORDS_SOURCE = WIKT + ": the Cardinal column, rows 0 to 99, one word each (\"একুশ (ekuś)\" for 21); " + THOMPSON + ": \"21 ekuS\""
-SILVER_HUNDRED = ("SILVER: a count of hundreds reads the unit, a space and \"শ\" (\"দুই শ\"). " + WIKT + ", row 100: "
-                  "\"একশ (ekoś), শ (śo)\" writes the one word \"একশ\"; " + THOMPSON + ": \"100 zk so\", \"200 du $6\" "
-                  "writes two words in roman script and \"du\" for 2. No saved source writes 200 in Bengali script")
 SCALE = (THOMPSON + ": \"1000 eek hajar, 100.000 zek lakh\". " + WIKT + ": \"১,০০,০০০\" \"লাখ (lakh)\"; "
          "\"১,০০,০০,০০০\" \"কোটি (kōṭi)\"; \"১,০০,০০,০০,০০০\" \"একশ কোটি (ekoś kōṭi)\"; "
          "\"১০,০০,০০,০০,০০০\" \"হাজার কোটি (hajar kōṭi)\": a count above 99 goes before কোটি")
@@ -42,8 +39,8 @@ FRACTION = (BA + ", entry তেভাগা: \"তিন ভাগের এক
             "(Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other "
             "fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". " + BA + ", entry পাদৌন: "
             "\"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. "
-            "অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". SILVER: তৃতীয়াংশ, which no saved source prints, is তৃতীয় and অংশ as "
-            "চতুর্থাংশ is চতুর্থ and অংশ. " + SAMSAD + ", p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), "
+            "অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". definitions (OCR lines 81991, 83165): \"একভাগ, এক-তৃতীয়াংশ ।\" and \"উৎপাদিত ফসলের দুই_তৃতীয়াংশের "
+            "দাবি\". " + SAMSAD + ", p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), "
             "entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter.\"; p. 1002 "
             "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_sare.html), entry সাড়ে: \"including also a half. সাড়ে দশ ten "
             "and a half.\"; p. 668 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_paune.html), entry পৌনে: \"three "
@@ -54,12 +51,18 @@ FRACTION = (BA + ", entry তেভাগা: \"তিন ভাগের এক
             "(Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\", "
             "\"two and a half arai\".")
 MINUS = CLDR + ", %spellout-cardinal: \"-x: ঋণ >>;\""
-DECIMAL = (CLDR + ", %spellout-cardinal: \"x.x: << দশমিক >>;\". SILVER: each digit after দশমিক reads as one "
-           "cardinal (\"দশমিক নয় সাত\" for .97); no saved Bengali source spells the digits after the mark.")
+DECIMAL = (CLDR + ", %spellout-cardinal: \"x.x: << দশমিক >>;\". Each digit after দশমিক reads as one "
+           "cardinal (\"দশমিক নয় সাত\" for .97): ICU4J 79 RuleBasedNumberFormat class doc, fraction rule (Papers/Reference/"
+           "Standards/icu4j79_RuleBasedNumberFormat.html): \"The fractional part is formatted as a series of single-digit "
+           "numbers\"; " + BA + ", entry দশমিক: \"দশমিক /দশোমিক/ [বা.] বি. কোনো রাশির দশমাংশের গণনাপদ্ধতিবিশেষ\".")
 
 lexicon = json.loads(LEXICON.read_text(encoding="utf-8"))
-UNITS = {e["value"]: e["word"] for e in lexicon["entries"] if e["role"] == "unit" and int(e["value"]) < 100}
-WORDS = [UNITS[str(i)] for i in range(100)]
+UNITS = {}
+for e in lexicon["entries"]:
+    if e["role"] == "unit" and int(e["value"]) < 100:
+        UNITS.setdefault(e["value"], []).append(e["word"])
+WORDS = [UNITS[str(i)][-1] for i in range(100)]
+WORDS[29] = UNITS["29"][0]  # উনত্রিশ (Bangla Academy, CLDR) before উনতিরিশ (Wiktionary only)
 ORDINALS = {}
 for e in lexicon["entries"]:
     if e["role"] == "ordinal":
@@ -87,16 +90,14 @@ SCALE_RULES = [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
 
 cardinal = [R("-x", "ঋণ →→", MINUS), *(R(i, w) for i, w in enumerate(WORDS))]
 cardinal[1 + 20] = R(20, "বিশ", TWENTY + ": বিশ first; the rule set cardinal-kuri gives কুড়ি")
-cardinal += [R(100, "←%hundreds←[ →→]", FUSED_HUNDRED + ": the hundred is one word; the rule sets cardinal-spaced "
-               "and cardinal-spaced-kuri give the spaced form \"তিন শ\"")]
+cardinal += [R(100, "←%hundreds←[ →→]", FUSED_HUNDRED + ": the hundred is one word, never the spaced \"তিন শ\"; "
+               "Wiktionary, row 100, writes \"একশ\" as one word")]
 cardinal += SCALE_RULES
 hundreds = [R(i, w) for i, w in enumerate(FUSED, 1)]
 cardinal_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(20, WORDS[20]), R(21, "=%cardinal="),
                  R(100, "←%hundreds←[ →→]"), *SCALE_RULES]
 cardinal_lakkho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(10 ** 5, "←%cardinal← লক্ষ[ →%cardinal→]"),
                    R(10 ** 7, "←← কোটি[ →→]")]
-cardinal_spaced = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(100, "←← শ[ →→]", SILVER_HUNDRED), *SCALE_RULES]
-cardinal_spaced_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal-kuri="), R(100, "←← শ[ →→]"), *SCALE_RULES]
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
 ordinal_count += [R(100, "←←শো[ →→]")]
 ordinal_count += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
@@ -109,16 +110,12 @@ block = {
                  "hundreds": {"source": FUSED_HUNDRED + ": the count of hundreds and শো as one word", "rules": hundreds},
                  "cardinal-lakkho": {"source": LAKKHO + ": the cardinal with লক্ষ for লাখ", "rules": cardinal_lakkho},
                  "cardinal-kuri": {"source": TWENTY + ": the cardinal with কুড়ি for 20", "rules": cardinal_kuri},
-                 "cardinal-spaced": {"source": SILVER_HUNDRED, "rules": cardinal_spaced},
-                 "cardinal-spaced-kuri": {"source": TWENTY + ". " + SILVER_HUNDRED, "rules": cardinal_spaced_kuri},
                  "ordinal": {"source": ORDINAL, "rules": ordinal},
                  "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count}},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-spaced", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-spaced-kuri", "reason": "variant_spelling"}],
+                                  {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}],
                      "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": maximum},
     },

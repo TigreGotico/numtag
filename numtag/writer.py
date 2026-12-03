@@ -18,8 +18,6 @@ from numtag.tagger import _PLACE_ROLES, lexicon_name
 
 SOFT_HYPHEN = "­"
 QUOTIENT, REMAINDER, CALL = "←", "→", "="
-# Past this many integer digits a reading that repeats a scale word is no reading.
-BIG = 15
 
 
 class SpokenForm(str, Enum):
@@ -497,8 +495,6 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
     if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word)):
         return text
     if (maximum := spec.get("maximum")) and digits.compare(whole, maximum) > 0:
-        if text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word):
-            return text
         raise ValueError(f"{writer.name}: no words name a number above {maximum}")
     if fraction and places <= 0 and digits.compare(whole, "1") < 0 and fraction[0] < "5":
         negative, whole, fraction = False, "0", ""
@@ -510,10 +506,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
         whole, fraction = _round(whole, fraction, max(places, 0))
     if fraction and pad:
         fraction = fraction.ljust(pad, "0")
-    text = _plain(writer, ruleset, negative, whole, fraction, places, decimals, word, case)
-    if not fraction and len(whole) > BIG and _padded(writer, ruleset, text):
-        return _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word) or text
-    return text
+    return _plain(writer, ruleset, negative, whole, fraction, places, decimals, word, case)
 
 
 def _below_quantum(fraction: str, places: int) -> bool:
@@ -575,13 +568,6 @@ def _ordinal(writer: Writer, ruleset: str, negative: bool, whole: str, fraction:
     if maximum and digits.compare(whole, maximum) > 0:
         raise ValueError(f"{writer.name}: no ordinal words name a number above {maximum}")
     return writer.render(ruleset, whole)
-
-
-def _padded(writer: Writer, ruleset: str, text: str) -> bool:
-    """Whether a reading repeats a word that is no digit word: a rule table past its last scale word."""
-    digit_words = {writer.render(ruleset, d) for d in "0123456789"}
-    words = text.split()
-    return any(a == b and a not in digit_words for a, b in zip(words, words[1:]))
 
 
 def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, places: int,
