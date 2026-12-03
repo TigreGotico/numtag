@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.60.0a2](https://github.com/TigreGotico/numtag/tree/0.60.0a2) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a1...0.60.0a2)
+
+**Merged pull requests:**
+
+- feat\(ast\): cardinal writer [\#576](https://github.com/TigreGotico/numtag/pull/576) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.60.0a1](https://github.com/TigreGotico/numtag/tree/0.60.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a2...0.60.0a1)
@@ -699,10 +707,6 @@
 ## [0.46.0a2](https://github.com/TigreGotico/numtag/tree/0.46.0a2) (2026-11-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.46.0a1...0.46.0a2)
-
-**Merged pull requests:**
-
-- chore: integrate the fr, bn, kab, eu, pl/cs and sv reader and writer PRs [\#404](https://github.com/TigreGotico/numtag/pull/404) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.46.0a1](https://github.com/TigreGotico/numtag/tree/0.46.0a1) (2026-11-27)
 
