@@ -26,13 +26,14 @@ THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardi
                   "%spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in "
                   "the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the "
                   "lone \"hundre\" as for the cardinal")
-SEVEN = CLDR + ", %spellout-cardinal-reale: \"7: sju;\". SILVER: no saved dictionary page"
+SEVEN = CLDR + ", %spellout-cardinal-reale: \"7: sju;\". " + NO + ", «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"
 SCALE = (NO + ", «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural "
          "\"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\"")
 ORDINAL = (NO + ", «første»: \"suggest\": [\"første\", \"fyrste\"], \"rekkjetal til éin (1.)\"; «tjuande»: \"rekkjetal til 20\"; «tjueførste»: "
            "\"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; «million»: \"millionte\"; «milliard»: \"milliardte\"; "
-           "«billion»: \"billionte\"; the first form listed")
-SILVER_ORD = ("SILVER: \"nullte\", \"tusande\" (the -ande of \"tiande\" and \"tjuande\"), \"hundre og første\" and \"to millionar første\" follow the cardinal and the "
+           "«billion»: \"billionte\"; «nulte» (article 53264): \"rekkjetal til null (teiknet 0)\"; «tusende» (article 82574): "
+           "\"rekkjetal til 1000\"; Nynorskordboka has no «nullte» and no «tusande»; the first form listed")
+SILVER_ORD = ("SILVER: \"hundre og første\" and \"to millionar første\" follow the cardinal and the "
               "Bokmål pattern of CLDR no; CLDR nn has no ordinal rules; no saved example")
 FRACTION = (SR_FRACTION + ": \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og "
             "fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; " + NO + ", «tredel»: \"ein tredel av "
@@ -42,7 +43,7 @@ SILVER_FRACTION = ("SILVER: \"ein halv\" and \"tre halve\"; a denominator from 1
 
 UNITS = "null ein to tre fire fem seks sju åtte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split()
 TENS = {20: "tjue", 30: "tretti", 40: "førti", 50: "femti", 60: "seksti", 70: "sytti", 80: "åtti", 90: "nitti"}
-FIRST = ("nullte første andre tredje fjerde femte sjette sjuande åttande niande tiande ellevte tolvte trettande fjortande "
+FIRST = ("nulte første andre tredje fjerde femte sjette sjuande åttande niande tiande ellevte tolvte trettande fjortande "
          "femtande sekstande syttande attande nittande").split()
 # 10^exponent, singular, plural: the scale_noun entries of nn.json (long scale).
 SCALES = [(6, "million", "millionar"), (9, "milliard", "milliardar"), (12, "billion", "billionar"),
@@ -90,7 +91,7 @@ def ordinal():
     return [("ordinal", rules),
             ("ordinal-ande", [R(0, "ande"), R(1, "=%ordinal=")]),
             ("ordinal-de", [R(0, "de"), R(1, " og =%ordinal=")]),
-            ("ordinal-thousand", [R(0, "ande"), R(1, "en og =%ordinal=")]),
+            ("ordinal-thousand", [R(0, "ende"), R(1, "en og =%ordinal=")]),
             ("ordinal-scale", [R(0, "te"), R(1, " =%ordinal=")]),
             ("ordinal-scales", [R(0, "te"), R(1, "ar =%ordinal=")])]
 
