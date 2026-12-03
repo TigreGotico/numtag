@@ -1080,6 +1080,17 @@ class TestNorwegianNynorsk(unittest.TestCase):
                          ["éin", "tjueein", "hundre og ein", "tusen og ein", "éin million", "to millionar"])
         self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["éin", "éi", "eitt"])
 
+    def test_the_lone_one_has_a_spelling_with_no_accent(self):
+        # Språkrådet «Aksentteikn»: "Aksentteikna kan sløyfast i alle ord så nær som i namn."
+        for kw in ({}, {"gender": "masculine"}):
+            self.assertEqual([s.text for s in spell("1", "nn", **kw)], ["éin", "ein"])
+            self.assertEqual([s.text for s in spell("21", "nn", **kw)], ["tjueein"])
+        self.assertEqual([s.text for s in spell("1", "nn", gender="neuter")], ["eitt"])
+
+    def test_the_article_ein_stays_an_article_for_the_reader(self):
+        [mention] = tag_numbers("ein bil", "nn")
+        self.assertEqual((mention.value, mention.confidence, {r.value for r in mention.reasons}), ("1", 0.3, {"article"}))
+
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1", "13", "20", "21", "30", "100", "1000000")],
                          ["første", "trettande", "tjuande", "tjueførste", "trettiande", "hundrede", "millionte"])
@@ -1241,8 +1252,20 @@ class TestNorwegianBokmal(unittest.TestCase):
                           "to milliarder en"])
         self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["en", "ei", "ett"])
         self.assertEqual([[self.say(n, gender=g) for n in ("21", "101", "1001")] for g in ("feminine", "neuter")],
-                         [["tjueen", "hundre og ei", "tusen og ei"], ["tjueett", "hundre og ett", "tusen og ett"]])
+                         [["tjueen", "hundre og ei", "tusen og ei"], ["tjueen", "hundre og ett", "tusen og ett"]])
         self.assertEqual(self.say("1000000"), "én million")
+
+    def test_a_ten_and_one_has_no_gender(self):
+        # grammatikk.no: "Altså heter 21 tjueen (ikke tjueett), 31 blir trettien (ikke trettiett)"
+        for gender in ("masculine", "feminine", "neuter", None):
+            kw = {"gender": gender} if gender else {}
+            self.assertEqual([self.say(n, **kw) for n in ("21", "31", "41", "91")],
+                             ["tjueen", "trettien", "førtien", "nittien"], gender)
+        self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["en", "ei", "ett"])
+
+    def test_the_reader_keeps_tjueett(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("tjueett", "nb")], [("tjueett", "21")])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("trettiett", "nb")], [("trettiett", "31")])
 
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("2", "13", "20", "21", "100", "1000", "2000001")],
@@ -1253,7 +1276,7 @@ class TestNorwegianBokmal(unittest.TestCase):
                          ["en tredel", "to tredeler", "åtte trettendeler", "ni trettifiredeler", "en halv"])
 
     def test_the_count_of_tusen_is_neuter(self):
-        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; neuter "1: ett;", "20: tjue[­→→];"
+        # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; the count of tusen is neuter
         self.assertEqual([self.say(n) for n in ("21000", "101000", "2000")], ["tjueett tusen", "hundre og ett tusen", "to tusen"])
         self.assertEqual(self.say("21000", gender="feminine"), "tjueett tusen")
 

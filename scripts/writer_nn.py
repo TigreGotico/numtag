@@ -26,6 +26,9 @@ THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardi
                   "%spellout-cardinal-neuter: \"1: eitt;\", \"2: =%spellout-cardinal-reale=;\": the neuter differs only in "
                   "the lone 1, so the count of \"tusen\" is the plain count (\"tjueein tusen\"); the accent and the "
                   "lone \"hundre\" as for the cardinal")
+NO_ACCENT = ("Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): "
+             "\"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"; the lone 1 is \"ein\" with no accent, "
+             "\"éin\" stays first as the lemma of Nynorskordboka (article 14065)")
 SEVEN = CLDR + ", %spellout-cardinal-reale: \"7: sju;\". " + NO + ", «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"
 SCALE = (NO + ", «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural "
          "\"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\"")
@@ -68,6 +71,11 @@ def cardinal(name, one):
         rules += [R(10 ** exponent, f"éin {singular}[ →%count→]", SCALE if exponent == 6 else None),
                   R(2 * 10 ** exponent, f"←%count← {plural}[ →%count→]")]
     return name, rules
+
+
+def unaccented():
+    """The lone 1 with no accent; every other number reads as the masculine cardinal."""
+    return "cardinal-m-plain", [R("-x", "minus →→"), R(0, "=%cardinal-m="), R(1, "ein", NO_ACCENT), R(2, "=%cardinal-m=")]
 
 
 def count():
@@ -113,12 +121,13 @@ def denominator_count():
     return "denominator-count", rules + [R(100, "hundre[og→→]"), R(200, "←←hundre[og→→]")]
 
 
-sets = [cardinal("cardinal-m", "éin"), cardinal("cardinal-f", "éi"), cardinal("cardinal-n", "eitt"), count()]
+sets = [cardinal("cardinal-m", "éin"), cardinal("cardinal-f", "éi"), cardinal("cardinal-n", "eitt"), unaccented(), count()]
 sets += ordinal() + [denominator(), denominator_count()]
 SOURCES = {
     "cardinal-m": CARDINAL + ". " + ACCENT,
     "cardinal-f": GENDER,
     "cardinal-n": GENDER,
+    "cardinal-m-plain": NO_ACCENT,
     "count": CARDINAL,
     "ordinal": ORDINAL + ". " + SILVER_ORD,
     "denominator": FRACTION + ". " + SILVER_FRACTION,
@@ -132,8 +141,10 @@ block = {
               + SCALE + ".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
+        "cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"},
+                                  {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}],
+                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
+                                              {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}],
                                 "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]},
                      "maximum": maximum},
