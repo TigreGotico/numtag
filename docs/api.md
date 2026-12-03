@@ -420,7 +420,7 @@ A fraction reads its numerator and its denominator in the nominative. For anothe
 'двумя пятыми'
 ```
 
-An ordinal below its minimum raises `ValueError`, and so does a case that the lexicon lacks. A fraction with a denominator of 0 raises `ZeroDivisionError`.
+A whole number above the largest value that the scale words of the lexicon name raises `ValueError`. The message names the language and that value, and `spell` never drops digits to fit. `scientific=True` reads the exponent form instead. An ordinal below its minimum raises `ValueError`, and so does a case that the lexicon lacks. A fraction with a denominator of 0 raises `ZeroDivisionError`.
 
 ```python
 >>> spell("0", "id", form=SpokenForm.ORDINAL)

@@ -21,6 +21,10 @@
    "value": true,
    "source": "fr.wiktionary (Occitan; refs Lo Congrès, Cantalausa, Laux, Ubaud): \"un\" (adjectif numéral; fém. \"una\"), \"doas\" (\"deux\", fém.), \"vint\" with \"vint e un\", \"vint e dos, vint e doas\"; \"trenta\" with \"trenta un\", \"trenta dos, trenta doas\"; \"seissanta un\"; \"ochanta\" (variantes \"oitanta\", \"ueitanta\"); \"dètz-e-sèt\" (variante \"dètz e sèt\"); \"cent\": \"Dos cents mètres\", \"Dos cent vingt mètres\"; \"mil\" (variante \"mila\"); \"milion\": \"Million\"; \"miliard\": \"Milliard\"; a plural scale noun with no count names no number."
   },
+  "hundred_counts_below_thousand": {
+   "value": true,
+   "source": "SILVER: Omniglot, \"Numbers in Occitan\": \"200 dos cents\", \"2 000 dos mila\"; no source found that prints a number from 2 100 up. A count of a thousand or more is a group of its own, so \"cent\" after it is the hundred of the next group and takes no such count: \"dos milions cent\" is 2 000 100."
+  },
   "scale_noun_agrees": {
    "value": true,
    "source": "fr.wiktionary (Occitan, ref Cantalausa), \"milion\" is a masculine noun (\"=== {{S|nom|oc}} === '''milion''' [...] {{m}} # Million\"); Omniglot: \"1 000 000 un milion\". The plural \"milions\" after a count comes from ovos-number-parser numbers_oc.py pluralize_oc (a lead, after Ubaud)."

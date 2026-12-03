@@ -150,17 +150,6 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
-OC_SCALE_WORDS = {"mila", "mil", "milion", "milions", "miliard", "miliards", "bilion", "bilions"}
-
-
-def _oc_issue_582(text: str) -> bool:
-    """Issue 582: the reader splits "cent" that follows a scale word when an earlier scale word stands before it (the
-    entry "cent" is a hundred and a hundred multiplier at once, for "dos cent vint")."""
-    words = text.split()
-    return any(w == "cent" and words[i - 1] in OC_SCALE_WORDS and any(x in OC_SCALE_WORDS for x in words[:i - 1])
-               for i, w in enumerate(words))
-
-
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
@@ -626,20 +615,19 @@ class TestRoundTrip(unittest.TestCase):
             failures = []
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
-                if lang == "oc" and _oc_issue_582(words):
-                    continue
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 if found != [(words, str(number), Kind.CARDINAL)]:
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
 
-    @unittest.expectedFailure
-    def test_issue_582_the_oc_reader_splits_cent_after_a_scale_word(self):
-        for number in self.numbers("oc"):
-            words = spell(str(number), "oc")[0].text
-            if _oc_issue_582(words):
-                self.assertEqual([(m.text, m.value) for m in tag_numbers(words, "oc")], [(words, str(number))])
+    def test_issue_582_the_oc_reader_keeps_cent_after_a_scale_word(self):
+        for text, value in (("dos miliards dos milions cent", "2002000100"),
+                            ("dos milions dos mila cent", "2002100"),
+                            ("cinquanta un milions uèch cents quaranta uèch mila cent cinquanta sèt", "51848157")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "oc")], [(text, value)])
+
 
     def test_the_mwr_reader_reads_a_lakh_count_before_kirod(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("दो लाख किरोड़", "mwr")],
@@ -1130,12 +1118,12 @@ class TestBengali(unittest.TestCase):
         self.assertEqual([self.say(n) for n in ("200", "999")], ["দুইশো", "নয়শো নিরানব্বই"])
 
     def test_every_spelling_of_the_hundred_and_of_twenty(self):
-        # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word first,
-        # the spaced "তিন শ" (en.wiktionary "শ (śo)") after; en.wiktionary row 20 "বিশ (biś), কুড়ি (kuṛi)"
+        # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word only;
+        # en.wiktionary row 20 "বিশ (biś), কুড়ি (kuṛi)"
         def every(value):
             return [s.text for s in spell(value, "bn")]
-        self.assertEqual(every("300"), ["তিনশো", "তিন শ"])
-        self.assertEqual(every("337"), ["তিনশো সাঁইত্রিশ", "তিন শ সাঁইত্রিশ"])
+        self.assertEqual(every("300"), ["তিনশো"])
+        self.assertEqual(every("337"), ["তিনশো সাঁইত্রিশ"])
         self.assertEqual(every("20"), ["বিশ", "কুড়ি"])
 
     def test_the_reader_reads_the_one_word_hundred_before_a_rest(self):
@@ -1158,7 +1146,7 @@ class TestBengali(unittest.TestCase):
     def test_a_number_below_one_lakh_has_no_lakkho_spelling(self):
         self.assertEqual([s.text for s in spell("1000", "bn")], ["এক হাজার"])
         self.assertEqual([s.text for s in spell("99999", "bn")],
-                         ["নিরানব্বই হাজার নয়শো নিরানব্বই", "নিরানব্বই হাজার নয় শ নিরানব্বই"])
+                         ["নিরানব্বই হাজার নয়শো নিরানব্বই"])
 
     def test_the_reader_reads_every_cardinal_spelling_back(self):
         values = [100000, 250000, 1500000, 12300000, 302833465, 100020, 99999999999, 120, 1000]
@@ -1633,14 +1621,11 @@ class TestOccitan(unittest.TestCase):
         for gender in (None, "feminine"):
             for value in values:
                 for text in self.say(str(value), gender=gender):
-                    if _oc_issue_582(text):
-                        continue
                     with self.subTest(gender=gender, value=value, text=text):
                         self.assertEqual([m.value for m in tag_numbers(text, "oc")], [str(value)])
 
-    @unittest.expectedFailure
-    def test_issue_582_cent_after_a_lower_scale_word_splits_the_mention(self):
-        """Issue 582: "dos miliards dos milions cent" is 2002000100, and the reader reads two mentions."""
+    def test_issue_582_cent_after_a_lower_scale_word_stays_in_the_mention(self):
+        """Issue 582: "dos miliards dos milions cent" is 2002000100."""
         text = self.say("2002000100")[0]
         self.assertEqual(text, "dos miliards dos milions cent")
         self.assertEqual([m.value for m in tag_numbers(text, "oc")], ["2002000100"])
@@ -2036,10 +2021,12 @@ class TestPortugueseScales(unittest.TestCase):
         self.assertEqual(spell("1000000000", "pt-PT")[0].text, "mil milhões")
         self.assertEqual(spell("1000000000", "pt-PT", scale="short")[0].text, "um bilião")
 
-    def test_a_cardinal_past_the_scale_words_reads_the_exponent(self):
+    def test_a_cardinal_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         # the -illions run with no gap to rank 20, "vigintilhão", 10^63 in the short scale
         self.assertEqual(spell("1" + "0" * 68, "pt-BR")[0].text, "cem mil vigintilhões")
-        self.assertEqual(spell("1" + "0" * 100, "pt-BR")[0].text, "um vezes dez elevado a cem")
+        with self.assertRaisesRegex(ValueError, "pt-BR: no words name a number above"):
+            spell("1" + "0" * 100, "pt-BR")
+        self.assertEqual(spell("1" + "0" * 100, "pt-BR", scientific=True)[0].text, "um vezes dez elevado a cem")
         self.assertEqual(spell("1" + "0" * 100, "pt-PT")[0].text, "dez mil sedeciliões")
 
     def test_an_ordinal_past_the_scale_words_raises(self):
@@ -2281,9 +2268,11 @@ class TestSpell(unittest.TestCase):
         self.assertEqual(spell("-3", "id", form=SpokenForm.DIGITS)[0].text, "minus tiga")
         self.assertEqual(spell("30.5", "id", form=SpokenForm.DIGITS)[0].text, "tiga nol koma lima")
 
-    def test_a_large_number_reads_without_a_limit_and_a_repeated_scale_word_reads_scientifically(self):
+    def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
-        self.assertEqual(spell("1" + "0" * 30, "id")[0].text, "satu kali sepuluh pangkat tiga puluh")
+        with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
+            spell("1" + "0" * 30, "id")
+        self.assertEqual(spell("1" + "0" * 30, "id", scientific=True)[0].text, "satu kali sepuluh pangkat tiga puluh")
 
     def test_decimals_round_half_away_from_zero_at_places(self):
         self.assertEqual([spell("2.675", "id", places=p)[0].text for p in (0, 1, 2, 3)],
@@ -2557,9 +2546,11 @@ class TestRussian(unittest.TestCase):
                           "двадцать пять нониллионов", "сто дециллионов", "два ундециллиона", "пять дуодециллионов"])
         self.assertEqual(self.say("5" + "0" * 21, case="instrumental", gender="masculine"), "пятью секстиллионами")
 
-    def test_a_number_below_10_42_reads_as_words(self):
+    def test_a_number_below_10_42_reads_as_words_and_above_it_raises(self):
         self.assertEqual(self.say("1" + "0" * 38 + "5"), "дуодециллион пять")
-        self.assertEqual(self.say("1" + "0" * 42), "один умножить на десять в степени сорок два")
+        with self.assertRaisesRegex(ValueError, "ru: no words name a number above"):
+            self.say("1" + "0" * 42)
+        self.assertEqual(spell("1" + "0" * 42, "ru", scientific=True)[0].text, "один умножить на десять в степени сорок два")
 
 
 if __name__ == "__main__":
