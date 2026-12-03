@@ -825,6 +825,42 @@ def category_an(row, got):
     key = "+".join(reasons)
     SRC[key] = " ".join(SRC[r] for r in reasons)
     return key
+CONV_OC = "Omniglot, \"Numbers in Occitan\" (Papers/Languages/Romance/Occitan/omniglot_numbers_occitan.html) and fr.wiktionary (Papers/Languages/Romance/Occitan/wiktionary_fr_occitan_numerals.json)"
+SRC.update({
+ "oc_hyphen": CONV_OC + ": \"17 dètz e sèt\", \"18 dètz e uèch\", \"19 dètz e nòu\" with spaces; ovos-number-parser writes \"dètz-e-sèt\" with hyphens, as the reader entries of the lexicon list, and no saved source prints the hyphens.",
+ "oc_joiner": CONV_OC + ": \"trenta un\", \"dos cents\" and \"mila\" print no \"e\" after a hundred or after a scale word; ovos-number-parser writes \"e\" there (\"mila e trenta sèt\", \"milions e un\") although its own JOINER_ON_THOUSANDS and JOINER_ON_HUNDREDS are False. SILVER for a rest after a hundred or a scale word: no saved source prints it.",
+ "oc_feminine": CONV_OC + ": fr.wiktionary \"un\" \"(f : una)\", \"dos\" \"doas\", \"vint e dos, vint e doas\", \"trenta dos, trenta doas\"; ovos-number-parser keeps the masculine in some places. SILVER: the feminine count before \"cents\" and \"mila\" (\"doas cents\", \"doas mila\").",
+ "oc_short": "numtag/lexicon/oc.json, the setting scale: Occitan counts in the long scale only (\"miliard\" 10^9, \"bilion\" 10^12), so a call for the short scale reads the long one.",
+ "oc_range": "numtag/lexicon/oc.json, the oc writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trilion\"); past it spell raises ValueError.",
+ "oc_no_ordinal": "numtag/lexicon/oc.json, the oc writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
+ "oc_no_fraction": "numtag/lexicon/oc.json, the oc writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+})
+OC_FEM = {"una": "un", "doas": "dos"}
+def oc_tokens(text):
+    """The tokens with the hyphen, joiner and gender choices of the two writers removed."""
+    return [OC_FEM.get(t, t) for t in text.replace("-", " ").split() if t != "e"]
+def category_oc(row, got):
+    kw = row.get("kw", {})
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
+        return "zero_denominator" if got == {"err": "ZeroDivisionError"} else None
+    if got == {"err": "ValueError"}:
+        if row["fn"] == "ordinal" or kw.get("ordinals"): return "oc_no_ordinal"
+        if row["fn"] == "fraction": return "oc_no_fraction"
+        return "oc_range"
+    if kw.get("scientific"): return "scientific"
+    if kw.get("scale") == "short" and re.search(r"(miliards|bilions)", out) and "virgula" not in out: return "oc_short"
+    if oc_tokens(out) != oc_tokens(mine): return None
+    reasons = []
+    if "-e-" in out: reasons.append("oc_hyphen")
+    if out.replace("-e-", " e ").split().count("e") != mine.split().count("e"): reasons.append("oc_joiner")
+    if kw.get("gender") == "feminine" and any(t in ("una", "doas") for t in mine.split()): reasons.append("oc_feminine")
+    if kw.get("digits") == "number": reasons.insert(0, "digits_number")
+    if not reasons: return None
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
