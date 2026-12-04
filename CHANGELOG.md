@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.11.0a1](https://github.com/TigreGotico/numtag/tree/1.11.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.10.0a1...1.11.0a1)
+
+**Merged pull requests:**
+
+- feat\(ast\): Asturian ordinals to 199 and fractions, written and read [\#641](https://github.com/TigreGotico/numtag/pull/641) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.10.0a1](https://github.com/TigreGotico/numtag/tree/1.10.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.9.0a1...1.10.0a1)
@@ -688,10 +696,6 @@
 ## [0.51.5a1](https://github.com/TigreGotico/numtag/tree/0.51.5a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.4a1...0.51.5a1)
-
-**Merged pull requests:**
-
-- fix\(hi\): read "N बटा सौ", ordinal part nouns and "भागों में से" fractions [\#459](https://github.com/TigreGotico/numtag/pull/459) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.4a1](https://github.com/TigreGotico/numtag/tree/0.51.4a1) (2026-11-28)
 
