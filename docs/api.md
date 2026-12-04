@@ -319,7 +319,7 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 
 ## languages, writer_languages and capabilities
 
-`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error.
+`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error. A tag with no lexicon raises `UnsupportedLanguageError`, as in `tag_numbers`.
 
 ```python
 >>> import numtag

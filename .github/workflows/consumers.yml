@@ -2,7 +2,8 @@ name: Consumer suites
 
 # Each consumer takes the latest numtag alpha, so a numtag change reaches
 # its users at once. This job runs each consumer's own suite against
-# numtag dev. A failure shows on the run and blocks nothing.
+# numtag dev, each day and on a pull request that changes the reader or a
+# lexicon. A failure shows on the run and blocks nothing.
 
 on:
   schedule:
@@ -12,6 +13,10 @@ on:
     branches: [dev]
     paths:
       - '.github/workflows/consumers.yml'
+      - 'numtag/lexicon/**'
+      - 'numtag/grammar.py'
+      - 'numtag/tagger.py'
+      - 'numtag/tokenize.py'
 
 jobs:
   consumer:
@@ -43,6 +48,10 @@ jobs:
             system_deps: ''
           - repo: OpenVoiceOS/ovos-typed-slots-transformer
             test_path: tests
+            system_deps: ''
+          # the benchmark floors: a new reader word can change a clock or date reading
+          - repo: TigreGotico/chronologia
+            test_path: test/benchmark
             system_deps: ''
     steps:
       - uses: actions/checkout@v7
