@@ -66,7 +66,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 56)
+        self.assertEqual(len(NAMES), 57)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -686,7 +686,7 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(numtag.revision(tag), numtag.revision(name))
 
     def test_a_language_that_linguatag_places_near_a_lexicon_reads_it(self):
-        for tag, name in [("bs", "hr"), ("gsw", "de"), ("hbs", "sr"), ("sh", "sr"), ("arz", "ar"), ("ars", "ar"),
+        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr"), ("sh", "sr"), ("arz", "ar"), ("ars", "ar"),
                           ("arb", "ar"), ("ajp", "ar"), ("azj", "az"), ("ekk", "et"), ("pes", "fa")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)

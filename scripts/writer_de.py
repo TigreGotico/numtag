@@ -1,7 +1,7 @@
-"""Write the writer block of de from the Amtliches Regelwerk (Rat für deutsche Rechtschreibung, 2024), CLDR RBNF de and
-the scale words of the lexicon.
+"""Write the writer block of de or de-CH from the Amtliches Regelwerk (Rat für deutsche Rechtschreibung, 2024), CLDR RBNF
+de and the scale words of the lexicon. de-CH writes "ss" for "ß".
 
-usage: python scripts/writer_de.py [--check]
+usage: python scripts/writer_de.py [de|de-CH] [--check]
 """
 import sys
 from pathlib import Path
@@ -9,7 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from splice_writer import splice
 
-LEXICON = Path(__file__).parents[1] / "numtag/lexicon/de.json"
+variety = next((arg for arg in sys.argv[1:] if not arg.startswith("--")), "de")
+LEXICON = Path(__file__).parents[1] / f"numtag/lexicon/{variety}.json"
 CLDR = "CLDR RBNF de (common/rbnf/de.xml as shipped in unicode-rbnf 2.5.1)"
 RR = "Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024)"
 ONE_WORD = (RR + ", § 36(1.6), p. 61: one word when \"es sich um mehrteilige Kardinalzahlen unter einer Million sowie "
@@ -19,6 +20,9 @@ SCALE = (RR + ", § 36(1.6), p. 61: \"Vgl. aber Substantive wie Dutzend, Million
          "Hühner, eine Million Teilnehmer, zwei Milliarden fünfhunderttausend Menschen\"")
 FRACTION = (RR + ", § 56(6) E5, p. 87: \"In allen übrigen Fällen schreibt man Bruchzahlen auf -tel und -stel entsprechend "
             "§ 55 groß: ein Drittel, das erste Fünftel, neun Zehntel des Umsatzes, um drei Viertel größer\"")
+SWISS = (RR + ", § 25 E2, printed p. 48 (Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2024.pdf): "
+         "\"Steht der Buchstabe ß nicht zur Verfügung, so schreibt man ss. In der Schweiz und in Liechtenstein kann "
+         "immer ss geschrieben werden: Straße – Strasse.\"")
 SILVER_ORD = ("SILVER: an ordinal past a million with a rest keeps one word with the plural scale word "
               "(\"zweimillionenerste\"), by the one-word rule of § 36(1.6); no saved example")
 SILVER_HALF = "SILVER: 1/2 reads \"ein Halb\" and n/2 \"Halbe\"; no saved rule"
@@ -143,4 +147,10 @@ block = {
                  "variant_words": {"/4": ["{num} viertel"], "/10": ["{num} zehntel"], "/100": ["{num} hundertstel"]},
                  "source": "Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024), § 56 (6.1) (Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2024.pdf): \"vor Maßangaben (→ § 37 E5): ein zehntel Millimeter, ein viertel Kilogramm, in fünf hundertstel Sekunden, nach drei viertel Stunden\": before a measure the fraction is written small, a variant of the capital form. § 56(6) E5, p. 87" + FRACTION.split("§ 56(6) E5, p. 87", 1)[1] + "; \"in fünf hundertstel Sekunden\" (6.1). " + SILVER_HALF + "."},
 }
+if variety == "de-CH":
+    for ruleset in block["rulesets"].values():
+        for rule in ruleset["rules"]:
+            if "ß" in rule["text"]:
+                rule["text"] = rule["text"].replace("ß", "ss")
+                rule["source"] = SWISS
 splice(LEXICON, block, check="--check" in sys.argv)
