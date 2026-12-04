@@ -908,6 +908,28 @@ class TestFrench(unittest.TestCase):
     def say(self, value: str, lang: str = "fr-FR", **kw) -> str:
         return spell(value, lang, **kw)[0].text
 
+    def test_swiss_french_names_the_spelling_with_quatre_vingts(self):
+        # Académie 9e, «huitante»: "En Suisse romande. Quatre-vingts."
+        def spelled(value, **kw):
+            return [(s.text, s.reason.value, sorted(s.names)) for s in spell(value, "fr-CH", **kw)]
+        second = ("variant_spelling", ["quatrevingts"])
+        self.assertEqual(spelled("80"), [("huitante", "standard", []), ("quatre-vingts", *second)])
+        self.assertEqual(spelled("1981"), [("mille neuf cent huitante et un", "standard", []),
+                                           ("mille neuf cent quatre-vingt-un", *second)])
+        self.assertEqual(spelled("80000")[1], ("quatre-vingt mille", *second))
+        self.assertEqual(spelled("80000000")[1], ("quatre-vingts millions", *second))
+        self.assertEqual(spelled("81", gender="feminine")[1], ("quatre-vingt-une", *second))
+        self.assertEqual(spelled("95"), [("nonante-cinq", "standard", [])])
+        self.assertEqual(spelled("79"), [("septante-neuf", "standard", [])])
+
+    def test_the_swiss_quatre_vingts_spelling_is_the_belgian_one_and_reads_back(self):
+        for n in [*range(3000), 80000, 180080, 80000080, 80 * 10 ** 9]:
+            named = [s.text for s in spell(str(n), "fr-CH") if "quatrevingts" in s.names]
+            belgian = spell(str(n), "fr-BE")[0].text
+            self.assertEqual(named, [belgian] if "quatre-vingt" in belgian else [], n)
+            for text in named:
+                self.assertEqual([m.value for m in tag_numbers(text, "fr-CH")], [str(n)], text)
+
     def test_et_and_the_hyphen_below_one_hundred(self):
         self.assertEqual([self.say(n) for n in ("21", "71", "72", "81", "99")],
                          ["vingt et un", "soixante et onze", "soixante-douze", "quatre-vingt-un", "quatre-vingt-dix-neuf"])
@@ -1479,6 +1501,25 @@ class TestGerman(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "de", **kw)[0].text
 
+    def test_a_year_from_1100_to_1999_counts_in_hundreds(self):
+        # PONS «Jahreszahl»: "neunzehnhundertneunundneunzig", "neunzehnhundertachtundachtzig", "zweitausend(und)drei"
+        year = {"form": SpokenForm.YEAR}
+        self.assertEqual([self.say(n, **year) for n in ("1999", "1988", "1100", "2003", "2024")],
+                         ["neunzehnhundertneunundneunzig", "neunzehnhundertachtundachtzig", "elfhundert",
+                          "zweitausenddrei", "zweitausendvierundzwanzig"])
+        self.assertEqual(self.say("1999"), "eintausendneunhundertneunundneunzig")
+
+    def test_a_year_has_no_ein_before_hundert_and_tausend(self):
+        year = {"form": SpokenForm.YEAR}
+        self.assertEqual([self.say(n, **year) for n in ("100", "107", "199", "1000", "1040", "1099", "44", "800")],
+                         ["hundert", "hundertsieben", "hundertneunundneunzig", "tausend", "tausendvierzig",
+                          "tausendneunundneunzig", "vierundvierzig", "achthundert"])
+        self.assertEqual(spell("1930", "de-CH", form=SpokenForm.YEAR)[0].text, "neunzehnhundertdreissig")
+
+    def test_every_year_to_2100_reads_back(self):
+        for n in range(2101):
+            text = self.say(str(n), form=SpokenForm.YEAR)
+            self.assertEqual([m.value for m in tag_numbers(text, "de")], [str(n)], text)
     def test_one_word_below_a_million_and_the_scale_words_apart(self):
         self.assertEqual([self.say(n) for n in ("1", "21", "101", "1989", "700", "1000000", "2000500000")],
                          ["eins", "einundzwanzig", "einhunderteins", "eintausendneunhundertneunundachtzig",
