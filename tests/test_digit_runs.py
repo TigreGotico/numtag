@@ -14,6 +14,13 @@ ROWS = [
     ("ho due gatti e tre cani", "it", []),
     ("zero virgola zero sei", "it", []),
     ("tre, quattro", "it", []),
+    ("sei uno cane", "it", []),       # «uno» before a noun is an article, so it is no digit
+    ("ho sei uno cane", "it", []),
+    ("zero\nsei", "it", []),          # a line break ends a run
+    ("zero\tsei", "it", []),
+    ("zero  sei", "it", [("zero  sei", "06")]),
+    ("meno cinque sei", "it", []),
+    ("zero 6", "it", []),              # a digit character is no spoken digit
     ("nine six three", "en", [("nine six three", "963")]),
     ("zero nine one", "en", [("zero nine one", "091")]),
     ("one two", "en", [("one two", "12")]),
