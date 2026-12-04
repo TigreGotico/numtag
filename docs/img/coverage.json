@@ -10,7 +10,7 @@
   "cardinals": 57,
   "ordinals": 56,
   "fractions": 54,
-  "writer": 38
+  "writer": 39
  },
  "rows": [
   {
@@ -396,7 +396,7 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "uk",
