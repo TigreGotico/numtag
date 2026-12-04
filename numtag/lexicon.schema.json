@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
     },
     "extends": {
       "type": "string"
@@ -304,7 +304,8 @@
         "properties": {
           "ruleset": {"type": "string"},
           "reason": {"enum": ["standard", "no_conjunction", "variant_spelling", "strong"]},
-          "source": {"type": "string"}
+          "source": {"type": "string"},
+          "names": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[a-z]+$"}}
         },
         "required": ["ruleset", "reason"],
         "additionalProperties": false
@@ -315,7 +316,7 @@
     "format_version"
   ],
   "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}}}
+    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}}}
   },
   "allOf": [
     {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
@@ -333,7 +334,8 @@
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"properties": {"by_case": {"additionalProperties": {"propertyNames": {"enum": ["numerator", "one", "other", "whole"]}, "properties": {"whole": {"propertyNames": {"enum": ["one", "other"]}}}}}}}}}]}}}},
     {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"plural": {"items": {"not": {"required": ["equals"]}}}, "decimal": {"properties": {"by_case": {"additionalProperties": {"properties": {"whole": {"properties": {"zero": {"not": {"const": ""}}}}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"case": {"additionalProperties": {"not": {"type": "object", "required": ["variants"]}}}}}}}}]}}}}
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"case": {"additionalProperties": {"not": {"type": "object", "required": ["variants"]}}}}}}}}]}}}},
+    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"variants": {"items": {"not": {"required": ["names"]}}}, "gender": {"additionalProperties": {"items": {"not": {"required": ["names"]}}}}, "case": {"additionalProperties": {"anyOf": [{"items": {"not": {"required": ["names"]}}}, {"additionalProperties": {"items": {"not": {"required": ["names"]}}}}]}}}}}}}]}}}}
   ],
   "if": {
     "required": [

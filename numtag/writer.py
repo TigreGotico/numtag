@@ -7,7 +7,8 @@ passes through ``int``, ``float`` or ``Decimal``, and no rule or branch names
 a language. docs/lexicon-format.md specifies the block.
 """
 import re
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import dataclass, field
 from enum import Enum
 from functools import cache
 
@@ -51,6 +52,7 @@ class Spelling:
     text: str
     reason: SpellingReason
     rank: int
+    names: frozenset[str] = field(default=frozenset(), compare=False)  # the names of its variant: ar "joined"
 
 
 @dataclass(frozen=True)
@@ -345,9 +347,9 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []
 
-    def add(text: str, reason: str) -> None:
+    def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
         if all(text != seen.text for seen in spellings):
-            spellings.append(Spelling(text, SpellingReason(reason), len(spellings)))
+            spellings.append(Spelling(text, SpellingReason(reason), len(spellings), frozenset(names)))
 
     reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
     words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
@@ -360,7 +362,7 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
                 if case is None:
                     raise
                 raise ValueError(_case_range(writer, variant["ruleset"], case, value, error)) from None
-            add(text, variant["reason"] if number == 0 else "variant_spelling")
+            add(text, variant["reason"] if number == 0 else "variant_spelling", variant.get("names", ()))
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
         extra = _scale_fractions(writer, ruleset, value)

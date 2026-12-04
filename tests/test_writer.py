@@ -2076,6 +2076,31 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.all("300000")[2], "ثلاثمئة ألف")
         self.assertEqual(self.all("100"), ["مئة", "مائة"])
 
+    def test_the_hundreds_variants_carry_their_names(self):
+        # Texts typed from the four spellings of the Cairo Academy fatwa 23 and Wright §325: apart مئة, apart مائة,
+        # joined مئة, joined مائة; the one-word forms are "joined", the مائة forms "alif".
+        for number, words in (("300", ("ثلاث", "ثلاث")), ("500", ("خمس", "خمس")), ("900", ("تسع", "تسع")),
+                              ("1900", ("ألف وتسع", "ألف وتسع"))):
+            unit = words[0]
+            by_names = {tuple(sorted(s.names)): s.text for s in spell(number, "ar")}
+            self.assertEqual(by_names, {(): f"{unit} مئة", ("alif",): f"{unit} مائة", ("joined",): f"{unit}مئة",
+                                        ("alif", "joined"): f"{unit}مائة"}, number)
+            self.assertEqual(spell(number, "ar")[0].names, frozenset())
+        self.assertEqual([s.text for s in spell("900", "ar") if "joined" in s.names], ["تسعمئة", "تسعمائة"])
+        self.assertEqual([s.text for s in spell("900", "ar", gender="feminine") if s.names == {"joined"}], ["تسعمئة"])
+        self.assertEqual([s.text for s in spell("900", "ar", case="genitive") if s.names == {"joined", "alif"}],
+                         ["تسعمائة"])
+        self.assertEqual([(s.text, set(s.names)) for s in spell("200", "ar")], [("مئتان", set()), ("مائتان", {"alif"})])
+
+    def test_a_spelling_with_names_equals_one_without(self):
+        self.assertEqual(writer_module.Spelling("مئة", SpellingReason.STANDARD, 0),
+                         writer_module.Spelling("مئة", SpellingReason.STANDARD, 0, frozenset({"joined"})))
+
+    def test_a_language_with_no_named_variants_gives_empty_names(self):
+        for lang in ("en", "pt-PT", "ru"):
+            for number in ("0", "21", "900", "1000000"):
+                self.assertEqual({s.names for s in spell(number, lang)}, {frozenset()}, (lang, number))
+
     def test_the_nominative_is_the_default(self):
         # Wright §308 (2), §322 Rem. c, §323 Rem. b: nominative اثنان, اثنا عشر, -ūna, مئتان, ألفان
         cases = {"2": "اثنان", "12": "اثنا عشر", "20": "عشرون", "21": "واحد وعشرون", "200": "مئتان", "2000": "ألفان",

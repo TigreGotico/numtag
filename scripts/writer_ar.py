@@ -252,11 +252,17 @@ def ordinal_form():
             "minimum": "1", "maximum": ORD_MAXIMUM}
 
 
+def variant_names(ruleset):
+    """The names of a cardinal variant: "joined" for the one-word hundreds, "alif" for مائة in place of مئة."""
+    names = [word for flag, word in (("-joined", "joined"), ("-maia", "alif")) if flag in ruleset]
+    return {"names": names} if names else {}
+
+
 def forms(rs):
     def variants(g, obl):
         names = [n for n in rs if n.startswith(f"cardinal-{g}") and n.endswith("-o") == obl]
         names.sort(key=lambda n: (("-cldr-units" in n) + ("-cldr-scale" in n) * 2 + ("-maia" in n) * 4 + ("-joined" in n) * 8, n))
-        return [{"ruleset": n, "reason": "standard" if i == 0 else "variant_spelling"} for i, n in enumerate(names)]
+        return [{"ruleset": n, "reason": "standard" if i == 0 else "variant_spelling", **variant_names(n)} for i, n in enumerate(names)]
 
     def by_gender(obl):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}

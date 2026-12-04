@@ -457,7 +457,18 @@ numtag.writer.NoWriterError: no writer for language 'fi'
 
 ## Spelling
 
-A `Spelling` is a frozen dataclass of `text`, `reason` and `rank`. The `rank` is the place in the list of the lexicon, from 0. The `reason` is a `SpellingReason`: `standard`, `no_conjunction`, `variant_spelling` or `strong` (the declension with no article before the number: de "drittem" after "dritten"). A lexicon lists the spellings of a form in the order that its sources set, and numtag computes no score. A difference of region ("dezasseis" and "dezesseis") is a different lexicon and not a rank.
+A `Spelling` is a frozen dataclass of `text`, `reason`, `rank` and `names`. The `rank` is the place in the list of the lexicon, from 0. The `names` are a frozenset of short words that say what the variant is, empty for the default spelling and for a variant that the lexicon does not name. Equality ignores `names`. The `reason` is a `SpellingReason`: `standard`, `no_conjunction`, `variant_spelling` or `strong` (the declension with no article before the number: de "drittem" after "dritten"). A lexicon lists the spellings of a form in the order that its sources set, and numtag computes no score. A difference of region ("dezasseis" and "dezesseis") is a different lexicon and not a rank.
+
+To pick a named variant, filter on `names`, and not on the text. Arabic names the one-word hundreds `joined` and the spelling مائة with an alif `alif`:
+
+```python
+>>> [s.text for s in spell("900", "ar") if "joined" in s.names]
+['تسعمئة', 'تسعمائة']
+>>> [s.text for s in spell("900", "ar") if s.names == {"joined"}]
+['تسعمئة']
+>>> [(s.text, sorted(s.names)) for s in spell("900", "ar") if "alif" in s.names]
+[('تسع مائة', ['alif']), ('تسعمائة', ['alif', 'joined'])]
+```
 
 ## NumberMention.spoken
 
