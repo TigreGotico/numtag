@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0a1](https://github.com/TigreGotico/numtag/tree/1.8.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.7.0a1...1.8.0a1)
+
+**Merged pull requests:**
+
+- feat: tag\_digit\_runs reads a run of spoken digits with its leading zeros [\#635](https://github.com/TigreGotico/numtag/pull/635) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.7.0a1](https://github.com/TigreGotico/numtag/tree/1.7.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.6.0a1...1.7.0a1)
@@ -684,10 +692,6 @@
 ## [0.51.2a1](https://github.com/TigreGotico/numtag/tree/0.51.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.1a1...0.51.2a1)
-
-**Merged pull requests:**
-
-- fix\(bn\): writer offers the fused hundred and বিশ [\#450](https://github.com/TigreGotico/numtag/pull/450) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.1a1](https://github.com/TigreGotico/numtag/tree/0.51.1a1) (2026-11-28)
 
