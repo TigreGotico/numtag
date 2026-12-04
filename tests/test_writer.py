@@ -1533,6 +1533,33 @@ class TestSwissGerman(unittest.TestCase):
                     self.assertEqual([m.value for m in tag_numbers(text, "de-CH")], [str(value)])
 
 
+class TestLiechtensteinGerman(unittest.TestCase):
+    """Amtliches Regelwerk (2024), § 25 E2, printed p. 48: "In der Schweiz und in Liechtenstein kann immer ss
+    geschrieben werden." Liechtenstein writes as Switzerland does."""
+
+    def say(self, value: str, lang="de-LI", **kw) -> list[str]:
+        return [s.text for s in spell(value, lang, **kw)]
+
+    def test_ss_where_de_writes_eszett(self):
+        self.assertEqual([self.say(n)[0] for n in ("30", "31", "136")],
+                         ["dreissig", "einunddreissig", "einhundertsechsunddreissig"])
+        self.assertEqual(self.say("30", form=SpokenForm.ORDINAL)[0], "dreissigste")
+
+    def test_0_to_200_equal_de_ch(self):
+        for value in range(201):
+            with self.subTest(value=value):
+                self.assertEqual(self.say(str(value)), self.say(str(value), "de-CH"))
+
+    def test_the_reader_reads_both_spellings(self):
+        for text in ("dreissig", "dreißig"):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "de-LI")], ["30"])
+
+    def test_de_and_de_at_keep_eszett(self):
+        for lang in ("de", "de-AT"):
+            self.assertEqual(self.say("30", lang)[0], "dreißig")
+
+
 class TestValencian(unittest.TestCase):
     """AVL, Diccionari normatiu valencià: the main form of each entry."""
 

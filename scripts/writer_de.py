@@ -1,7 +1,7 @@
-"""Write the writer block of de or de-CH from the Amtliches Regelwerk (Rat für deutsche Rechtschreibung, 2024), CLDR RBNF
-de and the scale words of the lexicon. de-CH writes "ss" for "ß".
+"""Write the writer block of de, de-CH or de-LI from the Amtliches Regelwerk (Rat für deutsche Rechtschreibung, 2024), CLDR RBNF
+de and the scale words of the lexicon. de-CH and de-LI write "ss" for "ß".
 
-usage: python scripts/writer_de.py [de|de-CH] [--check]
+usage: python scripts/writer_de.py [de|de-CH|de-LI] [--check]
 """
 import sys
 from pathlib import Path
@@ -147,7 +147,7 @@ block = {
                  "variant_words": {"/4": ["{num} viertel"], "/10": ["{num} zehntel"], "/100": ["{num} hundertstel"]},
                  "source": "Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024), § 56 (6.1) (Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2024.pdf): \"vor Maßangaben (→ § 37 E5): ein zehntel Millimeter, ein viertel Kilogramm, in fünf hundertstel Sekunden, nach drei viertel Stunden\": before a measure the fraction is written small, a variant of the capital form. § 56(6) E5, p. 87" + FRACTION.split("§ 56(6) E5, p. 87", 1)[1] + "; \"in fünf hundertstel Sekunden\" (6.1). " + SILVER_HALF + "."},
 }
-if variety == "de-CH":
+if variety in ("de-CH", "de-LI"):
     for ruleset in block["rulesets"].values():
         for rule in ruleset["rules"]:
             if "ß" in rule["text"]:
