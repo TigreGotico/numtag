@@ -908,6 +908,32 @@ class TestFrench(unittest.TestCase):
     def say(self, value: str, lang: str = "fr-FR", **kw) -> str:
         return spell(value, lang, **kw)[0].text
 
+    def test_issue_590_the_decimals_as_one_number_are_the_second_spelling(self):
+        # Académie de Lille 2019: «zéro virgule onze», «zéro virgule cent trois», «un virgule quatre-vingt-dix-neuf»
+        said = lambda value, lang: [s.text for s in spell(value, lang)]
+        self.assertEqual(said("0.11", "fr-FR"), ["zéro virgule un un", "zéro virgule onze"])
+        self.assertEqual(said("0.103", "fr-FR"), ["zéro virgule un zéro trois", "zéro virgule cent trois"])
+        self.assertEqual(said("1.99", "fr-FR"), ["un virgule neuf neuf", "un virgule quatre-vingt-dix-neuf"])
+        self.assertEqual(said("0.75", "fr-BE"), ["zéro virgule sept cinq", "zéro virgule septante-cinq"])
+        self.assertEqual(said("0.5", "fr-FR"), ["zéro virgule cinq"])
+        # Italian: the second spelling has no saved source (SILVER)
+        self.assertEqual(said("3.14", "it"), ["tre virgola uno quattro", "tre virgola quattordici"])
+        self.assertEqual(said("100.25", "it"), ["cento virgola due cinque", "cento virgola venticinque"])
+
+    def test_issue_590_written_trailing_zeros_are_read(self):
+        said = lambda value, lang, **kw: [s.text for s in spell(value, lang, **kw)]
+        self.assertEqual(said("9.90", "it"), ["nove virgola nove zero", "nove virgola novanta"])
+        self.assertEqual(said("3.50", "it", decimals="digits"), ["tre virgola cinque zero"])
+        self.assertEqual(said("2.500", "en"), ["two point five zero zero"])
+        self.assertEqual(said("2.500", "en", places=2), ["two point five zero"])
+        self.assertEqual(said("1.0500", "en"), ["one point zero five zero"])
+        self.assertEqual(said("3.00", "en"), ["three"])
+        # a digit that rounding makes is not a written zero
+        self.assertEqual(said("0.4996", "en"), ["zero point five"])
+        self.assertEqual(said("1.999", "en", places=2), ["two"])
+        for text in ("nove virgola nove zero", "nove virgola novanta"):
+            self.assertEqual([m.value for m in tag_numbers(text, "it")], ["9.9"])
+
     def test_swiss_french_names_the_spelling_with_quatre_vingts(self):
         # Académie 9e, «huitante»: "En Suisse romande. Quatre-vingts."
         def spelled(value, **kw):
@@ -2835,7 +2861,7 @@ class TestSpell(unittest.TestCase):
     def test_decimals_as_one_number_keep_the_written_trailing_zeros(self):
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("1.80", "12.50", "100.10")],
                          ["um vírgula oitenta", "doze vírgula cinquenta", "cem vírgula dez"])
-        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito")
+        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito zero")
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("5.0", "1.00", "0.00")],
                          ["cinco", "um", "zero"])
 

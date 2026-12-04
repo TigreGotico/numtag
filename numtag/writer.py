@@ -330,14 +330,14 @@ def _variant_lists(spec: dict):
         yield from [by_gender] if isinstance(by_gender, list) else by_gender.values()
 
 
-def _split(value: str, keep_zeros: bool = False) -> tuple[bool, str, str]:
-    """The sign, whole digits and fraction digits of a decimal digit string; ``keep_zeros`` keeps the
-    trailing zeros of written decimals that are not all zeros ("1.80" reads eighty, "2.50" reads fifty hundredths)."""
+def _split(value: str) -> tuple[bool, str, str]:
+    """The sign, whole digits and fraction digits of a decimal digit string. Written decimals that are not all
+    zeros keep their trailing zeros: "1.80" reads "eight zero" or "eighty"."""
     negative = value.startswith("-")
     whole, point, fraction = value.removeprefix("-").partition(".")
     if not _is_digits(whole) or point and not _is_digits(fraction):
         raise ValueError(f"{value!r} is not a digit string")
-    return negative, digits.normalise(whole), fraction if keep_zeros and fraction.strip("0") else fraction.rstrip("0")
+    return negative, digits.normalise(whole), fraction if fraction.strip("0") else ""
 
 
 def _is_digits(text: str) -> bool:
@@ -346,8 +346,8 @@ def _is_digits(text: str) -> bool:
 
 def _round(whole: str, fraction: str, places: int) -> tuple[str, str]:
     """Whole and fraction digits rounded half away from zero to ``places`` decimals."""
-    if len(fraction) <= places:
-        return whole, fraction
+    if not fraction[places:].strip("0"):  # nothing but written zeros goes: "2.500" to two places is "2.50"
+        return whole, fraction[:places] if fraction[:places].strip("0") else ""
     kept = whole + fraction[:places]
     if fraction[places] >= "5":
         kept = digits.add(kept, "1")
@@ -560,7 +560,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
            decimals: str, spec: dict, word: str | None, case: str | None, maximum: str | None) -> str:
     if "/" in value:
         return _fraction(writer, ruleset, value, maximum)
-    negative, whole, fraction = _split(value, keep_zeros=decimals in ("number", "fraction"))
+    negative, whole, fraction = _split(value)
     pad = places if decimals == "fraction" else None
     places = writer.decimal["places"] if places is None else places
     if form is SpokenForm.ORDINAL:
