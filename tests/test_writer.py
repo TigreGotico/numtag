@@ -922,6 +922,12 @@ class TestFrench(unittest.TestCase):
         self.assertEqual(spelled("95"), [("nonante-cinq", "standard", [])])
         self.assertEqual(spelled("79"), [("septante-neuf", "standard", [])])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/646")
+    def test_issue_646_a_swiss_fraction_with_80_names_the_quatre_vingts_spelling(self):
+        named = [s.text for s in spell("80/3", "fr-CH") if "quatrevingts" in s.names]
+        self.assertEqual(named, ["quatre-vingts tiers"])
+        self.assertEqual(spell("80/3", "fr-BE")[0].text, "quatre-vingts tiers")
+
     def test_the_swiss_quatre_vingts_spelling_is_the_belgian_one_and_reads_back(self):
         for n in [*range(3000), 80000, 180080, 80000080, 80 * 10 ** 9]:
             named = [s.text for s in spell(str(n), "fr-CH") if "quatrevingts" in s.names]
@@ -1840,6 +1846,19 @@ class TestOccitan(unittest.TestCase):
                     mentions = tag_numbers(text, "oc")
                     self.assertEqual([(m.kind, m.text) for m in mentions], [(Kind.FRACTION, text)])
                     self.assertEqual(Fraction(mentions[0].value), Fraction(int(top), bottom))
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
+    def test_issue_647_a_fraction_past_twenty_reads_back(self):
+        for value, text in (("3/21", "tres vint-e-unens"), ("3/101", "tres cent-unens"), ("3/2", "tres mièges")):
+            self.assertEqual(self.say(value)[0], text)
+            self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers(text, "oc")],
+                             [(Kind.FRACTION, Fraction(value))])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
+    def test_issue_647_the_ordinal_1100_reads_back(self):
+        text = spell("1100", "oc", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual(text, "mila centen")
+        self.assertEqual([(m.kind, m.value) for m in tag_numbers(text, "oc")], [(Kind.ORDINAL, "1100")])
 
     def test_issue_582_cent_after_a_lower_scale_word_stays_in_the_mention(self):
         """Issue 582: "dos miliards dos milions cent" is 2002000100."""
