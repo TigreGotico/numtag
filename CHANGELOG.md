@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.1a1](https://github.com/TigreGotico/numtag/tree/1.11.1a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.0a1...1.11.1a1)
+
+**Merged pull requests:**
+
+- feat: a year form for German and a named quatre-vingts spelling for fr-CH [\#645](https://github.com/TigreGotico/numtag/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(es\): each -avo denominator names its own value [\#644](https://github.com/TigreGotico/numtag/pull/644) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.11.0a1](https://github.com/TigreGotico/numtag/tree/1.11.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.10.0a1...1.11.0a1)
@@ -677,10 +686,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.7a1...0.51.8a1)
 
-**Merged pull requests:**
-
-- fix\(mwr\): writer offers the Lalas and Hindi spellings and दसमलव [\#463](https://github.com/TigreGotico/numtag/pull/463) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.51.7a1](https://github.com/TigreGotico/numtag/tree/0.51.7a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.6a1...0.51.7a1)
@@ -688,10 +693,6 @@
 ## [0.51.6a1](https://github.com/TigreGotico/numtag/tree/0.51.6a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.5a1...0.51.6a1)
-
-**Merged pull requests:**
-
-- fix\(hi\): read "N में से M" + part noun as a fraction [\#461](https://github.com/TigreGotico/numtag/pull/461) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.5a1](https://github.com/TigreGotico/numtag/tree/0.51.5a1) (2026-11-29)
 
