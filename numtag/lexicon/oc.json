@@ -87,7 +87,12 @@
    ],
    "source": "en.wiktionary, Occitan \"mens\", Derived terms: \"almens\", \"mai o mens\", \"pasmens\"; \"almens\" and \"pasmens\" are one word, so only \"mai o mens\" ends at \"mens\"."
   },
-  "percent_phrase": {"value": ["per cent"], "source": "Wiktionary (oc), \"per cent\": \"Partida sus cent, simbòl : %.\" So \"cent\" after \"per\" names the percent sign, not the number 100."},
+  "percent_phrase": {
+   "value": [
+    "per cent"
+   ],
+   "source": "Wiktionary (oc), \"per cent\": \"Partida sus cent, simbòl : %.\" So \"cent\" after \"per\" names the percent sign, not the number 100."
+  },
   "article_one": {
    "value": [
     "un",
@@ -1871,6 +1876,344 @@
    "value": "mila",
    "gender": "feminine",
    "source": "Omniglot, \"Numbers in Occitan\": \"1 un\", \"6 sièis\", \"7 sèt\", \"8 uèch\", \"9 nòu\", \"10 dètz\", \"17 dètz e sèt\", \"21 vint e un\", \"80 ochanta\", \"90 nonanta\", \"200 dos cents\", \"1 000 mila\", \"2 000 dos mila\", \"1 000 000 un milion\", \"1 000 000 000 un miliard\"; ordinals \"premièr\", \"segonda\", \"tresena\", \"desena\", \"vintena\", \"vint e unena\", \"centena\", \"milena\""
+  },
+  {
+   "word": "oitanten",
+   "role": "ordinal",
+   "value": "80",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\""
+  },
+  {
+   "word": "oitantena",
+   "role": "ordinal",
+   "value": "80",
+   "gender": "feminine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\""
+  },
+  {
+   "word": "oitantens",
+   "role": "ordinal",
+   "value": "80",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\" (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "oitantenas",
+   "role": "ordinal",
+   "value": "80",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\" (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "tèrç",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\"; the word is also a noun (the part, [39]), so it is ambiguous"
+  },
+  {
+   "word": "quart",
+   "role": "ordinal",
+   "value": "4",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\"; the word is also a noun (the part, [39]), so it is ambiguous"
+  },
+  {
+   "word": "quint",
+   "role": "ordinal",
+   "value": "5",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oitanten\", \"milionen\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: … oitantena\"; the word is also a noun (the part, [39]), so it is ambiguous"
+  },
+  {
+   "word": "oiten",
+   "role": "denominator",
+   "value": "8",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "oitens",
+   "role": "denominator",
+   "value": "8",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "onzen",
+   "role": "denominator",
+   "value": "11",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "onzens",
+   "role": "denominator",
+   "value": "11",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "dotzen",
+   "role": "denominator",
+   "value": "12",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "dotzens",
+   "role": "denominator",
+   "value": "12",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "tretzen",
+   "role": "denominator",
+   "value": "13",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "tretzens",
+   "role": "denominator",
+   "value": "13",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "catorzen",
+   "role": "denominator",
+   "value": "14",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "catorzens",
+   "role": "denominator",
+   "value": "14",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "quinzen",
+   "role": "denominator",
+   "value": "15",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "quinzens",
+   "role": "denominator",
+   "value": "15",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "setzen",
+   "role": "denominator",
+   "value": "16",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "setzens",
+   "role": "denominator",
+   "value": "16",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "dètz-e-seten",
+   "role": "denominator",
+   "value": "17",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "dètz-e-setens",
+   "role": "denominator",
+   "value": "17",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "dètz-e-oiten",
+   "role": "denominator",
+   "value": "18",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "dètz-e-oitens",
+   "role": "denominator",
+   "value": "18",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "dètz-e-noven",
+   "role": "denominator",
+   "value": "19",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "dètz-e-novens",
+   "role": "denominator",
+   "value": "19",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "vinten",
+   "role": "denominator",
+   "value": "20",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "vintens",
+   "role": "denominator",
+   "value": "20",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "trenten",
+   "role": "denominator",
+   "value": "30",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "trentens",
+   "role": "denominator",
+   "value": "30",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "quaranten",
+   "role": "denominator",
+   "value": "40",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "quarantens",
+   "role": "denominator",
+   "value": "40",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "cinquanten",
+   "role": "denominator",
+   "value": "50",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "cinquantens",
+   "role": "denominator",
+   "value": "50",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "seissanten",
+   "role": "denominator",
+   "value": "60",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "seissantens",
+   "role": "denominator",
+   "value": "60",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "setanten",
+   "role": "denominator",
+   "value": "70",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "setantens",
+   "role": "denominator",
+   "value": "70",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "oitanten",
+   "role": "denominator",
+   "value": "80",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "oitantens",
+   "role": "denominator",
+   "value": "80",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "nonanten",
+   "role": "denominator",
+   "value": "90",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal"
+  },
+  {
+   "word": "nonantens",
+   "role": "denominator",
+   "value": "90",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part; [36], p. 37 prints the ordinal (plural: SILVER, the regular plural \"-s\"; no plural is printed)"
+  },
+  {
+   "word": "milionen",
+   "role": "ordinal_scale",
+   "value": "milion",
+   "gender": "masculine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"milen, dos milen, etc.\", \"milionen\""
+  },
+  {
+   "word": "milionena",
+   "role": "ordinal_scale",
+   "value": "milion",
+   "gender": "feminine",
+   "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"milen, dos milen, etc.\", \"milionen\"; the feminine \"-ena\" by [36] \"-en, -ena\""
   }
  ],
   "writer": {
@@ -2267,9 +2610,155 @@
         {"value": "2000000000", "text": "←%cardinal-m← miliards[ →→];"},
         {"value": "1000000000000", "text": "un bilion[ →→];"},
         {"value": "2000000000000", "text": "←%cardinal-m← bilions[ →→];"}
+      ]},
+      "ordinal-m-en": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "unen;"},
+        {"value": "2", "text": "dosen;"},
+        {"value": "3", "text": "tresen;"},
+        {"value": "4", "text": "quatren;"},
+        {"value": "5", "text": "cinquen;"},
+        {"value": "6", "text": "seisen;"},
+        {"value": "7", "text": "seten;"},
+        {"value": "8", "text": "oiten;"},
+        {"value": "9", "text": "noven;"},
+        {"value": "10", "text": "desen;"},
+        {"value": "11", "text": "onzen;"},
+        {"value": "12", "text": "dotzen;"},
+        {"value": "13", "text": "tretzen;"},
+        {"value": "14", "text": "catorzen;"},
+        {"value": "15", "text": "quinzen;"},
+        {"value": "16", "text": "setzen;"},
+        {"value": "17", "text": "dètz-e-seten;"},
+        {"value": "18", "text": "dètz-e-oiten;"},
+        {"value": "19", "text": "dètz-e-noven;"},
+        {"value": "20", "text": "vinten;"},
+        {"value": "21", "text": "vint-e-→%ordinal-m-en→;"},
+        {"value": "30", "text": "trenten;"},
+        {"value": "31", "text": "trenta →%ordinal-m-en→;"},
+        {"value": "40", "text": "quaranten;"},
+        {"value": "41", "text": "quaranta →%ordinal-m-en→;"},
+        {"value": "50", "text": "cinquanten;"},
+        {"value": "51", "text": "cinquanta →%ordinal-m-en→;"},
+        {"value": "60", "text": "seissanten;"},
+        {"value": "61", "text": "seissanta →%ordinal-m-en→;"},
+        {"value": "70", "text": "setanten;"},
+        {"value": "71", "text": "setanta →%ordinal-m-en→;"},
+        {"value": "80", "text": "oitanten;"},
+        {"value": "81", "text": "ochanta →%ordinal-m-en→;"},
+        {"value": "90", "text": "nonanten;"},
+        {"value": "91", "text": "nonanta →%ordinal-m-en→;"},
+        {"value": "100", "text": "centen;"},
+        {"value": "101", "text": "cent-→%ordinal-m-en→;"},
+        {"value": "200", "text": "←%cardinal-m← cent→%ordinal-m-en-cent→;"},
+        {"value": "1000", "text": "milen;"},
+        {"value": "1001", "text": "mila →%ordinal-m-en→;"},
+        {"value": "2000", "text": "←%cardinal-m← mil→%ordinal-m-en-mil→;"},
+        {"value": "1000000", "text": "milionen;"},
+        {"value": "1000001", "text": "un milion →%ordinal-m-en→;"},
+        {"value": "2000000", "text": "←%cardinal-m← milion→%ordinal-m-en-milion→;"}
+      ]},
+      "ordinal-m": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "primièr;"},
+        {"value": "2", "text": "segond;"},
+        {"value": "3", "text": "tèrç;"},
+        {"value": "4", "text": "quart;"},
+        {"value": "5", "text": "quint;"},
+        {"value": "6", "text": "=%ordinal-m-en=;"}
+      ]},
+      "ordinal-m-alt": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "primièr;"},
+        {"value": "2", "text": "dosen;"},
+        {"value": "3", "text": "tresen;"},
+        {"value": "4", "text": "quatren;"},
+        {"value": "5", "text": "cinquen;"},
+        {"value": "6", "text": "=%ordinal-m-en=;"},
+        {"value": "8", "text": "ochen;"},
+        {"value": "9", "text": "=%ordinal-m-en=;"}
+      ]},
+      "ordinal-m-en-cent": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "en;"},
+        {"value": "1", "text": "-=%ordinal-m-en=;"}
+      ]},
+      "ordinal-m-en-mil": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "en;"},
+        {"value": "1", "text": "a =%ordinal-m-en=;"}
+      ]},
+      "ordinal-m-en-milion": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "en;"},
+        {"value": "1", "text": "s =%ordinal-m-en=;"}
+      ]},
+      "ordinal-f-en": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "unena;"},
+        {"value": "2", "text": "dosena;"},
+        {"value": "3", "text": "tresena;"},
+        {"value": "4", "text": "quatrena;"},
+        {"value": "5", "text": "cinquena;"},
+        {"value": "6", "text": "seisena;"},
+        {"value": "7", "text": "setena;"},
+        {"value": "8", "text": "oitena;"},
+        {"value": "9", "text": "novena;"},
+        {"value": "10", "text": "desena;"},
+        {"value": "11", "text": "onzena;"},
+        {"value": "12", "text": "dotzena;"},
+        {"value": "13", "text": "tretzena;"},
+        {"value": "14", "text": "catorzena;"},
+        {"value": "15", "text": "quinzena;"},
+        {"value": "16", "text": "setzena;"},
+        {"value": "17", "text": "dètz-e-setena;"},
+        {"value": "18", "text": "dètz-e-oitena;"},
+        {"value": "19", "text": "dètz-e-novena;"},
+        {"value": "20", "text": "vintena;"},
+        {"value": "21", "text": "vint-e-→%ordinal-f-en→;"},
+        {"value": "30", "text": "trentena;"},
+        {"value": "31", "text": "trenta →%ordinal-f-en→;"},
+        {"value": "40", "text": "quarantena;"},
+        {"value": "41", "text": "quaranta →%ordinal-f-en→;"},
+        {"value": "50", "text": "cinquantena;"},
+        {"value": "51", "text": "cinquanta →%ordinal-f-en→;"},
+        {"value": "60", "text": "seissantena;"},
+        {"value": "61", "text": "seissanta →%ordinal-f-en→;"},
+        {"value": "70", "text": "setantena;"},
+        {"value": "71", "text": "setanta →%ordinal-f-en→;"},
+        {"value": "80", "text": "oitantena;"},
+        {"value": "81", "text": "ochanta →%ordinal-f-en→;"},
+        {"value": "90", "text": "nonantena;"},
+        {"value": "91", "text": "nonanta →%ordinal-f-en→;"},
+        {"value": "100", "text": "centena;"},
+        {"value": "101", "text": "cent-→%ordinal-f-en→;"},
+        {"value": "200", "text": "←%cardinal-m← cent→%ordinal-f-en-cent→;"},
+        {"value": "1000", "text": "milena;"},
+        {"value": "1001", "text": "mila →%ordinal-f-en→;"},
+        {"value": "2000", "text": "←%cardinal-m← mil→%ordinal-f-en-mil→;"},
+        {"value": "1000000", "text": "milionena;"},
+        {"value": "1000001", "text": "un milion →%ordinal-f-en→;"},
+        {"value": "2000000", "text": "←%cardinal-m← milion→%ordinal-f-en-milion→;"}
+      ]},
+      "ordinal-f": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "primièra;"},
+        {"value": "2", "text": "segonda;"},
+        {"value": "3", "text": "=%ordinal-f-en=;"}
+      ]},
+      "ordinal-f-alt": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "1", "text": "primièra;"},
+        {"value": "2", "text": "=%ordinal-f-en=;"},
+        {"value": "8", "text": "ochena;"},
+        {"value": "9", "text": "=%ordinal-f-en=;"}
+      ]},
+      "ordinal-f-en-cent": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "ena;"},
+        {"value": "1", "text": "-=%ordinal-f-en=;"}
+      ]},
+      "ordinal-f-en-mil": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "ena;"},
+        {"value": "1", "text": "a =%ordinal-f-en=;"}
+      ]},
+      "ordinal-f-en-milion": {"source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", \"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", \"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, … centena\". SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or \"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops below \"miliard\", which has no printed ordinal", "rules": [
+        {"value": "0", "text": "ena;"},
+        {"value": "1", "text": "s =%ordinal-f-en=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-hyphen21", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-hyphen21", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-hyphen21", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}},
-    "decimal": {"word": "virgula", "places": 3, "read": "number", "source": "The lexicon entry \"virgula\" (ovos-number-parser numbers_oc.py, a lead). SILVER: the decimals read as one number, as in pt-PT, and no saved source reads a decimal part"}
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-hyphen21", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-hyphen21", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-mil", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-spaced17", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-hyphen21", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-alt", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "999999999"}},
+    "decimal": {"word": "virgula", "places": 3, "read": "number", "source": "The lexicon entry \"virgula\" (ovos-number-parser numbers_oc.py, a lead). SILVER: the decimals read as one number, as in pt-PT, and no saved source reads a decimal part"},
+    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"ç": "ces", "g": "ges", "t": "ts", "n": "ns"}, "named": {"2": "mièg", "3": "tèrç", "4": "quart"}, "words": {"1/2": "mitat"}, "denominator": "{cardinal}", "ruleset": "ordinal-m-en", "numerator": "cardinal-m", "source": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which restates Alibèrt, [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\" SILVER: no plural of a fraction is printed; the plurals are the entries of the lexicon (\"tèrces\", \"quarts\", \"cinquens\"), \"mièges\" follows \"tèrces\", and \"un\" stands before one part"}
   }
 }

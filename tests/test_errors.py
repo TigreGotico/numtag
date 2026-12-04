@@ -181,8 +181,8 @@ def test_the_spelling_reasons_are_the_ones_that_a_lexicon_uses():
 
 
 def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
-    with pytest.raises(numtag.UnsupportedFormError, match="^oc: no ordinal form$"):
-        numtag.spell("3", "oc", form=numtag.SpokenForm.ORDINAL)
+    with pytest.raises(numtag.UnsupportedFormError, match="^an: no ordinal form$"):
+        numtag.spell("3", "an", form=numtag.SpokenForm.ORDINAL)
 
 
 @pytest.mark.parametrize("lang", ["an", "ast", "mwl"])
