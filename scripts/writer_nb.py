@@ -24,6 +24,10 @@ THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-masculine: \"0: =%%spellout-cardi
                   "%spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", "
                   "%spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of "
                   "\"tusen\" is neuter in each gender (\"tjueett tusen\")")
+ACCENT = ("Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan "
+          "bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\"")
+NO_ACCENT = ("Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): "
+             "\"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"")
 SCALE = (BM + ", «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet "
          "1 000 000 000 000\"")
 ORDINAL = (CLDR + ", %spellout-ordinal-masculine: \"13: =%spellout-cardinal-neuter=de;\", \"20: tjue→%%ord-masc-nde→;\". "
@@ -67,6 +71,16 @@ def cardinal(name, one):
     return name, rules
 
 
+def other_accent():
+    """The lone 1 with the accent and the 1 before a scale word with none; every other number reads as the masculine
+    cardinal."""
+    rules = [R("-x", "minus →→"), R(0, "=%cardinal-m="), R(1, "én", ACCENT), R(2, "=%cardinal-m=")]
+    for exponent, singular, _ in SCALES:
+        rules += [R(10 ** exponent, f"en {singular}[ →%cardinal-m→]", NO_ACCENT if exponent == 6 else None),
+                  R(2 * 10 ** exponent, "=%cardinal-m=")]
+    return "cardinal-m-accent", rules
+
+
 def tusen_count():
     """The count of "tusen" is neuter and ends a ten in "ett" ("tjueett tusen")."""
     rules = [R(1, "ett", ETT)] + [R(i, w) for i, w in enumerate(UNITS) if i > 1]
@@ -108,7 +122,7 @@ def denominator_count():
     return "denominator-count", rules + [R(100, "hundre[og→→]"), R(200, "←←hundre[og→→]")]
 
 
-sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"), tusen_count(),
+sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"), other_accent(), tusen_count(),
         ("count", [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"{w}[→→]") for t, w in TENS.items()]
          + [R(100, "hundre[ og →→]"), R(200, "←← hundre[ og →→]"), R(1000, "tusen[ →%and→]"), R(2000, "←← tusen[ →%and→]")]),
         ("and", [R(0, "og =%count="), R(100, "=%count=")])]
@@ -120,6 +134,7 @@ SOURCES = {
                   "→%%and-small-f→];\", and no rule for the tens, which read the cardinal (\"tjueen\")",
     "cardinal-n": CLDR + ", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\". "
                   + ETT + ". " + TJUEEN,
+    "cardinal-m-accent": ACCENT + " " + NO_ACCENT,
     "tusen-count": THOUSAND_COUNT,
     "count": CLDR + ", %spellout-cardinal-reale: a count below a thousand, with \"en\" for 1 (" + TJUEEN + ")",
     "and": CLDR + ", %%and-small: \"0: og =%%spellout-cardinal-reale=;\", \"100: =%%spellout-cardinal-reale=;\"",
@@ -135,8 +150,10 @@ block = {
               + SCALE + ".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
+        "cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"},
+                                  {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}],
+                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
+                                              {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}],
                                 "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]},
                      "maximum": maximum},

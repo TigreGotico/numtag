@@ -1295,6 +1295,15 @@ class TestNorwegianBokmal(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "nb", **kw)[0].text
 
+    def test_issue_652_the_numeral_one_with_and_with_no_accent(self):
+        # Språkrådet, «Aksentteikn»: the accent tells the numeral "én" from the article "en", and it can be left out
+        self.assertEqual([s.text for s in spell("1", "nb")], ["en", "én"])
+        self.assertEqual([s.text for s in spell("1000000", "nb")], ["én million", "en million"])
+        self.assertEqual([s.text for s in spell("1", "nb", gender="neuter")], ["ett"])
+        self.assertEqual([s.text for s in spell("2000000", "nb")], ["to millioner"])
+        for text in ("én", "en million"):
+            self.assertEqual(len(tag_numbers(text, "nb")), 1)
+
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("21", "101", "121", "1001", "1100", "2000000", "2000000001")],
                          ["tjueen", "hundre og en", "hundre og tjueen", "tusen og en", "tusen hundre", "to millioner",
@@ -2724,6 +2733,13 @@ class TestSpell(unittest.TestCase):
         variants.write("variant", data)
         self.assertEqual([(s.text, s.reason, s.rank) for s in spell("0", "variant")],
                          [("nol", SpellingReason.STANDARD, 0)])
+
+    def test_issue_652_malay_offers_the_cldr_zero_and_minus(self):
+        # CLDR RBNF ms, %spellout-cardinal: "-x: negatif →→;", "0: kosong;"
+        self.assertEqual([s.text for s in spell("0", "ms")], ["sifar", "kosong"])
+        self.assertEqual([s.text for s in spell("-5", "ms")], ["minus lima", "negatif lima"])
+        self.assertEqual([s.text for s in spell("5", "ms")], ["lima"])
+        self.assertEqual([m.value for m in tag_numbers("negatif lima", "ms")], ["-5"])
 
     def test_the_sign_of_zero_is_no_minus_word(self):
         self.assertEqual(spell("-0", "id")[0].text, "nol")
