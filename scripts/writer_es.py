@@ -22,6 +22,13 @@ DPD_FRACTION_VARIANTS = ("RAE/ASALE, Diccionario panhispánico de dudas, «fracc
 DPD_AVO = ("RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 "
            "doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\"")
 ONP = "ovos-number-parser 0.31.5a2 numbers_es.py"
+DPD_ORD = ("RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» "
+           "(Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), ")
+DPD_11 = DPD_ORD + "table: \"undécimo, fem. undécima\""
+DPD_12 = DPD_ORD + "table: \"duodécimo, fem. duodécima\""
+DPD_21 = DPD_ORD + "table, 21.º: \"vigesimoprimero o vigésimo primero\""
+DPD_28 = DPD_ORD + "table, 28.º: \"vigesimoctavo o vigésimo octavo, fem. vigesimoctava o vigésima octava\""
+DPD_2000 = DPD_ORD + "§2d: \"dosmilésimo (2000.º)\""
 DPD_APOCOPE = ("RAE, Diccionario panhispánico de dudas, «ordinales» §1 table: \"primero (apocopado primer)\", "
                "\"tercero (apocopado tercer)\", \"apocopado decimoprimer o décimo primer\"; §4: \"esta apócope "
                "también se produce cuando forman parte de ordinales complejos: el primer ministro, mi tercer gran "
@@ -121,13 +128,13 @@ def ordinal(name, gender, apocope=False):
     if apocope:  # the last element before a masculine noun: "vigesimoprimer", "cuadragésimo primer"
         units[1], units[3] = "primer", "tercer"
     rules = [R("-x", "menos →→"), R(0, "cero")] + [R(i, g(w)) for i, w in enumerate(units) if i]
-    rules += [R(10, g("décimo")), R(11, "decimoprimer") if apocope else R(11, g("undécimo"), ONP), R(12, g("duodécimo"), ONP),
+    rules += [R(10, g("décimo")), R(11, "decimoprimer") if apocope else R(11, g("undécimo"), DPD_11), R(12, g("duodécimo"), DPD_12),
               R(13, "decimo→→"), R(18, g("decimoctavo"), ONP), R(19, "decimo→→"),
-              R(20, g("vigésimo")), R(21, "vigesimo→→", ONP), R(28, g("vigesimoctavo"), ONP), R(29, "vigesimo→→")]
+              R(20, g("vigésimo")), R(21, "vigesimo→→", DPD_21), R(28, g("vigesimoctavo"), DPD_28), R(29, "vigesimo→→")]
     rules += [R(30 + 10 * i, f"{g(w)}[ →→]") for i, w in enumerate(ORD_TENS)]
     rules += [R(100, f"{g('centésimo')}[ →→]")]
     rules += [R(200 + 100 * i, f"{g(w)}[ →→]") for i, w in enumerate(ORD_HUNDREDS)]
-    rules += [R(1000, f"{g('milésimo')}[ →→]"), R(2000, f"←%fused←{g('milésimo')}[ →→]", ONP)]
+    rules += [R(1000, f"{g('milésimo')}[ →→]"), R(2000, f"←%fused←{g('milésimo')}[ →→]", DPD_2000)]
     for rank in range(1, TOP + 1):
         word = g(SCALES[rank][:-2] + "onésimo")
         rules += [R(10 ** (6 * rank), f"{word}[ →→]"), R(2 * 10 ** (6 * rank), f"←%fused←{word}[ →→]")]
