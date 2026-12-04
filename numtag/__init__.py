@@ -1,13 +1,14 @@
 """numtag: find every number in a text, with exact values and character spans."""
 from numtag.lexicon import UnsupportedLanguageError
-from numtag.mention import (Form, Kind, NumberMention, Part, Reason, Role, Scale, VagueKind, VagueQuantity,
+from numtag.mention import (DigitRun, Form, Kind, NumberMention, Part, Reason, Role, Scale, VagueKind, VagueQuantity,
                             is_canonical_value)
-from numtag.tagger import ARTICLE_CONFIDENCE, revision, tag_numbers
+from numtag.tagger import ARTICLE_CONFIDENCE, revision, tag_digit_runs, tag_numbers
 from numtag.vague import tag_vague_quantities
 
-__all__ = ["ARTICLE_CONFIDENCE", "Form", "Kind", "NumberMention", "Part", "Reason", "NoWriterError", "Role", "Scale",
-           "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "UnsupportedLanguageError", "VagueKind",
-           "VagueQuantity", "is_canonical_value", "revision", "spell", "tag_numbers", "tag_vague_quantities"]
+__all__ = ["ARTICLE_CONFIDENCE", "DigitRun", "Form", "Kind", "NoWriterError", "NumberMention", "Part", "Reason", "Role",
+           "Scale", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "UnsupportedLanguageError",
+           "VagueKind", "VagueQuantity", "is_canonical_value", "revision", "spell", "tag_digit_runs", "tag_numbers",
+           "tag_vague_quantities"]
 
 _WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "spell"))
 

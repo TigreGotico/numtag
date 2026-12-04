@@ -8,7 +8,7 @@ from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
 from numtag.lexicon import CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, load
 from numtag.lexicon import revision as lexicon_revision
-from numtag.mention import Form, Kind, NumberMention, Part, Reason, Role
+from numtag.mention import DigitRun, Form, Kind, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
 from numtag.tokenize import SIGNS, PeriodCues, Token, fold, tokenize
 
@@ -87,6 +87,27 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     for mention in mentions:
         object.__setattr__(mention, "lang", lexicon.lang)  # a frozen mention takes its language here, once
     return mentions
+
+
+def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:
+    """Every run of two or more spoken digits in ``text``, in reading order.
+
+    A digit is a mention of ``tag_numbers`` that is one cardinal word from 0
+    to 9 and no article. Only spaces stand between the digits of a run.
+    """
+    runs: list[DigitRun] = []
+    run: list[NumberMention] = []
+    for mention in tag_numbers(text, lang) + [None]:
+        digit = (mention is not None and mention.kind is Kind.CARDINAL and mention.form is Form.WORDS
+                 and len(mention.value) == 1 and Reason.ARTICLE not in mention.reasons)
+        if digit and run and not text[run[-1].char_span[1]:mention.char_span[0]].strip(" "):
+            run.append(mention)
+            continue
+        if len(run) > 1:
+            start, end = run[0].char_span[0], run[-1].char_span[1]
+            runs.append(DigitRun((start, end), text[start:end], "".join(m.value for m in run), tuple(run)))
+        run = [mention] if digit else []
+    return runs
 
 
 def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMention],
