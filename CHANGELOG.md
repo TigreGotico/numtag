@@ -1,8 +1,24 @@
 # Changelog
 
+## [1.4.1a2](https://github.com/TigreGotico/numtag/tree/1.4.1a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a1...1.4.1a2)
+
+**Merged pull requests:**
+
+- test: the cs case range test expects the range message [\#631](https://github.com/TigreGotico/numtag/pull/631) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.1a1](https://github.com/TigreGotico/numtag/tree/1.4.1a1) (2026-12-04)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.2.0a1...1.4.1a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.0a1...1.4.1a1)
+
+## [1.4.0a1](https://github.com/TigreGotico/numtag/tree/1.4.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.3.0a1...1.4.0a1)
+
+## [1.3.0a1](https://github.com/TigreGotico/numtag/tree/1.3.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.2.0a1...1.3.0a1)
 
 **Merged pull requests:**
 
@@ -676,10 +692,6 @@
 ## [0.50.4a1](https://github.com/TigreGotico/numtag/tree/0.50.4a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.3a2...0.50.4a1)
-
-**Merged pull requests:**
-
-- fix\(mwr\): «बारै» \(outside\) reads as a word after रै/सूं and before a verb of going out \(\#417\) [\#443](https://github.com/TigreGotico/numtag/pull/443) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.50.3a2](https://github.com/TigreGotico/numtag/tree/0.50.3a2) (2026-11-28)
 
