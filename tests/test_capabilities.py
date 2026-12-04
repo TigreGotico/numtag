@@ -2,7 +2,8 @@
 import pytest
 
 import numtag
-from numtag import NoWriterError, UnsupportedFormError, capabilities, languages, spell, writer_languages
+from numtag import (NoWriterError, UnsupportedFormError, UnsupportedLanguageError, capabilities, languages, spell,
+                    writer_languages)
 
 
 def test_the_language_lists():
@@ -89,3 +90,8 @@ def test_each_cell_of_the_table_spells_and_each_missing_cell_raises(lang):
         else:
             with pytest.raises(ValueError):
                 spell("0.25", lang, decimals=mode)
+
+
+def test_a_tag_with_no_lexicon_raises():
+    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'xx'"):
+        capabilities("xx")

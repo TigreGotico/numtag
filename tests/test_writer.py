@@ -1854,6 +1854,14 @@ class TestOccitan(unittest.TestCase):
             self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers(text, "oc")],
                              [(Kind.FRACTION, Fraction(value))])
 
+    def test_the_clock_quarter_is_a_homograph_as_in_catalan(self):
+        """«quart» is the ordinal 4 and the quarter of an hour: one unsure mention, the same in each lexicon."""
+        for text, lang in (("sièis oras mens lo quart", "oc"), ("les sis menys quart", "ca")):
+            found = [(m.text, m.value, m.kind, m.confidence, numtag.Reason.HOMOGRAPH in m.reasons)
+                     for m in tag_numbers(text, lang)]
+            self.assertEqual(found[1], ("quart", "4", Kind.ORDINAL, 0.4, True), text)
+            self.assertEqual(found[0][1:4], ("6", Kind.CARDINAL, 1.0), text)
+
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_the_ordinal_1100_reads_back(self):
         text = spell("1100", "oc", form=SpokenForm.ORDINAL)[0].text
