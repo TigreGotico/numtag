@@ -1,6 +1,7 @@
 {
-  "format_version": 17,
+  "format_version": 21,
   "settings": {
+    "half_unit_hyphen": {"value": true, "source": "Académie française, Dictionnaire, 9e édition, DEMI (Papers/Languages/Romance/French/spoken-date-time/academie9_cnrtl_demi.txt): \"Une demi-heure. Une demi-douzaine d'œufs. Un demi-million de francs. Une demi-livre de cerises\""},
     "scale": {"value": "long", "source": "CLDR 48 RBNF (ICU 78) fr %spellout-cardinal-masculine: \"1000000000: un milliard;\", \"1000000000000: un billion;\": French counts in the long scale, so \"billion\" is 10^12.; TLFi, BILLION: \"B. — Un million de millions (10^12).\"; Académie 9e éd., BILLION: \"Rare. Mille millions. Synonyme vieilli de Milliard. Selon un décret de 1961, le mot Billion a reçu une nouvelle valeur, à savoir un million de millions (10^12), qui n'est pas entrée dans l'usage.\" The two dictionaries disagree on the use of \"billion\", so a number with \"billion\" carries its scale, and the short scale reads it as \"mille millions\"."},
     "group_mark": {"value": " ", "source": "CLDR 48 fr number symbols (ICU 78 formats 1234567.5 as \"1 234 567,5\"): the narrow no-break space groups digits."},
     "decimal_mark": {"value": ",", "source": "CLDR 48 fr number symbols (ICU 78 formats 1234567.5 as \"1 234 567,5\"): the comma marks the decimals."},
@@ -34,7 +35,7 @@
     "fraction_of": {"value": ["de", "d"], "source": "\"un tiers de douzaine\": a fraction of a collective noun multiplies it, as in pt-PT \"um terço de dúzia\"."},
     "denominator_particle": {"value": [], "source": "French has no particle like pt \"avos\"."},
     "class_noun": {"value": [], "source": "No French class noun is read."},
-    "half_unit": {"value": [], "source": "\"et demi\" follows the noun in French (\"un kilo et demi\"), so no unit takes a half before it."},
+    "half_unit": {"value": ["heure", "minute", "seconde", "journée", "siècle", "livre", "kilo", "kilogramme", "gramme", "tonne", "litre", "mètre", "kilomètre", "centimètre"], "source": "Académie française, Dictionnaire, 9e édition, DEMI (Papers/Languages/Romance/French/spoken-date-time/academie9_cnrtl_demi.txt): \"Une demi-heure. Une demi-douzaine d'œufs. Un demi-million de francs. Une demi-livre de cerises\": the half stands before the unit with a hyphen. SILVER: the list of units of measure and of time is by analogy with \"heure\" and \"livre\"."},
     "abbreviation": {"value": [], "source": "No French abbreviation is read."},
     "lone_decimal_mark": {"value": [",", "."], "source": "Structural, no external source: a group mark stands only between digits, so a point right before the first digit marks decimals, as in pt-PT: \".5\" is 0.5. CLDR 48 fr number symbols: decimal \",\", so \",5\" is 0.5."},
     "range_cue": {"value": ["entre"], "source": "Académie 9e éd., ENTRE: \"Pour mesurer approximativement une grandeur par référence à un minimum et à un maximum. La statue mesurait entre trois et quatre mètres. Cela vous coûtera entre mille et deux mille francs.\""},

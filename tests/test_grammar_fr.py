@@ -175,6 +175,19 @@ class TestScaleNouns(unittest.TestCase):
     def test_un_demi_is_one_half(self):
         self.assertEqual(fr("un demi"), [("un demi", "0.5", F)])
 
+    def test_issue_651_a_half_before_a_unit_with_a_hyphen(self):
+        # Académie, DEMI: "Une demi-heure", "Une demi-livre de cerises"
+        self.assertEqual(fr("une demi-heure"), [("une demi", "0.5", F)])
+        self.assertEqual(fr("un demi-kilo de farine"), [("un demi", "0.5", F)])
+        self.assertEqual(fr("une demi-livre de cerises", "fr-CH"), [("une demi", "0.5", F)])
+        self.assertEqual(confidence("une demi-heure", "fr-FR"), [("une demi", 1.0)])
+
+    def test_issue_651_a_half_before_another_noun_is_a_compound(self):
+        # "demi-finale" is a semifinal, and a unit before the half is no measure
+        self.assertEqual(confidence("une demi-finale", "fr-FR"), [("une", 0.3)])
+        self.assertEqual(fr("heure-demi"), [])
+        self.assertEqual(fr("deux-heure"), [])
+
     def test_tiers_is_the_same_in_the_plural(self):
         self.assertEqual(fr("deux tiers"), [("deux tiers", "2/3", F)])
 
