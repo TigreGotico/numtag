@@ -1,5 +1,5 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "settings": {
     "scale": {"value": "short", "source": "CLDR 48 RBNF tr %spellout-cardinal, ICU 78 rendering of 1000000000: \"bir milyar\"; CLDR 48 RBNF tr %spellout-cardinal, ICU 78 rendering of 1000000000000: \"bir trilyon\": the word for 10^12 is the short-scale 'trilyon', and 10^9 has its own word."},
     "group_mark": {"value": ".", "source": "ICU 78 (CLDR 48) formats 1234567.89 in tr as \"1.234.567,89\""},
@@ -116,5 +116,93 @@
     {"word": "ncı", "role": "ordinal_suffix", "source": "Wiktionary, \"birinci\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-birinci.wikitext): \"{{alti|tr|1’inci|1.}}\"; Wiktionary, \"üçüncü\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-üçüncü.wikitext): \"{{alti|tr|3'üncü|3.}}\": the ordinal suffix after digits and an apostrophe."},
     {"word": "ncu", "role": "ordinal_suffix", "source": "Wiktionary, \"birinci\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-birinci.wikitext): \"{{alti|tr|1’inci|1.}}\"; Wiktionary, \"üçüncü\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-üçüncü.wikitext): \"{{alti|tr|3'üncü|3.}}\": the ordinal suffix after digits and an apostrophe."},
     {"word": "ncü", "role": "ordinal_suffix", "source": "Wiktionary, \"birinci\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-birinci.wikitext): \"{{alti|tr|1’inci|1.}}\"; Wiktionary, \"üçüncü\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-üçüncü.wikitext): \"{{alti|tr|3'üncü|3.}}\": the ordinal suffix after digits and an apostrophe."}
-  ]
+  ],
+  "writer": {
+    "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\". CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml). The block counts in the short scale of the lexicon, up to katrilyon. It has no fraction words: Turkish names a part with the locative of the denominator (\"üçte bir\"), which needs the case forms.",
+    "rulesets": {
+      "cardinal": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\". TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), sense 1 of each headword: \"Sayıların ilki\" (bir), \"Birden sonra gelen sayının adı\" (iki), \"İkiden sonra gelen sayının adı\" (üç), \"Üçten sonra gelen sayının adı\" (dört), \"Dörtten sonra gelen sayının adı\" (beş), \"Beşten sonra gelen sayının adı\" (altı), \"Altıdan sonra gelen sayının adı\" (yedi), \"Yediden sonra gelen sayının adı\" (sekiz), \"Sekizden sonra gelen sayının adı\" (dokuz), \"Dokuzdan sonra gelen sayının adı\" (on), \"On dokuzdan sonra gelen sayının adı\" (yirmi), \"Yirmi dokuzdan sonra gelen sayının adı\" (otuz), \"Otuz dokuzdan sonra gelen sayının adı\" (kırk), \"Kırk dokuzdan sonra gelen sayının adı\" (elli), \"Elli dokuzdan sonra gelen sayının adı\" (altmış), \"Altmış dokuzdan sonra gelen sayının adı\" (yetmiş), \"Yetmiş dokuzdan sonra gelen sayının adı\" (seksen), \"Seksen dokuzdan sonra gelen sayının adı\" (doksan), \"Doksan dokuzdan sonra gelen sayının adı\" (yüz), \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\" (bin). TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), bin sense 1: \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\"; TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\"; no TDK example has \"bir\" before \"bin\" or \"yüz\", and CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml) has \"100: yüz[ →→];\", \"1000: bin[ →→];\". TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), milyon sense 1: \"Bin kere bin, 1.000.000\". SILVER: no saved source prints \"bir milyon\" as words; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000: ←← milyon[ →→];\" gives \"bir milyon\" and the TDK rule 1 puts a count before a scale word (\"1 milyar 500 milyon kişi\"). TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 1: \"1 milyar 500 milyon kişi, 3 bin 255 kalem, 8 trilyon 412 milyar\" attests milyar, milyon and trilyon after digits; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000000: ←← milyar[ →→];\", \"1000000000000: ←← trilyon[ →→];\", \"1000000000000000: ←← katrilyon[ →→];\". No saved TDK entry spells out milyar, trilyon or katrilyon, so they rest on CLDR and the lexicon entries. CLDR gives no rule for 10^18, the digits take its place, so the writer stops at 999999999999999999", "rules": [
+        {"value": "-x", "text": "eksi →→;"},
+        {"value": "0", "text": "sıfır;"},
+        {"value": "1", "text": "bir;"},
+        {"value": "2", "text": "iki;"},
+        {"value": "3", "text": "üç;"},
+        {"value": "4", "text": "dört;"},
+        {"value": "5", "text": "beş;"},
+        {"value": "6", "text": "altı;"},
+        {"value": "7", "text": "yedi;"},
+        {"value": "8", "text": "sekiz;"},
+        {"value": "9", "text": "dokuz;"},
+        {"value": "10", "text": "on[ →→];"},
+        {"value": "20", "text": "yirmi[ →→];"},
+        {"value": "30", "text": "otuz[ →→];"},
+        {"value": "40", "text": "kırk[ →→];"},
+        {"value": "50", "text": "elli[ →→];"},
+        {"value": "60", "text": "altmış[ →→];"},
+        {"value": "70", "text": "yetmiş[ →→];"},
+        {"value": "80", "text": "seksen[ →→];"},
+        {"value": "90", "text": "doksan[ →→];"},
+        {"value": "100", "text": "yüz[ →→];", "source": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), bin sense 1: \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\"; TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\"; no TDK example has \"bir\" before \"bin\" or \"yüz\", and CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml) has \"100: yüz[ →→];\", \"1000: bin[ →→];\""},
+        {"value": "200", "text": "←← yüz[ →→];"},
+        {"value": "1000", "text": "bin[ →→];", "source": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), bin sense 1: \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\"; TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\"; no TDK example has \"bir\" before \"bin\" or \"yüz\", and CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml) has \"100: yüz[ →→];\", \"1000: bin[ →→];\""},
+        {"value": "2000", "text": "←← bin[ →→];"},
+        {"value": "1000000", "text": "←← milyon[ →→];", "source": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), milyon sense 1: \"Bin kere bin, 1.000.000\". SILVER: no saved source prints \"bir milyon\" as words; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000: ←← milyon[ →→];\" gives \"bir milyon\" and the TDK rule 1 puts a count before a scale word (\"1 milyar 500 milyon kişi\")"},
+        {"value": "1000000000", "text": "←← milyar[ →→];", "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 1: \"1 milyar 500 milyon kişi, 3 bin 255 kalem, 8 trilyon 412 milyar\" attests milyar, milyon and trilyon after digits; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000000: ←← milyar[ →→];\", \"1000000000000: ←← trilyon[ →→];\", \"1000000000000000: ←← katrilyon[ →→];\". No saved TDK entry spells out milyar, trilyon or katrilyon, so they rest on CLDR and the lexicon entries. CLDR gives no rule for 10^18, the digits take its place, so the writer stops at 999999999999999999"},
+        {"value": "1000000000000", "text": "←← trilyon[ →→];", "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 1: \"1 milyar 500 milyon kişi, 3 bin 255 kalem, 8 trilyon 412 milyar\" attests milyar, milyon and trilyon after digits; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000000: ←← milyar[ →→];\", \"1000000000000: ←← trilyon[ →→];\", \"1000000000000000: ←← katrilyon[ →→];\". No saved TDK entry spells out milyar, trilyon or katrilyon, so they rest on CLDR and the lexicon entries. CLDR gives no rule for 10^18, the digits take its place, so the writer stops at 999999999999999999"},
+        {"value": "1000000000000000", "text": "←← katrilyon[ →→];", "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 1: \"1 milyar 500 milyon kişi, 3 bin 255 kalem, 8 trilyon 412 milyar\" attests milyar, milyon and trilyon after digits; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000000: ←← milyar[ →→];\", \"1000000000000: ←← trilyon[ →→];\", \"1000000000000000: ←← katrilyon[ →→];\". No saved TDK entry spells out milyar, trilyon or katrilyon, so they rest on CLDR and the lexicon entries. CLDR gives no rule for 10^18, the digits take its place, so the writer stops at 999999999999999999"}
+      ]},
+      "ordinal": {"source": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), sense 1: \"Bir sayısının sıra sıfatı\" (birinci), \"İki sayısının sıra sıfatı\" (ikinci), \"Üç sayısının sıra sıfatı, sırada ikinciden sonra gelen\" (üçüncü), \"Dört sayısının sıra sıfatı, sırada üçüncüden sonra gelen\" (dördüncü), \"Beş sayısının sıra sıfatı, sırada dördüncüden sonra gelen\" (beşinci), \"Altı sayısının sıra sıfatı, sırada beşinciden sonra gelen\" (altıncı), \"On sayısının sıra sıfatı, sırada dokuzuncudan sonra gelen\" (onuncu), \"Yirmi sayısının sıra sıfatı, sırada on dokuzuncudan sonra gelen\" (yirminci). TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). The ordinal takes the suffix on the last word and the words before it stay cardinal (TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\"; \"on beşinci\" is rule 9 \"15’inci\"). SILVER: no saved source prints the other ordinals as words (sıfırıncı, yedinci, sekizinci, dokuzuncu, the tens from otuzuncu, yüzüncü, bininci, milyonuncu, milyarıncı, trilyonuncu, katrilyonuncu); they follow the four-way harmony of the last word and agree with CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal", "rules": [
+        {"value": "-x", "text": "eksi →→;"},
+        {"value": "0", "text": "sıfırıncı;"},
+        {"value": "1", "text": "birinci;"},
+        {"value": "2", "text": "ikinci;"},
+        {"value": "3", "text": "üçüncü;"},
+        {"value": "4", "text": "dördüncü;"},
+        {"value": "5", "text": "beşinci;"},
+        {"value": "6", "text": "altıncı;"},
+        {"value": "7", "text": "yedinci;"},
+        {"value": "8", "text": "sekizinci;"},
+        {"value": "9", "text": "dokuzuncu;"},
+        {"value": "10", "text": "on→%ordinal-uncu→;"},
+        {"value": "20", "text": "yirmi→%ordinal-nci→;"},
+        {"value": "30", "text": "otuz→%ordinal-uncu→;"},
+        {"value": "40", "text": "kırk→%ordinal-inci-back→;"},
+        {"value": "50", "text": "elli→%ordinal-nci→;"},
+        {"value": "60", "text": "altmış→%ordinal-inci-back→;"},
+        {"value": "70", "text": "yetmiş→%ordinal-inci→;"},
+        {"value": "80", "text": "seksen→%ordinal-inci→;"},
+        {"value": "90", "text": "doksan→%ordinal-inci-back→;"},
+        {"value": "100", "text": "yüz→%ordinal-uncu-front→;"},
+        {"value": "200", "text": "←%cardinal← yüz→%ordinal-uncu-front→;"},
+        {"value": "1000", "text": "bin→%ordinal-inci→;"},
+        {"value": "2000", "text": "←%cardinal← bin→%ordinal-inci→;"},
+        {"value": "1000000", "text": "←%cardinal← milyon→%ordinal-uncu→;"},
+        {"value": "1000000000", "text": "←%cardinal← milyar→%ordinal-inci-back→;"},
+        {"value": "1000000000000", "text": "←%cardinal← trilyon→%ordinal-uncu→;"},
+        {"value": "1000000000000000", "text": "←%cardinal← katrilyon→%ordinal-uncu→;"}
+      ]},
+      "ordinal-inci": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "inci;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-nci": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "nci;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-inci-back": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "ıncı;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-uncu": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "uncu;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-uncu-front": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "üncü;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999"}},
+    "fraction": null,
+    "decimal": {"word": "virgül", "places": 3, "source": "CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-cardinal: \"x.x: ←← virgül →→;\", \"-x: eksi →→;\""}
+  }
 }

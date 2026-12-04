@@ -1,8 +1,30 @@
 # Changelog
 
+## [1.3.0a1](https://github.com/TigreGotico/numtag/tree/1.3.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.2.0a1...1.3.0a1)
+
+**Merged pull requests:**
+
+- feat\(cs, pl\): ordinals in the genitive and locative for dates and the clock [\#626](https://github.com/TigreGotico/numtag/pull/626) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(it\): read ordinal-denominator fractions and Latinate ordinals [\#624](https://github.com/TigreGotico/numtag/pull/624) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(eu\): declined numerals for the clock and the date [\#621](https://github.com/TigreGotico/numtag/pull/621) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.2.0a1](https://github.com/TigreGotico/numtag/tree/1.2.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.4a1...1.2.0a1)
+
+**Merged pull requests:**
+
+- feat\(tr\): cardinal and ordinal writer [\#622](https://github.com/TigreGotico/numtag/pull/622) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.1.4a1](https://github.com/TigreGotico/numtag/tree/1.1.4a1) (2026-12-03)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a3...1.1.4a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.3a1...1.1.4a1)
+
+## [1.1.3a1](https://github.com/TigreGotico/numtag/tree/1.1.3a1) (2026-12-03)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a3...1.1.3a1)
 
 **Merged pull requests:**
 
@@ -663,33 +685,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.3a1...0.50.3a2)
 
-**Merged pull requests:**
-
-- docs: the lexicon-format summary names versions 1 to 6 [\#442](https://github.com/TigreGotico/numtag/pull/442) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.50.3a1](https://github.com/TigreGotico/numtag/tree/0.50.3a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.2a1...0.50.3a1)
-
-**Merged pull requests:**
-
-- fix\(kab\): "tesɛa" before a number is the verb; xfails for \#421 [\#440](https://github.com/TigreGotico/numtag/pull/440) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.50.2a1](https://github.com/TigreGotico/numtag/tree/0.50.2a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.1a1...0.50.2a1)
 
-**Merged pull requests:**
-
-- fix\(kab\): read the named fractions afkraḍ, afkuẓ, ifekṛad \(\#373\) [\#439](https://github.com/TigreGotico/numtag/pull/439) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.50.1a1](https://github.com/TigreGotico/numtag/tree/0.50.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.0a3...0.50.1a1)
-
-**Merged pull requests:**
-
-- fix\(da\): "to en halv" reads 2.5 \(\#253\) [\#437](https://github.com/TigreGotico/numtag/pull/437) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.50.0a3](https://github.com/TigreGotico/numtag/tree/0.50.0a3) (2026-11-28)
 

@@ -386,6 +386,8 @@ class TestVersion(unittest.TestCase):
     def test_a_version_15_file_with_decimal_categories_is_refused(self):
         variants = Variants(self)
         data = _file("cs")
+        for form in data["writer"]["forms"].values():
+            form.pop("case")
         data["format_version"] = 15
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
         variants.write("variant", data)

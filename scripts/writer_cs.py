@@ -45,6 +45,24 @@ AGREE = (IJP + ": \"dvě celé tři\", \"pět celých jedna\", \"sto tři celé/
          "last numeral, \"celé\" after 2 to 4. SILVER: the singular after 21 and 101, and \"celých\" after 12 to 14, "
          "that the page does not show")
 
+PARADIGMS = "Internetová jazyková příručka (ÚJČ AV ČR), tables in Papers/Languages/Slavic/Czech/prirucka_cislovky_paradigms/"
+CARDINAL_CASE = (PARADIGMS + "jedna.txt: \"2. pád | jedné\", \"4. pád | jednu\", \"7. pád | jednou\"; id_jeden.txt (m. živ.): "
+                 "\"2. pád | jednoho\", \"3. pád | jednomu\", \"6. pád | jednom\", \"7. pád | jedním\"; id_jeden_1.txt "
+                 "(m. neživ.): \"4. pád | jeden\"; dva.txt: \"2. pád | dvou\", \"3. pád | dvěma\", \"4. pád | dva, dvě\"; "
+                 "tři.txt: \"2. pád | tří, třech\", \"3. pád | třem\", \"7. pád | třemi\"; čtyři.txt: \"2. pád | čtyř, "
+                 "čtyřech\", \"3. pád | čtyřem\", \"7. pád | čtyřmi\"; \"Podoba třech ve 2. pádě je hovorová\" (tři.txt), "
+                 "so the second spelling of the genitive is \"třech\", \"čtyřech\". The neuter \"jedno\" has no printed table "
+                 "(id_jedno.txt is empty), so no neuter case set exists. The writer reads 1 to 4 only; a greater count has "
+                 "no rule")
+ORDINAL_CASE = (IJP.replace("«Členění čísel, víceslovné číslovkové výrazy» (Papers/Languages/Slavic/ijc_prirucka_791_viceslovne_cislovkove_vyrazy.html)",
+                            "(Papers/Languages/Slavic/Czech/prirucka_cislovky_paradigms/první.txt)")
+                + ", entry první: \"prvního (1.) ledna\" (genitive masculine); "
+                "Papers/Languages/Slavic/Czech/czechonline_g11_hodiny_en.pdf: \"After the phrase půl…, the ordinal genitive of "
+                "the feminine form is used (půl druhé, půl třetí, půl desáté, except for the phrase půl jedné)\". "
+                "SILVER: every other form. No saved file prints an ordinal paradigm; the forms follow the adjective "
+                "declension from the nominative ending, hard \"-ý\" (m gen \"-ého\", f gen and loc \"-é\"), soft \"-í\" "
+                "(m gen \"-ího\", f gen and loc \"-í\"), by the printed \"prvního\", \"druhé\", \"třetí\", \"desáté\"")
+
 UNITS = ("nula jedna dva tři čtyři pět šest sedm osm devět deset jedenáct dvanáct třináct čtrnáct patnáct šestnáct "
          "sedmnáct osmnáct devatenáct").split()
 TENS = {20: "dvacet", 30: "třicet", 40: "čtyřicet", 50: "padesát", 60: "šedesát", 70: "sedmdesát", 80: "osmdesát",
@@ -100,30 +118,47 @@ def scale_count(singular, few, other):
     return f"sc-{singular}", rules
 
 
-def form(word, g):
-    """The ordinal of the gender: a hard "-ý" takes "-á" (f) and "-é" (n); a soft "-í" stays."""
-    if g == "m" or word.endswith("í"):
-        return word
-    return word[:-1] + ("á" if g == "f" else "é")
+# The ending of an ordinal by the nominative ending, the gender and the case.
+ENDINGS = {"ý": {("m", "nominative"): "ý", ("f", "nominative"): "á", ("n", "nominative"): "é",
+                 ("m", "genitive"): "ého", ("f", "genitive"): "é", ("f", "prepositional"): "é"},
+           "í": {("m", "nominative"): "í", ("f", "nominative"): "í", ("n", "nominative"): "í",
+                 ("m", "genitive"): "ího", ("f", "genitive"): "í", ("f", "prepositional"): "í"}}
+# The cardinals 1 to 4 by case: the masculine, the feminine, the second spelling of the genitive, the animate
+# masculine accusative.
+CASES = {
+    "genitive": {"m": "jednoho dvou tří čtyř", "f": "jedné dvou tří čtyř"},
+    "dative": {"m": "jednomu dvěma třem čtyřem", "f": "jedné dvěma třem čtyřem"},
+    "accusative": {"m": "jeden dva tři čtyři", "f": "jednu dvě tři čtyři"},
+    "instrumental": {"m": "jedním dvěma třemi čtyřmi", "f": "jednou dvěma třemi čtyřmi"},
+    "prepositional": {"m": "jednom dvou třech čtyřech", "f": "jedné dvou třech čtyřech"},
+}
+GENITIVE_COLLOQUIAL = {"m": "jednoho dvou třech čtyřech", "f": "jedné dvou třech čtyřech"}
+ACCUSATIVE_ANIMATE = "jednoho dva tři čtyři"
+ORDINAL_CASES = (("m", "genitive"), ("f", "genitive"), ("f", "prepositional"))
 
 
-def ordinal(g):
-    name = f"ordinal-{g}"
-    rules = [R("-x", "minus →→")] + [R(i, form(w, g), ORDINAL if i == 1 else None) for i, w in enumerate(FIRST)]
-    rules += [R(t, f"{form(w, g)}[ →→]") for t, w in TENTHS.items()]
-    rules += [R(h, f"{form(w, g)}[ →→]") for h, w in HUNDREDTHS.items()]
+def form(word, g, case="nominative"):
+    """The ordinal of the gender and case: a hard "-ý" takes "-á" (f) and "-é" (n); a soft "-í" stays."""
+    return word[:-1] + ENDINGS[word[-1]][g, case]
+
+
+def ordinal(g, case="nominative"):
+    name = f"ordinal-{g}" + ("" if case == "nominative" else f"-{case}")
+    rules = [R("-x", "minus →→")] + [R(i, form(w, g, case), ORDINAL if i == 1 else None) for i, w in enumerate(FIRST)]
+    rules += [R(t, f"{form(w, g, case)}[ →→]") for t, w in TENTHS.items()]
+    rules += [R(h, f"{form(w, g, case)}[ →→]") for h, w in HUNDREDTHS.items()]
     for exponent, singular, _, _, ordinal_word in SCALES:
         if exponent > 3:  # SILVER_BIG: with a rest, the scale word stays a cardinal
             one = ("jeden " if singular.endswith("n") else "jedna ") + singular
-            rules += [R(10 ** exponent, f"{one} →→", None, form(ordinal_word, g)),
-                      R(2 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%prefix←{form(ordinal_word, g)}"),
-                      dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%tail-m← {form(ordinal_word, g)}"),
+            rules += [R(10 ** exponent, f"{one} →→", None, form(ordinal_word, g, case)),
+                      R(2 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%prefix←{form(ordinal_word, g, case)}"),
+                      dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%tail-m← {form(ordinal_word, g, case)}"),
                            radix=1000)]
             continue
-        rules += [R(10 ** exponent, f"{form(ordinal_word, g)}[ →→]"),
-                  R(2 * 10 ** exponent, f"←%prefix←{form(ordinal_word, g)}[ →→]", SILVER_ORD if exponent == 3 else None),
+        rules += [R(10 ** exponent, f"{form(ordinal_word, g, case)}[ →→]"),
+                  R(2 * 10 ** exponent, f"←%prefix←{form(ordinal_word, g, case)}[ →→]", SILVER_ORD if exponent == 3 else None),
                   dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", SILVER_BIG if exponent == 3 else None,
-                         f"←%tail-m← {form(ordinal_word, g)}"), radix=1000)]
+                         f"←%tail-m← {form(ordinal_word, g, case)}"), radix=1000)]
     return name, rules
 
 
@@ -152,9 +187,23 @@ def part(name, ending, g):
     return name, sorted(rules, key=lambda rule: int(rule["value"]))
 
 
+def cardinal_case(name, words):
+    """The cardinals 1 to 4 of a case; a count above 4 calls a rule set that has no rule."""
+    rules = [R(i, w) for i, w in enumerate(words.split(), 1)] + [R(5, "=%no-case-above-4=")]
+    return name, rules
+
+
+def cardinal_cases():
+    sets = []
+    for case, genders in CASES.items():
+        sets += [cardinal_case(f"cardinal-{g}-{case}", words) for g, words in genders.items()]
+    sets += [cardinal_case(f"cardinal-{g}-genitive-colloquial", words) for g, words in GENITIVE_COLLOQUIAL.items()]
+    return sets + [cardinal_case("cardinal-m-accusative-animate", ACCUSATIVE_ANIMATE), ("no-case-above-4", [])]
+
+
 sets = ([tail(g) for g in GENDER] + [cardinal(g) for g in (*GENDER, "c")]
         + [scale_count(singular, few, other) for _, singular, few, other, _ in SCALES]
-        + [ordinal(g) for g in GENDER] + [prefix(), part("part-1", "a", "f"), part("part-2", "y", "n"), part("part-5", "", "n")])
+        + [ordinal(g) for g in GENDER] + [ordinal(g, case) for g, case in ORDINAL_CASES] + cardinal_cases() + [prefix(), part("part-1", "a", "f"), part("part-2", "y", "n"), part("part-5", "", "n")])
 SOURCES = {
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine, with the scale words of this lexicon. " + WORDS + ". " + SCALE,
     "cardinal-c": COUNT + ". " + WORDS,
@@ -164,12 +213,44 @@ SOURCES = {
     "ordinal-f": ORDINAL + ": the feminine \"-á\"",
     "ordinal-n": ORDINAL + ": the neuter \"-é\"",
     "prefix": SILVER_ORD,
+    "no-case-above-4": "A rule set with no rule: a case form of a count above 4 raises. " + CARDINAL_CASE,
 }
+SOURCES.update({name: ORDINAL_CASE for name, _ in (ordinal(g, case) for g, case in ORDINAL_CASES)})
+SOURCES.update({name: CARDINAL_CASE for name, _ in cardinal_cases()})
 SOURCES.update({f"tail-{g}": WORDS for g in GENDER})
 SOURCES.update({f"sc-{s}": SCALE for _, s, *_ in SCALES})
 SOURCES.update({f"part-{n}": FRACTION + ". " + SILVER_PART for n in (1, 2, 5)})
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
+
+
+def standard(name):
+    return [{"ruleset": name, "reason": "standard"}]
+
+
+def cardinal_by_case():
+    table = {"nominative": {"masculine": standard("cardinal-m"), "feminine": standard("cardinal-f"),
+                            "neuter": standard("cardinal-n"), "variants": standard("cardinal-c")}}
+    for case in CASES:
+        table[case] = {gender: standard(f"cardinal-{g}-{case}")
+                       for gender, g in (("masculine", "m"), ("feminine", "f"))}
+    for case in ("genitive", "accusative"):
+        for gender, g in (("masculine", "m"), ("feminine", "f")):
+            second = f"cardinal-{g}-genitive-colloquial" if case == "genitive" else "cardinal-m-accusative-animate"
+            if case == "genitive" or g == "m":
+                table[case][gender].append({"ruleset": second, "reason": "variant_spelling"})
+    return table | {"ablative": table["instrumental"], "locative": table["prepositional"]}
+
+
+def ordinal_by_case():
+    return {"nominative": {"masculine": standard("ordinal-m"), "feminine": standard("ordinal-f"),
+                           "neuter": standard("ordinal-n"), "variants": standard("ordinal-m")},
+            "genitive": {"masculine": standard("ordinal-m-genitive"), "feminine": standard("ordinal-f-genitive"),
+                         "variants": standard("ordinal-m-genitive")},
+            "prepositional": {"feminine": standard("ordinal-f-prepositional")},
+            "locative": {"feminine": standard("ordinal-f-prepositional")}}
+
+
 maximum = "9" * 18
 block = {
     "source": CLDR + ". Czech counts in the long scale of this lexicon: \"miliarda\" for 10^9, \"bilion\" for 10^12.",
@@ -179,12 +260,12 @@ block = {
                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}],
                                 "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]},
-                     "maximum": maximum},
+                     "case": cardinal_by_case(), "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}],
                                "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]},
-                    "minimum": "0", "maximum": maximum},
+                    "case": ordinal_by_case(), "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "celá", "places": 3, "read": "fraction", "by_case": {"nominative": {
         "numerator": "cardinal-f", "one": "part-1", "few": "part-2", "other": "part-5",
