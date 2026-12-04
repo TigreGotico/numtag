@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.0a1](https://github.com/TigreGotico/numtag/tree/1.13.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.12.0a1...1.13.0a1)
+
+**Merged pull requests:**
+
+- feat\(oc\): Occitan ordinals and fractions, written and read [\#643](https://github.com/TigreGotico/numtag/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.12.0a1](https://github.com/TigreGotico/numtag/tree/1.12.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.1a1...1.12.0a1)
@@ -7,7 +15,6 @@
 **Merged pull requests:**
 
 - feat: a year form for German and a named quatre-vingts spelling for fr-CH [\#645](https://github.com/TigreGotico/numtag/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(oc\): Occitan ordinals and fractions, written and read [\#643](https://github.com/TigreGotico/numtag/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.1a1](https://github.com/TigreGotico/numtag/tree/1.11.1a1) (2026-12-04)
 
