@@ -40,9 +40,15 @@ def test_hand_typed_rows():
     assert capabilities("gl")["decimals"] == ("digits", "number", "fraction")
     assert "long" in capabilities("en")["scales"]
     assert capabilities("zh")["decimals"] == ()
-    assert len(capabilities("pt-BR")["forms"]["cardinal"]["maximum"]) < len(capabilities("pt-PT")["forms"]["cardinal"]["maximum"])
+    maximum = {lang: capabilities(lang)["forms"]["cardinal"]["maximum"] for lang in ("pt-BR", "pt-PT")}
+    assert len(maximum["pt-BR"]) < len(maximum["pt-PT"])
     ru = capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
     assert None not in ru and "feminine" in ru
+
+
+def test_scientific_is_not_true_for_each_language():
+    assert capabilities("it")["scientific"] is True
+    assert capabilities("ja")["scientific"] is False
 
 
 @pytest.mark.parametrize("lang", writer_languages())
@@ -71,7 +77,9 @@ def test_each_cell_of_the_table_spells_and_each_missing_cell_raises(lang):
     if not table["fraction"]:
         with pytest.raises(UnsupportedFormError):
             spell("1/3", lang)
-    if not table["scientific"]:
+    if table["scientific"]:
+        assert spell("1500", lang, scientific=True)
+    else:
         with pytest.raises(UnsupportedFormError):
             spell("1500", lang, scientific=True)
     for mode in ("digits", "number", "fraction"):

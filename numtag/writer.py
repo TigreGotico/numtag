@@ -294,7 +294,7 @@ def capabilities(lang: str) -> dict:
     """What ``spell`` writes for a language, read from its lexicon.
 
     ``forms`` maps "cardinal" and "ordinal" to their ``genders`` (the values of
-    ``gender`` that change the words), ``cases`` (each case with the values of
+    ``gender`` that the lexicon has words for), ``cases`` (each case with the values of
     ``gender`` it takes, None for a call with no gender), ``maximum`` and the
     ``names`` of their spelling variants, each for the default scale of the
     language. ``decimals`` is empty when the language has no decimal word. A

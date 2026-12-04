@@ -338,14 +338,14 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 
 ```
 
-The table comes from the lexicon of the language, so it cannot disagree with `spell`. A test calls `spell` for each cell of each language.
+The table comes from the lexicon of the language. A test calls `spell` with the value 2 for each cell of each language. A cell says that the form has words, not that each value has them: an ordinal can start at 1, a case form can cover only some counts (the Czech case forms with a gender cover 1 to 4), and a value above `maximum` has no words. `spell` raises `ValueError` for such a value.
 
 | Key | Meaning |
 |---|---|
 | `lang` | The name of the lexicon that the tag resolves to |
 | `writer` | False when the lexicon has no writer. The other keys are then absent |
 | `forms` | "cardinal" and "ordinal", when the language writes them |
-| `forms[form]["genders"]` | The values of `gender` that change the words |
+| `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. A value that is not in the tuple gives the words of a call with no gender |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
 | `forms[form]["maximum"]` | The largest value that has words, for the default scale of the language |
 | `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling](#spelling) |
