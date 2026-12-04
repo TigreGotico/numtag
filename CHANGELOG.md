@@ -1,12 +1,19 @@
 # Changelog
 
+## [1.6.0a1](https://github.com/TigreGotico/numtag/tree/1.6.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.5.0a1...1.6.0a1)
+
+**Merged pull requests:**
+
+- feat: a spelling carries the names of its variants \(Arabic one-word hundreds\) [\#627](https://github.com/TigreGotico/numtag/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.5.0a1](https://github.com/TigreGotico/numtag/tree/1.5.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.2a1...1.5.0a1)
 
 **Merged pull requests:**
 
-- feat: a spelling carries the names of its variants \(Arabic one-word hundreds\) [\#627](https://github.com/TigreGotico/numtag/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat\(de-CH\): Swiss German writes ss for ß [\#620](https://github.com/TigreGotico/numtag/pull/620) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.2a1](https://github.com/TigreGotico/numtag/tree/1.4.2a1) (2026-12-04)
