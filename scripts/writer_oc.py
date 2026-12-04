@@ -1,4 +1,4 @@
-"""Write the writer block of oc (cardinals) from Carrera, "Elements bàsics de llengua occitana", Lamuela (CINLO), the
+"""Write the writer block of oc (cardinals, ordinals and fractions) from Carrera, "Elements bàsics de llengua occitana", Lamuela (CINLO), the
 Lo Congrès Wikigram, Omniglot, "Numbers in Occitan", the fr.wiktionary entries of the Occitan numerals and the forms
 of the lexicon.
 
@@ -45,6 +45,26 @@ SILVER = ("SILVER: the rest after a hundred or after \"mila\" with no joiner (\"
           "Carrera and the Wikigram print none, and the Alpine norm prints \"cent e un\" and \"mila e un\", which "
           "this writer does not use; \"bilion\" 10^12 (ovos-number-parser numbers_oc.py, a lead that cites Lo Congrès "
           "dicod'Òc)")
+PRINCIPIS = ("Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; "
+             "Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), which "
+             "restates Alibèrt")
+ORDINALS = (PRINCIPIS + ", [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", "
+            "\"quint | cinquen\", \"seisen\", \"seten\", \"oiten | ochen\", \"noven\", \"desen\", \"onzen\", \"dotzen\", "
+            "\"tretzen\", \"catorzen\", \"quinzen\", \"setzen\", \"dètz-e-seten\", \"dètz-e-oiten\", \"dètz-e-noven\", "
+            "\"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", "
+            "\"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", "
+            "\"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, "
+            "-ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, "
+            "… centena\"")
+SILVER_ORDINAL = ("SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the "
+                  "compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the "
+                  "cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or "
+                  "\"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops "
+                  "below \"miliard\", which has no printed ordinal")
+FRACTIONS = (PRINCIPIS + ", [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, "
+             "seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\" SILVER: no plural of a fraction is "
+             "printed; the plurals are the entries of the lexicon (\"tèrces\", \"quarts\", \"cinquens\"), \"mièges\" "
+             "follows \"tèrces\", and \"un\" stands before one part")
 UNITS = "zèro un dos tres quatre cinc sièis sèt uèch nòu dètz onze dotze tretze catòrze quinze setze".split()
 TENS = "vint trenta quaranta cinquanta seissanta setanta ochanta nonanta".split()
 # 10^exponent, singular, plural: the scale_noun entries of oc.json.
@@ -78,6 +98,35 @@ def cardinal(name, feminine=False, mil=False, spaced17=False, hyphen21=False):
     return name, rules
 
 
+ORD = ("unen dosen tresen quatren cinquen seisen seten oiten noven desen onzen dotzen tretzen catorzen quinzen setzen "
+       "dètz-e-seten dètz-e-oiten dètz-e-noven").split()
+ORD_TENS = "vinten trenten quaranten cinquanten seissanten setanten oitanten nonanten".split()
+
+
+def ordinal(gender):
+    """The rule sets of the ordinals of a gender: the "-en" words and their compounds, the set of the first
+    printed words of 1 to 5, the set of the second printed words, and the ends after a hundred or a scale word."""
+    a = "a" if gender == "f" else ""
+    en, rest = f"ordinal-{gender}-en", f"→%ordinal-{gender}-en→"
+    rules = [R(i + 1, w + a) for i, w in enumerate(ORD)]
+    rules += [R(20, ORD_TENS[0] + a), R(21, f"vint-e-{rest}")]
+    for i, (word, cardinal_ten) in enumerate(zip(ORD_TENS[1:], TENS[1:])):
+        rules += [R(30 + 10 * i, word + a), R(31 + 10 * i, f"{cardinal_ten} {rest}")]
+    rules += [R(100, "centen" + a), R(101, f"cent-{rest}"), R(200, f"←%cardinal-m← cent→%{en}-cent→"),
+              R(1000, "milen" + a), R(1001, f"mila {rest}"), R(2000, f"←%cardinal-m← mil→%{en}-mil→"),
+              R(10 ** 6, "milionen" + a), R(10 ** 6 + 1, f"un milion {rest}"),
+              R(2 * 10 ** 6, f"←%cardinal-m← milion→%{en}-milion→")]
+    first = ["primièr", "segond", "tèrç", "quart", "quint"] if gender == "m" else ["primièra", "segonda"]
+    second = ["primièr", "dosen", "tresen", "quatren", "cinquen"] if gender == "m" else ["primièra"]
+    return [(en, rules),
+            (f"ordinal-{gender}", [R(i + 1, w) for i, w in enumerate(first)] + [R(len(first) + 1, f"=%{en}=")]),
+            (f"ordinal-{gender}-alt", [R(i + 1, w) for i, w in enumerate(second)] + [R(len(second) + 1, f"=%{en}=")]
+             + [R(8, "ochen" + a), R(9, f"=%{en}=")]),
+            (f"{en}-cent", [R(0, "en" + a), R(1, f"-=%{en}=")]),
+            (f"{en}-mil", [R(0, "en" + a), R(1, f"a =%{en}=")]),
+            (f"{en}-milion", [R(0, "en" + a), R(1, f"s =%{en}=")])]
+
+
 FLAGS = {"": {}, "-mil": {"mil": True}, "-spaced17": {"spaced17": True}, "-hyphen21": {"hyphen21": True}}
 specs = [cardinal(f"cardinal-{g}{flag}", g == "f", **kw) for g in "mf" for flag, kw in FLAGS.items()]
 M_SOURCE = (CARRERA + ". " + OMNI + ". " + WIKT + ". " + WIKIGRAM + ". 17 to 19 take the hyphens that Carrera prints "
@@ -98,6 +147,10 @@ for name, _ in specs:
     gender, _, flag = name.removeprefix("cardinal-").partition("-")
     flag = "-" + flag if flag else ""
     SOURCES[name] = (M_SOURCE if gender == "m" else FEM) + (". " + VARIANT[flag] if flag else "")
+for gender in "mf":
+    for name, rules in ordinal(gender):
+        specs.append((name, rules))
+        SOURCES[name] = ORDINALS + ". " + SILVER_ORDINAL
 rulesets = {name: {"source": SOURCES[name], "rules": rules} for name, rules in specs}
 maximum = "9" * (6 + 12)
 
@@ -107,9 +160,12 @@ def variants(gender):
             for flag in FLAGS]
 
 
+ORDINAL = {g: [{"ruleset": f"ordinal-{g[0]}", "reason": "standard"},
+                {"ruleset": f"ordinal-{g[0]}-alt", "reason": "variant_spelling"}] for g in ("masculine", "feminine")}
 forms = {"cardinal": {"variants": variants("m"),
                       "gender": {"masculine": variants("m"), "feminine": variants("f")},
-                      "maximum": maximum}}
+                      "maximum": maximum},
+         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "9" * 9}}
 block = {
     "source": CARRERA + ". " + OMNI + ". The block spells the cardinals in the long scale of this lexicon (milion, "
               "miliard, bilion) with a count up to 999999 before \"bilion\", so the maximum is 999999999999999999.",
@@ -118,5 +174,9 @@ block = {
     "decimal": {"word": "virgula", "places": 3, "read": "number",
                 "source": "The lexicon entry \"virgula\" (ovos-number-parser numbers_oc.py, a lead). SILVER: the "
                           "decimals read as one number, as in pt-PT, and no saved source reads a decimal part"},
+    "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": {"ç": "ces", "g": "ges", "t": "ts", "n": "ns"},
+                 "named": {"2": "mièg", "3": "tèrç", "4": "quart"}, "words": {"1/2": "mitat"},
+                 "denominator": "{cardinal}", "ruleset": "ordinal-m-en", "numerator": "cardinal-m",
+                 "source": FRACTIONS},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

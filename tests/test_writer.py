@@ -1779,6 +1779,68 @@ class TestOccitan(unittest.TestCase):
                     with self.subTest(gender=gender, value=value, text=text):
                         self.assertEqual([m.value for m in tag_numbers(text, "oc")], [str(value)])
 
+    def ordinals(self, value: str, **kw) -> list[str]:
+        return self.say(value, form=SpokenForm.ORDINAL, **kw)
+
+    def test_the_ordinals_that_the_principis_print(self):
+        # Institut d'Estudis Aranesi, «Principis gramaticals de l'occitan» (2019), [36], p. 37: "primièr", "segond | dosen",
+        # "tèrç | tresen", "quart | quatren", "quint | cinquen", "seisen", "seten", "oiten | ochen", "noven", "desen",
+        # "onzen", "dotzen", "tretzen", "catorzen", "quinzen", "setzen", "dètz-e-seten", "dètz-e-oiten", "dètz-e-noven"
+        self.assertEqual([self.ordinals(str(n)) for n in range(1, 20)],
+                         [["primièr"], ["segond", "dosen"], ["tèrç", "tresen"], ["quart", "quatren"], ["quint", "cinquen"],
+                          ["seisen"], ["seten"], ["oiten", "ochen"], ["noven"], ["desen"], ["onzen"], ["dotzen"],
+                          ["tretzen"], ["catorzen"], ["quinzen"], ["setzen"], ["dètz-e-seten"], ["dètz-e-oiten"],
+                          ["dètz-e-noven"]])
+        # p. 37: "vinten, vint-e-unen, vint-e-dosen, etc.", "trenten, trenta unen, trenta dosen, etc.", "quaranten",
+        # "cinquanten", "seissanten", "oitanten", "nonanten", "centen, cent-unen, etc.", "dos centen, etc.",
+        # "milen, dos milen, etc.", "milionen"
+        self.assertEqual([self.ordinals(n)[0] for n in ("20", "21", "22", "30", "31", "32", "40", "50", "60", "80", "90")],
+                         ["vinten", "vint-e-unen", "vint-e-dosen", "trenten", "trenta unen", "trenta dosen", "quaranten",
+                          "cinquanten", "seissanten", "oitanten", "nonanten"])
+        self.assertEqual([self.ordinals(n)[0] for n in ("100", "101", "200", "1000", "2000", "1000000")],
+                         ["centen", "cent-unen", "dos centen", "milen", "dos milen", "milionen"])
+
+    def test_the_seventieth_follows_the_printed_collective(self):
+        # SILVER: the list of p. 37 has no 70th; [37] prints the collective "setantena", "identics al femenin dels ordinals"
+        self.assertEqual(self.ordinals("70"), ["setanten"])
+
+    def test_the_feminine_ordinal_ends_in_ena(self):
+        # [37], p. 37: "Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … centena"
+        self.assertEqual([self.ordinals(n, gender="feminine")[0] for n in ("5", "6", "10", "15", "20", "40", "100")],
+                         ["cinquena", "seisena", "desena", "quinzena", "vintena", "quarantena", "centena"])
+        self.assertEqual(self.ordinals("21", gender="feminine"), ["vint-e-unena"])
+
+    def test_each_ordinal_to_a_thousand_reads_back(self):
+        for n in range(1, 1001):
+            for gender in ("masculine", "feminine"):
+                for text in self.ordinals(str(n), gender=gender):
+                    with self.subTest(n=n, text=text):
+                        self.assertEqual([(m.value, m.kind, m.text) for m in tag_numbers(text, "oc")],
+                                         [(str(n), Kind.ORDINAL, text)])
+
+    def test_the_ordinal_range(self):
+        self.assertEqual(self.ordinals("999999999")[0][-5:], "noven")
+        for value in ("0", "1000000000"):
+            with self.assertRaises(ValueError):
+                self.ordinals(value)
+
+    def test_the_fractions_that_the_principis_print(self):
+        # [39], p. 38: "Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per
+        # expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc."
+        self.assertEqual([self.say(f"1/{n}")[0] for n in range(2, 8)],
+                         ["mitat", "un tèrç", "un quart", "un cinquen", "un seisen", "un seten"])
+        self.assertEqual([self.say(v)[0] for v in ("1/10", "1/12", "1/20", "1/100")],
+                         ["un desen", "un dotzen", "un vinten", "un centen"])
+
+    def test_each_fraction_reads_back(self):
+        for bottom in (*range(3, 21), 30, 100, 1000):
+            for top in ("1", "2"):
+                text = self.say(f"{top}/{bottom}")[0]
+                with self.subTest(text=text):
+                    mentions = tag_numbers(text, "oc")
+                    self.assertEqual([(m.kind, m.text) for m in mentions], [(Kind.FRACTION, text)])
+                    self.assertEqual(Fraction(mentions[0].value), Fraction(int(top), bottom))
+
     def test_issue_582_cent_after_a_lower_scale_word_stays_in_the_mention(self):
         """Issue 582: "dos miliards dos milions cent" is 2002000100."""
         text = self.say("2002000100")[0]

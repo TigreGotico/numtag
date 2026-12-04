@@ -833,13 +833,20 @@ SRC.update({
  "oc_feminine": CONV_OC + ": Carrera \"1 un, una\", \"2 dos, doas\"; Wikigram \"duas cents devant un nom féminin\", \"Dus mila reste aussi invariable devant un nom féminin\", \"setanta ua mila liuras\"; fr.wiktionary \"vint e dos, vint e doas\", \"trenta dos, trenta doas\". ovos-number-parser keeps the masculine in some places.",
  "oc_short": "numtag/lexicon/oc.json, the setting scale: Occitan counts in the long scale only (\"miliard\" 10^9, \"bilion\" 10^12), so a call for the short scale reads the long one.",
  "oc_range": "numtag/lexicon/oc.json, the oc writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trilion\"); past it spell raises ValueError.",
- "oc_no_ordinal": "numtag/lexicon/oc.json, the oc writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
- "oc_no_fraction": "numtag/lexicon/oc.json, the oc writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+ "oc_no_ordinal": "numtag/lexicon/oc.json, the oc writer: the ordinal form covers 1 to 999999999; the Principis gramaticals (IEA 2019, p. 37) print no ordinal of 0, of a negative number or of \"miliard\", so spell raises ValueError there.",
+ "oc_ordinal": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019; Papers/Languages/Romance/Occitan/ordinals-fractions/ieaa2019_gramatica_occitana_principis.pdf), [36], p. 37: \"primièr\", \"segond | dosen\", \"tèrç | tresen\", \"quart | quatren\", \"quint | cinquen\", \"oiten | ochen\", \"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"oitanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", \"milen, dos milen, etc.\", \"milionen\": the first printed word is the first spelling; only the last word of a compound is an ordinal, after the cardinal (\"cent-unen\", \"dos centen\"). ovos-number-parser writes \"tresen\" first, \"centen onzen\" for 111 and drops the hundreds of 207 (\"seten\"). SILVER: the compounds that the list does not print.",
+ "oc_fraction": "Institut d'Estudis Aranesi, \"Gramatica occitana: principis gramaticals de l'occitan\" (2019), [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\": the ordinal names the part, and \"mitat\" is 1/2. SILVER: the plurals, which no source prints.",
 })
 OC_FEM = {"una": "un", "doas": "dos"}
 def oc_tokens(text):
     """The tokens with the hyphen, joiner and gender choices of the two writers removed."""
     return [OC_FEM.get(t, t) for t in text.replace("-", " ").split() if t != "e"]
+OC_ORDINALS = {w + a for a in ("", "a") for w in (
+    "unen dosen tresen quatren cinquen seisen seten oiten ochen noven desen onzen dotzen tretzen catorzen quinzen setzen "
+    "vinten trenten quaranten cinquanten seissanten setanten oitanten nonanten centen milen milionen").split()} | {
+    "primièr", "primièra", "segond", "segonda", "tèrç", "quart", "quint"}
+OC_CARDINALS = set("un dos tres quatre cinc sièis sèt uèch nòu dètz onze dotze tretze catòrze quinze setze e vint trenta "
+                   "quaranta cinquanta seissanta setanta ochanta nonanta cent cents mila milion milions".split())
 def category_oc(row, got):
     kw = row.get("kw", {})
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -848,8 +855,12 @@ def category_oc(row, got):
         return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "oc_no_ordinal"
-        if row["fn"] == "fraction": return "oc_no_fraction"
         return "oc_range"
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        words = re.split(r"[ -]", mine)
+        return "oc_ordinal" if words[-1] in OC_ORDINALS and all(w in OC_CARDINALS for w in words[:-1]) else None
+    if row["fn"] == "fraction":
+        return "oc_fraction" if re.fullmatch(r"mitat|mièg|mièges|tèrç|tèrces|quarts?|\w+ens?", re.split(r"[ -]", mine)[-1]) else None
     if kw.get("scientific"): return "scientific"
     if kw.get("scale") == "short" and re.search(r"(miliards|bilions)", out) and "virgula" not in out: return "oc_short"
     if oc_tokens(out) != oc_tokens(mine): return None
