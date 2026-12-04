@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.13.0a2](https://github.com/TigreGotico/numtag/tree/1.13.0a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a2)
+
+**Merged pull requests:**
+
+- docs\(de\): quoted sources for the German fraction words, siebente and zwischen [\#649](https://github.com/TigreGotico/numtag/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: strict xfails for issues 646 and 647 [\#648](https://github.com/TigreGotico/numtag/pull/648) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.13.0a1](https://github.com/TigreGotico/numtag/tree/1.13.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.12.0a1...1.13.0a1)
@@ -687,11 +696,6 @@
 ## [0.51.9a1](https://github.com/TigreGotico/numtag/tree/0.51.9a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.8a1...0.51.9a1)
-
-**Merged pull requests:**
-
-- fix: decimal word variants, mwr दशमलव; VO source describes itself [\#468](https://github.com/TigreGotico/numtag/pull/468) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(hi\): read ordinal spellings, सिफ़र, छै, and दो/पहले as verbs [\#467](https://github.com/TigreGotico/numtag/pull/467) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.8a1](https://github.com/TigreGotico/numtag/tree/0.51.8a1) (2026-11-29)
 
