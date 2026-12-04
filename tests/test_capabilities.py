@@ -36,7 +36,8 @@ def test_hand_typed_rows():
     assert ar["fraction"] is False
     eu = capabilities("eu")["forms"]["cardinal"]["cases"]
     assert "inessive-plural" in eu and eu["inessive-plural"] == (None,)
-    assert capabilities("oc")["forms"].keys() == {"cardinal"}
+    assert capabilities("an")["forms"].keys() == {"cardinal"}
+    assert capabilities("oc")["forms"].keys() == {"cardinal", "ordinal"} and capabilities("oc")["fraction"]
     assert capabilities("gl")["decimals"] == ("digits", "number", "fraction")
     assert "long" in capabilities("en")["scales"]
     assert capabilities("zh")["decimals"] == ()
