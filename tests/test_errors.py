@@ -185,7 +185,7 @@ def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
         numtag.spell("3", "an", form=numtag.SpokenForm.ORDINAL)
 
 
-@pytest.mark.parametrize("lang", ["an", "ast", "mwl"])
+@pytest.mark.parametrize("lang", ["an", "mwl"])
 def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error(lang):
     with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no fraction form$"):
         numtag.spell("3/4", lang)

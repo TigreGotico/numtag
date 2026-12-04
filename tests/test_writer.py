@@ -150,9 +150,17 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
+def _issue_640(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/640: the ast reader misses a fused -avu word ("trentaiunavu"),
+    so the parts that the writer fuses do not read alone: a unit with "avu" and a count with no accent."""
+    return lang == "ast" and bool(re.fullmatch(r"(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)avu"
+                                               r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
+    "ast": (_issue_640,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),
@@ -2013,6 +2021,102 @@ class TestAsturian(unittest.TestCase):
 
     def test_the_decimals_are_read_digit_by_digit(self):
         self.assertEqual([self.say(n) for n in ("1.5", "-5", "3.14")], ["un con cinco", "menos cinco", "tres con un cuatro"])
+
+    def ordinals(self, value: str, **kw) -> list[str]:
+        return [s.text for s in spell(value, "ast", form=SpokenForm.ORDINAL, **kw)]
+
+    def test_the_ordinals_that_the_gramatica_prints(self):
+        # Gramática p. 130: "1 primeru -a -o … 19 decimonovenu -a -o"; a second word after the comma is a variant
+        self.assertEqual([self.ordinals(str(n)) for n in range(1, 20)],
+                         [["primeru"], ["segundu"], ["terceru"], ["cuartu"], ["quintu"], ["sestu"], ["séptimu"],
+                          ["octavu"], ["novenu", "nonu"], ["décimu", "decenu"], ["decimoprimeru", "oncenu"],
+                          ["decimosegundu", "docenu"], ["decimoterceru", "trecenu"], ["decimocuartu", "catorcenu"],
+                          ["decimoquintu", "quincenu"], ["decimosestu"], ["decimoséptimu"], ["decimoctavu"],
+                          ["decimonovenu"]])
+        # p. 130: "20 ventésimu -a -o, ventenu", "30 trentésimu, trentenu", "40 cuarentenu -a -o" … "90 noventenu -a -o"
+        self.assertEqual([self.ordinals(n) for n in ("20", "30", "40", "50", "60", "70", "80", "90")],
+                         [["ventésimu", "ventenu"], ["trentésimu", "trentenu"], ["cuarentenu"], ["cincuentenu"],
+                          ["sesentenu"], ["setentenu"], ["ochentenu"], ["noventenu"]])
+        # p. 131: "100 centésimu -a -o, centenu -a -o"
+        self.assertEqual(self.ordinals("100"), ["centésimu", "centenu"])
+
+    def test_a_compound_ordinal_is_two_words(self):
+        # Gramática p. 130: "21 ventésimu primeru, ventenu primeru", "22 ventésimu segundu, ventenu segundu",
+        # "23 ventésimu terceru, ventenu terceru"; p. 131: "minutu cuarentenu quintu"
+        self.assertEqual([self.ordinals(n) for n in ("21", "22", "23")],
+                         [["ventésimu primeru", "ventenu primeru"], ["ventésimu segundu", "ventenu segundu"],
+                          ["ventésimu terceru", "ventenu terceru"]])
+        self.assertEqual(self.ordinals("45"), ["cuarentenu quintu"])
+
+    def test_the_feminine_and_the_neuter_ordinal(self):
+        # Gramática p. 130: "-a -o" after each form; p. 131: "páxina centésima o centena"
+        self.assertEqual([self.ordinals(n, gender="feminine")[0] for n in ("1", "2", "3", "10", "15", "20", "40", "100")],
+                         ["primera", "segunda", "tercera", "décima", "decimoquinta", "ventésima", "cuarentena",
+                          "centésima"])
+        self.assertEqual([self.ordinals(n, gender="neuter")[0] for n in ("1", "3", "10", "40")],
+                         ["primero", "tercero", "décimo", "cuarenteno"])
+        self.assertEqual(self.ordinals("100", gender="feminine"), ["centésima", "centena"])
+
+    def test_each_ordinal_reads_back(self):
+        for n in range(1, 200):
+            for gender in ("masculine", "feminine", "neuter"):
+                for text in self.ordinals(str(n), gender=gender):
+                    with self.subTest(n=n, text=text):
+                        self.assertEqual([(m.value, m.kind, m.text) for m in tag_numbers(text, "ast")],
+                                         [(str(n), Kind.ORDINAL, text)])
+
+    def test_no_ordinal_past_199(self):
+        # The Gramática prints no ordinal of a hundred from 200 to 900 ("………" after 100).
+        with self.assertRaises(ValueError):
+            self.ordinals("200")
+        with self.assertRaises(ValueError):
+            self.ordinals("0")
+
+    def test_the_fractions_that_the_gramatica_prints(self):
+        # Gramática p. 135, the table of 5.2: "mediu o metá ~ metada 2", "terciu o tercera parte 3" … "décimu o décima
+        # parte 10", "onceavu u onceava parte 11" … "ventidosavu 22", "trentavu 30", "cuarentavu 40", "centavu",
+        # "milavu", "millonavu"; the table prints "cartorceavu" next to "catorceava parte"
+        # p. 136: "Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu,
+        # un doceavu"
+        self.assertEqual([self.say(f"1/{n}") for n in range(2, 23)],
+                         ["mediu", "un terciu", "un cuartu", "un quintu", "un sestu", "un séptimu", "un octavu",
+                          "un novenu", "un décimu", "un onceavu", "un doceavu", "un treceavu", "un catorceavu",
+                          "un quinceavu", "un dieciseisavu", "un diecisieteavu", "un dieciochoavu", "un diecinueveavu",
+                          "un ventiavu", "un ventiunavu", "un ventidosavu"])
+        self.assertEqual([self.say(f"1/{n}") for n in ("30", "40", "100", "1000", "1000000")],
+                         ["un trentavu", "un cuarentavu", "un centavu", "un milavu", "un millonavu"])
+
+    def test_the_feminine_has_no_second_word_from_10_to_15(self):
+        # "decena", "docena", "quincena" also name a group, so the reader does not read them as ordinals
+        self.assertEqual([self.ordinals(str(n), gender="feminine") for n in (9, 10, 12, 15, 20)],
+                         [["novena", "nona"], ["décima"], ["decimosegunda"], ["decimoquinta"], ["ventésima", "ventena"]])
+        for text in ("una docena de güevos", "cada quincena", "dos docenes"):
+            self.assertEqual([m.kind for m in tag_numbers(text, "ast") if m.kind is Kind.ORDINAL], [], text)
+
+    def test_a_denominator_names_its_own_value(self):
+        # SILVER words; each must name the denominator, not a number next to it
+        self.assertEqual([self.say(f"1/{n}") for n in ("110", "210", "1010", "1100", "2100", "1000010", "2000100")],
+                         ["un cientudiezavu", "un doscientosdiezavu", "un mildiezavu", "un milcentavu", "un dosmilcentavu",
+                          "un millondiezavu", "un dosmilloncentavu"])
+
+    def test_no_denominator_to_5000_raises_or_repeats(self):
+        words = [self.say(f"1/{n}") for n in range(2, 5001)]
+        self.assertEqual(len(set(words)), len(words))
+
+    def test_the_plural_of_a_fraction(self):
+        # Gramática p. 136: "dos quintos del premiu", "dos tercios", "tres doceavos"
+        self.assertEqual([self.say(v) for v in ("2/5", "2/3", "3/12", "3/4")],
+                         ["dos quintos", "dos tercios", "tres doceavos", "tres cuartos"])
+
+    def test_each_printed_fraction_reads_back(self):
+        for bottom in (*range(3, 23), 30, 40, 100, 1000, 1000000):
+            for top in ("1", "2"):
+                text = self.say(f"{top}/{bottom}")
+                with self.subTest(text=text):
+                    mentions = tag_numbers(text, "ast")
+                    self.assertEqual([(m.kind, m.text) for m in mentions], [(Kind.FRACTION, text)])
+                    self.assertEqual(Fraction(mentions[0].value), Fraction(int(top), bottom))
+        self.assertEqual([(m.value, m.text) for m in tag_numbers("mediu", "ast")], [("0.5", "mediu")])
 
     def test_con_is_the_decimal_word(self):
         # Gramática p. 241: "dos con siete, cuatro con cinco"

@@ -2,15 +2,18 @@
 from numtag.lexicon import UnsupportedLanguageError
 from numtag.mention import (DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role, Scale, VagueKind,
                             VagueQuantity, is_canonical_value)
-from numtag.tagger import ARTICLE_CONFIDENCE, revision, tag_digit_runs, tag_mixed_measures, tag_numbers
+from numtag.tagger import (ARTICLE_CONFIDENCE, languages, revision, tag_digit_runs, tag_mixed_measures, tag_numbers,
+                           writer_languages)
 from numtag.vague import tag_vague_quantities
 
 __all__ = ["ARTICLE_CONFIDENCE", "DigitRun", "Form", "Kind", "MixedMeasure", "NoWriterError", "NumberMention",
            "Part", "Reason", "Role", "Scale", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError",
-           "UnsupportedLanguageError", "VagueKind", "VagueQuantity", "is_canonical_value", "revision", "spell",
-           "tag_digit_runs", "tag_mixed_measures", "tag_numbers", "tag_vague_quantities"]
+           "UnsupportedLanguageError", "VagueKind", "VagueQuantity", "capabilities", "is_canonical_value",
+           "languages", "revision", "spell", "tag_digit_runs", "tag_mixed_measures", "tag_numbers",
+           "tag_vague_quantities", "writer_languages"]
 
-_WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError", "spell"))
+_WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError",
+                     "capabilities", "spell"))
 
 
 def __getattr__(name: str):
