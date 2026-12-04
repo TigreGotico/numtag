@@ -196,6 +196,8 @@ class Grammar:
         # a fraction ends at or after a fraction word, so none starts after the last one
         self._last_fraction_word = max((k for k, t in enumerate(tokens)
                                         if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
+        if lexicon.fraction_agreement:  # a plural ordinal names the parts: "trois onzièmes"
+            self._last_fraction_word = max([self._last_fraction_word] + [k for k in self._roles if self._plural_ordinal(k)])
         group, decimal = re.escape(lexicon.group_mark), re.escape(lexicon.decimal_mark)
         # a group mark that is a space joins digits in the tokenizer, so a head or a
         # space group may hold marks of its own: "1\u00a0000 000", "1 000\u00a0000"
@@ -240,6 +242,12 @@ class Grammar:
 
     def _readings(self, i: int, role: str) -> tuple[Entry, ...]:
         return self._roles.get(i, _NO_ROLES).get(role, ())
+
+    def _plural_ordinal(self, i: int) -> bool:
+        """A plural ordinal that can name parts: no collective and no feminine form (ca "dotzenes" and oc
+        "dotzenas" are dozens)."""
+        return not self._readings(i, "collective") and any(
+            e.plural and e.gender != "feminine" for role in ("ordinal", "ordinal_scale") for e in self._readings(i, role))
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
@@ -1324,6 +1332,13 @@ class Grammar:
                                    parts=count + below(end, end + 1, entry.value)))
             found += [Parse(stop, Rational(numerator, value), parts=count + below(end, stop, value))
                       for stop, value in self._glued_compound_denominators(end)]
+            # "tres vint-e-unens": a count above one and a plural ordinal of
+            # several words are the parts of that ordinal
+            if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
+                found += [Parse(p.end, Rational(numerator, _whole(p.value)), parts=count + below(end, p.end, _whole(p.value)))
+                          for p in self.ordinals(end)
+                          if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
+                          and _above_ten(_whole(p.value))]
             for after, denominator in self.small(end, nonzero=True):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
@@ -1849,7 +1864,12 @@ class Grammar:
         if i in self._parses:
             return list(self._parses[i])
         fractions = self.fractions(i)
-        found = self.digit_ordinal(i) + self.half_numbers(i) + self.ordinals(i) + fractions
+        ordinals = self.ordinals(i)
+        if self.lex.fraction_agreement:
+            # "tres cent-unens": a plural ordinal after a count names parts, so the fraction of the same words wins
+            ends = {f.end for f in fractions}
+            ordinals = [o for o in ordinals if not (o.end in ends and self._plural_ordinal(o.end - 1))]
+        found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))

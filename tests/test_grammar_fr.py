@@ -175,6 +175,17 @@ class TestScaleNouns(unittest.TestCase):
     def test_un_demi_is_one_half(self):
         self.assertEqual(fr("un demi"), [("un demi", "0.5", F)])
 
+    def test_a_count_and_a_plural_ordinal_are_a_fraction(self):
+        # the denominator of a fraction is the ordinal, plural after a count above one: 3/11, 3/21, 5/101
+        self.assertEqual(fr("trois onzièmes"), [("trois onzièmes", "3/11", F)])
+        self.assertEqual(fr("trois vingt et unièmes"), [("trois vingt et unièmes", "1/7", F)])
+        self.assertEqual(fr("cinq cent-unièmes"), [("cinq cent-unièmes", "5/101", F)])
+
+    def test_a_singular_ordinal_and_a_first_are_no_fraction(self):
+        self.assertEqual(fr("le vingt et unième"), [("vingt et unième", "21", O)])
+        self.assertEqual(fr("les vingt et unièmes"), [("vingt et unièmes", "21", O)])
+        self.assertEqual(fr("les trois premiers"), [("trois", "3", C), ("premiers", "1", O)])
+
     def test_tiers_is_the_same_in_the_plural(self):
         self.assertEqual(fr("deux tiers"), [("deux tiers", "2/3", F)])
 
