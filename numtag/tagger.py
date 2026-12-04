@@ -1,12 +1,13 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
-from functools import lru_cache
+from functools import cache, lru_cache
 
 from linguatag import closest_lang, default_region, standardize_lang
 
 from numtag import digits
 from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
-from numtag.lexicon import CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, load
+from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, load,
+                            writer_block)
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
@@ -34,6 +35,17 @@ def lexicon_name(lang: str) -> str:
     if name is None:
         raise UnsupportedLanguageError(f"no lexicon for language {lang!r}")
     return name
+
+
+def languages() -> tuple[str, ...]:
+    """The name of each lexicon: the languages that ``tag_numbers`` reads."""
+    return LEXICONS
+
+
+@cache
+def writer_languages() -> tuple[str, ...]:
+    """The name of each lexicon that has a writer: the languages that ``spell`` writes."""
+    return tuple(name for name in LEXICONS if writer_block(name) is not None)
 
 
 def revision(lang: str) -> str:

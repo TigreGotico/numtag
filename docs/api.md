@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-three names: `tag_numbers`, `tag_digit_runs`, `DigitRun`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports twenty-six names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_digit_runs', 'tag_numbers', 'tag_vague_quantities']
+['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
 ```
 
 ## tag_numbers
@@ -291,6 +291,43 @@ A digit is one cardinal word from 0 to 9 that is not an article. Only spaces sta
 | `mentions` | `tuple[NumberMention, ...]` | The mentions of `tag_numbers` that the run joins. Left out of equality |
 
 The grouping of the digits is the rule of the caller: "0607" is the sixth of July in a date and four digits in a telephone number.
+
+## languages, writer_languages and capabilities
+
+`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error.
+
+```python
+>>> import numtag
+>>> "it" in numtag.languages(), "fi" in numtag.languages(), "fi" in numtag.writer_languages()
+(True, True, False)
+>>> numtag.capabilities("fi")
+{'lang': 'fi', 'writer': False}
+>>> table = numtag.capabilities("ar")
+>>> sorted(table["forms"]), table["fraction"], table["decimals"]
+(['cardinal', 'ordinal'], False, ('digits', 'number'))
+>>> cardinal = table["forms"]["cardinal"]
+>>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
+(['accusative', 'genitive', 'nominative'], ('alif', 'joined'), 12)
+>>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
+('feminine', 'masculine', 'neuter')
+
+```
+
+The table comes from the lexicon of the language, so it cannot disagree with `spell`. A test calls `spell` for each cell of each language.
+
+| Key | Meaning |
+|---|---|
+| `lang` | The name of the lexicon that the tag resolves to |
+| `writer` | False when the lexicon has no writer. The other keys are then absent |
+| `forms` | "cardinal" and "ordinal", when the language writes them |
+| `forms[form]["genders"]` | The values of `gender` that change the words |
+| `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
+| `forms[form]["maximum"]` | The largest value that has words, for the default scale of the language |
+| `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling](#spelling) |
+| `fraction` | True when `spell` writes a fraction such as "3/4" |
+| `scientific` | True when `scientific=True` gives a reading |
+| `decimals` | The values of `decimals` that give a reading. Empty when the language has no decimal word |
+| `scales` | The scales that have a sub-form, for the `scale` argument |
 
 ## tag_vague_quantities
 

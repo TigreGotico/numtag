@@ -290,6 +290,46 @@ def _writer(name: str) -> Writer:
     return Writer(name, block, load(name).scale.value)
 
 
+def capabilities(lang: str) -> dict:
+    """What ``spell`` writes for a language, read from its lexicon.
+
+    ``forms`` maps "cardinal" and "ordinal" to their ``genders`` (the values of
+    ``gender`` that change the words), ``cases`` (each case with the values of
+    ``gender`` it takes, None for a call with no gender), ``maximum`` and the
+    ``names`` of their spelling variants, each for the default scale of the
+    language. ``decimals`` is empty when the language has no decimal word. A
+    language with no writer has ``writer`` False and no other key but ``lang``.
+    """
+    name = lexicon_name(lang)
+    block = writer_block(name)
+    if block is None:
+        return {"lang": name, "writer": False}
+    writer, forms = _writer(name), {}
+    for form in block["forms"]:
+        spec = writer.spec(SpokenForm(form))
+        cases = {}
+        for case, by_gender in spec.get("case", {}).items():
+            free = isinstance(by_gender, list) or "variants" in by_gender
+            cases[case] = ((None,) if free else ()) + tuple(sorted(g for g in by_gender if g != "variants")
+                                                         if isinstance(by_gender, dict) else ())
+        variants = [v for variants in _variant_lists(spec) for v in variants]
+        forms[form] = {"genders": tuple(sorted(spec.get("gender", {}))), "cases": cases, "maximum": spec["maximum"],
+                       "names": tuple(sorted({n for v in variants for n in v.get("names", ())}))}
+    scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
+    decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
+    return {"lang": name, "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
+            "scientific": "scientific" in block, "scales": scales,
+            "decimals": decimals if block["decimal"]["word"] else ()}
+
+
+def _variant_lists(spec: dict):
+    """Each list of variants of a form: the default, and one for each gender and case."""
+    yield spec["variants"]
+    yield from spec.get("gender", {}).values()
+    for by_gender in spec.get("case", {}).values():
+        yield from [by_gender] if isinstance(by_gender, list) else by_gender.values()
+
+
 def _split(value: str, keep_zeros: bool = False) -> tuple[bool, str, str]:
     """The sign, whole digits and fraction digits of a decimal digit string; ``keep_zeros`` keeps the
     trailing zeros of written decimals that are not all zeros ("1.80" reads eighty, "2.50" reads fifty hundredths)."""
