@@ -23,7 +23,10 @@ FRACTION = (RR + ", § 56(6) E5, p. 87: \"In allen übrigen Fällen schreibt man
 SWISS = (RR + ", § 25 E2, printed p. 48 (Papers/Languages/Germanic/German/rechtschreibrat_amtliches_regelwerk_2024.pdf): "
          "\"Steht der Buchstabe ß nicht zur Verfügung, so schreibt man ss. In der Schweiz und in Liechtenstein kann "
          "immer ss geschrieben werden: Straße – Strasse.\"")
-SILVER_ORD = ("SILVER: an ordinal past a million with a rest keeps one word with the plural scale word "
+SILVER_ORD = ("Duden online, «millionste» (Papers/Languages/Germanic/German/number-words/duden_millionste.txt): \"mil|li|ons|te, mil|li|ons|ter, "
+              "mil|li|ons|tes\", \"Ordinalzahl zu Million\"; «milliardste» (Papers/Languages/Germanic/German/number-words/duden_milliardste.txt): \"Ordinalzahl zu "
+              "Milliarde\". SILVER: Duden has no entry for the ordinals of the scale words above (\"billionste\" to "
+              "\"trilliardste\"), and an ordinal past a million with a rest keeps one word with the plural scale word "
               "(\"zweimillionenerste\"), by the one-word rule of § 36(1.6); no saved example")
 YEAR = ("PONS Rechtschreibwörterbuch, «Jahreszahl» (Papers/Languages/Germanic/German/spoken-date-time/"
         "pons_rechtschreibung_Jahreszahl.txt): \"Während Jahreszahlen von 1100 bis 1999 in Hunderten zusammengefasst "
@@ -32,7 +35,8 @@ YEAR = ("PONS Rechtschreibwörterbuch, «Jahreszahl» (Papers/Languages/Germanic
         "\"ein\" (\"hundertsieben\", \"tausendvierzig\"), by that example and by Duden online, «einhundert» "
         "(Papers/Languages/Germanic/German/spoken-date-time/duden_einhundert.txt), whose meaning is \"hundert\"; "
         "no saved source reads such a year")
-SILVER_HALF = "SILVER: 1/2 reads \"ein Halb\" and n/2 \"Halbe\"; no saved rule"
+SILVER_HALF = ("Duden online, «halb» (Papers/Languages/Germanic/German/number-words/duden_halb_zur_Haelfte_teilweise.txt): \"vier mit ein halb multipliziert\", "
+               "\"ein halbes Brot, eine halbe Scheibe Brot\". SILVER: n/2 reads \"Halbe\"; no saved rule")
 DUDEN_EIN = ("Duden online, «hundertundein» (Papers/Languages/Germanic/German/duden_hundertundein.html): \"hundertundeinen "
              "Krimi lesen\"; «tausendundein»: \"tausendundeine Idee\", \"Märchen aus Tausendundeiner Nacht\": a final ein "
              "declines before a singular noun")
@@ -155,7 +159,10 @@ block = {
         "year": {"variants": [{"ruleset": "year", "reason": "standard"}], "maximum": maximum},
     },
     "decimal": {"word": "Komma", "places": 3, "source": CLDR + ", %spellout-numbering x.x: \"←← Komma →→\"."},
-    "scientific": {"times": "mal zehn hoch", "source": "Not checked against a grammar."},
+    "scientific": {"times": "mal zehn hoch",
+                   "source": "Duden online, «hoch» (Papers/Languages/Germanic/German/number-words/duden_hoch_bedeutend_grosz_stattlich.txt): \"Bezeichnung der "
+                             "mathematischen Potenz\", \"zwei hoch drei (23)\". SILVER: the whole phrase \"mal zehn "
+                             "hoch\" is not printed there."},
     "fraction": {"mixed": False, "limit": 10, "single": "ein {denominator}", "plural": {"halb": "halbe"},
                  "capitalise": True,
                  "named": {"2": "halb", "100": "hundertstel", "1000": "tausendstel", "1000000": "millionstel"},
