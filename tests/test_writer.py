@@ -41,7 +41,7 @@ def _issue_305(lang: str, text: str) -> bool:
 
 ISSUE_315 = re.compile(r"\b(?:veinti[a-z]+|(?:cuarent|cincuent|sesent|setent|ochent|novent)a?|treintai[a-z]+|"
                        r"[a-z]+ientos[a-z]*|ciento[a-z]+|[a-z]*mil[a-z]*)avos?\b|\w+(?:mil|llon)ésim[oa]s?\b|^ésimo$"
-                       r"|^(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)avo$")  # the rest part of "treintaiunavo"
+                       r"|^(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien)avo$")  # the rest part of "treintaiunavo", "mildiezavo"
 
 
 def _issue_315(lang: str, text: str) -> bool:
@@ -809,6 +809,15 @@ class TestSpanish(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "es", **kw)[0].text
+
+
+    def test_issue_642_a_denominator_names_its_own_value(self):
+        # SILVER words by the DPD rule ("la terminación -avo" on the cardinal, one word); each names its denominator
+        self.assertEqual([spell(f"1/{n}", "es")[0].text for n in ("109", "110", "210", "1010", "1100", "2100")],
+                         ["un cientonueveavo", "un cientodiezavo", "un doscientosdiezavo", "un mildiezavo", "un milcienavo",
+                          "un dosmilcienavo"])
+        words = [spell(f"1/{n}", "es")[0].text for n in range(2, 5001)]
+        self.assertEqual(len(set(words)), len(words))
 
     def test_the_cardinal_takes_the_apocope_only_before_a_noun(self):
         self.assertEqual([self.say("21"), self.say("21", gender="masculine"), self.say("21", gender="feminine")],
