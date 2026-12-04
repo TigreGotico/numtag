@@ -916,7 +916,7 @@ class TestFrench(unittest.TestCase):
         self.assertEqual(said("1.99", "fr-FR"), ["un virgule neuf neuf", "un virgule quatre-vingt-dix-neuf"])
         self.assertEqual(said("0.75", "fr-BE"), ["zéro virgule sept cinq", "zéro virgule septante-cinq"])
         self.assertEqual(said("0.5", "fr-FR"), ["zéro virgule cinq"])
-        # CLDR RBNF it, "x.x: << virgola >>"
+        # Italian: the second spelling has no saved source (SILVER)
         self.assertEqual(said("3.14", "it"), ["tre virgola uno quattro", "tre virgola quattordici"])
         self.assertEqual(said("100.25", "it"), ["cento virgola due cinque", "cento virgola venticinque"])
 
