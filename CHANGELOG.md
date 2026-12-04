@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.0a1](https://github.com/TigreGotico/numtag/tree/1.7.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.6.0a1...1.7.0a1)
+
+**Merged pull requests:**
+
+- feat\(de-LI\): Liechtenstein German follows the Swiss spelling [\#634](https://github.com/TigreGotico/numtag/pull/634) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.6.0a1](https://github.com/TigreGotico/numtag/tree/1.6.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.5.0a1...1.6.0a1)
@@ -684,10 +692,6 @@
 ## [0.51.1a1](https://github.com/TigreGotico/numtag/tree/0.51.1a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.0a1...0.51.1a1)
-
-**Merged pull requests:**
-
-- fix\(mwr\): read ordinals in -वौ, -वों, -वीं and -वा \(\#415\) [\#449](https://github.com/TigreGotico/numtag/pull/449) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.0a1](https://github.com/TigreGotico/numtag/tree/0.51.0a1) (2026-11-28)
 
