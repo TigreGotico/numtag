@@ -1,10 +1,11 @@
-"""Write the writer block of ast (cardinals) from the Normes ortográfiques of the Academia de la Llingua
+"""Write the writer block of ast (cardinals, ordinals and fractions) from the Normes ortográfiques of the Academia de la Llingua
 Asturiana, as far as it names a form, and the forms of the lexicon.
 
 usage: python scripts/writer_ast.py [--check]
 """
 import json
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -34,6 +35,33 @@ ALLA_GRAMMAR = (GRAMMAR + ": p. 127 \"0 cero\"; p. 128 \"1.000.000 un millón\",
 SILVER = ("SILVER: the Gramática prints no count before mil in the feminine, so \"doscientes mil\" and \"ventiún mil\" "
           "before mil follow the rule that the count agrees with the noun; the Gramática prints \"200.000 doscientos mil\" "
           "in the masculine only")
+
+ORDINALS = (GRAMMAR + ": p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", "
+            "\"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", "
+            "\"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", "
+            "\"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, "
+            "quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", "
+            "\"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", "
+            "\"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", "
+            "\"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", "
+            "\"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops "
+            "at 199")
+SILVER_ORDINAL = ("SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu "
+                  "primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints "
+                  "\"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the "
+                  "other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also "
+                  "name a group of that count, so the writer gives only the first word there")
+FRACTIONS = (GRAMMAR + ": p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", "
+             "\"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", "
+             "\"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava "
+             "parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", "
+             "\"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava "
+             "parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", "
+             "\"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del "
+             "numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\"")
+SILVER_AVU = ("SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the "
+              "printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\". The table "
+              "prints \"cartorceavu\" next to \"catorceava parte\"; the writer gives \"catorceavu\"")
 
 UNITS = ("cero un dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "
          "dieciocho diecinueve venti ventiún ventidós ventitrés venticuatro venticinco ventiséis ventisiete ventiocho "
@@ -78,8 +106,61 @@ def cardinal(name, feminine, alt=None, bare_una=False, tail=None):
     return name, rules
 
 
+ORD_UNITS = ("primeru segundu terceru cuartu quintu sestu séptimu octavu novenu décimu decimoprimeru decimosegundu "
+             "decimoterceru decimocuartu decimoquintu decimosestu decimoséptimu decimoctavu decimonovenu").split()
+ORD_TENS = "ventésimu trentésimu cuarentenu cincuentenu sesentenu setentenu ochentenu noventenu".split()
+ORD_ALT = {9: "nonu", 10: "decenu", 11: "oncenu", 12: "docenu", 13: "trecenu", 14: "catorcenu", 15: "quincenu",
+           20: "ventenu", 30: "trentenu", 100: "centenu"}
+
+
+def ordinal(name, ending, alt=None):
+    """The ordinals to 199 with the gender `ending`; with `alt`, the second word of 9 to 15, 20, 30 and 100,
+    and the rest of a compound reads the rule set `alt` ("ventenu primeru"). The feminine has no second word
+    for 10 to 15: "decena", "docena" and "quincena" name a group."""
+    words = {i + 1: w for i, w in enumerate(ORD_UNITS)} | {20 + 10 * i: w for i, w in enumerate(ORD_TENS)}
+    words[100] = "centésimu"
+    if alt:
+        words |= {n: w for n, w in ORD_ALT.items() if ending != "a" or not 10 <= n <= 15}
+    rest = f"→%{alt}→" if alt else "→→"
+    rules = [R(n, w[:-1] + ending + (f"[ {rest}]" if n >= 20 else "")) for n, w in sorted(words.items())]
+    return name, rules
+
+
+def plain(word):
+    """The word with no written accent, as it reads inside an -avu word: "dieciséis" in "dieciseisavu"."""
+    return "".join(c for c in unicodedata.normalize("NFD", word) if unicodedata.category(c) != "Mn")
+
+
+def fused():
+    """The masculine cardinal with no accent and no space, before "mil" or "millón" in an -avu word."""
+    rules = [R(i, plain(w)) for i, w in enumerate(UNITS)]
+    rules += [R(30 + 10 * i, f"{w}[i→→]") for i, w in enumerate(TENS)]
+    rules += [R(100, "cien"), R(101, "cientu→→")]
+    rules += [R(200 + 100 * i, f"{w}[→→]") for i, w in enumerate(HUNDREDS)]
+    rules += [R(1000, "mil[→→]"), R(2000, "←←mil[→→]")]
+    return "fused", rules
+
+
+def avu():
+    """The denominator past ten: the fused cardinal and "avu" ("ventidosavu", "trentavu"); 2 to 10 and 100 are named."""
+    def end(word):
+        return plain(word).removesuffix("a") + "avu"
+    rules = [R(i, end(w)) for i, w in enumerate(UNITS) if i]  # a rest of 1 to 10 stands after "cientu" or "mil"
+    for i, w in enumerate(TENS):
+        rules += [R(30 + 10 * i, end(w)), R(31 + 10 * i, f"{w}i→→")]
+    rules += [R(100, "centavu"), R(101, "cientu→→")]
+    for i, w in enumerate(HUNDREDS):
+        rules += [R(200 + 100 * i, end(w)), R(201 + 100 * i, f"{w}→→")]
+    rules += [R(1000, "milavu"), R(1001, "mil→→"), R(2000, "←%fused←mil→%avu-rest→"),
+              R(10 ** 6, "millonavu"), R(10 ** 6 + 1, "millon→→"), R(2 * 10 ** 6, "←%fused←millon→%avu-rest→")]
+    return "avu", rules
+
+
 sets = [cardinal("cardinal-m", False), cardinal("cardinal-f", True, bare_una=True, tail="cardinal-f-tail"),
-        cardinal("cardinal-f-tail", True), cardinal("cardinal-m-alt", False, "cardinal-m")]
+        cardinal("cardinal-f-tail", True), cardinal("cardinal-m-alt", False, "cardinal-m"),
+        *(ordinal(f"ordinal-{g}", e) for g, e in (("m", "u"), ("f", "a"), ("n", "o"))),
+        *(ordinal(f"ordinal-{g}-alt", e, f"ordinal-{g}") for g, e in (("m", "u"), ("f", "a"), ("n", "o"))),
+        fused(), avu(), ("avu-rest", [R(0, "avu"), R(1, "=%avu=")])]
 SOURCES = {
     "cardinal-m": ALLA_FORMS + ". " + ALLA_JOIN + ". The scale nouns are the lexicon's long scale: \"millón\", "
                   "\"billón\", plural \"-ones\", so 10^9 is \"mil millones\". The count before a scale noun is "
@@ -90,13 +171,23 @@ SOURCES = {
                       "of 100: the reader keeps it bound, and the Normes (1.4.2.2) give it the value of a noun.",
     "cardinal-f-tail": "The feminine of \"cardinal-f\" with \"un\" for 1: " + ALLA_GRAMMAR + ".",
     "cardinal-f": ALLA_FORMS + " (\"-es\" ends the hundreds in the feminine: \"mil doscientes\"). " + ALLA_JOIN + ". " + ALLA_GRAMMAR + ". " + SILVER,
+    **{f"ordinal-{g}": ORDINALS + ". " + SILVER_ORDINAL for g in "mfn"},
+    **{f"ordinal-{g}-alt": ORDINALS + ": the second word of 9 to 15, 20, 30 and 100. " + SILVER_ORDINAL for g in "mfn"},
+    "fused": FRACTIONS + ": the count inside an -avu word has no accent and no space (\"dieciseisavu\", \"ventidosavu\")",
+    "avu": FRACTIONS + ". " + SILVER_AVU,
+    "avu-rest": "the rest of an -avu word after a count of thousands or millions",
 }
 MASCULINE = [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}]
 FEMININE = [{"ruleset": "cardinal-f", "reason": "standard"}]
 maximum = "9" * (6 * TOP + 6)
+ORDINAL = {g: [{"ruleset": f"ordinal-{g[0]}", "reason": "standard"},
+                {"ruleset": f"ordinal-{g[0]}-alt", "reason": "variant_spelling"}] for g in ("masculine", "feminine", "neuter")}
 forms = {"cardinal": {"variants": MASCULINE,
                       "gender": {"masculine": MASCULINE, "feminine": FEMININE},
-                      "maximum": maximum}}
+                      "maximum": maximum},
+         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "199"}}
+NAMED = dict(zip(map(str, range(2, 11)), "mediu terciu cuartu quintu sestu séptimu octavu novenu décimu".split()))
+NAMED["100"] = "centavu"
 block = {
     "source": ALLA + ", and the forms of this lexicon. The block spells the cardinals in the long scale: the scale "
               "nouns of this lexicon, 10^(6 × rank), and a count up to 999999 before each.",
@@ -105,5 +196,8 @@ block = {
     "decimal": {"word": "con", "places": 3, "read": "digits",
                 "source": GRAMMAR + ", p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro "
                           "con cinco.\" SILVER: each decimal digit is read on its own"},
+    "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": {"u": "os"}, "named": NAMED,
+                 "words": {"1/2": "mediu"}, "denominator": "{cardinal}avos", "ruleset": "avu", "numerator": "cardinal-m",
+                 "source": FRACTIONS + ". " + SILVER_AVU},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
