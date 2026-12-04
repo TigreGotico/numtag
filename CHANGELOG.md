@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.0a2](https://github.com/TigreGotico/numtag/tree/1.8.0a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a1...1.8.0a2)
+
+**Merged pull requests:**
+
+- test: pin Italian compounds that are split, unaccented or unelided [\#637](https://github.com/TigreGotico/numtag/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.8.0a1](https://github.com/TigreGotico/numtag/tree/1.8.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.7.0a1...1.8.0a1)
@@ -684,10 +692,6 @@
 ## [0.51.3a1](https://github.com/TigreGotico/numtag/tree/0.51.3a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.2a1...0.51.3a1)
-
-**Merged pull requests:**
-
-- fix: read and write Bengali fractions [\#454](https://github.com/TigreGotico/numtag/pull/454) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.2a1](https://github.com/TigreGotico/numtag/tree/0.51.2a1) (2026-11-28)
 
