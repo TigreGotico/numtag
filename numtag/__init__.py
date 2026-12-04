@@ -1,15 +1,16 @@
 """numtag: find every number in a text, with exact values and character spans."""
 from numtag.lexicon import UnsupportedLanguageError
-from numtag.mention import (DigitRun, Form, Kind, NumberMention, Part, Reason, Role, Scale, VagueKind, VagueQuantity,
-                            is_canonical_value)
-from numtag.tagger import ARTICLE_CONFIDENCE, languages, revision, tag_digit_runs, tag_numbers, writer_languages
+from numtag.mention import (DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role, Scale, VagueKind,
+                            VagueQuantity, is_canonical_value)
+from numtag.tagger import (ARTICLE_CONFIDENCE, languages, revision, tag_digit_runs, tag_mixed_measures, tag_numbers,
+                           writer_languages)
 from numtag.vague import tag_vague_quantities
 
-__all__ = ["ARTICLE_CONFIDENCE", "DigitRun", "Form", "Kind", "NoWriterError", "NumberMention", "Part", "Reason",
-           "Role", "Scale", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError",
+__all__ = ["ARTICLE_CONFIDENCE", "DigitRun", "Form", "Kind", "MixedMeasure", "NoWriterError", "NumberMention",
+           "Part", "Reason", "Role", "Scale", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError",
            "UnsupportedLanguageError", "VagueKind", "VagueQuantity", "capabilities", "is_canonical_value",
-           "languages", "revision", "spell", "tag_digit_runs", "tag_numbers", "tag_vague_quantities",
-           "writer_languages"]
+           "languages", "revision", "spell", "tag_digit_runs", "tag_mixed_measures", "tag_numbers",
+           "tag_vague_quantities", "writer_languages"]
 
 _WRITER = frozenset(("NoWriterError", "Spelling", "SpellingReason", "SpokenForm", "UnsupportedFormError",
                      "capabilities", "spell"))
