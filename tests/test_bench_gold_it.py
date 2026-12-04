@@ -58,9 +58,6 @@ def test_joined(row):
 
 
 LATINATE = [
-    ('dugento', '200', 'cardinal', None, None,
-     "Nel Salone de' Dugento a Firenze c'erano dugento poltrone.",
-     [41, 48], 'rs'),
     ('decimonono', '19', 'ordinal', 'masculine', None,
      "Il decimonono secolo fu l'epoca dei grandi romanzi.",
      [3, 13], 'rs'),
@@ -82,10 +79,30 @@ LATINATE = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#601: archaic and Latinate number words read no number (dugento, vigesimo, decimonono)")
+DUGENTO = [
+    ('dugento', '200', 'cardinal', None, None,
+     "Nel Salone de' Dugento a Firenze c'erano dugento poltrone.",
+     [41, 48], 'rs'),
+]
+
+
+# A cue sees only the words of its own run, and the apostrophe of «de'» ends the run,
+# so «Dugento» in the hall name cannot be told from the number.
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#601: the hall name «Salone de' Dugento» reads as 200")
+@pytest.mark.parametrize("row", DUGENTO, ids=[f"{r[0]}-{i}" for i, r in enumerate(DUGENTO)])
+def test_dugento_hall_name(row):
+    check(row[:-1] + ("r",))
+
+
 @pytest.mark.parametrize("row", LATINATE, ids=[f"{r[0]}-{i}" for i, r in enumerate(LATINATE)])
 def test_latinate(row):
-    check(row)
+    check(row[:-1] + ("r",))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#601: the writer gives no archaic or Latinate form (dugento, vigesimo, decimonono)")
+@pytest.mark.parametrize("row", LATINATE + DUGENTO, ids=[f"{r[0]}-{i}" for i, r in enumerate(LATINATE + DUGENTO)])
+def test_latinate_speak(row):
+    check(row[:-1] + ("s",))
 
 
 JOINEDORD = [
@@ -104,10 +121,15 @@ JOINEDORD = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#589: a joined compound ordinal (ventesimoprimo) reads no number")
 @pytest.mark.parametrize("row", JOINEDORD, ids=[f"{r[0]}-{i}" for i, r in enumerate(JOINEDORD)])
 def test_joinedord(row):
-    check(row)
+    check(row[:-1] + ("r",))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#589: the writer gives no joined compound ordinal (ventesimoprimo)")
+@pytest.mark.parametrize("row", JOINEDORD, ids=[f"{r[0]}-{i}" for i, r in enumerate(JOINEDORD)])
+def test_joinedord_speak(row):
+    check(row[:-1] + ("s",))
 
 
 FRACTION = [
@@ -120,7 +142,6 @@ FRACTION = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#595: a count before a plural part word (tre ventesimi) reads two numbers")
 @pytest.mark.parametrize("row", FRACTION, ids=[f"{r[0]}-{i}" for i, r in enumerate(FRACTION)])
 def test_fraction(row):
     check(row)
