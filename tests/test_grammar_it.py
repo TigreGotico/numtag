@@ -190,6 +190,19 @@ class TestOrdinalDenominators(unittest.TestCase):
         self.assertEqual(it("il tre ventesimo"), [("tre", "3", C), ("ventesimo", "20", O)])
         self.assertEqual(it("tre cinquesimi"), [("tre", "3", C)])
 
+    def test_a_bare_plural_ordinal_stays_an_ordinal(self):
+        # 30 + 2, 60 + 4, 20, 40 + 5, 20, 20
+        for text, word, value in [("Ai trentaduesimi di finale", "trentaduesimi", "32"),
+                                  ("Ai sessantaquattresimi", "sessantaquattresimi", "64"),
+                                  ("Ventesimi anniversari", "Ventesimi", "20"),
+                                  ("i quarantacinquesimi", "quarantacinquesimi", "45"),
+                                  ("ventesimi", "ventesimi", "20"),
+                                  ("Ai ventesimi", "ventesimi", "20"),
+                                  ("sedicesimi", "sedicesimi", "16")]:
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [(word, value, O)])
+                self.assertEqual(tag_numbers(text, "it")[0].gender, "masculine")
+
     def test_the_time_unit_and_the_quarters_read_as_before(self):
         # "secondi" is the time unit and the plural ordinal: no 2/2
         self.assertEqual(it("due secondi"), [("due", "2", C)])
