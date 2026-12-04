@@ -3,7 +3,9 @@ name: Consumer suites
 # Each consumer takes the latest numtag alpha, so a numtag change reaches
 # its users at once. This job runs each consumer's own suite against
 # numtag dev, each day and on a pull request that changes the reader or a
-# lexicon. A failure shows on the run and blocks nothing.
+# lexicon. The daily run fails when a suite fails. On a pull request a
+# failed suite is a warning on the run, because a consumer can be red for
+# a reason that the pull request does not hold.
 
 on:
   schedule:
@@ -22,7 +24,6 @@ jobs:
   consumer:
     name: ${{ matrix.repo }}
     runs-on: ubuntu-latest
-    continue-on-error: true
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -75,7 +76,14 @@ jobs:
           uv pip install --no-deps ./numtag
           uv pip show numtag
       - name: Run the consumer suite
+        id: suite
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         working-directory: consumer
         env:
           CHRONOLOGIA_BENCH_STRICT: '1'  # a missing dataset fails, it does not skip
         run: ../.venv/bin/python -m pytest ${{ matrix.test_path }}
+      - name: Warn about a failed suite
+        if: steps.suite.outcome == 'failure'
+        run: |
+          echo "::warning title=${{ matrix.repo }}::the consumer suite fails with numtag from this checkout"
+          echo "### ${{ matrix.repo }}: the suite fails with numtag from this checkout" >> "$GITHUB_STEP_SUMMARY"
