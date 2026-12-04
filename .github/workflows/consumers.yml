@@ -51,7 +51,7 @@ jobs:
             system_deps: ''
           # the benchmark floors: a new reader word can change a clock or date reading
           - repo: TigreGotico/chronologia
-            test_path: test/benchmark
+            test_path: test/benchmark -m benchmark -n 2
             system_deps: ''
     steps:
       - uses: actions/checkout@v7
@@ -76,4 +76,6 @@ jobs:
           uv pip show numtag
       - name: Run the consumer suite
         working-directory: consumer
+        env:
+          CHRONOLOGIA_BENCH_STRICT: '1'  # a missing dataset fails, it does not skip
         run: ../.venv/bin/python -m pytest ${{ matrix.test_path }}
