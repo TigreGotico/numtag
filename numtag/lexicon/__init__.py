@@ -29,7 +29,7 @@ from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 19
+FORMAT_VERSION = 20
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -45,8 +45,9 @@ FORMAT_VERSION = 19
 # fraction key ``scale_words``, only a version 16 file the plural category
 # keys of a decimal case and the key ``zero`` of its whole word, only a
 # version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
-# and only a version 19 file the key ``variants`` in a case of a form.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19)
+# only a version 19 file the key ``variants`` in a case of a form, and only a
+# version 20 file the key ``names`` in a variant of a form.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -65,6 +66,7 @@ V16_VERSION = 16
 V17_VERSION = 17
 V18_VERSION = 18
 V19_VERSION = 19
+V20_VERSION = 20
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -736,7 +738,7 @@ WRITER_KEYS = frozenset(("source", "rulesets", "forms", "decimal", "scientific",
 RULESET_KEYS = frozenset(("source", "rules"))
 RULE_KEYS = frozenset(("value", "radix", "text", "round", "source"))
 FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scale"))
-VARIANT_KEYS = frozenset(("ruleset", "reason", "source"))
+VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "by_case", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source"))
@@ -834,6 +836,8 @@ def _check(lang: str, data: dict) -> None:
                     "variants" in by for form in data["writer"]["forms"].values()
                     for by in form.get("case", {}).values() if isinstance(by, dict)):
                 raise ValueError(f"{lang}: the key 'variants' in a case of a form needs format_version {V19_VERSION}")
+            if data["format_version"] < V20_VERSION and any("names" in variant for variant in _variants(data["writer"])):
+                raise ValueError(f"{lang}: the key 'names' in a variant of a form needs format_version {V20_VERSION}")
             if data["format_version"] < V16_VERSION and (keys := _v16_keys(data["writer"]["decimal"])):
                 raise ValueError(f"{lang}: the decimal key {', '.join(map(repr, keys))} needs format_version {V16_VERSION}")
             if data["format_version"] < V18_VERSION and (keys := _v18_keys(data["writer"])):
@@ -889,6 +893,19 @@ def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> 
     """Refuse a key of ``version`` in a file of an older version."""
     if data["format_version"] < version and (keys := sorted(set(found) & set(new_keys))):
         raise ValueError(f"{lang}: the key {', '.join(map(repr, keys))} in {where} needs format_version {version}")
+
+
+def _variants(writer: dict) -> list[dict]:
+    """Every variant of every form of a writer block, in the sub-forms of a scale too."""
+    found = []
+    for form in writer["forms"].values():
+        for spec in (form, *form.get("scale", {}).values()):
+            found += spec["variants"]
+            for by_gender in spec.get("gender", {}).values():
+                found += by_gender
+            for by_case in spec.get("case", {}).values():
+                found += [v for part in (by_case.values() if isinstance(by_case, dict) else [by_case]) for v in part]
+    return found
 
 
 def _v18_keys(writer: dict) -> list[str]:
@@ -948,6 +965,10 @@ def _check_writer(lang: str, writer: dict) -> None:
         for variants in lists:
             for variant in variants:
                 _refuse(lang, f"a variant of form {name!r}", variant, VARIANT_KEYS)
+                names = variant.get("names")
+                if names is not None and not (isinstance(names, list) and names and all(
+                        isinstance(word, str) and word.isascii() and word.isalpha() and word.islower() for word in names)):
+                    raise ValueError(f"{lang}: form {name!r}: 'names' is a non-empty list of lower-case words")
                 if variant["ruleset"] not in writer["rulesets"]:
                     raise ValueError(f"{lang}: form {name!r} names the unknown rule set {variant['ruleset']!r}")
     _refuse(lang, "decimal", writer["decimal"], DECIMAL_KEYS)
