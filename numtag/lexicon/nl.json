@@ -55,7 +55,7 @@
   },
   "joiner_before_round_hundred": {
    "value": false,
-   "source": "The joiner after \"duizend\" is shown only before a group below a hundred (\"1001: duizend en een\"): Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\"). No source shows it before a round hundred."
+   "source": "The joiner after \"duizend\" is shown only before a group below a hundred (\"1001: duizend en een\"): Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\"). No source shows it before a round hundred. e-ANS 7.1.1.1.2: no -en- between combined multiples of miljard, miljoen, duizend, honderd (e.g. \"drie miljoen vierhonderdduizend\"). The same page says -en- before a unit group is optional (\"duizend vijf, duizend en vijf\"). Papers/Languages/Germanic/Dutch/number-words/ans-7.1.1.1.2-complexe-hoofdtelwoorden.txt: \"wordt er geen -en- ingevoegd tussen deze telwoorden\""
   },
   "bare_hundred_after_scale": {
    "value": true,
@@ -192,7 +192,7 @@
    "word": "één",
    "role": "unit",
    "value": "1",
-   "source": "\"één\" is the numeral 1, written with accents to tell it from the article (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.2.1 Rangtelwoorden, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt: \"Alleen één en beide zijn hierop een uitzondering: met één correspondeert het rangtelwoord eerste\""
   },
   {
    "word": "twee",
@@ -379,7 +379,7 @@
    "role": "scale_noun",
    "rank": 1,
    "plural": true,
-   "source": "plural of \"miljoen\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "ANW «miljoen», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-miljoen.txt: \"Meervoud miljoenen mil.joe.nen\""
   },
   {
    "word": "miljard",
@@ -392,7 +392,7 @@
    "role": "scale_noun",
    "value": 9,
    "plural": true,
-   "source": "plural of \"miljard\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "ANW «miljard», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-miljard.txt: \"Meervoud miljarden mil.jar.den\""
   },
   {
    "word": "biljoen",
@@ -405,7 +405,7 @@
    "role": "scale_noun",
    "rank": 2,
    "plural": true,
-   "source": "plural of \"biljoen\" (not checked against a dictionary page)"
+   "source": "ANW «biljoen», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-biljoen.txt: \"Meervoud biljoenen bil.joe.nen\""
   },
   {
    "word": "biljard",
@@ -417,7 +417,7 @@
    "word": "triljoen",
    "role": "scale_noun",
    "rank": 3,
-   "source": "Long scale: \"triljoen\" is 10^18, a million \"biljoen\" (not checked against a dictionary page)"
+   "source": "ANW «triljoen», betekenis 1; also Onze Taal «Biljoen, triljoen»: \"Een biljard heeft vijftien nullen en een triljoen achttien.\". Papers/Languages/Germanic/Dutch/number-words/anw-triljoen.txt: \"een miljard keer een miljard; waarvan de rekenkundige waarde wordt uitgedrukt door het cijfer 1 gevolgd door achttien nullen; tien tot de macht achttien\""
   },
   {
    "word": "triljard",
@@ -442,31 +442,31 @@
    "word": "half",
    "role": "half",
    "ambiguous": true,
-   "source": "\"half\": one of two equal parts (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "WNT «half» I.1. Papers/Languages/Germanic/Dutch/number-words/wnt-half-I.txt: \"De grootte hebbende van een der stukken van het middendoor gedeelde geheel\""
   },
   {
    "word": "halve",
    "role": "half",
    "ambiguous": true,
-   "source": "\"half\": one of two equal parts (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "WNT «half» I.1.1. Papers/Languages/Germanic/Dutch/number-words/wnt-half-I.txt: \"Een halve appel.\""
   },
   {
    "word": "half",
    "role": "denominator",
    "value": "2",
-   "source": "\"een half\", \"een halve liter\" is 1/2 (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\""
   },
   {
    "word": "halve",
    "role": "denominator",
    "value": "2",
-   "source": "\"een half\", \"een halve liter\" is 1/2 (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\""
   },
   {
    "word": "anderhalf",
    "role": "fraction",
    "value": "3/2",
-   "source": "\"anderhalf\": one and a half (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"1 1/2 wordt gelezen als anderhalf.\""
   },
   {
    "word": "anderhalve",
@@ -478,53 +478,53 @@
    "word": "kwart",
    "role": "denominator",
    "value": "4",
-   "source": "\"kwart\": a fourth part (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"voor één vierde (1/4) een kwart (en twee kwart (2/4), drie kwart (3/4))\""
   },
   {
    "word": "kwart",
    "role": "denominator",
    "value": "4",
    "plural": true,
-   "source": "\"drie kwart\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"voor één vierde (1/4) een kwart (en twee kwart (2/4), drie kwart (3/4))\""
   },
   {
    "word": "derde",
    "role": "denominator",
    "value": "3",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
   },
   {
    "word": "derde",
    "role": "denominator",
    "value": "3",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
   },
   {
    "word": "vierde",
    "role": "denominator",
    "value": "4",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
   },
   {
    "word": "vierde",
    "role": "denominator",
    "value": "4",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
   },
   {
    "word": "vijfde",
    "role": "denominator",
    "value": "5",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
   },
   {
    "word": "vijfde",
    "role": "denominator",
    "value": "5",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
   },
   {
    "word": "zesde",
@@ -556,14 +556,14 @@
    "word": "achtste",
    "role": "denominator",
    "value": "8",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
   },
   {
    "word": "achtste",
    "role": "denominator",
    "value": "8",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
   },
   {
    "word": "negende",
@@ -582,14 +582,14 @@
    "word": "tiende",
    "role": "denominator",
    "value": "10",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
   },
   {
    "word": "tiende",
    "role": "denominator",
    "value": "10",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
   },
   {
    "word": "twintigste",
@@ -849,17 +849,17 @@
   {
    "word": "e",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "ste",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "de",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "een paar",
@@ -1135,7 +1135,7 @@
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← komma →→\"."},
-    "scientific": {"times": "maal tien tot de macht", "source": "Not checked against a grammar."},
-    "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "variant_words": {"/4": ["{num} kwart"]}, "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". SILVER: 1/2 reads \"een half\" and n/2 \"halve\"; no saved rule."}
+    "scientific": {"times": "maal tien tot de macht", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
+    "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "variant_words": {"/4": ["{num} kwart"]}, "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". e-ANS 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\". SILVER: n/2 reads \"halve\"; no saved rule."}
   }
 }

@@ -91,7 +91,7 @@
   },
   "period_ordinals": {
    "value": true,
-   "source": "An ordinal in digits takes a period (\"den 3. maj\") (Dansk Sprognævn; rule quoted from memory, not checked against the page). A period also ends a sentence, so only a lower-case word after it (Danish writes month names and nouns in lower case: CLDR month names for da (Babel 2.18.0): \"januar\", \"februar\", \"marts\", \"april\", \"maj\", \"juni\", \"juli\", \"august\", \"september\", \"oktober\", \"november\", \"december\") or \"den\" before the digits makes it an ordinal mark: \"i 1905. Dette\" is the cardinal 1905."
+   "source": "sproget.dk svarbase «Datoer» (SV00000046); DDO «tyvende eller 20. talord (ordenstal)». Papers/Languages/Germanic/Danish/number-words/sproget_dk_dsn_svarbase_SV00000046_datoer.txt: \"Man kan også vælge at skrive med en blanding af tal og bogstaver: 2. oktober 2003\""
   },
   "period_ordinal_lowercase": {
    "value": true,
@@ -109,7 +109,7 @@
    "value": [
     "den"
    ],
-   "source": "\"den 3. maj\": the article before a date ordinal (Dansk Sprognævn; not checked against the page)"
+   "source": "sproget.dk svarbase «Datoer» (SV00000046): «den» before the date is allowed, optional. Papers/Languages/Germanic/Danish/number-words/sproget_dk_dsn_svarbase_SV00000046_datoer.txt: \"Man kan skrive ordet den (eller forkortelsen d.) foran en traditionel datoangivelse, men det er ikke nødvendigt at gøre det.\""
   },
   "joiner": {
    "value": [
@@ -200,13 +200,13 @@
    "word": "én",
    "role": "unit",
    "value": "1",
-   "source": "\"én\" with an accent marks the numeral (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger», para 1. Papers/Languages/Germanic/Danish/number-words/sproget-dk-den-101-dalmatiner.txt: \"De dertil svarende mængdetal er talord, der angiver antallet af enheder i en mængde, f.eks. én/ét, to, syv, sytten og syvogtyve.\""
   },
   {
    "word": "ét",
    "role": "unit",
    "value": "1",
-   "source": "\"ét\" with an accent marks the numeral (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger», para 1. Papers/Languages/Germanic/Danish/number-words/sproget-dk-den-101-dalmatiner.txt: \"De dertil svarende mængdetal er talord, der angiver antallet af enheder i en mængde, f.eks. én/ét, to, syv, sytten og syvogtyve.\""
   },
   {
    "word": "to",
@@ -505,25 +505,25 @@
    "word": "dusin",
    "role": "collective",
    "value": "12",
-   "source": "\"dusin\": twelve pieces (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword dusin_sb_itk_01. Papers/Languages/Germanic/Danish/number-words/dsn_ro_dusin.txt: \"du | sin [sb] 12 stykker\""
   },
   {
    "word": "halv",
    "role": "half",
    "ambiguous": true,
-   "source": "\"halv\": one of two equal parts (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword halv_adj_01. Papers/Languages/Germanic/Danish/number-words/dsn_ro_halv.txt: \"halv [adj] [neuter] halvt [adjbest] halve [plur] halve\""
   },
   {
    "word": "halvt",
    "role": "half",
    "ambiguous": true,
-   "source": "\"halv\": one of two equal parts (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword halv_adj_01. Papers/Languages/Germanic/Danish/number-words/dsn_ro_halv.txt: \"halv [adj] [neuter] halvt [adjbest] halve [plur] halve\""
   },
   {
    "word": "halve",
    "role": "half",
    "ambiguous": true,
-   "source": "\"halv\": one of two equal parts (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword halv_adj_01. Papers/Languages/Germanic/Danish/number-words/dsn_ro_halv.txt: \"halv [adj] [neuter] halvt [adjbest] halve [plur] halve\""
   },
   {
    "word": "halv",
@@ -542,19 +542,19 @@
    "word": "halvanden",
    "role": "fraction",
    "value": "3/2",
-   "source": "\"halvanden\": one and a half (Den Danske Ordbog; the site refuses automated reading, so not checked against the page); Dansk Sprognævn, \"Ét eller flere ord\": \"Talord under 100 – skrives i ét ord: halvtreds, treoghalvtreds, treoghalvtredsindstyvende, nitisyv, halvanden, femogtyve.\"; \"Talord over 100 – skrives i flere ord: to hundred(e), fire hundred(e) (og) niogtyve.\""
+   "source": "sproget.dk «Den 101. dalmatiner…», para on tyvetalssystem; RO halvanden_adj_01 lists the headword. Papers/Languages/Germanic/Danish/number-words/sproget-dk-den-101-dalmatiner.txt: \"(ligesom halvanden er 1½)\""
   },
   {
    "word": "halvandet",
    "role": "fraction",
    "value": "3/2",
-   "source": "neuter of \"halvanden\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword halvanden_adj_01. Papers/Languages/Germanic/Danish/number-words/dsn_ro_halvanden.txt: \"halv | an | den [adj] [neuter] halvandet\""
   },
   {
    "word": "kvart",
    "role": "denominator",
    "value": "4",
-   "source": "\"kvart\": a fourth; \"tre kvart\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword kvart_sb_fk_01; kvart_adj_01 \"som udgør en fjerdedel\". Papers/Languages/Germanic/Danish/number-words/dsn_ro_kvart.txt: \"kvart [sb] en fjerdedel\""
   },
   {
    "word": "kvart",
@@ -573,7 +573,7 @@
    "word": "halvdelen",
    "role": "half",
    "ambiguous": true,
-   "source": "definite form of \"halvdel\", the half of something (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword halvdel_sb_fk_01, [sgbest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_halvdel.txt: \"halv | del [sb] [fk] [sgbest] halvdelen\""
   },
   {
    "word": "tredjedel",
@@ -586,7 +586,7 @@
    "role": "denominator",
    "value": "3",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword tredjedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_tredjedel.txt: \"[plubest] tredjedele\""
   },
   {
    "word": "fjerdedel",
@@ -599,111 +599,111 @@
    "role": "denominator",
    "value": "4",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword fjerdedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_fjerdedel.txt: \"[plubest] fjerdedele\""
   },
   {
    "word": "femtedel",
    "role": "denominator",
    "value": "5",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword femtedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_femtedel.txt: \"fem | te | del [sb] [fk]\""
   },
   {
    "word": "femtedele",
    "role": "denominator",
    "value": "5",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword femtedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_femtedel.txt: \"[plubest] femtedele\""
   },
   {
    "word": "sjettedel",
    "role": "denominator",
    "value": "6",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword sjettedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_sjettedel.txt: \"sjet | te | del [sb] [fk]\""
   },
   {
    "word": "sjettedele",
    "role": "denominator",
    "value": "6",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword sjettedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_sjettedel.txt: \"[plubest] sjettedele\""
   },
   {
    "word": "syvendedel",
    "role": "denominator",
    "value": "7",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword syvendedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_syvendedel.txt: \"sy | ven | de | del [sb] [fk]\""
   },
   {
    "word": "syvendedele",
    "role": "denominator",
    "value": "7",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword syvendedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_syvendedel.txt: \"[plubest] syvendedele\""
   },
   {
    "word": "ottendedel",
    "role": "denominator",
    "value": "8",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword ottendedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_ottendedel.txt: \"ot | ten | de | del [sb] [fk]\""
   },
   {
    "word": "ottendedele",
    "role": "denominator",
    "value": "8",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword ottendedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_ottendedel.txt: \"[plubest] ottendedele\""
   },
   {
    "word": "niendedel",
    "role": "denominator",
    "value": "9",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword niendedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_niendedel.txt: \"ni | en | de | del [sb] [fk]\""
   },
   {
    "word": "niendedele",
    "role": "denominator",
    "value": "9",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword niendedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_niendedel.txt: \"[plubest] niendedele\""
   },
   {
    "word": "tiendedel",
    "role": "denominator",
    "value": "10",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword tiendedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_tiendedel.txt: \"ti | en | de | del [sb] [fk]\""
   },
   {
    "word": "tiendedele",
    "role": "denominator",
    "value": "10",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword tiendedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_tiendedel.txt: \"[plubest] tiendedele\""
   },
   {
    "word": "hundrededel",
    "role": "denominator",
    "value": "100",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword hundrededel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_hundrededel.txt: \"hund | re | de | del [sb] [fk]\""
   },
   {
    "word": "hundrededele",
    "role": "denominator",
    "value": "100",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword hundrededel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_hundrededel.txt: \"[plubest] hundrededele\""
   },
   {
    "word": "tusindedel",
    "role": "denominator",
    "value": "1000",
-   "source": "A fraction is the ordinal and \"-del\" (\"part\") (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword tusindedel_sb_fk_01 (form; no sense text). Papers/Languages/Germanic/Danish/number-words/dsn_ro_tusindedel.txt: \"tu | sin | de | del [sb] [fk]\""
   },
   {
    "word": "tusindedele",
    "role": "denominator",
    "value": "1000",
    "plural": true,
-   "source": "plural \"-dele\": \"to tredjedele\" (Den Danske Ordbog; the site refuses automated reading, so not checked against the page)"
+   "source": "Retskrivningsordbogen, headword tusindedel_sb_fk_01, [plubest]. Papers/Languages/Germanic/Danish/number-words/dsn_ro_tusindedel.txt: \"[plubest] tusindedele\""
   },
   {
    "word": "første",
@@ -922,7 +922,7 @@
    "role": "ordinal",
    "value": "2",
    "ambiguous": true,
-   "source": "CLDR RBNF da (unicode-rbnf 2.4.1 data, da.xml), %spellout-ordinal-common: 2 → \"anden\"; The word also means \"other\", so it is ambiguous outside a number (not checked against a dictionary page)."
+   "source": "Retskrivningsordbogen, headword anden_talord_01, [neuter] andet. Papers/Languages/Germanic/Danish/number-words/dsn_ro_anden.txt: \"an | den [talord] [neuter] andet\""
   },
   {
    "word": "hundredede",
@@ -1785,7 +1785,7 @@
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-c", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-c", "reason": "standard"}, {"ruleset": "ordinal-long", "reason": "variant_spelling"}], "gender": {"neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-common x.x: \"←← komma →→\"."},
-    "scientific": {"times": "gange ti i", "source": "Not checked against a grammar."},
+    "scientific": {"times": "gange ti i", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
     "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "dele"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-c", "source": "Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «tredjedel»: \"fx to tredjedele = 2/3\"; «fjerdedel»: \"fx tre fjerdedele = 3/4\". sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\". SILVER: \"en halv\" and \"tre halve\" (Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «halv»: \"fx en halv\"); a denominator past 100 with a rest is one word with \"og\" (\"hundredeogførstedel\")."}
   }
 }
