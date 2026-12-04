@@ -562,7 +562,10 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
     if fraction and decimals == "fraction":
         fraction = fraction[:places]
         top, bottom = fraction.lstrip("0"), "1" + "0" * len(fraction)
-        spec = writer.decimal["by_case"][case or "nominative"]
+        by_case = writer.decimal["by_case"]
+        if (case or "nominative") not in by_case:
+            raise ValueError(f"{writer.name}: no case {case!r} for decimals; it has {sorted(by_case)}")
+        spec = by_case[case or "nominative"]
         parts = [writer.render(spec["numerator"], top), writer.render(spec[_category(writer, spec, top)], bottom)]
         if whole == "0" and spec["whole"].get("zero") == "":
             return " ".join(([writer.minus(spec["numerator"])] if negative else []) + parts)

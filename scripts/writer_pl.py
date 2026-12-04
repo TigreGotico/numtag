@@ -31,6 +31,17 @@ FRACTION = (JG + ": \"z dwoma trzecimi bochenka, w jednej czwartej miast\", \"tr
             "(\"trzy czwarte\"). SILVER: after 5 or more, and after a count that ends in 1 above 1, the part is a genitive "
             "plural (\"pięć ósmych\"), by the agreement rule of 5 and more; no saved example")
 
+PWN = "Papers/Languages/Slavic/Polish/pwn_poradnia_ordinals_dates/"
+ORDINAL_CASE = (
+    "Poradnia PWN (" + PWN + "pwn_poradnia_17507.txt): \"z dwudziestego szóstego na dwudziestego siódmego\", \"z pierwszego "
+    "na drugiego\"; pwn_poradnia_22882.txt: \"trzydziestego czerwca dwa tysiące dwudziestego trzeciego roku\"; "
+    "pwn_poradnia_19038.txt: \"o ósmej\"; pwn_poradnia_5932.txt: \"wpół do dziewiątej\"; " + JG + ": \"pierwszego dnia\", "
+    "\"do dziewiątej\". SILVER: every other form. No saved file prints an ordinal paradigm; the forms follow the "
+    "adjective declension from the nominative ending, \"-y\" and \"-i\" (m and n gen \"-ego\", \"-iego\"; f gen and "
+    "loc \"-ej\", \"-iej\"), by the printed \"pierwszego\", \"drugiego\", \"trzeciego\", \"ósmej\", \"dziewiątej\". "
+    "In a year only the last two words decline (\"dwa tysiące dwudziestego trzeciego\")")
+ORDINAL_CASES = (("m", "genitive"), ("f", "genitive"), ("f", "prepositional"))
+
 UNITS = ("zero jeden dwa trzy cztery pięć sześć siedem osiem dziewięć dziesięć jedenaście dwanaście trzynaście czternaście "
          "piętnaście szesnaście siedemnaście osiemnaście dziewiętnaście").split()
 TENS = {20: "dwadzieścia", 30: "trzydzieści", 40: "czterdzieści", 50: "pięćdziesiąt", 60: "sześćdziesiąt",
@@ -86,12 +97,15 @@ def scale_count(singular, few, other):
     return f"sc-{singular}", rules
 
 
-def form(word, g):
-    """The ordinal ending of the gender: m "-y"/"-i", f "-a", n and the plural "-e", gen. plural "-ych"/"-ich"."""
-    if g == "m":
-        return word
+def form(word, g, case="nominative"):
+    """The ordinal ending of the gender: m "-y"/"-i", f "-a", n and the plural "-e", gen. plural "-ych"/"-ich".
+    In the genitive, m "-ego" and f "-ej"; in the locative, f "-ej"."""
     soft = word.endswith("i")
     stem = word[:-1]
+    if case != "nominative":
+        return stem + ("i" if soft else "") + ("ego" if g == "m" else "ej")
+    if g == "m":
+        return word
     if g == "f":
         return stem + ("ia" if word.endswith("ci") else "a")
     if g == "n":
@@ -99,15 +113,15 @@ def form(word, g):
     return stem + ("ich" if soft else "ych")
 
 
-def ordinal(g):
-    name = f"ordinal-{g}"
-    rules = [R("-x", "minus →→")] + [R(i, form(w, g), ORDINAL if i == 1 else None) for i, w in enumerate(FIRST)]
-    rules += [R(t, f"{form(w, g)}[ →→]") for t, w in TENTHS.items()]
-    rules += [dict(R(h, f"{w} →→"), round=form(HUNDREDTHS[h], g) + ";") for h, w in HUNDREDS.items()]
+def ordinal(g, case="nominative"):
+    name = f"ordinal-{g}" + ("" if case == "nominative" else f"-{case}")
+    rules = [R("-x", "minus →→")] + [R(i, form(w, g, case), ORDINAL if i == 1 else None) for i, w in enumerate(FIRST)]
+    rules += [R(t, f"{form(w, g, case)}[ →→]") for t, w in TENTHS.items()]
+    rules += [dict(R(h, f"{w} →→"), round=form(HUNDREDTHS[h], g, case) + ";") for h, w in HUNDREDS.items()]
     for exponent, singular, _, _, ordinal_word in SCALES:
-        rules += [dict(R(10 ** exponent, f"{singular} →→"), round=form(ordinal_word, g) + ";"),
+        rules += [dict(R(10 ** exponent, f"{singular} →→"), round=form(ordinal_word, g, case) + ";"),
                   dict(R(2 * 10 ** exponent, f"←%sc-{singular}← →→", SILVER_ROUND if exponent == 3 else None),
-                       round=f"←%prefix←{form(ordinal_word, g)};")]
+                       round=f"←%prefix←{form(ordinal_word, g, case)};")]
     return [(name, rules)]
 
 
@@ -124,7 +138,8 @@ def prefix():
 
 sets = ([tail(g) for g in GENDER] + [cardinal(g) for g in GENDER]
         + [scale_count(singular, few, other) for _, singular, few, other, _ in SCALES]
-        + [s for g in ("m", "f", "n", "g") for s in ordinal(g)] + [prefix()])
+        + [s for g in ("m", "f", "n", "g") for s in ordinal(g)]
+        + [s for g, case in ORDINAL_CASES for s in ordinal(g, case)] + [prefix()])
 SOURCES = {
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine, with the scale words of this lexicon. " + JOIN + ". " + SCALE,
     "cardinal-f": CLDR + ", %spellout-cardinal-feminine: \"1: jedna;\", \"2: dwie;\". " + JEDEN,
@@ -134,11 +149,28 @@ SOURCES = {
     "ordinal-n": ORDINAL + ": the neuter and the nominative plural \"-e\". " + FRACTION,
     "ordinal-g": FRACTION,
 }
+SOURCES.update({name: ORDINAL_CASE for g, case in ORDINAL_CASES for name, _ in ordinal(g, case)})
 SOURCES.update({f"tail-{g}": JEDEN for g in GENDER})
 SOURCES.update({f"sc-{s}": SCALE for _, s, *_ in SCALES})
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
 maximum = "9" * 21
+
+
+def standard(name):
+    return [{"ruleset": name, "reason": "standard"}]
+
+
+ordinal_by_case = {
+    "nominative": {"masculine": standard("ordinal-m"), "feminine": standard("ordinal-f"),
+                   "neuter": standard("ordinal-n"), "variants": standard("ordinal-m")},
+    "genitive": {"masculine": standard("ordinal-m-genitive"), "feminine": standard("ordinal-f-genitive"),
+                 "variants": standard("ordinal-m-genitive")},
+    "prepositional": {"feminine": standard("ordinal-f-prepositional")},
+    "locative": {"feminine": standard("ordinal-f-prepositional")},
+}
+cardinal_by_case = {"nominative": {"masculine": standard("cardinal-m"), "feminine": standard("cardinal-f"),
+                                   "neuter": standard("cardinal-n"), "variants": standard("cardinal-m")}}
 block = {
     "source": CLDR + ". Polish counts in the long scale of this lexicon: \"miliard\" for 10^9, \"bilion\" for 10^12.",
     "rulesets": rulesets,
@@ -147,12 +179,12 @@ block = {
                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}],
                                 "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]},
-                     "maximum": maximum},
+                     "case": cardinal_by_case, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}],
                                "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]},
-                    "minimum": "0", "maximum": maximum},
+                    "case": ordinal_by_case, "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "przecinek", "places": 3,
                 "source": CLDR + ", %spellout-cardinal-masculine x.x: \"←%spellout-cardinal-masculine← przecinek "
