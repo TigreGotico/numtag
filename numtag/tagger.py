@@ -8,7 +8,7 @@ from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
 from numtag.lexicon import CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, load
 from numtag.lexicon import revision as lexicon_revision
-from numtag.mention import DigitRun, Form, Kind, NumberMention, Part, Reason, Role
+from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
 from numtag.tokenize import SIGNS, PeriodCues, Token, fold, tokenize
 
@@ -108,6 +108,43 @@ def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:
             runs.append(DigitRun((start, end), text[start:end], "".join(m.value for m in run), tuple(run)))
         run = [mention] if digit else []
     return runs
+
+
+def _rational(value: str) -> Rational:
+    """The exact value of a canonical digit string that is not negative."""
+    if "/" in value:
+        return Rational(*value.split("/"))
+    return Rational.from_decimal(*value.split(".")) if "." in value else Rational(value)
+
+
+def _below_one(value: str) -> bool:
+    fraction = _rational(value)
+    return digits.compare(fraction.numerator, fraction.denominator) < 0
+
+
+def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
+    """Every whole number, unit word, joiner and fraction below one in ``text``.
+
+    "due centimetri e mezzo" is one measure of 2.5. Exactly two words stand
+    between the two mentions of ``tag_numbers``: the unit and a joiner of the
+    language. The whole number is a cardinal that is not negative.
+    """
+    joiners = load(lexicon_name(lang)).joiners
+    mentions = tag_numbers(text, lang)
+    measures = []
+    for whole, part in zip(mentions, mentions[1:]):
+        between = text[whole.char_span[1]:part.char_span[0]]
+        words = between.split(" ")
+        if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
+                or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
+                or words[2].casefold() not in joiners or not _below_one(part.value)):
+            continue
+        start = whole.char_span[1] + 1
+        span = (whole.char_span[0], part.char_span[1])
+        value = (_rational(whole.value) + _rational(part.value)).canonical()
+        measures.append(MixedMeasure(span, text[span[0]:span[1]], value, words[1], (start, start + len(words[1])),
+                                     (whole, part)))
+    return measures
 
 
 def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMention],
