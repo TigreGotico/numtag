@@ -28,6 +28,13 @@ ROWS = [
     ("tre virgola cinque centimetri e mezzo", "it", []),     # the first number is no whole number
     ("meno due gradi e mezzo", "it", []),                    # a negative whole is not joined
     ("il secondo piano e mezzo", "it", []),                  # an ordinal is no count
+    ("due metri e otto quinti", "it", []),                   # 8/5 is not below one
+    ("due metri o mezzo", "it", []),                         # «o» is no joiner
+    ("due metri e poi mezzo", "it", []),                     # a word after the joiner
+    ("due metri e zero virgola cinque", "it", []),           # a decimal is no fraction word
+    ("due gradi e meno mezzo", "it", []),                    # a negative fraction
+    ("two degrees and minus one twelfth", "en", []),
+    ("dos grados y menos un doceavo", "es", []),
 ]
 
 

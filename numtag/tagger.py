@@ -117,6 +117,11 @@ def _rational(value: str) -> Rational:
     return Rational.from_decimal(*value.split(".")) if "." in value else Rational(value)
 
 
+def _below_one(value: str) -> bool:
+    fraction = _rational(value)
+    return digits.compare(fraction.numerator, fraction.denominator) < 0
+
+
 def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
     """Every whole number, unit word, joiner and fraction below one in ``text``.
 
@@ -132,7 +137,7 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
         words = between.split(" ")
         if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
                 or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
-                or words[2].casefold() not in joiners or _rational(part.value).is_whole()):
+                or words[2].casefold() not in joiners or not _below_one(part.value)):
             continue
         start = whole.char_span[1] + 1
         span = (whole.char_span[0], part.char_span[1])
