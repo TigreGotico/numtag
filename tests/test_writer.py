@@ -153,7 +153,7 @@ def _mwl_bint(lang: str, text: str) -> bool:
 def _issue_640(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/640: the ast reader misses a fused -avu word ("trentaiunavu"),
     so the parts that the writer fuses do not read alone: a unit with "avu" and a count with no accent."""
-    return lang == "ast" and bool(re.fullmatch(r"(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)avu"
+    return lang == "ast" and bool(re.fullmatch(r"(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)avu"
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
 
@@ -2023,6 +2023,23 @@ class TestAsturian(unittest.TestCase):
                           "un ventiavu", "un ventiunavu", "un ventidosavu"])
         self.assertEqual([self.say(f"1/{n}") for n in ("30", "40", "100", "1000", "1000000")],
                          ["un trentavu", "un cuarentavu", "un centavu", "un milavu", "un millonavu"])
+
+    def test_the_feminine_has_no_second_word_from_10_to_15(self):
+        # "decena", "docena", "quincena" also name a group, so the reader does not read them as ordinals
+        self.assertEqual([self.ordinals(str(n), gender="feminine") for n in (9, 10, 12, 15, 20)],
+                         [["novena", "nona"], ["décima"], ["decimosegunda"], ["decimoquinta"], ["ventésima", "ventena"]])
+        for text in ("una docena de güevos", "cada quincena", "dos docenes"):
+            self.assertEqual([m.kind for m in tag_numbers(text, "ast") if m.kind is Kind.ORDINAL], [], text)
+
+    def test_a_denominator_names_its_own_value(self):
+        # SILVER words; each must name the denominator, not a number next to it
+        self.assertEqual([self.say(f"1/{n}") for n in ("110", "210", "1010", "1100", "2100", "1000010", "2000100")],
+                         ["un cientudiezavu", "un doscientosdiezavu", "un mildiezavu", "un milcentavu", "un dosmilcentavu",
+                          "un millondiezavu", "un dosmilloncentavu"])
+
+    def test_no_denominator_to_5000_raises_or_repeats(self):
+        words = [self.say(f"1/{n}") for n in range(2, 5001)]
+        self.assertEqual(len(set(words)), len(words))
 
     def test_the_plural_of_a_fraction(self):
         # Gramática p. 136: "dos quintos del premiu", "dos tercios", "tres doceavos"

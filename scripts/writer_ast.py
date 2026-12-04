@@ -47,7 +47,10 @@ ORDINALS = (GRAMMAR + ": p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \
             "\"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops "
             "at 199")
 SILVER_ORDINAL = ("SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu "
-                  "primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender")
+                  "primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints "
+                  "\"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the "
+                  "other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also "
+                  "name a group of that count, so the writer gives only the first word there")
 FRACTIONS = (GRAMMAR + ": p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", "
              "\"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", "
              "\"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava "
@@ -57,7 +60,8 @@ FRACTIONS = (GRAMMAR + ": p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o t
              "\"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del "
              "numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\"")
 SILVER_AVU = ("SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the "
-              "printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\"")
+              "printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\". The table "
+              "prints \"cartorceavu\" next to \"catorceava parte\"; the writer gives \"catorceavu\"")
 
 UNITS = ("cero un dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete "
          "dieciocho diecinueve venti ventiún ventidós ventitrés venticuatro venticinco ventiséis ventisiete ventiocho "
@@ -111,11 +115,12 @@ ORD_ALT = {9: "nonu", 10: "decenu", 11: "oncenu", 12: "docenu", 13: "trecenu", 1
 
 def ordinal(name, ending, alt=None):
     """The ordinals to 199 with the gender `ending`; with `alt`, the second word of 9 to 15, 20, 30 and 100,
-    and the rest of a compound reads the rule set `alt` ("ventenu primeru")."""
+    and the rest of a compound reads the rule set `alt` ("ventenu primeru"). The feminine has no second word
+    for 10 to 15: "decena", "docena" and "quincena" name a group."""
     words = {i + 1: w for i, w in enumerate(ORD_UNITS)} | {20 + 10 * i: w for i, w in enumerate(ORD_TENS)}
     words[100] = "centésimu"
     if alt:
-        words |= ORD_ALT
+        words |= {n: w for n, w in ORD_ALT.items() if ending != "a" or not 10 <= n <= 15}
     rest = f"→%{alt}→" if alt else "→→"
     rules = [R(n, w[:-1] + ending + (f"[ {rest}]" if n >= 20 else "")) for n, w in sorted(words.items())]
     return name, rules
@@ -140,10 +145,10 @@ def avu():
     """The denominator past ten: the fused cardinal and "avu" ("ventidosavu", "trentavu"); 2 to 10 and 100 are named."""
     def end(word):
         return plain(word).removesuffix("a") + "avu"
-    rules = [R(i, end(w)) for i, w in enumerate(UNITS) if i not in (0, 10)]
+    rules = [R(i, end(w)) for i, w in enumerate(UNITS) if i]  # a rest of 1 to 10 stands after "cientu" or "mil"
     for i, w in enumerate(TENS):
         rules += [R(30 + 10 * i, end(w)), R(31 + 10 * i, f"{w}i→→")]
-    rules += [R(101, "cientu→→")]
+    rules += [R(100, "centavu"), R(101, "cientu→→")]
     for i, w in enumerate(HUNDREDS):
         rules += [R(200 + 100 * i, end(w)), R(201 + 100 * i, f"{w}→→")]
     rules += [R(1000, "milavu"), R(1001, "mil→→"), R(2000, "←%fused←mil→%avu-rest→"),

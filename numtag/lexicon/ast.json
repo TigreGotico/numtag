@@ -1771,14 +1771,6 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
   },
   {
-   "word": "decena",
-   "role": "ordinal",
-   "value": "10",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
-  },
-  {
    "word": "deceno",
    "role": "ordinal",
    "value": "10",
@@ -1793,28 +1785,11 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
-   "word": "decenes",
-   "role": "ordinal",
-   "value": "10",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
    "word": "oncenu",
    "role": "ordinal",
    "value": "11",
    "gender": "masculine",
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
-  },
-  {
-   "word": "oncena",
-   "role": "ordinal",
-   "value": "11",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
   },
   {
    "word": "onceno",
@@ -1831,28 +1806,11 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
-   "word": "oncenes",
-   "role": "ordinal",
-   "value": "11",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
    "word": "docenu",
    "role": "ordinal",
    "value": "12",
    "gender": "masculine",
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
-  },
-  {
-   "word": "docena",
-   "role": "ordinal",
-   "value": "12",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
   },
   {
    "word": "doceno",
@@ -1869,28 +1827,11 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
-   "word": "docenes",
-   "role": "ordinal",
-   "value": "12",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
    "word": "trecenu",
    "role": "ordinal",
    "value": "13",
    "gender": "masculine",
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
-  },
-  {
-   "word": "trecena",
-   "role": "ordinal",
-   "value": "13",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
   },
   {
    "word": "treceno",
@@ -1907,28 +1848,11 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
-   "word": "trecenes",
-   "role": "ordinal",
-   "value": "13",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
    "word": "catorcenu",
    "role": "ordinal",
    "value": "14",
    "gender": "masculine",
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
-  },
-  {
-   "word": "catorcena",
-   "role": "ordinal",
-   "value": "14",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
   },
   {
    "word": "catorceno",
@@ -1945,28 +1869,11 @@
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
-   "word": "catorcenes",
-   "role": "ordinal",
-   "value": "14",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
    "word": "quincenu",
    "role": "ordinal",
    "value": "15",
    "gender": "masculine",
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
-  },
-  {
-   "word": "quincena",
-   "role": "ordinal",
-   "value": "15",
-   "gender": "feminine",
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
   },
   {
    "word": "quinceno",
@@ -1981,15 +1888,6 @@
    "gender": "masculine",
    "plural": true,
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
-  },
-  {
-   "word": "quincenes",
-   "role": "ordinal",
-   "value": "15",
-   "gender": "feminine",
-   "plural": true,
-   "ambiguous": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
   },
   {
    "word": "venteno",
@@ -2379,7 +2277,8 @@
    "role": "denominator",
    "value": "100",
    "gender": "masculine",
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\"; \"centavu\" is also the name of a coin in text about money (not checked against a source), so it is ambiguous",
+   "ambiguous": true
   },
   {
    "word": "centavos",
@@ -2387,7 +2286,8 @@
    "value": "100",
    "gender": "masculine",
    "plural": true,
-   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it); \"centavu\" is also the name of a coin in text about money (not checked against a source), so it is ambiguous",
+   "ambiguous": true
   },
   {
    "word": "milavu",
@@ -2947,7 +2847,7 @@
         {"value": "1000000000000", "text": "un billón[ →%cardinal-m→];"},
         {"value": "2000000000000", "text": "←%cardinal-m← billones[ →%cardinal-m→];"}
       ]},
-      "ordinal-m": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-m": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primeru;"},
         {"value": "2", "text": "segundu;"},
         {"value": "3", "text": "terceru;"},
@@ -2977,7 +2877,7 @@
         {"value": "90", "text": "noventenu[ →→];"},
         {"value": "100", "text": "centésimu[ →→];"}
       ]},
-      "ordinal-f": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-f": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primera;"},
         {"value": "2", "text": "segunda;"},
         {"value": "3", "text": "tercera;"},
@@ -3007,7 +2907,7 @@
         {"value": "90", "text": "noventena[ →→];"},
         {"value": "100", "text": "centésima[ →→];"}
       ]},
-      "ordinal-n": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-n": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primero;"},
         {"value": "2", "text": "segundo;"},
         {"value": "3", "text": "tercero;"},
@@ -3037,7 +2937,7 @@
         {"value": "90", "text": "noventeno[ →→];"},
         {"value": "100", "text": "centésimo[ →→];"}
       ]},
-      "ordinal-m-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-m-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primeru;"},
         {"value": "2", "text": "segundu;"},
         {"value": "3", "text": "terceru;"},
@@ -3067,7 +2967,7 @@
         {"value": "90", "text": "noventenu[ →%ordinal-m→];"},
         {"value": "100", "text": "centenu[ →%ordinal-m→];"}
       ]},
-      "ordinal-f-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-f-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primera;"},
         {"value": "2", "text": "segunda;"},
         {"value": "3", "text": "tercera;"},
@@ -3077,12 +2977,12 @@
         {"value": "7", "text": "séptima;"},
         {"value": "8", "text": "octava;"},
         {"value": "9", "text": "nona;"},
-        {"value": "10", "text": "decena;"},
-        {"value": "11", "text": "oncena;"},
-        {"value": "12", "text": "docena;"},
-        {"value": "13", "text": "trecena;"},
-        {"value": "14", "text": "catorcena;"},
-        {"value": "15", "text": "quincena;"},
+        {"value": "10", "text": "décima;"},
+        {"value": "11", "text": "decimoprimera;"},
+        {"value": "12", "text": "decimosegunda;"},
+        {"value": "13", "text": "decimotercera;"},
+        {"value": "14", "text": "decimocuarta;"},
+        {"value": "15", "text": "decimoquinta;"},
         {"value": "16", "text": "decimosesta;"},
         {"value": "17", "text": "decimoséptima;"},
         {"value": "18", "text": "decimoctava;"},
@@ -3097,7 +2997,7 @@
         {"value": "90", "text": "noventena[ →%ordinal-f→];"},
         {"value": "100", "text": "centena[ →%ordinal-f→];"}
       ]},
-      "ordinal-n-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+      "ordinal-n-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
         {"value": "1", "text": "primero;"},
         {"value": "2", "text": "segundo;"},
         {"value": "3", "text": "tercero;"},
@@ -3178,7 +3078,7 @@
         {"value": "1000", "text": "mil[→→];"},
         {"value": "2000", "text": "←←mil[→→];"}
       ]},
-      "avu": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\"", "rules": [
+      "avu": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\". The table prints \"cartorceavu\" next to \"catorceava parte\"; the writer gives \"catorceavu\"", "rules": [
         {"value": "1", "text": "unavu;"},
         {"value": "2", "text": "dosavu;"},
         {"value": "3", "text": "tresavu;"},
@@ -3188,6 +3088,7 @@
         {"value": "7", "text": "sieteavu;"},
         {"value": "8", "text": "ochoavu;"},
         {"value": "9", "text": "nueveavu;"},
+        {"value": "10", "text": "diezavu;"},
         {"value": "11", "text": "onceavu;"},
         {"value": "12", "text": "doceavu;"},
         {"value": "13", "text": "treceavu;"},
@@ -3221,6 +3122,7 @@
         {"value": "81", "text": "ochentai→→;"},
         {"value": "90", "text": "noventavu;"},
         {"value": "91", "text": "noventai→→;"},
+        {"value": "100", "text": "centavu;"},
         {"value": "101", "text": "cientu→→;"},
         {"value": "200", "text": "doscientosavu;"},
         {"value": "201", "text": "doscientos→→;"},
@@ -3252,6 +3154,6 @@
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-alt", "reason": "variant_spelling"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}, {"ruleset": "ordinal-n-alt", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "199"}},
     "decimal": {"word": "con", "places": 3, "read": "digits", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" SILVER: each decimal digit is read on its own"},
-    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"u": "os"}, "named": {"2": "mediu", "3": "terciu", "4": "cuartu", "5": "quintu", "6": "sestu", "7": "séptimu", "8": "octavu", "9": "novenu", "10": "décimu", "100": "centavu"}, "words": {"1/2": "mediu"}, "denominator": "{cardinal}avos", "ruleset": "avu", "numerator": "cardinal-m", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\""}
+    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"u": "os"}, "named": {"2": "mediu", "3": "terciu", "4": "cuartu", "5": "quintu", "6": "sestu", "7": "séptimu", "8": "octavu", "9": "novenu", "10": "décimu", "100": "centavu"}, "words": {"1/2": "mediu"}, "denominator": "{cardinal}avos", "ruleset": "avu", "numerator": "cardinal-m", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\". The table prints \"cartorceavu\" next to \"catorceava parte\"; the writer gives \"catorceavu\""}
   }
 }
