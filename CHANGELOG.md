@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.13.0a5](https://github.com/TigreGotico/numtag/tree/1.13.0a5) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a4...1.13.0a5)
+
+**Merged pull requests:**
+
+- docs\(es,fr,it,pt\): quoted sources for the Spanish ordinal rules and four reader rows [\#656](https://github.com/TigreGotico/numtag/pull/656) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.13.0a4](https://github.com/TigreGotico/numtag/tree/1.13.0a4) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a3...1.13.0a4)
@@ -655,10 +663,6 @@
 ## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a2...0.53.0a1)
-
-**Merged pull requests:**
-
-- feat: read Chinese and Japanese Han numerals [\#474](https://github.com/TigreGotico/numtag/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
 
