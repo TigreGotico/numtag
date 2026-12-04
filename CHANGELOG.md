@@ -1,11 +1,12 @@
 # Changelog
 
-## [1.13.0a2](https://github.com/TigreGotico/numtag/tree/1.13.0a2) (2026-12-04)
+## [1.13.0a3](https://github.com/TigreGotico/numtag/tree/1.13.0a3) (2026-12-04)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a2)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a3)
 
 **Merged pull requests:**
 
+- docs\(nl,da\): quoted sources for the Dutch and Danish number words [\#650](https://github.com/TigreGotico/numtag/pull/650) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs\(de\): quoted sources for the German fraction words, siebente and zwischen [\#649](https://github.com/TigreGotico/numtag/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for issues 646 and 647 [\#648](https://github.com/TigreGotico/numtag/pull/648) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
@@ -675,7 +676,6 @@
 **Merged pull requests:**
 
 - perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: add a Nepali \(ne\) lexicon with a reader and a writer [\#470](https://github.com/TigreGotico/numtag/pull/470) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
 
