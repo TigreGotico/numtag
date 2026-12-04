@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.9.0a1](https://github.com/TigreGotico/numtag/tree/1.9.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a2...1.9.0a1)
+
+**Merged pull requests:**
+
+- feat: tag\_mixed\_measures joins a whole number, a unit and a fraction [\#638](https://github.com/TigreGotico/numtag/pull/638) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.8.0a2](https://github.com/TigreGotico/numtag/tree/1.8.0a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a1...1.8.0a2)
@@ -684,10 +692,6 @@
 ## [0.51.4a1](https://github.com/TigreGotico/numtag/tree/0.51.4a1) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.3a1...0.51.4a1)
-
-**Merged pull requests:**
-
-- fix\(hi\): read and write the Hindi fraction words [\#456](https://github.com/TigreGotico/numtag/pull/456) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.3a1](https://github.com/TigreGotico/numtag/tree/0.51.3a1) (2026-11-28)
 
