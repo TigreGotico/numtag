@@ -244,6 +244,41 @@ class TestLatinateOrdinals(unittest.TestCase):
         self.assertEqual([s.text for s in spell("600", "it")], ["seicento"])
 
 
+class TestCountBeforePluralOrdinalDenominator(unittest.TestCase):
+    # issue #625: a count before "centesimi" or "millesimi" is one fraction, as "tre decimi" is 3/10.
+    # Treccani, virgola: "21,51 vuol dire 21 unità più 51 centesimi di unità".
+    def test_a_count_before_centesimi_is_a_fraction(self):
+        self.assertEqual(it("cinquanta centesimi"), [("cinquanta centesimi", "0.5", F)])  # 50/100
+        self.assertEqual(it("Cinque centesimi di sconto"), [("Cinque centesimi", "0.05", F)])  # 5/100
+        self.assertEqual(it("venticinque centesimi di millimetro"), [("venticinque centesimi", "0.25", F)])  # 25/100
+        self.assertEqual(it("un centesimo di millimetro"), [("un centesimo", "0.01", F)])  # 1/100
+
+    def test_money_keeps_the_euro_count_apart(self):
+        self.assertEqual(it("due euro e venti centesimi"), [("due", "2", C), ("venti centesimi", "0.2", F)])  # 20/100
+
+    def test_a_count_before_millesimi_is_a_fraction(self):
+        self.assertEqual(it("Dieci millesimi di millimetro"), [("Dieci millesimi", "0.01", F)])  # 10/1000
+        self.assertEqual(it("120 millesimi"), [("120 millesimi", "0.12", F)])  # 120/1000
+        self.assertEqual(it("tre millesimi di secondo"), [("tre millesimi", "0.003", F), ("secondo", "2", O)])  # 3/1000
+        self.assertEqual(it("un millesimo"), [("un millesimo", "0.001", F)])  # 1/1000
+
+    def test_a_count_before_the_larger_denominators_is_a_fraction(self):
+        self.assertEqual(it("dieci decimillesimi"), [("dieci decimillesimi", "0.001", F)])  # 10/10000
+        self.assertEqual(it("dieci centomillesimi"), [("dieci centomillesimi", "0.0001", F)])  # 10/100000
+        self.assertEqual(it("dieci milionesimi"), [("dieci milionesimi", "0.00001", F)])  # 10/1000000
+
+    def test_the_ordinals_stay_ordinals(self):
+        self.assertEqual(it("duecentesimo"), [("duecentesimo", "200", O)])
+        self.assertEqual(it("tremillesimo"), [("tremillesimo", "3000", O)])
+        self.assertEqual(it("il millesimo cliente"), [("millesimo", "1000", O)])
+        self.assertEqual(it("la millesima volta"), [("millesima", "1000", O)])
+        self.assertEqual(it("il centesimo anniversario"), [("centesimo", "100", O)])
+        self.assertEqual(it("centesimi"), [("centesimi", "100", O)])
+        self.assertEqual(it("due secondi"), [("due", "2", C)])
+        self.assertEqual(it("tre ventesimi"), [("tre ventesimi", "0.15", F)])  # 3/20
+        self.assertEqual(it("tre decimi"), [("tre decimi", "0.3", F)])
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
 @pytest.mark.parametrize("text, expected", [
     ('novecentonovantanove sistiliardi', [('novecentonovantanove sistiliardi', '999000000000000000000000000000000000000000', C)]),
