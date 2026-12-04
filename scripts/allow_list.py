@@ -946,8 +946,9 @@ SRC.update({
  "ast_decimal": ALLA_GRAM + ", p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" ovos-number-parser writes \"punto\" (and the lexicon lead \"coma\"); each decimal digit is read on its own (SILVER).",
  "ast_short": "numtag/lexicon/ast.json, the setting scale: Asturian counts in the long scale only (en.wiktionary, Asturian \"billón\": \"trillion; 10^12\"), so a call for the short scale reads the long one.",
  "ast_range": "numtag/lexicon/ast.json, the ast writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trillón\"); past it spell raises ValueError.",
- "ast_no_ordinal": "numtag/lexicon/ast.json, the ast writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
- "ast_no_fraction": "numtag/lexicon/ast.json, the ast writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+ "ast_no_ordinal": ALLA_GRAM + ", pp. 130-131, prints no ordinal of a hundred from 200 to 900 (\"………\" after \"100 centésimu -a -o, centenu -a -o\"), and no ordinal of 0 or of a negative number, so the ordinal form covers 1 to 199 and spell raises ValueError outside it.",
+ "ast_ordinal": ALLA_GRAM + ", p. 130, 3.2: \"11 decimoprimeru -a -o, oncenu -a -o\" … \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\": the first printed word is the first spelling and the word after the comma is the second; 11 to 19 are one word; \"-a -o\" give the feminine and the neuter of each word. ovos-number-parser writes \"décimu primeru\", \"ventenu\" first, and the masculine for the neuter. SILVER: 101 to 199 and the feminine and neuter of a compound.",
+ "ast_fraction": ALLA_GRAM + ", p. 135, 5.2: \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\" … \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"ventiavu\", \"ventidosavu\", \"trentavu\", \"cuarentavu\", \"centavu\", \"milavu\", \"millonavu\"; p. 136 \"un terciu, un cuartu, un doceavu\", \"dos quintos\", \"tres doceavos\": a denominator past ten is one word in \"-avu\", plural \"-avos\". ovos-number-parser writes the cardinal (\"un venti\") or \"avos\" as a second word (\"dos trece avos\"). SILVER: the -avu words that the Gramática does not print.",
 })
 AST_TENS = {"trenta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"}
 AST_TENS |= {w[:-1] + "u" for w in AST_TENS}
@@ -971,6 +972,11 @@ def ast_tokens(onp, ours, gender):
         else: return None
         reasons.append(r)
     return reasons
+AST_ORDINAL_STEMS = {w[:-1] for w in (
+    "primeru segundu terceru cuartu quintu sestu séptimu octavu novenu décimu decimoprimeru decimosegundu decimoterceru "
+    "decimocuartu decimoquintu decimosestu decimoséptimu decimoctavu decimonovenu ventésimu trentésimu cuarentenu "
+    "cincuentenu sesentenu setentenu ochentenu noventenu centésimu").split()}
+AST_FRACTION = r"(medi|terci|cuart|quint|sest|séptim|octav|noven|décim|\w+av)(u|os)"
 def category_ast(row, got):
     kw = row.get("kw", {})
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -979,8 +985,11 @@ def category_ast(row, got):
         return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "ast_no_ordinal"
-        if row["fn"] == "fraction": return "ast_no_fraction"
         return "ast_range"
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        return "ast_ordinal" if all(w[:-1] in AST_ORDINAL_STEMS for w in mine.split()) else None
+    if row["fn"] == "fraction":
+        return "ast_fraction" if re.fullmatch(AST_FRACTION, mine.split()[-1]) else None
     head_onp, _, tail_onp = out.partition(" punto ")
     head_mine, _, tail_mine = mine.partition(" con ")
     reasons = ["ast_decimal"] if " punto " in out else []

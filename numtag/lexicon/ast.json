@@ -1726,6 +1726,998 @@
    "role": "ordinal_suffix",
    "gender": "feminine",
    "source": "The feminine ordinal indicator after digits (\"1.ª\")."
+  },
+  {
+   "word": "nonu",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "nona",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "nono",
+   "role": "ordinal",
+   "value": "9",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "nonos",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "nones",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "decenu",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "decena",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "deceno",
+   "role": "ordinal",
+   "value": "10",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "decenos",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "decenes",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "oncenu",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "oncena",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "onceno",
+   "role": "ordinal",
+   "value": "11",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "oncenos",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "oncenes",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "docenu",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "docena",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "doceno",
+   "role": "ordinal",
+   "value": "12",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "docenos",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "docenes",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "trecenu",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "trecena",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "treceno",
+   "role": "ordinal",
+   "value": "13",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "trecenos",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "trecenes",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "catorcenu",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "catorcena",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "catorceno",
+   "role": "ordinal",
+   "value": "14",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "catorcenos",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "catorcenes",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "quincenu",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "quincena",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous"
+  },
+  {
+   "word": "quinceno",
+   "role": "ordinal",
+   "value": "15",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "quincenos",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "quincenes",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "feminine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\"; p. 137, 6.1: \"Los numberales coleutivos son sustantivos qu'espresen conxuntu formáu por un determináu númberu d'unidaes de daqué\": the feminine is also the form of a collective noun, so it is ambiguous (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "venteno",
+   "role": "ordinal",
+   "value": "20",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "ventenos",
+   "role": "ordinal",
+   "value": "20",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "ventenes",
+   "role": "ordinal",
+   "value": "20",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "trenteno",
+   "role": "ordinal",
+   "value": "30",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "trentenos",
+   "role": "ordinal",
+   "value": "30",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "trentenes",
+   "role": "ordinal",
+   "value": "30",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "centeno",
+   "role": "ordinal",
+   "value": "100",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\""
+  },
+  {
+   "word": "centenos",
+   "role": "ordinal",
+   "value": "100",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "centenes",
+   "role": "ordinal",
+   "value": "100",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 130, 3.2: \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\" (plural: SILVER, the regular plural \"-os\", \"-es\" of an adjective in \"-u -a -o\"; the Gramática prints the singular)"
+  },
+  {
+   "word": "mediu",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "medios",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "quintu",
+   "role": "denominator",
+   "value": "5",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "quintos",
+   "role": "denominator",
+   "value": "5",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "sestu",
+   "role": "denominator",
+   "value": "6",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "sestos",
+   "role": "denominator",
+   "value": "6",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "séptimu",
+   "role": "denominator",
+   "value": "7",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "séptimos",
+   "role": "denominator",
+   "value": "7",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "octavu",
+   "role": "denominator",
+   "value": "8",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "octavos",
+   "role": "denominator",
+   "value": "8",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "novenu",
+   "role": "denominator",
+   "value": "9",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "novenos",
+   "role": "denominator",
+   "value": "9",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "décimu",
+   "role": "denominator",
+   "value": "10",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "décimos",
+   "role": "denominator",
+   "value": "10",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "onceavu",
+   "role": "denominator",
+   "value": "11",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "onceavos",
+   "role": "denominator",
+   "value": "11",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "doceavu",
+   "role": "denominator",
+   "value": "12",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "doceavos",
+   "role": "denominator",
+   "value": "12",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "treceavu",
+   "role": "denominator",
+   "value": "13",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "treceavos",
+   "role": "denominator",
+   "value": "13",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "catorceavu",
+   "role": "denominator",
+   "value": "14",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "catorceavos",
+   "role": "denominator",
+   "value": "14",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "quinceavu",
+   "role": "denominator",
+   "value": "15",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "quinceavos",
+   "role": "denominator",
+   "value": "15",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "dieciseisavu",
+   "role": "denominator",
+   "value": "16",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "dieciseisavos",
+   "role": "denominator",
+   "value": "16",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "diecisieteavu",
+   "role": "denominator",
+   "value": "17",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "diecisieteavos",
+   "role": "denominator",
+   "value": "17",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "dieciochoavu",
+   "role": "denominator",
+   "value": "18",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "dieciochoavos",
+   "role": "denominator",
+   "value": "18",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "diecinueveavu",
+   "role": "denominator",
+   "value": "19",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "diecinueveavos",
+   "role": "denominator",
+   "value": "19",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "ventiavu",
+   "role": "denominator",
+   "value": "20",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "ventiavos",
+   "role": "denominator",
+   "value": "20",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "ventiunavu",
+   "role": "denominator",
+   "value": "21",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "ventiunavos",
+   "role": "denominator",
+   "value": "21",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "ventidosavu",
+   "role": "denominator",
+   "value": "22",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "ventidosavos",
+   "role": "denominator",
+   "value": "22",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "trentavu",
+   "role": "denominator",
+   "value": "30",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "trentavos",
+   "role": "denominator",
+   "value": "30",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "cuarentavu",
+   "role": "denominator",
+   "value": "40",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "cuarentavos",
+   "role": "denominator",
+   "value": "40",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "centavu",
+   "role": "denominator",
+   "value": "100",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "centavos",
+   "role": "denominator",
+   "value": "100",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "milavu",
+   "role": "denominator",
+   "value": "1000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "milavos",
+   "role": "denominator",
+   "value": "1000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "millonavu",
+   "role": "denominator",
+   "value": "1000000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\""
+  },
+  {
+   "word": "millonavos",
+   "role": "denominator",
+   "value": "1000000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (plural \"-os\": p. 136 \"dos quintos\"; the other plurals follow it)"
+  },
+  {
+   "word": "ventitresavu",
+   "role": "denominator",
+   "value": "23",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventitresavos",
+   "role": "denominator",
+   "value": "23",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "venticuatroavu",
+   "role": "denominator",
+   "value": "24",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "venticuatroavos",
+   "role": "denominator",
+   "value": "24",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "venticincoavu",
+   "role": "denominator",
+   "value": "25",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "venticincoavos",
+   "role": "denominator",
+   "value": "25",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventiseisavu",
+   "role": "denominator",
+   "value": "26",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventiseisavos",
+   "role": "denominator",
+   "value": "26",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventisieteavu",
+   "role": "denominator",
+   "value": "27",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventisieteavos",
+   "role": "denominator",
+   "value": "27",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventiochoavu",
+   "role": "denominator",
+   "value": "28",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventiochoavos",
+   "role": "denominator",
+   "value": "28",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventinueveavu",
+   "role": "denominator",
+   "value": "29",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ventinueveavos",
+   "role": "denominator",
+   "value": "29",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "cincuentavu",
+   "role": "denominator",
+   "value": "50",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "cincuentavos",
+   "role": "denominator",
+   "value": "50",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "sesentavu",
+   "role": "denominator",
+   "value": "60",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "sesentavos",
+   "role": "denominator",
+   "value": "60",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "setentavu",
+   "role": "denominator",
+   "value": "70",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "setentavos",
+   "role": "denominator",
+   "value": "70",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ochentavu",
+   "role": "denominator",
+   "value": "80",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ochentavos",
+   "role": "denominator",
+   "value": "80",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "noventavu",
+   "role": "denominator",
+   "value": "90",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "noventavos",
+   "role": "denominator",
+   "value": "90",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "doscientosavu",
+   "role": "denominator",
+   "value": "200",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "doscientosavos",
+   "role": "denominator",
+   "value": "200",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "trescientosavu",
+   "role": "denominator",
+   "value": "300",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "trescientosavos",
+   "role": "denominator",
+   "value": "300",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "cuatrocientosavu",
+   "role": "denominator",
+   "value": "400",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "cuatrocientosavos",
+   "role": "denominator",
+   "value": "400",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "quinientosavu",
+   "role": "denominator",
+   "value": "500",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "quinientosavos",
+   "role": "denominator",
+   "value": "500",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "seiscientosavu",
+   "role": "denominator",
+   "value": "600",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "seiscientosavos",
+   "role": "denominator",
+   "value": "600",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "setecientosavu",
+   "role": "denominator",
+   "value": "700",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "setecientosavos",
+   "role": "denominator",
+   "value": "700",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ochocientosavu",
+   "role": "denominator",
+   "value": "800",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "ochocientosavos",
+   "role": "denominator",
+   "value": "800",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "novecientosavu",
+   "role": "denominator",
+   "value": "900",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "novecientosavos",
+   "role": "denominator",
+   "value": "900",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
   }
  ],
   "writer": {
@@ -1954,9 +2946,312 @@
         {"value": "2000000", "text": "←%cardinal-m← millones[ →%cardinal-m→];"},
         {"value": "1000000000000", "text": "un billón[ →%cardinal-m→];"},
         {"value": "2000000000000", "text": "←%cardinal-m← billones[ →%cardinal-m→];"}
+      ]},
+      "ordinal-m": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primeru;"},
+        {"value": "2", "text": "segundu;"},
+        {"value": "3", "text": "terceru;"},
+        {"value": "4", "text": "cuartu;"},
+        {"value": "5", "text": "quintu;"},
+        {"value": "6", "text": "sestu;"},
+        {"value": "7", "text": "séptimu;"},
+        {"value": "8", "text": "octavu;"},
+        {"value": "9", "text": "novenu;"},
+        {"value": "10", "text": "décimu;"},
+        {"value": "11", "text": "decimoprimeru;"},
+        {"value": "12", "text": "decimosegundu;"},
+        {"value": "13", "text": "decimoterceru;"},
+        {"value": "14", "text": "decimocuartu;"},
+        {"value": "15", "text": "decimoquintu;"},
+        {"value": "16", "text": "decimosestu;"},
+        {"value": "17", "text": "decimoséptimu;"},
+        {"value": "18", "text": "decimoctavu;"},
+        {"value": "19", "text": "decimonovenu;"},
+        {"value": "20", "text": "ventésimu[ →→];"},
+        {"value": "30", "text": "trentésimu[ →→];"},
+        {"value": "40", "text": "cuarentenu[ →→];"},
+        {"value": "50", "text": "cincuentenu[ →→];"},
+        {"value": "60", "text": "sesentenu[ →→];"},
+        {"value": "70", "text": "setentenu[ →→];"},
+        {"value": "80", "text": "ochentenu[ →→];"},
+        {"value": "90", "text": "noventenu[ →→];"},
+        {"value": "100", "text": "centésimu[ →→];"}
+      ]},
+      "ordinal-f": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primera;"},
+        {"value": "2", "text": "segunda;"},
+        {"value": "3", "text": "tercera;"},
+        {"value": "4", "text": "cuarta;"},
+        {"value": "5", "text": "quinta;"},
+        {"value": "6", "text": "sesta;"},
+        {"value": "7", "text": "séptima;"},
+        {"value": "8", "text": "octava;"},
+        {"value": "9", "text": "novena;"},
+        {"value": "10", "text": "décima;"},
+        {"value": "11", "text": "decimoprimera;"},
+        {"value": "12", "text": "decimosegunda;"},
+        {"value": "13", "text": "decimotercera;"},
+        {"value": "14", "text": "decimocuarta;"},
+        {"value": "15", "text": "decimoquinta;"},
+        {"value": "16", "text": "decimosesta;"},
+        {"value": "17", "text": "decimoséptima;"},
+        {"value": "18", "text": "decimoctava;"},
+        {"value": "19", "text": "decimonovena;"},
+        {"value": "20", "text": "ventésima[ →→];"},
+        {"value": "30", "text": "trentésima[ →→];"},
+        {"value": "40", "text": "cuarentena[ →→];"},
+        {"value": "50", "text": "cincuentena[ →→];"},
+        {"value": "60", "text": "sesentena[ →→];"},
+        {"value": "70", "text": "setentena[ →→];"},
+        {"value": "80", "text": "ochentena[ →→];"},
+        {"value": "90", "text": "noventena[ →→];"},
+        {"value": "100", "text": "centésima[ →→];"}
+      ]},
+      "ordinal-n": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primero;"},
+        {"value": "2", "text": "segundo;"},
+        {"value": "3", "text": "tercero;"},
+        {"value": "4", "text": "cuarto;"},
+        {"value": "5", "text": "quinto;"},
+        {"value": "6", "text": "sesto;"},
+        {"value": "7", "text": "séptimo;"},
+        {"value": "8", "text": "octavo;"},
+        {"value": "9", "text": "noveno;"},
+        {"value": "10", "text": "décimo;"},
+        {"value": "11", "text": "decimoprimero;"},
+        {"value": "12", "text": "decimosegundo;"},
+        {"value": "13", "text": "decimotercero;"},
+        {"value": "14", "text": "decimocuarto;"},
+        {"value": "15", "text": "decimoquinto;"},
+        {"value": "16", "text": "decimosesto;"},
+        {"value": "17", "text": "decimoséptimo;"},
+        {"value": "18", "text": "decimoctavo;"},
+        {"value": "19", "text": "decimonoveno;"},
+        {"value": "20", "text": "ventésimo[ →→];"},
+        {"value": "30", "text": "trentésimo[ →→];"},
+        {"value": "40", "text": "cuarenteno[ →→];"},
+        {"value": "50", "text": "cincuenteno[ →→];"},
+        {"value": "60", "text": "sesenteno[ →→];"},
+        {"value": "70", "text": "setenteno[ →→];"},
+        {"value": "80", "text": "ochenteno[ →→];"},
+        {"value": "90", "text": "noventeno[ →→];"},
+        {"value": "100", "text": "centésimo[ →→];"}
+      ]},
+      "ordinal-m-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primeru;"},
+        {"value": "2", "text": "segundu;"},
+        {"value": "3", "text": "terceru;"},
+        {"value": "4", "text": "cuartu;"},
+        {"value": "5", "text": "quintu;"},
+        {"value": "6", "text": "sestu;"},
+        {"value": "7", "text": "séptimu;"},
+        {"value": "8", "text": "octavu;"},
+        {"value": "9", "text": "nonu;"},
+        {"value": "10", "text": "decenu;"},
+        {"value": "11", "text": "oncenu;"},
+        {"value": "12", "text": "docenu;"},
+        {"value": "13", "text": "trecenu;"},
+        {"value": "14", "text": "catorcenu;"},
+        {"value": "15", "text": "quincenu;"},
+        {"value": "16", "text": "decimosestu;"},
+        {"value": "17", "text": "decimoséptimu;"},
+        {"value": "18", "text": "decimoctavu;"},
+        {"value": "19", "text": "decimonovenu;"},
+        {"value": "20", "text": "ventenu[ →%ordinal-m→];"},
+        {"value": "30", "text": "trentenu[ →%ordinal-m→];"},
+        {"value": "40", "text": "cuarentenu[ →%ordinal-m→];"},
+        {"value": "50", "text": "cincuentenu[ →%ordinal-m→];"},
+        {"value": "60", "text": "sesentenu[ →%ordinal-m→];"},
+        {"value": "70", "text": "setentenu[ →%ordinal-m→];"},
+        {"value": "80", "text": "ochentenu[ →%ordinal-m→];"},
+        {"value": "90", "text": "noventenu[ →%ordinal-m→];"},
+        {"value": "100", "text": "centenu[ →%ordinal-m→];"}
+      ]},
+      "ordinal-f-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primera;"},
+        {"value": "2", "text": "segunda;"},
+        {"value": "3", "text": "tercera;"},
+        {"value": "4", "text": "cuarta;"},
+        {"value": "5", "text": "quinta;"},
+        {"value": "6", "text": "sesta;"},
+        {"value": "7", "text": "séptima;"},
+        {"value": "8", "text": "octava;"},
+        {"value": "9", "text": "nona;"},
+        {"value": "10", "text": "decena;"},
+        {"value": "11", "text": "oncena;"},
+        {"value": "12", "text": "docena;"},
+        {"value": "13", "text": "trecena;"},
+        {"value": "14", "text": "catorcena;"},
+        {"value": "15", "text": "quincena;"},
+        {"value": "16", "text": "decimosesta;"},
+        {"value": "17", "text": "decimoséptima;"},
+        {"value": "18", "text": "decimoctava;"},
+        {"value": "19", "text": "decimonovena;"},
+        {"value": "20", "text": "ventena[ →%ordinal-f→];"},
+        {"value": "30", "text": "trentena[ →%ordinal-f→];"},
+        {"value": "40", "text": "cuarentena[ →%ordinal-f→];"},
+        {"value": "50", "text": "cincuentena[ →%ordinal-f→];"},
+        {"value": "60", "text": "sesentena[ →%ordinal-f→];"},
+        {"value": "70", "text": "setentena[ →%ordinal-f→];"},
+        {"value": "80", "text": "ochentena[ →%ordinal-f→];"},
+        {"value": "90", "text": "noventena[ →%ordinal-f→];"},
+        {"value": "100", "text": "centena[ →%ordinal-f→];"}
+      ]},
+      "ordinal-n-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender", "rules": [
+        {"value": "1", "text": "primero;"},
+        {"value": "2", "text": "segundo;"},
+        {"value": "3", "text": "tercero;"},
+        {"value": "4", "text": "cuarto;"},
+        {"value": "5", "text": "quinto;"},
+        {"value": "6", "text": "sesto;"},
+        {"value": "7", "text": "séptimo;"},
+        {"value": "8", "text": "octavo;"},
+        {"value": "9", "text": "nono;"},
+        {"value": "10", "text": "deceno;"},
+        {"value": "11", "text": "onceno;"},
+        {"value": "12", "text": "doceno;"},
+        {"value": "13", "text": "treceno;"},
+        {"value": "14", "text": "catorceno;"},
+        {"value": "15", "text": "quinceno;"},
+        {"value": "16", "text": "decimosesto;"},
+        {"value": "17", "text": "decimoséptimo;"},
+        {"value": "18", "text": "decimoctavo;"},
+        {"value": "19", "text": "decimonoveno;"},
+        {"value": "20", "text": "venteno[ →%ordinal-n→];"},
+        {"value": "30", "text": "trenteno[ →%ordinal-n→];"},
+        {"value": "40", "text": "cuarenteno[ →%ordinal-n→];"},
+        {"value": "50", "text": "cincuenteno[ →%ordinal-n→];"},
+        {"value": "60", "text": "sesenteno[ →%ordinal-n→];"},
+        {"value": "70", "text": "setenteno[ →%ordinal-n→];"},
+        {"value": "80", "text": "ochenteno[ →%ordinal-n→];"},
+        {"value": "90", "text": "noventeno[ →%ordinal-n→];"},
+        {"value": "100", "text": "centeno[ →%ordinal-n→];"}
+      ]},
+      "fused": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\": the count inside an -avu word has no accent and no space (\"dieciseisavu\", \"ventidosavu\")", "rules": [
+        {"value": "0", "text": "cero;"},
+        {"value": "1", "text": "un;"},
+        {"value": "2", "text": "dos;"},
+        {"value": "3", "text": "tres;"},
+        {"value": "4", "text": "cuatro;"},
+        {"value": "5", "text": "cinco;"},
+        {"value": "6", "text": "seis;"},
+        {"value": "7", "text": "siete;"},
+        {"value": "8", "text": "ocho;"},
+        {"value": "9", "text": "nueve;"},
+        {"value": "10", "text": "diez;"},
+        {"value": "11", "text": "once;"},
+        {"value": "12", "text": "doce;"},
+        {"value": "13", "text": "trece;"},
+        {"value": "14", "text": "catorce;"},
+        {"value": "15", "text": "quince;"},
+        {"value": "16", "text": "dieciseis;"},
+        {"value": "17", "text": "diecisiete;"},
+        {"value": "18", "text": "dieciocho;"},
+        {"value": "19", "text": "diecinueve;"},
+        {"value": "20", "text": "venti;"},
+        {"value": "21", "text": "ventiun;"},
+        {"value": "22", "text": "ventidos;"},
+        {"value": "23", "text": "ventitres;"},
+        {"value": "24", "text": "venticuatro;"},
+        {"value": "25", "text": "venticinco;"},
+        {"value": "26", "text": "ventiseis;"},
+        {"value": "27", "text": "ventisiete;"},
+        {"value": "28", "text": "ventiocho;"},
+        {"value": "29", "text": "ventinueve;"},
+        {"value": "30", "text": "trenta[i→→];"},
+        {"value": "40", "text": "cuarenta[i→→];"},
+        {"value": "50", "text": "cincuenta[i→→];"},
+        {"value": "60", "text": "sesenta[i→→];"},
+        {"value": "70", "text": "setenta[i→→];"},
+        {"value": "80", "text": "ochenta[i→→];"},
+        {"value": "90", "text": "noventa[i→→];"},
+        {"value": "100", "text": "cien;"},
+        {"value": "101", "text": "cientu→→;"},
+        {"value": "200", "text": "doscientos[→→];"},
+        {"value": "300", "text": "trescientos[→→];"},
+        {"value": "400", "text": "cuatrocientos[→→];"},
+        {"value": "500", "text": "quinientos[→→];"},
+        {"value": "600", "text": "seiscientos[→→];"},
+        {"value": "700", "text": "setecientos[→→];"},
+        {"value": "800", "text": "ochocientos[→→];"},
+        {"value": "900", "text": "novecientos[→→];"},
+        {"value": "1000", "text": "mil[→→];"},
+        {"value": "2000", "text": "←←mil[→→];"}
+      ]},
+      "avu": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\"", "rules": [
+        {"value": "1", "text": "unavu;"},
+        {"value": "2", "text": "dosavu;"},
+        {"value": "3", "text": "tresavu;"},
+        {"value": "4", "text": "cuatroavu;"},
+        {"value": "5", "text": "cincoavu;"},
+        {"value": "6", "text": "seisavu;"},
+        {"value": "7", "text": "sieteavu;"},
+        {"value": "8", "text": "ochoavu;"},
+        {"value": "9", "text": "nueveavu;"},
+        {"value": "11", "text": "onceavu;"},
+        {"value": "12", "text": "doceavu;"},
+        {"value": "13", "text": "treceavu;"},
+        {"value": "14", "text": "catorceavu;"},
+        {"value": "15", "text": "quinceavu;"},
+        {"value": "16", "text": "dieciseisavu;"},
+        {"value": "17", "text": "diecisieteavu;"},
+        {"value": "18", "text": "dieciochoavu;"},
+        {"value": "19", "text": "diecinueveavu;"},
+        {"value": "20", "text": "ventiavu;"},
+        {"value": "21", "text": "ventiunavu;"},
+        {"value": "22", "text": "ventidosavu;"},
+        {"value": "23", "text": "ventitresavu;"},
+        {"value": "24", "text": "venticuatroavu;"},
+        {"value": "25", "text": "venticincoavu;"},
+        {"value": "26", "text": "ventiseisavu;"},
+        {"value": "27", "text": "ventisieteavu;"},
+        {"value": "28", "text": "ventiochoavu;"},
+        {"value": "29", "text": "ventinueveavu;"},
+        {"value": "30", "text": "trentavu;"},
+        {"value": "31", "text": "trentai→→;"},
+        {"value": "40", "text": "cuarentavu;"},
+        {"value": "41", "text": "cuarentai→→;"},
+        {"value": "50", "text": "cincuentavu;"},
+        {"value": "51", "text": "cincuentai→→;"},
+        {"value": "60", "text": "sesentavu;"},
+        {"value": "61", "text": "sesentai→→;"},
+        {"value": "70", "text": "setentavu;"},
+        {"value": "71", "text": "setentai→→;"},
+        {"value": "80", "text": "ochentavu;"},
+        {"value": "81", "text": "ochentai→→;"},
+        {"value": "90", "text": "noventavu;"},
+        {"value": "91", "text": "noventai→→;"},
+        {"value": "101", "text": "cientu→→;"},
+        {"value": "200", "text": "doscientosavu;"},
+        {"value": "201", "text": "doscientos→→;"},
+        {"value": "300", "text": "trescientosavu;"},
+        {"value": "301", "text": "trescientos→→;"},
+        {"value": "400", "text": "cuatrocientosavu;"},
+        {"value": "401", "text": "cuatrocientos→→;"},
+        {"value": "500", "text": "quinientosavu;"},
+        {"value": "501", "text": "quinientos→→;"},
+        {"value": "600", "text": "seiscientosavu;"},
+        {"value": "601", "text": "seiscientos→→;"},
+        {"value": "700", "text": "setecientosavu;"},
+        {"value": "701", "text": "setecientos→→;"},
+        {"value": "800", "text": "ochocientosavu;"},
+        {"value": "801", "text": "ochocientos→→;"},
+        {"value": "900", "text": "novecientosavu;"},
+        {"value": "901", "text": "novecientos→→;"},
+        {"value": "1000", "text": "milavu;"},
+        {"value": "1001", "text": "mil→→;"},
+        {"value": "2000", "text": "←%fused←mil→%avu-rest→;"},
+        {"value": "1000000", "text": "millonavu;"},
+        {"value": "1000001", "text": "millon→→;"},
+        {"value": "2000000", "text": "←%fused←millon→%avu-rest→;"}
+      ]},
+      "avu-rest": {"source": "the rest of an -avu word after a count of thousands or millions", "rules": [
+        {"value": "0", "text": "avu;"},
+        {"value": "1", "text": "=%avu=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}},
-    "decimal": {"word": "con", "places": 3, "read": "digits", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" SILVER: each decimal digit is read on its own"}
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-alt", "reason": "variant_spelling"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}, {"ruleset": "ordinal-n-alt", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "199"}},
+    "decimal": {"word": "con", "places": 3, "read": "digits", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" SILVER: each decimal digit is read on its own"},
+    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"u": "os"}, "named": {"2": "mediu", "3": "terciu", "4": "cuartu", "5": "quintu", "6": "sestu", "7": "séptimu", "8": "octavu", "9": "novenu", "10": "décimu", "100": "centavu"}, "words": {"1/2": "mediu"}, "denominator": "{cardinal}avos", "ruleset": "avu", "numerator": "cardinal-m", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\""}
   }
 }
