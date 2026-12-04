@@ -35,6 +35,33 @@ FRACTION = (N203 + ": \"1/3 heren23 heren bat\", \"1/21 hogeita baten hogeita ba
 SILVER_FRACTION = "SILVER: a part of more than one word other than \"hogeita baten\" takes the ending on its last word"
 DECIMAL = N203 + ": \"0,27: zero koma hogeita zazpi edo zero koma bi zazpi\"; the writer uses the first form"
 
+N35 = f"Euskaltzaindia, 35. araua, «Orduak nola esan» ({PAPERS}euskaltzaindia_araua35_orduak_nola_esan.pdf)"
+EBE_HOURS = f"Euskaltzaindia, EBE, «Orduak nola esan» ({PAPERS}euskaltzaindia_ebe_orduak_nola_esan.md)"
+CASE_ENDINGS = (N203 + ", p. 38: \"Zenbatzailea bokalez edo kontsonantez bukatzen den hartu behar da kontuan, kontsonantez bukatzen "
+                "bada -e- epentetikoa jarri behar delako. 25ean hogeita bostean; 17an hamazazpian; 12tik hamabitik; 100etik "
+                "ehunetik\"; p. 38: \"urriaren hamaikan\", \"a + a = a\", \"a + e = e\"; p. 37: \"batean, biko, bostentzat, seitik, "
+                "zortzira, zazpia, hamarrek, bederatziri\"; p. 55: \"zortzietan\", \"zortzietatik\", \"zortzietara\", \"hamaikak\", "
+                "\"hamaiketan\"; p. 56: \"hirurak eta bostean\", \"bostetik\", \"bostera\"; p. 66: \"mila bederatziehun eta "
+                "laurogeita hiruko martxoaren zazpia\"; p. 67: \"irailaren hamaikako\"; " + N35 + ", p. 183: \"Seiak eta "
+                "bostean\", \"Hamarrak eta hamarrean\", \"Laurak eta hogeian\"; p. 185: \"hirurak eta hemezortzian\". The singular "
+                "definite genitive \"-aren\" (\"hamabostaren\") follows the pattern of \"ehun eta hamaikaren\" (203. araua, p. 39) "
+                "and is SILVER as a form")
+R_RULE = (N203 + ", p. 39: \"Hiru eta lau zenbatzaileak, behinola, hirur eta laur izan ziren, eta pluralean amaierako erre hori "
+          "atxikitzen dute kasu-markak hartzen dituztenean. Honela: hirurak, hirurek, hirurei, hiruretan, hiruretako, "
+          "hiruretatik, hiruretara, hiruren\"; \"laurak, laurek, laurei, lauretan, lauretako, lauretatik, lauretara, "
+          "lauren\"; p. 40: \"Salbuespen bakarrak hiru eta lau dira; hau da, hamahiru eta hamalau, hogeita hiru eta hogeita "
+          "lau eta gainerakoek ez dute erre hori atxikitzen. (egokia) Muga hamahiruetatik hogeita lauetara itxita egongo da\"; "
+          + EBE_HOURS + ": \"*hiruak, *hiruetan | hirurak, hiruretan\", \"*lauak, *lauetan | laurak, lauretan\"")
+ONE_RULE = (N35 + ", p. 182: \"Ordu bata da\"; p. 185: \"ordu batean\"; " + N203 + ", p. 54: \"13:00etan (eguerdiko) ordu/oren "
+            "batean\", \"13:00etatik ordu/oren batetik\", \"13:00etara ordu/oren batera\"; p. 55: \"21:00ak (gaueko) hogeita "
+            "batak\": a bare one stays singular, the one of a compound is plural")
+HOURS = (N203 + ", pp. 54-55: \"04:00ak (goizeko) laurak\", \"05:00etan (goizeko) bostetan\", \"11:00etara (goizeko) "
+         "hamaiketara\", \"12:00etatik (eguerdiko) hamabietatik\", \"14:00etan ordu bietan\", \"20:00etatik (arrats[ald]eko/"
+         "gaueko) zortzietatik\", \"21:00etan (gaueko) bederatzietan\"; " + N35 + ", p. 185: \"Orduak honela ematen dira: ordu "
+         "bata, ordu biak, hirurak, laurak, bostak, seiak, zazpiak\"; p. 184: \"Hamabostetan\"")
+LIMIT = ("A declined numeral is written below one million; the rule set has no rule for a larger number, so the call "
+         "raises ValueError")
+
 UNITS = ("zero bat bi hiru lau bost sei zazpi zortzi bederatzi hamar hamaika hamabi hamahiru hamalau hamabost hamasei "
          "hamazazpi hemezortzi hemeretzi").split()
 TWENTIES = {20: "hogei", 40: "berrogei", 60: "hirurogei", 80: "laurogei"}
@@ -113,22 +140,105 @@ def denominator():
     return sets
 
 
+# The cases of a definite numeral: the Arauak give the singular for the date and the minutes, the plural for the hours.
+CASES = ["absolutive", "inessive", "ablative", "allative", "genitive", "locative-genitive"]
+SUFFIX = {  # by the last letter of the stem, one suffix for each case
+    "vowel": ["a", "an", "tik", "ra", "aren", "ko"],
+    "consonant": ["a", "ean", "etik", "era", "aren", "eko"],
+    "a": ["", "n", "tik", "ra", "ren", "ko"],
+}
+PLURAL = ["ak", "etan", "etatik", "etara", "en", "etako"]  # after a vowel or a consonant; a final "a" drops before it
+LIMIT_NAME = "below-1000000"
+
+
+def suffix(stem, case, plural):
+    if plural:
+        return PLURAL[CASES.index(case)]
+    kind = "a" if stem.endswith("a") else "vowel" if stem[-1] in "eiou" else "consonant"
+    return SUFFIX[kind][CASES.index(case)]
+
+
+def declined(stem, case, plural):
+    """The definite form of a cardinal word in a case."""
+    return (stem.removesuffix("a") if plural else stem) + suffix(stem, case, plural)
+
+
+def case_rules(case, plural):
+    """The rule sets of one case of a definite numeral from 1 to 999 999, in the singular or the plural.
+
+    The ending stands on the last word. In the plural, a bare 3 and 4 take -r- and a bare 1 stays singular; the same
+    numbers at the end of a compound do not."""
+    name = case + ("-plural" if plural else "")
+    compound = name + "-compound" if plural else name
+    stems = {1: "bat", 10: "hamarr", **{i: w for i, w in enumerate(UNITS) if i not in (1, 10)}}
+    stems_r = {**stems, 3: "hirur", 4: "laur"}
+
+    def units(bare):
+        rules = []
+        for i in range(1, 20):
+            if bare and plural:
+                source = {1: ONE_RULE, 3: R_RULE, 4: R_RULE}.get(i)
+                rules.append(R(i, declined(stems_r[i], case, i != 1), source))
+            else:
+                rules.append(R(i, declined(stems[i], case, plural)))
+        return rules
+
+    def main(set_name, bare):
+        rules = units(bare)
+        for t, w in TWENTIES.items():
+            rules += [R(t, declined(w, case, plural)), R(t + 1, f"{w}ta →%{compound}→", radix=20)]
+        rules += [R(h * 100, f"{w}→%{name}-hundred→") for h, w in enumerate(HUNDREDS) if h]
+        mila = "mil" if plural else "mila"
+        rules += [R(1000, f"{mila}→%{name}-thousand→"), R(2000, f"←%cardinal← {mila}→%{name}-thousand→"),
+                  R(10 ** 6, f"=%{LIMIT_NAME}=")]
+        return set_name, rules
+
+    eta, plain = f" eta =%{compound}=", f" =%{compound}="
+    hundred = [R(0, suffix("ehun", case, plural)), R(1, eta)]
+    lead = "a" if plural else ""  # the plural of "mila" drops its "a" only at the end of the number
+    thousand = [R(0, suffix("mila", case, plural)), R(1, lead + eta)]
+    for h in range(1, 10):
+        thousand += [R(h * 100, lead + eta), R(h * 100 + 1, lead + plain)]
+    sets = [main(name, True)] + ([main(compound, False)] if plural else [])
+    return sets + [(f"{name}-hundred", hundred), (f"{name}-thousand", thousand)]
+
+
+def declined_sets():
+    sets = [(LIMIT_NAME, [R(10 ** 25, "")])]
+    for case in CASES:
+        for plural in (False, True):
+            sets += case_rules(case, plural)
+    return sets
+
+
 sets = [cardinal(), rest("and", "eta =%cardinal=", "=%cardinal="), *ordinal("ordinal", "lehen"),
-        *ordinal("ordinal-compound", "batgarren"), *denominator()]
+        *ordinal("ordinal-compound", "batgarren"), *denominator(), *declined_sets()]
 SOURCES = {
     "cardinal": TABLE + ". " + ETA + ". " + SCALE,
     "and": ETA,
     "ordinal": ORDINAL + ". " + SILVER_ORD,
     "ordinal-compound": ORDINAL + ": \"batgarren\" at the end of a compound",
     "denominator": FRACTION + ". " + SILVER_FRACTION,
+    LIMIT_NAME: LIMIT,
 }
-rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.split("-")[0], "rules": rules}
-            for name, rules in sets}
+
+
+def source_of(name):
+    if name in SOURCES:
+        return SOURCES[name]
+    if name.split("-")[0] in CASES or name.startswith("locative"):
+        return CASE_ENDINGS + ("; " + HOURS + "; " + ONE_RULE + "; " + R_RULE if "plural" in name else "")
+    return "a part of " + name.split("-")[0]
+
+
+rulesets = {name: {"source": source_of(name), "rules": rules} for name, rules in sets}
+CASE_FORM = {case + number: [{"ruleset": case + number, "reason": "standard"}]
+             for case in CASES for number in ("", "-plural")}
 block = {
     "source": N7 + "; " + N203 + ". Basque counts in the long scale of this lexicon. " + SCALE + ".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": MAXIMUM},
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "case": CASE_FORM, "maximum": MAXIMUM},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": MAXIMUM},
     },
     "decimal": {"word": "koma", "places": 3, "read": "number", "source": DECIMAL + "."},

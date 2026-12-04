@@ -135,6 +135,26 @@ A Basque ordinal takes the article -a with no space, as any other word does. num
 [('Lehena', '1')]
 ```
 
+## Basque numerals in a case
+
+`spell` writes a Basque cardinal from 1 to 999 999 in a case, with the article. The clock, the minutes, the day of the month and the year need these forms. The cases are `absolutive`, `inessive`, `ablative`, `allative`, `genitive` and `locative-genitive` (the ending -ko).
+
+A case with no suffix is the definite singular. The minutes and the days take it. A case with the suffix `-plural` is the definite plural. The hours take it, so `absolutive-plural` is the hours form ("hirurak"). A number that the text names as a noun, as the figure 3, is "hiruak" (EBE «Orduak nola esan»). `spell` does not write that form. A bare "bat" stays singular in the plural ("ordu batean"). Rule 203 gives -r- to a bare "hiru" and "lau" in the plural ("hirurak", "hiruretan"). No other number takes it ("hogeita hiruak", "hamahiruetan"). A number outside 1 to 999 999 raises `ValueError`.
+
+`tag_numbers` does not read these forms yet ([numtag#623](https://github.com/TigreGotico/numtag/issues/623)).
+
+```python
+>>> from numtag import spell
+>>> def say(number, case):
+...     return spell(number, 'eu', case=case)[0].text
+>>> say('15', 'absolutive-plural'), say('3', 'inessive-plural'), say('8', 'ablative-plural')
+('hamabostak', 'hiruretan', 'zortzietatik')
+>>> say('5', 'inessive'), say('20', 'inessive'), say('3', 'absolutive-plural')
+('bostean', 'hogeian', 'hirurak')
+>>> say('11', 'inessive'), say('7', 'absolutive'), say('1983', 'locative-genitive')
+('hamaikan', 'zazpia', 'mila bederatziehun eta laurogeita hiruko')
+```
+
 ## Basque fractions with the article
 
 "erdi" (half), "heren" (third) and "laurden" (quarter) take the article -a. The lexicon lists "erdia", "herena" and "laurdena" as words of their own. numtag reads them as 0.5, 1/3 and 0.25. Euskaltzaindia rule 203 says that the article joins the word with no space:
