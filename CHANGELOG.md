@@ -1,12 +1,23 @@
 # Changelog
 
-## [1.13.0a3](https://github.com/TigreGotico/numtag/tree/1.13.0a3) (2026-12-04)
+## [1.13.0a4](https://github.com/TigreGotico/numtag/tree/1.13.0a4) (2026-12-04)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a3)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a3...1.13.0a4)
 
 **Merged pull requests:**
 
 - docs\(nl,da\): quoted sources for the Dutch and Danish number words [\#650](https://github.com/TigreGotico/numtag/pull/650) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.13.0a3](https://github.com/TigreGotico/numtag/tree/1.13.0a3) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a2...1.13.0a3)
+
+## [1.13.0a2](https://github.com/TigreGotico/numtag/tree/1.13.0a2) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a2)
+
+**Merged pull requests:**
+
 - docs\(de\): quoted sources for the German fraction words, siebente and zwischen [\#649](https://github.com/TigreGotico/numtag/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for issues 646 and 647 [\#648](https://github.com/TigreGotico/numtag/pull/648) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
