@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.2a1](https://github.com/TigreGotico/numtag/tree/1.4.2a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a2...1.4.2a1)
+
+**Merged pull requests:**
+
+- fix\(it\): a count before «centesimi» or «millesimi» is a fraction [\#630](https://github.com/TigreGotico/numtag/pull/630) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.1a2](https://github.com/TigreGotico/numtag/tree/1.4.1a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a1...1.4.1a2)
@@ -684,10 +692,6 @@
 ## [0.50.4a2](https://github.com/TigreGotico/numtag/tree/0.50.4a2) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.4a1...0.50.4a2)
-
-**Merged pull requests:**
-
-- test: score numtag on the HF dataset numtag-benchmark at a pinned revision [\#444](https://github.com/TigreGotico/numtag/pull/444) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.50.4a1](https://github.com/TigreGotico/numtag/tree/0.50.4a1) (2026-11-28)
 
