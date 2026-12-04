@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.10.0a1](https://github.com/TigreGotico/numtag/tree/1.10.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.9.0a1...1.10.0a1)
+
+**Merged pull requests:**
+
+- feat: languages, writer\_languages and capabilities say what a language writes [\#639](https://github.com/TigreGotico/numtag/pull/639) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.9.0a1](https://github.com/TigreGotico/numtag/tree/1.9.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a2...1.9.0a1)
@@ -668,10 +676,6 @@
 ## [0.51.7a1](https://github.com/TigreGotico/numtag/tree/0.51.7a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.6a1...0.51.7a1)
-
-**Merged pull requests:**
-
-- fix\(mwr\): read and write Marwari fractions [\#458](https://github.com/TigreGotico/numtag/pull/458) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.6a1](https://github.com/TigreGotico/numtag/tree/0.51.6a1) (2026-11-29)
 
