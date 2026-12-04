@@ -120,7 +120,7 @@ class TestCzechCases(unittest.TestCase):
                                          spell(value, "cs", form=form, gender=gender))
 
     def test_a_count_above_four_has_no_case_form(self):
-        with self.assertRaisesRegex(ValueError, "no rule for 5"):
+        with self.assertRaisesRegex(ValueError, "^cs: no words name a number above 4$"):
             spell("5", "cs", case="genitive", gender=M)
 
     def test_forms_with_no_printed_source_raise(self):
