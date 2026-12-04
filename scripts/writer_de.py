@@ -25,6 +25,13 @@ SWISS = (RR + ", § 25 E2, printed p. 48 (Papers/Languages/Germanic/German/recht
          "immer ss geschrieben werden: Straße – Strasse.\"")
 SILVER_ORD = ("SILVER: an ordinal past a million with a rest keeps one word with the plural scale word "
               "(\"zweimillionenerste\"), by the one-word rule of § 36(1.6); no saved example")
+YEAR = ("PONS Rechtschreibwörterbuch, «Jahreszahl» (Papers/Languages/Germanic/German/spoken-date-time/"
+        "pons_rechtschreibung_Jahreszahl.txt): \"Während Jahreszahlen von 1100 bis 1999 in Hunderten zusammengefasst "
+        "werden (sprich: „neunzehnhundertneunundneunzig“ und nicht: „eintausendneunhundertneunundneunzig“), fasst man "
+        "die Jahreszahlen ab 2000 in Tausendern zusammen\". SILVER: the years 100 to 199 and 1000 to 1099 with no "
+        "\"ein\" (\"hundertsieben\", \"tausendvierzig\"), by that example and by Duden online, «einhundert» "
+        "(Papers/Languages/Germanic/German/spoken-date-time/duden_einhundert.txt), whose meaning is \"hundert\"; "
+        "no saved source reads such a year")
 SILVER_HALF = "SILVER: 1/2 reads \"ein Halb\" and n/2 \"Halbe\"; no saved rule"
 DUDEN_EIN = ("Duden online, «hundertundein» (Papers/Languages/Germanic/German/duden_hundertundein.html): \"hundertundeinen "
              "Krimi lesen\"; «tausendundein»: \"tausendundeine Idee\", \"Märchen aus Tausendundeiner Nacht\": a final ein "
@@ -65,8 +72,10 @@ SCALES = [(6, "million", "Million", "Millionen"), (9, "milliard", "Milliarde", "
           (18, "trillion", "Trillion", "Trillionen"), (21, "trilliard", "Trilliarde", "Trilliarden")]
 
 
-def R(value, text, source=None):
+def R(value, text, source=None, radix=None):
     rule = {"value": str(value), "text": text + ";"}
+    if radix:
+        rule["radix"] = radix
     if source:
         rule["source"] = source
     return rule
@@ -104,6 +113,11 @@ sets = ([cardinal("numbering", "eins"), cardinal("cardinal-m", "ein"), cardinal(
         + [cardinal(f"cardinal-{one}", one) for one in ("einen", "einem", "einer", "eines")]
         + ordinal("ordinal", "te") + ordinal("fraction", "tel")
         + [s for end in ("ten", "ter", "tes", "tem") for s in ordinal(f"ordinal-{end[1:]}", end)])
+# A spoken year: no "ein" before "hundert" and "tausend", and 1100 to 1999 in hundreds.
+year = [R("-x", "minus →→"), R(0, "=%numbering="), R(100, "hundert[→%numbering→]"), R(200, "=%numbering="),
+        R(1000, "tausend[→%numbering→]"), R(1100, "←%numbering←hundert[→%numbering→]", radix=100),
+        R(2000, "=%numbering=")]
+sets.append(("year", year))
 CARDINAL_SET = {"ein": "cardinal-m", "eine": "cardinal-f"}
 ORDINAL_SET = {"e": "ordinal", "en": "ordinal-en", "er": "ordinal-er", "es": "ordinal-es", "em": "ordinal-em"}
 SOURCES = {
@@ -113,6 +127,7 @@ SOURCES = {
     "unit": CLDR + ", %spellout-cardinal-masculine: the units before \"und\" and \"hundert\" (\"einundzwanzig\", "
             "\"einhundert\")",
     "ordinal": CLDR + ", %spellout-ordinal, with one word past a million. " + ONE_WORD + ". " + SILVER_ORD,
+    "year": YEAR,
     "fraction": FRACTION + ": the ordinal stem with -tel and -stel. " + SILVER_ORD,
 }
 SOURCES.update({f"cardinal-{one}": CLDR + f", %spellout-cardinal-{one[-1]}: \"1: {one};\". " + DUDEN_EIN + ". " + ARTICLE
@@ -137,6 +152,7 @@ block = {
                                         {"ruleset": ORDINAL_SET[STRONG[case][g]], "reason": "strong"}]
                                     for g in by} for case, by in WEAK.items()},
                     "minimum": "0", "maximum": maximum},
+        "year": {"variants": [{"ruleset": "year", "reason": "standard"}], "maximum": maximum},
     },
     "decimal": {"word": "Komma", "places": 3, "source": CLDR + ", %spellout-numbering x.x: \"←← Komma →→\"."},
     "scientific": {"times": "mal zehn hoch", "source": "Not checked against a grammar."},

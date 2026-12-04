@@ -32,6 +32,13 @@ SOURCE_CH = ("Académie française, «Questions de langue: nombres»: \"octante,
              "l’administration\". OFS, Relevé structurel 2024, T 01.08.01.02 «Langues principales selon la grande région et le "
              "canton»: French as a main language, permanent residents aged 15 or over, up to three main languages per "
              "person: Vaud, Fribourg and Valais 969 116 against Geneva, Neuchâtel, Jura and Bern 596 172. CLDR RBNF fr_CH \"huitante\"")
+SOURCE_QUATRE_VINGTS = (
+    "Dictionnaire de l’Académie française, 9e éd., «huitante» (Papers/Languages/Romance/French/spoken-date-time/"
+    "academie9_cnrtl_huitante.txt): \"En Suisse romande. Quatre-vingts.\"; Avanzi 2017, «Comment dit-on 80 en "
+    "Belgique et en Suisse?» (Papers/Languages/Romance/French/spoken-date-time/"
+    "avanzi2017_comment_dit_on_80_belgique_suisse.txt): outside Vaud, Fribourg and Valais \"huitante\" is rare, "
+    "\"les pourcentages atteignent 13,2% à Genève et 6,9% dans les cantons de l’arc Jurassien\"; so Geneva, "
+    "Neuchâtel and Jura count 80 as fr-BE does, with \"septante\" and \"nonante\" beside it")
 
 UNITS = ("zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept "
          "dix-huit dix-neuf").split()
@@ -81,9 +88,10 @@ def tens(name, ordinal):
     return sorted(rules, key=lambda r: int(r["value"]))
 
 
-def cardinal(name, one, plural=True):
+def cardinal(name, one, plural=True, family=""):
     """A cardinal rule set. ``one`` is "un" or "une"; with ``plural`` false, "vingt" and "cent" keep no plural s,
-    as before "mille" ("quatre-vingt mille", "deux cent mille")."""
+    as before "mille" ("quatre-vingt mille", "deux cent mille"). ``family`` ends the names of the sets it calls."""
+    count, masculine = "count" + family, "cardinal-m" + family
     units = UNITS[:]
     units[1] = one
     rules = [R("-x", "moins →→")] + [R(i, w) for i, w in enumerate(units)]
@@ -93,11 +101,11 @@ def cardinal(name, one, plural=True):
     if not plural and 80 not in TENS:
         body = [R(80, "quatre-vingt") if r["value"] == "80" else r for r in body]
     rules += body
-    rules += [R(100, f"cent[ →{'%' + name}→]"), R(200, f"←%count← cent→%{name}-cents→")]
-    rules += [R(1000, f"mille[ →%{name}→]"), R(2000, f"←%count← mille[ →%{name}→]")]
+    rules += [R(100, f"cent[ →{'%' + name}→]"), R(200, f"←%{count}← cent→%{name}-cents→")]
+    rules += [R(1000, f"mille[ →%{name}→]"), R(2000, f"←%{count}← mille[ →%{name}→]")]
     for exponent, noun in SCALES:
         rules += [R(10 ** exponent, f"un {noun}[ →%{name}→]", ACADEMIE_NOUNS),
-                  R(2 * 10 ** exponent, f"←%cardinal-m← {noun}s[ →%{name}→]")]
+                  R(2 * 10 ** exponent, f"←%{masculine}← {noun}s[ →%{name}→]")]
     cents = [R(0, "s" if plural else ""), R(1, f" =%{name}=")]
     return [(name, rules), (f"{name}-cents", cents)]
 
@@ -147,14 +155,23 @@ SECOND = ("TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Se
 for name, word in (("ordinal-m", "second"), ("ordinal-f", "seconde")):
     rulesets[f"{name}-second"] = {"source": SECOND, "rules": [R("-x", "moins →→"), R(0, f"=%{name}="), R(2, word),
                                                                R(3, f"=%{name}=")]}
+EIGHTY = {}
+if variety == "fr-CH":  # the cardinals again with "quatre-vingts", as fr-BE counts
+    del TENS[80]
+    for name, one, plural in (("numbering", "un", True), ("cardinal-m", "un", True), ("cardinal-f", "une", True),
+                              ("count", "un", False)):
+        for part, rules in cardinal(name + "-quatrevingts", one, plural, "-quatrevingts"):
+            rulesets[part] = {"source": SOURCE_QUATRE_VINGTS, "rules": rules}
+        EIGHTY[name] = [{"ruleset": name + "-quatrevingts", "reason": "variant_spelling", "names": ["quatrevingts"]}]
 maximum = "9" * 24
-gender = {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
-          "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}
+gender = {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}] + EIGHTY.get("cardinal-m", []),
+          "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}] + EIGHTY.get("cardinal-f", [])}
 block = {
     "source": CLDR + ". French counts in the long scale: \"milliard\" for 10^9 and \"billion\" for 10^12. " + ACADEMIE,
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": gender, "maximum": maximum},
+        "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}] + EIGHTY.get("numbering", []),
+                     "gender": gender, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
                                  {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},

@@ -557,6 +557,24 @@ To pick a named variant, filter on `names`, and not on the text. Arabic names th
 [('تسع مائة', ['alif']), ('تسعمائة', ['alif', 'joined'])]
 ```
 
+Swiss French writes "huitante" first, the word of Vaud, Fribourg and Valais, and names the spelling of Geneva, Neuchâtel and Jura `quatrevingts`. A number with no 80 in it has no such spelling:
+
+```python
+>>> [(s.text, sorted(s.names)) for s in spell("1980", "fr-CH")]
+[('mille neuf cent huitante', []), ('mille neuf cent quatre-vingts', ['quatrevingts'])]
+>>> [s.text for s in spell("1970", "fr-CH") if "quatrevingts" in s.names]
+[]
+```
+
+German has year rules. A year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
+
+```python
+>>> [spell(year, "de", form=SpokenForm.YEAR)[0].text for year in ("1999", "1040", "107", "2024")]
+['neunzehnhundertneunundneunzig', 'tausendvierzig', 'hundertsieben', 'zweitausendvierundzwanzig']
+>>> spell("1999", "de")[0].text
+'eintausendneunhundertneunundneunzig'
+```
+
 ## NumberMention.spoken
 
 ```text
