@@ -98,10 +98,10 @@ def avo():
         return (word[:-1] if word.endswith("a") else word) + "avo"
     units = [plain(w) for w in UNITS]
     units[1], units[21] = "un", "veintiun"
-    rules = [R(i, end(w)) for i, w in enumerate(units) if i not in (0, 10)]  # a rest after "-i" or "ciento"; 2 to 10 alone are named
+    rules = [R(i, end(w)) for i, w in enumerate(units) if i]  # a rest after "-i", "ciento" or "mil"; 2 to 10 alone are named
     for i, w in enumerate(TENS):
         rules += [R(30 + 10 * i, end(w)), R(31 + 10 * i, f"{w}i→→")]
-    rules += [R(101, "ciento→→")]  # 100 is a named word
+    rules += [R(100, "cienavo"), R(101, "ciento→→")]  # 100 alone is a named word; "cienavo" is the rest after "mil"
     for i, w in enumerate(HUNDREDS):
         rules += [R(200 + 100 * i, end(w)), R(201 + 100 * i, f"{w}→→")]
     rules += [R(1000, "milavo"), R(1001, "mil→→"), R(2000, "←%fused←mil→%avo-rest→"),
