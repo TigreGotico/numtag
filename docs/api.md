@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-three names: `tag_numbers`, `tag_digit_runs`, `DigitRun`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports twenty-five names: `tag_numbers`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_digit_runs', 'tag_numbers', 'tag_vague_quantities']
+['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities']
 ```
 
 ## tag_numbers
@@ -291,6 +291,31 @@ A digit is one cardinal word from 0 to 9 that is not an article. Only spaces sta
 | `mentions` | `tuple[NumberMention, ...]` | The mentions of `tag_numbers` that the run joins. Left out of equality |
 
 The grouping of the digits is the rule of the caller: "0607" is the sixth of July in a date and four digits in a telephone number.
+
+## tag_mixed_measures
+
+`tag_mixed_measures(text, lang)` returns each whole number that is followed by one unit word, a joiner and a fraction below one, as a `MixedMeasure`. `tag_numbers` reads the two numbers as two mentions, and it does not change.
+
+```python
+>>> from numtag import tag_mixed_measures, tag_numbers
+>>> text = "due centimetri e mezzo"
+>>> [(m.text, m.value) for m in tag_numbers(text, "it")]
+[('due', '2'), ('mezzo', '0.5')]
+>>> [(m.text, m.value, m.unit, m.unit_span) for m in tag_mixed_measures(text, "it")]
+[('due centimetri e mezzo', '2.5', 'centimetri', (4, 14))]
+
+```
+
+Exactly two words stand between the two mentions: the unit, and a joiner of the language ("e", "y", "et", "and"). The first number is a cardinal with a whole value that is not negative. The second is a fraction below one: "e mezzo", "e un quarto", "e tre quarti", "e un terzo". The function does not know which words are units, so "due cani e mezzo litro" also gives a measure. A caller that has a list of units compares `unit` with it.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `char_span` | `tuple[int, int]` | The half-open extent of the measure in the text |
+| `text` | `str` | The words of the measure |
+| `value` | `str` | The sum of the two numbers, as a canonical digit string |
+| `unit` | `str` | The word between the whole number and the joiner |
+| `unit_span` | `tuple[int, int]` | The extent of the unit in the text |
+| `mentions` | `tuple[NumberMention, NumberMention]` | The two mentions of `tag_numbers`. Left out of equality |
 
 ## tag_vague_quantities
 

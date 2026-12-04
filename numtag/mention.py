@@ -241,3 +241,19 @@ class DigitRun:
     digits: str
     mentions: Tuple[NumberMention, ...] = field(compare=False)
 
+
+@dataclass(frozen=True)
+class MixedMeasure:
+    """A whole number, one unit word and a fraction below one: "due centimetri e mezzo".
+
+    ``value`` is the canonical sum ("2.5"). ``unit`` and ``unit_span`` give the
+    word between the number and the joiner. ``mentions`` are the two mentions
+    of ``tag_numbers`` that the measure joins.
+    """
+    char_span: Tuple[int, int]
+    text: str
+    value: str
+    unit: str
+    unit_span: Tuple[int, int]
+    mentions: Tuple[NumberMention, NumberMention] = field(compare=False)
+
