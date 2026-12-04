@@ -187,6 +187,8 @@ class TestVersion(unittest.TestCase):
             data["format_version"] = version
             if version == 1:
                 del data["writer"]
+            else:
+                del data["writer"]["decimal"]["variant_read"]  # a key of version 4
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
                     ValueError, "variant: the key 'after' in entry 'er' of role 'ordinal_suffix' needs format_version 3"):
