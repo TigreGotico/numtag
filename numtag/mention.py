@@ -225,3 +225,19 @@ class VagueQuantity:
             raise ValueError(f"confidence {self.confidence!r} is not a number from 0 to 1")
         if not isinstance(self.reasons, frozenset) or not all(isinstance(r, Reason) for r in self.reasons):
             raise ValueError(f"reasons {self.reasons!r} is not a frozenset of Reason")
+
+
+@dataclass(frozen=True)
+class DigitRun:
+    """Spoken digits said one after the other: "zero sei zero sette".
+
+    ``digits`` keeps each digit in order, leading zeros included ("0607"), so it
+    is a string of digits and not a canonical value. ``mentions`` are the
+    mentions of ``tag_numbers`` that the run joins. How to group the digits (a
+    date, a telephone number) is the caller's rule.
+    """
+    char_span: Tuple[int, int]
+    text: str
+    digits: str
+    mentions: Tuple[NumberMention, ...] = field(compare=False)
+

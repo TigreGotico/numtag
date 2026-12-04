@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-one names: `tag_numbers`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports twenty-three names: `tag_numbers`, `tag_digit_runs`, `DigitRun`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_numbers', 'tag_vague_quantities']
+['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'is_canonical_value', 'revision', 'spell', 'tag_digit_runs', 'tag_numbers', 'tag_vague_quantities']
 ```
 
 ## tag_numbers
@@ -266,6 +266,31 @@ A word in the `roman_lower_word` list is a word only in lower case. So pt, es an
 In English "I" is a pronoun, so a series noun before a single letter or a listed word counts only in title case (setting `roman_pronoun_letters`): "Part I" reads, "the part I like" and "which chapter I should read" do not. Other languages keep the lower-case noun: "século I", "siglo V".
 
 numtag gives the value and the kind. How a numeral is said, "Luís XIV" as "catorze" or "D. João VI" as "sexto", is a rule of the speaking language and belongs to text2spoken.
+
+## tag_digit_runs
+
+`tag_digit_runs(text, lang)` returns each run of two or more spoken digits as a `DigitRun`. A person who dictates a date or a telephone number says digits one after the other, and the leading zeros have a meaning. `tag_numbers` reads each digit as its own mention, and it does not change. A run is a second view of the same mentions.
+
+```python
+>>> from numtag import tag_digit_runs, tag_numbers
+>>> text = "zero sei zero sette duemilaventisei"
+>>> [(m.text, m.value) for m in tag_numbers(text, "it")]
+[('zero', '0'), ('sei', '6'), ('zero', '0'), ('sette', '7'), ('duemilaventisei', '2026')]
+>>> [(run.text, run.digits, run.char_span) for run in tag_digit_runs(text, "it")]
+[('zero sei zero sette', '0607', (0, 19))]
+
+```
+
+A digit is one cardinal word from 0 to 9 that is not an article. Only spaces stand between the digits of a run, so a comma or a word ends it. A number of two digits or more is no digit: in "venti tre duemilaventi" no run starts.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `char_span` | `tuple[int, int]` | The half-open extent of the run in the text |
+| `text` | `str` | The words of the run |
+| `digits` | `str` | Each digit in order, with the leading zeros. It is not a canonical value |
+| `mentions` | `tuple[NumberMention, ...]` | The mentions of `tag_numbers` that the run joins. Left out of equality |
+
+The grouping of the digits is the rule of the caller: "0607" is the sixth of July in a date and four digits in a telephone number.
 
 ## tag_vague_quantities
 
