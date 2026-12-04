@@ -27,7 +27,9 @@ SILVER_ONE = (TA + ": \"vier miljoenste\", \"vier miljoen vierhonderdduizendste\
 FRACTION = (TA + ": \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden "
             "los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de "
             "noemer krijgt meestal geen meervouds-n.\"")
-SILVER_HALF = "SILVER: 1/2 reads \"een half\" and n/2 \"halve\"; no saved rule"
+SILVER_HALF = ("e-ANS 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): \"Voor "
+               "de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\". SILVER: n/2 reads "
+               "\"halve\"; no saved rule")
 ONE = ("Taaladvies.net, «Eén / een van de» (Papers/Languages/Germanic/Dutch/taaladvies-een-of-een-van-de.html): \"komen er "
        "bijvoorbeeld uitspraaktekens op een als men een precies aantal bedoelt: Hij heeft nog één rekening (en geen twee "
        "rekeningen) te betalen\"; a lone 1 and the count of a scale word are a precise number (\"één\", \"één miljoen\"); "
@@ -117,7 +119,7 @@ block = {
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "komma", "places": 3, "source": CLDR + ", %spellout-cardinal x.x: \"←← komma →→\"."},
-    "scientific": {"times": "maal tien tot de macht", "source": "Not checked against a grammar."},
+    "scientific": {"times": "maal tien tot de macht", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
     "fraction": {"mixed": False, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"},
                  "named": {"2": "half", **{str(10 ** e): w + "ste" for e, w in SCALES}}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal",
                  "variant_words": {"/4": ["{num} kwart"]},

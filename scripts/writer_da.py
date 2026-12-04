@@ -159,7 +159,7 @@ block = {
                     "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "komma", "places": 3, "source": CLDR + ", %spellout-cardinal-common x.x: \"←← komma →→\"."},
-    "scientific": {"times": "gange ti i", "source": "Not checked against a grammar."},
+    "scientific": {"times": "gange ti i", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
     "fraction": {"mixed": False, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "dele"},
                  "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator",
                  "numerator": "cardinal-c", "source": FRACTION + ". " + SILVER_FRACTION + "."},
