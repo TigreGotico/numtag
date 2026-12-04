@@ -1,12 +1,20 @@
 # Changelog
 
+## [1.12.0a1](https://github.com/TigreGotico/numtag/tree/1.12.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.1a1...1.12.0a1)
+
+**Merged pull requests:**
+
+- feat: a year form for German and a named quatre-vingts spelling for fr-CH [\#645](https://github.com/TigreGotico/numtag/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(oc\): Occitan ordinals and fractions, written and read [\#643](https://github.com/TigreGotico/numtag/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.11.1a1](https://github.com/TigreGotico/numtag/tree/1.11.1a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.0a1...1.11.1a1)
 
 **Merged pull requests:**
 
-- feat: a year form for German and a named quatre-vingts spelling for fr-CH [\#645](https://github.com/TigreGotico/numtag/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(es\): each -avo denominator names its own value [\#644](https://github.com/TigreGotico/numtag/pull/644) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.0a1](https://github.com/TigreGotico/numtag/tree/1.11.0a1) (2026-12-04)
@@ -664,10 +672,6 @@
 ## [0.51.11a1](https://github.com/TigreGotico/numtag/tree/0.51.11a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.10a1...0.51.11a1)
-
-**Merged pull requests:**
-
-- fix\(bn\): classifier case forms, hour addends and day-of-month ordinals [\#466](https://github.com/TigreGotico/numtag/pull/466) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.10a1](https://github.com/TigreGotico/numtag/tree/0.51.10a1) (2026-11-29)
 
