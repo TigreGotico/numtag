@@ -345,7 +345,7 @@ The table comes from the lexicon of the language. A test calls `spell` with the 
 | `lang` | The name of the lexicon that the tag resolves to |
 | `writer` | False when the lexicon has no writer. The other keys are then absent |
 | `forms` | "cardinal" and "ordinal", when the language writes them |
-| `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. A value that is not in the tuple gives the words of a call with no gender |
+| `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. `spell` accepts masculine, feminine, neuter and plural: one of these that is not in the tuple gives the words of a call with no gender. Any other value raises `ValueError` |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
 | `forms[form]["maximum"]` | The largest value that has words, for the default scale of the language |
 | `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling](#spelling) |
