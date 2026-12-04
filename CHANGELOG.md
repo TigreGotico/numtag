@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.0a1](https://github.com/TigreGotico/numtag/tree/1.5.0a1) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.2a1...1.5.0a1)
+
+**Merged pull requests:**
+
+- feat: a spelling carries the names of its variants \(Arabic one-word hundreds\) [\#627](https://github.com/TigreGotico/numtag/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat\(de-CH\): Swiss German writes ss for ß [\#620](https://github.com/TigreGotico/numtag/pull/620) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.4.2a1](https://github.com/TigreGotico/numtag/tree/1.4.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a2...1.4.2a1)
@@ -677,17 +686,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.4a3...0.51.0a1)
 
-**Merged pull requests:**
-
-- feat\(bn\): write and read decimals, negatives and ordinals above 10 [\#446](https://github.com/TigreGotico/numtag/pull/446) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.50.4a3](https://github.com/TigreGotico/numtag/tree/0.50.4a3) (2026-11-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.50.4a2...0.50.4a3)
-
-**Merged pull requests:**
-
-- test: per-language benchmark files, kind check, speaking floors [\#445](https://github.com/TigreGotico/numtag/pull/445) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.50.4a2](https://github.com/TigreGotico/numtag/tree/0.50.4a2) (2026-11-28)
 
