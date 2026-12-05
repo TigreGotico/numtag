@@ -7,6 +7,7 @@ passes through ``int``, ``float`` or ``Decimal``, and no rule or branch names
 a language. docs/lexicon-format.md specifies the block.
 """
 import re
+from bisect import bisect_right
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import Enum
@@ -85,17 +86,20 @@ class _Ruleset:
                 round_tokens = _parse(round_text, f"{name} {spec['value']!r} round") if round_text else None
                 self.rules.append(_Rule(spec["value"], _divisor(spec["value"], spec.get("radix", 10)), tokens,
                                         round_tokens))
-        self.rules.sort(key=lambda rule: (len(rule.base), rule.base))
+        self.rules.sort(key=_magnitude)
+        self.bases = [_magnitude(rule) for rule in self.rules]
 
     def find(self, number: str) -> _Rule:
-        found = None
-        for rule in self.rules:
-            if digits.compare(rule.base, number) > 0:
-                break
-            found = rule
-        if found is None:
+        """The rule with the largest base not above ``number``, a magnitude with no leading zero."""
+        k = bisect_right(self.bases, (len(number), number))
+        if not k:
             raise NoRule(self.name, number)
-        return found
+        return self.rules[k - 1]
+
+
+def _magnitude(rule: _Rule) -> tuple[int, str]:
+    """A sort key in the order of the numbers: a longer magnitude is larger."""
+    return len(rule.base), rule.base
 
 
 @cache
