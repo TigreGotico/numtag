@@ -252,13 +252,6 @@ class TestFractionDenominators(unittest.TestCase):
         self.assertEqual(mention("un centième"), [("un centième", "0.01", F, 1.0)])
         self.assertEqual(mention("un millième"), [("un millième", "0.001", F, 1.0)])
 
-    def test_demis_after_a_count_is_a_homograph(self):
-        # TLFi DEMI: "Quatre demis valent deux unités." 3/2 = 1.5; "demi" is also a glass of beer
-        for lang in TAGS:
-            self.assertEqual(mention("trois demis", lang), [("trois demis", "1.5", F, 0.4)])
-        # 4/2 = 2 is a whole value, so the kind is the cardinal
-        self.assertEqual(mention("quatre demis"), [("quatre demis", "2", C, 0.4)])
-
     def test_an_ordinal_before_a_noun_or_de_stays_an_ordinal(self):
         # 11th, 21st, 25th: the noun or "de" keeps the rank
         self.assertEqual(fr("un onzième homme"), [("un", "1", C), ("onzième", "11", O)])
@@ -276,6 +269,8 @@ class TestFractionDenominators(unittest.TestCase):
         self.assertEqual(fr("le vingt et un mai"), [("vingt et un", "21", C)])
         self.assertEqual(fr("le premier juin"), [("premier", "1", O)])
         self.assertEqual(fr("à une heure"), [("une", "1", C)])
+        # two glasses of beer
+        self.assertEqual(mention("deux demis de bière"), [("deux", "2", C, 1.0)])
 
 
 class TestMinus(unittest.TestCase):

@@ -705,7 +705,7 @@ An English denominator above twenty is an ordinal of several words, with a hyphe
 
 > U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf), 6.38: "twenty-three thirtieths", "twenty-one thirty-seconds"
 
-A French denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "trois vingt-cinquièmes" is 3/25. After "un", "une" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The words "le", "la" and "l" before an ordinal (the setting `ordinal_article`) and a noun or "de" after it keep the rank. The named denominators ("demi", "tiers", "quart", "dixième", "vingtième", "centième") keep their sure readings. "demis" after a count gives halves with the confidence 0.4, because a "demi" is also a glass of beer.
+A French denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "trois vingt-cinquièmes" is 3/25. After "un", "une" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The words "le", "la" and "l" before an ordinal (the setting `ordinal_article`) and a noun or "de" after it keep the rank. The named denominators ("demi", "tiers", "quart", "dixième", "vingtième", "centième") keep their sure readings.
 
 ```python
 >>> read("trois vingt-cinquièmes", "fr")

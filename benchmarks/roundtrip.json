@@ -688,8 +688,16 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
+   "examples": [
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "trois demis",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },
@@ -720,8 +728,16 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
+   "examples": [
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "trois demis",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },
@@ -752,8 +768,16 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
+   "examples": [
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "trois demis",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },
