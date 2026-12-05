@@ -940,30 +940,13 @@
    "examples": [
     {
      "read": [
-      "cardinal 1",
-      "ordinal 11"
+      "cardinal 3"
      ],
-     "text": "un undicesimo",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un dodicesimo",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un tredicesimo",
-     "value": "1/13"
+     "text": "tre mezzi",
+     "value": "3/2"
     }
    ],
-   "failures": 31,
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },

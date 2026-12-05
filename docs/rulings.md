@@ -720,6 +720,21 @@ A French denominator above ten is the ordinal. After a count above one, the plur
 
 > OQLF, Banque de dépannage linguistique 25138, «Écriture des fractions» (Papers/Languages/Romance/French/oqlf_bdl_25138_ecriture_fractions.html): "un trois-centième (1/300)"; "le trois centième candidat (300e)"
 
+An Italian denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "tre venticinquesimi" is 3/25. After "un", "uno", "una" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The articles "il", "lo", "la", "l", "i", "gli" and "le" before an ordinal (the setting `ordinal_article`) and a noun or "di" after it keep the rank.
+
+```python
+>>> read("tre venticinquesimi", "it")
+[('tre venticinquesimi', '0.12')]
+>>> read("un ventunesimo", "it")
+[('un ventunesimo', '1/21')]
+>>> read("il ventunesimo secolo", "it")
+[('ventunesimo', '21')]
+>>> read("un undicesimo della somma", "it")
+[('un', '1'), ('undicesimo', '11')]
+```
+
+> Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali» (Papers/Languages/Romance/Italian/treccani_enciclopedia_italiano_numerali.md): "formati da un aggettivo numerale cardinale e da un ordinale (un terzo, due quinti, quattro decimi, ecc.)"; "essere il quarto, ascoltare la nona"
+
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
 
 ```python

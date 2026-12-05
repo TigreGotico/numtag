@@ -279,6 +279,59 @@ class TestCountBeforePluralOrdinalDenominator(unittest.TestCase):
         self.assertEqual(it("tre decimi"), [("tre decimi", "0.3", F)])
 
 
+
+def mention(text: str) -> list[tuple[str, str, str, float]]:
+    return [(m.text, m.value, m.kind.value, m.confidence) for m in tag_numbers(text, "it")]
+
+
+class TestOneBeforeASingularOrdinal(unittest.TestCase):
+    """Treccani, numerali, 2.3: "un terzo, due quinti, quattro decimi"; 2.2: "essere il quarto"."""
+
+    def test_un_and_a_singular_ordinal_at_the_end_are_one_part(self):
+        # 1/11, 1/13, 1/21, 1/25 = 0.04, 1/30, 1/40 = 0.025: the count may stand apart, so 0.4
+        for text, value in (("un undicesimo", "1/11"), ("un tredicesimo", "1/13"), ("un ventunesimo", "1/21"),
+                            ("un venticinquesimo", "0.04"), ("un trentesimo", "1/30"),
+                            ("un quarantesimo", "0.025"), ("uno undicesimo", "1/11"),
+                            ("una undicesima", "1/11"), ("1 undicesimo", "1/11")):
+            self.assertEqual(mention(text), [(text, value, F, 0.4)], text)
+
+    def test_punctuation_ends_the_fraction(self):
+        # 1/21, 1/11
+        self.assertEqual(mention("resta un ventunesimo."), [("un ventunesimo", "1/21", F, 0.4)])
+        self.assertEqual(mention("un undicesimo, non di più"), [("un undicesimo", "1/11", F, 0.4)])
+
+    def test_a_count_and_a_plural_ordinal_stay_sure(self):
+        # 3/11, 3/25 = 0.12, 2/30 = 1/15
+        self.assertEqual(mention("tre undicesimi"), [("tre undicesimi", "3/11", F, 1.0)])
+        self.assertEqual(mention("tre venticinquesimi"), [("tre venticinquesimi", "0.12", F, 1.0)])
+        self.assertEqual(mention("due trentesimi"), [("due trentesimi", "1/15", F, 1.0)])
+
+    def test_an_ordinal_before_a_noun_or_di_stays_an_ordinal(self):
+        # 11th, 25th, 21st: the noun or "di", "della", "del" keeps the rank
+        self.assertEqual(it("un undicesimo posto"), [("un", "1", C), ("undicesimo", "11", O)])
+        self.assertEqual(it("un venticinquesimo anniversario"), [("un", "1", C), ("venticinquesimo", "25", O)])
+        self.assertEqual(it("un undicesimo della somma"), [("un", "1", C), ("undicesimo", "11", O)])
+        self.assertEqual(it("un ventunesimo del totale"), [("un", "1", C), ("ventunesimo", "21", O)])
+
+    def test_an_ordinal_after_an_article_stays_an_ordinal(self):
+        # 21st, 11th, 21st
+        self.assertEqual(it("il ventunesimo secolo"), [("ventunesimo", "21", O)])
+        self.assertEqual(it("l'undicesimo"), [("undicesimo", "11", O)])
+        self.assertEqual(it("la ventunesima volta"), [("ventunesima", "21", O)])
+
+    def test_dates_clock_times_and_quarters_keep_their_readings(self):
+        # the 21st of May, the 1st of June, the 11th of May; 3/4, 1/4; 3 + 1/4
+        self.assertEqual(it("il ventuno maggio"), [("ventuno", "21", C)])
+        self.assertEqual(it("il primo giugno"), [("primo", "1", O)])
+        self.assertEqual(it("l'undici maggio"), [("undici", "11", C)])
+        self.assertEqual(mention("tre quarti d'ora"), [("tre quarti", "0.75", F, 0.4)])
+        self.assertEqual(mention("tre quarti della bottiglia"), [("tre quarti", "0.75", F, 0.4)])
+        self.assertEqual(mention("un quarto d'ora"), [("un quarto", "0.25", F, 0.4)])
+        self.assertEqual(mention("mezzo"), [("mezzo", "0.5", F, 0.4)])
+        self.assertEqual(it("mezz'ora"), [])
+        self.assertEqual(it("le tre e un quarto"), [("tre e un quarto", "3.25", F)])
+        self.assertEqual(it("le tre meno un quarto"), [("tre", "3", C), ("un quarto", "0.25", F)])
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
 @pytest.mark.parametrize("text, expected", [
     ('novecentonovantanove sistiliardi', [('novecentonovantanove sistiliardi', '999000000000000000000000000000000000000000', C)]),
