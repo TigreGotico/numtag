@@ -727,7 +727,7 @@ A French denominator above ten is the ordinal. After a count above one, the plur
 
 > OQLF, Banque de dépannage linguistique 25138, «Écriture des fractions» (Papers/Languages/Romance/French/oqlf_bdl_25138_ecriture_fractions.html): "un trois-centième (1/300)"; "le trois centième candidat (300e)"
 
-An Italian denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "tre venticinquesimi" is 3/25. After "un", "uno", "una" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The articles "il", "lo", "la", "l", "i", "gli" and "le" before an ordinal (the setting `ordinal_article`) and a noun or "di" after it keep the rank.
+An Italian denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "tre venticinquesimi" is 3/25. After "un", "uno", "una" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The articles "il", "lo", "la", "l", "i", "gli" and "le" before an ordinal (the setting `ordinal_article`) and a noun after it keep the rank. Before "di", "un undicesimo" still reads as 1 and the 11th, which is a known gap (numtag#687), and "un centunesimo" reads the ordinal 101 (numtag#688).
 
 ```python
 >>> read("tre venticinquesimi", "it")
@@ -736,8 +736,6 @@ An Italian denominator above ten is the ordinal. After a count above one, the pl
 [('un ventunesimo', '1/21')]
 >>> read("il ventunesimo secolo", "it")
 [('ventunesimo', '21')]
->>> read("un undicesimo della somma", "it")
-[('un', '1'), ('undicesimo', '11')]
 ```
 
 > Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali» (Papers/Languages/Romance/Italian/treccani_enciclopedia_italiano_numerali.md): "formati da un aggettivo numerale cardinale e da un ordinale (un terzo, due quinti, quattro decimi, ecc.)"; "essere il quarto, ascoltare la nona"

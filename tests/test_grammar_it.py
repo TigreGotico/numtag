@@ -306,12 +306,15 @@ class TestOneBeforeASingularOrdinal(unittest.TestCase):
         self.assertEqual(mention("tre venticinquesimi"), [("tre venticinquesimi", "0.12", F, 1.0)])
         self.assertEqual(mention("due trentesimi"), [("due trentesimi", "1/15", F, 1.0)])
 
-    def test_an_ordinal_before_a_noun_or_di_stays_an_ordinal(self):
-        # 11th, 25th, 21st: the noun or "di", "della", "del" keeps the rank
+    def test_an_ordinal_before_a_noun_stays_an_ordinal(self):
+        # 11th, 25th: the noun keeps the rank
         self.assertEqual(it("un undicesimo posto"), [("un", "1", C), ("undicesimo", "11", O)])
         self.assertEqual(it("un venticinquesimo anniversario"), [("un", "1", C), ("venticinquesimo", "25", O)])
-        self.assertEqual(it("un undicesimo della somma"), [("un", "1", C), ("undicesimo", "11", O)])
-        self.assertEqual(it("un ventunesimo del totale"), [("un", "1", C), ("ventunesimo", "21", O)])
+
+    def test_un_and_a_scale_ordinal_after_an_article_stay_a_fraction(self):
+        # "un" is also the article, so "il un millesimo" keeps 1/1000 = 0.001
+        self.assertEqual(mention("il un millesimo"), [("un millesimo", "0.001", F, 1.0)])
+        self.assertEqual(mention("il un centesimo"), [("un centesimo", "0.01", F, 1.0)])
 
     def test_an_ordinal_after_an_article_stays_an_ordinal(self):
         # 21st, 11th, 21st

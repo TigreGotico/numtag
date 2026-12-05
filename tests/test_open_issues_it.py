@@ -15,3 +15,18 @@ def test_millesimo_primo_is_the_1001st():
     # 1000 + 1
     assert [(m.text, m.value, m.kind.value) for m in tag_numbers("millesimo primo", "it")] \
         == [("millesimo primo", "1001", "ordinal")]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#687: it: 'un' and an ordinal before 'di' read no fraction")
+@pytest.mark.parametrize("text, expected", [
+    ("un undicesimo della somma", [("un undicesimo", "1/11")]),  # 1/11
+    ("un ventunesimo del totale", [("un ventunesimo", "1/21")]),  # 1/21
+])
+def test_un_and_an_ordinal_before_di_is_one_part(text, expected):
+    assert [(m.text, m.value) for m in tag_numbers(text, "it")] == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#688: it: 'un centunesimo' reads the ordinal 101")
+def test_un_centunesimo_is_one_part():
+    # 1/101
+    assert [(m.text, m.value) for m in tag_numbers("un centunesimo", "it")] == [("un centunesimo", "1/101")]
