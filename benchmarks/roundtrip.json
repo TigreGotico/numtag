@@ -688,33 +688,8 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 11"
-     ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
-    }
-   ],
-   "failures": 30,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 82
   },
@@ -745,33 +720,8 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 11"
-     ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
-    }
-   ],
-   "failures": 30,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 82
   },
@@ -802,33 +752,8 @@
    "spellings": 6
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 11"
-     ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
-    }
-   ],
-   "failures": 30,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 82
   },
