@@ -98,7 +98,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 
 | Languages | Spelling | What the reader finds | Issue |
 |---|---|---|---|
-| ca, en, eu, fr, id, it, kab, ms, nl, oc, pl, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "one twenty-first", "un onzième" | a cardinal and an ordinal | #295 |
+| ca, en, fr, id, it, kab, ms, nl, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "one twenty-first", "un onzième" | a cardinal and an ordinal | #295 |
+| eu | a denominator over 20: "hogeita baten bat" | the cardinal 1 only | #295 |
+| pl | a denominator over 20: "jedna dwudziesta pierwsza" | the fraction 0.05 and the ordinal 1 | #295 |
 | de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
 | es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
 | ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
