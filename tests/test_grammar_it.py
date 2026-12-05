@@ -291,3 +291,16 @@ def test_it_sistiliardi_is_10_to_the_39(text, expected):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mille venticinquesimi", "it", "40"),  # 1000/25
+    ("tremilacento ventunesimi", "it", "3100/21"),  # 3100/21
+    ("tremilacento venticinquesimi", "it", "124"),  # 3100/25
+    ("tremilacento trentaduesimi", "it", "96.875"),  # 3100/32
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]
