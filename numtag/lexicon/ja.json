@@ -1,5 +1,5 @@
 {
-  "format_version": 8,
+  "format_version": 23,
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
     "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml, spellout-numbering: \"1000000000000000000: =#,##0=;\": a comma groups the digits."},
@@ -26,6 +26,7 @@
     "of": {"value": [], "source": "The tagger reads no such word for this language."},
     "fraction_of": {"value": [], "source": "The tagger reads no such word for this language."},
     "denominator_particle": {"value": [], "source": "The tagger reads no such word for this language."},
+    "denominator_first_particle": {"value": ["分の"], "source": "MEXT 2017, Shogakko gakushu shido yoryo kaisetsu sansu-hen (Papers/Languages/Japonic/Japanese/mext2017_shogakko_gakushu_shido_yoryo_kaisetsu_sansu.pdf), printed page 106: \"は「二分の一」と読む\". The denominator comes first, then 分の, then the numerator. The same order for other fractions is SILVER: no saved source shows another."},
     "class_noun": {"value": [], "source": "The tagger reads no such word for this language."},
     "half_unit": {"value": [], "source": "The tagger reads no such word for this language."},
     "abbreviation": {"value": [], "source": "The tagger reads no such word for this language."},

@@ -1250,6 +1250,40 @@ class Grammar:
                       parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
                 for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
 
+    def particle_end(self, i: int) -> int | None:
+        """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
+        for particle in self.lex.denominator_first_particles:
+            j, text = i, ""
+            while j < len(self.tokens) and len(text) < len(particle) and not self.tokens[j].is_digits:
+                text += self.tokens[j].norm
+                j += 1
+            if text == particle:
+                return j
+        return None
+
+    def denominator_first_tail(self, run: tuple[Group, ...]) -> list[Parse]:
+        """"三分之一" is 1/3: the cardinal names the parts, a particle of
+        ``denominator_first_particles`` follows, and the cardinal after it
+        counts the parts."""
+        last = run[-1]
+        if not self.lex.denominator_first_particles or last.decimal:
+            return []
+        j = self.particle_end(last.end)
+        if j is None or j == len(self.tokens) or not self.starts_number(j):
+            return []
+        shares = _sum(run)
+        if not shares.is_whole() or shares.is_zero():
+            return []
+        denominator = _piece(Role.DENOMINATOR, run[0].start, j, shares)
+        found = []
+        for numerator in self.cardinals(j):
+            count = _sum(numerator)
+            if numerator[-1].decimal or not count.is_whole() or count.is_zero():
+                continue
+            found.append(Parse(numerator[-1].end, Rational(_whole(count), shares.canonical()), Kind.FRACTION,
+                               parts=denominator + _piece(Role.COUNT, j, numerator[-1].end, count)))
+        return found
+
     # Other numbers ----------------------------------------------------
 
     def fractions(self, i: int) -> list[Parse]:
@@ -1926,6 +1960,7 @@ class Grammar:
             found += self.collective_tail(run) + self.of_tail(run) + self.half_tail(run)
             found += self.decimal_tail(run) + self.fraction_tail(run) + self.half_collective_tail(run)
             found += self.case_fraction_tail(run)
+            found += self.denominator_first_tail(run)
         # "jedna stotina" is also 1/100: the word for one rests on the homograph, as an article does
         if weak := [Rational(e.value) for e in self._readings(i + 1, "collective") if e.ambiguous]:
             found = [replace(p, ambiguous=True) if p.end == i + 2 and p.value in weak else p for p in found]
