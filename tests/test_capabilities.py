@@ -2,8 +2,7 @@
 import pytest
 
 import numtag
-from numtag import (NoWriterError, UnsupportedFormError, UnsupportedLanguageError, capabilities, languages, spell,
-                    writer_languages)
+from numtag import NoWriterError, UnsupportedFormError, capabilities, languages, spell, writer_languages
 
 
 def test_the_language_lists():
@@ -14,7 +13,7 @@ def test_the_language_lists():
 
 
 def test_a_language_with_no_writer():
-    assert capabilities("fi") == {"lang": "fi", "writer": False}
+    assert capabilities("fi") == {"lang": "fi", "writer": False, "negative": False}
     with pytest.raises(NoWriterError):
         spell("1", "fi")
 
@@ -22,8 +21,11 @@ def test_a_language_with_no_writer():
 def test_a_tag_resolves_to_its_lexicon():
     assert capabilities("pt")["lang"] == "pt-PT"
     assert capabilities("en-GB")["lang"] == "en"
-    with pytest.raises(numtag.UnsupportedLanguageError):
-        capabilities("xx")
+
+
+def test_a_language_with_no_lexicon_has_the_empty_answer():
+    assert capabilities("xx") == {"lang": "xx", "writer": False, "forms": {}, "fraction": False, "scientific": False,
+                                  "scales": (), "decimals": (), "negative": False}
 
 
 def test_hand_typed_rows():
@@ -90,8 +92,3 @@ def test_each_cell_of_the_table_spells_and_each_missing_cell_raises(lang):
         else:
             with pytest.raises(ValueError):
                 spell("0.25", lang, decimals=mode)
-
-
-def test_a_tag_with_no_lexicon_raises():
-    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'xx'"):
-        capabilities("xx")
