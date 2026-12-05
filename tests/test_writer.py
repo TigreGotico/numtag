@@ -908,6 +908,32 @@ class TestFrench(unittest.TestCase):
     def say(self, value: str, lang: str = "fr-FR", **kw) -> str:
         return spell(value, lang, **kw)[0].text
 
+    def test_issue_590_the_decimals_as_one_number_are_the_second_spelling(self):
+        # Académie de Lille 2019: «zéro virgule onze», «zéro virgule cent trois», «un virgule quatre-vingt-dix-neuf»
+        said = lambda value, lang: [s.text for s in spell(value, lang)]
+        self.assertEqual(said("0.11", "fr-FR"), ["zéro virgule un un", "zéro virgule onze"])
+        self.assertEqual(said("0.103", "fr-FR"), ["zéro virgule un zéro trois", "zéro virgule cent trois"])
+        self.assertEqual(said("1.99", "fr-FR"), ["un virgule neuf neuf", "un virgule quatre-vingt-dix-neuf"])
+        self.assertEqual(said("0.75", "fr-BE"), ["zéro virgule sept cinq", "zéro virgule septante-cinq"])
+        self.assertEqual(said("0.5", "fr-FR"), ["zéro virgule cinq"])
+        # Italian: the second spelling has no saved source (SILVER)
+        self.assertEqual(said("3.14", "it"), ["tre virgola uno quattro", "tre virgola quattordici"])
+        self.assertEqual(said("100.25", "it"), ["cento virgola due cinque", "cento virgola venticinque"])
+
+    def test_issue_590_written_trailing_zeros_are_read(self):
+        said = lambda value, lang, **kw: [s.text for s in spell(value, lang, **kw)]
+        self.assertEqual(said("9.90", "it"), ["nove virgola nove zero", "nove virgola novanta"])
+        self.assertEqual(said("3.50", "it", decimals="digits"), ["tre virgola cinque zero"])
+        self.assertEqual(said("2.500", "en"), ["two point five zero zero"])
+        self.assertEqual(said("2.500", "en", places=2), ["two point five zero"])
+        self.assertEqual(said("1.0500", "en"), ["one point zero five zero"])
+        self.assertEqual(said("3.00", "en"), ["three"])
+        # a digit that rounding makes is not a written zero
+        self.assertEqual(said("0.4996", "en"), ["zero point five"])
+        self.assertEqual(said("1.999", "en", places=2), ["two"])
+        for text in ("nove virgola nove zero", "nove virgola novanta"):
+            self.assertEqual([m.value for m in tag_numbers(text, "it")], ["9.9"])
+
     def test_swiss_french_names_the_spelling_with_quatre_vingts(self):
         # Académie 9e, «huitante»: "En Suisse romande. Quatre-vingts."
         def spelled(value, **kw):
@@ -1294,6 +1320,15 @@ class TestNorwegianBokmal(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "nb", **kw)[0].text
+
+    def test_issue_652_the_numeral_one_with_and_with_no_accent(self):
+        # Språkrådet, «Aksentteikn»: the accent tells the numeral "én" from the article "en", and it can be left out
+        self.assertEqual([s.text for s in spell("1", "nb")], ["en", "én"])
+        self.assertEqual([s.text for s in spell("1000000", "nb")], ["én million", "en million"])
+        self.assertEqual([s.text for s in spell("1", "nb", gender="neuter")], ["ett"])
+        self.assertEqual([s.text for s in spell("2000000", "nb")], ["to millioner"])
+        for text in ("én", "en million"):
+            self.assertEqual(len(tag_numbers(text, "nb")), 1)
 
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("21", "101", "121", "1001", "1100", "2000000", "2000000001")],
@@ -1864,6 +1899,14 @@ class TestOccitan(unittest.TestCase):
         self.assertEqual(self.say("3/2")[0], "tres mièges")
         self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers("tres mièges", "oc")],
                          [(Kind.FRACTION, Fraction(3, 2))])
+
+    def test_the_clock_quarter_is_a_homograph_as_in_catalan(self):
+        """«quart» is the ordinal 4 and the quarter of an hour: one unsure mention, the same in each lexicon."""
+        for text, lang in (("sièis oras mens lo quart", "oc"), ("les sis menys quart", "ca")):
+            found = [(m.text, m.value, m.kind, m.confidence, numtag.Reason.HOMOGRAPH in m.reasons)
+                     for m in tag_numbers(text, lang)]
+            self.assertEqual(found[1], ("quart", "4", Kind.ORDINAL, 0.4, True), text)
+            self.assertEqual(found[0][1:4], ("6", Kind.CARDINAL, 1.0), text)
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_the_ordinal_1100_reads_back(self):
@@ -2736,6 +2779,13 @@ class TestSpell(unittest.TestCase):
         self.assertEqual([(s.text, s.reason, s.rank) for s in spell("0", "variant")],
                          [("nol", SpellingReason.STANDARD, 0)])
 
+    def test_issue_652_malay_offers_the_cldr_zero_and_minus(self):
+        # CLDR RBNF ms, %spellout-cardinal: "-x: negatif →→;", "0: kosong;"
+        self.assertEqual([s.text for s in spell("0", "ms")], ["sifar", "kosong"])
+        self.assertEqual([s.text for s in spell("-5", "ms")], ["minus lima", "negatif lima"])
+        self.assertEqual([s.text for s in spell("5", "ms")], ["lima"])
+        self.assertEqual([m.value for m in tag_numbers("negatif lima", "ms")], ["-5"])
+
     def test_the_sign_of_zero_is_no_minus_word(self):
         self.assertEqual(spell("-0", "id")[0].text, "nol")
         self.assertEqual(spell("-0", "ms")[0].text, "sifar")
@@ -2822,7 +2872,7 @@ class TestSpell(unittest.TestCase):
     def test_decimals_as_one_number_keep_the_written_trailing_zeros(self):
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("1.80", "12.50", "100.10")],
                          ["um vírgula oitenta", "doze vírgula cinquenta", "cem vírgula dez"])
-        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito")
+        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito zero")
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("5.0", "1.00", "0.00")],
                          ["cinco", "um", "zero"])
 

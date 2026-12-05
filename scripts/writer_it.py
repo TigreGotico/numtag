@@ -144,8 +144,10 @@ block = {
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]},
                     "minimum": "0", "maximum": maximum},
     },
-    "decimal": {"word": "virgola", "places": 3,
-                "source": CLDR + ", %spellout-numbering x,x: \"←← virgola →→\". " + ONP + " reads each decimal digit."},
+    "decimal": {"word": "virgola", "places": 3, "variant_read": ["number"],
+                "source": CLDR + ", %spellout-numbering x,x: \"←← virgola →→\", which reads each decimal digit, as "
+                          + ONP + " does: the first spelling. SILVER: the decimals as one number (\"tre virgola "
+                          "quattordici\"), the second spelling; no saved Italian source prints it."},
     "scientific": {"times": "per dieci elevato alla", "source": "Not checked against a grammar: the phrase of " + ONP + ", \"uno per dieci elevato alla sei\"."},
     "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": {"o": "i", "a": "e"},
                  "named": dict(zip(map(str, range(2, 11)), ["mezzo"] + ORDINALS[3:])),

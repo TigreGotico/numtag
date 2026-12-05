@@ -1031,6 +1031,22 @@
         {"value": "1000000000000000000", "text": "én trillion[ →%cardinal-n→];"},
         {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-n→];"}
       ]},
+      "cardinal-m-accent": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\" Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"", "rules": [
+        {"value": "-x", "text": "minus →→;"},
+        {"value": "0", "text": "=%cardinal-m=;"},
+        {"value": "1", "text": "én;", "source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\""},
+        {"value": "2", "text": "=%cardinal-m=;"},
+        {"value": "1000000", "text": "en million[ →%cardinal-m→];", "source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\""},
+        {"value": "2000000", "text": "=%cardinal-m=;"},
+        {"value": "1000000000", "text": "en milliard[ →%cardinal-m→];"},
+        {"value": "2000000000", "text": "=%cardinal-m=;"},
+        {"value": "1000000000000", "text": "en billion[ →%cardinal-m→];"},
+        {"value": "2000000000000", "text": "=%cardinal-m=;"},
+        {"value": "1000000000000000", "text": "en billiard[ →%cardinal-m→];"},
+        {"value": "2000000000000000", "text": "=%cardinal-m=;"},
+        {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-m→];"},
+        {"value": "2000000000000000000", "text": "=%cardinal-m=;"}
+      ]},
       "tusen-count": {"source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of \"tusen\" is neuter in each gender (\"tjueett tusen\")", "rules": [
         {"value": "1", "text": "ett;", "source": "Språkrådet, «Et eller ett?» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_et-eller-ett.html): \"Når du sikter til tallet 1 (i motsetning til 2 eller flere), har ordet trykk og skrives ett\""},
         {"value": "2", "text": "to;"},
@@ -1248,7 +1264,7 @@
         {"value": "200", "text": "←←hundre[og→→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale x.x: \"←← komma →→\"."},
     "scientific": {"times": "ganger ti opphøyd i", "source": "Not checked against a grammar."},
     "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "deler"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-m", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren. en tredel eller en tredjedel\"; the writer uses the first form. SILVER: \"en halv\", \"tre halve\" (Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"); a denominator from 100 is one word with \"og\", as the years of Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html) (\"nittenhundreogåttifire\"): \"hundreogendeler\"."}
