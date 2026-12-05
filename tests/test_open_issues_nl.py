@@ -19,7 +19,7 @@ def test_a_count_before_a_scale_ordinal_spaced_is_parts(text, value):
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError,
-                   reason="#nl-fraction-3: nl: 'derden', 'vierden', 'tienden' have another sense and are not read")
+                   reason="#686: nl: 'derden', 'vierden', 'tienden' have another sense and are not read")
 @pytest.mark.parametrize("text, value", [("twee derden", "2/3"), ("drie vierden", "0.75"), ("drie tienden", "0.3")])
 def test_a_count_and_a_plural_with_another_sense(text, value):
     # 2/3, 3/4 = 0.75, 3/10 = 0.3
