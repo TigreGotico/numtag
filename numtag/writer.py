@@ -28,7 +28,7 @@ class NoWriterError(UnsupportedLanguageError):
 
 class UnsupportedFormError(UnsupportedLanguageError):
     """The language has a writer and no words for the form that the call asks for. ``missing`` names what
-    it lacks: "form", "gender", "case", "sign", "decimal", "scale" or "scientific"."""
+    it lacks: "form", "gender", "case", "sign", "decimal" or "scientific"."""
 
     def __init__(self, message: str, missing: str):
         super().__init__(message)

@@ -522,7 +522,7 @@ Every error of `spell` is a `ValueError`. Each class below is a subclass of `Val
 |---|---|---|---|
 | `UnsupportedLanguageError` | No lexicon reads the language | none | Use a different language, or skip the text |
 | `NoWriterError` | The lexicon has no writer. It is a subclass of `UnsupportedLanguageError` | none | Use a different language, or show the digits |
-| `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals, scale or scientific reading that the call asks for. It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"`, `"scale"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
+| `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals or scientific reading that the call asks for. It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
 | `InvalidNumberError` | The value is not a number that `spell` reads: "+5", ".5", "abc", "1 1/2", "1/0" | none | Correct the value. This is an error of the caller |
 | `OutOfRangeError` | The value is above the largest number that the form has words for | `maximum`: that number, as a digit string | Use `scientific=True`, or show the digits |
 | `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"` | none | Correct the name. This is an error of the caller |
