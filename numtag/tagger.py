@@ -150,8 +150,10 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
         words = between.split(" ")
         if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
                 or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
-                or words[2].casefold() not in joiners
-                or digits.compare((fraction := _rational(part.value)).numerator, fraction.denominator) >= 0):
+                or words[2].casefold() not in joiners):
+            continue
+        fraction = _rational(part.value)
+        if digits.compare(fraction.numerator, fraction.denominator) >= 0:  # the part is one or more
             continue
         start = whole.char_span[1] + 1
         span = (whole.char_span[0], part.char_span[1])
