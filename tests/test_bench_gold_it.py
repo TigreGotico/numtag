@@ -51,7 +51,6 @@ JOINED = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#588: joined and spaced cardinal and ordinal forms are not offered by the writer")
 @pytest.mark.parametrize("row", JOINED, ids=[f"{r[0]}-{i}" for i, r in enumerate(JOINED)])
 def test_joined(row):
     check(row)
