@@ -472,7 +472,7 @@ ValueError: an amount takes no scale and no lower bound
 ## spell
 
 ```text
-spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False) -> tuple[Spelling, ...]
+spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None) -> tuple[Spelling, ...]
 ```
 
 `spell` writes a number as words. It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language with a lexicon and no `writer` block raises `NoWriterError`. A language with a writer and no rules for the requested form raises `UnsupportedFormError`. Both are subclasses of `UnsupportedLanguageError`, so a caller that falls back on that class keeps working. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
@@ -510,6 +510,15 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 ['مئة وثلاثة وعشرون', 'مائة وثلاثة وعشرون']
 >>> [s.text for s in spell("123", "ar", first=True)]
 ['مئة وثلاثة وعشرون']
+```
+
+`variant` names a spelling variant that `capabilities(lang)` lists under the `names` of the form. `spell` then returns only the spellings that carry the name, or the spellings of the call with no `variant` when no spelling of the number carries it. A name that the form does not have raises `UnsupportedFormError` with `missing == "form"`.
+
+```python
+>>> spell("500", "ar", variant="joined", first=True)[0].text
+'خمسمئة'
+>>> spell("45", "ar", variant="joined", first=True)[0].text
+'خمسة وأربعون'
 ```
 
 A fraction reads its numerator and its denominator in the nominative. For another case, spell the two numbers: the cardinal in the case, and the ordinal with `gender="plural"` in the same case.
