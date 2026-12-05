@@ -287,6 +287,11 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             i += 1
             continue
         best = max(parses, key=lambda p: p.end)
+        # a cued word before a denominator-first particle is a number only inside the whole fraction
+        if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
+                and number_grammar.particle_end(best.end) is not None:
+            i += 1
+            continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)
                              or _not_a_single(lexicon, run, start, best)
                              # "öt hét" is five weeks: right after a sure cardinal, a word
@@ -498,7 +503,7 @@ def _kind(lexicon: Lexicon, tokens: list[Token], parse: Parse) -> Kind:
     a half ("2,5 milhões", "dois vírgula zero"). A value that is not whole is
     decimal when the words use a decimal mark, else a fraction. A whole
     value whose last word is an ordinal form is ordinal ("kahdeskymmenes")."""
-    if parse.kind == Kind.ORDINAL:
+    if parse.kind in (Kind.ORDINAL, Kind.FRACTION):  # "百分之百" is a fraction of value 1
         return parse.kind
     if parse.value.is_whole():
         return Kind.ORDINAL if _ordinal_word(lexicon, tokens) else Kind.CARDINAL

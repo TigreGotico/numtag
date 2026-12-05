@@ -1250,6 +1250,17 @@ class Grammar:
                       parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
                 for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
 
+    def particle_end(self, i: int) -> int | None:
+        """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
+        for particle in self.lex.denominator_first_particles:
+            j, text = i, ""
+            while j < len(self.tokens) and len(text) < len(particle) and not self.tokens[j].is_digits:
+                text += self.tokens[j].norm
+                j += 1
+            if text == particle:
+                return j
+        return None
+
     def denominator_first_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"三分之一" is 1/3: the cardinal names the parts, a particle of
         ``denominator_first_particles`` follows, and the cardinal after it
@@ -1257,22 +1268,20 @@ class Grammar:
         last = run[-1]
         if not self.lex.denominator_first_particles or last.decimal:
             return []
+        j = self.particle_end(last.end)
+        if j is None or j == len(self.tokens) or not self.starts_number(j):
+            return []
         shares = _sum(run)
         if not shares.is_whole() or shares.is_zero():
             return []
+        denominator = _piece(Role.DENOMINATOR, run[0].start, j, shares)
         found = []
-        for particle in self.lex.denominator_first_particles:
-            j, text = last.end, ""
-            while j < len(self.tokens) and len(text) < len(particle) and not self.tokens[j].is_digits:
-                text += self.tokens[j].norm
-                j += 1
-            if text != particle:
+        for numerator in self.cardinals(j):
+            count = _sum(numerator)
+            if numerator[-1].decimal or not count.is_whole() or count.is_zero():
                 continue
-            denominator = _piece(Role.DENOMINATOR, run[0].start, j, shares)
-            found += [Parse(numerator[-1].end, Rational(_whole(_sum(numerator)), shares.canonical()),
-                            parts=denominator + _piece(Role.COUNT, j, numerator[-1].end, _sum(numerator)))
-                      for numerator in self.cardinals(j)
-                      if not numerator[-1].decimal and _sum(numerator).is_whole() and not _sum(numerator).is_zero()]
+            found.append(Parse(numerator[-1].end, Rational(_whole(count), shares.canonical()), Kind.FRACTION,
+                               parts=denominator + _piece(Role.COUNT, j, numerator[-1].end, count)))
         return found
 
     # Other numbers ----------------------------------------------------

@@ -57,6 +57,7 @@ class TestReadFractions:
         ("zh", "一百分之一", "1/100"), ("zh", "二分之三", "3/2"),
         ("ja", "三分の一", "1/3"), ("ja", "四分の三", "3/4"), ("ja", "二十分の一", "1/20"), ("ja", "百分の一", "1/100"),
         ("ja", "二分の一", "1/2"),
+        ("zh", "百分之百", "1"), ("zh", "百分之一百", "1"),
     ])
     def test_denominator_first_fraction_is_one_mention(self, lang, text, value):
         mentions = read(text, lang)
@@ -78,6 +79,33 @@ class TestReadFractions:
     ])
     def test_minutes_and_words_stay(self, lang, text, mentions):
         assert read(text, lang) == mentions
+
+    def test_a_fraction_inside_a_sentence(self):
+        assert read("他百分之百同意", "zh") == [("百分之百", "1", "fraction")]
+
+    @pytest.mark.parametrize("lang, text, mentions", [
+        ("zh", "百分之几", []), ("zh", "百分之多少", []), ("zh", "增长了百分之", []),
+        ("zh", "千分之", [("千", "1000", "cardinal")]), ("zh", "万分之几", [("万", "10000", "cardinal")]),
+        ("zh", "三分之后", [("三", "3", "cardinal")]), ("zh", "五分之后出发", [("五", "5", "cardinal")]),
+        ("zh", "九十分之后", [("九十", "90", "cardinal")]), ("zh", "三分之差", [("三", "3", "cardinal")]),
+        ("zh", "差三分之多", [("三", "3", "cardinal")]),
+        ("zh", "三点十五分之前", [("三", "3", "cardinal"), ("十五", "15", "cardinal")]),
+        ("zh", "十分之难", []),
+        ("zh", "百分之零点五", [("零", "0", "cardinal"), ("五", "5", "cardinal")]),
+        ("ja", "三分の遅れ", [("三", "3", "cardinal")]), ("ja", "五分の休憩", [("五", "5", "cardinal")]),
+        ("ja", "十分の休み", []), ("ja", "二十分の遅刻", [("二十", "20", "cardinal")]),
+        ("ja", "一分の隙", [("一", "1", "cardinal")]), ("ja", "何分の一", [("一", "1", "cardinal")]),
+    ])
+    def test_no_fraction_without_a_count(self, lang, text, mentions):
+        assert read(text, lang) == mentions
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="zh reads no decimal marker (点 is also the hour word); "
+                       + ISSUE)
+    @pytest.mark.parametrize("text, value", [("百分之零点五", "0.005"), ("百分之三点五", "0.035"), ("千分之一点五", "0.0015")])
+    def test_decimal_count(self, text, value):
+        mentions = read(text, "zh")
+        assert [(t, kind) for t, _, kind in mentions] == [(text, "fraction")]
+        assert Fraction(mentions[0][1]) == Fraction(value)
 
 
 class TestDecimals:
