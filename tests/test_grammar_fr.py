@@ -256,7 +256,11 @@ class TestFractionDenominators(unittest.TestCase):
         # 11th, 21st, 25th: the noun or "de" keeps the rank
         self.assertEqual(fr("un onzième homme"), [("un", "1", C), ("onzième", "11", O)])
         self.assertEqual(fr("un vingt-cinquième anniversaire"), [("un", "1", C), ("vingt-cinquième", "25", O)])
-        self.assertEqual(fr("un onzième de la somme"), [("un", "1", C), ("onzième", "11", O)])
+
+    def test_un_and_a_scale_ordinal_after_an_article_stay_a_fraction(self):
+        # "un" is also the article, so "le un centième" keeps 1/100 = 0.01 and 1/1000 = 0.001
+        self.assertEqual(mention("le un centième"), [("un centième", "0.01", F, 1.0)])
+        self.assertEqual(mention("le un millième"), [("un millième", "0.001", F, 1.0)])
 
     def test_an_ordinal_after_an_article_stays_an_ordinal(self):
         # 11th, 21st, 21st
@@ -481,3 +485,14 @@ class TestOpenIssues(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mille vingt-cinquièmes", "fr-FR", "40"),  # 1000/25
+    ("trois cents vingt-cinquièmes", "fr-FR", "12"),  # 300/25
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]

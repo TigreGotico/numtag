@@ -1226,3 +1226,13 @@ class TestAbbreviations(unittest.TestCase):
     def test_dez_and_a_period_at_a_sentence_end_is_ten(self):
         self.assertEqual(pt("ganhou dez. Ele ganhou cinco."), [("dez", "10", C), ("cinco", "5", C)])
         self.assertEqual(pt("ganhou dez."), [("dez", "10", C)])
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mil centésimos", "pt-PT", "10"),  # 1000/100
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]
