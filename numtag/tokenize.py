@@ -252,7 +252,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              compounds: frozenset[str] = frozenset(), day_month: bool = False,
              suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "",
              unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None,
-             cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
+             cued_numbers: frozenset[str] = frozenset(), denominator_suffixes: frozenset[str] = frozenset(),
+             suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", "")) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -380,6 +381,14 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
             source = fold_dotted_i(letters) if dotted_i else letters.translate(_APOSTROPHES)
             if len(source) == len(offsets):
                 parts = _split_compound(source, compound_words, compound_inner, shared_letter, compound_last)
+        fused = []
+        if denominator_suffixes and not is_digits and len(lookup) == len(offsets):
+            fused = _split_fused(lookup, denominator_suffixes, suffix_cardinals, suffix_joiner)
+            # a suffix word of the lexicon splits only after a number word, into a cardinal as it is written:
+            # "cento onceavos" is 111 parts, "un millonavu" is the word of the lexicon
+            if lookup in number_words and not (tokens and gap.isspace() and tokens[-1].norm in number_words
+                                               and all(lookup[a:b] == norm for a, b, norm in fused[:-1])):
+                fused = []
         if parts:
             for n, (a, b) in enumerate(parts):
                 first, last = offsets[a], offsets[b - 1] + 1
@@ -387,6 +396,11 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
                 tokens.append(Token(piece, first, last, False, gap if n == 0 else "",
                                     key=None if script == DEFAULT_SCRIPT else script.fold(piece),
                                     glued=n > 0, folded=source[a:b].casefold(), part=True))
+        elif fused:
+            # each part reads as a word of its own: the gap is a space, the span is the part
+            for n, (a, b, norm) in enumerate(fused):
+                first, last = offsets[a], offsets[b - 1] + 1
+                tokens.append(Token(text[first:last], first, last, False, gap if n == 0 else " ", folded=norm))
         else:
             key = None
             if script != DEFAULT_SCRIPT:
@@ -599,6 +613,27 @@ def _split_compound(word: str, parts: frozenset[str], inner: frozenset[str],
     return found if len(found) > 1 else []
 
 
+def _split_fused(word: str, suffixes: frozenset[str], cardinals: dict[str, str],
+                 joiner: tuple[str, str]) -> list[tuple[int, int, str]]:
+    """(start, end, word) of each part of a cardinal with a denominator suffix in one word: "treintaidosavos"
+    is "treinta", "y", "dos" and the suffix "avos". ``cardinals`` gives the number word of each form with no
+    acute accent, as the word holds it ("veintidosavos"). ``joiner`` is the letters of the joiner inside the
+    word and the joiner word they stand for. The suffix may share its first letter with the cardinal
+    ("cuarentavos")."""
+    inner = {joiner[0]: joiner[1]} if joiner[0] else {}
+    parts = frozenset(cardinals) | frozenset(inner)
+    for suffix in sorted(suffixes, key=len, reverse=True):
+        stem = word[:-len(suffix)]
+        if not stem or not word.endswith(suffix):
+            continue
+        for cardinal in (stem, stem + suffix[0]):
+            split = [(0, len(cardinal))] if cardinal in cardinals else _split_compound(cardinal, parts, frozenset(inner))
+            if split:
+                return [(a, min(b, len(stem)), inner.get(cardinal[a:b]) or cardinals[cardinal[a:b]])
+                        for a, b in split] + [(len(stem), len(word), SUFFIX_MARK + suffix)]
+    return []
+
+
 def _period_ordinal(text: str, start: int, end: int, cues: PeriodCues) -> bool:
     """True when a period, one space and a word follow the digits from
     ``start`` to ``end``, and a cue shows the period marks an ordinal: "am
@@ -618,6 +653,8 @@ def _period_ordinal(text: str, start: int, end: int, cues: PeriodCues) -> bool:
 # apostrophe is part of it ("bint' uito"); each apostrophe sign stands for the
 # straight one; a period and each dot sign stand for the middle dot
 # ("mil.lèsim", "mil•lèsim").
+# Before the lookup form of a denominator suffix cut from its word: no free word starts with it.
+SUFFIX_MARK = "-"
 COMPOUND_MARK = re.compile(r"\s*['’‘ʼ]\s*|[·•∙⋅‧.-]|\s+")
 _MARK_CLASS = {"-": "-", "'": "'", "’": "'", "‘": "'", "ʼ": "'",
                "·": "·", "•": "·", "∙": "·", "⋅": "·", "‧": "·", ".": "·"}
