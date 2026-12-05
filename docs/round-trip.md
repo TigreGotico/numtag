@@ -98,14 +98,14 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 
 | Languages | Spelling | What the reader finds | Issue |
 |---|---|---|---|
-| ca, en, es, eu, fr, gl, id, it, ms, nl, oc, pl, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "one twenty-first", "un onzième" | a cardinal and an ordinal | #295 |
-| de | a glued denominator from 13 up: "ein Dreizehntel" | 1 and 0.3 | #215 |
-| ja, zh | "二分の一", "二分之一" | two cardinals, 2 and 1 | #543 |
-| de-CH, de-LI | "ein Drittel" | the cardinal 1 only | no issue |
-| ro | "o jumătate", "al mielea" | 1 and 0.5, or nothing | no issue |
+| ca, en, eu, fr, id, it, kab, ms, nl, oc, pl, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "one twenty-first", "un onzième" | a cardinal and an ordinal | #295 |
+| de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
+| es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
+| ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
+| ro | "o jumătate", "o treisprezeceime" | 1 and 0.5, or the cardinal 1 only | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar | "العشرون" as an ordinal | a cardinal | no issue |
+| ar | "العشرون" as an ordinal | a cardinal | #263 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
