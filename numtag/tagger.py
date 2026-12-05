@@ -278,7 +278,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             continue
         number_grammar = grammar.unsigned_at(start) if signed else grammar
         parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
-                  and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end])
+                  and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
+                       or _gaps_marked(lexicon, run[start:p.end])
                        or _abbreviated_place(lexicon, run[start:p.end])
                        and _gaps_marked(lexicon, run[start:p.end - 1]))]
         # a number starts and ends at the edges of a word, never inside one
@@ -427,6 +428,12 @@ def _scale_exponents(lexicon: Lexicon) -> list[int]:
             {e.exponent for entries in lexicon.readings.values() for e in entries
              if e.role in ("scale_numeral", "scale_noun")})
     return _SCALE_EXPONENTS[id(lexicon)][1]
+
+
+def _fraction_terms_marked(lexicon: Lexicon, run: list[Token], parse: Parse) -> bool:
+    """True for a fraction whose denominator and count each mark their gaps: zh "一百分之一"."""
+    return any(role == Role.DENOMINATOR for role, *_ in parse.parts) \
+        and all(_gaps_marked(lexicon, run[start:end]) for _, start, end, _ in parse.parts)
 
 
 def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:

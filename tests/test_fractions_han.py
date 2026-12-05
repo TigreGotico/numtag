@@ -4,6 +4,8 @@ Expected strings come from the saved sources, not from the writer: GB/T 15835-20
 ("1/3 （三分之一）", "0.5（零点五）") and section 5.2.5 ("九十五点零六"); MEXT 2017 sansu-hen, printed
 page 106 ("二分の一"); CLDR 47 rbnf ja.xml, spellout-cardinal "x.x: ←←・→→→".
 """
+from fractions import Fraction
+
 import pytest
 from helpers import read
 from numtag import spell
@@ -47,17 +49,35 @@ class TestKeepOtherReadings:
 
 
 class TestReadFractions:
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE)
-    @pytest.mark.parametrize("lang, text, value", [("zh", "四分之三", "3/4"), ("zh", "三分之一", "1/3"),
-                                                   ("ja", "三分の一", "1/3"), ("ja", "二分の一", "1/2")])
-    def test_denominator_first_fraction_is_one_mention(self, lang, text, value):
-        assert read(text, lang) == [(text, value, "fraction")]
+    """The denominator comes first, then 分之 (zh) or 分の (ja), then the numerator."""
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE)
+    @pytest.mark.parametrize("lang, text, value", [
+        ("zh", "三分之一", "1/3"), ("zh", "四分之三", "3/4"), ("zh", "十分之一", "1/10"), ("zh", "百分之五", "5/100"),
+        ("zh", "二十一分之五", "5/21"), ("zh", "一千分之三", "3/1000"), ("zh", "两分之一", "1/2"),
+        ("zh", "一百分之一", "1/100"), ("zh", "二分之三", "3/2"),
+        ("ja", "三分の一", "1/3"), ("ja", "四分の三", "3/4"), ("ja", "二十分の一", "1/20"), ("ja", "百分の一", "1/100"),
+        ("ja", "二分の一", "1/2"),
+    ])
+    def test_denominator_first_fraction_is_one_mention(self, lang, text, value):
+        mentions = read(text, lang)
+        assert [(t, kind) for t, _, kind in mentions] == [(text, "fraction")]
+        assert Fraction(mentions[0][1]) == Fraction(value)
+
     @pytest.mark.parametrize("lang, value", [("zh", "3/4"), ("ja", "2/3")])
     def test_written_fraction_reads_back(self, lang, value):
         text = first(value, lang)[0]
-        assert read(text, lang) == [(text, value, "fraction")]
+        mentions = read(text, lang)
+        assert [(t, kind) for t, _, kind in mentions] == [(text, "fraction")]
+        assert Fraction(mentions[0][1]) == Fraction(value)
+
+    @pytest.mark.parametrize("lang, text, mentions", [
+        ("zh", "三分钟", [("三", "3", "cardinal")]),  # three minutes
+        ("zh", "十分好", []),  # very good
+        ("ja", "三分", [("三", "3", "cardinal")]),  # three minutes
+        ("ja", "五分五分", [("五", "5", "cardinal"), ("五", "5", "cardinal")]),
+    ])
+    def test_minutes_and_words_stay(self, lang, text, mentions):
+        assert read(text, lang) == mentions
 
 
 class TestDecimals:
