@@ -1026,8 +1026,11 @@ def _read(lang: str) -> dict:
     if "extends" not in data:
         return data
     base = _read(data["extends"])
-    entries = {(e["word"], e["role"]): e for e in base.get("entries", [])}
-    entries.update({(e["word"], e["role"]): e for e in data.get("entries", [])})
+    # the singular and the plural of a part word are two entries: "ein Drittel", "zwei Drittel"
+    def key(e: dict) -> tuple:
+        return e["word"], e["role"], e.get("plural", False)
+    entries = {key(e): e for e in base.get("entries", [])}
+    entries.update({key(e): e for e in data.get("entries", [])})
     merged = {"format_version": max(data["format_version"], base["format_version"]),
               "settings": {**base["settings"], **data.get("settings", {})},
               "words": {**base["words"], **data.get("words", {})},

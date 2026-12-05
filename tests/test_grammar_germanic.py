@@ -373,6 +373,33 @@ class TestGluedPartWords(unittest.TestCase):
         self.assertEqual(sure("drei Zweihundertstel", "de"), [("drei Zweihundertstel", "0.015", 1.0)])
 
 
+class TestCardinalPartWords(unittest.TestCase):
+    # Duden "-tel": "bildet mit Zahlwörtern die entsprechenden Bruchzahlen";
+    # Duden writes "drei Zehntel" with a space, so "Dreizehntel" is the 13th part.
+    def test_a_teen_or_tens_part_word_is_one_denominator(self):
+        for text, value in (("ein Dreizehntel", "1/13"), ("zwei Dreizehntel", "2/13"),
+                            ("ein Neunzehntel", "1/19"), ("ein Einundzwanzigstel", "1/21"),
+                            ("drei Vierzigstel", "0.075"),  # 3/40
+                            ("ein Hundertstel", "0.01"), ("ein Tausendstel", "0.001")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "de"), [(text, value, F)])
+
+    def test_a_teen_part_word_alone_reads_as_hundertstel_does(self):
+        # no 3/10 or 9/10 inside the word
+        self.assertEqual(read("Dreizehntel", "de"), [])
+        self.assertEqual(read("Neunzehntel", "de"), [])
+
+    def test_a_separate_count_and_a_glued_quarter_are_unchanged(self):
+        self.assertEqual(read("drei Zehntel", "de"), [("drei Zehntel", "0.3", F)])
+        self.assertEqual(read("dreiviertel", "de"), [("dreiviertel", "0.75", F)])
+
+    def test_swiss_and_liechtenstein_german_read_the_singular_part_word(self):
+        for lang in ("de-CH", "de-LI"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("ein Drittel", lang), [("ein Drittel", "1/3", F)])
+                self.assertEqual(read("drei Viertel", lang), [("drei Viertel", "0.75", F)])
+
+
 class TestScales(unittest.TestCase):
     def test_milliarde_is_ten_to_the_ninth_in_both_scales(self):
         for scale in (Scale.LONG, Scale.SHORT):
@@ -505,18 +532,6 @@ class TestLanguageTags(unittest.TestCase):
 
 class TestOpenIssues(unittest.TestCase):
     # Rows each open issue lists. The expected value is the issue's, worked out by hand.
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/215")
-    def test_dreizehntel_is_one_thirteenth(self):
-        self.assertEqual(read("dreizehntel", "de"), [("dreizehntel", "1/13", F)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/215")
-    def test_neunzehntel_is_one_nineteenth(self):
-        self.assertEqual(read("neunzehntel", "de"), [("neunzehntel", "1/19", F)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/215")
-    def test_ein_dreizehntel_is_one_thirteenth(self):
-        self.assertEqual(read("ein Dreizehntel", "de"), [("ein Dreizehntel", "1/13", F)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/216")
     def test_hundred_and_three_quarters_compound(self):
