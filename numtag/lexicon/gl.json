@@ -1,5 +1,5 @@
 {
-  "format_version": 18,
+  "format_version": 21,
  "settings": {
   "scale": {
    "value": "long",
@@ -119,6 +119,13 @@
     "de"
    ],
    "source": "RAG Normas 16.4 Partitivos: \"medio, -a\", \"terzo, -a\", \"cuarto, -a\", \"onceavo, -a\", \"doceavo, -a\", \"centésimo, -a\", \"milésimo, -a\", \"millonésimo, -a\"; \"a partir de 1/11 [...] o partitivo faise engadindo ao cardinal o sufixo -avo: (1/16) un dezaseisavo\""
+  },
+  "denominator_suffix": {
+   "value": [
+    "avo",
+    "avos"
+   ],
+   "source": "RAG e ILG, Normas ortográficas e morfolóxicas do idioma galego, 23.ª ed. (2012), §16.4, p. 101: \"o partitivo faise engadindo ao cardinal o sufixo -avo: (1/16) un dezaseisavo, (2/29) dous vinte e noveavos\". The reader cuts the suffix from the last cardinal word."
   },
   "denominator_particle": {
    "value": [],

@@ -411,12 +411,12 @@ def test_cued_bare_bai_reads_100(text, expected):
     assert zh(text) == expected
 
 
-# With no cue, 百 is part of a word and reads nothing; 百分之 is a fraction
-# marker, so only 58 reads.
+# With no cue, 百 is part of a word and reads nothing. Before 分之, 百 is the
+# denominator: 百分之五十八 is 58/100.
 @pytest.mark.parametrize("text, expected", [
     ("老百姓", []), ("百姓", []), ("百货", []), ("百度", []), ("百合", []),
     ("百分比", []), ("百家", []), ("百花齐放", []), ("千百", [("千", "1000", C)]),
-    ("百分之五十八", [("五十八", "58", C)])])
+    ("百分之五十八", [("百分之五十八", "0.58", "fraction")])])
 def test_uncued_bai_is_no_count(text, expected):
     assert zh(text) == expected
 

@@ -39,13 +39,13 @@ def _issue_305(lang: str, text: str) -> bool:
     return lang in ("pt-PT", "pt-BR") and bool(ISSUE_305.search(text))
 
 
-ISSUE_315 = re.compile(r"\b(?:veinti[a-z]+|(?:cuarent|cincuent|sesent|setent|ochent|novent)a?|treintai[a-z]+|"
-                       r"[a-z]+ientos[a-z]*|ciento[a-z]+|[a-z]*mil[a-z]*)avos?\b|\w+(?:mil|llon)ésim[oa]s?\b|^ésimo$"
+ISSUE_315 = re.compile(r"\w+(?:mil|llon)ésim[oa]s?\b|^ésimo$"
                        r"|^(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien)avo$")  # the rest part of "treintaiunavo", "mildiezavo"
 
 
 def _issue_315(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/315: the es reader misses -avo words past 30, veinti- -avo words, and fused scale ordinals."""
+    """https://github.com/TigreGotico/numtag/issues/315: the es reader misses fused scale ordinals ("dosmilésimo"); a unit with "avo" is a
+    part of a fused word in the writer rules and no fraction of its own."""
     return lang == "es" and bool(ISSUE_315.search(text))
 
 
@@ -150,9 +150,9 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
-def _issue_640(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/640: the ast reader misses a fused -avu word ("trentaiunavu"),
-    so the parts that the writer fuses do not read alone: a unit with "avu" and a count with no accent."""
+def _ast_fused_part(lang: str, text: str) -> bool:
+    """The parts of a fused -avu word ("trentaiunavu") in the writer rules: a unit with "avu" is no fraction of
+    its own, and a count with no accent is no word outside the fused word."""
     return lang == "ast" and bool(re.fullmatch(r"(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)avu"
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
@@ -160,7 +160,7 @@ def _issue_640(lang: str, text: str) -> bool:
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
-    "ast": (_issue_640,),
+    "ast": (_ast_fused_part,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),

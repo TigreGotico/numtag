@@ -1250,6 +1250,40 @@ class Grammar:
                       parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
                 for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
 
+    def particle_end(self, i: int) -> int | None:
+        """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
+        for particle in self.lex.denominator_first_particles:
+            j, text = i, ""
+            while j < len(self.tokens) and len(text) < len(particle) and not self.tokens[j].is_digits:
+                text += self.tokens[j].norm
+                j += 1
+            if text == particle:
+                return j
+        return None
+
+    def denominator_first_tail(self, run: tuple[Group, ...]) -> list[Parse]:
+        """"三分之一" is 1/3: the cardinal names the parts, a particle of
+        ``denominator_first_particles`` follows, and the cardinal after it
+        counts the parts."""
+        last = run[-1]
+        if not self.lex.denominator_first_particles or last.decimal:
+            return []
+        j = self.particle_end(last.end)
+        if j is None or j == len(self.tokens) or not self.starts_number(j):
+            return []
+        shares = _sum(run)
+        if not shares.is_whole() or shares.is_zero():
+            return []
+        denominator = _piece(Role.DENOMINATOR, run[0].start, j, shares)
+        found = []
+        for numerator in self.cardinals(j):
+            count = _sum(numerator)
+            if numerator[-1].decimal or not count.is_whole() or count.is_zero():
+                continue
+            found.append(Parse(numerator[-1].end, Rational(_whole(count), shares.canonical()), Kind.FRACTION,
+                               parts=denominator + _piece(Role.COUNT, j, numerator[-1].end, count)))
+        return found
+
     # Other numbers ----------------------------------------------------
 
     def fractions(self, i: int) -> list[Parse]:
@@ -1281,7 +1315,8 @@ class Grammar:
                             for e in self._readings(read[0], "denominator"))):
             numerators.append((read[0], read[1].numerator))
         # "doze avos": the particle is in the denominator
-        found = [Parse(end + 1, Rational("1", value), parts=below(i, end + 1, value)) for end, value in numerators
+        found = [Parse(end + 1, Rational("1", value), parts=below(i, end + 1, value))
+                 for end, value in numerators + self._thousands(i, counted=False)
                  if _above_ten(value) and self._is_word(end, self.lex.denominator_particles)]
         # "ربع" alone is a quarter, "ثلثان" two thirds
         found += [Parse(i + 1, Rational(e.numerator, e.value), ambiguous=e.ambiguous, parts=below(i, i + 1, e.value))
@@ -1339,7 +1374,7 @@ class Grammar:
                           for p in self.ordinals(end)
                           if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
                           and _above_ten(_whole(p.value))]
-            for after, denominator in self.small(end, nonzero=True):
+            for after, denominator in self.small(end, nonzero=True) + self._thousands(end):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
                                        parts=count + below(end, after + 1, denominator)))
@@ -1352,6 +1387,13 @@ class Grammar:
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
         return found
+
+    def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
+        """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can
+        follow: "dos mil avos". Without ``counted``, the scale word has no count: in "tres mil un avos" the
+        three counts the parts."""
+        return [(run[-1].end, _whole(_sum(run))) for run in self.cardinals(i)
+                if run[0].exponent and _sum(run).is_whole() and (counted or run[0].end == i + 1)]
 
     def _glued_compound_denominators(self, i: int) -> list[tuple[int, str]]:
         """(end, value) of a denominator written as one word whose last part
@@ -1918,6 +1960,7 @@ class Grammar:
             found += self.collective_tail(run) + self.of_tail(run) + self.half_tail(run)
             found += self.decimal_tail(run) + self.fraction_tail(run) + self.half_collective_tail(run)
             found += self.case_fraction_tail(run)
+            found += self.denominator_first_tail(run)
         # "jedna stotina" is also 1/100: the word for one rests on the homograph, as an article does
         if weak := [Rational(e.value) for e in self._readings(i + 1, "collective") if e.ambiguous]:
             found = [replace(p, ambiguous=True) if p.end == i + 2 and p.value in weak else p for p in found]

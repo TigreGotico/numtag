@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.16.3a1](https://github.com/TigreGotico/numtag/tree/1.16.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.1a1...1.16.3a1)
+
+**Merged pull requests:**
+
+- perf: the writer finds a rule with a bisect on the sorted bases [\#666](https://github.com/TigreGotico/numtag/pull/666) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(de\): a count glued to a fraction suffix is the denominator [\#665](https://github.com/TigreGotico/numtag/pull/665) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(fr\): a half before a unit with a hyphen is read [\#657](https://github.com/TigreGotico/numtag/pull/657) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.0a1...1.16.1a1)
+
+**Merged pull requests:**
+
+- fix\(es,gl,ast\): read a cardinal with a fraction suffix in one word [\#662](https://github.com/TigreGotico/numtag/pull/662) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.16.0a1](https://github.com/TigreGotico/numtag/tree/1.16.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.1a1...1.16.0a1)
@@ -602,10 +620,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.6a1...0.53.7a1)
 
-**Merged pull requests:**
-
-- fix: offer fraction words as variants of a decimal [\#487](https://github.com/TigreGotico/numtag/pull/487) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.6a1](https://github.com/TigreGotico/numtag/tree/0.53.6a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.5a1...0.53.6a1)
@@ -642,10 +656,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a1...0.53.3a2)
 
-**Merged pull requests:**
-
-- perf: precompute per-token readings and skip the ordinal step past the last ordinal word [\#488](https://github.com/TigreGotico/numtag/pull/488) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.3a1](https://github.com/TigreGotico/numtag/tree/0.53.3a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.2a1...0.53.3a1)
@@ -674,10 +684,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a2...0.53.1a3)
 
-**Merged pull requests:**
-
-- test: pin numtag-benchmark 0dae612, add zh and ja floors [\#491](https://github.com/TigreGotico/numtag/pull/491) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.1a2](https://github.com/TigreGotico/numtag/tree/0.53.1a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a1...0.53.1a2)
@@ -693,10 +699,6 @@
 ## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a1...0.52.1a2)
-
-**Merged pull requests:**
-
-- docs\(bn\): ঋণ is writer-only; Indian digit grouping now reads [\#485](https://github.com/TigreGotico/numtag/pull/485) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.52.1a1](https://github.com/TigreGotico/numtag/tree/0.52.1a1) (2026-11-29)
 

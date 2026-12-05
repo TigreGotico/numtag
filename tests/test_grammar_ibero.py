@@ -683,5 +683,66 @@ def test_es_the_fused_ordinals_of_19_23_and_31_to_39(text, expected):
     assert read(text, "es") == expected
 
 
+# 3/40 = 0.075, 3/32 = 0.09375, 3/2000 = 0.0015, 3/200 = 0.015; the other values have no finite decimal
+@pytest.mark.parametrize("text, lang, expected", [
+    # DPD «fraccionarios»: the -avo words are "una sola palabra: treceava, catorceava, cientounava"
+    ("Le toca tres cuarentavos del total.", "es", [("tres cuarentavos", "0.075", F)]),
+    ("un cuarentavo", "es", [("un cuarentavo", "0.025", F)]),
+    ("tres treintaidosavos", "es", [("tres treintaidosavos", "0.09375", F)]),
+    ("cinco veintidosavos", "es", [("cinco veintidosavos", "5/22", F)]),
+    ("dos cientounavos", "es", [("dos cientounavos", "2/101", F)]),
+    ("tres doscientosavos", "es", [("tres doscientosavos", "0.015", F)]),
+    ("tres milunavos", "es", [("tres milunavos", "3/1001", F)]),
+    ("tres dosmilavos", "es", [("tres dosmilavos", "0.0015", F)]),
+    # 2345 = 5 x 7 x 67
+    ("cuatro dosmiltrescientoscuarentaicincoavos", "es", [("cuatro dosmiltrescientoscuarentaicincoavos", "4/2345", F)]),
+    # RAG Normas §16.4: "(1/16) un dezaseisavo, (2/29) dous vinte e noveavos"
+    ("dous vinte e noveavos", "gl", [("dous vinte e noveavos", "2/29", F)]),
+    ("tres trintaavos", "gl", [("tres trintaavos", "0.1", F)]),
+    ("cinco cento onceavos", "gl", [("cinco cento onceavos", "5/111", F)]),
+    ("tres dous milavos", "gl", [("tres dous milavos", "0.0015", F)]),
+    # Gramática de la llingua asturiana p. 135: "ventiunavu", "trentavu"
+    ("un trentaiunavu", "ast", [("un trentaiunavu", "1/31", F)]),
+    ("tres trentaiunavos", "ast", [("tres trentaiunavos", "3/31", F)]),
+    ("dos cientuventiunavos", "ast", [("dos cientuventiunavos", "2/121", F)]),
+    ("tres dosmilavos", "ast", [("tres dosmilavos", "0.0015", F)]),
+    ("un millonavu", "ast", [("un millonavu", "0.000001", F)]),
+])
+def test_issues_315_640_a_cardinal_with_a_denominator_suffix_in_one_word_is_a_fraction(text, lang, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    # no cardinal before the suffix
+    ("dos centavos y tres pavos bravos", "es", [("dos", "2", C), ("tres", "3", C)]),
+    ("los esclavos", "es", []),
+    # the suffix is no word of its own in Galician and Asturian
+    ("tres trinta avos", "gl", [("tres", "3", C), ("trinta", "30", C)]),
+    ("tres trenta avos", "ast", [("tres", "3", C), ("trenta", "30", C)]),
+    # a unit with the suffix is no fraction, and the unit inside the word is no number
+    ("tres seisavos", "es", [("tres", "3", C)]),
+    ("dos diezavos", "es", [("dos", "2", C)]),
+    ("dos unavos", "gl", []),
+    ("seisavo", "es", []),
+    # no count before the scale word: no fraction, and no million that stops inside the word
+    ("un millonavo", "es", []),
+    # a word of the lexicon keeps its reading
+    ("tres octavos", "es", [("tres octavos", "0.375", F)]),
+    ("tres onceavos", "gl", [("tres onceavos", "3/11", F)]),
+])
+def test_a_word_that_is_no_cardinal_with_a_suffix_does_not_split(text, lang, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    ("tres dos mil avos", "es", [("tres dos mil avos", "0.0015", F)]),
+    ("tres mil un avos", "es", [("tres mil un avos", "3/1001", F)]),
+    ("um mil e um avos", "pt-PT", [("um mil e um avos", "1/1001", F)]),
+    ("três dois mil avos", "pt-PT", [("três dois mil avos", "0.0015", F)]),
+])
+def test_the_particle_follows_a_denominator_of_a_thousand_or_more(text, lang, expected):
+    assert read(text, lang) == expected
+
+
 if __name__ == "__main__":
     unittest.main()
