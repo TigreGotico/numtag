@@ -719,6 +719,13 @@ def test_issues_315_640_a_cardinal_with_a_denominator_suffix_in_one_word_is_a_fr
     # the suffix is no word of its own in Galician and Asturian
     ("tres trinta avos", "gl", [("tres", "3", C), ("trinta", "30", C)]),
     ("tres trenta avos", "ast", [("tres", "3", C), ("trenta", "30", C)]),
+    # a unit with the suffix is no fraction, and the unit inside the word is no number
+    ("tres seisavos", "es", [("tres", "3", C)]),
+    ("dos diezavos", "es", [("dos", "2", C)]),
+    ("dos unavos", "gl", []),
+    ("seisavo", "es", []),
+    # no count before the scale word: no fraction, and no million that stops inside the word
+    ("un millonavo", "es", []),
     # a word of the lexicon keeps its reading
     ("tres octavos", "es", [("tres octavos", "0.375", F)]),
     ("tres onceavos", "gl", [("tres onceavos", "3/11", F)]),

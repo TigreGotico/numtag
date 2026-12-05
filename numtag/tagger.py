@@ -11,7 +11,7 @@ from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, Unsupporte
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import SIGNS, PeriodCues, Token, fold, tokenize
+from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokenize
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -82,6 +82,9 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
         mentions += _tag_run(text, lexicon, run)
+    # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
+    suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
+    mentions = [m for m in mentions if m.char_span[1] not in suffixes]
     # "1/0" is a fraction with a zero denominator: it has no value, so its
     # digits give no mention. A chain of slashes ("3/5/2025") is no fraction.
     after_slash = [k > 0 and t.gap == "/" for k, t in enumerate(tokens)] + [False]

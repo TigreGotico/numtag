@@ -1358,8 +1358,6 @@ class Grammar:
         """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can
         follow: "dos mil avos". Without ``counted``, the scale word has no count: in "tres mil un avos" the
         three counts the parts."""
-        if not self.lex.denominator_particles:
-            return []
         return [(run[-1].end, _whole(_sum(run))) for run in self.cardinals(i)
                 if run[0].exponent and _sum(run).is_whole() and (counted or run[0].end == i + 1)]
 
