@@ -287,9 +287,11 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             i += 1
             continue
         best = max(parses, key=lambda p: p.end)
-        # a cued word before a denominator-first particle is a number only inside the whole fraction
+        # a cued word beside a denominator-first particle is a number only inside the whole fraction
         if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
-                and number_grammar.particle_end(best.end) is not None:
+                and (number_grammar.particle_end(best.end) is not None
+                     or any(number_grammar.particle_end(start - len(p)) == start
+                            for p in lexicon.denominator_first_particles if len(p) <= start)):
             i += 1
             continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)

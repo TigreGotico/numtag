@@ -91,6 +91,10 @@ class TestReadFractions:
         ("zh", "差三分之多", [("三", "3", "cardinal")]),
         ("zh", "三点十五分之前", [("三", "3", "cardinal"), ("十五", "15", "cardinal")]),
         ("zh", "十分之难", []),
+        # 百 after 之 with no fraction before it is a word: 总之 'in short', 百姓 'common people'
+        ("zh", "总之百姓", []), ("zh", "之百年", []), ("zh", "其中之百人", []), ("zh", "分之百", []),
+        ("zh", "十之百倍", [("十", "10", "cardinal")]),
+        ("zh", "百分之百分之百", [("百分之百", "1", "fraction")]),
         ("zh", "百分之零点五", [("零", "0", "cardinal"), ("五", "5", "cardinal")]),
         ("ja", "三分の遅れ", [("三", "3", "cardinal")]), ("ja", "五分の休憩", [("五", "5", "cardinal")]),
         ("ja", "十分の休み", []), ("ja", "二十分の遅刻", [("二十", "20", "cardinal")]),
