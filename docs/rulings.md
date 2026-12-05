@@ -705,6 +705,15 @@ An English denominator above twenty is an ordinal of several words, with a hyphe
 
 > U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf), 6.38: "twenty-three thirtieths", "twenty-one thirty-seconds"
 
+The plural-ordinal rule holds in every language whose lexicon has `fraction_agreement`. A count above one and a plural ordinal of several words above ten name the parts of that ordinal. A count of a thousand or more counts the parts too, but the words also read as one plural ordinal ("les mille vingt-cinquièmes" are the 1025th ones), so that reading has the confidence 0.4. A count that ends in a round group also has the confidence 0.4: "trois cents vingt-cinquièmes" is 300/25 or 3/125. A count never ends inside a word, so "tremilacento ventunesimi" is 3100/21.
+
+```python
+>>> read("mille vingt-cinquièmes", "fr-FR")
+[('mille vingt-cinquièmes', '40')]
+>>> read("tremilacento ventunesimi", "it")
+[('tremilacento ventunesimi', '3100/21')]
+```
+
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
 
 ```python

@@ -1401,10 +1401,13 @@ class Grammar:
                                 parts=count + below(end, run[-1].end, _whole(_sum(run))))
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
-        # "one thousand twenty-fifths": a count of a thousand or more
+        # "one thousand twenty-fifths", "mille vingt-cinquièmes": a count of a thousand or more. The
+        # words also read as one plural ordinal ("les mille vingt-cinquièmes"), so the reading is a homograph
         if self.lex.fraction_agreement:
             for end, numerator in self._thousands(i):
-                found += self._plural_ordinal_parts(i, end, numerator)
+                if end < len(self.tokens) and self.tokens[end].glued:
+                    continue  # "tremila|cento": the count ends with its word
+                found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
         return found
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:

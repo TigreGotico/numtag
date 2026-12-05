@@ -411,3 +411,14 @@ class TestOpenIssues(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mille vingt-cinquièmes", "fr-FR", "40"),  # 1000/25
+    ("trois cents vingt-cinquièmes", "fr-FR", "12"),  # 300/25
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]
