@@ -72,7 +72,9 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
                     unspaced_cues=lexicon.unspaced_cues, cued_numbers=lexicon.cued_numbers,
                     denominator_suffixes=lexicon.denominator_suffixes, suffix_cardinals=lexicon.unaccented_number_words,
-                    suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")))
+                    suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")),
+                    halves=lexicon.half_words,
+                    half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset())
 
 
 def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:

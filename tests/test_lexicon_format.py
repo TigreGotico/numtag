@@ -207,6 +207,14 @@ class TestVersion(unittest.TestCase):
                     ValueError, "variant: the key 'group_mark_forms' in settings needs format_version 3"):
                 load.__wrapped__("variant")
 
+    def test_the_setting_of_version_22_in_an_older_file_is_refused_by_name(self):
+        variants = Variants(self)
+        data = _file("fr-FR")
+        data["format_version"] = 21
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the key 'half_unit_hyphen' in settings needs format_version 22"):
+            load.__wrapped__("variant")
+
     def test_a_setting_of_version_5_in_an_older_file_is_refused_by_name(self):
         variants = Variants(self)
         for version in (1, 2, 3, 4):
@@ -346,6 +354,7 @@ class TestVersion(unittest.TestCase):
         variants = Variants(self)
         data = _file("fr-FR")
         data["format_version"] = 16
+        del data["settings"]["half_unit_hyphen"]
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: the key 'decimal_unit_word' in words needs format_version 17"):
             load.__wrapped__("variant")

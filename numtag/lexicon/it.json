@@ -32,7 +32,7 @@
     "fraction_of": {"value": ["di"], "source": "\"un terzo di dozzina\": a fraction of a collective noun multiplies it."},
     "denominator_particle": {"value": [], "source": "Italian has no particle like pt \"avos\"."},
     "class_noun": {"value": [], "source": "No Italian class noun is read."},
-    "half_unit": {"value": [], "source": "\"e mezzo\" follows the noun in Italian (\"un chilo e mezzo\")."},
+    "half_unit": {"value": [], "source": "No unit is listed: no Italian text with a half between a scale word and a unit was found."},
     "abbreviation": {"value": [], "source": "No Italian abbreviation is read."},
     "lone_decimal_mark": {"value": [",", "."], "source": "Structural, no external source: a group mark stands only between digits, so a point right before the first digit marks decimals, as in pt-PT: \".5\" is 0.5. CLDR 48 it number symbols: decimal \",\", so \",5\" is 0.5."},
     "range_cue": {"value": ["tra"], "source": "Treccani, \"tra\": \"ci incontreremo tra le sei e le otto, o nell’intervallo tra il primo e il secondo atto\"."},

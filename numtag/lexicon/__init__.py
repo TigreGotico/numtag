@@ -48,8 +48,8 @@ FORMAT_VERSION = 23
 # version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
 # only a version 19 file the key ``variants`` in a case of a form, only a
 # version 20 file the key ``names`` in a variant of a form, only a version
-# 21 file the keys of V21_SETTINGS and V21_WORDS, and only a version 23 file
-# the keys of V23_WORDS. Version 22 adds no key.
+# 21 file the keys of V21_SETTINGS and V21_WORDS, only a version 22 file the
+# keys of V22_SETTINGS, and only a version 23 file the keys of V23_WORDS.
 READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)
 WRITER_VERSION = 2
 V3_VERSION = 3
@@ -71,6 +71,7 @@ V18_VERSION = 18
 V19_VERSION = 19
 V20_VERSION = 20
 V21_VERSION = 21
+V22_VERSION = 22
 V23_VERSION = 23
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
@@ -442,6 +443,7 @@ class Lexicon:
     # et un" is 101, "deux cent et un" is two numbers, and "cent et un
     # million" is 100 and a million.
     joiner_after_hundred_one: bool = False
+    half_unit_hyphen: bool = False
     # A percent phrase names the percent sign with no number before it too:
     # "tanto por ciento" holds no 100.
     percent_phrase_is_no_number: bool = False
@@ -580,6 +582,10 @@ class Lexicon:
         return frozenset(self.readings) | self.joiners | self.and_a_half
 
     @cached_property
+    def half_words(self) -> frozenset[str]:
+        return frozenset(w for w, entries in self.readings.items() if any(e.role == "half" for e in entries))
+
+    @cached_property
     def fraction_words(self) -> frozenset[str]:
         """Every word that a fraction needs at least one of. A parts-of or
         per-hundred fraction closes with a ``fraction_part`` word, so its
@@ -685,6 +691,7 @@ DEFAULT_SETTINGS = {
     "joiner_thousand_one_only": False,
     "joiner_thousand_hundreds": False,
     "joiner_after_hundred_one": False,
+    "half_unit_hyphen": False,
     "percent_phrase_is_no_number": False,
     "article_after_noun": False,
     "fraction_after_scale": False,
@@ -813,6 +820,7 @@ ENTRY_KEYS = {
 V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
 # Keys that only a version 5 file holds.
 V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
+V22_SETTINGS = frozenset(("half_unit_hyphen",))
 # Keys that only a version 8 file holds.
 V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
 V8_WORDS = frozenset(("unspaced_word",))
@@ -900,6 +908,7 @@ def _check(lang: str, data: dict) -> None:
     _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V22_SETTINGS, V22_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V10_WORDS, V10_VERSION)
     for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
         _needs(lang, data, "a cue of 'unspaced_cued_word'", cue, V11_WORDS, V11_VERSION)
@@ -1033,8 +1042,11 @@ def _read(lang: str) -> dict:
     if "extends" not in data:
         return data
     base = _read(data["extends"])
-    entries = {(e["word"], e["role"]): e for e in base.get("entries", [])}
-    entries.update({(e["word"], e["role"]): e for e in data.get("entries", [])})
+    # the singular and the plural of a part word are two entries: "ein Drittel", "zwei Drittel"
+    def key(e: dict) -> tuple:
+        return e["word"], e["role"], e.get("plural", False)
+    entries = {key(e): e for e in base.get("entries", [])}
+    entries.update({key(e): e for e in data.get("entries", [])})
     merged = {"format_version": max(data["format_version"], base["format_version"]),
               "settings": {**base["settings"], **data.get("settings", {})},
               "words": {**base["words"], **data.get("words", {})},
@@ -1310,6 +1322,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiner_thousand_one_only=settings["joiner_thousand_one_only"],
         joiner_thousand_hundreds=settings["joiner_thousand_hundreds"],
         joiner_after_hundred_one=settings["joiner_after_hundred_one"],
+        half_unit_hyphen=settings["half_unit_hyphen"],
         percent_phrase_is_no_number=settings["percent_phrase_is_no_number"],
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
         count_of=frozenset(words["count_of"]),
