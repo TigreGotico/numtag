@@ -1,9 +1,9 @@
 """Load a language's number words from its JSON file.
 
 The file format is specified in docs/lexicon-format.md and by
-lexicon.schema.json. Every file names its ``format_version``. The loader
-refuses a file with a version it does not know, and a key that it does not
-read, by name.
+lexicon.schema.json. Every file names the one ``format_version`` that the
+loader reads. The loader refuses a file with another version, and a key
+that it does not read, by name.
 
 Each entry names a word, its role and its value, with the facts the form
 shows (gender, plural, ambiguous) and the source of the rule. Each setting
@@ -31,48 +31,6 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 _HERE = Path(__file__).parent
 
 FORMAT_VERSION = 23
-# A version 1 file stays valid; only a version 2 file or newer may hold a
-# ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
-# V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
-# only a version 5 file or newer the keys of V5_SETTINGS, and only a version
-# 6 file or newer the entry key ``context`` and the ``cue_`` word lists, only
-# a version 7 file or newer the decimal key ``variant_word``, only a version 8
-# file or newer the keys of V8_SETTINGS and V8_WORDS, only a version 9 file or
-# newer the keys of V9_SETTINGS, only a version 10 file or newer the keys of
-# V10_WORDS, only a version 11 file or newer the cue keys of V11_WORDS, only a
-# version 12 file or newer the keys of V12_WORDS, only a version 13 file or
-# newer the scale entry keys of V13_SCALE_KEYS, only a version 14 file or newer
-# the fraction key ``variant_words``, only a version 15 file or newer the
-# fraction key ``scale_words``, only a version 16 file the plural category
-# keys of a decimal case and the key ``zero`` of its whole word, only a
-# version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
-# only a version 19 file the key ``variants`` in a case of a form, only a
-# version 20 file the key ``names`` in a variant of a form, only a version
-# 21 file the keys of V21_SETTINGS and V21_WORDS, only a version 22 file the
-# keys of V22_SETTINGS, and only a version 23 file the keys of V23_WORDS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)
-WRITER_VERSION = 2
-V3_VERSION = 3
-V4_VERSION = 4
-V5_VERSION = 5
-V6_VERSION = 6
-V7_VERSION = 7
-V8_VERSION = 8
-V9_VERSION = 9
-V10_VERSION = 10
-V11_VERSION = 11
-V12_VERSION = 12
-V13_VERSION = 13
-V14_VERSION = 14
-V15_VERSION = 15
-V16_VERSION = 16
-V17_VERSION = 17
-V18_VERSION = 18
-V19_VERSION = 19
-V20_VERSION = 20
-V21_VERSION = 21
-V22_VERSION = 22
-V23_VERSION = 23
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -816,31 +774,9 @@ ENTRY_KEYS = {
 }
 
 
-# Keys that only a version 3 file or newer holds.
-V3_SETTINGS = frozenset(("roman_ordinal_suffix", "group_mark_forms"))
-# Keys that only a version 5 file holds.
-V5_SETTINGS = frozenset(("joiner_after_hundred_one",))
-V22_SETTINGS = frozenset(("half_unit_hyphen",))
-# Keys that only a version 8 file holds.
-V8_SETTINGS = frozenset(("word_spaces", "joiner_marks_gap", "last_place_abbreviated"))
-V8_WORDS = frozenset(("unspaced_word",))
-# Keys that only a version 9 file holds.
-V9_SETTINGS = frozenset(("digit_grouping", "cardinal_count_top"))
-# Keys that only a version 10 file holds.
-V10_WORDS = frozenset(("unspaced_cued_word",))
-# The keys of a cue of ``unspaced_cued_word`` that only version 11 reads.
-V11_WORDS = frozenset(("words",))
-# Keys that only a version 12 file holds.
-V12_WORDS = frozenset(("cued_number",))
-V17_WORDS = frozenset(("decimal_unit_word",))
-V21_WORDS = frozenset(("denominator_suffix",))
-V21_SETTINGS = frozenset(("denominator_suffix_joiner",))
-V23_WORDS = frozenset(("denominator_first_particle",))
-# The keys of a scale entry that only version 13 reads.
-V13_SCALE_KEYS = frozenset(("weak_alone",))
-# The word lists whose item holds cues.
-CUED_WORDS = V10_WORDS | V12_WORDS
-V3_ENTRY_KEYS = {"ordinal_suffix": frozenset(("after", "cased"))}
+# The word lists whose item holds cues, and the keys of such a cue.
+CUED_WORDS = ("unspaced_cued_word", "cued_number")
+CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
 CUE_KEYS = frozenset(("prev", "next", "then", "source"))
 
 
@@ -850,42 +786,23 @@ def _refuse(lang: str, where: str, found, allowed) -> None:
 
 
 def _check(lang: str, data: dict) -> None:
-    """Refuse a file with an unknown format version or a key that the loader does not read."""
-    if data.get("format_version") not in READABLE_VERSIONS:
-        raise ValueError(f"{lang}: format_version {data.get('format_version')!r} is unknown; "
-                         f"this loader reads versions {', '.join(map(str, READABLE_VERSIONS))}")
+    """Refuse a file with another format version or a key that the loader does not read."""
+    if (version := data.get("format_version")) != FORMAT_VERSION:
+        raise ValueError(f"{lang}: format_version {version!r} is unknown; this loader reads version {FORMAT_VERSION}")
     _refuse(lang, "the lexicon", data, TOP_KEYS)
     if "writer" in data:
-        if data["format_version"] < WRITER_VERSION:
-            raise ValueError(f"{lang}: a writer block needs format_version {WRITER_VERSION}")
         if data["writer"] is not None:
             _check_writer(lang, data["writer"])
-            if data["format_version"] < V4_VERSION and (keys := _v4_keys(data["writer"])):
-                raise ValueError(f"{lang}: the writer {', '.join(keys)} needs format_version {V4_VERSION}")
-            _needs(lang, data, "decimal", data["writer"]["decimal"], ("variant_word",), V7_VERSION)
-            _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("variant_words",), V14_VERSION)
-            _needs(lang, data, "fraction", data["writer"].get("fraction") or {}, ("scale_words",), V15_VERSION)
-            if data["format_version"] < V19_VERSION and any(
-                    "variants" in by for form in data["writer"]["forms"].values()
-                    for by in form.get("case", {}).values() if isinstance(by, dict)):
-                raise ValueError(f"{lang}: the key 'variants' in a case of a form needs format_version {V19_VERSION}")
-            if data["format_version"] < V20_VERSION and any("names" in variant for variant in _variants(data["writer"])):
-                raise ValueError(f"{lang}: the key 'names' in a variant of a form needs format_version {V20_VERSION}")
-            if data["format_version"] < V16_VERSION and (keys := _v16_keys(data["writer"]["decimal"])):
-                raise ValueError(f"{lang}: the decimal key {', '.join(map(repr, keys))} needs format_version {V16_VERSION}")
-            if data["format_version"] < V18_VERSION and (keys := _v18_keys(data["writer"])):
-                raise ValueError(f"{lang}: the writer {', '.join(keys)} needs format_version {V18_VERSION}")
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}
-    _needs(lang, data, "words", data.get("words", {}), cue_lists, V6_VERSION)
     for section, allowed in (("settings", SETTINGS), ("words", WORDS | cue_lists)):
         _refuse(lang, section, data.get(section, ()), allowed)
         for name, item in data.get(section, {}).items():
             _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in CUED_WORDS else set()))
-    for name, verdicts in (("unspaced_cued_word", ("number", "word")), ("cued_number", ("number", "word"))):
+    for name in CUED_WORDS:
         for cue in data.get("words", {}).get(name, {}).get("context", ()):
-            _check_cue(lang, f"a cue of {name!r}", cue, verdicts, CUE_KEYS | V11_WORDS)
+            _check_cue(lang, f"a cue of {name!r}", cue, ("number", "word"), CUED_WORD_CUE_KEYS)
             if unknown := sorted(set(cue.get("words", ())) - set(data["words"][name]["value"])):
                 raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are not in {name!r}")
     for name, item in data.get("inflection", {}).items():
@@ -897,26 +814,8 @@ def _check(lang: str, data: dict) -> None:
         allowed = SCALE_OF_KEYS if role == "denominator" and "scale_of" in spec else ENTRY_KEYS.get(role)
         if allowed and not spec.keys() <= allowed:
             _refuse(lang, f"entry {spec['word']!r} of role {role!r}", spec, allowed)
-        _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V3_ENTRY_KEYS.get(role, ()), V3_VERSION)
-        _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, ("context",), V6_VERSION)
-        if role in SCALE_ROLES:
-            _needs(lang, data, f"entry {spec['word']!r} of role {role!r}", spec, V13_SCALE_KEYS, V13_VERSION)
         for cue in spec.get("context", ()):
             _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
-    _needs(lang, data, "settings", data.get("settings", {}), V3_SETTINGS, V3_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V5_SETTINGS, V5_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V8_SETTINGS, V8_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V8_WORDS, V8_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V9_SETTINGS, V9_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V22_SETTINGS, V22_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V10_WORDS, V10_VERSION)
-    for cue in data.get("words", {}).get("unspaced_cued_word", {}).get("context", ()):
-        _needs(lang, data, "a cue of 'unspaced_cued_word'", cue, V11_WORDS, V11_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V12_WORDS, V12_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V17_WORDS, V17_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V21_WORDS, V21_VERSION)
-    _needs(lang, data, "settings", data.get("settings", {}), V21_SETTINGS, V21_VERSION)
-    _needs(lang, data, "words", data.get("words", {}), V23_WORDS, V23_VERSION)
 
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
@@ -924,53 +823,6 @@ def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> Non
     if cue.get("then") not in verdicts or "source" not in cue or not ("prev" in cue or "next" in cue):
         raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
                          f"{', '.join(map(repr, verdicts))}")
-
-
-def _needs(lang: str, data: dict, where: str, found, new_keys, version: int) -> None:
-    """Refuse a key of ``version`` in a file of an older version."""
-    if data["format_version"] < version and (keys := sorted(set(found) & set(new_keys))):
-        raise ValueError(f"{lang}: the key {', '.join(map(repr, keys))} in {where} needs format_version {version}")
-
-
-def _variants(writer: dict) -> list[dict]:
-    """Every variant of every form of a writer block, in the sub-forms of a scale too."""
-    found = []
-    for form in writer["forms"].values():
-        for spec in (form, *form.get("scale", {}).values()):
-            found += spec["variants"]
-            for by_gender in spec.get("gender", {}).values():
-                found += by_gender
-            for by_case in spec.get("case", {}).values():
-                found += [v for part in (by_case.values() if isinstance(by_case, dict) else [by_case]) for v in part]
-    return found
-
-
-def _v18_keys(writer: dict) -> list[str]:
-    """The keys and values of the writer block that only version 18 reads: a plural entry with ``equals``, and
-    an empty ``zero`` whole word of a decimal case."""
-    found = ["plural key 'equals'"] * any("equals" in entry for entry in writer.get("plural", ()))
-    found += ["decimal whole word '' for zero"] * any(
-        spec["whole"].get("zero") == "" for spec in writer["decimal"].get("by_case", {}).values())
-    return found
-
-
-def _v16_keys(decimal: dict) -> list[str]:
-    """The keys of a decimal case and of its whole word that only version 16 reads."""
-    found = set()
-    for spec in decimal.get("by_case", {}).values():
-        found |= (set(spec) - DECIMAL_CASE_KEYS) | (set(spec["whole"]) - {"one", "other"})
-    return sorted(found)
-
-
-def _v4_keys(writer: dict) -> list[str]:
-    """The keys and values of the writer block that only version 4 reads."""
-    decimal = writer["decimal"]
-    found = [f"decimal key {key!r}" for key in ("variant_read", "by_case") if key in decimal]
-    found += ["decimal read 'fraction'"] * ("fraction" in [decimal.get("read"), *decimal.get("variant_read", [])])
-    for name, form in writer["forms"].items():
-        genders = [*form.get("gender", {}), *(g for by in form.get("case", {}).values() if isinstance(by, dict) for g in by)]
-        found += [f"gender 'plural' of form {name!r}"] * ("plural" in genders)
-    return found
 
 
 def _check_writer(lang: str, writer: dict) -> None:
@@ -1047,7 +899,7 @@ def _read(lang: str) -> dict:
         return e["word"], e["role"], e.get("plural", False)
     entries = {key(e): e for e in base.get("entries", [])}
     entries.update({key(e): e for e in data.get("entries", [])})
-    merged = {"format_version": max(data["format_version"], base["format_version"]),
+    merged = {"format_version": data["format_version"],
               "settings": {**base["settings"], **data.get("settings", {})},
               "words": {**base["words"], **data.get("words", {})},
               "inflection": {**base.get("inflection", {}), **data.get("inflection", {})},

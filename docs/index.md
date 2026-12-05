@@ -63,7 +63,7 @@ Read the pages in this order.
 | [languages/zh.md](languages/zh.md) | Chinese |
 | [languages/ja.md](languages/ja.md) | Japanese |
 | [adding-a-language.md](adding-a-language.md) | How to add a language and its writer block: the source rule, gold rows and the test gates |
-| [lexicon-format.md](lexicon-format.md) | The lexicon format, versions 1 to 16: every key with its type, default and effect, the schema, and the revision |
+| [lexicon-format.md](lexicon-format.md) | The lexicon format: every key with its type, default and effect, the schema, and the revision |
 
 ## Inside the library
 

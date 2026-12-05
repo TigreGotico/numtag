@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format versions 1 to 18",
+  "title": "numtag lexicon, format version 23",
   "type": "object",
   "properties": {
     "format_version": {
-      "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+      "const": 23
     },
     "extends": {
       "type": "string"
@@ -318,31 +318,6 @@
   },
   "required": [
     "format_version"
-  ],
-  "dependentSchemas": {
-    "writer": {"properties": {"format_version": {"enum": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]}}}
-  },
-  "allOf": [
-    {"if": {"properties": {"format_version": {"enum": [1, 2]}}}, "then": {"properties": {"entries": {"items": {"not": {"anyOf": [{"required": ["after"]}, {"required": ["cased"]}]}}}, "settings": {"not": {"anyOf": [{"required": ["roman_ordinal_suffix"]}, {"required": ["group_mark_forms"]}]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"not": {"anyOf": [{"required": ["variant_read"]}, {"required": ["by_case"]}, {"properties": {"read": {"const": "fraction"}}, "required": ["read"]}]}}, "forms": {"additionalProperties": {"properties": {"gender": {"not": {"required": ["plural"]}}, "case": {"additionalProperties": {"not": {"type": "object", "required": ["plural"]}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4]}}}, "then": {"properties": {"settings": {"not": {"required": ["joiner_after_hundred_one"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]}}}, "then": {"properties": {"settings": {"not": {"required": ["half_unit_hyphen"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5]}}}, "then": {"properties": {"entries": {"items": {"not": {"required": ["context"]}}}, "words": {"propertyNames": {"not": {"pattern": "^cue_"}}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"not": {"required": ["variant_word"]}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["word_spaces"]}, {"required": ["joiner_marks_gap"]}, {"required": ["last_place_abbreviated"]}]}}, "words": {"not": {"required": ["unspaced_word"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8]}}}, "then": {"properties": {"settings": {"not": {"anyOf": [{"required": ["digit_grouping"]}, {"required": ["cardinal_count_top"]}]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9]}}}, "then": {"properties": {"words": {"not": {"required": ["unspaced_cued_word"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}}}, "then": {"properties": {"words": {"properties": {"unspaced_cued_word": {"properties": {"context": {"items": {"not": {"required": ["words"]}}}}}}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}}}, "then": {"properties": {"words": {"not": {"required": ["cued_number"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}}}, "then": {"properties": {"entries": {"items": {"not": {"properties": {"role": {"enum": ["hundred_multiplier", "scale_noun", "scale_numeral", "ten_multiplier"]}}, "required": ["role", "weak_alone"]}}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["variant_words"]}}]}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"fraction": {"anyOf": [{"type": "null"}, {"not": {"required": ["scale_words"]}}]}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"decimal": {"properties": {"by_case": {"additionalProperties": {"propertyNames": {"enum": ["numerator", "one", "other", "whole"]}, "properties": {"whole": {"propertyNames": {"enum": ["one", "other"]}}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"plural": {"items": {"not": {"required": ["equals"]}}}, "decimal": {"properties": {"by_case": {"additionalProperties": {"properties": {"whole": {"properties": {"zero": {"not": {"const": ""}}}}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"case": {"additionalProperties": {"not": {"type": "object", "required": ["variants"]}}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}}}, "then": {"properties": {"writer": {"anyOf": [{"type": "null"}, {"properties": {"forms": {"additionalProperties": {"properties": {"variants": {"items": {"not": {"required": ["names"]}}}, "gender": {"additionalProperties": {"items": {"not": {"required": ["names"]}}}}, "case": {"additionalProperties": {"anyOf": [{"items": {"not": {"required": ["names"]}}}, {"additionalProperties": {"items": {"not": {"required": ["names"]}}}}]}}}}}}}]}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}}}, "then": {"properties": {"settings": {"not": {"required": ["denominator_suffix_joiner"]}}, "words": {"not": {"required": ["denominator_suffix"]}}}}},
-    {"if": {"properties": {"format_version": {"enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]}}}, "then": {"properties": {"words": {"not": {"required": ["denominator_first_particle"]}}}}}
   ],
   "if": {
     "required": [
