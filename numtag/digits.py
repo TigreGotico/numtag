@@ -3,13 +3,13 @@
 A magnitude is a string of ASCII digits with no sign. A ``Rational`` is a sign,
 a numerator and a denominator, each a magnitude. No value passes through
 ``float``, so no value has a rounding error. ``divide_whole`` uses Python ``int``,
-which is exact at any size, for a magnitude under the ``int`` string limit.
+which is exact at any size, for a magnitude within the ``int`` string limit of the process.
 Single digits and carries are small machine integers; ``ord`` reads a digit.
 """
+import sys
 from dataclasses import dataclass
 
 _ZERO = ord("0")
-_INT_DIGITS = 4000  # below the default sys.get_int_max_str_digits() of 4300
 
 
 def normalise(a: str) -> str:
@@ -94,7 +94,8 @@ def divide_whole(a: str, b: str) -> tuple[str, str]:
         places = len(b) - 1
         cut = max(len(a) - places, 0)
         return a[:cut] or "0", normalise(a[cut:])
-    if len(a) < _INT_DIGITS and len(b) < _INT_DIGITS:
+    limit = sys.get_int_max_str_digits()  # a host program may lower it; 0 means no limit
+    if not limit or (len(a) <= limit and len(b) <= limit):
         quotient, remainder = divmod(int(a), int(b))
         return str(quotient), str(remainder)
     quotient, remainder = [], "0"

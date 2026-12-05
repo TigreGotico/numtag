@@ -3186,6 +3186,20 @@ def test_first_is_the_first_spelling(name):
         assert spell(value, name, first=True) == spell(value, name)[:1]
 
 
+def test_a_lowered_int_string_limit_falls_back_to_the_digit_loop():
+    from numtag import digits
+    a, b = "7" * 1000, "3" * 700
+    expected = divmod(int(a), int(b))
+    limit = sys.get_int_max_str_digits()
+    sys.set_int_max_str_digits(640)
+    try:
+        quotient, remainder = digits.divide_whole(a, b)
+        assert spell("0." + "5" * 1000, "en")
+    finally:
+        sys.set_int_max_str_digits(limit)
+    assert (quotient, remainder) == (str(expected[0]), str(expected[1]))
+
+
 @pytest.mark.parametrize("value, text", [("500", "خمسمئة"), ("45", "خمسة وأربعون"), ("120", "مئة وعشرون")])
 def test_variant_prefers_a_named_spelling(value, text):
     assert spell(value, "ar", variant="joined", first=True)[0].text == text

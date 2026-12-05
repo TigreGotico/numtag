@@ -512,7 +512,7 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 ['مئة وثلاثة وعشرون']
 ```
 
-`variant` names a spelling variant that `capabilities(lang)` lists under the `names` of the form. `spell` then returns only the spellings that carry the name, or the spellings of the call with no `variant` when no spelling of the number carries it. A name that the form does not have raises `UnsupportedFormError` with `missing == "form"`.
+`variant` names a spelling variant that `capabilities(lang)` lists under the `names` of the form. `spell` then returns only the spellings that carry the name, or the spellings of the call with no `variant` when no spelling of the number carries it. A name that the form does not have raises `UnsupportedFormError` with `missing == "form"`. A returned spelling keeps its `rank` in the full list, so `rank` 0 does not mark the named variant.
 
 ```python
 >>> spell("500", "ar", variant="joined", first=True)[0].text
