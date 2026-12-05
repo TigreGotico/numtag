@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.0a1...1.16.1a1)
+
+**Merged pull requests:**
+
+- fix\(es,gl,ast\): read a cardinal with a fraction suffix in one word [\#662](https://github.com/TigreGotico/numtag/pull/662) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.16.0a1](https://github.com/TigreGotico/numtag/tree/1.16.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.1a1...1.16.0a1)
@@ -693,10 +701,6 @@
 ## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a1...0.52.1a2)
-
-**Merged pull requests:**
-
-- docs\(bn\): ঋণ is writer-only; Indian digit grouping now reads [\#485](https://github.com/TigreGotico/numtag/pull/485) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.52.1a1](https://github.com/TigreGotico/numtag/tree/0.52.1a1) (2026-11-29)
 
