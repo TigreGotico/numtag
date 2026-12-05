@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.13.0a6](https://github.com/TigreGotico/numtag/tree/1.13.0a6) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a5...1.13.0a6)
+
+**Merged pull requests:**
+
+- feat\(nb,ms\): second spellings for the Bokmål numeral 1 and the Malay zero and minus [\#658](https://github.com/TigreGotico/numtag/pull/658) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: run the chronologia benchmark floors as a consumer check [\#654](https://github.com/TigreGotico/numtag/pull/654) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: written trailing zeros are read, and it and fr offer the decimals as one number [\#653](https://github.com/TigreGotico/numtag/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.13.0a5](https://github.com/TigreGotico/numtag/tree/1.13.0a5) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a4...1.13.0a5)
@@ -656,10 +666,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.0a1...0.53.1a1)
 
-**Merged pull requests:**
-
-- fix\(mwr\): ordinal gaps, verb homographs, lakh before किरोड़, अरब as Arabia [\#476](https://github.com/TigreGotico/numtag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a2...0.53.0a1)
@@ -676,10 +682,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.0a1...0.52.1a1)
 
-**Merged pull requests:**
-
-- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.52.0a1](https://github.com/TigreGotico/numtag/tree/0.52.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a2...0.52.0a1)
@@ -695,10 +697,6 @@
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.11a1...0.51.12a1)
-
-**Merged pull requests:**
-
-- fix: read compound -del denominators and the plural half in da, nb, nn, sv [\#475](https://github.com/TigreGotico/numtag/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.11a1](https://github.com/TigreGotico/numtag/tree/0.51.11a1) (2026-11-29)
 
