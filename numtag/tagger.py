@@ -135,11 +135,6 @@ def _rational(value: str) -> Rational:
     return Rational.from_decimal(*value.split(".")) if "." in value else Rational(value)
 
 
-def _below_one(value: str) -> bool:
-    fraction = _rational(value)
-    return digits.compare(fraction.numerator, fraction.denominator) < 0
-
-
 def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
     """Every whole number, unit word, joiner and fraction below one in ``text``.
 
@@ -155,7 +150,8 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
         words = between.split(" ")
         if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
                 or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
-                or words[2].casefold() not in joiners or not _below_one(part.value)):
+                or words[2].casefold() not in joiners
+                or digits.compare((fraction := _rational(part.value)).numerator, fraction.denominator) >= 0):
             continue
         start = whole.char_span[1] + 1
         span = (whole.char_span[0], part.char_span[1])
@@ -406,9 +402,9 @@ def _whole_words(grammar: Grammar, run: list[Token], start: int, parse: Parse) -
 _PLACE_ROLES = ("ten", "hundred", "ten_multiplier", "hundred_multiplier", "scale_numeral", "scale_noun")
 
 
-def _place(lexicon: Lexicon, token: Token) -> int | None:
+def place_of(lexicon: Lexicon, word: str) -> int | None:
     """The power of ten that a place word names, or None for another word."""
-    for entry in lexicon.readings.get(token.norm, ()):
+    for entry in lexicon.readings.get(word, ()):
         if entry.role in _PLACE_ROLES:
             return entry.exponent if entry.exponent else len(entry.value) - 1
     return None
@@ -421,7 +417,7 @@ def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
         return None
     if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
         return None
-    place = _place(lexicon, words[-2])
+    place = place_of(lexicon, words[-2].norm)
     return place if place and place >= 2 else None
 
 
@@ -461,7 +457,7 @@ def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
         if token.norm in lexicon.joiners:
             joined = True
             continue
-        place = _place(lexicon, token)
+        place = place_of(lexicon, token.norm)
         if place is None:
             if any(e.role == "unit" for e in lexicon.readings.get(token.norm, ())):
                 digit = True
