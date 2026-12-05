@@ -253,7 +253,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              suffix_fits: Callable[[str, str], bool] | None = None, group_forms: str = "",
              unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None,
              cued_numbers: frozenset[str] = frozenset(), denominator_suffixes: frozenset[str] = frozenset(),
-             suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", "")) -> list[Token]:
+             suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", ""),
+             halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset()) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -425,7 +426,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         tokens = _split_prefixes(tokens, number_words, script)
     if phrases:
         tokens = _merge_phrases(text, tokens, phrases)
-    return _note_elisions(_drop_compound_nouns(text, tokens, number_words))
+    return _note_elisions(_drop_compound_nouns(text, tokens, number_words, halves, half_units))
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.
@@ -705,19 +706,23 @@ def _join_compounds(text: str, tokens: list[Token], compounds: frozenset[str]) -
     return joined
 
 
-def _drop_compound_nouns(text: str, tokens: list[Token], number_words: frozenset[str]) -> list[Token]:
+def _drop_compound_nouns(text: str, tokens: list[Token], number_words: frozenset[str],
+                         halves: frozenset[str], half_units: frozenset[str]) -> list[Token]:
     """The tokens without the words of each compound joined by hyphens or
     dot signs that holds a word outside ``number_words``. The token after a dropped word gets the
     text since the last kept token as its gap, so it links to nothing. A
     kept word with only a space between it and the compound notes the noun
-    beside it, for an article ("um guarda-chuva", "liburu-denda bat")."""
+    beside it, for an article ("um guarda-chuva", "liburu-denda bat"). A unit
+    right after a half is no such word: "une demi-heure" is half an hour."""
     dropped = set()
     start = 0
     for i in range(1, len(tokens) + 1):
         if i < len(tokens) and (tokens[i].gap == "-" or tokens[i].gap in _WORD_DOTS or tokens[i].glued):
             continue
         compound = tokens[start:i]
-        if len(compound) > 1 and any(not t.is_digits and t.norm not in number_words for t in compound):
+        if len(compound) > 1 and any(not t.is_digits and t.norm not in number_words
+                                     and not (k > start and t.norm in half_units and tokens[k - 1].norm in halves)
+                                     for k, t in enumerate(compound, start)):
             dropped.update(k for k in range(start, i) if not tokens[k].is_digits)
         start = i
     kept: list[Token] = []
