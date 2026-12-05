@@ -13,7 +13,7 @@ SCRIPTS = sorted(p for p in (ROOT / "docs" / "img").glob("plot_*.py") if p.name 
 
 class TestFigures(unittest.TestCase):
     def test_every_figure_matches_its_data(self):
-        self.assertEqual(len(SCRIPTS), 3)
+        self.assertEqual(len(SCRIPTS), 4)
         for script in SCRIPTS:
             with self.subTest(script=script.name):
                 run = subprocess.run([sys.executable, str(script), "--check"], capture_output=True, text=True, cwd=ROOT)

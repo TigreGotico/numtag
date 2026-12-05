@@ -1,0 +1,282 @@
+{
+ "an": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "ar": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 2
+ },
+ "ast": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "bn": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 5,
+  "ordinal": 0
+ },
+ "ca": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 35,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "ca-ES-valencia": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 35,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "cs": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "da": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 2
+ },
+ "de": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 1,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "de-CH": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 1,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "de-LI": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 1,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "en": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 40,
+  "negative": 0,
+  "ordinal": 2
+ },
+ "en-US": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 40,
+  "negative": 0,
+  "ordinal": 2
+ },
+ "es": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 1,
+  "negative": 0,
+  "ordinal": 1
+ },
+ "eu": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 19,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "fr-BE": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 30,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "fr-CH": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 30,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "fr-FR": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 30,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "gl": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 1,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "hi": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "id": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 45,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "it": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 31,
+  "negative": 0,
+  "ordinal": 1
+ },
+ "ja": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 4,
+  "ordinal": 0
+ },
+ "kab": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 78,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "ms": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 45,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "mwl": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "mwr": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "nb": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "ne": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "nl": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 43,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "nn": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "oc": {
+  "cardinal": 0,
+  "decimal": 1,
+  "fraction": 20,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "pl": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 37,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "pt-BR": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 2,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "pt-PT": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 2,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "ro": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 52,
+  "negative": 0,
+  "ordinal": 33
+ },
+ "ru": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 37,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "sv": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "tr": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ },
+ "zh": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 0,
+  "negative": 0,
+  "ordinal": 0
+ }
+}

@@ -1,0 +1,1921 @@
+{
+ "an": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
+ "ar": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 307
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    }
+   ],
+   "failures": 2,
+   "not_written": 3,
+   "spellings": 60
+  }
+ },
+ "ast": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 7
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 2,
+   "spellings": 52
+  }
+ },
+ "bn": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 209
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 84
+  },
+  "negative": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "ঋণ এক",
+     "value": "-1"
+    },
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "ঋণ পাঁচ",
+     "value": "-5"
+    },
+    {
+     "read": [
+      "cardinal 21"
+     ],
+     "text": "ঋণ একুশ",
+     "value": "-21"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ca": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un onzè",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un dotzè",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un tretzè",
+     "value": "1/13"
+    }
+   ],
+   "failures": 35,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ca-ES-valencia": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un onzé",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un dotzé",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un tretzé",
+     "value": "1/13"
+    }
+   ],
+   "failures": 35,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "cs": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "da": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "hundrede",
+     "value": "100"
+    },
+    {
+     "read": [
+      "cardinal 1000"
+     ],
+     "text": "tusinde",
+     "value": "1000"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "de": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 3",
+      "fraction 0.5"
+     ],
+     "text": "drei Halbe",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 88
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "de-CH": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 3",
+      "fraction 0.5"
+     ],
+     "text": "drei Halbe",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 88
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "de-LI": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 3",
+      "fraction 0.5"
+     ],
+     "text": "drei Halbe",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 88
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "en": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 307
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "one twenty-first",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "one twenty-second",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 23"
+     ],
+     "text": "one twenty-third",
+     "value": "1/23"
+    }
+   ],
+   "failures": 40,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "fraction 0.01"
+     ],
+     "text": "one hundredth",
+     "value": "100"
+    },
+    {
+     "read": [
+      "fraction 0.001"
+     ],
+     "text": "one thousandth",
+     "value": "1000"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
+ "en-US": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 307
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "one twenty-first",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "one twenty-second",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 23"
+     ],
+     "text": "one twenty-third",
+     "value": "1/23"
+    }
+   ],
+   "failures": 40,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "fraction 0.01"
+     ],
+     "text": "one hundredth",
+     "value": "100"
+    },
+    {
+     "read": [
+      "fraction 0.001"
+     ],
+     "text": "one thousandth",
+     "value": "1000"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
+ "es": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "tres medios",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 84
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "vigesimotercer",
+     "value": "23"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 42
+  }
+ },
+ "eu": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "hogeita baten bat",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "hogeita biren bat",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "hogeita hiruren bat",
+     "value": "1/23"
+    }
+   ],
+   "failures": 19,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "fr-BE": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un onzième",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un douzième",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un treizième",
+     "value": "1/13"
+    }
+   ],
+   "failures": 30,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
+ "fr-CH": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 227
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un onzième",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un douzième",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un treizième",
+     "value": "1/13"
+    }
+   ],
+   "failures": 30,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
+ "fr-FR": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un onzième",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un douzième",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un treizième",
+     "value": "1/13"
+    }
+   ],
+   "failures": 30,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
+ "gl": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 8
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "tres medios",
+     "value": "3/2"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "hi": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 212
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 83
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 41
+  }
+ },
+ "id": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "satu kedua puluh satu",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "satu kedua puluh dua",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 23"
+     ],
+     "text": "satu kedua puluh tiga",
+     "value": "1/23"
+    }
+   ],
+   "failures": 45,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "it": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 220
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "un undicesimo",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "un dodicesimo",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "un tredicesimo",
+     "value": "1/13"
+    }
+   ],
+   "failures": 31,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "ordinal 1000",
+      "ordinal 1"
+     ],
+     "text": "millesimo primo",
+     "value": "1001"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 37
+  }
+ },
+ "ja": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 206
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 4,
+   "spellings": 0
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "マイナス一",
+     "value": "-1"
+    },
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "マイナス五",
+     "value": "-5"
+    },
+    {
+     "read": [
+      "cardinal 21"
+     ],
+     "text": "マイナス二十一",
+     "value": "-21"
+    }
+   ],
+   "failures": 4,
+   "not_written": 1,
+   "spellings": 4
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "kab": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 406
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 4,
+   "spellings": 0
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 5"
+     ],
+     "text": "yiwen wis xemsa",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 6"
+     ],
+     "text": "yiwen wis setta",
+     "value": "1/6"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 7"
+     ],
+     "text": "yiwen wis sebɛa",
+     "value": "1/7"
+    }
+   ],
+   "failures": 78,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 5,
+   "spellings": 0
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ms": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 7
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "satu kedua puluh satu",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "satu kedua puluh dua",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 23"
+     ],
+     "text": "satu kedua puluh tiga",
+     "value": "1/23"
+    }
+   ],
+   "failures": 45,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 10
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "mwl": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
+ "mwr": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 310
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 20
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 85
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 9
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 112
+  }
+ },
+ "nb": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 211
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ne": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "nl": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 212
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "een elfde",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "een twaalfde",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "een dertiende",
+     "value": "1/13"
+    }
+   ],
+   "failures": 43,
+   "not_written": 0,
+   "spellings": 84
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "nn": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "oc": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 235
+  },
+  "decimal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "mitat",
+     "value": "0.5"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [],
+     "text": "mitat",
+     "value": "1/2"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "un vint-e-unen",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "un vint-e-dosen",
+     "value": "1/22"
+    }
+   ],
+   "failures": 20,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 39
+  }
+ },
+ "pl": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "fraction 0.05",
+      "ordinal 1"
+     ],
+     "text": "jedna dwudziesta pierwsza",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "fraction 0.05",
+      "ordinal 2"
+     ],
+     "text": "jedna dwudziesta druga",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "fraction 0.05",
+      "ordinal 3"
+     ],
+     "text": "jedna dwudziesta trzecia",
+     "value": "1/23"
+    }
+   ],
+   "failures": 37,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "pt-BR": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 40"
+     ],
+     "text": "um quadragésimo",
+     "value": "1/40"
+    },
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "três meios",
+     "value": "3/2"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 83
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "pt-PT": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 40"
+     ],
+     "text": "um quadragésimo",
+     "value": "1/40"
+    },
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "três meios",
+     "value": "3/2"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 83
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ro": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "fraction 0.5"
+     ],
+     "text": "o jumătate",
+     "value": "1/2"
+    },
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "o treisprezeceime",
+     "value": "1/13"
+    },
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "o paisprezeceime",
+     "value": "1/14"
+    }
+   ],
+   "failures": 52,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "ordinal 2"
+     ],
+     "text": "al doilea",
+     "value": "2"
+    },
+    {
+     "read": [
+      "ordinal 3"
+     ],
+     "text": "al treilea",
+     "value": "3"
+    },
+    {
+     "read": [
+      "ordinal 4"
+     ],
+     "text": "al patrulea",
+     "value": "4"
+    }
+   ],
+   "failures": 33,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "ru": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 212
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 8
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 21"
+     ],
+     "text": "одна двадцать первая",
+     "value": "1/21"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 22"
+     ],
+     "text": "одна двадцать вторая",
+     "value": "1/22"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 23"
+     ],
+     "text": "одна двадцать третья",
+     "value": "1/23"
+    }
+   ],
+   "failures": 37,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 36
+  }
+ },
+ "sv": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "tr": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
+ "zh": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 220
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 4,
+   "spellings": 0
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 84
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 4
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 35
+  }
+ }
+}

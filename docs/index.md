@@ -71,6 +71,7 @@ Read the pages in this order.
 |---|---|
 | [design.md](design.md) | Principles, tokenizer, lexicon, grammar, string arithmetic and determinism |
 | [benchmarks.md](benchmarks.md) | Accuracy against ovos-number-parser, with the commands |
+| [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back, per language and category, with the known causes |
 | [roadmap.md](roadmap.md) | Planned features |
 
 ## Terms
