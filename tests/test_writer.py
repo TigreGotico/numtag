@@ -1882,12 +1882,23 @@ class TestOccitan(unittest.TestCase):
                     self.assertEqual([(m.kind, m.text) for m in mentions], [(Kind.FRACTION, text)])
                     self.assertEqual(Fraction(mentions[0].value), Fraction(int(top), bottom))
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_a_fraction_past_twenty_reads_back(self):
-        for value, text in (("3/21", "tres vint-e-unens"), ("3/101", "tres cent-unens"), ("3/2", "tres mièges")):
+        for value, text in (("3/21", "tres vint-e-unens"), ("3/101", "tres cent-unens"), ("3/45", "tres quaranta cinquens")):
             self.assertEqual(self.say(value)[0], text)
             self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers(text, "oc")],
                              [(Kind.FRACTION, Fraction(value))])
+
+    def test_issue_647_a_count_of_dozens_is_no_fraction(self):
+        # a feminine plural in -enas is the collective, and a Catalan collective is no ordinal
+        self.assertNotIn(Kind.FRACTION, [m.kind for m in tag_numbers("tres dotzenas", "oc")])
+        self.assertEqual([m.value for m in tag_numbers("Va portar dues dotzenes de roses.", "ca")], ["24"])
+        self.assertEqual([(m.kind, m.value) for m in tag_numbers("tres vint-i-unens", "ca")], [(Kind.FRACTION, "1/7")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
+    def test_issue_647_the_plural_half_reads_back(self):
+        self.assertEqual(self.say("3/2")[0], "tres mièges")
+        self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers("tres mièges", "oc")],
+                         [(Kind.FRACTION, Fraction(3, 2))])
 
     def test_the_clock_quarter_is_a_homograph_as_in_catalan(self):
         """«quart» is the ordinal 4 and the quarter of an hour: one unsure mention, the same in each lexicon."""
