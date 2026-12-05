@@ -25,8 +25,7 @@ def render(text: str, block: dict) -> str:
     lines.append("    },")
     rest = [key for key in block if key not in ("source", "rulesets")]
     lines += [f"    {_dump(key)}: {_dump(block[key])}" + ("," if i < len(rest) - 1 else "") for i, key in enumerate(rest)]
-    body = head + ",\n" + "\n".join(lines) + "\n  }\n}\n"
-    return body.replace('"format_version": 1,', '"format_version": 2,', 1)
+    return head + ",\n" + "\n".join(lines) + "\n  }\n}\n"
 
 
 def splice(path: Path, block: dict, check: bool = False) -> None:

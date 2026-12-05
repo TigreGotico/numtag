@@ -12,12 +12,11 @@ import pytest
 
 import numtag
 from numtag import lexicon as lexicon_module
-from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, INFLECTION_KEYS, READABLE_VERSIONS,
+from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, FORMAT_VERSION, INFLECTION_KEYS,
                             REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORDS,
-                            UnsupportedLanguageError, V3_VERSION, WRITER_VERSION, load)
+                            UnsupportedLanguageError, load)
 from numtag import tagger as tagger_module
 from numtag.tagger import lexicon_name
-from helpers import expected_version, holds_v3_keys
 
 PACKAGE = Path(numtag.__file__).parent
 ROOT = Path(__file__).parent.parent
@@ -79,7 +78,7 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(set(top["inflection"]["additionalProperties"]["properties"]), INFLECTION_KEYS)
         self.assertEqual(set(SCHEMA["else"]["properties"]["settings"]["required"]), REQUIRED_SETTINGS)
         self.assertEqual(set(SCHEMA["else"]["properties"]["words"]["required"]), REQUIRED_WORDS)
-        self.assertEqual(top["format_version"], {"enum": list(READABLE_VERSIONS)})
+        self.assertEqual(top["format_version"], {"const": FORMAT_VERSION})
 
     def test_the_schema_gives_the_default_that_the_loader_uses(self):
         for section, defaults in (("settings", DEFAULT_SETTINGS), ("words", DEFAULT_WORDS)):
@@ -111,24 +110,10 @@ class TestSchema(unittest.TestCase):
         bad = _file("fi")
         bad["entries"] = [{"word": "x", "role": "unit", "value": "1", "rank": 3, "source": "s"}]
         self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("fi")
-        bad["format_version"] = 24
-        self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("fr-FR")
-        bad["format_version"] = 2
-        self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("fr-FR")
-        bad["format_version"] = 4
-        self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("fi")
-        bad["writer"] = _file("id")["writer"]
-        self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("ru")
-        bad["format_version"] = 2
-        self.assertTrue(list(validator.iter_errors(bad)))
-        bad = _file("mwr")
-        bad["format_version"] = 6
-        self.assertTrue(list(validator.iter_errors(bad)))
+        for version in (22, 24):
+            bad = _file("fi")
+            bad["format_version"] = version
+            self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("ru")
         del bad["writer"]["decimal"]["by_case"]
         self.assertTrue(list(validator.iter_errors(bad)))
@@ -150,17 +135,21 @@ class TestVersion(unittest.TestCase):
     def test_every_lexicon_names_the_version(self):
         for name in NAMES:
             with self.subTest(lexicon=name):
-                data = _file(name)
-                self.assertEqual(data["format_version"], expected_version(data))
+                self.assertEqual(_file(name)["format_version"], FORMAT_VERSION)
 
-    def test_a_lexicon_with_an_unknown_version_is_refused_by_name(self):
+    def test_the_one_version_loads(self):
         variants = Variants(self)
-        for version in (24, 0, "1", None):
+        variants.write("variant", _file("en"))
+        self.assertEqual(load.__wrapped__("variant").ordinal_suffixes, load.__wrapped__("en").ordinal_suffixes)
+
+    def test_a_lexicon_with_another_version_is_refused_by_name(self):
+        variants = Variants(self)
+        for version in (22, 24, 0, "23", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 23"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -179,79 +168,6 @@ class TestVersion(unittest.TestCase):
         variants.write("variant", {**_file("pt-BR"), "extends": "base"})
         with self.assertRaisesRegex(ValueError, "base: format_version 24 is unknown"):
             load.__wrapped__("variant")
-
-    def test_a_key_of_version_3_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        for version in (1, 2):
-            data = _file("fr-FR")
-            data["format_version"] = version
-            if version == 1:
-                del data["writer"]
-            else:
-                del data["writer"]["decimal"]["variant_read"]  # a key of version 4
-            variants.write("variant", data)
-            with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, "variant: the key 'after' in entry 'er' of role 'ordinal_suffix' needs format_version 3"):
-                load.__wrapped__("variant")
-
-    def test_a_setting_of_version_3_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        for version in (1, 2):
-            data = _file("en")
-            data["format_version"] = version
-            data["settings"]["group_mark_forms"] = {"value": "e", "source": "test"}
-            if version == 1:
-                del data["writer"]
-            variants.write("variant", data)
-            with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, "variant: the key 'group_mark_forms' in settings needs format_version 3"):
-                load.__wrapped__("variant")
-
-    def test_the_setting_of_version_22_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        data = _file("fr-FR")
-        data["format_version"] = 21
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'half_unit_hyphen' in settings needs format_version 22"):
-            load.__wrapped__("variant")
-
-    def test_a_setting_of_version_5_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        for version in (1, 2, 3, 4):
-            data = _file("en")
-            data["format_version"] = version
-            data["settings"]["joiner_after_hundred_one"] = {"value": True, "source": "test"}
-            if version == 1:
-                del data["writer"]
-            variants.write("variant", data)
-            with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, "variant: the key 'joiner_after_hundred_one' in settings needs format_version 5"):
-                load.__wrapped__("variant")
-
-    def test_a_setting_of_version_9_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        for key, value in (("digit_grouping", "indian"), ("cardinal_count_top", 5)):
-            data = _file("en")
-            data["format_version"] = 8
-            data["settings"][key] = {"value": value, "source": "test"}
-            variants.write("variant", data)
-            with self.subTest(key=key), self.assertRaisesRegex(
-                    ValueError, f"variant: the key '{key}' in settings needs format_version 9"):
-                load.__wrapped__("variant")
-
-    def test_a_word_list_of_version_10_in_an_older_file_is_refused_by_name(self):
-        variants = Variants(self)
-        data = _file("zh")
-        data["format_version"] = 9
-        variants.write("variant", data)
-        with self.assertRaisesRegex(
-                ValueError, "variant: the key 'unspaced_cued_word' in words needs format_version 10"):
-            load.__wrapped__("variant")
-
-    def test_the_schema_refuses_a_version_10_word_list_in_an_older_file(self):
-        bad = _file("zh")
-        bad["format_version"] = 9
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(bad)))
 
     def test_a_cue_of_unspaced_cued_word_needs_a_verdict_that_it_reads(self):
         variants = Variants(self)
@@ -304,106 +220,6 @@ class TestVersion(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "variant: the cue words '周八' are not in 'unspaced_cued_word'"):
             load.__wrapped__("variant")
 
-    def test_a_version_10_file_with_cue_words_is_refused(self):
-        variants = Variants(self)
-        data = _file("zh")
-        data["format_version"] = 10
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'words' in a cue of 'unspaced_cued_word' needs format_version 11"):
-            load.__wrapped__("variant")
-
-    def test_a_version_11_file_with_cued_number_is_refused(self):
-        variants = Variants(self)
-        data = _file("zh")
-        data["format_version"] = 11
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'cued_number' in words needs format_version 12"):
-            load.__wrapped__("variant")
-
-    def test_a_version_12_file_with_a_weak_alone_scale_is_refused(self):
-        variants = Variants(self)
-        data = _file("ru")
-        data["format_version"] = 12
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'weak_alone' in entry 'тысячи' of role 'scale_numeral' "
-                                                "needs format_version 13"):
-            load.__wrapped__("variant")
-
-    def test_a_version_13_file_with_fraction_variant_words_is_refused(self):
-        variants = Variants(self)
-        data = _file("nl")
-        data["format_version"] = 13
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'variant_words' in fraction needs format_version 14"):
-            load.__wrapped__("variant")
-
-    def test_a_version_14_file_with_fraction_scale_words_is_refused(self):
-        variants = Variants(self)
-        data = _file("hi")
-        data["format_version"] = 14
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'scale_words' in fraction needs format_version 15"):
-            load.__wrapped__("variant")
-
-    def test_a_version_16_file_with_decimal_unit_word_is_refused(self):
-        variants = Variants(self)
-        data = _file("fr-FR")
-        data["format_version"] = 16
-        del data["settings"]["half_unit_hyphen"]
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'decimal_unit_word' in words needs format_version 17"):
-            load.__wrapped__("variant")
-
-    def test_a_version_20_file_with_a_key_of_version_21_is_refused(self):
-        for section, key in (("words", "denominator_suffix"), ("settings", "denominator_suffix_joiner")):
-            variants = Variants(self)
-            data = _file("es")
-            data["format_version"] = 20
-            del data["words" if section == "settings" else "settings"][
-                "denominator_suffix" if section == "settings" else "denominator_suffix_joiner"]
-            variants.write("variant", data)
-            with self.assertRaisesRegex(ValueError, f"variant: the key '{key}' in {section} needs format_version 21"):
-                load.__wrapped__("variant")
-
-    def test_a_version_21_file_with_a_key_of_version_23_is_refused(self):
-        variants = Variants(self)
-        data = _file("zh")
-        data["format_version"] = 21
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'denominator_first_particle' in words needs format_version 23"):
-            load.__wrapped__("variant")
-
-    def test_a_version_17_file_with_plural_equals_is_refused(self):
-        variants = Variants(self)
-        data = _file("gl")
-        data["format_version"] = 17
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the writer plural key 'equals', decimal whole word '' for zero needs format_version 18"):
-            load.__wrapped__("variant")
-
-    def test_a_version_18_file_with_a_case_variants_key_is_refused(self):
-        variants = Variants(self)
-        data = _file("ar")
-        data["format_version"] = 18
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'variants' in a case of a form needs format_version 19"):
-            load.__wrapped__("variant")
-
-    def test_a_version_19_file_with_variant_names_is_refused(self):
-        variants = Variants(self)
-        data = _file("ar")
-        data["format_version"] = 19
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'names' in a variant of a form needs format_version 20"):
-            load.__wrapped__("variant")
-
     def test_a_variant_name_is_a_list_of_lower_case_words(self):
         for bad in ([], ["Joined"], "joined", ["two words"]):
             variants = Variants(self)
@@ -412,17 +228,6 @@ class TestVersion(unittest.TestCase):
             variants.write("variant", data)
             with self.assertRaisesRegex(ValueError, "'names' is a non-empty list of lower-case words"):
                 load.__wrapped__("variant")
-
-    def test_a_version_15_file_with_decimal_categories_is_refused(self):
-        variants = Variants(self)
-        data = _file("cs")
-        for form in data["writer"]["forms"].values():
-            form.pop("case")
-        data["format_version"] = 15
-        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
-        variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the decimal key 'few', 'zero' needs format_version 16"):
-            load.__wrapped__("variant")
 
     def test_a_decimal_whole_key_that_is_no_plural_category_is_refused_by_name(self):
         variants = Variants(self)
@@ -449,14 +254,6 @@ class TestVersion(unittest.TestCase):
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: unknown key 'context' in words 'unspaced_word'"):
             load.__wrapped__("variant")
-
-    def test_a_file_of_version_2_reads_in_version_3(self):
-        variants = Variants(self)
-        data = _file("en")
-        data["format_version"] = 3
-        variants.write("variant", data)
-        self.assertEqual(load.__wrapped__("variant").ordinal_suffixes, load.__wrapped__("en").ordinal_suffixes)
-
 
 class TestUnknownKeys(unittest.TestCase):
     def refused(self, variants: Variants, data: dict, where: str) -> None:
@@ -577,7 +374,6 @@ class TestReadOrRefuse(unittest.TestCase):
             def edit(data, key=key):
                 item = data["settings"].setdefault(key, {"source": "test"})
                 item["value"] = _different(_value_spec("settings", key), item.get("value", DEFAULT_SETTINGS.get(key)))
-                data["format_version"] = max(data["format_version"], expected_version(data))
 
             with self.subTest(setting=key):
                 self.assertTrue(self.changes(variants, edit))
@@ -588,7 +384,6 @@ class TestReadOrRefuse(unittest.TestCase):
             def edit(data, key=key):
                 item = data["words"].setdefault(key, {"source": "test"})
                 item["value"] = _different(_value_spec("words", key), item.get("value", []))
-                data["format_version"] = max(data["format_version"], expected_version(data))
 
             with self.subTest(words=key):
                 self.assertTrue(self.changes(variants, edit))
@@ -645,7 +440,6 @@ class TestReadOrRefuse(unittest.TestCase):
                         entry[key] = [entry["word"]]
                     else:
                         entry[key] = _different(spec, entry.get(key))
-                data["format_version"] = max(data["format_version"], expected_version(data))
 
             with self.subTest(entry=key):
                 self.assertTrue(self.changes(variants, edit))

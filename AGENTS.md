@@ -28,7 +28,7 @@ numtag finds every number in a text and returns one mention per number. A mentio
 | `tests/gold_floor.json` | The lowest accepted gold score of each language |
 | `tests/golden/readings.jsonl.gz` | Every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes it |
 | `tests/golden/onp-writers.jsonl.gz` | What the ovos-number-parser writers said, row by row: 488,631 calls over 43 tags. `tests/golden_writers.py` runs the rows of each lexicon with a `writer` block through `numtag.spell`. `tests/golden/onp-writers-allow/<lang>.json` lists the rows where the stored words are a known defect, each with a source |
-| `tests/golden/revisions/<lang>.txt` | The revision of a lexicon that has no `writer` block. It never changes |
+| `tests/golden/revisions/<lang>.txt` | The revision of a lexicon that has no `writer` block. Only a change of its data or of `format_version` changes it |
 | `tests/consumers/` | The readings that each consumer of numtag depends on |
 | `benchmarks/bench.py` | The accuracy, memory and time script |
 | `docs/` | The documentation. `docs/index.md` sets the reading order |
@@ -53,7 +53,7 @@ The full suite takes several minutes. `tests/test_docs.py` runs every example in
 ## Hard rules
 
 1. Language facts are data. A lexicon carries each word and each setting with a `source` ([adding-a-language.md](docs/adding-a-language.md)).
-2. No module, function or branch is keyed on a language, a script or a language family. A language that needs new behaviour extends the lexicon format. The same PR bumps the format version and changes the page that specifies the format ([lexicon-format.md](docs/lexicon-format.md)).
+2. No module, function or branch is keyed on a language, a script or a language family. A language that needs new behaviour extends the lexicon format. The same PR raises `format_version`, moves every lexicon to it, and changes the schema, the loader, a test and the page that specifies the format ([lexicon-format.md](docs/lexicon-format.md#version-and-refusal)).
 3. Every quote in a block quote of `docs/` comes from a `source` field of a lexicon or a gold file. `tests/test_docs.py` checks it. Keep every quote and citation as the source writes it.
 4. A reading rule lives in [docs/rulings.md](docs/rulings.md) with its example and its source.
 5. A gold value comes from hand arithmetic or a quoted source, never from a run of numtag or another parser ([adding-a-language.md](docs/adding-a-language.md#gold-rows)).

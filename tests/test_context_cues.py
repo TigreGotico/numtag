@@ -1,7 +1,6 @@
 """Context cues: the word before and the word after a lone homograph decide
 it (issue 407). Each expected value is the meaning of the sentence, worked
 out by hand; the sources of each cue are in numtag/lexicon/<lang>.json."""
-import json
 import re
 
 import pytest
@@ -75,7 +74,7 @@ def test_a_restrictive_adverb_before_the_article_counts(text, lang, expected):
 
 
 def _file(**entry) -> dict:
-    return {"format_version": 6, "extends": "pt-PT",
+    return {"format_version": 23, "extends": "pt-PT",
             "entries": [{"word": "x", "role": "unit", "value": "1", "source": "s", **entry}]}
 
 
@@ -93,16 +92,3 @@ NEEDS_SIDE = ("x: a cue of entry 'x' needs 'prev' or 'next', a 'source', and a '
 def test_the_loader_refuses_a_bad_cue(cue, message):
     with pytest.raises(ValueError, match=re.escape(message)):
         _check("x", _file(context=[cue]))
-
-
-def test_the_context_key_needs_format_version_6():
-    data = _file(context=[{"prev": ["a"], "then": "word", "source": "s"}])
-    data["format_version"] = 5
-    with pytest.raises(ValueError, match="needs format_version 6"):
-        _check("x", data)
-    data = json.loads(json.dumps(data))
-    data["format_version"] = 5
-    data["entries"][0].pop("context")
-    data["words"] = {"cue_x": {"value": ["a"], "source": "s"}}
-    with pytest.raises(ValueError, match="needs format_version 6"):
-        _check("x", data)
