@@ -759,6 +759,12 @@ class TestDutchOrdinalDenominators(unittest.TestCase):
                             ("twee dertiende", "2/13")):
             self.assertEqual(nl(text), [(text, value, F, 0.4)], text)
 
+    def test_a_clock_hour_after_om_keeps_the_day(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("om twee twaalfde", "nl")],
+                         [("twee", "2"), ("twaalfde", "12")])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("om drie elfde.", "nl")],
+                         [("drie", "3"), ("elfde", "11")])
+
     def test_punctuation_ends_the_fraction(self):
         # 1/11, 3/30 = 0.1
         self.assertEqual(nl("nog een elfde."), [("een elfde", "1/11", F, 0.4)])
