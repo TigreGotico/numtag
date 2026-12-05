@@ -70,7 +70,9 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".",
                     suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms,
                     unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
-                    unspaced_cues=lexicon.unspaced_cues, cued_numbers=lexicon.cued_numbers)
+                    unspaced_cues=lexicon.unspaced_cues, cued_numbers=lexicon.cued_numbers,
+                    denominator_suffixes=lexicon.denominator_suffixes, suffix_cardinals=lexicon.unaccented_number_words,
+                    suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")))
 
 
 def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:

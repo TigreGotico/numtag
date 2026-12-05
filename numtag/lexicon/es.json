@@ -1,5 +1,5 @@
 {
-  "format_version": 14,
+  "format_version": 21,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -28,6 +28,10 @@
   "scale_noun_agrees": {
    "value": true,
    "source": "DPD \"cardinales\" §6: \"Las voces millar, millón, millardo, billón, trillón [...] son sustantivos\"; \"un millón de personas, dos billones de pesos\"; CLDR RBNF es (common/rbnf/es.xml) %spellout-cardinal-masculine/-feminine: \"1: un\", \"1: una\", \"21: veintiún\", \"21: veintiuna\", \"30: treinta[ y >>]\", \"100: cien\", \"101: ciento >>\", \"200: doscientos[ >>]\", \"200: dos­cientas[ >>]\", \"1000: mil[ >>]\", \"1000000: un millón[ >>]\", \"2000000: <...< millones[ >>]\", \"1000000000000: un billón[ >>]\": a singular \"millón\" takes only the count one, \"dos millones\"."
+  },
+  "denominator_suffix_joiner": {
+   "value": "i",
+   "source": "The writer block of this lexicon, rule set «fused»: inside an -avo word \"y\" is written \"i\" (\"noventainueveavos\"). SILVER: the DPD prints no -avo word of a ten and a unit above 30."
   },
   "joiner_tens_units": {
    "value": "required",
@@ -147,6 +151,13 @@
     "una"
    ],
    "source": "DPD \"uno, una\" 1.1: \"El indefinido un(o) , un(a) ( pl. unos , unas ) puede funcionar como determinante, caso en que se denomina más específicamente artículo indeterminado o indefinido: Me ha mordido una serpiente ; o como pronombre: Una de tus amigas me llamó ayer\"; 2.2: \"Es incorrecta la apócope de uno y sus compuestos cuando no van antepuestos a un sustantivo\". A lone \"un\" or \"una\" at the end of a clause is the article or the indefinite pronoun; the counting form is \"uno\"."
+  },
+  "denominator_suffix": {
+   "value": [
+    "avo",
+    "avos"
+   ],
+   "source": "RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\". The reader cuts the suffix from a cardinal of one word."
   },
   "denominator_particle": {
    "value": [

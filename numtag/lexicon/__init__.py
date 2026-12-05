@@ -19,17 +19,18 @@ A class may mark its forms as ordinal or as naming the parts of a fraction
 """
 import hashlib
 import json
+import unicodedata
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from functools import cache, cached_property
 from pathlib import Path
 
 from numtag.mention import Scale
-from numtag.tokenize import COMPOUND_MARK, Script, Token, fold
+from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 20
+FORMAT_VERSION = 21
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -45,9 +46,10 @@ FORMAT_VERSION = 20
 # fraction key ``scale_words``, only a version 16 file the plural category
 # keys of a decimal case and the key ``zero`` of its whole word, only a
 # version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
-# only a version 19 file the key ``variants`` in a case of a form, and only a
-# version 20 file the key ``names`` in a variant of a form.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+# only a version 19 file the key ``variants`` in a case of a form, only a
+# version 20 file the key ``names`` in a variant of a form, and only a version
+# 21 file the keys of V21_SETTINGS and V21_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -67,6 +69,7 @@ V17_VERSION = 17
 V18_VERSION = 18
 V19_VERSION = 19
 V20_VERSION = 20
+V21_VERSION = 21
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -407,6 +410,10 @@ class Lexicon:
     # A compound number word splits only into words with a role inside a
     # cardinal or an ordinal, and the joiners ("petin|dvajset" is no split).
     compound_parts_by_role: bool = False
+    # The suffixes that make a denominator of a cardinal in one word (es "avos" in "treintaidosavos"), and the
+    # letters that stand for the joiner inside that word ("i" for "y").
+    denominator_suffixes: frozenset[str] = frozenset()
+    denominator_suffix_joiner: str = ""
     # "дюжина яиц": a singular collective or fraction noun alone counts one.
     bare_noun_counts_one: bool = False
     # "две целых пять десятых": after a decimal marker, a fraction whose
@@ -578,6 +585,14 @@ class Lexicon:
             | self.denominator_particles | self.part_nouns | self.fraction_over | self.fraction_part
 
     @cached_property
+    def unaccented_number_words(self) -> dict[str, str]:
+        """The number word of each form with or with no acute accent: a cardinal inside a word with a
+        denominator suffix may lose its accent ("veintidosavos")."""
+        words = sorted(self.number_words)
+        bare = {unicodedata.normalize("NFC", unicodedata.normalize("NFD", w).replace("\u0301", "")): w for w in words}
+        return bare | {w: w for w in words}
+
+    @cached_property
     def compound_parts(self) -> frozenset[str]:
         """The words a compound number word splits into: with
         compound_parts_by_role, every word with a role inside a cardinal or
@@ -656,6 +671,7 @@ DEFAULT_SETTINGS = {
     "half_of_scale": False,
     "clock_half": False,
     "compound_parts_by_role": False,
+    "denominator_suffix_joiner": "",
     "bare_noun_counts_one": False,
     "decimal_fractions": False,
     "joiner_after_decimal_marker": Joiner.NEVER.value,
@@ -694,6 +710,7 @@ DEFAULT_WORDS = {
     "noun_after_count": [],
     "number_noun": [],
     "decimal_unit_word": [],
+    "denominator_suffix": [],
     "number_name": [],
     "percent_before": [],
     "digit_suffix_mark": [],
@@ -803,6 +820,8 @@ V11_WORDS = frozenset(("words",))
 # Keys that only a version 12 file holds.
 V12_WORDS = frozenset(("cued_number",))
 V17_WORDS = frozenset(("decimal_unit_word",))
+V21_WORDS = frozenset(("denominator_suffix",))
+V21_SETTINGS = frozenset(("denominator_suffix_joiner",))
 # The keys of a scale entry that only version 13 reads.
 V13_SCALE_KEYS = frozenset(("weak_alone",))
 # The word lists whose item holds cues.
@@ -880,6 +899,8 @@ def _check(lang: str, data: dict) -> None:
         _needs(lang, data, "a cue of 'unspaced_cued_word'", cue, V11_WORDS, V11_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V12_WORDS, V12_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V17_WORDS, V17_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V21_WORDS, V21_VERSION)
+    _needs(lang, data, "settings", data.get("settings", {}), V21_SETTINGS, V21_VERSION)
 
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
@@ -1225,7 +1246,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),
         of_words=frozenset(words["of"]),
-        denominator_particles=frozenset(words["denominator_particle"]),
+        denominator_particles=frozenset(words["denominator_particle"])
+        | {SUFFIX_MARK + suffix for suffix in words["denominator_suffix"]},
+        denominator_suffixes=frozenset(words["denominator_suffix"]),
+        denominator_suffix_joiner=settings["denominator_suffix_joiner"],
         fraction_of_words=frozenset(words["fraction_of"]),
         class_nouns=frozenset(words["class_noun"]),
         half_units=frozenset(words["half_unit"]),

@@ -1339,7 +1339,10 @@ class Grammar:
                           for p in self.ordinals(end)
                           if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
                           and _above_ten(_whole(p.value))]
-            for after, denominator in self.small(end, nonzero=True):
+            # "tres dos mil avos": a denominator of a thousand or more
+            large = [(run[-1].end, _whole(_sum(run))) for run in self.cardinals(end)
+                     if run[0].exponent and _sum(run).is_whole()] if self.lex.denominator_particles else []
+            for after, denominator in self.small(end, nonzero=True) + large:
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
                                        parts=count + below(end, after + 1, denominator)))
