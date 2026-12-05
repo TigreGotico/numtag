@@ -251,6 +251,11 @@ class TestCountOfHundredsAboveTen(unittest.TestCase):
         self.assertEqual(bn("আঠারোশ"), [("আঠারোশ", "1800", C)])
         self.assertEqual(bn("এগারোশো পঞ্চাশ"), [("এগারোশো পঞ্চাশ", "1150", C)])
 
+    def test_the_printed_spelling_chouddosho(self):
+        # 14 x 100 = 1400; 14 x 100 + 82 = 1482
+        self.assertEqual(bn("চৌদ্দশ কুলীর"), [("চৌদ্দশ", "1400", C)])
+        self.assertEqual(bn("চৌদ্দশ বিরাশি"), [("চৌদ্দশ বিরাশি", "1482", C)])
+
     def test_the_small_hundreds_and_the_plain_count_stay(self):
         # 2 x 100 + 5 = 205; 100; the word আঠারো alone is 18
         self.assertEqual(bn("দুইশো পাঁচ"), [("দুইশো পাঁচ", "205", C)])
