@@ -15,10 +15,9 @@ from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokeniz
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
-ARTICLE_CONFIDENCE = 0.3
 AMBIGUOUS_CONFIDENCE = 0.4
 # The score of a mention, by the reason it is not sure.
-CONFIDENCE = {None: 1.0, Reason.ARTICLE: ARTICLE_CONFIDENCE, Reason.HOMOGRAPH: AMBIGUOUS_CONFIDENCE}
+CONFIDENCE = {None: 1.0, Reason.ARTICLE: 0.3, Reason.HOMOGRAPH: AMBIGUOUS_CONFIDENCE}
 
 
 @lru_cache(maxsize=4096)
