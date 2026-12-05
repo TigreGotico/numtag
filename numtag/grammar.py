@@ -1281,7 +1281,8 @@ class Grammar:
                             for e in self._readings(read[0], "denominator"))):
             numerators.append((read[0], read[1].numerator))
         # "doze avos": the particle is in the denominator
-        found = [Parse(end + 1, Rational("1", value), parts=below(i, end + 1, value)) for end, value in numerators
+        found = [Parse(end + 1, Rational("1", value), parts=below(i, end + 1, value))
+                 for end, value in numerators + self._thousands(i, counted=False)
                  if _above_ten(value) and self._is_word(end, self.lex.denominator_particles)]
         # "ربع" alone is a quarter, "ثلثان" two thirds
         found += [Parse(i + 1, Rational(e.numerator, e.value), ambiguous=e.ambiguous, parts=below(i, i + 1, e.value))
@@ -1339,10 +1340,7 @@ class Grammar:
                           for p in self.ordinals(end)
                           if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
                           and _above_ten(_whole(p.value))]
-            # "tres dos mil avos": a denominator of a thousand or more
-            large = [(run[-1].end, _whole(_sum(run))) for run in self.cardinals(end)
-                     if run[0].exponent and _sum(run).is_whole()] if self.lex.denominator_particles else []
-            for after, denominator in self.small(end, nonzero=True) + large:
+            for after, denominator in self.small(end, nonzero=True) + self._thousands(end):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
                                        parts=count + below(end, after + 1, denominator)))
@@ -1355,6 +1353,15 @@ class Grammar:
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
         return found
+
+    def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
+        """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can
+        follow: "dos mil avos". Without ``counted``, the scale word has no count: in "tres mil un avos" the
+        three counts the parts."""
+        if not self.lex.denominator_particles:
+            return []
+        return [(run[-1].end, _whole(_sum(run))) for run in self.cardinals(i)
+                if run[0].exponent and _sum(run).is_whole() and (counted or run[0].end == i + 1)]
 
     def _glued_compound_denominators(self, i: int) -> list[tuple[int, str]]:
         """(end, value) of a denominator written as one word whose last part
