@@ -180,7 +180,11 @@ block = {
                                             {"ruleset": "ordinal-f-second", "reason": "variant_spelling"}]},
                     "minimum": "0", "maximum": maximum},
     },
-    "decimal": {"word": "virgule", "places": 3, "source": CLDR + ", %spellout-numbering x,x: \"←← virgule →→\"."},
+    "decimal": {"word": "virgule", "places": 3, "variant_read": ["number"],
+                "source": CLDR + ", %spellout-numbering x,x: \"←← virgule →→\". Académie de Lille (2019), «Nombres "
+                          "décimaux, cycle 3» (Papers/Languages/Romance/French/ac-lille_2019_nombres_decimaux_cycle3.txt), "
+                          "on the usual way to say a decimal: \"virgule onze\", \"virgule cent trois\", \"un virgule "
+                          "quatre-vingt-dix-neuf\": the decimals as one number, the second spelling here."},
     "scientific": {"times": "fois dix puissance",
                    "source": "Not checked against a grammar: the phrase of ovos-number-parser 0.31.5a2 numbers_fr.py, "
                              "\"un fois dix puissance quinze\"."},

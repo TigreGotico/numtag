@@ -179,7 +179,6 @@ DECIMAL = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#590: decimals are written digit by digit where the source gives the grouped reading")
 @pytest.mark.parametrize("row", DECIMAL, ids=[f"{r[0]}-{i}" for i, r in enumerate(DECIMAL)])
 def test_decimal(row):
     check(row)

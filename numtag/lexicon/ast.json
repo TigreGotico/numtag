@@ -1,5 +1,5 @@
 {
-  "format_version": 2,
+  "format_version": 21,
  "settings": {
   "scale": {
    "value": "long",
@@ -24,6 +24,10 @@
   "scale_noun_agrees": {
    "value": true,
    "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\": \"un millón llobos\", \"dos millones vaques\"."
+  },
+  "denominator_suffix_joiner": {
+   "value": "i",
+   "source": "The writer block of this lexicon, rule set «fused»: inside an -avu word \"y\" is written \"i\" (\"trentaiunavu\"). SILVER: the grammar prints no such word."
   },
   "joiner_tens_units": {
    "value": "required",
@@ -98,6 +102,13 @@
     "de"
    ],
    "source": "en.wiktionary, Asturian: \"venti\" derived \"ventenu\", \"trenta\" derived \"trentenu\", \"cien\" derived \"centenu\"; \"primeru\" alt. \"primer (before a noun)\"; \"cuartu\": \"fourth, quarter\"; \"terciu\": \"third (one of three equal parts)\"; \"mediu\": \"half\""
+  },
+  "denominator_suffix": {
+   "value": [
+    "avu",
+    "avos"
+   ],
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"milavu o milava parte\". The reader cuts the suffix from a cardinal of one word. SILVER: the grammar prints no -avu word of a ten and a unit above 22."
   },
   "denominator_particle": {
    "value": [],

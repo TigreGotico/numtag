@@ -39,13 +39,13 @@ def _issue_305(lang: str, text: str) -> bool:
     return lang in ("pt-PT", "pt-BR") and bool(ISSUE_305.search(text))
 
 
-ISSUE_315 = re.compile(r"\b(?:veinti[a-z]+|(?:cuarent|cincuent|sesent|setent|ochent|novent)a?|treintai[a-z]+|"
-                       r"[a-z]+ientos[a-z]*|ciento[a-z]+|[a-z]*mil[a-z]*)avos?\b|\w+(?:mil|llon)ésim[oa]s?\b|^ésimo$"
+ISSUE_315 = re.compile(r"\w+(?:mil|llon)ésim[oa]s?\b|^ésimo$"
                        r"|^(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien)avo$")  # the rest part of "treintaiunavo", "mildiezavo"
 
 
 def _issue_315(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/315: the es reader misses -avo words past 30, veinti- -avo words, and fused scale ordinals."""
+    """https://github.com/TigreGotico/numtag/issues/315: the es reader misses fused scale ordinals ("dosmilésimo"); a unit with "avo" is a
+    part of a fused word in the writer rules and no fraction of its own."""
     return lang == "es" and bool(ISSUE_315.search(text))
 
 
@@ -150,9 +150,9 @@ def _mwl_bint(lang: str, text: str) -> bool:
     return lang == "mwl" and text in ("bint'", "bint'i")
 
 
-def _issue_640(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/640: the ast reader misses a fused -avu word ("trentaiunavu"),
-    so the parts that the writer fuses do not read alone: a unit with "avu" and a count with no accent."""
+def _ast_fused_part(lang: str, text: str) -> bool:
+    """The parts of a fused -avu word ("trentaiunavu") in the writer rules: a unit with "avu" is no fraction of
+    its own, and a count with no accent is no word outside the fused word."""
     return lang == "ast" and bool(re.fullmatch(r"(?:un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)avu"
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
@@ -160,7 +160,7 @@ def _issue_640(lang: str, text: str) -> bool:
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
-    "ast": (_issue_640,),
+    "ast": (_ast_fused_part,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
     "eu": (_issue_360,),
@@ -874,6 +874,19 @@ class TestItalian(unittest.TestCase):
     def test_cento_keeps_its_vowel_before_otto_and_uno(self):
         self.assertEqual([self.say(n) for n in ("101", "108", "180")], ["centouno", "centootto", "centottanta"])
 
+    def test_issue_588_the_second_spellings_follow_the_standard_one(self):
+        """Accademia della Crusca, consulenza 1077: "101: centouno o, ormai abbastanza raro, centuno", "180:
+        centottanta o centoottanta", "1.001: milleuno o mille e uno", "1.100: millecento o mille e cento", "21.000:
+        ventunomila o ventunmila", "1001: milleunesimo"."""
+        self.assertEqual({n: [x.text for x in spell(n, "it")] for n in ("101", "180", "1001", "1100", "21000", "1989", "108")},
+                         {"101": ["centouno", "centuno"], "180": ["centottanta", "centoottanta"],
+                          "1001": ["milleuno", "mille e uno"], "1100": ["millecento", "mille e cento"],
+                          "21000": ["ventunomila", "ventunmila"],
+                          "1989": ["millenovecentottantanove", "millenovecentoottantanove"], "108": ["centootto"]})
+        self.assertEqual([[x.text for x in spell("1001", "it", form=SpokenForm.ORDINAL, gender=g)] for g in ("masculine", "feminine")],
+                         [["millesimo primo", "milleunesimo"], ["millesima prima", "milleunesima"]])
+        self.assertEqual({x.reason.value for n in ("101", "180", "1001", "21000") for x in spell(n, "it")[1:]}, {"variant_spelling"})
+
     def test_a_count_before_mila_and_milioni_keeps_the_full_uno(self):
         self.assertEqual([self.say(n) for n in ("21000", "23000", "21000000")],
                          ["ventunomila", "ventitremila", "ventuno milioni"])
@@ -907,6 +920,32 @@ class TestFrench(unittest.TestCase):
 
     def say(self, value: str, lang: str = "fr-FR", **kw) -> str:
         return spell(value, lang, **kw)[0].text
+
+    def test_issue_590_the_decimals_as_one_number_are_the_second_spelling(self):
+        # Académie de Lille 2019: «zéro virgule onze», «zéro virgule cent trois», «un virgule quatre-vingt-dix-neuf»
+        said = lambda value, lang: [s.text for s in spell(value, lang)]
+        self.assertEqual(said("0.11", "fr-FR"), ["zéro virgule un un", "zéro virgule onze"])
+        self.assertEqual(said("0.103", "fr-FR"), ["zéro virgule un zéro trois", "zéro virgule cent trois"])
+        self.assertEqual(said("1.99", "fr-FR"), ["un virgule neuf neuf", "un virgule quatre-vingt-dix-neuf"])
+        self.assertEqual(said("0.75", "fr-BE"), ["zéro virgule sept cinq", "zéro virgule septante-cinq"])
+        self.assertEqual(said("0.5", "fr-FR"), ["zéro virgule cinq"])
+        # Italian: the second spelling has no saved source (SILVER)
+        self.assertEqual(said("3.14", "it"), ["tre virgola uno quattro", "tre virgola quattordici"])
+        self.assertEqual(said("100.25", "it"), ["cento virgola due cinque", "cento virgola venticinque"])
+
+    def test_issue_590_written_trailing_zeros_are_read(self):
+        said = lambda value, lang, **kw: [s.text for s in spell(value, lang, **kw)]
+        self.assertEqual(said("9.90", "it"), ["nove virgola nove zero", "nove virgola novanta"])
+        self.assertEqual(said("3.50", "it", decimals="digits"), ["tre virgola cinque zero"])
+        self.assertEqual(said("2.500", "en"), ["two point five zero zero"])
+        self.assertEqual(said("2.500", "en", places=2), ["two point five zero"])
+        self.assertEqual(said("1.0500", "en"), ["one point zero five zero"])
+        self.assertEqual(said("3.00", "en"), ["three"])
+        # a digit that rounding makes is not a written zero
+        self.assertEqual(said("0.4996", "en"), ["zero point five"])
+        self.assertEqual(said("1.999", "en", places=2), ["two"])
+        for text in ("nove virgola nove zero", "nove virgola novanta"):
+            self.assertEqual([m.value for m in tag_numbers(text, "it")], ["9.9"])
 
     def test_swiss_french_names_the_spelling_with_quatre_vingts(self):
         # Académie 9e, «huitante»: "En Suisse romande. Quatre-vingts."
@@ -1294,6 +1333,15 @@ class TestNorwegianBokmal(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "nb", **kw)[0].text
+
+    def test_issue_652_the_numeral_one_with_and_with_no_accent(self):
+        # Språkrådet, «Aksentteikn»: the accent tells the numeral "én" from the article "en", and it can be left out
+        self.assertEqual([s.text for s in spell("1", "nb")], ["en", "én"])
+        self.assertEqual([s.text for s in spell("1000000", "nb")], ["én million", "en million"])
+        self.assertEqual([s.text for s in spell("1", "nb", gender="neuter")], ["ett"])
+        self.assertEqual([s.text for s in spell("2000000", "nb")], ["to millioner"])
+        for text in ("én", "en million"):
+            self.assertEqual(len(tag_numbers(text, "nb")), 1)
 
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("21", "101", "121", "1001", "1100", "2000000", "2000000001")],
@@ -1847,12 +1895,31 @@ class TestOccitan(unittest.TestCase):
                     self.assertEqual([(m.kind, m.text) for m in mentions], [(Kind.FRACTION, text)])
                     self.assertEqual(Fraction(mentions[0].value), Fraction(int(top), bottom))
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_a_fraction_past_twenty_reads_back(self):
-        for value, text in (("3/21", "tres vint-e-unens"), ("3/101", "tres cent-unens"), ("3/2", "tres mièges")):
+        for value, text in (("3/21", "tres vint-e-unens"), ("3/101", "tres cent-unens"), ("3/45", "tres quaranta cinquens")):
             self.assertEqual(self.say(value)[0], text)
             self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers(text, "oc")],
                              [(Kind.FRACTION, Fraction(value))])
+
+    def test_issue_647_a_count_of_dozens_is_no_fraction(self):
+        # a feminine plural in -enas is the collective, and a Catalan collective is no ordinal
+        self.assertNotIn(Kind.FRACTION, [m.kind for m in tag_numbers("tres dotzenas", "oc")])
+        self.assertEqual([m.value for m in tag_numbers("Va portar dues dotzenes de roses.", "ca")], ["24"])
+        self.assertEqual([(m.kind, m.value) for m in tag_numbers("tres vint-i-unens", "ca")], [(Kind.FRACTION, "1/7")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
+    def test_issue_647_the_plural_half_reads_back(self):
+        self.assertEqual(self.say("3/2")[0], "tres mièges")
+        self.assertEqual([(m.kind, Fraction(m.value)) for m in tag_numbers("tres mièges", "oc")],
+                         [(Kind.FRACTION, Fraction(3, 2))])
+
+    def test_the_clock_quarter_is_a_homograph_as_in_catalan(self):
+        """«quart» is the ordinal 4 and the quarter of an hour: one unsure mention, the same in each lexicon."""
+        for text, lang in (("sièis oras mens lo quart", "oc"), ("les sis menys quart", "ca")):
+            found = [(m.text, m.value, m.kind, m.confidence, numtag.Reason.HOMOGRAPH in m.reasons)
+                     for m in tag_numbers(text, lang)]
+            self.assertEqual(found[1], ("quart", "4", Kind.ORDINAL, 0.4, True), text)
+            self.assertEqual(found[0][1:4], ("6", Kind.CARDINAL, 1.0), text)
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_the_ordinal_1100_reads_back(self):
@@ -2725,6 +2792,13 @@ class TestSpell(unittest.TestCase):
         self.assertEqual([(s.text, s.reason, s.rank) for s in spell("0", "variant")],
                          [("nol", SpellingReason.STANDARD, 0)])
 
+    def test_issue_652_malay_offers_the_cldr_zero_and_minus(self):
+        # CLDR RBNF ms, %spellout-cardinal: "-x: negatif →→;", "0: kosong;"
+        self.assertEqual([s.text for s in spell("0", "ms")], ["sifar", "kosong"])
+        self.assertEqual([s.text for s in spell("-5", "ms")], ["minus lima", "negatif lima"])
+        self.assertEqual([s.text for s in spell("5", "ms")], ["lima"])
+        self.assertEqual([m.value for m in tag_numbers("negatif lima", "ms")], ["-5"])
+
     def test_the_sign_of_zero_is_no_minus_word(self):
         self.assertEqual(spell("-0", "id")[0].text, "nol")
         self.assertEqual(spell("-0", "ms")[0].text, "sifar")
@@ -2811,7 +2885,7 @@ class TestSpell(unittest.TestCase):
     def test_decimals_as_one_number_keep_the_written_trailing_zeros(self):
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("1.80", "12.50", "100.10")],
                          ["um vírgula oitenta", "doze vírgula cinquenta", "cem vírgula dez"])
-        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito")
+        self.assertEqual(spell("1.80", "pt-PT", decimals="digits")[0].text, "um vírgula oito zero")
         self.assertEqual([spell(v, "pt-PT", decimals="number", places=2)[0].text for v in ("5.0", "1.00", "0.00")],
                          ["cinco", "um", "zero"])
 

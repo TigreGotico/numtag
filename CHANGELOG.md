@@ -1,5 +1,51 @@
 # Changelog
 
+## [1.15.1a1](https://github.com/TigreGotico/numtag/tree/1.15.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.0a1...1.15.1a1)
+
+**Merged pull requests:**
+
+- fix: a count and a plural ordinal above ten are a fraction [\#659](https://github.com/TigreGotico/numtag/pull/659) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.15.0a1](https://github.com/TigreGotico/numtag/tree/1.15.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.14.0a1...1.15.0a1)
+
+## [1.14.0a1](https://github.com/TigreGotico/numtag/tree/1.14.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a6...1.14.0a1)
+
+## [1.13.0a6](https://github.com/TigreGotico/numtag/tree/1.13.0a6) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a5...1.13.0a6)
+
+**Merged pull requests:**
+
+- feat\(nb,ms\): second spellings for the Bokmål numeral 1 and the Malay zero and minus [\#658](https://github.com/TigreGotico/numtag/pull/658) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- ci: run the chronologia benchmark floors as a consumer check [\#654](https://github.com/TigreGotico/numtag/pull/654) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: written trailing zeros are read, and it and fr offer the decimals as one number [\#653](https://github.com/TigreGotico/numtag/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.13.0a5](https://github.com/TigreGotico/numtag/tree/1.13.0a5) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a4...1.13.0a5)
+
+**Merged pull requests:**
+
+- docs\(es,fr,it,pt\): quoted sources for the Spanish ordinal rules and four reader rows [\#656](https://github.com/TigreGotico/numtag/pull/656) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.13.0a4](https://github.com/TigreGotico/numtag/tree/1.13.0a4) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a3...1.13.0a4)
+
+**Merged pull requests:**
+
+- docs\(nl,da\): quoted sources for the Dutch and Danish number words [\#650](https://github.com/TigreGotico/numtag/pull/650) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [1.13.0a3](https://github.com/TigreGotico/numtag/tree/1.13.0a3) (2026-12-04)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a2...1.13.0a3)
+
 ## [1.13.0a2](https://github.com/TigreGotico/numtag/tree/1.13.0a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a2)
@@ -636,17 +682,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.0a1...0.53.1a1)
 
-**Merged pull requests:**
-
-- fix\(mwr\): ordinal gaps, verb homographs, lakh before किरोड़, अरब as Arabia [\#476](https://github.com/TigreGotico/numtag/pull/476) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.0a1](https://github.com/TigreGotico/numtag/tree/0.53.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.1a2...0.53.0a1)
-
-**Merged pull requests:**
-
-- feat: read Chinese and Japanese Han numerals [\#474](https://github.com/TigreGotico/numtag/pull/474) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.52.1a2](https://github.com/TigreGotico/numtag/tree/0.52.1a2) (2026-11-29)
 
@@ -660,10 +698,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.52.0a1...0.52.1a1)
 
-**Merged pull requests:**
-
-- fix: read Indian digit grouping and lakh counts of kharab [\#477](https://github.com/TigreGotico/numtag/pull/477) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.52.0a1](https://github.com/TigreGotico/numtag/tree/0.52.0a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a2...0.52.0a1)
@@ -672,18 +706,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.51.12a2)
 
-**Merged pull requests:**
-
-- perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: add a Nepali \(ne\) lexicon with a reader and a writer [\#470](https://github.com/TigreGotico/numtag/pull/470) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.11a1...0.51.12a1)
-
-**Merged pull requests:**
-
-- fix: read compound -del denominators and the plural half in da, nb, nn, sv [\#475](https://github.com/TigreGotico/numtag/pull/475) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.11a1](https://github.com/TigreGotico/numtag/tree/0.51.11a1) (2026-11-29)
 

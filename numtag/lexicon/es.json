@@ -1,5 +1,5 @@
 {
-  "format_version": 14,
+  "format_version": 21,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -28,6 +28,10 @@
   "scale_noun_agrees": {
    "value": true,
    "source": "DPD \"cardinales\" §6: \"Las voces millar, millón, millardo, billón, trillón [...] son sustantivos\"; \"un millón de personas, dos billones de pesos\"; CLDR RBNF es (common/rbnf/es.xml) %spellout-cardinal-masculine/-feminine: \"1: un\", \"1: una\", \"21: veintiún\", \"21: veintiuna\", \"30: treinta[ y >>]\", \"100: cien\", \"101: ciento >>\", \"200: doscientos[ >>]\", \"200: dos­cientas[ >>]\", \"1000: mil[ >>]\", \"1000000: un millón[ >>]\", \"2000000: <...< millones[ >>]\", \"1000000000000: un billón[ >>]\": a singular \"millón\" takes only the count one, \"dos millones\"."
+  },
+  "denominator_suffix_joiner": {
+   "value": "i",
+   "source": "The writer block of this lexicon, rule set «fused»: inside an -avo word \"y\" is written \"i\" (\"noventainueveavos\"). SILVER: the DPD prints no -avo word of a ten and a unit above 30."
   },
   "joiner_tens_units": {
    "value": "required",
@@ -59,7 +63,7 @@
   },
   "comma_between_classes": {
    "value": false,
-   "source": "CLDR RBNF es, \"1000: mil[ >>];\", writes a space, not a comma, between two classes. No source opened shows a comma between two classes of one number, so a comma ends a number."
+   "source": "CLDR RBNF es, \"1000: mil[ >>];\", writes a space, not a comma, between two classes. No source opened shows a comma between two classes of one number, so a comma ends a number. RAE/ASALE, Diccionario panhispánico de dudas, «números» §1.c (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_numeros.txt): \"No se admite el uso del punto ni de la coma para separar los grupos de tres dígitos\""
   },
   "joiner_before_last_group": {
    "value": "optional",
@@ -147,6 +151,13 @@
     "una"
    ],
    "source": "DPD \"uno, una\" 1.1: \"El indefinido un(o) , un(a) ( pl. unos , unas ) puede funcionar como determinante, caso en que se denomina más específicamente artículo indeterminado o indefinido: Me ha mordido una serpiente ; o como pronombre: Una de tus amigas me llamó ayer\"; 2.2: \"Es incorrecta la apócope de uno y sus compuestos cuando no van antepuestos a un sustantivo\". A lone \"un\" or \"una\" at the end of a clause is the article or the indefinite pronoun; the counting form is \"uno\"."
+  },
+  "denominator_suffix": {
+   "value": [
+    "avo",
+    "avos"
+   ],
+   "source": "RAE, Diccionario panhispánico de dudas, 2.ª ed., «fraccionarios»: \"1/11 onceavo … 1/200 doscientosavo\"; the -avo words are \"una sola palabra: treceava, catorceava, cientounava\". The reader cuts the suffix from a cardinal of one word."
   },
   "denominator_particle": {
    "value": [
@@ -3594,14 +3605,14 @@
         {"value": "8", "text": "octavo;"},
         {"value": "9", "text": "noveno;"},
         {"value": "10", "text": "décimo;"},
-        {"value": "11", "text": "undécimo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
-        {"value": "12", "text": "duodécimo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "11", "text": "undécimo;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table: \"undécimo, fem. undécima\""},
+        {"value": "12", "text": "duodécimo;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table: \"duodécimo, fem. duodécima\""},
         {"value": "13", "text": "decimo→→;"},
         {"value": "18", "text": "decimoctavo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
         {"value": "19", "text": "decimo→→;"},
         {"value": "20", "text": "vigésimo;"},
-        {"value": "21", "text": "vigesimo→→;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
-        {"value": "28", "text": "vigesimoctavo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "21", "text": "vigesimo→→;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 21.º: \"vigesimoprimero o vigésimo primero\""},
+        {"value": "28", "text": "vigesimoctavo;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 28.º: \"vigesimoctavo o vigésimo octavo, fem. vigesimoctava o vigésima octava\""},
         {"value": "29", "text": "vigesimo→→;"},
         {"value": "30", "text": "trigésimo[ →→];"},
         {"value": "40", "text": "cuadragésimo[ →→];"},
@@ -3620,7 +3631,7 @@
         {"value": "800", "text": "octingentésimo[ →→];"},
         {"value": "900", "text": "noningentésimo[ →→];"},
         {"value": "1000", "text": "milésimo[ →→];"},
-        {"value": "2000", "text": "←%fused←milésimo[ →→];", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "2000", "text": "←%fused←milésimo[ →→];", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), §2d: \"dosmilésimo (2000.º)\""},
         {"value": "1000000", "text": "millonésimo[ →→];"},
         {"value": "2000000", "text": "←%fused←millonésimo[ →→];"},
         {"value": "1000000000000", "text": "billonésimo[ →→];"},
@@ -3660,13 +3671,13 @@
         {"value": "9", "text": "noveno;"},
         {"value": "10", "text": "décimo;"},
         {"value": "11", "text": "decimoprimer;"},
-        {"value": "12", "text": "duodécimo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "12", "text": "duodécimo;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table: \"duodécimo, fem. duodécima\""},
         {"value": "13", "text": "decimo→→;"},
         {"value": "18", "text": "decimoctavo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
         {"value": "19", "text": "decimo→→;"},
         {"value": "20", "text": "vigésimo;"},
-        {"value": "21", "text": "vigesimo→→;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
-        {"value": "28", "text": "vigesimoctavo;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "21", "text": "vigesimo→→;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 21.º: \"vigesimoprimero o vigésimo primero\""},
+        {"value": "28", "text": "vigesimoctavo;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 28.º: \"vigesimoctavo o vigésimo octavo, fem. vigesimoctava o vigésima octava\""},
         {"value": "29", "text": "vigesimo→→;"},
         {"value": "30", "text": "trigésimo[ →→];"},
         {"value": "40", "text": "cuadragésimo[ →→];"},
@@ -3685,7 +3696,7 @@
         {"value": "800", "text": "octingentésimo[ →→];"},
         {"value": "900", "text": "noningentésimo[ →→];"},
         {"value": "1000", "text": "milésimo[ →→];"},
-        {"value": "2000", "text": "←%fused←milésimo[ →→];", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "2000", "text": "←%fused←milésimo[ →→];", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), §2d: \"dosmilésimo (2000.º)\""},
         {"value": "1000000", "text": "millonésimo[ →→];"},
         {"value": "2000000", "text": "←%fused←millonésimo[ →→];"},
         {"value": "1000000000000", "text": "billonésimo[ →→];"},
@@ -3724,14 +3735,14 @@
         {"value": "8", "text": "octava;"},
         {"value": "9", "text": "novena;"},
         {"value": "10", "text": "décima;"},
-        {"value": "11", "text": "undécima;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
-        {"value": "12", "text": "duodécima;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "11", "text": "undécima;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table: \"undécimo, fem. undécima\""},
+        {"value": "12", "text": "duodécima;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table: \"duodécimo, fem. duodécima\""},
         {"value": "13", "text": "decimo→→;"},
         {"value": "18", "text": "decimoctava;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
         {"value": "19", "text": "decimo→→;"},
         {"value": "20", "text": "vigésima;"},
-        {"value": "21", "text": "vigesimo→→;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
-        {"value": "28", "text": "vigesimoctava;", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "21", "text": "vigesimo→→;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 21.º: \"vigesimoprimero o vigésimo primero\""},
+        {"value": "28", "text": "vigesimoctava;", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), table, 28.º: \"vigesimoctavo o vigésimo octavo, fem. vigesimoctava o vigésima octava\""},
         {"value": "29", "text": "vigesimo→→;"},
         {"value": "30", "text": "trigésima[ →→];"},
         {"value": "40", "text": "cuadragésima[ →→];"},
@@ -3750,7 +3761,7 @@
         {"value": "800", "text": "octingentésima[ →→];"},
         {"value": "900", "text": "noningentésima[ →→];"},
         {"value": "1000", "text": "milésima[ →→];"},
-        {"value": "2000", "text": "←%fused←milésima[ →→];", "source": "ovos-number-parser 0.31.5a2 numbers_es.py"},
+        {"value": "2000", "text": "←%fused←milésima[ →→];", "source": "RAE/ASALE, Diccionario panhispánico de dudas, «ordinales» (Papers/Languages/Iberian/Spanish/number-words/rae_dpd_ordinales.txt), §2d: \"dosmilésimo (2000.º)\""},
         {"value": "1000000", "text": "millonésima[ →→];"},
         {"value": "2000000", "text": "←%fused←millonésima[ →→];"},
         {"value": "1000000000000", "text": "billonésima[ →→];"},

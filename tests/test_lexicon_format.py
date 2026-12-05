@@ -112,7 +112,7 @@ class TestSchema(unittest.TestCase):
         bad["entries"] = [{"word": "x", "role": "unit", "value": "1", "rank": 3, "source": "s"}]
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fi")
-        bad["format_version"] = 22
+        bad["format_version"] = 23
         self.assertTrue(list(validator.iter_errors(bad)))
         bad = _file("fr-FR")
         bad["format_version"] = 2
@@ -155,7 +155,7 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (22, 0, "1", None):
+        for version in (23, 0, "1", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
@@ -174,10 +174,10 @@ class TestVersion(unittest.TestCase):
     def test_a_base_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
         base = _file("pt-PT")
-        base["format_version"] = 22
+        base["format_version"] = 23
         variants.write("base", base)
         variants.write("variant", {**_file("pt-BR"), "extends": "base"})
-        with self.assertRaisesRegex(ValueError, "base: format_version 22 is unknown"):
+        with self.assertRaisesRegex(ValueError, "base: format_version 23 is unknown"):
             load.__wrapped__("variant")
 
     def test_a_key_of_version_3_in_an_older_file_is_refused_by_name(self):
@@ -187,6 +187,8 @@ class TestVersion(unittest.TestCase):
             data["format_version"] = version
             if version == 1:
                 del data["writer"]
+            else:
+                del data["writer"]["decimal"]["variant_read"]  # a key of version 4
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
                     ValueError, "variant: the key 'after' in entry 'er' of role 'ordinal_suffix' needs format_version 3"):
@@ -205,12 +207,12 @@ class TestVersion(unittest.TestCase):
                     ValueError, "variant: the key 'group_mark_forms' in settings needs format_version 3"):
                 load.__wrapped__("variant")
 
-    def test_the_setting_of_version_21_in_an_older_file_is_refused_by_name(self):
+    def test_the_setting_of_version_22_in_an_older_file_is_refused_by_name(self):
         variants = Variants(self)
         data = _file("fr-FR")
-        data["format_version"] = 20
+        data["format_version"] = 21
         variants.write("variant", data)
-        with self.assertRaisesRegex(ValueError, "variant: the key 'half_unit_hyphen' in settings needs format_version 21"):
+        with self.assertRaisesRegex(ValueError, "variant: the key 'half_unit_hyphen' in settings needs format_version 22"):
             load.__wrapped__("variant")
 
     def test_a_setting_of_version_5_in_an_older_file_is_refused_by_name(self):
@@ -356,6 +358,17 @@ class TestVersion(unittest.TestCase):
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: the key 'decimal_unit_word' in words needs format_version 17"):
             load.__wrapped__("variant")
+
+    def test_a_version_20_file_with_a_key_of_version_21_is_refused(self):
+        for section, key in (("words", "denominator_suffix"), ("settings", "denominator_suffix_joiner")):
+            variants = Variants(self)
+            data = _file("es")
+            data["format_version"] = 20
+            del data["words" if section == "settings" else "settings"][
+                "denominator_suffix" if section == "settings" else "denominator_suffix_joiner"]
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, f"variant: the key '{key}' in {section} needs format_version 21"):
+                load.__wrapped__("variant")
 
     def test_a_version_17_file_with_plural_equals_is_refused(self):
         variants = Variants(self)
