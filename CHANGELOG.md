@@ -1,8 +1,25 @@
 # Changelog
 
+## [1.16.4a1](https://github.com/TigreGotico/numtag/tree/1.16.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.3a1...1.16.4a1)
+
+**Merged pull requests:**
+
+- fix\(zh,ja\): read a fraction with the denominator first [\#668](https://github.com/TigreGotico/numtag/pull/668) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: error classes for spell, and capabilities reports negatives [\#667](https://github.com/TigreGotico/numtag/pull/667) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.16.3a1](https://github.com/TigreGotico/numtag/tree/1.16.3a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.1a1...1.16.3a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.2a2...1.16.3a1)
+
+## [1.16.2a2](https://github.com/TigreGotico/numtag/tree/1.16.2a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.2a1...1.16.2a2)
+
+## [1.16.2a1](https://github.com/TigreGotico/numtag/tree/1.16.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.1a1...1.16.2a1)
 
 **Merged pull requests:**
 
@@ -668,17 +685,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a4...0.53.2a1)
 
-**Merged pull requests:**
-
-- fix: zh ordinal gold zero sign, abbreviated last place, natural Han carriers [\#493](https://github.com/TigreGotico/numtag/pull/493) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.1a4](https://github.com/TigreGotico/numtag/tree/0.53.1a4) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a3...0.53.1a4)
-
-**Merged pull requests:**
-
-- test: port the zh/ja weekday numeral cases from chronologia [\#492](https://github.com/TigreGotico/numtag/pull/492) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.1a3](https://github.com/TigreGotico/numtag/tree/0.53.1a3) (2026-11-29)
 
