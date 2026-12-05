@@ -1383,11 +1383,13 @@ class Grammar:
             # an ordinal above ten with no denominator word names one part, as in "one hundredth", when
             # the words end there. Before a noun or "of" the ordinal stays ("a twenty-first birthday",
             # "one twenty-first of May"). The count may still stand apart, so the reading is a homograph.
-            if numerator == "1" and one_is_fraction and not glued and end < len(self.tokens):
-                found += [Parse(p.end, Rational("1", _whole(p.value)), ambiguous=True,
+            # An invariant ordinal takes a larger count the same way: "drie elfde".
+            if one_is_fraction and not glued and end < len(self.tokens) and not self._ends_part(end):
+                found += [Parse(p.end, Rational(numerator, _whole(p.value)), ambiguous=True,
                                 parts=count + below(end, p.end, _whole(p.value)))
                           for p in self.ordinals(end)
                           if p.value.is_whole() and (p.end - end > 1 or not self._readings(end, "denominator"))
+                          and (numerator == "1" or any(e.invariant for e in self._readings(p.end - 1, "ordinal")))
                           and not self._plural_ordinal(p.end - 1)
                           and _above_ten(_whole(p.value)) and self._ends_part(p.end)]
             for after, denominator in self.small(end, nonzero=True) + self._thousands(end):

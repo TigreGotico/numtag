@@ -735,6 +735,21 @@ An Italian denominator above ten is the ordinal. After a count above one, the pl
 
 > Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali» (Papers/Languages/Romance/Italian/treccani_enciclopedia_italiano_numerali.md): "formati da un aggettivo numerale cardinale e da un ordinale (un terzo, due quinti, quattro decimi, ecc.)"; "essere il quarto, ascoltare la nona"
 
+A Dutch denominator above ten is the ordinal, and it has no plural mark: "drie elfde" is 3/11. The ordinal entries carry `invariant` for this reason. After a count, the ordinal gives the parts only when the words end there or punctuation follows. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. The words "de" and "het" before an ordinal (the setting `ordinal_article`), and a noun or "van" after it, keep the rank. The named denominators ("derde", "kwart", "tiende", "twintigste", "honderdste") keep their sure readings.
+
+```python
+>>> read("drie elfde", "nl")
+[('drie elfde', '3/11')]
+>>> read("een dertigste", "nl")
+[('een dertigste', '1/30')]
+>>> read("de elfde dag", "nl")
+[('elfde', '11')]
+>>> read("op drie elfde plaatsen", "nl")
+[('drie', '3'), ('elfde', '11')]
+```
+
+> e-ANS 7.3 Breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): "bestaan uit een hoofdtelwoord gevolgd door een rangtelwoord"; Taaladvies.net (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): "Het rangtelwoord in de noemer krijgt meestal geen meervouds-n."
+
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
 
 ```python

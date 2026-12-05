@@ -56,7 +56,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | fr-FR | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | it | 220/220 | 36/37 | 81/82 | 6/6 | 5/5 |
 | de | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
-| nl | 212/212 | 34/34 | 41/84 | 6/6 | 6/6 |
+| nl | 212/212 | 34/34 | 81/84 | 6/6 | 6/6 |
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | – (4 not written) | – (5 not written) |
 | hi | 212/212 | 41/41 | 83/83 | 6/6 | 5/5 |
@@ -98,10 +98,12 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 
 | Languages | Spelling | What the reader finds | Issue |
 |---|---|---|---|
-| ca, fr, id, it, kab, ms, nl, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "un onzè", "un onzième" | a cardinal and an ordinal | #295 |
+| ca, fr, id, it, kab, ms, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "un onzè", "un onzième" | a cardinal and an ordinal | #295 |
 | eu | a denominator over 20: "hogeita baten bat" | the cardinal 1 only | #295 |
 | pl | a denominator over 20: "jedna dwudziesta pierwsza" | the fraction 0.05 and the ordinal 1 | #295 |
 | de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
+| nl | "drie halve" | 3 and 0.5 | #nl-fraction-1 |
+| nl | "drie honderdste", "drie duizendste" | the ordinal 300 or 3000 | #nl-fraction-2 |
 | es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
 | ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
 | ro | "o jumătate", "o treisprezeceime" | 1 and 0.5, or the cardinal 1 only | no issue |

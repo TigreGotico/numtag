@@ -1285,30 +1285,28 @@
    "examples": [
     {
      "read": [
-      "cardinal 1",
-      "ordinal 11"
+      "cardinal 3",
+      "fraction 0.5"
      ],
-     "text": "een elfde",
-     "value": "1/11"
+     "text": "drie halve",
+     "value": "3/2"
     },
     {
      "read": [
-      "cardinal 1",
-      "ordinal 12"
+      "ordinal 300"
      ],
-     "text": "een twaalfde",
-     "value": "1/12"
+     "text": "drie honderdste",
+     "value": "3/100"
     },
     {
      "read": [
-      "cardinal 1",
-      "ordinal 13"
+      "ordinal 3000"
      ],
-     "text": "een dertiende",
-     "value": "1/13"
+     "text": "drie duizendste",
+     "value": "3/1000"
     }
    ],
-   "failures": 43,
+   "failures": 3,
    "not_written": 0,
    "spellings": 84
   },

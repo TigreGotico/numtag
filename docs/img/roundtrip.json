@@ -25,12 +25,6 @@
    "share": 86.8
   },
   {
-   "lang": "nl",
-   "spellings": 342,
-   "failures": 43,
-   "share": 87.4
-  },
-  {
    "lang": "pl",
    "spellings": 332,
    "failures": 37,
@@ -77,6 +71,12 @@
    "spellings": 326,
    "failures": 4,
    "share": 98.8
+  },
+  {
+   "lang": "nl",
+   "spellings": 342,
+   "failures": 3,
+   "share": 99.1
   },
   {
    "lang": "da",

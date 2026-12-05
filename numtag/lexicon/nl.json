@@ -137,6 +137,7 @@
    ],
    "source": "\"een\" is the indefinite article and the numeral 1; \"één\" with accents is only the numeral (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
+  "ordinal_article": {"value": ["de", "het"], "source": "e-ANS 7.2.1 Rangtelwoorden (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt): \"Afgelopen jaar ging de prijs voor de vijfde keer naar Lionel Messi.\", \"Abraham Lincoln was de zestiende president van de Verenigde Staten.\"; e-ANS 7.3 Breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): breuken \"bestaan uit een hoofdtelwoord gevolgd door een rangtelwoord\", \"Combinaties als vijf honderdenderde (5/103) en negen duizend zeventiende (9/1017)\"; Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\" The article \"de\" marks the ordinal, and a count before the same word names parts. SILVER: \"het\"; no saved example with an ordinal."},
   "number_name": {"value": ["een paar"], "source": "Onze Taal 72 (2003), \"De verandering van een telwoord\" (knowledge/wiki/audits/numtag/issue-fixes/couple/sources/dbnl-2003-paar.txt): \"Als we spreken over ‘een paar schoenen’ (twee bijeenhorende schoenen, een linker- en een rechterschoen), is paar nog steeds een zelfstandig naamwoord. Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele.\" De Nieuwe Taalgids 57 (1964), \"Twee en een paar\" (dbnl-1964-paar.txt): \"dat het laatste ook wel meer dan twee kan zijn\". nl.wiktionary, \"paar\" (nlwikt-paar.txt), onbepaald voornaamwoord: \"meerdere, maar niet heel veel\"; \"Neem jij een paar appels mee?\" With the word for one before it, \"paar\" names two or a small number, never one, so the article is no count. The phrase is a vague quantity."},
   "of": {
    "value": [],
@@ -634,163 +635,190 @@
    "word": "eerste",
    "role": "ordinal",
    "value": "1",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "tweede",
    "role": "ordinal",
    "value": "2",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "derde",
    "role": "ordinal",
    "value": "3",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "vierde",
    "role": "ordinal",
    "value": "4",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "vijfde",
    "role": "ordinal",
    "value": "5",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zesde",
    "role": "ordinal",
    "value": "6",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zevende",
    "role": "ordinal",
    "value": "7",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "achtste",
    "role": "ordinal",
    "value": "8",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "negende",
    "role": "ordinal",
    "value": "9",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "tiende",
    "role": "ordinal",
    "value": "10",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "elfde",
    "role": "ordinal",
    "value": "11",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "twaalfde",
    "role": "ordinal",
    "value": "12",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "dertiende",
    "role": "ordinal",
    "value": "13",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "veertiende",
    "role": "ordinal",
    "value": "14",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "vijftiende",
    "role": "ordinal",
    "value": "15",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zestiende",
    "role": "ordinal",
    "value": "16",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zeventiende",
    "role": "ordinal",
    "value": "17",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "achttiende",
    "role": "ordinal",
    "value": "18",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "negentiende",
    "role": "ordinal",
    "value": "19",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "twintigste",
    "role": "ordinal",
    "value": "20",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "dertigste",
    "role": "ordinal",
    "value": "30",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "veertigste",
    "role": "ordinal",
    "value": "40",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "vijftigste",
    "role": "ordinal",
    "value": "50",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zestigste",
    "role": "ordinal",
    "value": "60",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "zeventigste",
    "role": "ordinal",
    "value": "70",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "tachtigste",
    "role": "ordinal",
    "value": "80",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "negentigste",
    "role": "ordinal",
    "value": "90",
-   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\""
+   "invariant": true,
+   "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 1 → \"eerste\", 2 → \"tweede\", 3 → \"derde\", 4 → \"vierde\", 5 → \"vijfde\", 6 → \"zesde\", 7 → \"zevende\", 8 → \"achtste\", 9 → \"negende\", 10 → \"tiende\", 11 → \"elfde\", 12 → \"twaalfde\", 13 → \"dertiende\", 14 → \"veertiende\", 15 → \"vijftiende\", 16 → \"zestiende\", 17 → \"zeventiende\", 18 → \"achttiende\", 19 → \"negentiende\", 20 → \"twintigste\", 30 → \"dertigste\", 40 → \"veertigste\", 50 → \"vijftigste\", 60 → \"zestigste\", 70 → \"zeventigste\", 80 → \"tachtigste\", 90 → \"negentigste\" Taaladvies.net, \"Aaneenschrijven van telwoorden (algemeen)\" (Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt): \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\": after any count the ordinal names the parts in this one form."
   },
   {
    "word": "nulste",

@@ -736,5 +736,58 @@ class TestNordicFractions(unittest.TestCase):
         self.assertEqual(spell("1/250000", "nb")[0].text, "en tohundreogfemtitusendel")
 
 
+
+def nl(text: str) -> list[tuple[str, str, str, float]]:
+    return [(m.text, m.value, m.kind.value, round(m.confidence, 1)) for m in tag_numbers(text, "nl")]
+
+
+class TestDutchOrdinalDenominators(unittest.TestCase):
+    """e-ANS 7.3: a fraction is "een hoofdtelwoord gevolgd door een rangtelwoord", and the denominator
+    "krijgt meestal geen meervouds-n". The count may stand apart from the ordinal, so the reading is 0.4."""
+
+    def test_een_and_an_ordinal_at_the_end_are_one_part(self):
+        # 1/11, 1/16 = 0.0625, 1/30, 1/40 = 0.025, 1/31, 1/32 = 0.03125
+        for text, value in (("een elfde", "1/11"), ("een zestiende", "0.0625"), ("een dertigste", "1/30"),
+                            ("een veertigste", "0.025"), ("een eenendertigste", "1/31"),
+                            ("een tweeëndertigste", "0.03125"), ("één elfde", "1/11")):
+            self.assertEqual(nl(text), [(text, value, F, 0.4)], text)
+
+    def test_a_count_and_an_ordinal_at_the_end_are_parts(self):
+        # 3/11, 3/16 = 0.1875, 3/30 = 0.1, 3/36 = 1/12, 3/40 = 0.075, 2/13
+        for text, value in (("drie elfde", "3/11"), ("drie zestiende", "0.1875"), ("drie dertigste", "0.1"),
+                            ("drie zesendertigste", "1/12"), ("drie veertigste", "0.075"),
+                            ("twee dertiende", "2/13")):
+            self.assertEqual(nl(text), [(text, value, F, 0.4)], text)
+
+    def test_punctuation_ends_the_fraction(self):
+        # 1/11, 3/30 = 0.1
+        self.assertEqual(nl("nog een elfde."), [("een elfde", "1/11", F, 0.4)])
+        self.assertEqual(nl("drie dertigste, niet meer"), [("drie dertigste", "0.1", F, 0.4)])
+
+    def test_an_ordinal_before_a_noun_or_van_stays_an_ordinal(self):
+        # 11th, 11th, 30th
+        self.assertEqual(read("een elfde keer", "nl"), [("een", "1", C), ("elfde", "11", O)])
+        self.assertEqual(read("op drie elfde plaatsen", "nl"), [("drie", "3", C), ("elfde", "11", O)])
+        self.assertEqual(read("een dertigste verjaardag", "nl"), [("een", "1", C), ("dertigste", "30", O)])
+        self.assertEqual(read("een elfde van de mensen", "nl"), [("een", "1", C), ("elfde", "11", O)])
+
+    def test_an_ordinal_after_an_article_stays_an_ordinal(self):
+        # 11th, 11th, 21st
+        self.assertEqual(read("de elfde", "nl"), [("elfde", "11", O)])
+        self.assertEqual(read("het elfde", "nl"), [("elfde", "11", O)])
+        self.assertEqual(read("de eenentwintigste mei", "nl"), [("eenentwintigste", "21", O)])
+
+    def test_a_comma_between_the_count_and_the_ordinal_parts_them(self):
+        # hoofdstuk 3, the 11th paragraph
+        self.assertEqual(read("hoofdstuk drie, elfde alinea", "nl"), [("drie", "3", C), ("elfde", "11", O)])
+
+    def test_the_named_denominators_stay_sure(self):
+        # 2/3, 3/4, 3/10, 1/10
+        self.assertEqual(nl("twee derde"), [("twee derde", "2/3", F, 1.0)])
+        self.assertEqual(nl("drie kwart"), [("drie kwart", "0.75", F, 1.0)])
+        self.assertEqual(nl("drie tiende"), [("drie tiende", "0.3", F, 1.0)])
+        self.assertEqual(nl("een tiende"), [("een tiende", "0.1", F, 1.0)])
+
+
 if __name__ == "__main__":
     unittest.main()
