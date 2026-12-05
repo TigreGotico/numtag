@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-eight names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports thirty names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
+['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'InvalidNumberError', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'OutOfRangeError', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
 ```
 
 ## tag_numbers
@@ -319,14 +319,18 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 
 ## languages, writer_languages and capabilities
 
-`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error. A tag with no lexicon raises `UnsupportedLanguageError`, as in `tag_numbers`.
+`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error. `capabilities` does not raise. A tag with no lexicon gives `writer` False and an empty value for each other key.
 
 ```python
 >>> import numtag
 >>> "it" in numtag.languages(), "fi" in numtag.languages(), "fi" in numtag.writer_languages()
 (True, True, False)
 >>> numtag.capabilities("fi")
-{'lang': 'fi', 'writer': False}
+{'lang': 'fi', 'writer': False, 'negative': False}
+>>> numtag.capabilities("xx")
+{'lang': 'xx', 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
+>>> numtag.capabilities("en")["negative"], numtag.capabilities("kab")["negative"]
+(True, False)
 >>> table = numtag.capabilities("ar")
 >>> sorted(table["forms"]), table["fraction"], table["decimals"]
 (['cardinal', 'ordinal'], False, ('digits', 'number'))
@@ -338,12 +342,12 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 
 ```
 
-The table comes from the lexicon of the language. A test calls `spell` with the value 2 for each cell of each language. A cell says that the form has words, not that each value has them: an ordinal can start at 1, a case form can cover only some counts (the Czech case forms with a gender cover 1 to 4), and a value above `maximum` has no words. `spell` raises `ValueError` for such a value.
+The table comes from the lexicon of the language. A test calls `spell` with the value 2 for each cell of each language. A cell says that the form has words, not that each value has them: an ordinal can start at 1, a case form can cover only some counts (the Czech case forms with a gender cover 1 to 4), and a value above `maximum` has no words. `spell` raises `OutOfRangeError` for such a value.
 
 | Key | Meaning |
 |---|---|
-| `lang` | The name of the lexicon that the tag resolves to |
-| `writer` | False when the lexicon has no writer. The other keys are then absent |
+| `lang` | The name of the lexicon that the tag resolves to. For a tag with no lexicon, the tag as given |
+| `writer` | False when there is no writer. For a lexicon with no writer, only `lang` and `negative` are present |
 | `forms` | "cardinal" and "ordinal", when the language writes them |
 | `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. `spell` accepts masculine, feminine, neuter and plural: one of these that is not in the tuple gives the words of a call with no gender. Any other value raises `ValueError` |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
@@ -353,6 +357,7 @@ The table comes from the lexicon of the language. A test calls `spell` with the 
 | `scientific` | True when `scientific=True` gives a reading |
 | `decimals` | The values of `decimals` that give a reading. Empty when the language has no decimal word |
 | `scales` | The scales that have a sub-form, for the `scale` argument |
+| `negative` | True when the cardinal reads a negative value such as "-2" |
 
 ## tag_vague_quantities
 
@@ -507,23 +512,37 @@ A fraction reads its numerator and its denominator in the nominative. For anothe
 'двумя пятыми'
 ```
 
-A whole number, a negative ordinal, or a term of a fraction above the largest value that the scale words of the lexicon name raises `ValueError`. The message names the language and that value, and `spell` never drops digits to fit. `scientific=True` reads the exponent form instead. Every error of `spell` is a `ValueError`. A problem of the language or the form is an `UnsupportedLanguageError` and a problem of the value is a plain `ValueError`:
+A whole number, a negative ordinal, or a term of a fraction above the largest value that the scale words of the lexicon name raises `OutOfRangeError`. The message names the language and that value, and `spell` never drops digits to fit. `scientific=True` reads the exponent form instead.
+
+### Errors of `spell`
+
+Every error of `spell` is a `ValueError`. Each class below is a subclass of `ValueError`, so `except ValueError` catches all of them.
+
+| Class | When | Attributes | What a caller does |
+|---|---|---|---|
+| `UnsupportedLanguageError` | No lexicon reads the language | none | Use a different language, or skip the text |
+| `NoWriterError` | The lexicon has no writer. It is a subclass of `UnsupportedLanguageError` | none | Use a different language, or show the digits |
+| `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals, scale or scientific reading that the call asks for. It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"`, `"scale"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
+| `InvalidNumberError` | The value is not a number that `spell` reads: "+5", ".5", "abc", "1 1/2", "1/0" | none | Correct the value. This is an error of the caller |
+| `OutOfRangeError` | The value is above the largest number that the form has words for | `maximum`: that number, as a digit string | Use `scientific=True`, or show the digits |
+| `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"` | none | Correct the name. This is an error of the caller |
 
 | Input | Exception | Message |
 |---|---|---|
 | `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
 | `spell("3", "fi")`, a language with a lexicon and no writer | `NoWriterError` | `no writer for language 'fi'` |
-| `spell("3", "oc", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError` | `oc: no ordinal form` |
-| `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError` | `an: no fraction form` |
-| `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError` | `en: no fraction reading of decimals` |
-| `spell("3/4", "ar")`, a language with no fraction words | `UnsupportedFormError` | `ar: no fraction form` |
-| `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError` | `zh: no scientific form` |
-| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `ValueError` | `en: no words name a number above 999999999999999999999999999999999` |
-| `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `ValueError` | `da: no words name a number above 999999999999999999999` |
-| `spell("1/0", "en")` | `ValueError` | `denominator is zero: 1/0` |
-| `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `ValueError` | `ordinals must be whole numbers from 1` |
+| `spell("3", "oc", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `oc: no ordinal form` |
+| `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
+| `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
+| `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError`, `missing="scientific"` | `zh: no scientific form` |
+| `spell("-1", "kab")`, a language with no minus word | `UnsupportedFormError`, `missing="sign"` | `rule set 'cardinal' has no rule for negative numbers` |
+| `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |
+| `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `UnsupportedFormError`, `missing="form"` | `ordinals must be whole numbers from 1` |
+| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: no words name a number above 999999999999999999999999999999999` |
+| `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999` |
+| `spell("1/0", "en")` | `InvalidNumberError` | `denominator is zero: 1/0` |
+| `spell("+5", "en")` | `InvalidNumberError` | `'+5' is not a digit string` |
 | `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |
-| `spell("3", "en", case="dative")`, a case that the lexicon lacks | `ValueError` | `en: no case 'dative'; it has []` |
 
 A `gender` that the language does not use for the form reads the default. A fraction reads each term as a cardinal, so a numerator or a denominator above the maximum of the cardinal raises as a whole number does.
 
@@ -531,11 +550,21 @@ A `gender` that the language does not use for the form reads the default. A frac
 >>> spell("0", "id", form=SpokenForm.ORDINAL)
 Traceback (most recent call last):
   ...
-ValueError: ordinals must be whole numbers from 1
+numtag.writer.UnsupportedFormError: ordinals must be whole numbers from 1
 >>> spell("1", "id", case="genitive")
 Traceback (most recent call last):
   ...
-ValueError: id: no case 'genitive'; it has []
+numtag.writer.UnsupportedFormError: id: no case 'genitive'; it has []
+>>> try:
+...     spell("1" + "0" * 40, "en")
+... except numtag.OutOfRangeError as error:
+...     print(error.maximum == "9" * 33)
+True
+>>> try:
+...     spell("-1", "kab")
+... except numtag.UnsupportedFormError as error:
+...     print(error.missing)
+sign
 >>> spell("1", "fi")
 Traceback (most recent call last):
   ...

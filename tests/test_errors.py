@@ -239,3 +239,114 @@ def test_decimals_as_a_fraction_in_a_language_with_the_reading_spells():
 def test_a_case_form_outside_its_range_names_the_language_and_no_rule_set(number, case, message):
     with pytest.raises(ValueError, match=message):
         numtag.spell(number, "eu", case=case)
+
+
+SPELL_ERRORS = [numtag.InvalidNumberError, numtag.UnsupportedFormError, numtag.OutOfRangeError, numtag.NoWriterError]
+
+
+@pytest.mark.parametrize("error", SPELL_ERRORS)
+def test_each_error_of_spell_is_a_value_error_and_is_exported(error):
+    assert issubclass(error, ValueError)
+    assert error.__name__ in numtag.__all__
+
+
+@pytest.mark.parametrize("value, message", [
+    ("+5", r"^'\+5' is not a digit string$"),
+    (".5", r"^'\.5' is not a digit string$"),
+    ("abc", r"^'abc' is not a digit string$"),
+    ("", r"^'' is not a digit string$"),
+    ("1 1/2", r"^'1 1/2' is not a fraction of two whole numbers$"),
+    ("1/0", r"^denominator is zero: 1/0$"),
+])
+def test_a_value_that_is_no_number_raises_invalid_number_error(value, message):
+    with pytest.raises(numtag.InvalidNumberError, match=message):
+        numtag.spell(value, "en")
+
+
+@pytest.mark.parametrize("value, lang, kwargs, missing, message", [
+    ("3", "an", {"form": "ordinal"}, "form", r"^an: no ordinal form$"),
+    ("3/4", "ar", {}, "form", r"^ar: no fraction form$"),
+    ("3", "ru", {"case": "genitive"}, "gender", r"^ru: case 'genitive' needs a gender of "),
+    ("3", "en", {"case": "dative"}, "case", r"^en: no case 'dative'; it has \[\]$"),
+    ("0", "eu", {"case": "inessive-plural"}, "case", r"^eu: case 'inessive-plural' has no form for 0$"),
+    ("-1", "kab", {}, "sign", r"^rule set 'cardinal' has no rule for negative numbers$"),
+    ("-3", "eu", {"case": "absolutive"}, "sign", r"^eu: case 'absolutive' has no form for -3$"),
+    ("-3", "ar", {"form": "ordinal"}, "sign", r"^ordinals must be whole numbers from 1$"),
+    ("2.5", "ar", {"form": "ordinal"}, "decimal", r"^ordinals must be whole numbers from 1$"),
+    ("0.5", "zh", {}, "decimal", r"^zh: no decimal word; a number with decimals has no reading$"),
+    ("2.5", "en", {"decimals": "fraction"}, "decimal", r"^en: no fraction reading of decimals$"),
+    ("1500", "zh", {"scientific": True}, "scientific", r"^zh: no scientific form$"),
+])
+def test_a_reading_that_the_language_lacks_raises_unsupported_form_error(value, lang, kwargs, missing, message):
+    with pytest.raises(numtag.UnsupportedFormError, match=message) as raised:
+        numtag.spell(value, lang, **kwargs)
+    assert raised.value.missing == missing
+
+
+@pytest.mark.parametrize("value, lang, kwargs, maximum", [
+    ("1" + "0" * 33, "en", {}, "9" * 33),
+    ("1" + "0" * 45, "da", {"form": "ordinal"}, "9" * 21),
+    ("1/1" + "0" * 45, "en", {}, "9" * 33),
+    ("1000000", "eu", {"case": "inessive"}, "999999"),
+])
+def test_a_value_above_the_maximum_raises_out_of_range_error(value, lang, kwargs, maximum):
+    with pytest.raises(numtag.OutOfRangeError, match=f"^{lang}: no words name a number above {maximum}$") as raised:
+        numtag.spell(value, lang, **kwargs)
+    assert raised.value.maximum == maximum
+
+
+@pytest.mark.parametrize("call, message", [
+    (lambda: numtag.spell("3", "en", gender="femenine"), r"^en: no gender 'femenine'; use "),
+    (lambda: numtag.spell("3", "ru", case="dativ"), r"^ru: no case 'dativ'; it has "),
+])
+def test_a_name_that_no_language_has_is_a_plain_value_error(call, message):
+    with pytest.raises(ValueError, match=message) as raised:
+        call()
+    assert type(raised.value) is ValueError
+
+
+@pytest.mark.parametrize("lang", numtag.writer_languages())
+def test_capabilities_says_what_spell_writes(lang):
+    table = numtag.capabilities(lang)
+    for form, spec in table["forms"].items():
+        assert numtag.spell("2", lang, form=form)
+        for gender in spec["genders"]:
+            assert numtag.spell("2", lang, form=form, gender=gender)
+        for case, genders in spec["cases"].items():
+            for gender in genders:
+                assert numtag.spell("2", lang, form=form, case=case, gender=gender)
+        with pytest.raises(numtag.OutOfRangeError):
+            numtag.spell(writer.digits.add(spec["maximum"], "1"), lang, form=form)
+    if table["negative"]:
+        assert numtag.spell("-2", lang)
+    else:
+        with pytest.raises(numtag.UnsupportedFormError) as raised:
+            numtag.spell("-2", lang)
+        assert raised.value.missing == "sign"
+    if table["decimals"]:
+        assert numtag.spell("0.5", lang)
+    else:
+        with pytest.raises(numtag.UnsupportedFormError) as raised:
+            numtag.spell("0.5", lang)
+        assert raised.value.missing == "decimal"
+
+
+DUMP_VALUES = ["0", "7", "21", "300", "1" + "0" * 24, "1" + "0" * 60, "-1", "-2", "-0.5", "0.5", "3.14", "1/2", "5/21",
+               "-1/2", "+5", ".5", "007", "1 1/2", "1/0", "abc", ""]
+
+
+@pytest.mark.parametrize("lang", numtag.writer_languages())
+def test_every_error_of_spell_has_a_public_class(lang):
+    public = {name for name in numtag.__all__ if name.endswith("Error")}
+    table = numtag.capabilities(lang)
+    calls = [{"form": form} for form in numtag.SpokenForm]
+    calls += [{"gender": "femenine"}, {"case": "dative"}, {"case": "dativ"}, {"scientific": True}]
+    for spec in table["forms"].values():
+        calls += [{"case": case} for case in spec["cases"]]
+    for kwargs in calls:
+        for value in DUMP_VALUES:
+            try:
+                numtag.spell(value, lang, **kwargs)
+            except ValueError as error:
+                assert type(error) is ValueError or (type(error).__module__.startswith("numtag")
+                                                     and type(error).__name__ in public), (value, kwargs, error)
