@@ -1632,9 +1632,10 @@ class Grammar:
                      if not run[-1].decimal]
         found = []
         by_place = self.lex.ordinal_joiner_by_place
-        # "the one hundredth" is the ordinal, "one hundredth" the fraction
+        # "the one hundredth" is the ordinal, "one hundredth" the fraction; a one that is also
+        # an article stays the fraction: "le un centième"
         one_is_fraction = self.lex.one_before_ordinal_scale_is_fraction and not (
-            self.lex.ordinal_articles and self._after_article(i))
+            self.lex.ordinal_articles and self._after_article(i) and not self._is_word(i, self.lex.articles))
         for start, prefix, policy, run in prefixes:
             run_parts = _run_parts(run) if run else ()
             # after a ten, the joiner is the one between a ten and a unit:

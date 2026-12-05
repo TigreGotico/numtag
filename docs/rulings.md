@@ -714,7 +714,7 @@ The plural-ordinal rule holds in every language whose lexicon has `fraction_agre
 [('tremilacento ventunesimi', '3100/21')]
 ```
 
-A French denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "trois vingt-cinquièmes" is 3/25. After "un", "une" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The words "le", "la" and "l" before an ordinal (the setting `ordinal_article`) and a noun or "de" after it keep the rank. The named denominators ("demi", "tiers", "quart", "dixième", "vingtième", "centième") keep their sure readings.
+A French denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "trois vingt-cinquièmes" is 3/25. After "un", "une" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The words "le", "la" and "l" before an ordinal (the setting `ordinal_article`) and a noun after it keep the rank. The named denominators ("demi", "tiers", "quart", "dixième", "vingtième", "centième") keep their sure readings. Before "de", "un onzième" still reads as 1 and the 11th, which is a known gap (numtag#687).
 
 ```python
 >>> read("trois vingt-cinquièmes", "fr")
@@ -723,8 +723,6 @@ A French denominator above ten is the ordinal. After a count above one, the plur
 [('un vingt et unième', '1/21')]
 >>> read("le vingt et unième siècle", "fr")
 [('vingt et unième', '21')]
->>> read("un onzième de la somme", "fr")
-[('un', '1'), ('onzième', '11')]
 ```
 
 > OQLF, Banque de dépannage linguistique 25138, «Écriture des fractions» (Papers/Languages/Romance/French/oqlf_bdl_25138_ecriture_fractions.html): "un trois-centième (1/300)"; "le trois centième candidat (300e)"

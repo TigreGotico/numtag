@@ -256,7 +256,11 @@ class TestFractionDenominators(unittest.TestCase):
         # 11th, 21st, 25th: the noun or "de" keeps the rank
         self.assertEqual(fr("un onzième homme"), [("un", "1", C), ("onzième", "11", O)])
         self.assertEqual(fr("un vingt-cinquième anniversaire"), [("un", "1", C), ("vingt-cinquième", "25", O)])
-        self.assertEqual(fr("un onzième de la somme"), [("un", "1", C), ("onzième", "11", O)])
+
+    def test_un_and_a_scale_ordinal_after_an_article_stay_a_fraction(self):
+        # "un" is also the article, so "le un centième" keeps 1/100 = 0.01 and 1/1000 = 0.001
+        self.assertEqual(mention("le un centième"), [("un centième", "0.01", F, 1.0)])
+        self.assertEqual(mention("le un millième"), [("un millième", "0.001", F, 1.0)])
 
     def test_an_ordinal_after_an_article_stays_an_ordinal(self):
         # 11th, 21st, 21st
