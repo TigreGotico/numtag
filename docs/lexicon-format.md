@@ -293,7 +293,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `ordinal` | boolean | `false` | The form names a place in a sequence ("viides"). A number whose last word is ordinal is an ordinal. | fi: `{"word": "nollas", "role": "unit", "ordinal": true}` |
 | `final` | boolean | `false` | A case ending or a suffix closes the number ("beşte"): no word of the number follows the form. | hu: `{"word": "első", "role": "unit", "final": true}` |
 | `addend` | boolean | `false` | A cardinal may follow the collective after the joiner ("four score and seven"). | en: `{"word": "score", "role": "collective", "addend": true}` |
-| `bound` | boolean | `false` | The form stands only before the rest of the number ("cento e um"). | pt-PT: `{"word": "cento", "role": "hundred", "bound": true}` |
+| `bound` | boolean | `false` | The form stands only before the rest of the number ("cento e um"). On a last-word ordinal, the form gives no reading alone: en "fifths" reads only in "twenty-fifths". | pt-PT: `{"word": "cento", "role": "hundred", "bound": true}` |
 | `takes_unit` | boolean | `false` | A ten that takes a unit after it although it is not a round ten from twenty up ("on beş"). | tr: `{"word": "on", "role": "ten", "takes_unit": true}` |
 | `takes_units` | list of strings | `[]` | A ten that takes only these units after it, past the joiner: "diez y seis" is 16, and "diez y uno" is no number. | es: `{"word": "diez", "role": "ten", "takes_units": ["6", "7", "8", "9"]}` |
 | `case` | list of strings | `[]` | The grammatical cases that the form stands in. A ten with no nominative form takes only a unit that shares a case with it. | ru: `{"word": "один", "role": "unit", "case": ["accusative", "nominative"]}` |
