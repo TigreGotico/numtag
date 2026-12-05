@@ -232,3 +232,27 @@ class TestHundredsWrittenAsOneWord(unittest.TestCase):
         self.assertEqual([m[1] for m in bn("পৌনে ন\'টায়")], ["8.75"])
         for value in ("9", "8.75", "1/2"):
             self.assertTrue(all("\'" not in s.text for s in spell(value, "bn")))
+
+
+class TestCountOfHundredsAboveTen(unittest.TestCase):
+    """A count from 11 to 19 glued to শো or শ is that many hundreds."""
+
+    def test_a_year_reads_as_hundreds_and_a_rest(self):
+        # 18 x 100 + 82 = 1882; 19 x 100 + 47 = 1947; 19 x 100 + 71 = 1971
+        self.assertEqual(bn("আঠারোশো বিরাশি"), [("আঠারোশো বিরাশি", "1882", C)])
+        self.assertEqual(bn("উনিশশো সাতচল্লিশ"), [("উনিশশো সাতচল্লিশ", "1947", C)])
+        self.assertEqual(bn("উনিশশ সাতচল্লিশ"), [("উনিশশ সাতচল্লিশ", "1947", C)])
+        self.assertEqual(bn("উনিশশো একাত্তর"), [("উনিশশো একাত্তর", "1971", C)])
+
+    def test_the_count_of_hundreds_alone(self):
+        # 12 x 100 = 1200; 15 x 100 = 1500; 18 x 100 = 1800; 11 x 100 + 50 = 1150
+        self.assertEqual(bn("বারোশো"), [("বারোশো", "1200", C)])
+        self.assertEqual(bn("পনেরোশো"), [("পনেরোশো", "1500", C)])
+        self.assertEqual(bn("আঠারোশ"), [("আঠারোশ", "1800", C)])
+        self.assertEqual(bn("এগারোশো পঞ্চাশ"), [("এগারোশো পঞ্চাশ", "1150", C)])
+
+    def test_the_small_hundreds_and_the_plain_count_stay(self):
+        # 2 x 100 + 5 = 205; 100; the word আঠারো alone is 18
+        self.assertEqual(bn("দুইশো পাঁচ"), [("দুইশো পাঁচ", "205", C)])
+        self.assertEqual(bn("একশো"), [("একশো", "100", C)])
+        self.assertEqual(bn("আঠারো"), [("আঠারো", "18", C)])

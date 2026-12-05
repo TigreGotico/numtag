@@ -957,6 +957,132 @@
    "source": "SILVER (CLDR only): CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\" with \"9: নয়;\""
   },
   {
+   "word": "এগারোশ",
+   "role": "hundred",
+   "value": "1100",
+   "stems": {"এগারোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"এগারোশ\""
+  },
+  {
+   "word": "এগারোশো",
+   "role": "hundred",
+   "value": "1100",
+   "stems": {"এগারোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"এগারোশো\""
+  },
+  {
+   "word": "বারোশ",
+   "role": "hundred",
+   "value": "1200",
+   "stems": {"বারোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"বারোশ\""
+  },
+  {
+   "word": "বারোশো",
+   "role": "hundred",
+   "value": "1200",
+   "stems": {"বারোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"বারোশো\""
+  },
+  {
+   "word": "তেরোশ",
+   "role": "hundred",
+   "value": "1300",
+   "stems": {"তেরোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"তেরোশ\""
+  },
+  {
+   "word": "তেরোশো",
+   "role": "hundred",
+   "value": "1300",
+   "stems": {"তেরোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"তেরোশো\""
+  },
+  {
+   "word": "চৌদ্দশ",
+   "role": "hundred",
+   "value": "1400",
+   "stems": {"চৌদ্দশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"চৌদ্দশ\""
+  },
+  {
+   "word": "চৌদ্দশো",
+   "role": "hundred",
+   "value": "1400",
+   "stems": {"চৌদ্দশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"চৌদ্দশো\""
+  },
+  {
+   "word": "পনেরোশ",
+   "role": "hundred",
+   "value": "1500",
+   "stems": {"পনেরোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"পনেরোশ\""
+  },
+  {
+   "word": "পনেরোশো",
+   "role": "hundred",
+   "value": "1500",
+   "stems": {"পনেরোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"পনেরোশো\""
+  },
+  {
+   "word": "ষোলোশ",
+   "role": "hundred",
+   "value": "1600",
+   "stems": {"ষোলোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"ষোলোশ\""
+  },
+  {
+   "word": "ষোলোশো",
+   "role": "hundred",
+   "value": "1600",
+   "stems": {"ষোলোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"ষোলোশো\""
+  },
+  {
+   "word": "সতেরোশ",
+   "role": "hundred",
+   "value": "1700",
+   "stems": {"সতেরোশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"সতেরোশ\""
+  },
+  {
+   "word": "সতেরোশো",
+   "role": "hundred",
+   "value": "1700",
+   "stems": {"সতেরোশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"সতেরোশো\""
+  },
+  {
+   "word": "আঠারোশ",
+   "role": "hundred",
+   "value": "1800",
+   "stems": {"আঠারোশ": ["bn.classifier"]},
+   "source": "bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\""
+  },
+  {
+   "word": "আঠারোশো",
+   "role": "hundred",
+   "value": "1800",
+   "stems": {"আঠারোশো": ["bn.classifier"]},
+   "source": "bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\""
+  },
+  {
+   "word": "উনিশশ",
+   "role": "hundred",
+   "value": "1900",
+   "stems": {"উনিশশ": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"উনিশশ\""
+  },
+  {
+   "word": "উনিশশো",
+   "role": "hundred",
+   "value": "1900",
+   "stems": {"উনিশশো": ["bn.classifier"]},
+   "source": "SILVER: the count and শ or শো as one word, modelled on আঠারোশ and আঠারোশো in bn.wiktionary, \"আঠারোশ\" (oldid 290316; Papers/Languages/Indo-Aryan/Bengali/wikt_bn_atharosho.html): ব্যুৎপত্তি \"আঠারো+শ\", উচ্চারণ \"আঠারোশো\", বিশেষ্য \"আঠারোশ ১৮০০ সংখ্যা\", সমার্থক শব্দ \"আঠারোশো , আঠারোশত\"; no saved file prints \"উনিশশো\""
+  },
+  {
    "word": "শ",
    "role": "hundred_multiplier",
    "value": 2,
