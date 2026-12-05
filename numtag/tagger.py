@@ -280,7 +280,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             continue
         number_grammar = grammar.unsigned_at(start) if signed else grammar
         parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
-                  and (not lexicon.joiner_marks_gap or _gaps_marked(lexicon, run[start:p.end])
+                  and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
+                       or _gaps_marked(lexicon, run[start:p.end])
                        or _abbreviated_place(lexicon, run[start:p.end])
                        and _gaps_marked(lexicon, run[start:p.end - 1]))]
         # a number starts and ends at the edges of a word, never inside one
@@ -288,6 +289,13 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             i += 1
             continue
         best = max(parses, key=lambda p: p.end)
+        # a cued word beside a denominator-first particle is a number only inside the whole fraction
+        if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
+                and (number_grammar.particle_end(best.end) is not None
+                     or any(number_grammar.particle_end(start - len(p)) == start
+                            for p in lexicon.denominator_first_particles if len(p) <= start)):
+            i += 1
+            continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)
                              or _not_a_single(lexicon, run, start, best)
                              # "öt hét" is five weeks: right after a sure cardinal, a word
@@ -431,6 +439,12 @@ def _scale_exponents(lexicon: Lexicon) -> list[int]:
     return _SCALE_EXPONENTS[id(lexicon)][1]
 
 
+def _fraction_terms_marked(lexicon: Lexicon, run: list[Token], parse: Parse) -> bool:
+    """True for a fraction whose denominator and count each mark their gaps: zh "一百分之一"."""
+    return any(role == Role.DENOMINATOR for role, *_ in parse.parts) \
+        and all(_gaps_marked(lexicon, run[start:end]) for _, start, end, _ in parse.parts)
+
+
 def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
     """True when a joiner stands at each skipped place: zh "一百零五" is 105,
     and "一百五" is no 105. A place word multiplies the digit before it, or 1,
@@ -493,7 +507,7 @@ def _kind(lexicon: Lexicon, tokens: list[Token], parse: Parse) -> Kind:
     a half ("2,5 milhões", "dois vírgula zero"). A value that is not whole is
     decimal when the words use a decimal mark, else a fraction. A whole
     value whose last word is an ordinal form is ordinal ("kahdeskymmenes")."""
-    if parse.kind == Kind.ORDINAL:
+    if parse.kind in (Kind.ORDINAL, Kind.FRACTION):  # "百分之百" is a fraction of value 1
         return parse.kind
     if parse.value.is_whole():
         return Kind.ORDINAL if _ordinal_word(lexicon, tokens) else Kind.CARDINAL
