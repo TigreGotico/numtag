@@ -68,6 +68,8 @@ STEPS = [
     ("golden-readings", [[PY, "tests/golden.py"]], None, ["tests/golden/readings.jsonl.gz"]),
     ("language-table", [[PY, "scripts/language_table.py", "--measure"]], None,
      ["benchmarks/results.json", "docs/languages/index.md"]),
+    ("roundtrip", [[PY, "scripts/roundtrip.py"]], [[PY, "scripts/roundtrip.py", "--check"]],
+     ["benchmarks/roundtrip.json", "docs/round-trip.md"]),
     ("figures", figure_commands(), figure_commands(True), ["docs/img/*.json", "docs/img/*.svg"]),
     ("revisions", [[PY, "scripts/regen.py", "--revisions"]], None, ["tests/golden/revisions/*.txt"]),
 ]
