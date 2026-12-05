@@ -489,6 +489,25 @@ class TestCompoundDenominators(unittest.TestCase):
         self.assertEqual(en("wait 30 seconds"), [("30", "30", C)])
         self.assertEqual(en("twenty seconds"), [("twenty", "20", C)])
 
+    def test_a_count_of_hundreds_before_a_compound_ordinal_is_a_homograph(self):
+        # 300/25 = 12 (or 3/125); 200/32 = 6.25 (or 2/132); a whole value reads as a cardinal, as "four halves"
+        self.assertEqual(sure("three hundred twenty-fifths", "en"), [("three hundred twenty-fifths", "12", 0.4)])
+        self.assertEqual(sure("two hundred thirty-seconds", "en"), [("two hundred thirty-seconds", "6.25", 0.4)])
+        self.assertEqual(sure("one thousand twenty-fifths", "en"), [("one thousand twenty-fifths", "40", 0.4)])
+        self.assertEqual(sure("three hundred twenty-fifths of the vote", "en"),
+                         [("three hundred twenty-fifths", "12", 0.4)])
+        # 21/32 = 0.65625: a count with no round last word stays sure
+        self.assertEqual(sure("twenty-one thirtieths of an inch", "en"), [("twenty-one thirtieths", "0.7", 1.0)])
+
+    def test_a_denominator_that_ends_in_seconds_is_a_homograph(self):
+        # 3/22; 3/62; 21/32 = 0.65625; 5/32 = 0.15625
+        self.assertEqual(sure("it took three twenty-seconds", "en"), [("three twenty-seconds", "3/22", 0.4)])
+        self.assertEqual(sure("he ran three sixty-seconds laps", "en"), [("three sixty-seconds", "3/62", 0.4)])
+        self.assertEqual(sure("twenty-one thirty-seconds", "en"), [("twenty-one thirty-seconds", "0.65625", 0.4)])
+        self.assertEqual(sure("five thirty-seconds of an inch", "en"),
+                         [("five thirty-seconds", "0.15625", 1.0)])
+        self.assertEqual(sure("three twenty-fifths", "en"), [("three twenty-fifths", "0.12", 1.0)])
+
 
 class TestFractionOfAScale(unittest.TestCase):
     def test_a_fraction_of_a_scale_word_is_that_part_of_it(self):

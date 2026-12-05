@@ -18,3 +18,13 @@ def values(text, lang):
 ])
 def test_bare_ordinal_is_a_variant(number, texts):
     assert [s.text for s in spell(number, "en", form=SpokenForm.ORDINAL)] == texts
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#676: en: a denominator written 'one-hundredth' after a count")
+@pytest.mark.parametrize("text, expected", [
+    ("two one-hundredths", ["0.02"]),  # 2/100
+    ("one one-hundredth", ["0.01"]),  # 1/100
+    ("thirty-three and seventy-five one-hundredths shares", ["33.75"]),  # 33 + 75/100
+])
+def test_one_hundredth_with_a_hyphen(text, expected):
+    assert values(text, "en") == expected

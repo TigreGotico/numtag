@@ -1380,10 +1380,7 @@ class Grammar:
             # "tres vint-e-unens": a count above one and a plural ordinal of
             # several words are the parts of that ordinal
             if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
-                found += [Parse(p.end, Rational(numerator, _whole(p.value)), parts=count + below(end, p.end, _whole(p.value)))
-                          for p in self.ordinals(end)
-                          if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
-                          and _above_ten(_whole(p.value))]
+                found += self._plural_ordinal_parts(i, end, numerator)
             # "one twenty-first": where an article marks the ordinal, a count of one before an ordinal of
             # several words names one part, as in "one hundredth", when the words end there or "of"
             # follows. Before a noun the ordinal stays ("a twenty-first birthday"). The count may
@@ -1406,7 +1403,25 @@ class Grammar:
                                 parts=count + below(end, run[-1].end, _whole(_sum(run))))
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
+        # "one thousand twenty-fifths": a count of a thousand or more
+        if self.lex.fraction_agreement:
+            for end, numerator in self._thousands(i):
+                found += self._plural_ordinal_parts(i, end, numerator)
         return found
+
+    def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
+        """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph
+        last word ("seconds") leaves two readings, unless a word of ``fraction_of`` follows. A count that
+        ends in a round group leaves two readings always: "three hundred twenty-fifths" is also 3/125."""
+        count = _piece(Role.COUNT, i, end, Rational(numerator))
+        round_count = end - i > 1 and numerator.endswith("00")
+        return [Parse(p.end, Rational(numerator, _whole(p.value)),
+                      parts=count + _piece(Role.DENOMINATOR, end, p.end, Rational(_whole(p.value))),
+                      ambiguous=round_count or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
+                      and not self._is_word(p.end, self.lex.fraction_of_words))
+                for p in self.ordinals(end)
+                if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
+                and _above_ten(_whole(p.value))]
 
     def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
         """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can
