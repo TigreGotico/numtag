@@ -16,7 +16,7 @@ numtag has one reader. It turns a text into tokens and splits the tokens into ru
 |---|---|
 | One reader | Every number goes through the same grammar. A caller that wants another view, such as the text with digits, builds it from the mentions. |
 | A number is a mention | Each mention holds the exact words, their character span, an exact value and a kind. |
-| A value is a digit string | numtag builds each value by arithmetic on strings of digits. No value passes through `int`, `float`, `Decimal` or `Fraction` inside the package. |
+| A value is a digit string | numtag builds each value by arithmetic on strings of digits. No value passes through `float`, `Decimal` or `Fraction` inside the package; `divide_whole` uses exact `int` arithmetic. |
 | The grammar decides where a number ends | A number ends where no rule takes the next word. "twenty one twenty" is 21 and 20, because "twenty" cannot follow a unit. |
 | Language facts are data | Each language is one JSON lexicon. Each word and setting carries the source of its rule. |
 | Reader and writer | numtag reads numbers. It writes a value as words from the `writer` block of a lexicon, with one interpreter and no code for a language. |

@@ -3177,3 +3177,10 @@ class CitedVariants(unittest.TestCase):
         self.assertEqual(self._spelled("1099", "nl"), [("duizend negenennegentig", "standard")])
         for text, value in (("negentienhonderdveertien", "1914"), ("negentienhonderddrieënnegentig", "1993")):
             self.assertEqual([m.value for m in tag_numbers(text, "nl")], [value], text)
+
+
+@pytest.mark.parametrize("name", WRITERS)
+def test_first_is_the_first_spelling(name):
+    rng = random.Random(5)
+    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, 10**12)) for _ in range(40))]:
+        assert spell(value, name, first=True) == spell(value, name)[:1]
