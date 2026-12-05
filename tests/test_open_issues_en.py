@@ -28,3 +28,8 @@ def test_bare_ordinal_is_a_variant(number, texts):
 ])
 def test_one_hundredth_with_a_hyphen(text, expected):
     assert values(text, "en") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#678: en: 'one twenty-fifth of' a noun is one part")
+def test_one_compound_part_before_of():
+    assert values("one twenty-fifth of the cake", "en") == ["0.04"]  # 1/25

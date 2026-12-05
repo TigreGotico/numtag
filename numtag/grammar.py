@@ -252,10 +252,8 @@ class Grammar:
             e.plural and e.gender != "feminine" for role in ("ordinal", "ordinal_scale") for e in self._readings(i, role))
 
     def _ends_part(self, i: int) -> bool:
-        """No noun follows a part word that ends before ``i``: the words end, punctuation
-        follows, or a word of ``fraction_of`` does."""
-        return i >= len(self.tokens) or self.tokens[i].gap.strip(" -") != "" \
-            or self._is_word(i, self.lex.fraction_of_words)
+        """The words end before ``i``: no token follows, or punctuation does."""
+        return i >= len(self.tokens) or self.tokens[i].gap.strip(" -") != ""
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
@@ -1382,9 +1380,9 @@ class Grammar:
             if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
                 found += self._plural_ordinal_parts(i, end, numerator)
             # "one twenty-first": where an article marks the ordinal, a count of one before an ordinal of
-            # several words names one part, as in "one hundredth", when the words end there or "of"
-            # follows. Before a noun the ordinal stays ("a twenty-first birthday"). The count may
-            # still stand apart from the ordinal, so the reading is a homograph.
+            # several words names one part, as in "one hundredth", when the words end there. Before a
+            # noun or "of" the ordinal stays ("a twenty-first birthday", "one twenty-first of May"). The
+            # count may still stand apart from the ordinal, so the reading is a homograph.
             if numerator == "1" and one_is_fraction and not glued and end < len(self.tokens):
                 found += [Parse(p.end, Rational("1", _whole(p.value)), ambiguous=True,
                                 parts=count + below(end, p.end, _whole(p.value)))
