@@ -2,8 +2,8 @@
 
 usage: python scripts/roundtrip.py [--check]
 
-A spelling passes when the reader finds exactly one mention in the whole text,
-with the same value and, for an ordinal, the ordinal kind. A value that ``spell``
+A spelling passes when the reader finds exactly one mention, the mention covers
+the whole text, it has the same value and, for an ordinal, the ordinal kind. A value that ``spell``
 refuses counts as "not written". Writes benchmarks/roundtrip.json and the table
 of docs/round-trip.md. ``--check`` writes nothing and exits 1 when a file differs.
 """
@@ -53,7 +53,8 @@ def measure(lang: str, category: str) -> dict:
         for spelling in spellings:
             cell["spellings"] += 1
             mentions = tag_numbers(spelling.text, lang)
-            if (len(mentions) == 1 and Fraction(mentions[0].value) == Fraction(value)
+            if (len(mentions) == 1 and mentions[0].char_span == (0, len(spelling.text))
+                    and Fraction(mentions[0].value) == Fraction(value)
                     and (category != "ordinal" or mentions[0].kind == Kind.ORDINAL)):
                 continue
             cell["failures"] += 1

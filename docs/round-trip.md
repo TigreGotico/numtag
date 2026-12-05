@@ -41,7 +41,7 @@ The writer spells 1/21, but the reader finds two numbers. This spelling fails th
 | Decimal | 0.5, 3.14, 2.05, 1.50 |
 | Negative | -1, -5, -21, -100, -3.5 |
 
-The script takes every spelling that `spell` gives for a value, not only the first. It reads each spelling with `tag_numbers`. A spelling passes when the reader finds exactly one mention in the whole text, the mention has the same value, and an ordinal spelling gives an ordinal mention. A value that `spell` refuses counts as "not written". A category that the lexicon does not write shows a dash.
+The script takes every spelling that `spell` gives for a value, not only the first. It reads each spelling with `tag_numbers`. A spelling passes when the reader finds exactly one mention, the mention covers the whole spelling, and it has the same value. An ordinal spelling must give an ordinal mention. The script does not compare the kind in the other categories, so "three thirds" read as the cardinal 1 passes. A value that `spell` refuses counts as "not written". A category that the lexicon does not write shows a dash.
 
 ## Table
 
