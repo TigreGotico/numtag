@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 22
+FORMAT_VERSION = 23
 # A version 1 file stays valid; only a version 2 file or newer may hold a
 # ``writer`` block, only a version 3 file or newer the keys of V3_SETTINGS and
 # V3_ENTRY_KEYS, only a version 4 file or newer the writer keys of _v4_keys,
@@ -47,10 +47,10 @@ FORMAT_VERSION = 22
 # keys of a decimal case and the key ``zero`` of its whole word, only a
 # version 18 file the plural key ``equals`` and an empty ``zero`` whole word,
 # only a version 19 file the key ``variants`` in a case of a form, only a
-# version 20 file the key ``names`` in a variant of a form, and only a version
-# 21 file the keys of V21_SETTINGS and V21_WORDS, and only a version 22 file the
-# keys of V22_SETTINGS.
-READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22)
+# version 20 file the key ``names`` in a variant of a form, only a version
+# 21 file the keys of V21_SETTINGS and V21_WORDS, only a version 22 file the
+# keys of V22_SETTINGS, and only a version 23 file the keys of V23_WORDS.
+READABLE_VERSIONS = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)
 WRITER_VERSION = 2
 V3_VERSION = 3
 V4_VERSION = 4
@@ -72,6 +72,7 @@ V19_VERSION = 19
 V20_VERSION = 20
 V21_VERSION = 21
 V22_VERSION = 22
+V23_VERSION = 23
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -416,6 +417,8 @@ class Lexicon:
     # letters that stand for the joiner inside that word ("i" for "y").
     denominator_suffixes: frozenset[str] = frozenset()
     denominator_suffix_joiner: str = ""
+    # zh "三分之一": a particle between the denominator before it and the numerator after it.
+    denominator_first_particles: tuple[str, ...] = ()
     # "дюжина яиц": a singular collective or fraction noun alone counts one.
     bare_noun_counts_one: bool = False
     # "две целых пять десятых": after a decimal marker, a fraction whose
@@ -719,6 +722,7 @@ DEFAULT_WORDS = {
     "number_noun": [],
     "decimal_unit_word": [],
     "denominator_suffix": [],
+    "denominator_first_particle": [],
     "number_name": [],
     "percent_before": [],
     "digit_suffix_mark": [],
@@ -831,6 +835,7 @@ V12_WORDS = frozenset(("cued_number",))
 V17_WORDS = frozenset(("decimal_unit_word",))
 V21_WORDS = frozenset(("denominator_suffix",))
 V21_SETTINGS = frozenset(("denominator_suffix_joiner",))
+V23_WORDS = frozenset(("denominator_first_particle",))
 # The keys of a scale entry that only version 13 reads.
 V13_SCALE_KEYS = frozenset(("weak_alone",))
 # The word lists whose item holds cues.
@@ -911,6 +916,7 @@ def _check(lang: str, data: dict) -> None:
     _needs(lang, data, "words", data.get("words", {}), V17_WORDS, V17_VERSION)
     _needs(lang, data, "words", data.get("words", {}), V21_WORDS, V21_VERSION)
     _needs(lang, data, "settings", data.get("settings", {}), V21_SETTINGS, V21_VERSION)
+    _needs(lang, data, "words", data.get("words", {}), V23_WORDS, V23_VERSION)
 
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
@@ -1263,6 +1269,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         | {SUFFIX_MARK + suffix for suffix in words["denominator_suffix"]},
         denominator_suffixes=frozenset(words["denominator_suffix"]),
         denominator_suffix_joiner=settings["denominator_suffix_joiner"],
+        denominator_first_particles=tuple(fold(w) for w in words["denominator_first_particle"]),
         fraction_of_words=frozenset(words["fraction_of"]),
         class_nouns=frozenset(words["class_noun"]),
         half_units=frozenset(words["half_unit"]),
