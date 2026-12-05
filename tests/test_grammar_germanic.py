@@ -612,6 +612,30 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual(read("tressende", "da"), [("tressende", "60", O)])
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/669")
+@pytest.mark.parametrize("text, expected", [
+    # 7/8 = 0.875; 4/100 = 0.04; 3/4 = 0.75
+    ('zu zwei Dritteln aufgebraucht', [('zwei Dritteln', '2/3', F)]),
+    ('sieben Achteln', [('sieben Achteln', '0.875', F)]),
+    ('vier Hundertsteln', [('vier Hundertsteln', '0.04', F)]),
+    ('mit drei Vierteln', [('drei Vierteln', '0.75', F)]),
+])
+def test_de_a_part_word_in_the_dative_plural_is_a_denominator(text, expected):
+    assert read(text, "de") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/670")
+@pytest.mark.parametrize("text, expected", [
+    # 15/100 = 0.15; 36/100 = 0.36; 3/100 = 0.03
+    ('vijftien honderdste van de stalen', [('vijftien honderdste', '0.15', F)]),
+    ('zesendertig honderdste', [('zesendertig honderdste', '0.36', F)]),
+    ('drie honderdste', [('drie honderdste', '0.03', F)]),
+    ('acht twaalfde van de taart', [('acht twaalfde', '2/3', F)]),
+])
+def test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction(text, expected):
+    assert read(text, "nl") == expected
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/148")
 @pytest.mark.parametrize("text, expected", [
     ('in fuenf Tagen', [('fuenf', '5', C)]),
