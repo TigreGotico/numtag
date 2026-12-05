@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.16.0a1](https://github.com/TigreGotico/numtag/tree/1.16.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.1a1...1.16.0a1)
+
+**Merged pull requests:**
+
+- feat\(it\): the writer offers the second spellings of Italian numbers [\#661](https://github.com/TigreGotico/numtag/pull/661) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.15.1a1](https://github.com/TigreGotico/numtag/tree/1.15.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.0a1...1.15.1a1)
@@ -673,10 +681,6 @@
 ## [0.53.1a2](https://github.com/TigreGotico/numtag/tree/0.53.1a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.1a1...0.53.1a2)
-
-**Merged pull requests:**
-
-- test: pin numtag-benchmark 9c87205a, add ne [\#484](https://github.com/TigreGotico/numtag/pull/484) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.1a1](https://github.com/TigreGotico/numtag/tree/0.53.1a1) (2026-11-29)
 
