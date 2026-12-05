@@ -531,7 +531,7 @@ Every error of `spell` is a `ValueError`. Each class below is a subclass of `Val
 |---|---|---|
 | `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
 | `spell("3", "fi")`, a language with a lexicon and no writer | `NoWriterError` | `no writer for language 'fi'` |
-| `spell("3", "oc", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `oc: no ordinal form` |
+| `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
 | `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError`, `missing="scientific"` | `zh: no scientific form` |
