@@ -735,9 +735,11 @@ An Italian denominator above ten is the ordinal. After a count above one, the pl
 
 > Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali» (Papers/Languages/Romance/Italian/treccani_enciclopedia_italiano_numerali.md): "formati da un aggettivo numerale cardinale e da un ordinale (un terzo, due quinti, quattro decimi, ecc.)"; "essere il quarto, ascoltare la nona"
 
-A Dutch denominator above ten is the ordinal, and it has no plural mark: "drie elfde" is 3/11. The ordinal entries carry `invariant` for this reason. After a count, the ordinal gives the parts only when the words end there or punctuation follows. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. The words "de" and "het" before an ordinal (the setting `ordinal_article`), and a noun or "van" after it, keep the rank. The named denominators ("derde", "kwart", "tiende", "twintigste", "honderdste") keep their sure readings.
+A Dutch denominator above ten is the ordinal, and it has no plural mark: "drie elfde" is 3/11. The ordinal entries carry `invariant` for this reason. After a count, the ordinal gives the parts only when the words end there or punctuation follows. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. The words "de" and "het" before an ordinal (the setting `ordinal_article`), and a noun or "van" after it, keep the rank. The named denominators ("derde", "kwart", "tiende", "twintigste", "honderdste") keep their sure readings. A denominator with the plural -n gives sure parts, also before a noun or "van": "zeven twaalfden van de erfenis" is 7/12. "derden", "vierden" and "tienden" also have another sense, so they give no parts.
 
 ```python
+>>> read("zeven twaalfden van de erfenis", "nl")
+[('zeven twaalfden', '7/12')]
 >>> read("drie elfde", "nl")
 [('drie elfde', '3/11')]
 >>> read("een dertigste", "nl")

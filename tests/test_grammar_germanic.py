@@ -795,5 +795,22 @@ class TestDutchOrdinalDenominators(unittest.TestCase):
         self.assertEqual(nl("een tiende"), [("een tiende", "0.1", F, 1.0)])
 
 
+
+class TestDutchPluralDenominators(unittest.TestCase):
+    """Taaladvies: "kan de noemer wel een meervouds-n krijgen" ("zeven twaalfden"); e-ANS 7.3: "drie vijfden"."""
+
+    def test_a_count_and_a_plural_denominator_are_sure_parts(self):
+        # 7/12, 3/5 = 0.6, 3/11, 5/12, 3/8 = 0.375, 3/20 = 0.15, 3/30 = 0.1, 3/100 = 0.03
+        for text, value in (("zeven twaalfden", "7/12"), ("drie vijfden", "0.6"), ("drie elfden", "3/11"),
+                            ("vijf twaalfden", "5/12"), ("drie achtsten", "0.375"), ("drie twintigsten", "0.15"),
+                            ("drie dertigsten", "0.1"), ("drie honderdsten", "0.03")):
+            self.assertEqual(nl(text), [(text, value, F, 1.0)], text)
+
+    def test_the_plural_holds_before_van_and_a_noun(self):
+        # 3/11, 7/12
+        self.assertEqual(nl("drie elfden van de leden"), [("drie elfden", "3/11", F, 1.0)])
+        self.assertEqual(nl("zeven twaalfden deel"), [("zeven twaalfden", "7/12", F, 1.0)])
+
+
 if __name__ == "__main__":
     unittest.main()
