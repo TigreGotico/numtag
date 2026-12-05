@@ -39,3 +39,14 @@ def test_fraction_above_one_reads_back_as_one_value():
 ])
 def test_attested_spelling_reads_its_value(word, value):
     assert values(word, "bn") == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#673: bn: সাড়ে before a one-word hundred is dropped")
+@pytest.mark.parametrize("text, value", [
+    # 200 + 50, 300 + 50, 1800 + 50
+    ("সাড়ে দুইশো", "250"),
+    ("সাড়ে তিনশো", "350"),
+    ("সাড়ে আঠারোশো", "1850"),
+])
+def test_a_half_word_before_a_one_word_hundred_adds_a_half_of_the_hundred(text, value):
+    assert values(text, "bn") == [value]
