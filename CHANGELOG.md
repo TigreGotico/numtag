@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.17.0a3](https://github.com/TigreGotico/numtag/tree/1.17.0a3) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a2...1.17.0a3)
+
+**Merged pull requests:**
+
+- fix\(bn\): read a count from 11 to 19 glued to the hundred [\#672](https://github.com/TigreGotico/numtag/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: a round-trip table per language with a ceiling, and its docs page [\#664](https://github.com/TigreGotico/numtag/pull/664) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.17.0a2](https://github.com/TigreGotico/numtag/tree/1.17.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a1...1.17.0a2)
@@ -669,17 +678,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a1...0.53.4a2)
 
-**Merged pull requests:**
-
-- test: pin numtag-benchmark bd84c20a \(zh gold re-import\) [\#499](https://github.com/TigreGotico/numtag/pull/499) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.4a1](https://github.com/TigreGotico/numtag/tree/0.53.4a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.3a2...0.53.4a1)
-
-**Merged pull requests:**
-
-- fix\(zh\): weekday cue reads only the count before 两次/一次 [\#498](https://github.com/TigreGotico/numtag/pull/498) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.3a2](https://github.com/TigreGotico/numtag/tree/0.53.3a2) (2026-11-29)
 
