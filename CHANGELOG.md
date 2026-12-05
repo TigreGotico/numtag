@@ -1,8 +1,24 @@
 # Changelog
 
+## [1.15.1a1](https://github.com/TigreGotico/numtag/tree/1.15.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.0a1...1.15.1a1)
+
+**Merged pull requests:**
+
+- fix: a count and a plural ordinal above ten are a fraction [\#659](https://github.com/TigreGotico/numtag/pull/659) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.15.0a1](https://github.com/TigreGotico/numtag/tree/1.15.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a5...1.15.0a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.14.0a1...1.15.0a1)
+
+## [1.14.0a1](https://github.com/TigreGotico/numtag/tree/1.14.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a6...1.14.0a1)
+
+## [1.13.0a6](https://github.com/TigreGotico/numtag/tree/1.13.0a6) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a5...1.13.0a6)
 
 **Merged pull requests:**
 
@@ -689,10 +705,6 @@
 ## [0.51.12a2](https://github.com/TigreGotico/numtag/tree/0.51.12a2) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.51.12a1...0.51.12a2)
-
-**Merged pull requests:**
-
-- perf: skip the fraction step past the last fraction word [\#482](https://github.com/TigreGotico/numtag/pull/482) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.51.12a1](https://github.com/TigreGotico/numtag/tree/0.51.12a1) (2026-11-29)
 
