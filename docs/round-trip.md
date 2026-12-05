@@ -102,8 +102,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | eu | a denominator over 20: "hogeita baten bat" | the cardinal 1 only | #295 |
 | pl | a denominator over 20: "jedna dwudziesta pierwsza" | the fraction 0.05 and the ordinal 1 | #295 |
 | de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
-| nl | "drie halve" | 3 and 0.5 | #nl-fraction-1 |
-| nl | "drie honderdste", "drie duizendste" | the ordinal 300 or 3000 | #nl-fraction-2 |
+| nl | "drie halve" | 3 and 0.5 | numtag#683 |
+| nl | "drie honderdste", "drie duizendste" | the ordinal 300 or 3000 | numtag#684 |
 | es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
 | ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
 | ro | "o jumătate", "o treisprezeceime" | 1 and 0.5, or the cardinal 1 only | no issue |
