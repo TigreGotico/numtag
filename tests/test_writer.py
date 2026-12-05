@@ -864,6 +864,19 @@ class TestItalian(unittest.TestCase):
     def test_cento_keeps_its_vowel_before_otto_and_uno(self):
         self.assertEqual([self.say(n) for n in ("101", "108", "180")], ["centouno", "centootto", "centottanta"])
 
+    def test_issue_588_the_second_spellings_follow_the_standard_one(self):
+        """Accademia della Crusca, consulenza 1077: "101: centouno o, ormai abbastanza raro, centuno", "180:
+        centottanta o centoottanta", "1.001: milleuno o mille e uno", "1.100: millecento o mille e cento", "21.000:
+        ventunomila o ventunmila", "1001: milleunesimo"."""
+        self.assertEqual({n: [x.text for x in spell(n, "it")] for n in ("101", "180", "1001", "1100", "21000", "1989", "108")},
+                         {"101": ["centouno", "centuno"], "180": ["centottanta", "centoottanta"],
+                          "1001": ["milleuno", "mille e uno"], "1100": ["millecento", "mille e cento"],
+                          "21000": ["ventunomila", "ventunmila"],
+                          "1989": ["millenovecentottantanove", "millenovecentoottantanove"], "108": ["centootto"]})
+        self.assertEqual([[x.text for x in spell("1001", "it", form=SpokenForm.ORDINAL, gender=g)] for g in ("masculine", "feminine")],
+                         [["millesimo primo", "milleunesimo"], ["millesima prima", "milleunesima"]])
+        self.assertEqual({x.reason.value for n in ("101", "180", "1001", "21000") for x in spell(n, "it")[1:]}, {"variant_spelling"})
+
     def test_a_count_before_mila_and_milioni_keeps_the_full_uno(self):
         self.assertEqual([self.say(n) for n in ("21000", "23000", "21000000")],
                          ["ventunomila", "ventitremila", "ventuno milioni"])
