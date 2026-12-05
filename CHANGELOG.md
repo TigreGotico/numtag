@@ -1,8 +1,20 @@
 # Changelog
 
+## [1.17.0a2](https://github.com/TigreGotico/numtag/tree/1.17.0a2) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a1...1.17.0a2)
+
+**Merged pull requests:**
+
+- test: pin numtag-benchmark at 52dd73eb, strict xfails for 669 and 670 [\#671](https://github.com/TigreGotico/numtag/pull/671) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.17.0a1](https://github.com/TigreGotico/numtag/tree/1.17.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.3a1...1.17.0a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.4a1...1.17.0a1)
+
+## [1.16.4a1](https://github.com/TigreGotico/numtag/tree/1.16.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.3a1...1.16.4a1)
 
 **Merged pull requests:**
 
@@ -676,10 +688,6 @@
 ## [0.53.3a1](https://github.com/TigreGotico/numtag/tree/0.53.3a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.2a1...0.53.3a1)
-
-**Merged pull requests:**
-
-- fix: zh weekday words read no count, except before 次 [\#494](https://github.com/TigreGotico/numtag/pull/494) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.2a1](https://github.com/TigreGotico/numtag/tree/0.53.2a1) (2026-11-29)
 
