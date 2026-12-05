@@ -12,7 +12,7 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/roundtrip-dark.svg">
-  <img alt="In 10 of 40 languages every spelling reads back. The lowest are ja at 73.6 %, zh at 75.5 %, ro at 83.7 %." src="img/roundtrip.svg">
+  <img alt="In 12 of 40 languages every spelling reads back. The lowest are ro at 74.4 %, kab at 85.1 %, id at 86.4 %." src="img/roundtrip.svg">
 </picture>
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
@@ -52,10 +52,10 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 |---|---|---|---|---|---|
 | pt-PT | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
 | pt-BR | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
-| es | 207/207 | 41/42 | 45/84 | 4/4 | 5/5 |
+| es | 207/207 | 41/42 | 83/84 | 4/4 | 5/5 |
 | fr-FR | 207/207 | 35/35 | 52/82 | 6/6 | 5/5 |
 | it | 220/220 | 36/37 | 51/82 | 6/6 | 5/5 |
-| de | 207/207 | 34/34 | 51/88 | 4/4 | 5/5 |
+| de | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
 | nl | 212/212 | 34/34 | 41/84 | 6/6 | 6/6 |
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | – (4 not written) | – (5 not written) |
@@ -64,20 +64,20 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
 | an | 207/207 | – (34 not written) | – (82 not written) | 4/4 | 5/5 |
 | ar | 307/307 (1 not written) | 58/60 (3 not written) | – (82 not written) | 4/4 | 6/6 |
-| ast | 208/208 | 52/52 (2 not written) | 64/82 | 7/7 | 5/5 |
+| ast | 208/208 | 52/52 (2 not written) | 82/82 | 7/7 | 5/5 |
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
-| de-CH | 207/207 | 34/34 | 35/88 | 4/4 | 5/5 |
-| de-LI | 207/207 | 34/34 | 35/88 | 4/4 | 5/5 |
+| de-CH | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
+| de-LI | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
 | en | 307/307 | 33/35 | 42/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 33/35 | 42/82 | 4/4 | 5/5 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fr-BE | 207/207 | 35/35 | 52/82 | 6/6 | 5/5 |
 | fr-CH | 227/227 | 35/35 | 52/82 | 6/6 | 5/5 |
-| gl | 207/207 | 34/34 | 41/82 | 8/8 | 6/6 |
+| gl | 207/207 | 34/34 | 81/82 | 8/8 | 6/6 |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
-| ja | 206/206 (1 not written) | 34/34 | 0/82 | – (4 not written) | 0/4 (1 not written) |
+| ja | 206/206 (1 not written) | 34/34 | 82/82 | – (4 not written) | 0/4 (1 not written) |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
 | mwl | 207/207 | – (34 not written) | – (82 not written) | 4/4 | 5/5 |
 | nb | 211/211 | 34/34 | 82/82 | 6/6 | 6/6 |
@@ -85,11 +85,11 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | nn | 208/208 | 34/34 | 82/82 | 6/6 | 6/6 |
 | oc | 235/235 | 39/39 | 62/82 | 4/5 | 6/6 |
 | pl | 207/207 | 34/34 | 45/82 | 4/4 | 5/5 |
-| ro | 207/207 | 32/34 | 30/82 | 4/4 | 5/5 |
+| ro | 207/207 | 1/34 | 30/82 | 4/4 | 5/5 |
 | ru | 212/212 | 36/36 | 45/82 | 8/8 | 6/6 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | tr | 207/207 | 34/34 | – (82 not written) | 4/4 | 5/5 |
-| zh | 220/220 (1 not written) | 35/35 | 0/84 | – (4 not written) | 4/4 (1 not written) |
+| zh | 220/220 (1 not written) | 35/35 | 84/84 | – (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 
 `benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change.

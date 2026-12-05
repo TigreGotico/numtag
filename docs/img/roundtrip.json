@@ -1,34 +1,10 @@
 {
  "rows": [
   {
-   "lang": "ja",
-   "spellings": 326,
-   "failures": 86,
-   "share": 73.6
-  },
-  {
-   "lang": "zh",
-   "spellings": 343,
-   "failures": 84,
-   "share": 75.5
-  },
-  {
    "lang": "ro",
    "spellings": 332,
-   "failures": 54,
-   "share": 83.7
-  },
-  {
-   "lang": "de-CH",
-   "spellings": 338,
-   "failures": 53,
-   "share": 84.3
-  },
-  {
-   "lang": "de-LI",
-   "spellings": 338,
-   "failures": 53,
-   "share": 84.3
+   "failures": 85,
+   "share": 74.4
   },
   {
    "lang": "kab",
@@ -55,28 +31,10 @@
    "share": 87.4
   },
   {
-   "lang": "gl",
-   "spellings": 337,
-   "failures": 41,
-   "share": 87.8
-  },
-  {
-   "lang": "es",
-   "spellings": 342,
-   "failures": 40,
-   "share": 88.3
-  },
-  {
    "lang": "pl",
    "spellings": 332,
    "failures": 37,
    "share": 88.9
-  },
-  {
-   "lang": "de",
-   "spellings": 338,
-   "failures": 37,
-   "share": 89.1
   },
   {
    "lang": "ru",
@@ -145,20 +103,26 @@
    "share": 94.3
   },
   {
-   "lang": "ast",
-   "spellings": 354,
-   "failures": 18,
-   "share": 94.9
-  },
-  {
    "lang": "bn",
    "spellings": 338,
    "failures": 5,
    "share": 98.5
   },
   {
+   "lang": "ja",
+   "spellings": 326,
+   "failures": 4,
+   "share": 98.8
+  },
+  {
    "lang": "da",
    "spellings": 332,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "es",
+   "spellings": 342,
    "failures": 2,
    "share": 99.4
   },
@@ -181,8 +145,38 @@
    "share": 99.5
   },
   {
+   "lang": "de",
+   "spellings": 338,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "de-CH",
+   "spellings": 338,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "de-LI",
+   "spellings": 338,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "gl",
+   "spellings": 337,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
    "lang": "an",
    "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "ast",
+   "spellings": 354,
    "failures": 0,
    "share": 100.0
   },
@@ -237,6 +231,12 @@
   {
    "lang": "tr",
    "spellings": 250,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "zh",
+   "spellings": 343,
    "failures": 0,
    "share": 100.0
   }

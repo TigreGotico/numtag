@@ -16,7 +16,7 @@
  "ast": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 18,
+  "fraction": 0,
   "negative": 0,
   "ordinal": 0
  },
@@ -58,21 +58,21 @@
  "de": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 37,
+  "fraction": 1,
   "negative": 0,
   "ordinal": 0
  },
  "de-CH": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 53,
+  "fraction": 1,
   "negative": 0,
   "ordinal": 0
  },
  "de-LI": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 53,
+  "fraction": 1,
   "negative": 0,
   "ordinal": 0
  },
@@ -93,7 +93,7 @@
  "es": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 39,
+  "fraction": 1,
   "negative": 0,
   "ordinal": 1
  },
@@ -128,7 +128,7 @@
  "gl": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 41,
+  "fraction": 1,
   "negative": 0,
   "ordinal": 0
  },
@@ -156,7 +156,7 @@
  "ja": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 82,
+  "fraction": 0,
   "negative": 4,
   "ordinal": 0
  },
@@ -249,7 +249,7 @@
   "decimal": 0,
   "fraction": 52,
   "negative": 0,
-  "ordinal": 2
+  "ordinal": 33
  },
  "ru": {
   "cardinal": 0,
@@ -275,7 +275,7 @@
  "zh": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 84,
+  "fraction": 0,
   "negative": 0,
   "ordinal": 0
  }
