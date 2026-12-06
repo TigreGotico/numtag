@@ -3,8 +3,8 @@
   {
    "lang": "ro",
    "spellings": 332,
-   "failures": 85,
-   "share": 74.4
+   "failures": 71,
+   "share": 78.6
   },
   {
    "lang": "kab",
@@ -128,19 +128,19 @@
   },
   {
    "lang": "de",
-   "spellings": 338,
+   "spellings": 339,
    "failures": 1,
    "share": 99.7
   },
   {
    "lang": "de-CH",
-   "spellings": 338,
+   "spellings": 339,
    "failures": 1,
    "share": 99.7
   },
   {
    "lang": "de-LI",
-   "spellings": 338,
+   "spellings": 339,
    "failures": 1,
    "share": 99.7
   },

@@ -12,7 +12,7 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/roundtrip-dark.svg">
-  <img alt="In 12 of 40 languages every spelling reads back. The lowest are ro at 74.4 %, kab at 85.1 %, id at 86.4 %." src="img/roundtrip.svg">
+  <img alt="In 12 of 40 languages every spelling reads back. The lowest are ro at 78.6 %, kab at 85.1 %, id at 86.4 %." src="img/roundtrip.svg">
 </picture>
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
@@ -55,7 +55,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | es | 207/207 | 41/42 | 83/84 | 4/4 | 5/5 |
 | fr-FR | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | it | 220/220 | 36/37 | 51/82 | 6/6 | 5/5 |
-| de | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
+| de | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | nl | 212/212 | 34/34 | 41/84 | 6/6 | 6/6 |
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | none (4 not written) | none (5 not written) |
@@ -68,8 +68,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
-| de-CH | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
-| de-LI | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
+| de-CH | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
+| de-LI | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | en | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
@@ -85,7 +85,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | nn | 208/208 | 34/34 | 82/82 | 6/6 | 6/6 |
 | oc | 235/235 | 39/39 | 62/82 | 4/5 | 6/6 |
 | pl | 207/207 | 34/34 | 45/82 | 4/4 | 5/5 |
-| ro | 207/207 | 1/34 | 30/82 | 4/4 | 5/5 |
+| ro | 207/207 | 1/34 | 44/82 | 4/4 | 5/5 |
 | ru | 212/212 | 36/36 | 45/82 | 8/8 | 6/6 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | tr | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
@@ -104,7 +104,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
 | es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
 | ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
-| ro | "o jumătate", "o treisprezeceime" | 1 and 0.5, or the cardinal 1 only | no issue |
+| ro | "o jumătate" | 1 and 0.5 | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
 | ar | "العشرون" as an ordinal | a cardinal | #263 |

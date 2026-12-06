@@ -36,7 +36,7 @@ YEAR = ("PONS Rechtschreibwörterbuch, «Jahreszahl» (Papers/Languages/Germanic
         "(Papers/Languages/Germanic/German/spoken-date-time/duden_einhundert.txt), whose meaning is \"hundert\"; "
         "no saved source reads such a year")
 SILVER_HALF = ("Duden online, «halb» (Papers/Languages/Germanic/German/number-words/duden_halb_zur_Haelfte_teilweise.txt): \"vier mit ein halb multipliziert\", "
-               "\"ein halbes Brot, eine halbe Scheibe Brot\". SILVER: n/2 reads \"Halbe\"; no saved rule")
+               "\"ein halbes Brot, eine halbe Scheibe Brot\": 1/2 reads \"ein halb\". SILVER: n/2 from 3/2 reads \"Halbe\"; no saved rule")
 DUDEN_EIN = ("Duden online, «hundertundein» (Papers/Languages/Germanic/German/duden_hundertundein.html): \"hundertundeinen "
              "Krimi lesen\"; «tausendundein»: \"tausendundeine Idee\", \"Märchen aus Tausendundeiner Nacht\": a final ein "
              "declines before a singular noun")
@@ -164,7 +164,7 @@ block = {
                              "mathematischen Potenz\", \"zwei hoch drei (23)\". SILVER: the whole phrase \"mal zehn "
                              "hoch\" is not printed there."},
     "fraction": {"mixed": False, "limit": 10, "single": "ein {denominator}", "plural": {"halb": "halbe"},
-                 "capitalise": True,
+                 "capitalise": True, "words": {"1/2": "ein halb"},
                  "named": {"2": "halb", "100": "hundertstel", "1000": "tausendstel", "1000000": "millionstel"},
                  "denominator": "{cardinal}stel", "ruleset": "fraction", "numerator": "cardinal-m",
                  "variant_words": {"/4": ["{num} viertel"], "/10": ["{num} zehntel"], "/100": ["{num} hundertstel"]},

@@ -242,6 +242,11 @@ class TestFrisianClockHours(unittest.TestCase):
 
 
 class TestHalvesAndFractionWords(unittest.TestCase):
+    def test_the_half_after_ein_is_lowercase(self):
+        # Duden «halb»: "vier mit ein halb multipliziert"
+        self.assertEqual(spell("1/2", "de")[0].text, "ein halb")
+        self.assertEqual(read("ein halb", "de"), [("ein halb", "0.5", F)])
+
     def test_a_word_that_adds_a_half(self):
         # 2 + 1/2 = 2.5; (4 + 1/2) x 10^9 = 4500000000
         self.assertEqual(read("zweieinhalb Stunden", "de"), [("zweieinhalb", "2.5", F)])
@@ -692,6 +697,12 @@ class TestNordicFractions(unittest.TestCase):
                                   ("tre tjugoandradelar", "sv", "3/22")):
             with self.subTest(text):
                 self.assertEqual(read(text, lang), [(text, value, F)])
+
+    def test_the_long_form_of_a_tenth_in_nynorsk(self):
+        # Nynorskordboka, article 78685: "tidel", "tiandedel"; 3/10 = 0.3; nb keeps "tiendedel"
+        self.assertEqual(read("ein tiandedel", "nn"), [("ein tiandedel", "0.1", F)])
+        self.assertEqual(read("tre tiandedelar", "nn"), [("tre tiandedelar", "0.3", F)])
+        self.assertEqual(read("en tiendedel", "nb"), [("en tiendedel", "0.1", F)])
 
     def test_the_part_of_one_reads_only_inside_a_word(self):
         # "förstadel" alone names no part
