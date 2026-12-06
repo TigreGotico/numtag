@@ -203,6 +203,80 @@ class TestScaleNouns(unittest.TestCase):
         self.assertEqual(fr("deux tiers"), [("deux tiers", "2/3", F)])
 
 
+TAGS = ("fr", "fr-FR", "fr-BE", "fr-CH")
+
+
+def mention(text: str, lang: str = "fr-FR") -> list[tuple[str, str, str, float]]:
+    return [(m.text, m.value, m.kind.value, m.confidence) for m in tag_numbers(text, lang)]
+
+
+class TestFractionDenominators(unittest.TestCase):
+    """OQLF BDL 25138: "un centième (1/100)", "un trois-centième (1/300)",
+    "le trois centième candidat (300e)"."""
+
+    def test_un_and_a_singular_ordinal_at_the_end_are_one_part(self):
+        # 1/11, 1/17, 1/21, 1/25, 1/30, 1/40: the count may stand apart, so 0.4
+        for text, value in (("un onzième", "1/11"), ("un dix-septième", "1/17"),
+                            ("un vingt et unième", "1/21"), ("un vingt-cinquième", "0.04"),
+                            ("un trentième", "1/30"), ("un quarantième", "0.025"),
+                            ("1 onzième", "1/11")):
+            for lang in TAGS:
+                self.assertEqual(mention(text, lang), [(text, value, F, 0.4)], (text, lang))
+
+    def test_punctuation_ends_the_fraction(self):
+        # 1/21 before a full stop and a comma
+        self.assertEqual(mention("il reste un vingt et unième."), [("un vingt et unième", "1/21", F, 0.4)])
+        self.assertEqual(mention("un onzième, pas plus"), [("un onzième", "1/11", F, 0.4)])
+
+    def test_regional_tens_in_a_singular_denominator(self):
+        # 1/75, 1/81, 1/99
+        self.assertEqual(fr("un septante-cinquième", "fr-BE"), [("un septante-cinquième", "1/75", F)])
+        self.assertEqual(fr("un huitante et unième", "fr-CH"), [("un huitante et unième", "1/81", F)])
+        self.assertEqual(fr("un nonante-neuvième", "fr-CH"), [("un nonante-neuvième", "1/99", F)])
+
+    def test_a_count_and_a_plural_compound_ordinal_stay_sure(self):
+        # 3/25 = 0.12, 3/75 = 0.04, 3/99 = 1/33, 2/3, 3/4
+        self.assertEqual(mention("trois vingt-cinquièmes"), [("trois vingt-cinquièmes", "0.12", F, 1.0)])
+        self.assertEqual(mention("trois septante-cinquièmes", "fr-BE"),
+                         [("trois septante-cinquièmes", "0.04", F, 1.0)])
+        self.assertEqual(mention("trois nonante-neuvièmes", "fr-CH"),
+                         [("trois nonante-neuvièmes", "1/33", F, 1.0)])
+        self.assertEqual(mention("deux tiers"), [("deux tiers", "2/3", F, 1.0)])
+        self.assertEqual(mention("trois quarts"), [("trois quarts", "0.75", F, 1.0)])
+
+    def test_the_named_denominators_stay_sure(self):
+        # 1/3, 1/4, 1/2, 1/100, 1/1000
+        self.assertEqual(mention("un tiers de la somme"), [("un tiers", "1/3", F, 1.0)])
+        self.assertEqual(mention("un quart d'heure"), [("un quart", "0.25", F, 1.0)])
+        self.assertEqual(mention("un demi"), [("un demi", "0.5", F, 1.0)])
+        self.assertEqual(mention("un centième"), [("un centième", "0.01", F, 1.0)])
+        self.assertEqual(mention("un millième"), [("un millième", "0.001", F, 1.0)])
+
+    def test_an_ordinal_before_a_noun_or_de_stays_an_ordinal(self):
+        # 11th, 21st, 25th: the noun or "de" keeps the rank
+        self.assertEqual(fr("un onzième homme"), [("un", "1", C), ("onzième", "11", O)])
+        self.assertEqual(fr("un vingt-cinquième anniversaire"), [("un", "1", C), ("vingt-cinquième", "25", O)])
+
+    def test_un_and_a_scale_ordinal_after_an_article_stay_a_fraction(self):
+        # "un" is also the article, so "le un centième" keeps 1/100 = 0.01 and 1/1000 = 0.001
+        self.assertEqual(mention("le un centième"), [("un centième", "0.01", F, 1.0)])
+        self.assertEqual(mention("le un millième"), [("un millième", "0.001", F, 1.0)])
+
+    def test_an_ordinal_after_an_article_stays_an_ordinal(self):
+        # 11th, 21st, 21st
+        self.assertEqual(fr("le onzième jour"), [("onzième", "11", O)])
+        self.assertEqual(fr("la vingt et unième fois"), [("vingt et unième", "21", O)])
+        self.assertEqual(fr("le vingt et unième"), [("vingt et unième", "21", O)])
+
+    def test_dates_and_hours_keep_their_numbers(self):
+        # the 21st of May; the 1st of June; the hour 1
+        self.assertEqual(fr("le vingt et un mai"), [("vingt et un", "21", C)])
+        self.assertEqual(fr("le premier juin"), [("premier", "1", O)])
+        self.assertEqual(fr("à une heure"), [("une", "1", C)])
+        # two glasses of beer
+        self.assertEqual(mention("deux demis de bière"), [("deux", "2", C, 1.0)])
+
+
 class TestMinus(unittest.TestCase):
     def test_moins_after_a_is_a_minus(self):
         self.assertEqual(fr("descendue à moins cinq degrés"), [("moins cinq", "-5", C)])

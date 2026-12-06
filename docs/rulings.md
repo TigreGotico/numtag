@@ -26,6 +26,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Ordinal suffixes | [languages/fr.md](languages/fr.md#ordinal-suffixes) |
 | Roman numerals with a suffix | [languages/fr.md](languages/fr.md#roman-numerals-with-a-suffix) |
 | A name before a large Roman numeral | [languages/fr.md](languages/fr.md#a-name-before-a-large-roman-numeral) |
+| A count over an ordinal denominator | [languages/fr.md](languages/fr.md#a-count-over-an-ordinal-denominator) |
 | The group apostrophe in Swiss French | [languages/fr.md](languages/fr.md#the-group-apostrophe-in-swiss-french) |
 | Regional words: "septante", "huitante", "octante", "nonante" | [languages/fr.md](languages/fr.md#regional-words-septante-huitante-octante-nonante) |
 | Galician "mil e" | [languages/ibero.md](languages/ibero.md#galician-mil-e) |
