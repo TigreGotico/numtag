@@ -29,10 +29,9 @@ def test_fraction_above_one_reads_back_as_one_value():
     assert values(spell("400001/4", "bn")[0].text, "bn") == ["100000.25"]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#550: bn: spelling variants ঊন-, চোদ্দ, তিপ্পান্ন, আটাশ, দেড়শো not read or written; লক্ষ করা reads 100000; লক্ষতম")
 @pytest.mark.parametrize("word, value", [
     ("ঊনসত্তর", "69"),
-    ("চোদ্দ", "14"),
+    pytest.param("চোদ্দ", "14", marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason="#550: bn: spelling variant চোদ্দ not read")),
     ("আটাশ", "28"),
     ("তিপ্পান্ন", "53"),
     ("দেড়শো", "150"),

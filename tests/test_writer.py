@@ -1232,7 +1232,7 @@ class TestBengali(unittest.TestCase):
 
     def test_the_hundreds(self):
         # CLDR RBNF bn "100: <<শো[ >>];"
-        self.assertEqual([self.say(n) for n in ("200", "999")], ["দুইশো", "নয়শো নিরানব্বই"])
+        self.assertEqual([self.say(n) for n in ("200", "999")], ["দুশো", "নয়শো নিরানব্বই"])
 
     def test_every_spelling_of_the_hundred_and_of_twenty(self):
         # CLDR RBNF bn "100: <<শো[ >>];" and Adhunik Bangla Abhidhan "চারশো ... চারশত'র কথ্য": the one word only;
@@ -1260,6 +1260,67 @@ class TestBengali(unittest.TestCase):
                                              ("এক কোটি তেইশ লক্ষ", variant)])
         self.assertEqual(every("-300000"), [("ঋণ তিন লাখ", SpellingReason.STANDARD), ("ঋণ তিন লক্ষ", variant)])
 
+    def test_the_first_spelling_follows_both_dictionaries(self):
+        # Samsad p. 460 "তিপ্পান্ন ... fifty-three", p. 379 "ছাপ্পান্ন ... fifty-six", p. 106 "আটাশ, আঠাশ ... twenty-eight";
+        # Adhunik Bangla Abhidhan p. 603, p. 487, p. 136 (page images)
+        def first(value):
+            return spell(value, "bn")[0].text
+        self.assertEqual([first(n) for n in ("28", "53", "56")], ["আটাশ", "তিপ্পান্ন", "ছাপ্পান্ন"])
+        self.assertEqual(first("153"), "একশো তিপ্পান্ন")
+        self.assertEqual(first("53000"), "তিপ্পান্ন হাজার")
+        self.assertEqual(first("56000"), "ছাপ্পান্ন হাজার")
+        self.assertEqual(first("2800000"), "আটাশ লাখ")
+        # Akademi Banan Abhidhan (2005) headword দুশো (pdf225 page image), Banan Bidhi rule 31.5 p. 562 (page image)
+        self.assertEqual([first(n) for n in ("200", "1200", "250", "200200")],
+                         ["দুশো", "এক হাজার দুশো", "দুশো পঞ্চাশ", "দুই লাখ দুশো"])
+
+    def test_the_later_spelling_uses_every_sourced_variant_together(self):
+        # Samsad p. 174 "ঊন", p. 159 "উন ... alt. spell. of ঊন", p. 925 "লাখ ... coll. var. of লক্ষ", p. 373 "চৌদ্দ",
+        # p. 371 "চোদ্দো ... coll. variants of চৌদ্দ", p. 106 "আটাশ, আঠাশ"
+        def every(value):
+            return [s.text for s in spell(value, "bn")]
+        self.assertEqual(every("14"), ["চোদ্দো", "চৌদ্দ"])
+        self.assertEqual(every("19"), ["উনিশ", "ঊনিশ"])
+        self.assertEqual(every("28"), ["আটাশ", "আঠাশ"])
+        self.assertEqual(every("29"), ["উনত্রিশ", "ঊনত্রিশ"])
+        self.assertEqual(every("53"), ["তিপ্পান্ন", "তিপান্ন"])
+        self.assertEqual(every("56"), ["ছাপ্পান্ন", "ছাপান্ন"])
+        self.assertEqual(every("89"), ["উননব্বই", "ঊননব্বই"])
+        self.assertEqual(every("100000"), ["এক লাখ", "এক লক্ষ"])
+        self.assertEqual(every("1428000"), ["চোদ্দো লাখ আটাশ হাজার", "চোদ্দো লক্ষ আটাশ হাজার",
+                                            "চৌদ্দ লক্ষ আঠাশ হাজার"])
+        self.assertEqual(every("200"), ["দুশো", "দুইশো"])
+        self.assertEqual(every("1250"), ["এক হাজার দুশো পঞ্চাশ", "এক হাজার দুইশো পঞ্চাশ"])
+        # Akademi Banan Abhidhan (2005) headword দেড়শো (pdf227 page image): 150 only
+        self.assertEqual(every("150"), ["একশো পঞ্চাশ", "দেড়শো"])
+        self.assertEqual(every("1150"), ["এক হাজার একশো পঞ্চাশ", "এক হাজার দেড়শো"])
+        self.assertEqual(every("151"), ["একশো একান্ন"])
+        self.assertEqual(every("5300"), ["পাঁচ হাজার তিনশো"])
+        self.assertEqual(every("153"), ["একশো তিপ্পান্ন", "একশো তিপান্ন"])
+
+    def test_the_ordinal_is_the_first_cardinal_with_tom(self):
+        # CLDR RBNF bn %spellout-ordinal "11: =%spellout-cardinal=তম;"; Akademi Banan Abhidhan (2005) headword দুশো
+        for value in ("200", "228", "253", "1200", "5200000"):
+            with self.subTest(value=value):
+                self.assertEqual(self.say(value, form=SpokenForm.ORDINAL), self.say(value) + "তম")
+        self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("200", "228", "253", "1200")],
+                         ["দুশোতম", "দুশো আটাশতম", "দুশো তিপ্পান্নতম", "এক হাজার দুশোতম"])
+        for text, value in (("দুইশোতম", "200"), ("দুইশো আটাশতম", "228")):
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "bn")], [(text, value)])
+
+    def test_the_later_set_keeps_bish_where_the_cardinal_has_it(self):
+        self.assertEqual([s.text for s in spell("443378920359", "bn")][3],
+                         "চুয়াল্লিশ হাজার তিনশো সাঁইত্রিশ কোটি ঊননব্বই লক্ষ বিশ হাজার তিনশো ঊনষাট")
+
+    def test_the_reader_reads_every_later_spelling(self):
+        for value in (14, 19, 28, 150, 200, 1150, 250, 29, 39, 49, 53, 56, 59, 69, 79, 89, 153, 53000, 1428000, 5628000):
+            for s in spell(str(value), "bn"):
+                with self.subTest(text=s.text):
+                    self.assertEqual([(m.text, m.value) for m in tag_numbers(s.text, "bn")], [(s.text, str(value))])
+        for text, value in (("তিপ্পান্ন", "53"), ("ছাপ্পান্ন", "56"), ("আটাশ", "28"), ("এক লক্ষ", "100000"),
+                            ("ঊনত্রিশ", "29"), ("চৌদ্দ", "14"), ("দুশো", "200"), ("দেড়শো", "150")):
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "bn")], [(text, value)])
+
     def test_a_number_below_one_lakh_has_no_lakkho_spelling(self):
         self.assertEqual([s.text for s in spell("1000", "bn")], ["এক হাজার"])
         self.assertEqual([s.text for s in spell("99999", "bn")],
@@ -1273,9 +1334,12 @@ class TestBengali(unittest.TestCase):
             spellings = [s.text for s in spell(str(value), "bn")]
             # below 10^12 the count of কোটি is below one লাখ, so লাখ is in the words when its two digits are not 00
             lakh = value // 10 ** 5 % 100 != 0
-            lakkho = [spellings[0].replace("লাখ", "লক্ষ")] if lakh else []
-            if ("লাখ" in spellings[0]) != lakh or [text for text in spellings if "লক্ষ" in text] != lakkho \
-                    or lakh and spellings[1] != lakkho[0]:
+            lakkho = spellings[0].replace("লাখ", "লক্ষ") if lakh else None
+            # the kuri spelling of 20 keeps লাখ; every other added spelling writes লক্ষ and never লাখ
+            added = [text for text in spellings[1:] if "কুড়ি" not in text]
+            if ("লাখ" in spellings[0]) != lakh or lakh and (spellings[1] != lakkho or any(
+                    "লক্ষ" not in text or "লাখ" in text for text in added)) or not lakh and any(
+                    "লক্ষ" in text or "লাখ" in text for text in spellings):
                 failures.append((value, spellings))
             for text in spellings:
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "bn")]
