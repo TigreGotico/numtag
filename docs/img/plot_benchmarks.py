@@ -2,7 +2,8 @@
 
 usage: python docs/img/plot_benchmarks.py [--check]
 Reads benchmarks/numtag.json and benchmarks/parser.json.
---check compares docs/img/benchmarks.json and the accuracy table of docs/benchmarks.md
+--check compares docs/img/benchmarks.json and the accuracy table of docs/benchmarks.md, and the numtag rows
+of benchmarks/numtag.json with benchmarks/results.json
 with a fresh read, and writes nothing.
 """
 import json
@@ -65,6 +66,11 @@ def draw(fig, theme, data):
 def main() -> int:
     fresh = data()
     if "--check" in sys.argv:
+        results = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
+        for lang, cell in fresh["accuracy"]["numtag"].items():
+            if (cell["rows"], cell["rows_right"]) != (results[lang]["rows"], results[lang]["rows_right"]):
+                print(f"benchmarks/numtag.json differs from benchmarks/results.json for {lang}: run benchmarks/bench.py numtag")
+                return 1
         stale = []
         if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh:
             stale.append("docs/img/benchmarks.json")

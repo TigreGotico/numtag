@@ -81,7 +81,7 @@ The words are case-insensitive. Digits use "." to group and "," for decimals: "1
 | `ordinal_style` | every_word | CLDR 49 RBNF pt %spellout-ordinal-masculine |
 | `fraction_of_scale` | true | Priberam, "quarto", "terço" and "milhão" |
 
-[../rulings.md](../rulings.md) quotes each source and shows each rule at work. The main rule of Portuguese numbers is the joiner before the last group.
+The sections below quote each source and show each rule at work. The main rule of Portuguese numbers is the joiner before the last group.
 
 > Gramática do Português (Fundação Calouste Gulbenkian, 2013-2020, p. 932/933), quoted in Ciberdúvidas 8981: "a conjunção e liga os numerais que denotam as diferentes ordens (centenas, dezenas e unidades) de uma mesma classe [ex. 321 – trezentos e vinte e um]".
 
@@ -136,5 +136,154 @@ Four of the five get the low score 0.4, so a caller that drops weak mentions los
 [('15', '15')]
 ```
 
+## The joiner before the last group
+
+In Portuguese, "e" joins the tens and the units, and the hundreds to the rest of their class ("trezentos e vinte e um"). Between two classes, "e" is required before a last group that is below a hundred or a round hundred. Without the "e", that group starts another number. Before any other group, the "e" is optional.
+
+```python
+>>> read("No cheque lia-se mil duzentos euros, sem o e.", "pt-PT")
+[('mil', '1000'), ('duzentos', '200')]
+>>> read("A viagem custou mil e duzentos euros.", "pt-PT")
+[('mil e duzentos', '1200')]
+>>> read("O comboio transporta mil duzentos e cinquenta passageiros.", "pt-PT")
+[('mil duzentos e cinquenta', '1250')]
+>>> read("O formulário dizia mil trinta páginas, sem o e.", "pt-PT")
+[('mil', '1000'), ('trinta', '30')]
+>>> read("O livro tem mil e trinta páginas.", "pt-PT")
+[('mil e trinta', '1030')]
+```
+
+The same rule holds after every scale word.
+
+```python
+>>> read("A empresa faturou dois milhões e trezentos mil euros no ano passado.", "pt-PT")
+[('dois milhões e trezentos mil', '2300000')]
+>>> read("O relatório escreveu dois milhões trezentos mil euros, sem o e.", "pt-PT")
+[('dois milhões', '2000000'), ('trezentos mil', '300000')]
+>>> read("Plantámos um milhão duzentos mil e trezentos pinheiros.", "pt-PT")
+[('um milhão duzentos mil e trezentos', '1200300')]
+```
+
+> Gramática do Português (Fundação Calouste Gulbenkian, 2013-2020, p. 932/933), quoted in Ciberdúvidas 8981: "Liga também as duas classes mais à direita do numeral que contenham valores expressos (ou seja, com casas preeenchidas com algarismos diferentes de zero) quando a segunda termina em dois zeros [...] ou quando começa por zero [...]. Nos outros casos, a conjunção é omitida entre as classes".
+
+> Cunha & Cintra, Nova Gramática do Português Contemporâneo (1984), p. 372, quoted in Ciberdúvidas 34389: "Não se emprega a conjunção entre os milhares e as centenas, salvo quando o número terminar numa centena com dois zeros: 1892 = mil oitocentos e noventa e dois 1800 = mil e oitocentos".
+
+> Teyssier, Manual de Língua Portuguesa (1989), pp. 181-182, quoted in [Ciberdúvidas 31900](https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-conjuncao-e-nos-numerais/31900): "E não figura entre os milhares e as centenas, excepto quando a mil se segue um algarismo simples, p. ex.: 4.226: Quatro mil duzentos e vinte e seis 1.400: mil e quatrocentos 1.030: mil e trinta".
+
+> Maintainer ruling: "The 'e' is only required in the final piece; otherwise it is optional."
+
+## A comma between classes
+
+In Portuguese, a comma after a scale word and before a number word links two classes of one number. The classes go from the largest down, so the class after the comma is smaller: "2 mil, milhões de pessoas" is 2000 and then a noun phrase. The joiner rule still holds after the comma: a round last group needs "e", so a comma before it ends the number.
+
+```python
+>>> read("O cheque era de dois milhões, duzentos e trinta e seis mil trezentos e vinte e um euros.", "pt-PT")
+[('dois milhões, duzentos e trinta e seis mil trezentos e vinte e um', '2236321')]
+>>> read("Dos dois milhões, trezentos mil foram para impostos.", "pt-PT")
+[('dois milhões', '2000000'), ('trezentos mil', '300000')]
+```
+
+> Gramática do Português (Fundação Calouste Gulbenkian, 2013-2020, p. 932/933), quoted in Ciberdúvidas 8981: "Nos outros casos, a conjunção é omitida entre as classes [ex. 2 236 321 – dois milhões, duzentos e trinta e seis mil trezentos e vinte e um]". The same page: "é costume os milhões e os milhares serem simplesmente separados com vírgula, ficando o e subentendido".
+
+## A half after a cardinal or before a noun
+
+A half before a noun that it halves is not part of the number before it. "uma hora e meia" is a duration: one hour and a half hour. numtag gives the two numbers, and a date library reads the duration. This reading is a maintainer ruling. A half before a unit of measure is half of that unit.
+
+```python
+>>> read("Esperou uma hora e meia.", "pt-PT")
+[('uma', '1'), ('meia', '0.5')]
+>>> read("Pesou um milhão e meio quilo.", "pt-PT")
+[('um milhão', '1000000'), ('meio', '0.5')]
+```
+
+> Dicio, "Meio-dia e meio ou meio-dia e meia": "A palavra meia é um numeral fracionário e se refere à metade de um todo, de uma unidade. Sendo um numeral fracionário, deverá estabelecer concordância com a unidade fracionada".
+
+A half after a small cardinal joins it: "às três e meia" is 3.5. No outside source covers a half after a small cardinal, so this reading is structural. A clock reader takes the hour and the half from the words.
+
+```python
+>>> read("Saímos às três e meia.", "pt-PT")
+[('três e meia', '3.5')]
+```
+
+## Ordinals
+
+In Portuguese every word of an ordinal is ordinal, and a cardinal count before "milésimo" multiplies it. In English only the last word is ordinal.
+
+```python
+>>> read("Ficou em vigésimo primeiro lugar.", "pt-PT")
+[('vigésimo primeiro', '21')]
+>>> read("O dois milésimo visitante ganhou.", "pt-PT")
+[('dois milésimo', '2000')]
+>>> read("It was the twenty-first day.", "en")
+[('twenty-first', '21')]
+```
+
+Source: CLDR 49 RBNF pt and pt_PT, %spellout-ordinal-masculine, rule `2000: <%spellout-cardinal-masculine< milésimo[ >>];`. A cardinal count before "milésimo" multiplies it.
+
+## Fractions
+
+A count and a denominator make a fraction. "avos" joins only a denominator above ten, so "dez avos" is no fraction. A fraction word after "e" adds that part of one.
+
+```python
+>>> read("Cada herdeiro recebe um doze avos.", "pt-PT")
+[('um doze avos', '1/12')]
+>>> read("A resposta é doze vinte e cinco avos.", "pt-PT")
+[('doze vinte e cinco avos', '0.48')]
+>>> read("Escreveu dez avos no quadro.", "pt-PT")
+[('dez', '10')]
+>>> read("Ganhou dois milhões e quarto.", "pt-PT")
+[('dois milhões e quarto', '2000000.25')]
+```
+
+> Priberam, "avo", [Matemática]: "Palavra que se junta a um denominador maior que dez para indicar a divisão da unidade no número de partes iguais indicado por esse denominador (ex.: doze vinte e cinco avos = 12/25)."
+
+"quinto", "sexto" and "décimo" are both a denominator and an ordinal. After "um" or "uma", the word after them decides. As a fraction the word is a noun, and "de" or a contraction of "de" joins its complement, so the fraction stays. Any other word is the noun that the ordinal adjective orders: "um quinto andar" is the fifth floor. At the end of the text, or before punctuation or a joiner, the fraction stays. An ordinal before "parte" qualifies the part, so "a décima parte" is a tenth.
+
+```python
+>>> read("Recebeu um quinto da herança.", "pt-PT")
+[('um quinto', '0.2')]
+>>> read("Comprou um quinto andar em Lisboa.", "pt-PT")
+[('um', '1'), ('quinto', '5')]
+>>> read("Recebeu a décima parte do valor.", "pt-PT")
+[('décima parte', '0.1')]
+```
+
+> Priberam, "quinto": "adjectivo numeral e nome masculino 1. Que ou o que numa série vem logo depois do quarto. nome masculino 2. Quinta parte."; "de": "Une ao nome o seu complemento (ex.: folha de papel)". Ciberdúvidas 33764: "No primeiro caso, estamos em presença de um adjetivo numeral que qualifica parte; no segundo caso, em presença de um nome."
+
+A verb after "um quinto" also makes the ordinal. An ordinal read this way has the low score of a word with a second meaning: "Um décimo sobreviveu." reads the ordinal 10 at that score.
+
+## Words that are no number
+
+A hyphenated compound with a word that is not a number word is one noun, so "segunda-feira" holds no number. "dez." before a digit or a lower-case word is the abbreviation of "dezembro". At a sentence end, "dez." is ten.
+
+```python
+>>> read("Na segunda-feira chegam três.", "pt-PT")
+[('três', '3')]
+>>> read("A reunião é a 3 dez. 2025.", "pt-PT")
+[('3', '3'), ('2025', '2025')]
+>>> read("Os bilhetes eram dez.", "pt-PT")
+[('dez', '10')]
+```
+
+> Dicio, "Abreviaturas: lista de abreviações": "dezembro - dez.".
+
+"menos" before a number makes it negative, except in idioms such as "pelo menos" and "mais ou menos". "meios" is a noun in "meios de pagamento", so it gives no fraction.
+
+```python
+>>> read("A temperatura desceu para menos quarenta e dois graus.", "pt-PT")
+[('menos quarenta e dois', '-42')]
+>>> read("Precisa de pelo menos dois dias.", "pt-PT")
+[('dois', '2')]
+>>> read("Aceitamos dois meios de pagamento.", "pt-PT")
+[('dois', '2')]
+```
+
+After a vague amount and its scale words, a joiner and a number keep the scale words in the number, because Portuguese requires "e" before the last group: "alguns mil e cinco" reads 1005, as "mil e cinco" does. [slavic.md](slavic.md#croatian-vague-quantities-before-a-scale-word) gives the Croatian contrast.
+
+```python
+>>> read("alguns mil e cinco", "pt-PT")
+[('mil e cinco', '1005')]
+```
+
 ---
-[← Rulings](../rulings.md) · [Home](../index.md) · [English →](en.md)
+[← Supported languages](index.md) · [Home](../index.md) · [Iberian languages and Occitan →](ibero.md)

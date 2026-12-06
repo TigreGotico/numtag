@@ -1,7 +1,8 @@
 """Draw the share of spellings that read back, per language, from benchmarks/roundtrip.json.
 
 usage: python docs/img/plot_roundtrip.py [--check]
---check compares docs/img/roundtrip.json and the alt text of docs/round-trip.md with a fresh read.
+--check compares docs/img/roundtrip.json, the alt text of docs/round-trip.md and the round-trip sentence
+of docs/index.md with a fresh read.
 """
 import json
 import sys
@@ -14,6 +15,7 @@ from plot_style import save  # noqa: E402
 
 STEM = HERE / "roundtrip"
 PAGE = ROOT / "docs" / "round-trip.md"
+INDEX = ROOT / "docs" / "index.md"
 
 
 def data() -> dict:
@@ -35,6 +37,15 @@ def alt(data) -> str:
     return f"In {full} of {len(rows)} languages every spelling reads back. The lowest are {low}."
 
 
+def headline(data) -> str:
+    """The round-trip sentence of docs/index.md."""
+    rows = data["rows"]
+    spellings = sum(row["spellings"] for row in rows)
+    failures = sum(row["failures"] for row in rows)
+    return (f"Of {spellings} spellings that `spell` writes in {len(rows)} languages, "
+            f"{spellings - failures} ({100 * (spellings - failures) / spellings:.1f} %) read back to the same value.")
+
+
 def draw(fig, theme, data):
     ax = fig.subplots()
     rows = data["rows"]
@@ -54,6 +65,7 @@ def main() -> int:
     if "--check" in sys.argv:
         stale = ["docs/img/roundtrip.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
         stale += ["docs/round-trip.md"] if f'alt="{alt(fresh)}"' not in PAGE.read_text(encoding="utf-8") else []
+        stale += ["docs/index.md"] if headline(fresh) not in INDEX.read_text(encoding="utf-8") else []
         for path in stale:
             print(f"{path} differs from the data: run python docs/img/plot_roundtrip.py")
         return int(bool(stale))

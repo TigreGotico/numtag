@@ -16,7 +16,7 @@ numtag has one reader. It turns a text into tokens and splits the tokens into ru
 |---|---|
 | One reader | Every number goes through the same grammar. A caller that wants another view, such as the text with digits, builds it from the mentions. |
 | A number is a mention | Each mention holds the exact words, their character span, an exact value and a kind. |
-| A value is a digit string | numtag builds each value by arithmetic on strings of digits. No value passes through `int`, `float`, `Decimal` or `Fraction` inside the package. |
+| A value is a digit string | numtag builds each value by arithmetic on strings of digits. No value passes through `float`, `Decimal` or `Fraction` inside the package; `divide_whole` uses exact `int` arithmetic. |
 | The grammar decides where a number ends | A number ends where no rule takes the next word. "twenty one twenty" is 21 and 20, because "twenty" cannot follow a unit. |
 | Language facts are data | Each language is one JSON lexicon. Each word and setting carries the source of its rule. |
 | Reader and writer | numtag reads numbers. It writes a value as words from the `writer` block of a lexicon, with one interpreter and no code for a language. |
@@ -88,7 +88,7 @@ The tagger (`numtag/tagger.py`) walks each run from left to right. At each posit
 | After a range cue, the first number ends at a joiner that splits the words into two numbers. The first is smaller. | "entre cem mil e um milhão" is 100000 and 1000000 |
 | The same words can split into two numbers at more than one joiner. The split with the fewest significant digits wins. A tie goes to the longest first number. | "mil milhões e mil e quinhentos milhões" is 10^9 and 1500000000 |
 
-[rulings.md](rulings.md) gives the sources and more examples.
+[reading-rules.md](reading-rules.md) and the language pages give the sources and more examples.
 
 The tagger then fills the other fields. The kind comes from the parse and the value, and the form from the tokens. The gender comes from the last word that shows one. The confidence comes from the article and ambiguity rules, and the number scale from the scale words.
 

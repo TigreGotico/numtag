@@ -18,7 +18,7 @@ numtag finds every number in a text and returns one mention per number. A mentio
 |---|---|
 | `numtag/tagger.py` | `tag_numbers`, `revision`, the confidence constants and the choice of lexicon (`lexicon_name`) |
 | `numtag/tokenize.py`, `numtag/grammar.py`, `numtag/roman.py` | Tokens, the number grammar and Roman numerals |
-| `numtag/digits.py` | Arithmetic on digit strings. No value passes through `int` or `float` |
+| `numtag/digits.py` | Arithmetic on digit strings. No value passes through `float`; `divide_whole` uses exact `int` arithmetic |
 | `numtag/mention.py` | `NumberMention`, `Kind`, `Form`, `Scale`, `Reason`, `is_canonical_value` |
 | `numtag/vague.py` | `tag_vague_quantities` |
 | `numtag/lexicon/*.json` | One lexicon per language. This is the language data |
