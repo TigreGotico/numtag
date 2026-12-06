@@ -74,6 +74,9 @@ def R(value, text, source=None):
 
 cardinal = [R("-x", "ऋण →→"), *(R(i, w) for i, w in enumerate(WORDS))]
 cardinal += [R(10 ** e, f"←← {w}[ →→]", SCALE if e == 2 else None) for e, w in SCALES]
+CLDR_WORDS = {"चवालीस": "चौवालीस", "तिरपन": "तिरेपन", "सतासी": "सत्तासी"}
+cardinal_cldr = [R(r["value"], CLDR_WORDS.get(r["text"][:-1], r["text"][:-1])) if r["text"][:-1] in CLDR_WORDS else r
+                 for r in cardinal]
 cardinal_hajar = [R("-x", "ऋण →→"), R(0, "=%cardinal="), R(1000, "←%cardinal← हजार[ →%cardinal→]"),
                   *(R(10 ** e, "←← " + w + "[ →→]") for e, w in SCALES[2:])]
 
@@ -85,12 +88,13 @@ def ordinal(gender):
                     R(10, f"=%cardinal={END[gender]}")]
 
 
-sets = [("cardinal", cardinal), ("cardinal-hajar", cardinal_hajar), ("ordinal-m", ordinal("masculine")), ("ordinal-f", ordinal("feminine")),
+sets = [("cardinal", cardinal), ("cardinal-hajar", cardinal_hajar), ("cardinal-cldr", cardinal_cldr), ("ordinal-m", ordinal("masculine")), ("ordinal-f", ordinal("feminine")),
         ("ordinal-m-sanskrit", [R("-x", "ऋण →→"), R(0, "=%ordinal-m="),
                                 *(R(i + 1, w) for i, w in enumerate("प्रथम द्वितीय तृतीय चतुर्थ पंचम षष्ठ".split())),
                                 R(7, "=%ordinal-m="), R(10, "दशम"), R(11, "=%ordinal-m=")]),
         ("over", [R(0, "बटा =%cardinal=")])]
 SOURCES = {"cardinal": CLDR + ", %spellout-cardinal. " + SCALE + ". " + KHN_WORDS + ". " + KHN_SCALE,
+           "cardinal-cldr": KHN_WORDS + ": the cardinal with the CLDR words for 44, 53 and 87",
            "cardinal-hajar": HAJAR + ": the cardinal with हजार for हज़ार",
            "ordinal-m": ORDINAL + ". " + KHN_ORDINAL, "ordinal-f": ORDINAL_F + ". " + SILVER_FEMININE,
            "ordinal-m-sanskrit": SANSKRIT, "over": SILVER_FRACTION}
@@ -101,7 +105,8 @@ block = {
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
-                                  {"ruleset": "cardinal-hajar", "reason": "variant_spelling"}], "maximum": maximum},
+                                  {"ruleset": "cardinal-hajar", "reason": "variant_spelling"},
+                                  {"ruleset": "cardinal-cldr", "reason": "variant_spelling"}], "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
                                  {"ruleset": "ordinal-m-sanskrit", "reason": "variant_spelling"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},

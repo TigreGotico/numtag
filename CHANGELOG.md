@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.1a1](https://github.com/TigreGotico/numtag/tree/4.0.1a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.0a1...4.0.1a1)
+
+**Merged pull requests:**
+
+- fix\(it,hi\): offer the standalone «uno» and the CLDR Hindi words as later spellings [\#694](https://github.com/TigreGotico/numtag/pull/694) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.0a1](https://github.com/TigreGotico/numtag/tree/4.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.1a1...4.0.0a1)
@@ -683,10 +691,6 @@
 ## [0.53.11a1](https://github.com/TigreGotico/numtag/tree/0.53.11a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.10a1...0.53.11a1)
-
-**Merged pull requests:**
-
-- fix\(pt,it\): «segundo»/«secondo» before a personal pronoun is not ordinal 2 [\#512](https://github.com/TigreGotico/numtag/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.10a1](https://github.com/TigreGotico/numtag/tree/0.53.10a1) (2026-11-30)
 
