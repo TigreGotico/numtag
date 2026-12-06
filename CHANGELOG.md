@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.2a1](https://github.com/TigreGotico/numtag/tree/4.0.2a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.1a1...4.0.2a1)
+
+**Merged pull requests:**
+
+- fix\(de,ro,nn\): fraction spellings follow DEX, Duden and Nynorskordboka [\#699](https://github.com/TigreGotico/numtag/pull/699) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.1a1](https://github.com/TigreGotico/numtag/tree/4.0.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.0a1...4.0.1a1)
@@ -678,7 +686,6 @@
 **Merged pull requests:**
 
 - fix\(da, nb, nn, sv\): glue the denominator count and read fractions after a count [\#517](https://github.com/TigreGotico/numtag/pull/517) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: a cs scale ordinal after a larger scale word starts a group of one [\#513](https://github.com/TigreGotico/numtag/pull/513) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.13a1](https://github.com/TigreGotico/numtag/tree/0.53.13a1) (2026-11-30)
 
