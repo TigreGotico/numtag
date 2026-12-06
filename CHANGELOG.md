@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.0a1](https://github.com/TigreGotico/numtag/tree/4.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.1a1...4.0.0a1)
+
+**Breaking changes:**
+
+- fix\(de\)!: read «und» glued between a hundred or a thousand and a one [\#695](https://github.com/TigreGotico/numtag/pull/695) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.1a1](https://github.com/TigreGotico/numtag/tree/3.1.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a2...3.1.1a1)
@@ -679,7 +687,6 @@
 **Merged pull requests:**
 
 - fix\(pt,it\): «segundo»/«secondo» before a personal pronoun is not ordinal 2 [\#512](https://github.com/TigreGotico/numtag/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(bn\): read নটে, ছটা and নটি alone as homographs [\#511](https://github.com/TigreGotico/numtag/pull/511) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.10a1](https://github.com/TigreGotico/numtag/tree/0.53.10a1) (2026-11-30)
 
