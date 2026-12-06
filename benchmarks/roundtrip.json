@@ -1629,7 +1629,7 @@
    ],
    "failures": 38,
    "not_written": 0,
-   "spellings": 82
+   "spellings": 84
   },
   "negative": {
    "examples": [],
@@ -1661,9 +1661,9 @@
      "value": "4"
     }
    ],
-   "failures": 33,
+   "failures": 34,
    "not_written": 0,
-   "spellings": 34
+   "spellings": 35
   }
  },
  "ru": {
@@ -1766,13 +1766,36 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 4
+   "spellings": 6
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
-   "not_written": 82,
-   "spellings": 0
+   "examples": [
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "yüzde bir",
+     "value": "1/100"
+    },
+    {
+     "read": [
+      "cardinal 3",
+      "cardinal 3"
+     ],
+     "text": "üçte üç",
+     "value": "3/3"
+    },
+    {
+     "read": [
+      "cardinal 3"
+     ],
+     "text": "yüzde üç",
+     "value": "3/100"
+    }
+   ],
+   "failures": 3,
+   "not_written": 0,
+   "spellings": 83
   },
   "negative": {
    "examples": [],

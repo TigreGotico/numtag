@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.1.1a1](https://github.com/TigreGotico/numtag/tree/4.1.1a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.0a1...4.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(ro\): «un sfert» first; «al miilea» is a variant of «al mielea» [\#714](https://github.com/TigreGotico/numtag/pull/714) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.1.0a1](https://github.com/TigreGotico/numtag/tree/4.1.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.3a1...4.1.0a1)
+
+**Merged pull requests:**
+
+- feat\(tr\): fractions \(«üçte bir», «yarım»\) [\#710](https://github.com/TigreGotico/numtag/pull/710) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.3a1](https://github.com/TigreGotico/numtag/tree/4.0.3a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.2a1...4.0.3a1)
@@ -671,10 +687,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a1...0.53.16a2)
 
-**Merged pull requests:**
-
-- test: pin numtag-benchmark 6bfc658 \(cited variant rows\) [\#521](https://github.com/TigreGotico/numtag/pull/521) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.15a1...0.53.16a1)
@@ -686,10 +698,6 @@
 ## [0.53.14a1](https://github.com/TigreGotico/numtag/tree/0.53.14a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.13a1...0.53.14a1)
-
-**Merged pull requests:**
-
-- fix\(da, nb, nn, sv\): glue the denominator count and read fractions after a count [\#517](https://github.com/TigreGotico/numtag/pull/517) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.13a1](https://github.com/TigreGotico/numtag/tree/0.53.13a1) (2026-11-30)
 

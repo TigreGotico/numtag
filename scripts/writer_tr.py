@@ -88,17 +88,51 @@ def ordinal():
     return rules
 
 
+LOC_WORDS = UNIT_WORDS + list(TENS.values()) + ["yüz", "bin"] + [w for _, w, _ in SCALE_WORDS]
+BACK, VOICELESS = set("aıou"), set("çfhkpsşt")
+
+
+def locative(word):
+    """-de/-da/-te/-ta: the vowel of the last syllable picks e or a, a voiceless last consonant picks t."""
+    vowel = next(c for c in reversed(word) if c in "aeıioöuü")
+    return ("t" if word[-1] in VOICELESS else "d") + ("a" if vowel in BACK else "e")
+
+
+LOCATIVE = (TDK + ", rule 9 gives the suffix of a numeral after an apostrophe, and " + GTS + ", kesir sense 1, example: "
+            "\"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and "
+            "consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer "
+            "applies the rule to each numeral word")
+
+
+def locatives():
+    rules = [R("-x", "eksi →→")] + [R(i, w + locative(w)) for i, w in enumerate(UNIT_WORDS)]
+    rules += [R(v, f"{w}→%locative-{locative(w)}→") for v, w in TENS.items()]
+    rules += [R(100, "yüz→%locative-de→"), R(200, "←%cardinal← yüz→%locative-de→"),
+              R(1000, "bin→%locative-de→"), R(2000, "←%cardinal← bin→%locative-de→")]
+    for exponent, word, _ in SCALE_WORDS:
+        rules.append(R(10 ** exponent, f"←%cardinal← {word}→%locative-{locative(word)}→"))
+    return rules
+
+
 rulesets = {"cardinal": {"source": CARDINAL, "rules": cardinal()},
             "ordinal": {"source": ORDINAL, "rules": ordinal()}}
+rulesets["locative"] = {"source": LOCATIVE, "rules": locatives()}
+for name in ("de", "da", "te", "ta"):
+    rulesets[f"locative-{name}"] = {"source": LOCATIVE, "rules": [R(0, name), R(1, " =%locative=")]}
 for name in SUFFIXES:
     rulesets[f"ordinal-{name}"] = {"source": SUFFIX, "rules": [R(0, SUFFIXES[name]), R(1, " =%ordinal=")]}
+FRACTION = (GTS + ", kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\". Yarım (tdk_yarım.json, sense 3): "
+            "\"Bir bütünün yarısı olan miktar\". Çeyrek (tdk_çeyrek.json, sense 1): \"Dörtte bir\". Buçuk (tdk_buçuk.json): "
+            "\"... ve yarım\", example \"Üç buçuk senedir ben bu sallantıya şahit oldum.\". " + LOCATIVE)
 maximum = "9" * 18
 block = {
-    "source": RULE2 + ". " + CLDR + ". The block counts in the short scale of the lexicon, up to katrilyon. It has no fraction words: Turkish names a part with the locative of the denominator (\"üçte bir\"), which needs the case forms.",
+    "source": RULE2 + ". " + CLDR + ". The block counts in the short scale of the lexicon, up to katrilyon. A fraction names the denominator in the locative and then the count.",
     "rulesets": rulesets,
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
               "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum}},
-    "fraction": None,
+    "fraction": {"mixed": False, "limit": 2, "ordinal": False, "named": {}, "ruleset": "locative",
+                 "denominator": "{denominator} {numerator}", "single": "{denominator} bir", "words": {"1/2": "yarım"},
+                 "mixed_words": {"1/2": "{whole} buçuk"}, "variant_words": {"1/4": ["çeyrek"]}, "source": FRACTION},
     "decimal": {"word": "virgül", "places": 3, "source": CLDR + ", %spellout-cardinal: \"x.x: ←← virgül →→;\", \"-x: eksi →→;\""},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

@@ -2,9 +2,9 @@
  "rows": [
   {
    "lang": "ro",
-   "spellings": 332,
-   "failures": 71,
-   "share": 78.6
+   "spellings": 335,
+   "failures": 72,
+   "share": 78.5
   },
   {
    "lang": "kab",
@@ -83,6 +83,12 @@
    "spellings": 326,
    "failures": 4,
    "share": 98.8
+  },
+  {
+   "lang": "tr",
+   "spellings": 335,
+   "failures": 3,
+   "share": 99.1
   },
   {
    "lang": "da",
@@ -225,12 +231,6 @@
   {
    "lang": "sv",
    "spellings": 332,
-   "failures": 0,
-   "share": 100.0
-  },
-  {
-   "lang": "tr",
-   "spellings": 250,
    "failures": 0,
    "share": 100.0
   },

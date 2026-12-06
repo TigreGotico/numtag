@@ -805,6 +805,8 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
         return f"{count} {_capital(spec, writer.render(name, bottom))}"
     if bottom not in spec["named"] and "ruleset" in spec:
         word = writer.render(spec["ruleset"], bottom)
+        if "{denominator}" in spec.get("denominator", ""):  # tr "üçte iki": the part in the locative, then the count
+            return spec["denominator"].replace("{denominator}", word).replace("{numerator}", count)
         if top == "1" and single.startswith("{denominator} "):  # the count after the part: eu "heren bat"
             return single.replace("{denominator}", word)
         if top != "1" and " " in word and "{numerator}" in spec.get("denominator", ""):  # eu "hamahiru zati berrogeita zazpi"

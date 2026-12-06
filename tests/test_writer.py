@@ -2149,9 +2149,9 @@ class TestTurkish(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in ("2.5", "-5", "1.05")],
                          ["iki virgül beş", "eksi beş", "bir virgül sıfır beş"])
 
-    def test_a_fraction_has_no_reading(self):
+    def test_a_zero_denominator_has_no_reading(self):
         with self.assertRaises(ValueError):
-            spell("1/3", "tr")
+            spell("1/0", "tr")
 
     def test_every_spelling_to_a_thousand_reads_back(self):
         for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
@@ -2385,8 +2385,25 @@ class TestRomanian(unittest.TestCase):
 
     def test_fractions(self):
         self.assertEqual([self.say(f) for f in ("1/2", "3/2", "2/3", "3/4", "7/100", "20/3", "3/25")],
-                         ["o jumătate", "trei jumătăți", "două treimi", "trei pătrimi", "șapte sutimi",
+                         ["o jumătate", "trei jumătăți", "două treimi", "trei sferturi", "șapte sutimi",
                           "douăzeci de treimi", "trei pe douăzeci și cinci"])
+
+    def test_a_quarter_is_the_neuter_sfert_first(self):
+        # dexonline "sfert": «a patra parte dintr-un întreg», «Si: pătrime»; "sfert" is neuter, plural "sferturi"
+        for value, texts, read in (("1/4", ["un sfert", "o pătrime"], "0.25"),
+                                   ("2/4", ["două sferturi", "două pătrimi"], "0.5"),
+                                   ("3/4", ["trei sferturi", "trei pătrimi"], "0.75")):
+            self.assertEqual([s.text for s in spell(value, "ro")], texts)
+            for text in texts:
+                self.assertEqual([m.value for m in tag_numbers(text, "ro")], [read])
+
+    def test_the_ordinal_of_a_thousand_is_mielea_first(self):
+        # DOOM 3: «mielea (al ~/al o ~) (referitor la o mie) num. m., f. a mia»; DEX '09: «MIILEA [Var.: mielea]»
+        for gender, texts in {"masculine": ["al mielea", "al miilea"], "neuter": ["al mielea", "al miilea"],
+                              "feminine": ["a mia"]}.items():
+            self.assertEqual([s.text for s in spell("1000", "ro", form=SpokenForm.ORDINAL, gender=gender)], texts)
+        for text in ("al miilea", "al mielea", "a mia"):
+            self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "ro")], [("1000", Kind.ORDINAL)])
 
 
 class TestArabic(unittest.TestCase):
