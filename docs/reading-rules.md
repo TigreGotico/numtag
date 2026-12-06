@@ -195,6 +195,17 @@ A mark of the lexicon setting `lone_decimal_mark` right before the first digit i
 ([('5', '5')], [('5', '5')])
 ```
 
+## Plural ordinals after a count
+
+The plural-ordinal rule holds in every language whose lexicon has `fraction_agreement`. A count above one and a plural ordinal of several words above ten name the parts of that ordinal. A count of a thousand or more counts the parts too, but the words also read as one plural ordinal ("les mille vingt-cinquièmes" are the 1025th ones), so that reading has the confidence 0.4. A count that ends in a round group also has the confidence 0.4: "trois cents vingt-cinquièmes" is 300/25 or 3/125. A count never ends inside a word, so "tremilacento ventunesimi" is 3100/21.
+
+```python
+>>> read("mille vingt-cinquièmes", "fr-FR")
+[('mille vingt-cinquièmes', '40')]
+>>> read("tremilacento ventunesimi", "it")
+[('tremilacento ventunesimi', '3100/21')]
+```
+
 ## Ordinal scale words
 
 An ordinal scale word multiplies only the last group of the number before it. The larger groups before that add. Where the product does not fit after the groups before it, the ordinal starts another number.
