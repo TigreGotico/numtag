@@ -10,7 +10,7 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#548: ro fractions: writer -eceime for 13-19, «de» before a part noun, jumătate, six-digit numerators, Cincizecime")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#548: ro fractions: «de» before a part noun, jumătate, six-digit numerators, Cincizecime")
 @pytest.mark.parametrize("text, expected", [
     ("nouăzeci și nouă de sutimi", ["0.99"]),
     ("o jumătate", ["0.5"]),
