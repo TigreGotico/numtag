@@ -8,17 +8,17 @@
   "numtag": {
    "pt-PT": {
     "rows": 479,
-    "rows_right": 473,
+    "rows_right": 474,
     "gold_mentions": 530,
     "mentions_found": 528,
-    "predicted_mentions": 534
+    "predicted_mentions": 533
    },
    "pt-BR": {
     "rows": 470,
-    "rows_right": 464,
+    "rows_right": 465,
     "gold_mentions": 513,
     "mentions_found": 511,
-    "predicted_mentions": 517
+    "predicted_mentions": 516
    },
    "en": {
     "rows": 444,
@@ -54,8 +54,8 @@
  },
  "share": {
   "numtag": {
-   "pt-PT": 98.7,
-   "pt-BR": 98.7,
+   "pt-PT": 99.0,
+   "pt-BR": 98.9,
    "en": 99.5
   },
   "parser": {

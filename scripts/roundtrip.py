@@ -92,7 +92,7 @@ def cells(lang: str, lang_cells: dict) -> str:
     parts = []
     for category in CATEGORIES:
         cell = lang_cells[category]
-        text = f"{cell['spellings'] - cell['failures']}/{cell['spellings']}" if cell["spellings"] else "–"
+        text = f"{cell['spellings'] - cell['failures']}/{cell['spellings']}" if cell["spellings"] else "none"
         parts.append(text + (f" ({cell['not_written']} not written)" if cell["not_written"] else ""))
     return f"| {lang} | " + " | ".join(parts) + " |"
 

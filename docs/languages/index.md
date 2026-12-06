@@ -31,8 +31,8 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `pt-PT` | yes | yes | yes | yes | 479 | 474 | 99.0% | [pt.md](pt.md) |
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
 | `es-CO` (resolves to `es`) | yes | yes | yes | yes | 237 | 235 | 99.2% | [ibero.md](ibero.md) |
-| `fr-FR` | yes | yes | yes | yes | 205 | 203 | 99.0% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
-| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `fr-FR` | yes | yes | yes | yes | 205 | 203 | 99.0% | [fr.md](fr.md) |
+| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `de-DE` (resolves to `de`) | yes | yes | yes | yes | 200 | 200 | 100.0% | [germanic.md](germanic.md) |
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |
 | `da-DK` (resolves to `da`) | yes | yes | yes | yes | 181 | 181 | 100.0% | [germanic.md](germanic.md) |
@@ -55,20 +55,20 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `en-US` | yes | yes | yes | yes | - | - | - | [en.md](en.md) |
 | `eo` | yes | yes | yes | no | 213 | 213 | 100.0% |  |
 | `et` | yes | yes | yes | no | 170 | 170 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
-| `eu` | yes | yes | yes | yes | 168 | 168 | 100.0% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `eu` | yes | yes | yes | yes | 168 | 168 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `fa` | yes | yes | yes | no | 153 | 153 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `fi` | yes | yes | yes | no | 181 | 181 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
-| `fr-BE` | yes | yes | yes | yes | 22 | 22 | 100.0%[^fr-BE] | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
-| `fr-CH` | yes | yes | yes | yes | 20 | 20 | 100.0%[^fr-CH] | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `fr-BE` | yes | yes | yes | yes | 22 | 22 | 100.0%[^fr-BE] | [fr.md](fr.md) |
+| `fr-CH` | yes | yes | yes | yes | 20 | 20 | 100.0%[^fr-CH] | [fr.md](fr.md) |
 | `fy` | yes | yes | yes | no | 156 | 156 | 100.0% | [germanic.md](germanic.md) |
 | `gl` | yes | yes | yes | yes | 186 | 186 | 100.0% | [ibero.md](ibero.md) |
 | `he` | yes | yes | yes | no | 160 | 157 | 98.1% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `hr` | yes | yes | yes | no | 183 | 182 | 99.5% | [slavic.md](slavic.md) |
 | `hu` | yes | yes | yes | no | 197 | 195 | 99.0% | [uralic-turkic.md](uralic-turkic.md) |
-| `id` | yes | yes | yes | yes | 175 | 174 | 99.4% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `id` | yes | yes | yes | yes | 175 | 174 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `ja` | yes | yes | no | yes | 152 | 152 | 100.0% | [ja.md](ja.md) |
 | `lt` | yes | yes | yes | no | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
-| `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `mt` | yes | yes | yes | no | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `mwl` | yes | yes | yes | yes | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
 | `nb` | yes | yes | yes | yes | 178 | 178 | 100.0% | [germanic.md](germanic.md) |
@@ -76,7 +76,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `nn` | yes | yes | yes | yes | 157 | 157 | 100.0% | [germanic.md](germanic.md) |
 | `oc` | yes | yes | yes | yes | 174 | 174 | 100.0% | [ibero.md](ibero.md) |
 | `pl` | yes | yes | yes | yes | 167 | 167 | 100.0% | [slavic.md](slavic.md) |
-| `ro` | yes | yes | yes | yes | 164 | 164 | 100.0% | [fr-it-ro-eu-id.md](fr-it-ro-eu-id.md) |
+| `ro` | yes | yes | yes | yes | 164 | 164 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `ru` | yes | yes | yes | yes | 227 | 226 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | no | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | no | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
@@ -96,4 +96,4 @@ The leader languages come first, each named by its full tag and the lexicon that
 [^fr-CH]: The score of `fr-CH` rests on 20 rows.
 
 ---
-[← Home](../index.md)
+[← Rulings](../rulings.md) · [Home](../index.md) · [Portuguese →](pt.md)

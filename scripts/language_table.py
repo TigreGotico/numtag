@@ -119,7 +119,8 @@ def render(results: dict) -> str:
     import plot_coverage
     import plot_share
     header = HEADER.replace("{coverage_alt}", plot_coverage.alt(plot_coverage.data())).replace("{share_alt}", plot_share.alt(plot_share.data()))
-    return header + "\n".join(lines) + footer + "\n\n---\n[← Home](../index.md)\n"
+    return (header + "\n".join(lines) + footer + "\n\n---\n"
+            "[← Rulings](../rulings.md) · [Home](../index.md) · [Portuguese →](pt.md)\n")
 
 
 def main() -> int:
