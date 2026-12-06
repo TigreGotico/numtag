@@ -1,5 +1,5 @@
 {
- "format_version": 23,
+ "format_version": 24,
  "settings": {
   "cardinal_count_top": {"value": 5, "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml; Papers/Languages/Indo-Aryan/Hindi/cldr49_rbnf_hi.xml), %spellout-cardinal: \"100000000000: << खरब[ >>];\" up to \"1000000000000000000: =#,##,##0=;\": the count of खरब goes up to 9999999, so a cardinal up to the लाख (10^5) counts a larger scale word"},
   "digit_grouping": {"value": "indian", "source": "CLDR common/main/hi.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Hindi/cldr_main_hi_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\": one group of three digits, then groups of two; hi.wikipedia, «अंक», oldid 6632741 (Papers/Languages/Indo-Aryan/Hindi/hiwiki_ank_6632741.wikitext), line 112: \"(एक) लाख  १,००,०००\""},

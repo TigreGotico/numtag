@@ -738,3 +738,36 @@ class TestNordicFractions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestGermanGluedUndBeforeOne(unittest.TestCase):
+    """Duden "hundertundein": "verstärkend für hundertein", "Schreibung in
+    Ziffern 101", "hundertundeinen Krimi lesen"."""
+
+    def test_und_glued_between_a_hundred_and_a_one_is_one_number(self):
+        # 100 + 1 = 101, in every case form of the one
+        self.assertEqual(read("hundertundeinen Krimi", "de"), [("hundertundeinen", "101", C)])
+        self.assertEqual(read("hundertundein Krimi", "de"), [("hundertundein", "101", C)])
+        self.assertEqual(read("hundertundeins", "de"), [("hundertundeins", "101", C)])
+        # 1 x 100 + 1 = 101
+        self.assertEqual(read("einhundertundeins", "de"), [("einhundertundeins", "101", C)])
+
+    def test_und_glued_between_a_thousand_and_a_one_is_one_number(self):
+        # 1000 + 1 = 1001; 2 x 1000 + 1 = 2001
+        self.assertEqual(read("tausendundeine", "de"), [("tausendundeine", "1001", C)])
+        self.assertEqual(read("tausendundein", "de"), [("tausendundein", "1001", C)])
+        self.assertEqual(read("Tausendundeiner", "de"), [("Tausendundeiner", "1001", C)])
+        self.assertEqual(read("zweitausendundeine", "de"), [("zweitausendundeine", "2001", C)])
+        self.assertEqual(read("Er las tausendundeine Nacht.", "de"), [("tausendundeine", "1001", C)])
+
+    def test_und_between_separate_words_is_unchanged(self):
+        self.assertEqual(read("hundert und eins", "de"), [("hundert", "100", C), ("eins", "1", C)])
+        self.assertEqual(read("tausend und eine Nacht", "de"), [("tausend", "1000", C), ("eine", "1", C)])
+        self.assertEqual(read("drei und vier", "de"), [("drei", "3", C), ("vier", "4", C)])
+        self.assertEqual(read("einundzwanzig", "de"), [("einundzwanzig", "21", C)])
+        self.assertEqual(read("hunderteinem", "de"), [("hunderteinem", "101", C)])
+
+    def test_glued_und_before_another_number_is_no_number(self):
+        # Duden gives "hundertundein" only: "und" before a two is no part of the number
+        self.assertEqual(read("hundertundzwei", "de"), [])
+        self.assertEqual(read("tausendundzwei", "de"), [])

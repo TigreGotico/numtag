@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `23`. Required. |
+| `format_version` | The integer `24`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 23. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 24. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -87,6 +87,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `joiner_before_last_group` | `"required"` or `"optional"` or `"never"` | required | The same, before a last group below a hundred or a round hundred. Where it is `required`, "mil duzentos" is two numbers. | pt-PT: `"required"` |
 | `joiner_before_round_hundred` | boolean | required | A round hundred may follow the joiner after a thousand, so "mil e quinhentos" counts a larger scale noun. | pt-PT: `true` |
 | `joiner_between_groups` | `"required"` or `"optional"` or `"never"` | required | The same, between two classes of one number ("mil e duzentos"). | pt-PT: `"optional"` |
+| `joiner_glued_one` | boolean | `false` | The joiner and a one, glued to a hundred word or a thousand word and closing the word, are part of the number whatever the `joiner_*` settings say: "hundertundeinen" is 101 and "tausendundeine" is 1001. A joiner with a space beside it follows the `joiner_*` settings, and "hundertundeinundzwanzig" or "hundertundzwei" read no such number. | de: `true` |
 | `joiner_marks_gap` | boolean | `false` | The joiner stands where a place is empty, and only there: zh "一百零五" is 105, and "一百五" is no 105. Two terms in a row (a digit with its place word) whose places differ by more than one need a joiner between them. A place word above every place before it multiplies those terms ("十二万" is 12 × 10^4). | zh: `true` |
 | `last_place_abbreviated` | boolean | `false` | A lone digit right after a place word of 100 or more, with no joiner, takes the next lower place: zh "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. "一百零五" stays 105. | zh: `true` |
 | `joiner_tens_units` | `"required"` or `"optional"` or `"never"` | required | Where the joiner word stands between a ten and a unit ("vinte e um", "twenty-one"). `required`, `optional` or `never`. | pt-PT: `"required"` |

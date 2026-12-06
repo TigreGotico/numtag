@@ -74,7 +74,7 @@ def test_a_restrictive_adverb_before_the_article_counts(text, lang, expected):
 
 
 def _file(**entry) -> dict:
-    return {"format_version": 23, "extends": "pt-PT",
+    return {"format_version": 24, "extends": "pt-PT",
             "entries": [{"word": "x", "role": "unit", "value": "1", "source": "s", **entry}]}
 
 
