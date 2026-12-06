@@ -21,9 +21,9 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 ```python
 >>> from numtag import spell, tag_numbers
->>> [s.text for s in spell("1/11", "fr-FR")]
-['un onzième']
->>> [(m.kind.value, m.value) for m in tag_numbers("un onzième", "fr-FR")]
+>>> [s.text for s in spell("1/11", "ca")]
+['un onzè']
+>>> [(m.kind.value, m.value) for m in tag_numbers("un onzè", "ca")]
 [('cardinal', '1'), ('ordinal', '11')]
 ```
 
@@ -53,7 +53,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | pt-PT | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
 | pt-BR | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
 | es | 207/207 | 41/42 | 83/84 | 4/4 | 5/5 |
-| fr-FR | 207/207 | 35/35 | 52/82 | 6/6 | 5/5 |
+| fr-FR | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | it | 220/220 | 36/37 | 51/82 | 6/6 | 5/5 |
 | de | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
 | nl | 212/212 | 34/34 | 41/84 | 6/6 | 6/6 |
@@ -73,8 +73,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | en | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
-| fr-BE | 207/207 | 35/35 | 52/82 | 6/6 | 5/5 |
-| fr-CH | 227/227 | 35/35 | 52/82 | 6/6 | 5/5 |
+| fr-BE | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
+| fr-CH | 227/227 | 35/35 | 81/82 | 6/6 | 5/5 |
 | gl | 207/207 | 34/34 | 81/82 | 8/8 | 6/6 |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
 | ja | 206/206 (1 not written) | 34/34 | 82/82 | – (4 not written) | 0/4 (1 not written) |

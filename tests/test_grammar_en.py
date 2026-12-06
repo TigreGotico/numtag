@@ -576,6 +576,7 @@ class TestOrdinals(unittest.TestCase):
     def test_the_makes_one_hundredth_an_ordinal(self):
         # after "the": 100th and 1000th; with no article: 1/100
         self.assertEqual(en("the one hundredth anniversary"), [("one hundredth", "100", O)])
+        self.assertEqual(en("the one hundredth"), [("one hundredth", "100", O)])
         self.assertEqual(en("the one thousandth visitor"), [("one thousandth", "1000", O)])
         self.assertEqual(en("one hundredth of a dollar"), [("one hundredth", "0.01", F)])
 
