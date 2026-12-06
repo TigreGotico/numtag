@@ -91,7 +91,6 @@ def test_a_cardinal_that_a_part_noun_starts_with_stays_a_cardinal():
 
 
 HALF = "the reader keeps \"o\" and \"jumătate\" apart and has no plural \"jumătăți\""
-TEEN = "the writer spells the part noun of 13 to 19 with \"-eceime\"; DOOM 3 has \"cincisprezecime\", \"șaisprezecime\""
 DE = "the reader does not take \"de\" between a count of 20 or more and a part noun"
 
 
@@ -103,8 +102,6 @@ def writer_rows():
             reason = None
             if denominator == 2:
                 reason = HALF
-            elif 13 <= denominator <= 19:
-                reason = TEEN
             elif numerator % 100 == 0 or numerator % 100 >= 20:
                 reason = DE
             marks = [pytest.mark.xfail(strict=True, raises=AssertionError, reason=reason)] if reason else []
@@ -115,3 +112,15 @@ def writer_rows():
 def test_the_reader_reads_the_fraction_that_the_writer_writes(numerator, denominator):
     words = spell(f"{numerator}/{denominator}", "ro")[0].text
     assert fractions(words) == [((0, len(words)), Fraction(numerator, denominator), Kind.FRACTION)], words
+
+
+@pytest.mark.parametrize("numerator,denominator,words", [
+    (11, 16, "unsprezece șaisprezecimi"),   # DEX: "ȘAISPREZECIME, șaisprezecimi, s. f."
+    (1, 16, "o șaisprezecime"),
+    (3, 15, "trei cincisprezecimi"),        # DEX: "CINCISPREZECIME, cincisprezecimi"
+    (1, 13, "o treisprezecime"),
+    (1, 19, "o nouăsprezecime"),
+])
+def test_the_writer_spells_the_part_noun_of_a_teen_without_a_doubled_e(numerator, denominator, words):
+    assert spell(f"{numerator}/{denominator}", "ro")[0].text == words
+    assert fractions(words) == [((0, len(words)), Fraction(numerator, denominator), Kind.FRACTION)]

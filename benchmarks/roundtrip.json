@@ -368,7 +368,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 4
+   "spellings": 5
   },
   "fraction": {
    "examples": [
@@ -409,7 +409,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 4
+   "spellings": 5
   },
   "fraction": {
    "examples": [
@@ -450,7 +450,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 4
+   "spellings": 5
   },
   "fraction": {
    "examples": [
@@ -1612,20 +1612,22 @@
     },
     {
      "read": [
-      "cardinal 1"
+      "cardinal 1",
+      "cardinal 21"
      ],
-     "text": "o treisprezeceime",
-     "value": "1/13"
+     "text": "unu pe douăzeci și unu",
+     "value": "1/21"
     },
     {
      "read": [
-      "cardinal 1"
+      "cardinal 1",
+      "cardinal 22"
      ],
-     "text": "o paisprezeceime",
-     "value": "1/14"
+     "text": "unu pe douăzeci și doi",
+     "value": "1/22"
     }
    ],
-   "failures": 52,
+   "failures": 38,
    "not_written": 0,
    "spellings": 82
   },

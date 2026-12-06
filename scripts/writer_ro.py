@@ -55,7 +55,7 @@ ORD_F = {"una": "una", "două": "doua", "trei": "treia", "patru": "patra", "cinc
 # The denominator nouns: "o cincime", "trei sutimi"; the stem of 6, 7 and 9 changes ("șesime", "șeptime", "noime").
 FRACTIONS = {"2": "jumătate", "3": "treime", "4": "pătrime", "5": "cincime", "6": "șesime", "7": "șeptime",
              "8": "optime", "9": "noime", "10": "zecime", "11": "unsprezecime", "12": "douăsprezecime",
-             **{str(n): w + "ime" for n, w in TEENS.items() if n > 12},
+             **{str(n): w[:-1] + "ime" for n, w in TEENS.items() if n > 12},
              **{str(t): w[:-1] + "ime" for t, w in TENS.items()},
              "100": "sutime", "1000": "miime", "1000000": "milionime", "1000000000": "miliardime"}
 

@@ -553,17 +553,17 @@
    "source": "plural \"-delar\" (not checked against the page)"
   },
   {
-   "word": "tiendedel",
+   "word": "tiandedel",
    "role": "denominator",
    "value": "10",
-   "source": "A fraction is the ordinal and \"-del\": Nynorskordboka, \"tredel, tredjedel\" (article 80670); the others by the same pattern"
+   "source": "Nynorskordboka, «tidel» (Papers/Languages/Germanic/Norwegian Nynorsk/ordbokene_nn_tidel_article78685.json, article 78685): suggest [\"tidel\", \"tiandedel\"], lemma \"tiandedel\""
   },
   {
-   "word": "tiendedelar",
+   "word": "tiandedelar",
    "role": "denominator",
    "value": "10",
    "plural": true,
-   "source": "plural \"-delar\" (not checked against the page)"
+   "source": "Nynorskordboka, «tidel» (Papers/Languages/Germanic/Norwegian Nynorsk/ordbokene_nn_tidel_article78685.json, article 78685): plural \"tiandedelar\" of \"tiandedel\""
   },
   {
    "word": "hundredel",
