@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.3a1](https://github.com/TigreGotico/numtag/tree/4.0.3a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.2a1...4.0.3a1)
+
+**Merged pull requests:**
+
+- fix\(nl,pt-BR,it\): offer the spellings of four tied benchmark cells [\#700](https://github.com/TigreGotico/numtag/pull/700) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.0.2a1](https://github.com/TigreGotico/numtag/tree/4.0.2a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.1a1...4.0.2a1)
@@ -670,10 +678,6 @@
 ## [0.53.16a1](https://github.com/TigreGotico/numtag/tree/0.53.16a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.15a1...0.53.16a1)
-
-**Merged pull requests:**
-
-- fix\(ms\): write the CLDR decimal word perpuluhan [\#515](https://github.com/TigreGotico/numtag/pull/515) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.15a1](https://github.com/TigreGotico/numtag/tree/0.53.15a1) (2026-11-30)
 
