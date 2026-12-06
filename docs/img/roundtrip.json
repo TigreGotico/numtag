@@ -55,18 +55,6 @@
    "share": 89.5
   },
   {
-   "lang": "en",
-   "spellings": 433,
-   "failures": 42,
-   "share": 90.3
-  },
-  {
-   "lang": "en-US",
-   "spellings": 433,
-   "failures": 42,
-   "share": 90.3
-  },
-  {
    "lang": "it",
    "spellings": 350,
    "failures": 32,
@@ -141,6 +129,18 @@
   {
    "lang": "ar",
    "spellings": 377,
+   "failures": 2,
+   "share": 99.5
+  },
+  {
+   "lang": "en",
+   "spellings": 433,
+   "failures": 2,
+   "share": 99.5
+  },
+  {
+   "lang": "en-US",
+   "spellings": 433,
    "failures": 2,
    "share": 99.5
   },

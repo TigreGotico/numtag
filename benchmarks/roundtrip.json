@@ -494,33 +494,8 @@
    "spellings": 4
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 21"
-     ],
-     "text": "one twenty-first",
-     "value": "1/21"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 22"
-     ],
-     "text": "one twenty-second",
-     "value": "1/22"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 23"
-     ],
-     "text": "one twenty-third",
-     "value": "1/23"
-    }
-   ],
-   "failures": 40,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 82
   },
@@ -566,33 +541,8 @@
    "spellings": 4
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 21"
-     ],
-     "text": "one twenty-first",
-     "value": "1/21"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 22"
-     ],
-     "text": "one twenty-second",
-     "value": "1/22"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 23"
-     ],
-     "text": "one twenty-third",
-     "value": "1/23"
-    }
-   ],
-   "failures": 40,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 82
   },

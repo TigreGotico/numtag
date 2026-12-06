@@ -746,3 +746,16 @@ def test_the_particle_follows_a_denominator_of_a_thousand_or_more(text, lang, ex
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mil centésimos", "es", "10"),  # 1000/100
+    ("mil centésimos", "gl", "10"),  # 1000/100
+    ("mil vint-i-cinquens", "ca", "40"),  # 1000/25
+    ("mila vint-e-cinquens", "oc", "40"),  # 1000/25
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]
