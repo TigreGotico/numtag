@@ -2608,7 +2608,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 23, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 24, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2622,13 +2622,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 23, "extends": "id"})
+        variants.write("variant", {"format_version": 24, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 23, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 24, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 

@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 23
+FORMAT_VERSION = 24
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -401,6 +401,10 @@ class Lexicon:
     # et un" is 101, "deux cent et un" is two numbers, and "cent et un
     # million" is 100 and a million.
     joiner_after_hundred_one: bool = False
+    # The joiner and a one, glued to a hundred word or to a thousand word and
+    # closing the word, are part of the number whatever the joiner_* settings
+    # say: de "hundertundeinen" is 101. With spaces they follow those settings.
+    joiner_glued_one: bool = False
     half_unit_hyphen: bool = False
     # A percent phrase names the percent sign with no number before it too:
     # "tanto por ciento" holds no 100.
@@ -649,6 +653,7 @@ DEFAULT_SETTINGS = {
     "joiner_thousand_one_only": False,
     "joiner_thousand_hundreds": False,
     "joiner_after_hundred_one": False,
+    "joiner_glued_one": False,
     "half_unit_hyphen": False,
     "percent_phrase_is_no_number": False,
     "article_after_noun": False,
@@ -1174,6 +1179,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiner_thousand_one_only=settings["joiner_thousand_one_only"],
         joiner_thousand_hundreds=settings["joiner_thousand_hundreds"],
         joiner_after_hundred_one=settings["joiner_after_hundred_one"],
+        joiner_glued_one=settings["joiner_glued_one"],
         half_unit_hyphen=settings["half_unit_hyphen"],
         percent_phrase_is_no_number=settings["percent_phrase_is_no_number"],
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),

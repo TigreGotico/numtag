@@ -1,5 +1,5 @@
 {
-  "format_version": 23,
+  "format_version": 24,
   "settings": {
     "half_unit_hyphen": {"value": true, "source": "Académie française, Dictionnaire, 9e édition, DEMI (Papers/Languages/Romance/French/spoken-date-time/academie9_cnrtl_demi.txt): \"Une demi-heure. Une demi-douzaine d'œufs. Un demi-million de francs. Une demi-livre de cerises\""},
     "scale": {"value": "long", "source": "CLDR 48 RBNF (ICU 78) fr %spellout-cardinal-masculine: \"1000000000: un milliard;\", \"1000000000000: un billion;\": French counts in the long scale, so \"billion\" is 10^12.; TLFi, BILLION: \"B. — Un million de millions (10^12).\"; Académie 9e éd., BILLION: \"Rare. Mille millions. Synonyme vieilli de Milliard. Selon un décret de 1961, le mot Billion a reçu une nouvelle valeur, à savoir un million de millions (10^12), qui n'est pas entrée dans l'usage.\" The two dictionaries disagree on the use of \"billion\", so a number with \"billion\" carries its scale, and the short scale reads it as \"mille millions\"."},
@@ -33,6 +33,7 @@
     "article_one": {"value": ["un", "une"], "source": "\"un\" and \"une\" are also the indefinite article; alone before a noun they are a weak number (\"j'ai acheté une maison\")."},
     "of": {"value": ["de", "d", "du", "des"], "source": "\"un million de personnes\", \"deux milliards d'euros\": \"de\" after a scale noun; a plural collective after it multiplies the count (\"deux millions de douzaines\"). fr.wiktionary \"du\": \"Article contracté, formé de la préposition de et de l'article le.\"; \"des\": \"Contraction de l'article défini du pluriel les avec la préposition de.\""},
     "fraction_of": {"value": ["de", "d"], "source": "\"un tiers de douzaine\": a fraction of a collective noun multiplies it, as in pt-PT \"um terço de dúzia\"."},
+    "ordinal_article": {"value": ["le", "la", "l"], "source": "OQLF, Banque de dépannage linguistique 25138, «Écriture des fractions» (Papers/Languages/Romance/French/oqlf_bdl_25138_ecriture_fractions.html): \"Il ne faut pas non plus confondre les adjectifs numéraux ordinaux, qui peuvent aussi être substantivés (deuxième, troisième, quatrième, cinquième, centième, deux centième, trois centième…), avec les noms de dénominateurs de fraction.\"; \"un trois-centième (1/300)\"; \"le trois centième candidat (300e)\". The article \"le\" or \"la\" marks the ordinal, and \"un\" before the same word names one part."},
     "denominator_particle": {"value": [], "source": "French has no particle like pt \"avos\"."},
     "class_noun": {"value": [], "source": "No French class noun is read."},
     "half_unit": {"value": ["heure", "minute", "seconde", "journée", "siècle", "livre", "kilo", "kilogramme", "gramme", "tonne", "litre", "mètre", "kilomètre", "centimètre"], "source": "Académie française, Dictionnaire, 9e édition, DEMI (Papers/Languages/Romance/French/spoken-date-time/academie9_cnrtl_demi.txt): \"Une demi-heure. Une demi-douzaine d'œufs. Un demi-million de francs. Une demi-livre de cerises\": the half stands before the unit with a hyphen. SILVER: the list of units of measure and of time is by analogy with \"heure\" and \"livre\"."},
@@ -102,7 +103,7 @@
     {"word": "centaines", "role": "collective", "value": "100", "plural": true, "source": "Académie 9e éd., CENTAINE: \"ARITHMÉTIQUE Groupe de cent unités.\""},
     {"word": "demi", "role": "half", "gender": "masculine", "ambiguous": true, "source": "TLFi, DEMI: \"Moitié d'une unité.\"; \"deux et demi\" is 2.5, \"un million et demi\" 1500000, \"une demi-douzaine\" 6."},
     {"word": "demie", "role": "half", "gender": "feminine", "ambiguous": true, "source": "TLFi, DEMI: \"Moitié d'une unité.\"; \"deux et demi\" is 2.5, \"un million et demi\" 1500000, \"une demi-douzaine\" 6."},
-    {"word": "demi", "role": "denominator", "value": "2", "source": "TLFi, DEMI: \"Moitié d'une unité.\": as a noun after a count of one, \"un demi\" is 1/2. A count above one takes the plural noun, which the list leaves out."},
+    {"word": "demi", "role": "denominator", "value": "2", "source": "TLFi, DEMI: \"Moitié d'une unité.\": as a noun after a count of one, \"un demi\" is 1/2. A count above one takes the plural noun \"demis\", which the list leaves out: numtag#679."},
     {"word": "tiers", "role": "denominator", "value": "3", "invariant": true, "source": "TLFi, TIERS: \"Une des trois parties égales d'un tout. Il y a sur le globe deux tiers de mers, un tiers de terres\"; the plural has the same form."},
     {"word": "quart", "role": "denominator", "value": "4", "source": "TLFi, QUART: \"Une des quatre parties égales d'un tout.\""},
     {"word": "quarts", "role": "denominator", "value": "4", "plural": true, "source": "TLFi, QUART: \"Une des quatre parties égales d'un tout.\""},

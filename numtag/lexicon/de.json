@@ -1,5 +1,5 @@
 {
-  "format_version": 23,
+  "format_version": 24,
  "settings": {
   "part_glued_to_whole": {
    "value": true,
@@ -56,6 +56,10 @@
   "joiner_after_hundred": {
    "value": "never",
    "source": "No word joins the rest: CLDR RBNF de (unicode-rbnf 2.4.1 data, de.xml), %spellout-numbering: \"100: ←%spellout-cardinal-masculine←hundert[→→]\""
+  },
+  "joiner_glued_one": {
+   "value": true,
+   "source": "Duden, \"hundertundein\" (Papers/Languages/Germanic/German/duden_hundertundein.html): \"Worttrennung hun|dert|und|ein, hun|dert|und|eins\", \"Schreibung in Ziffern 101\", \"verstärkend für hundertein, hunderteins\", \"hundertundeinen Krimi lesen\", \"hundertundein/ (auch:) hundertundeins spannende Krimis\". Duden, \"tausendundein\" (Papers/Languages/Germanic/German/duden_tausendundein.html): \"Worttrennung tau|send|und|ein, tau|send|und|eins\", \"Schreibung in Ziffern 1001\", \"tausendundeine Idee\", \"mit tausendundein/(auch:) tausendundeins Fragen\", \"Märchen aus Tausendundeiner Nacht\". Both entries give the form with \"und\" only before a one, in one word, so \"hundert und eins\" and \"hundertundzwei\" stay as they were."
   },
   "joiner_between_groups": {
    "value": "never",

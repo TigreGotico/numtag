@@ -691,30 +691,13 @@
    "examples": [
     {
      "read": [
-      "cardinal 1",
-      "ordinal 11"
+      "cardinal 3"
      ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
+     "text": "trois demis",
+     "value": "3/2"
     }
    ],
-   "failures": 30,
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },
@@ -748,30 +731,13 @@
    "examples": [
     {
      "read": [
-      "cardinal 1",
-      "ordinal 11"
+      "cardinal 3"
      ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
+     "text": "trois demis",
+     "value": "3/2"
     }
    ],
-   "failures": 30,
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },
@@ -805,30 +771,13 @@
    "examples": [
     {
      "read": [
-      "cardinal 1",
-      "ordinal 11"
+      "cardinal 3"
      ],
-     "text": "un onzième",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "un douzième",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "un treizième",
-     "value": "1/13"
+     "text": "trois demis",
+     "value": "3/2"
     }
    ],
-   "failures": 30,
+   "failures": 1,
    "not_written": 0,
    "spellings": 82
   },

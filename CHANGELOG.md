@@ -1,8 +1,20 @@
 # Changelog
 
+## [3.1.1a1](https://github.com/TigreGotico/numtag/tree/3.1.1a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a2...3.1.1a1)
+
+**Merged pull requests:**
+
+- fix\(fr\): a count over a compound ordinal denominator is a fraction [\#691](https://github.com/TigreGotico/numtag/pull/691) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.1.0a2](https://github.com/TigreGotico/numtag/tree/3.1.0a2) (2026-12-06)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.1a1...3.1.0a2)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a1...3.1.0a2)
+
+## [3.1.0a1](https://github.com/TigreGotico/numtag/tree/3.1.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.1a1...3.1.0a1)
 
 **Merged pull requests:**
 
@@ -668,7 +680,6 @@
 
 - fix\(pt,it\): «segundo»/«secondo» before a personal pronoun is not ordinal 2 [\#512](https://github.com/TigreGotico/numtag/pull/512) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(bn\): read নটে, ছটা and নটি alone as homographs [\#511](https://github.com/TigreGotico/numtag/pull/511) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ru\): read a bare genitive тысячи before another number word [\#510](https://github.com/TigreGotico/numtag/pull/510) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.10a1](https://github.com/TigreGotico/numtag/tree/0.53.10a1) (2026-11-30)
 

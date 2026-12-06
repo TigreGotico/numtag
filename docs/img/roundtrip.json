@@ -61,24 +61,6 @@
    "share": 90.9
   },
   {
-   "lang": "fr-BE",
-   "spellings": 335,
-   "failures": 30,
-   "share": 91.0
-  },
-  {
-   "lang": "fr-FR",
-   "spellings": 335,
-   "failures": 30,
-   "share": 91.0
-  },
-  {
-   "lang": "fr-CH",
-   "spellings": 355,
-   "failures": 30,
-   "share": 91.5
-  },
-  {
    "lang": "eu",
    "spellings": 332,
    "failures": 19,
@@ -159,6 +141,24 @@
   {
    "lang": "de-LI",
    "spellings": 338,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "fr-BE",
+   "spellings": 335,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "fr-CH",
+   "spellings": 355,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "fr-FR",
+   "spellings": 335,
    "failures": 1,
    "share": 99.7
   },
