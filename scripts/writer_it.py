@@ -132,7 +132,8 @@ ORDINAL_M = [{"ruleset": "ordinal-m", "reason": "standard"}] + [
     {"ruleset": f"ordinal-m-{word}", "reason": "variant_spelling"} for word in ELEVENTH + ("milleunesimo",)]
 SOURCES = {
     "numbering": CLDR + ", %spellout-numbering, with the scale words of this lexicon. " + CRUSCA_108,
-    "cardinal-m": CLDR + ", %spellout-cardinal-masculine: \"un\" and \"ventun\" before a noun",
+    "cardinal-m": CLDR + ", %spellout-cardinal-masculine: \"un\" and \"ventun\" before a noun. The standalone form, "
+                  "\"uno\" and \"ventuno\", is the numbering rule set (%spellout-numbering), the second spelling",
     "cardinal-f": CLDR + ", %spellout-cardinal-feminine, with \"una\" for a bare 1 only. " + CRUSCA_1077
                   + ": \"In passato era normale femminilizzare anche i composti di uno, mentre oggi questo è meno "
                   "comune\", so 21 is \"ventuno\"",
@@ -165,7 +166,8 @@ block = {
     "forms": {
         "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}]
                                  + [{"ruleset": name, "reason": "variant_spelling"} for name in SECOND],
-                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
+                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
+                                         {"ruleset": "numbering", "reason": "variant_spelling"}],
                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]},
                      "maximum": maximum},
         "ordinal": {"variants": ORDINAL_M,
