@@ -138,7 +138,7 @@ Read [number-scale.md](number-scale.md).
 'two point five'
 ```
 
-Read [api.md](api.md#spell) for the arguments and [languages/index.md](languages/index.md) for the languages that have a writer.
+Read [writing-numbers.md](writing-numbers.md) for the arguments and [languages/index.md](languages/index.md) for the languages that have a writer.
 
 ## Language tags
 

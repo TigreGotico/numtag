@@ -220,33 +220,40 @@ class Writer:
         self.forms = block["forms"]
         self.decimal = block["decimal"]
         self.scale = scale
+        self._small: dict[tuple[str, str], str] = {}  # (rule set, number below 1000): words, before _tidy
 
     def render(self, ruleset: str, number: str, negative: bool = False) -> str:
         """The words of a whole number (digits, no sign) in a rule set; ``negative`` applies its minus rule."""
-        return _tidy(self._run(self.rulesets[ruleset], number, negative))
+        return _tidy(self._run(self.rulesets[ruleset], digits.normalise(number), negative))
 
     def _run(self, ruleset: _Ruleset, number: str, negative: bool = False) -> str:
-        number = digits.normalise(number)
+        """``number`` has no leading zero."""
         if negative:
             if ruleset.negative is None:
                 raise NoRule(ruleset.name, number, negative=True)
             return self._fill(ruleset.negative, ruleset, number, "1", number)
+        small = len(number) <= 3
+        if small and (text := self._small.get((ruleset.name, number))) is not None:
+            return text
         rule = ruleset.find(number)
         quotient, remainder = digits.divide_whole(number, rule.divisor)
-        tokens = rule.round if rule.round is not None and digits.normalise(remainder) == "0" else rule.tokens
-        return self._fill(tokens, ruleset, number, quotient, remainder)
+        tokens = rule.round if rule.round is not None and remainder == "0" else rule.tokens
+        text = self._fill(tokens, ruleset, number, quotient, remainder)
+        if small:
+            self._small[ruleset.name, number] = text
+        return text
 
     def _fill(self, tokens: tuple, ruleset: _Ruleset, number: str, quotient: str, remainder: str) -> str:
+        """``quotient`` and ``remainder`` have no leading zero."""
         out = ""
         for kind, value in tokens:
             if kind == "lit":
                 out += value
             elif kind == "opt":
-                if digits.normalise(remainder) != "0":
+                if remainder != "0":
                     out += self._fill(value, ruleset, number, quotient, remainder)
             elif kind == "alt":
-                out += self._fill(value[0 if digits.normalise(remainder) != "0" else 1], ruleset, number, quotient,
-                                  remainder)
+                out += self._fill(value[0 if remainder != "0" else 1], ruleset, number, quotient, remainder)
             elif kind == "plural":
                 out += value.get(self.plural_category(quotient)) or value["other"]
             else:
@@ -397,7 +404,8 @@ def _round(whole: str, fraction: str, places: int) -> tuple[str, str]:
 
 def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None,
           case: str | None = None, scale=None, places: int | None = None,
-          scientific: bool = False, decimals: str | None = None) -> tuple[Spelling, ...]:
+          scientific: bool = False, decimals: str | None = None, first: bool = False,
+          variant: str | None = None) -> tuple[Spelling, ...]:
     """Every accepted spelling of ``value`` in the language, best first.
 
     ``value`` is a canonical digit string ("21", "-2.5") or a fraction "n/m".
@@ -410,7 +418,10 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     lexicon has one. ``decimals`` is "digits" (one word per decimal),
     "number" (the decimals as one number, with the trailing zeros as
     written: "1.80" reads eighty) or "fraction" (the whole word and a
-    fraction of a power of ten), default the lexicon's.
+    fraction of a power of ten), default the lexicon's. ``first`` returns only
+    the first spelling, and renders no other. ``variant`` returns only the
+    spellings whose ``names`` hold it, or the spellings of the call without
+    ``variant`` when no spelling of the number holds it.
     """
     writer = _writer(lexicon_name(lang))
     form = SpokenForm(form)
@@ -426,6 +437,15 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     spec = writer.spec(form, scale)
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []
+    variants = writer.variants(form, gender, case, scale)
+    if variant is not None:
+        named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
+        if not named:
+            names = sorted({n for v in variants for n in v.get("names", ())})
+            raise UnsupportedFormError(f"{writer.name}: no variant {variant!r} of the {form.value} form; "
+                                       f"it has {names}", "form")
+        # the variants after the last named one cannot hide a named spelling
+        variants = variants[:named[-1] + 1]
 
     def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
         if all(text != seen.text for seen in spellings):
@@ -434,13 +454,23 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
     words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
-        for variant in writer.variants(form, gender, case, scale):
+        for each in variants:
             try:
-                text = _speak(writer, variant["ruleset"], value, form, places, scientific, read, spec, word, case,
+                text = _speak(writer, each["ruleset"], value, form, places, scientific, read, spec, word, case,
                               maximum)
             except NoRule as error:
-                raise _no_rule_error(writer, variant["ruleset"], case, value, error) from None
-            add(text, variant["reason"] if number == 0 else "variant_spelling", variant.get("names", ()))
+                raise _no_rule_error(writer, each["ruleset"], case, value, error) from None
+            add(text, each["reason"] if number == 0 else "variant_spelling", each.get("names", ()))
+            if first and variant is None:
+                return tuple(spellings)
+            if first and variant in spellings[-1].names:
+                return spellings[-1],
+    if variant is not None:  # the spellings below carry no variant names
+        kept = tuple(s for s in spellings if variant in s.names)
+        if first and not kept:
+            return spellings[0],
+        return kept or spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
+                             scientific=scientific, decimals=decimals, first=first)
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
         extra = _scale_fractions(writer, ruleset, value)

@@ -184,5 +184,101 @@ Serbian, long scale:
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Croatian "jedna stotina"
+
+Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("Na skupu je bila jedna stotina ljudi.", "hr")]
+[('jedna stotina', '100', 0.4)]
+>>> read("Na skupu je bilo pet stotina ljudi.", "hr")
+[('pet stotina', '500')]
+```
+
+> Hrvatski jezični portal, "stȍtina": "100 izbrojanih jedinica čega uzetih kao cjelina"; "stotìna": "stoti dio jednog cijelog, ob. u zn. maleni dio čega". Hrvatski pravopis, 5.4.2. Višerječnice: "jedna stotina (1/100)".
+
+## Decimal digits before a part word
+
+Digits after a decimal marker are the decimal digits only when no part word follows them. Before a power of ten they are its numerator, as words are: Russian "2 целых 5 сотых", Czech "2 celé 5 setin", Slovene "2 celi 5 stotink" and Croatian "2 cijela 5 stotinki" are 2.05. Before any other part word they are no decimal digits, so "2 целых 3 пятых" is no 2.3.
+
+```python
+>>> read("Ответ: 2 целых 5 сотых.", "ru")
+[('2 целых 5 сотых', '2.05')]
+>>> read("Rezultat je dve celi pet stotink.", "sl")
+[('dve celi pet stotink', '2.05')]
+```
+
+> Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
+
+## Plural part words that are also ordinals
+
+In Russian, Ukrainian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.
+
+```python
+>>> read("В школе 3 пятых класса.", "ru")
+[('3', '3'), ('пятых', '5')]
+>>> read("W szkole 3 piąte klasy.", "pl")
+[('3', '3'), ('piąte', '5')]
+>>> read("три пятых", "ru")
+[('три пятых', '0.6')]
+>>> read("3 четверти", "ru")
+[('3 четверти', '0.75')]
+```
+
+> Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "Дробные числительные пишутся раздельно, например: две пятых (2/5)".
+
+## Croatian vague quantities before a scale word
+
+A word of vague quantity right before a scale word takes the place of its count. In Croatian, "nekoliko", "puno", "više" and "mnogo" govern the genitive plural, so "nekoliko milijuna" is no number. After "oko" or "više od", "milijuna" is the genitive singular and counts one. The `vague_quantifier` entries of the lexicon hold these words.
+
+```python
+>>> read("Prije nekoliko milijuna godina.", "hr")
+[]
+>>> read("Bilo ih je nekoliko stotina.", "hr")
+[]
+>>> read("Bilo ih je oko milijuna.", "hr")
+[('milijuna', '1000000')]
+>>> read("Bilo ih je više od milijuna.", "hr")
+[('milijuna', '1000000')]
+>>> read("Bilo ih je pet milijuna.", "hr")
+[('pet milijuna', '5000000')]
+```
+
+> Hrvatski jezični portal, "više": "6. (čega) neodređena količina a. ob. veća od četiri, a manja od desetak; nekoliko [više milijuna ljudi]".
+
+A clitic of the `vague_clitic` list may stand between the vague word and the scale word: "nekoliko je tisuća puta dalje" holds no number. The reading follows the vague word and ignores the case of the scale word. So "Puno je milijun eura" also reads no number, although "milijun" there is a singular form that counts one million. This is a known trade-off.
+
+```python
+>>> read("Najbliža zvijezda nekoliko je tisuća puta dalje od posljednjeg planeta.", "hr")
+[]
+>>> read("Puno je milijun eura za taj projekt.", "hr")
+[]
+>>> read("Do 2030 nekoliko milijuna ljudi", "hr")
+[('2030', '2030')]
+```
+
+A joiner and a number after the scale words of a vague amount keep those words in the number. This holds only where the lexicon requires the joiner before the last group. Portuguese requires "e" there, so "alguns mil e cinco" is 1005, as "mil e cinco" is. Croatian and English may leave the joiner out. So "i" and "and" there can join two phrases. The vague amount then names no number, and the number after the joiner reads alone.
+
+```python
+>>> read("alguns mil e cinco", "pt-PT")
+[('mil e cinco', '1005')]
+>>> read("nekoliko tisuća i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko milijuna i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko stotina tisuća i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko tisuća i pet stotina", "hr")
+[('pet stotina', '500')]
+>>> read("nekoliko milijuna i dvjesto tisuća", "hr")
+[('dvjesto tisuća', '200000')]
+>>> read("nekoliko tisuća milijuna i pet", "hr")
+[('pet', '5')]
+>>> read("a few thousand and five", "en")
+[('five', '5')]
+```
+
+Source: maintainer ruling.
+
 ---
-[← Nepali](ne.md) · [Home](../index.md) · [French, Italian, Romanian, Basque, Indonesian and Malay →](fr-it-ro-eu-id.md)
+[← Nepali](ne.md) · [Home](../index.md) · [Chinese →](zh.md)

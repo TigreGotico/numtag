@@ -87,6 +87,51 @@ Azerbaijani, short scale:
 
 > CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000000: "bir milyard"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000000000: "bir trilyon": the word for 10^12 is the short-scale 'trilyon', and 10^9 has its own word.
 
+## Hungarian part words of a hundred or more
+
+A Hungarian part word of a hundred or more, written as one word with its count and with no count before it, is one part of the product. "háromszázad" is 1/300, as "háromszáz" is 300. The text "háromszázad része a klórénak" on hu.wikipedia uses it so.
+
+By AkH 12 §293 the glued form is also a count of parts before a noun, so "háromszázad másodperc" can be 3/100. That reading is the documented alternative. The reader gives the frequent multiplier reading at the low score of a word with a second meaning. A number or "egész" before the word leaves the word to the readings that take that count. So "egy kétszázad" is 1/200, and "3 tízezred" is 3/10000, as "három tízezred" is. A hyphen before it ends a range.
+
+```python
+>>> read("A mennyisége körülbelül háromszázad része a klórénak.", "hu")
+[('háromszázad', '1/300')]
+>>> read("Az atommag az atom méretének tízezred része.", "hu")
+[('tízezred', '0.0001')]
+>>> read("Egy kétszázad milliméter vastag.", "hu")
+[('Egy kétszázad', '0.005')]
+```
+
+> hu.wikipedia, Bróm: "háromszázad része a klórénak". hu.wikipedia, Oxigén: "kétezred részét". hu.wikipedia, Atommag: "tízezred része". hu.wikipedia, Izotópos összetétel: "százezred Å-nyi (1 fm)". hu.wikipedia, ETME: "háromezred részével". AkH 12 §293: "Ha azonban a tőszámnévi jelzős törtszámnév egészében jelzői szerepű, a két számnevet egybeírjuk, például: az ország kétharmad része, háromnegyed óra múlva".
+
+## Turkish vague quantities
+
+Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" and "milyonlarca". Turkish writes the hundred as "yüz", a numeral that is one hundred alone, so "yüz" after a vague word also reads no number. "iki yüz" keeps its count.
+
+```python
+>>> read("Birkaç milyon kişi geldi.", "tr")
+[]
+>>> read("Birkaç yüz kişi geldi.", "tr")
+[]
+>>> read("Kaç bin kişi geldi?", "tr")
+[]
+>>> read("Onlarca milyon dolar harcandı.", "tr")
+[]
+>>> read("İki yüz kişi geldi.", "tr")
+[('İki yüz', '200')]
+```
+
+> TDK Güncel Türkçe Sözlük, "birkaç": "Çok olmayan, az sayıda".
+
+The Yazım Kılavuzu writes "birkaç" as one word. The split spelling "bir kaç" is a `number_name` and a vague phrase, so it also names no number.
+
+```python
+>>> read("Bir kaç milyon kişi geldi.", "tr")
+[]
+>>> read("Bir milyon kişi geldi.", "tr")
+[('Bir milyon', '1000000')]
+```
+
 ## Hungarian parts
 
 Hungarian writes a decimal as a whole, "egész", and a count of parts: "három egész két tized" is 3.2. A count glued to the word for a hundredth or a thousandth multiplies it, as it multiplies the scale word: "tízezred" is a ten-thousandth, as "tízezer" is ten thousand. The parts go up to "kvadrilliárdod", 10^27.
@@ -120,4 +165,4 @@ A glued part word of a hundred or more with no count before it reads as one part
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
 ---
-[← Germanic languages](germanic.md) · [Home](../index.md) · [Baltic languages →](baltic.md)
+[← English](en.md) · [Home](../index.md) · [Baltic languages →](baltic.md)

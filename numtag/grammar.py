@@ -1397,15 +1397,16 @@ class Grammar:
             # several words are the parts of that ordinal
             if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
                 found += self._plural_ordinal_parts(i, end, numerator)
-            # "one twenty-first": where an article marks the ordinal, a count of one before an ordinal of
-            # several words names one part, as in "one hundredth", when the words end there. Before a
-            # noun or "of" the ordinal stays ("a twenty-first birthday", "one twenty-first of May"). The
-            # count may still stand apart from the ordinal, so the reading is a homograph.
+            # "one twenty-first", "un onzième": where an article marks the ordinal, a count of one before
+            # an ordinal above ten with no denominator word names one part, as in "one hundredth", when
+            # the words end there. Before a noun or "of" the ordinal stays ("a twenty-first birthday",
+            # "one twenty-first of May"). The count may still stand apart, so the reading is a homograph.
             if numerator == "1" and one_is_fraction and not glued and end < len(self.tokens):
                 found += [Parse(p.end, Rational("1", _whole(p.value)), ambiguous=True,
                                 parts=count + below(end, p.end, _whole(p.value)))
                           for p in self.ordinals(end)
-                          if p.value.is_whole() and p.end - end > 1 and not self._plural_ordinal(p.end - 1)
+                          if p.value.is_whole() and (p.end - end > 1 or not self._readings(end, "denominator"))
+                          and not self._plural_ordinal(p.end - 1)
                           and _above_ten(_whole(p.value)) and self._ends_part(p.end)]
             for after, denominator in self.small(end, nonzero=True) + self._thousands(end):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
@@ -1649,9 +1650,10 @@ class Grammar:
                      if not run[-1].decimal]
         found = []
         by_place = self.lex.ordinal_joiner_by_place
-        # "the one hundredth" is the ordinal, "one hundredth" the fraction
+        # "the one hundredth" is the ordinal, "one hundredth" the fraction; a one that is also
+        # an article stays the fraction: "le un centième"
         one_is_fraction = self.lex.one_before_ordinal_scale_is_fraction and not (
-            self.lex.ordinal_articles and self._after_article(i))
+            self.lex.ordinal_articles and self._after_article(i) and not self._is_word(i, self.lex.articles))
         for start, prefix, policy, run in prefixes:
             run_parts = _run_parts(run) if run else ()
             # after a ten, the joiner is the one between a ten and a unit:

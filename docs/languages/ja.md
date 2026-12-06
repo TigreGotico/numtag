@@ -4,7 +4,7 @@
 covers: What numtag reads and writes in Japanese: the Han numerals, the words that hold a numeral and name no number, and the sources for each.
 source: numtag/lexicon/ja.json, tests/test_grammar_ja.py
 generated: no
-verify: python -c "from numtag import spell, tag_numbers; assert spell('105', 'ja')[0].text == '百五'; assert tag_numbers('百五', 'ja')[0].value == '105'"
+verify: DOCS_FILES=docs/languages/ja.md python -m pytest -q -p no:cacheprovider tests/test_docs.py -k TestDocExamples
 see: index.md, zh.md, ../lexicon-format.md
 -->
 
@@ -14,12 +14,12 @@ The `ja` lexicon reads Japanese numbers written in Han numerals and in digits. J
 
 | Class | Words | Source |
 |---|---|---|
-| Digits | "〇" (0), "一" to "九" (1 to 9); "零" (0) | CLDR 47 RBNF `ja`, `%spellout-cardinal`. "零" from `%spellout-cardinal-financial` |
-| Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `ja`: "10: 十[→→];", "20: ←←十[→→];" |
-| Places | "百" (100) and "千" (1000), alone or after a digit; "万" (10^4) and "億" (10^8) after a count | CLDR 47 RBNF `ja`: "100: 百[→→];", "200: ←←百[→→];", "10000: ←←万[→→];" |
-| Empty places | no mark: "百五" is 105, "千十" is 1010 | CLDR 47 RBNF `ja`: "100: 百[→→];" |
-| Ordinals | "第" before a number: "第三" is 3rd | CLDR 47 RBNF `ja`: "0: 第=%spellout-numbering=;" |
-| Minus | "マイナス" | CLDR 47 RBNF `ja`: "-x: マイナス→→;" |
+| Digits | "〇" (0), "一" to "九" (1 to 9), and "零" (0) | CLDR 47 RBNF `ja`, `%spellout-cardinal`. "零" from `%spellout-cardinal-financial` |
+| Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `ja`: `10: 十[→→];`, `20: ←←十[→→];` |
+| Places | "百" (100) and "千" (1000), alone or after a digit. "万" (10^4) and "億" (10^8) after a count | CLDR 47 RBNF `ja`: `100: 百[→→];`, `200: ←←百[→→];`, `10000: ←←万[→→];` |
+| Empty places | no mark: "百五" is 105, "千十" is 1010 | CLDR 47 RBNF `ja`: `100: 百[→→];` |
+| Ordinals | "第" before a number: "第三" is 3rd | CLDR 47 RBNF `ja`: `0: 第=%spellout-numbering=;` |
+| Minus | "マイナス" | CLDR 47 RBNF `ja`: `-x: マイナス→→;` |
 
 ```python
 >>> from numtag import tag_numbers

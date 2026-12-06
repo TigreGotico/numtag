@@ -105,7 +105,7 @@ The `kind` does not tell the form of the value. A FRACTION mention can have a de
 
 ## No length limit
 
-numtag builds each value with arithmetic on digit strings: it adds, multiplies and moves the decimal point. No value passes through a Python number type, so no value loses a digit and no value has a size limit.
+numtag builds each value with arithmetic on digit strings: it adds, multiplies and moves the decimal point. No value passes through `float`, `Decimal` or `Fraction`, and `divide_whole` uses exact `int` arithmetic, so no value loses a digit and no value has a size limit.
 
 ```python
 >>> m = tag_numbers("um centilião", "pt-PT")[0]
@@ -136,4 +136,4 @@ Decimal('1234567890123456789.5')
 `is_canonical_value` checks the pattern of a value string. Read [api.md](api.md#is_canonical_value).
 
 ---
-[← API reference](api.md) · [Home](index.md) · [Number scale →](number-scale.md)
+[← Vague quantities](vague-quantities.md) · [Home](index.md) · [Number scale →](number-scale.md)

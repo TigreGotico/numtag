@@ -1,8 +1,21 @@
 # Changelog
 
+## [3.1.0a2](https://github.com/TigreGotico/numtag/tree/3.1.0a2) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.1a1...3.1.0a2)
+
+**Merged pull requests:**
+
+- docs: errors page, rulings by topic and language, index and navigation [\#690](https://github.com/TigreGotico/numtag/pull/690) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: spell\(first=True\) and spell\(variant=...\), a faster writer [\#689](https://github.com/TigreGotico/numtag/pull/689) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [3.0.1a1](https://github.com/TigreGotico/numtag/tree/3.0.1a1) (2026-12-06)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/2.0.0a1...3.0.1a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.0a1...3.0.1a1)
+
+## [3.0.0a1](https://github.com/TigreGotico/numtag/tree/3.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/2.0.0a1...3.0.0a1)
 
 **Breaking changes:**
 
@@ -661,17 +674,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.9a1...0.53.10a1)
 
-**Merged pull requests:**
-
-- fix\(zh\): an Arabic digit before 百 counts the hundreds [\#508](https://github.com/TigreGotico/numtag/pull/508) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.9a1](https://github.com/TigreGotico/numtag/tree/0.53.9a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.8a1...0.53.9a1)
-
-**Merged pull requests:**
-
-- fix: zh short form shifts the value of its last Part [\#507](https://github.com/TigreGotico/numtag/pull/507) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.8a1](https://github.com/TigreGotico/numtag/tree/0.53.8a1) (2026-11-30)
 
