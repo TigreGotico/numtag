@@ -2315,7 +2315,7 @@ class TestRomanian(unittest.TestCase):
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1", "2", "11", "21", "100", "1000", "2000")],
                          ["primul", "al doilea", "al unsprezecelea", "al douăzeci și unulea", "al o sutălea",
-                          "al miilea", "al două miilea"])
+                          "al mielea", "al două miilea"])
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL, gender="feminine") for n in ("2", "11", "20", "100", "1000")],
                          ["a doua", "a unsprezecea", "a douăzecea", "a suta", "a mia"])
 
@@ -2333,9 +2333,9 @@ class TestRomanian(unittest.TestCase):
             for text in texts:
                 self.assertEqual([m.value for m in tag_numbers(text, "ro")], [read])
 
-    def test_the_ordinal_of_a_thousand_is_miilea_first(self):
-        # dexonline: «MIELEA num. ord. v. miilea», «AL MIILEA, a mia»
-        for gender, texts in {"masculine": ["al miilea", "al mielea"], "neuter": ["al miilea", "al mielea"],
+    def test_the_ordinal_of_a_thousand_is_mielea_first(self):
+        # DOOM 3: «mielea (al ~/al o ~) (referitor la o mie) num. m., f. a mia»; DEX '09: «MIILEA [Var.: mielea]»
+        for gender, texts in {"masculine": ["al mielea", "al miilea"], "neuter": ["al mielea", "al miilea"],
                               "feminine": ["a mia"]}.items():
             self.assertEqual([s.text for s in spell("1000", "ro", form=SpokenForm.ORDINAL, gender=gender)], texts)
         for text in ("al miilea", "al mielea", "a mia"):

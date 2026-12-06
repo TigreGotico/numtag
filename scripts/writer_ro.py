@@ -19,9 +19,9 @@ DOOM_GENDER = (DOOM + ": \"doi2 num. m., f. două\", \"!unu2 num. m., g.-d. unui
 DOOM_ORDINAL = (DOOM + ": \"unsprezecelea (al ~) num. m., f. a unsprezecea\", \"sutălea (al o ~) (referitor la o sută) "
                 "num. m., f. a suta/a o suta\", \"mielea (al ~/al o ~) (referitor la o mie) num. m., f. a mia/a o mia\", "
                 "\"miilea (al + num. + ~) ... (al două/trei etc. miilea), f. a ... mia\"")
-DOOM_THOUSAND = ("dexonline_mielea.html (Papers/Languages/Romance/Romanian): DEX '09 \"MIELEA num. ord. v. miilea\"; NODEX "
-                 "\"AL MIILEA, a mia num. ord. Care ocupă locul indicat de numărul o mie\"; DLR \"MÍELEA, MÍA num. ord.\" "
-                 "with \"Și: miilea\"")
+DOOM_THOUSAND = (DOOM + ": \"mielea (al ~/al o ~) (referitor la o mie) num. m., f. a mia/a o mia\", and \"miilea\" only after a "
+                 "count (\"al două/trei etc. miilea\"). dexonline_mielea.html: DEX '09 \"MIILEA, MIA num. ord. [...] [Pr.: mi-i-. "
+                 "- Var.: mielea num. ord.]\", so \"al miilea\" is the variant of the bare 1000")
 DOOM_DOI = DOOM + ": \"locul doi, parcela doi = al doilea/a doua\""
 SILVER_DE = ("SILVER: \"de\" between a count of 20 or more and the scale word (\"douăzeci de mii\") has no saved rule; "
              "DOOM 3 has the examples \"o ~ de dolari\" (sută) and \"o mie de dolari\". The count is \"de\" when its last "
@@ -96,7 +96,7 @@ def count(name, base):
             (f"{name}-rest", [R(0, " de"), R(1, f" =%{base}="), R(20, f" =%{base}= de")])]
 
 
-def ordinal(name, article, ends, first, shared=None, thousand="miilea"):
+def ordinal(name, article, ends, first, shared=None, thousand="mielea"):
     """An ordinal rule set: the article, then the cardinal with its last word in -lea ("al") or -a ("a").
 
     ``shared`` names the base rule set whose sub-sets a spelling variant of ``name`` reuses."""
@@ -112,7 +112,7 @@ def ordinal(name, article, ends, first, shared=None, thousand="miilea"):
     for t, w in TENS.items():
         tail += [R(t, w + "lea" if m else w[:-1] + "ea"), R(t + 1, f"{w} și →%{body}→", SILVER_ORD)]
     sute, mii = ("elea", "ilea") if m else ("a", "a")
-    # DOOM 3 lists "al o sutălea" only, and "a suta", "al miilea", "a mia" before the forms with "o".
+    # DOOM 3 lists "al o sutălea" only, and "a suta", "al mielea", "a mia" before the forms with "o".
     tail += [R(100, "o sutălea" if m else "suta", DOOM_ORDINAL), R(101, "o sută →%" + body + "→"),
              R(200, f"←%cardinal-f← sut→%{shared_body}-sute→"),
              R(1000, thousand if m else "mia", DOOM_THOUSAND), R(1001, "o mie →%" + body + "→"),
@@ -135,7 +135,7 @@ sets = ([cardinal("numbering", "unu", "doi"), cardinal("cardinal-m", "unu", "doi
         + count("count-f", "cardinal-f") + count("count-n", "cardinal-n")
         + [("count-frac", [R(0, "zero"), R(1, "o"), R(2, "=%count-f=")])]
         + ordinal("ordinal-m", "al", ORD_M, "primul")
-        + ordinal("ordinal-m-mielea", "al", ORD_M, "primul", shared="ordinal-m", thousand="mielea")
+        + ordinal("ordinal-m-miilea", "al", ORD_M, "primul", shared="ordinal-m", thousand="miilea")
         + ordinal("ordinal-f", "a", ORD_F, "prima"))
 SOURCES = {
     "numbering": CLDR + ", %spellout-numbering, with the scale words of this lexicon. " + DOOM_SPELLING,
@@ -146,13 +146,13 @@ SOURCES = {
     "count-n": SILVER_DE,
     "count-frac": "the count before a feminine denominator noun: \"o treime\", \"două treimi\", \"douăzeci de treimi\". " + SILVER_DE,
     "ordinal-m": DOOM_ORDINAL + ". " + SILVER_ORD,
-    "ordinal-m-mielea": DOOM_THOUSAND + '. The spelling variant of ordinal-m: \"al mielea\" for 1000.',
+    "ordinal-m-miilea": DOOM_THOUSAND + '. The spelling variant of ordinal-m: \"al miilea\" for 1000.',
     "ordinal-f": DOOM_ORDINAL + ". " + SILVER_ORD,
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
 maximum = "9" * 21  # the count before "trilioane" stops at 999
-ORDINAL_M = [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-mielea", "reason": "variant_spelling"}]
+ORDINAL_M = [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-miilea", "reason": "variant_spelling"}]
 block = {
     "source": CLDR + ". Romanian counts in the long scale of this lexicon: \"miliard\" for 10^9, \"bilion\" for 10^12. "
               + DOOM + " gives \"bilion (un miliard, o mie de miliarde) (rar)\", so 10^12 is SILVER.",
