@@ -60,7 +60,7 @@ The Arabic lexicon also reads the one-word teens, the tens and the hundreds of s
 
 ## Levantine Arabic
 
-The tags `apc` and `ajp`, and `apc-SY` and `apc-PS`, read and write the Syrian and Palestinian words in `numtag/lexicon/apc.json`. The lexicon extends `ar`, so it reads every word of `ar`, and it adds the words that its writer spells. Its writer spells the cardinals 0 to 999999999 with no case and with one form for both genders. The first spelling follows the Arabic script of the DLI Syrian Course for 1 to 12 and of Haddad and Albright (1927) elsewhere. The spelling `phonetic` writes the t that speakers say in 13, 30, 300 and 3000, and the spelling `apart` writes the hundreds as two words. The writer has no ordinals and no fractions.
+The tags `apc` and `ajp`, and `apc-SY` and `apc-PS`, read and write the Syrian and Palestinian words in `numtag/lexicon/apc.json`. The lexicon extends `ar`, so it reads every word of `ar`, and it adds the words that its writer spells. Its writer spells the cardinals 0 to 999999999 with no case and with one form for both genders. The first spelling follows the Arabic script of the DLI Syrian Course for 1 to 12 and of Haddad and Albright (1927) elsewhere. The spelling `phonetic` writes the t that speakers say in 13, 30, 80, 300 and 3000, and the spelling `apart` writes the hundreds as two words. The writer has no ordinals and no fractions.
 
 ```python
 >>> from numtag import spell

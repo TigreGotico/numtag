@@ -32,10 +32,10 @@ SRC_TEENS = (
     "ـر when followed by a noun: ثلاتعشر ولد 13 boys\", so the count before ألف and مليون adds the ر. "
     + WB + ": 13 {{ajp-wikt|تلتّعش}} t(a)lattaʕš, the spelling of the phonetic variant; 14 أربعتش, 15 خمستعش, 16 ستّعش, 17 سبعتعش, 18 تمنتعش, 19 تسعتعش")
 SRC_TENS = (
-    H + ", p. 19, unvocalised from the page: 20 عشرين, 30 ثلاثين, 40 أربعين, 50 خمسين, 60 ستين, 70 سبعين, 80 تمانين, 90 تسعين. "
-    "The phonetic variant writes 30 تلاتين: " + WB + ": \"{{ajp-wikt|تلاتين}} t(a)lātīn\"; "
+    H + ", p. 19, unvocalised from the page: 20 عشرين, 30 ثلاثين, 40 أربعين, 50 خمسين, 60 ستين, 70 سبعين, 80 ثمانين, 90 تسعين. "
+    "The phonetic variant writes 30 تلاتين and 80 تمانين: " + WB + ": \"{{ajp-wikt|تلاتين}} t(a)lātīn\", \"{{ajp-wikt|تمانين}} t(a)mānīn\"; "
     + WP + ": \"{{wikt-lang|apc|تلاتين}} {{translit|apc|talatīn}} (South) / {{translit|apc|tlētīn}} (North)\". "
-    "Joint: " + H + ", p. 19: 21 واحد وعشرين, 86 ستة وتمانين, 97 سبعة وتسعين (the unit first, then و and the ten); "
+    "Joint: " + H + ", p. 19: 21 واحد وعشرين, 86 ستة وثمانين, 97 سبعة وتسعين (the unit first, then و and the ten); "
     + D + ": \"In compound numbers the unit comes first, the higher numeral being connected with it by the conjunction wa, wi or u\"")
 SRC_HUNDREDS = (
     H + ", p. 19, unvocalised from the page: 100 ميّة, 101 ميّة وواحد, 200 ميتين, 201 ميتين وواحد, 300 ثلاث ميه, 400 أربع ميّة, 500 خمس ميّة. "
@@ -57,7 +57,7 @@ SRC_MILLIONS = (
     D + ": \"1,000,000. malyán (Syr), mäilyûn or méülyón (Pal.)\", \"2,000,000. malyinén; 3,000,000. t\"lát m\"láytn\". "
     + M + ", rows 31208 \"مَلْيَون\" (NOUN_NUM:S) and 31209 \"مَلَايِين\" (NOUN_NUM:P). "
     "SILVER: the Arabic script of the dual مليونين; no saved grammar prints it, and the form follows ألفين of " + H + ", p. 19. "
-    "The unit before ملايين has no ة, as before آلاف")
+    "SILVER: the unit before ملايين (ثلاث ملايين and the others): no saved source prints its script; it is the unit before آلاف of " + H + ", p. 19 with the plural of " + M + " row 31209, and CLDR RBNF ar has the singular مليون after every count. The unit has no ة, as before آلاف")
 SRC_ZERO = (D + " does not print zero; Crow, An Arabic Manual (1901), Syrian dialect, p. 303 \"zero, n. sifr.\" (OCR; " + AR + "crow1901_arabic_manual_syrian_dialect_djvu.txt); "
             + H + ", p. 20 (unvocalised) and " + WB + ": \"{{ajp-wikt|صفر}} ṣifᵉr\" (0); " + M + ", row 17851 \"صِفِر\" (NOUN_NUM, zero)")
 SRC_MINUS = ("SILVER: the minus word ناقص is that of the ar block (CLDR RBNF ar \"-x: ناقص >>;\"); no saved Levantine source prints a minus word, "
@@ -69,8 +69,8 @@ SRC_DECIMAL = (M + ", row 24104 \"فَاصْلِة\" (NOUN:FS), gloss \"comma\".
 UNIT = dict(enumerate("صفر واحد تنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة".split()))
 TEEN = {11: "حدعش", 12: "تنعش", 13: "ثلاتعش", 14: "أربعتعش", 15: "خمستعش", 16: "ستعش", 17: "سبعتعش", 18: "تمنتعش", 19: "تسعتعش"}
 TEEN_PHONETIC = {13: "تلتعش"}
-TENS = dict(zip(range(20, 100, 10), "عشرين ثلاثين أربعين خمسين ستين سبعين تمانين تسعين".split()))
-TENS_PHONETIC = {30: "تلاتين"}
+TENS = dict(zip(range(20, 100, 10), "عشرين ثلاثين أربعين خمسين ستين سبعين ثمانين تسعين".split()))
+TENS_PHONETIC = {30: "تلاتين", 80: "تمانين"}
 # The unit before a noun: no final ة (H p. 20, section 6).
 ATTRIBUTIVE = {3: "ثلاث", 4: "أربع", 5: "خمس", 6: "ست", 7: "سبع", 8: "تمن", 9: "تسع", 10: "عشر"}
 ATTRIBUTIVE_PHONETIC = {3: "تلت"}
@@ -116,7 +116,7 @@ block = {
     "source": "The printed grammars of the Levantine of Syria and Palestine: " + H + "; " + D + "; " + DLI
               + ". The block spells the cardinals 0 to 999999999 unvocalised with the Syrian and Palestinian words (the dialect of apc). "
                 "The standard spelling follows the Arabic script of the DLI course for 1 to 12 and of Haddad & Albright elsewhere; "
-                "the variant `phonetic` writes the t that the speakers say in 13, 30, 300 and 3000; "
+                "the variant `phonetic` writes the t that the speakers say in 13, 30, 80, 300 and 3000; "
                 "the variant `apart` writes the hundreds as two words, as H prints them",
     "rulesets": rulesets,
     "forms": {"cardinal": {"variants": [

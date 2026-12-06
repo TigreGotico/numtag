@@ -3301,7 +3301,7 @@ class TestLevantine(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in range(21)], words)
 
     def test_the_tens(self):
-        tens = "عشرين ثلاثين أربعين خمسين ستين سبعين تمانين تسعين".split()
+        tens = "عشرين ثلاثين أربعين خمسين ستين سبعين ثمانين تسعين".split()
         self.assertEqual([self.say(n)[0] for n in range(20, 100, 10)], tens)
 
     def test_hundreds_and_thousands(self):
@@ -3312,8 +3312,14 @@ class TestLevantine(unittest.TestCase):
 
     def test_the_unit_comes_before_the_ten_and_the_hundred_before_the_rest(self):
         self.assertEqual([self.say(n)[0] for n in (21, 86, 101, 250, 1930)],
-                         ["واحد وعشرين", "ستة وتمانين", "مية وواحد", "ميتين وخمسين", "ألف وتسعمية وثلاثين"])
+                         ["واحد وعشرين", "ستة وثمانين", "مية وواحد", "ميتين وخمسين", "ألف وتسعمية وثلاثين"])
         self.assertEqual(self.say(2341)[2], "ألفين وثلاث مية وواحد وأربعين")
+
+    def test_80_and_86_keep_the_letter_of_30_and_tamanin_is_the_phonetic_variant(self):
+        # Haddad & Albright (1927) p. 19: 30 ثلاثين, 80 ثمانين, 86 ستة وثمانين.
+        self.assertEqual([(s.text, s.names) for s in spell("80", "apc")],
+                         [("ثمانين", frozenset()), ("تمانين", frozenset({"phonetic"}))])
+        self.assertEqual([s.text for s in spell("86", "apc")], ["ستة وثمانين", "ستة وتمانين"])
 
     def test_the_variants_carry_their_names(self):
         spellings = spell("13", "apc")
@@ -3334,7 +3340,7 @@ class TestLevantine(unittest.TestCase):
         self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
 
     def test_every_spelling_reads_back(self):
-        for value in list(range(1100)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 11000000, 999999999]:
+        for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 11000000, 999999999]:
             for text in self.say(value):
                 with self.subTest(text=text):
                     mentions = tag_numbers(text, "apc")
