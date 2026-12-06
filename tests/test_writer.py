@@ -1298,6 +1298,20 @@ class TestBengali(unittest.TestCase):
         self.assertEqual(every("5300"), ["পাঁচ হাজার তিনশো"])
         self.assertEqual(every("153"), ["একশো তিপ্পান্ন", "একশো তিপান্ন"])
 
+    def test_the_ordinal_is_the_first_cardinal_with_tom(self):
+        # CLDR RBNF bn %spellout-ordinal "11: =%spellout-cardinal=তম;"; Akademi Banan Abhidhan (2005) headword দুশো
+        for value in ("200", "228", "253", "1200", "5200000"):
+            with self.subTest(value=value):
+                self.assertEqual(self.say(value, form=SpokenForm.ORDINAL), self.say(value) + "তম")
+        self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("200", "228", "253", "1200")],
+                         ["দুশোতম", "দুশো আটাশতম", "দুশো তিপ্পান্নতম", "এক হাজার দুশোতম"])
+        for text, value in (("দুইশোতম", "200"), ("দুইশো আটাশতম", "228")):
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "bn")], [(text, value)])
+
+    def test_the_later_set_keeps_bish_where_the_cardinal_has_it(self):
+        self.assertEqual([s.text for s in spell("443378920359", "bn")][3],
+                         "চুয়াল্লিশ হাজার তিনশো সাঁইত্রিশ কোটি ঊননব্বই লক্ষ বিশ হাজার তিনশো ঊনষাট")
+
     def test_the_reader_reads_every_later_spelling(self):
         for value in (14, 19, 28, 150, 200, 1150, 250, 29, 39, 49, 53, 56, 59, 69, 79, 89, 153, 53000, 1428000, 5628000):
             for s in spell(str(value), "bn"):
@@ -1320,9 +1334,12 @@ class TestBengali(unittest.TestCase):
             spellings = [s.text for s in spell(str(value), "bn")]
             # below 10^12 the count of কোটি is below one লাখ, so লাখ is in the words when its two digits are not 00
             lakh = value // 10 ** 5 % 100 != 0
-            lakkho = [spellings[0].replace("লাখ", "লক্ষ")] if lakh else []
-            if ("লাখ" in spellings[0]) != lakh or [text for text in spellings[:2] if "লক্ষ" in text] != lakkho \
-                    or lakh and spellings[1] != lakkho[0]:
+            lakkho = spellings[0].replace("লাখ", "লক্ষ") if lakh else None
+            # the kuri spelling of 20 keeps লাখ; every other added spelling writes লক্ষ and never লাখ
+            added = [text for text in spellings[1:] if "কুড়ি" not in text]
+            if ("লাখ" in spellings[0]) != lakh or lakh and (spellings[1] != lakkho or any(
+                    "লক্ষ" not in text or "লাখ" in text for text in added)) or not lakh and any(
+                    "লক্ষ" in text or "লাখ" in text for text in spellings):
                 failures.append((value, spellings))
             for text in spellings:
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "bn")]

@@ -107,13 +107,13 @@ hundreds_later = [R(i, w) for i, w in enumerate(FUSED_LATER, 1)]
 cardinal_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(20, WORDS[20]), R(21, "=%cardinal="),
                  R(100, "←%hundreds←[ →→]"), *SCALE_RULES]
 LATER_SCALES = [(e, "লক্ষ" if e == 5 else w) for e, w in SCALES]
-cardinal_later = [R("-x", "ঋণ →→"), *(R(i, LATER.get(i, w)) for i, w in enumerate(WORDS)),
+cardinal_later = [R("-x", "ঋণ →→"), *(R(i, LATER.get(i, "বিশ" if i == 20 else w)) for i, w in enumerate(WORDS)),
                   R(100, "←%hundreds-later←[ →→]"), R(150, "দেড়শো"), R(151, "←%hundreds-later←[ →→]"),
                   *(R(10 ** e, f"←← {w}[ →→]") for e, w in LATER_SCALES)]
 cardinal_lakkho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(10 ** 5, "←%cardinal← লক্ষ[ →%cardinal→]"),
                    R(10 ** 7, "←← কোটি[ →→]")]
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
-ordinal_count += [R(100, "←←শো[ →→]")]
+ordinal_count += [R(100, "←%hundreds←[ →→]")]
 ordinal_count += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
 ordinal = [R(i + 1, w) for i, w in enumerate(FIRST)] + [R(11, "=%ordinal-count=তম")]
 

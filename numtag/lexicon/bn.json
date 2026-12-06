@@ -597,7 +597,7 @@
    "role": "unit",
    "value": "53",
    "stems": {"তিপ্পান্ন": ["bn.classifier"]},
-   "source": "Samsad Bengali-English Dictionary (DSAL), p. 460 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_tippanna.html), entry তিপ্পান্ন: \"তিপ্পান্ন tippānna n. & a. fifty-three.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016), p. 603, entry of ৫৩ সংখ্যা, pronunciation /তিপ্পানন্নো/ (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p603_tippanna_crop300dpi.png, page image); first spelling, before তিপান্ন"
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 460 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_tippanna.html), entry তিপ্পান্ন: \"তিপ্পান্ন tippānna n. & a. fifty-three.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016), p. 603, entry of ৫৩ সংখ্যা, pronunciation /তিপ্‌পান্‌নো/ (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p603_tippanna_crop300dpi.png, page image); first spelling, before তিপান্ন"
   },
   {
    "word": "তিপান্ন",
@@ -2354,7 +2354,7 @@
         {"value": "17", "text": "সতেরো;"},
         {"value": "18", "text": "আঠারো;"},
         {"value": "19", "text": "ঊনিশ;"},
-        {"value": "20", "text": "কুড়ি;"},
+        {"value": "20", "text": "বিশ;"},
         {"value": "21", "text": "একুশ;"},
         {"value": "22", "text": "বাইশ;"},
         {"value": "23", "text": "তেইশ;"},
@@ -2565,7 +2565,7 @@
         {"value": "97", "text": "সাতানব্বই;"},
         {"value": "98", "text": "আটানব্বই;"},
         {"value": "99", "text": "নিরানব্বই;"},
-        {"value": "100", "text": "←←শো[ →→];"},
+        {"value": "100", "text": "←%hundreds←[ →→];"},
         {"value": "1000", "text": "←← হাজার[ →→];"},
         {"value": "100000", "text": "←← লাখ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
