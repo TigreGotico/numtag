@@ -690,6 +690,30 @@ The last count of a cardinal counts the parts of a part word after it. So "ett t
 [('tre', '3')]
 ```
 
+An English denominator above twenty is an ordinal of several words, with a hyphen before its last word. After a count above one, the plural of that ordinal gives the parts: "twenty-one thirty-seconds" is 21/32. The plural reads only after a hyphen and never alone, so "twenty seconds" stays 20 and "fifths" alone is no number. After "one" or "a", the singular ordinal gives one part only when the words end there or punctuation follows, as "one hundredth" does. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. Before a noun or "of" the ordinal stays: "a twenty-first birthday" is the 21st, and "one twenty-first of May" is the hour 1 and the 21st.
+
+```python
+>>> read("twenty-one thirty-seconds", "en")
+[('twenty-one thirty-seconds', '0.65625')]
+>>> read("one twenty-first", "en")
+[('one twenty-first', '1/21')]
+>>> read("a twenty-first birthday", "en")
+[('twenty-first', '21')]
+>>> read("one twenty-first of May", "en")
+[('one', '1'), ('twenty-first', '21')]
+```
+
+> U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf), 6.38: "twenty-three thirtieths", "twenty-one thirty-seconds"
+
+The plural-ordinal rule holds in every language whose lexicon has `fraction_agreement`. A count above one and a plural ordinal of several words above ten name the parts of that ordinal. A count of a thousand or more counts the parts too, but the words also read as one plural ordinal ("les mille vingt-cinquièmes" are the 1025th ones), so that reading has the confidence 0.4. A count that ends in a round group also has the confidence 0.4: "trois cents vingt-cinquièmes" is 300/25 or 3/125. A count never ends inside a word, so "tremilacento ventunesimi" is 3100/21.
+
+```python
+>>> read("mille vingt-cinquièmes", "fr-FR")
+[('mille vingt-cinquièmes', '40')]
+>>> read("tremilacento ventunesimi", "it")
+[('tremilacento ventunesimi', '3100/21')]
+```
+
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
 
 ```python

@@ -198,6 +198,8 @@ class Grammar:
                                         if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
         if lexicon.fraction_agreement:  # a plural ordinal names the parts: "trois onzièmes"
             self._last_fraction_word = max([self._last_fraction_word] + [k for k in self._roles if self._plural_ordinal(k)])
+        if lexicon.ordinal_articles and lexicon.one_before_ordinal_scale_is_fraction:  # "one twenty-first"
+            self._last_fraction_word = max(self._last_fraction_word, self._last_ordinal_word)
         group, decimal = re.escape(lexicon.group_mark), re.escape(lexicon.decimal_mark)
         # a group mark that is a space joins digits in the tokenizer, so a head or a
         # space group may hold marks of its own: "1\u00a0000 000", "1 000\u00a0000"
@@ -248,6 +250,10 @@ class Grammar:
         "dotzenas" are dozens)."""
         return not self._readings(i, "collective") and any(
             e.plural and e.gender != "feminine" for role in ("ordinal", "ordinal_scale") for e in self._readings(i, role))
+
+    def _ends_part(self, i: int) -> bool:
+        """The words end before ``i``: no token follows, or punctuation does."""
+        return i >= len(self.tokens) or self.tokens[i].gap.strip(" -") != ""
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
@@ -1331,6 +1337,8 @@ class Grammar:
         found += self._compound_denominators(i)
         if self._is_word(i, self.lex.articles):
             numerators.append((i + 1, "1"))
+        one_is_fraction = bool(self.lex.ordinal_articles) and self.lex.one_before_ordinal_scale_is_fraction \
+            and not self._after_article(i)
         # "heren bat": one after the denominator
         found += [Parse(i + 2, Rational("1", e.value), ambiguous=e.ambiguous or bool(e.cardinal),
                         parts=below(i, i + 1, e.value) + _piece(Role.COUNT, i + 1, i + 2, ONE))
@@ -1370,10 +1378,17 @@ class Grammar:
             # "tres vint-e-unens": a count above one and a plural ordinal of
             # several words are the parts of that ordinal
             if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
-                found += [Parse(p.end, Rational(numerator, _whole(p.value)), parts=count + below(end, p.end, _whole(p.value)))
+                found += self._plural_ordinal_parts(i, end, numerator)
+            # "one twenty-first": where an article marks the ordinal, a count of one before an ordinal of
+            # several words names one part, as in "one hundredth", when the words end there. Before a
+            # noun or "of" the ordinal stays ("a twenty-first birthday", "one twenty-first of May"). The
+            # count may still stand apart from the ordinal, so the reading is a homograph.
+            if numerator == "1" and one_is_fraction and not glued and end < len(self.tokens):
+                found += [Parse(p.end, Rational("1", _whole(p.value)), ambiguous=True,
+                                parts=count + below(end, p.end, _whole(p.value)))
                           for p in self.ordinals(end)
-                          if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
-                          and _above_ten(_whole(p.value))]
+                          if p.value.is_whole() and p.end - end > 1 and not self._plural_ordinal(p.end - 1)
+                          and _above_ten(_whole(p.value)) and self._ends_part(p.end)]
             for after, denominator in self.small(end, nonzero=True) + self._thousands(end):
                 if _above_ten(denominator) and self._is_word(after, self.lex.denominator_particles):
                     found.append(Parse(after + 1, Rational(numerator, denominator),
@@ -1386,7 +1401,28 @@ class Grammar:
                                 parts=count + below(end, run[-1].end, _whole(_sum(run))))
                           for run in self.cardinals(end + 1)
                           if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
+        # "one thousand twenty-fifths", "mille vingt-cinquièmes": a count of a thousand or more. The
+        # words also read as one plural ordinal ("les mille vingt-cinquièmes"), so the reading is a homograph
+        if self.lex.fraction_agreement:
+            for end, numerator in self._thousands(i):
+                if end < len(self.tokens) and self.tokens[end].glued:
+                    continue  # "tremila|cento": the count ends with its word
+                found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
         return found
+
+    def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
+        """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph
+        last word ("seconds") leaves two readings, unless a word of ``fraction_of`` follows. A count that
+        ends in a round group leaves two readings always: "three hundred twenty-fifths" is also 3/125."""
+        count = _piece(Role.COUNT, i, end, Rational(numerator))
+        round_count = end - i > 1 and numerator.endswith("00")
+        return [Parse(p.end, Rational(numerator, _whole(p.value)),
+                      parts=count + _piece(Role.DENOMINATOR, end, p.end, Rational(_whole(p.value))),
+                      ambiguous=round_count or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
+                      and not self._is_word(p.end, self.lex.fraction_of_words))
+                for p in self.ordinals(end)
+                if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
+                and _above_ten(_whole(p.value))]
 
     def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
         """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can

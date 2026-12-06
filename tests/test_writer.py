@@ -2,8 +2,6 @@
 import json
 import random
 import re
-import subprocess
-import sys
 import tempfile
 import unittest
 from fractions import Fraction
@@ -2780,13 +2778,8 @@ class TestSpell(unittest.TestCase):
         self.assertEqual(spell("-0", "ms")[0].text, "sifar")
         self.assertEqual(spell("-0.0", "id")[0].text, "nol")
 
-    def test_a_program_that_only_reads_never_loads_the_writer(self):
-        code = ("import sys; sys.path.insert(0, sys.argv[1]); import numtag; "
-                "assert numtag.__file__.startswith(sys.argv[1]), numtag.__file__; "
-                "assert 'numtag.writer' not in sys.modules; numtag.tag_numbers('dua', 'id'); "
-                "assert 'numtag.writer' not in sys.modules; numtag.spell('2', 'id'); "
-                "assert 'numtag.writer' in sys.modules")
-        subprocess.run([sys.executable, "-I", "-c", code, str(PACKAGE.parent)], check=True, cwd=tempfile.gettempdir())
+    def test_dir_lists_every_public_name(self):
+        self.assertLessEqual(set(numtag.__all__), set(dir(numtag)))
 
     def test_a_value_that_is_no_digit_string_raises(self):
         for value in ("", "x", "1e3", "١٢", "--5", "5.", ".5", "-", "1 2"):

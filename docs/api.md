@@ -8,12 +8,12 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports thirty names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `ARTICLE_CONFIDENCE`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports twenty-nine names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['ARTICLE_CONFIDENCE', 'DigitRun', 'Form', 'InvalidNumberError', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'OutOfRangeError', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
+['DigitRun', 'Form', 'InvalidNumberError', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'OutOfRangeError', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
 ```
 
 ## tag_numbers
@@ -654,18 +654,6 @@ revision(lang: str) -> str
 >>> len(revision("pt")), revision("pt") == revision("pt-PT"), revision("pt") == revision("pt-BR")
 (64, True, False)
 ```
-
-## ARTICLE_CONFIDENCE
-
-`ARTICLE_CONFIDENCE` is the float score that a mention gets when its word is an article and not a number: 0.3. Test `Reason.ARTICLE in mention.reasons` instead. `ARTICLE_CONFIDENCE` stays for one stable release.
-
-```python
->>> from numtag import ARTICLE_CONFIDENCE
->>> [m.confidence == ARTICLE_CONFIDENCE for m in tag_numbers("Comprei uma casa e dois carros.", "pt-PT")]
-[True, False]
-```
-
-Read [confidence-and-homographs.md](confidence-and-homographs.md).
 
 ---
 [← Getting started](getting-started.md) · [Home](index.md) · [Values →](values.md)

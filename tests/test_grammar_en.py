@@ -5,7 +5,7 @@ import unittest
 
 import pytest
 
-from helpers import read
+from helpers import read, sure
 from numtag import Scale, tag_numbers
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
@@ -437,6 +437,85 @@ class TestFractions(unittest.TestCase):
     def test_a_count_before_a_singular_ordinal_is_an_ordinal(self):
         # 20 + 3 = 23
         self.assertEqual(en("twenty third"), [("twenty third", "23", O)])
+
+
+class TestCompoundDenominators(unittest.TestCase):
+    """GPO Style Manual 6.38: "twenty-three thirtieths", "twenty-one thirty-seconds"."""
+
+    def test_a_plural_compound_ordinal_after_a_count_names_its_parts(self):
+        # 3/25 = 0.12; 21/32 = 0.65625; 23/30; 3/21 = 1/7; 3/22; 2/99
+        self.assertEqual(en("three twenty-fifths"), [("three twenty-fifths", "0.12", F)])
+        self.assertEqual(en("twenty-one thirty-seconds"), [("twenty-one thirty-seconds", "0.65625", F)])
+        self.assertEqual(en("twenty-three thirtieths"), [("twenty-three thirtieths", "23/30", F)])
+        self.assertEqual(en("three twenty-firsts"), [("three twenty-firsts", "1/7", F)])
+        self.assertEqual(en("three twenty-seconds"), [("three twenty-seconds", "3/22", F)])
+        self.assertEqual(en("two ninety-ninths"), [("two ninety-ninths", "2/99", F)])
+        self.assertEqual(en("about three twenty-fifths of the vote"), [("three twenty-fifths", "0.12", F)])
+
+    def test_a_ten_ordinal_is_a_denominator(self):
+        # 1/30; 7/40 = 0.175
+        self.assertEqual(en("one thirtieth"), [("one thirtieth", "1/30", F)])
+        self.assertEqual(en("seven fortieths"), [("seven fortieths", "0.175", F)])
+
+    def test_one_before_a_compound_ordinal_is_one_part_at_the_end(self):
+        # 1/21; 1/25 = 0.04; 1/64 = 0.015625; 2 + 1/21 = 43/21
+        self.assertEqual(en("one twenty-first"), [("one twenty-first", "1/21", F)])
+        self.assertEqual(en("a twenty-first"), [("a twenty-first", "1/21", F)])
+        self.assertEqual(en("I ate one sixty-fourth."), [("one sixty-fourth", "0.015625", F)])
+        self.assertEqual(en("two and one twenty-first"), [("two and one twenty-first", "43/21", F)])
+
+    def test_a_day_of_the_month_after_a_clock_hour_stays_a_day(self):
+        # "one, the twenty-first of May": the hour 1 and the 21st; the 21st; the 25th
+        self.assertEqual(en("at one twenty-first of May"), [("one", "1", C), ("twenty-first", "21", O)])
+        self.assertEqual(en("one twenty-first of May"), [("one", "1", C), ("twenty-first", "21", O)])
+        # "half" before "past" reads 0.5 as on dev; the day stays apart
+        self.assertEqual(en("half past one twenty-first of May"),
+                         [("half", "0.5", F), ("one", "1", C), ("twenty-first", "21", O)])
+        self.assertEqual(en("a twenty-first of the total"), [("twenty-first", "21", O)])
+        self.assertEqual(en("one twenty-fifth of the cake"), [("one", "1", C), ("twenty-fifth", "25", O)])
+
+    def test_one_part_of_a_compound_ordinal_is_a_homograph(self):
+        self.assertEqual(sure("one twenty-first", "en"), [("one twenty-first", "1/21", 0.4)])
+
+    def test_an_ordinal_before_a_noun_stays_an_ordinal(self):
+        # 21st; 64th
+        self.assertEqual(en("the twenty-first day"), [("twenty-first", "21", O)])
+        self.assertEqual(en("on the twenty-first of March"), [("twenty-first", "21", O)])
+        self.assertEqual(en("one twenty-first century building"), [("one", "1", C), ("twenty-first", "21", O)])
+        self.assertEqual(en("a twenty-first birthday party"), [("twenty-first", "21", O)])
+        self.assertEqual(en("a sixty-fourth note"), [("sixty-fourth", "64", O)])
+
+    def test_a_count_and_an_ordinal_with_no_part_sense_stay(self):
+        # 1st and 21; 21st; 21st; 20 + 1/5 x 21 = 21/5 = 4.2
+        self.assertEqual(en("the first twenty-one"), [("first", "1", O), ("twenty-one", "21", C)])
+        self.assertEqual(en("twenty first"), [("twenty first", "21", O)])
+        self.assertEqual(en("21st"), [("21st", "21", O)])
+        self.assertEqual(en("twenty-one fifths"), [("twenty-one fifths", "4.2", F)])
+
+    def test_a_plural_ordinal_reads_only_after_a_hyphen(self):
+        self.assertEqual(en("fifths"), [])
+        self.assertEqual(en("a few seconds later"), [])
+        self.assertEqual(en("wait 30 seconds"), [("30", "30", C)])
+        self.assertEqual(en("twenty seconds"), [("twenty", "20", C)])
+
+    def test_a_count_of_hundreds_before_a_compound_ordinal_is_a_homograph(self):
+        # 300/25 = 12 (or 3/125); 200/32 = 6.25 (or 2/132); a whole value reads as a cardinal, as "four halves"
+        self.assertEqual(sure("three hundred twenty-fifths", "en"), [("three hundred twenty-fifths", "12", 0.4)])
+        self.assertEqual(sure("two hundred thirty-seconds", "en"), [("two hundred thirty-seconds", "6.25", 0.4)])
+        self.assertEqual(sure("one thousand twenty-fifths", "en"), [("one thousand twenty-fifths", "40", 0.4)])
+        self.assertEqual(sure("three hundred twenty-fifths of the vote", "en"),
+                         [("three hundred twenty-fifths", "12", 0.4)])
+        # 21/32 = 0.65625: a count with no round last word stays sure
+        self.assertEqual(sure("twenty-one thirtieths of an inch", "en"), [("twenty-one thirtieths", "0.7", 1.0)])
+
+    def test_a_denominator_that_ends_in_seconds_is_a_homograph(self):
+        # 3/22; 3/62; 21/32 = 0.65625; 5/32 = 0.15625
+        self.assertEqual(sure("it took three twenty-seconds", "en"), [("three twenty-seconds", "3/22", 0.4)])
+        self.assertEqual(sure("he ran three sixty-seconds laps", "en"), [("three sixty-seconds", "3/62", 0.4)])
+        self.assertEqual(sure("twenty-one thirty-seconds", "en"), [("twenty-one thirty-seconds", "0.65625", 0.4)])
+        self.assertEqual(sure("five thirty-seconds of an inch", "en"),
+                         [("five thirty-seconds", "0.15625", 1.0)])
+        self.assertEqual(sure("three twenty-fifths", "en"), [("three twenty-fifths", "0.12", 1.0)])
 
 
 class TestFractionOfAScale(unittest.TestCase):

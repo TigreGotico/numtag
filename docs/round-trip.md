@@ -21,13 +21,13 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 ```python
 >>> from numtag import spell, tag_numbers
->>> [s.text for s in spell("1/21", "en")]
-['one twenty-first']
->>> [(m.kind.value, m.value) for m in tag_numbers("one twenty-first", "en")]
-[('cardinal', '1'), ('ordinal', '21')]
+>>> [s.text for s in spell("1/11", "fr-FR")]
+['un onzième']
+>>> [(m.kind.value, m.value) for m in tag_numbers("un onzième", "fr-FR")]
+[('cardinal', '1'), ('ordinal', '11')]
 ```
 
-The writer spells 1/21, but the reader finds two numbers. This spelling fails the round trip.
+The writer spells 1/11, but the reader finds two numbers. This spelling fails the round trip.
 
 ## What a pass is
 
@@ -70,8 +70,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | de-CH | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
 | de-LI | 207/207 | 34/34 | 87/88 | 4/4 | 5/5 |
-| en | 307/307 | 33/35 | 42/82 | 4/4 | 5/5 |
-| en-US | 307/307 | 33/35 | 42/82 | 4/4 | 5/5 |
+| en | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
+| en-US | 307/307 | 33/35 | 82/82 | 4/4 | 5/5 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fr-BE | 207/207 | 35/35 | 52/82 | 6/6 | 5/5 |
 | fr-CH | 227/227 | 35/35 | 52/82 | 6/6 | 5/5 |
@@ -98,7 +98,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 
 | Languages | Spelling | What the reader finds | Issue |
 |---|---|---|---|
-| ca, en, fr, id, it, kab, ms, nl, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "one twenty-first", "un onzième" | a cardinal and an ordinal | #295 |
+| ca, fr, id, it, kab, ms, nl, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "un onzè", "un onzième" | a cardinal and an ordinal | #295 |
 | eu | a denominator over 20: "hogeita baten bat" | the cardinal 1 only | #295 |
 | pl | a denominator over 20: "jedna dwudziesta pierwsza" | the fraction 0.05 and the ordinal 1 | #295 |
 | de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |

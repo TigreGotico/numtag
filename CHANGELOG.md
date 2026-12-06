@@ -1,12 +1,23 @@
 # Changelog
 
+## [2.0.0a1](https://github.com/TigreGotico/numtag/tree/2.0.0a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a3...2.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: one lexicon format [\#674](https://github.com/TigreGotico/numtag/pull/674) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- fix\(bn\): read a count from 11 to 19 glued to the hundred [\#672](https://github.com/TigreGotico/numtag/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [1.17.0a3](https://github.com/TigreGotico/numtag/tree/1.17.0a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a2...1.17.0a3)
 
 **Merged pull requests:**
 
-- fix\(bn\): read a count from 11 to 19 glued to the hundred [\#672](https://github.com/TigreGotico/numtag/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: a round-trip table per language with a ceiling, and its docs page [\#664](https://github.com/TigreGotico/numtag/pull/664) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.17.0a2](https://github.com/TigreGotico/numtag/tree/1.17.0a2) (2026-12-05)
@@ -669,10 +680,6 @@
 ## [0.53.5a1](https://github.com/TigreGotico/numtag/tree/0.53.5a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.4a2...0.53.5a1)
-
-**Merged pull requests:**
-
-- fix: zh short form keeps the standard last digit \(两千二, not 两千两\) [\#501](https://github.com/TigreGotico/numtag/pull/501) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.4a2](https://github.com/TigreGotico/numtag/tree/0.53.4a2) (2026-11-29)
 
