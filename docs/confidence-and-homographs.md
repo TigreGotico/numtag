@@ -213,7 +213,34 @@ A digit count equal to its denominator gives a fraction of one, and in digits th
 | Every possible number, for example for a grammar that checks position | Keep all mentions, and let the grammar decide. A date grammar takes "uma" in "daqui a uma semana" as a count, because a count goes there. |
 | A count after a known noun or verb | Keep the low mention when the slot needs a number, and drop it in other places. |
 
-numtag gives one reading per stretch of words. A list of other readings, with a reason for each, is a planned feature. Read [roadmap.md](roadmap.md).
+numtag gives one reading per stretch of words, its first choice. At a few points the grammar has two well-formed readings of the same words, and the mention does not show the other one:
+
+| Words | numtag reads | The other reading |
+|---|---|---|
+| "três e meia" | 3.5 | 3 and a half, as a clock time |
+| "cinco mil e sessenta e sete milhões" | 5067000000 | 5000 and 67000000, as two limits of a range |
+| "a million billion" | 1000000, and "billion" reads no number | 10^15 |
+| "dois mil meio" | 2000 and 0.5 | 2000.5, which no source gives |
+
+```python
+>>> [(m.text, m.value) for m in tag_numbers("Saímos às três e meia.", "pt-PT")]
+[('três e meia', '3.5')]
+>>> [(m.text, m.value) for m in tag_numbers("O custo foi de cinco mil e sessenta e sete milhões.", "pt-PT")]
+[('cinco mil e sessenta e sete milhões', '5067000000')]
+>>> [(m.text, m.value) for m in tag_numbers("a million billion", "en")]
+[('a million', '1000000')]
+>>> [(m.text, m.value) for m in tag_numbers("dois mil meio", "pt-PT")]
+[('dois mil', '2000'), ('meio', '0.5')]
+```
+
+A named number has no lexicon entry, so numtag reads only the article before "googol". A date or a time in digits with a period or an "h" gives no mention for its date part:
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("um googol", "pt-PT")]
+[('um', '1', 0.3)]
+>>> [(m.text, m.value) for m in tag_numbers("Em 3.5.2025, às 15h30 a turma saiu.", "pt-PT")]
+[('15', '15')]
+```
 
 ## Sources
 
@@ -226,4 +253,4 @@ The lexicon entry of each weak word cites its second meaning.
 > Dicio, "Meio-dia e meio ou meio-dia e meia": "A palavra meia é um numeral fracionário e se refere à metade de um todo, de uma unidade".
 
 ---
-[← Number scale](number-scale.md) · [Home](index.md) · [Rulings →](rulings.md)
+[← Number scale](number-scale.md) · [Home](index.md) · [Where a number starts and ends →](reading-rules.md)

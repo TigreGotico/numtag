@@ -4,7 +4,7 @@
 covers: What numtag reads and writes in Nepali: the number words, the scale words, the classifier and the sources for each.
 source: numtag/lexicon/ne.json, scripts/writer_ne.py
 generated: no
-verify: python -c "from numtag import spell, tag_numbers; assert spell('21', 'ne')[0].text == 'एक्काइस'; assert tag_numbers('एक्काइस', 'ne')[0].value == '21'"
+verify: DOCS_FILES=docs/languages/ne.md python -m pytest -q -p no:cacheprovider tests/test_docs.py -k TestDocExamples
 see: index.md, ../lexicon-format.md
 -->
 
@@ -36,4 +36,4 @@ These forms have no saved source and are SILVER: "शून्य" (beside the C
 - After a scale word, the ordinal of the last word follows CLDR: "एक सय एकौँ" is 101st, not "एक सय पहिलो".
 
 ---
-[← Hindi](hi.md) · [Home](../index.md) · [Slavic languages →](slavic.md)
+[← Baltic languages](baltic.md) · [Home](../index.md) · [Slavic languages →](slavic.md)
