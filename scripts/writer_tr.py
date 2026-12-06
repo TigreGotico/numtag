@@ -131,7 +131,7 @@ block = {
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
               "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum}},
     "fraction": {"mixed": False, "limit": 2, "ordinal": False, "named": {}, "ruleset": "locative",
-                 "denominator": "{denominator} {numerator}", "words": {"1/2": "yarım"},
+                 "denominator": "{denominator} {numerator}", "single": "{denominator} bir", "words": {"1/2": "yarım"},
                  "mixed_words": {"1/2": "{whole} buçuk"}, "variant_words": {"1/4": ["çeyrek"]}, "source": FRACTION},
     "decimal": {"word": "virgül", "places": 3, "source": CLDR + ", %spellout-cardinal: \"x.x: ←← virgül →→;\", \"-x: eksi →→;\""},
 }
