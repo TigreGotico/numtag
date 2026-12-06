@@ -228,11 +228,6 @@ class Token:
         return not self.clitic and (self.gap == "-" or (self.gap != "" and self.gap.isspace()))
 
 
-def fold_dotted_i(text: str) -> str:
-    """Lower-case text with the Turkic letters: "I" is "ı" and "İ" is "i"."""
-    return text.replace("I", "ı").replace("İ", "i").casefold()
-
-
 def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              lone_decimal_marks: frozenset[str] = frozenset(),
              abbreviations: frozenset[str] = frozenset(),
@@ -345,30 +340,25 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
             previous_end = skip_until = exponent.end()
             continue  # "1e5" and "2.5e-3" are numbers in E notation, no 1 and no 1st
         end, suffix = match.end(), ""
-        if is_digits and index + 1 < len(matches):
+        if is_digits and index + 1 < len(matches) and matches[index + 1].lastgroup == "word":
             following = matches[index + 1]
             between = scan[match.end():following.start()]
-            if (following.lastgroup == "word" and (between in suffix_marks or between in digit_suffix_marks)
-                    and following.group().casefold() in ordinal_suffixes
-                    and (suffix_fits is None or suffix_fits(following.group(), latin))):
-                end, suffix = following.end(), following.group()
+            candidates = [following.group()] if between in suffix_marks or between in digit_suffix_marks else []
+            if between == "-":  # a suffix listed with a hyphen ("-lea") takes one ("2-lea")
+                candidates.append("-" + following.group())
+            suffix = next((c for c in candidates if c.casefold() in ordinal_suffixes
+                           and (suffix_fits is None or suffix_fits(c, latin))), "")
+            if suffix:
+                end = skip_until = following.end()
                 latin += text[match.end():end]
-                skip_until = following.end()
-            elif (following.lastgroup == "word" and between == "-"
-                    and (between + following.group()).casefold() in ordinal_suffixes
-                    and (suffix_fits is None or suffix_fits(between + following.group(), latin))):
-                # a suffix listed with a hyphen ("-lea") takes one ("2-lea")
-                end, suffix = following.end(), between + following.group()
-                latin += text[match.end():end]
-                skip_until = following.end()
         if is_digits and dot_ordinal and not suffix and _dot_ordinal(text, end, date_months):
             suffix = "."  # the period stays outside the span, as punctuation
         word = text[start:end]
         letters = word.replace(SOFT_HYPHEN, "")
         if is_digits:
             folded = ""
-        elif dotted_i:
-            folded = fold_dotted_i(letters)
+        elif dotted_i:  # Turkic: "I" is "ı" and "İ" is "i"
+            folded = letters.replace("I", "ı").replace("İ", "i").casefold()
         else:
             folded = fold(letters)
             if folded == word.casefold():
@@ -379,7 +369,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         parts = []
         if compound_words and not is_digits and lookup not in compound_words and (
                 number_words is None or lookup not in number_words):
-            source = fold_dotted_i(letters) if dotted_i else letters.translate(_APOSTROPHES)
+            source = folded if dotted_i else letters.translate(_APOSTROPHES)
             if len(source) == len(offsets):
                 parts = _split_compound(source, compound_words, compound_inner, shared_letter, compound_last)
         fused = []
@@ -534,14 +524,9 @@ def _one_digit_script(run: str, table: dict[int, str]) -> bool:
     return all(c in "0123456789" for c in digits) or all(ord(c) in table for c in digits)
 
 
-@cache
-def _longest_first(prefixes: tuple[str, ...]) -> list[str]:
-    return sorted(prefixes, key=len, reverse=True)
-
-
 def _strip_clitic(key: str, number_words: frozenset[str], script: Script) -> str | None:
     """The number word left when a clitic prefix comes off ``key``."""
-    for prefix in _longest_first(script.clitic_prefixes):
+    for prefix in sorted(script.clitic_prefixes, key=len, reverse=True):
         rest = key[len(prefix):]
         if key.startswith(prefix) and len(rest) >= script.clitic_min_rest and rest in number_words:
             return rest
