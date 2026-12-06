@@ -1,8 +1,24 @@
 # Changelog
 
+## [3.0.0a1](https://github.com/TigreGotico/numtag/tree/3.0.0a1) (2026-12-06)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/2.0.0a1...3.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: shorter engine code, eager writer import, ARTICLE\_CONFIDENCE removed [\#682](https://github.com/TigreGotico/numtag/pull/682) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+**Merged pull requests:**
+
+- fix: read a count and a compound ordinal as one fraction [\#685](https://github.com/TigreGotico/numtag/pull/685) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [2.0.0a1](https://github.com/TigreGotico/numtag/tree/2.0.0a1) (2026-12-05)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a3...2.0.0a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.1a1...2.0.0a1)
+
+## [1.17.1a1](https://github.com/TigreGotico/numtag/tree/1.17.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a3...1.17.1a1)
 
 **Breaking changes:**
 
@@ -661,10 +677,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.7a1...0.53.8a1)
 
-**Merged pull requests:**
-
-- fix\(zh\): read bare 百 as 100 like bare 千 and 万 [\#503](https://github.com/TigreGotico/numtag/pull/503) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.7a1](https://github.com/TigreGotico/numtag/tree/0.53.7a1) (2026-11-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.6a1...0.53.7a1)
@@ -672,10 +684,6 @@
 ## [0.53.6a1](https://github.com/TigreGotico/numtag/tree/0.53.6a1) (2026-11-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.5a1...0.53.6a1)
-
-**Merged pull requests:**
-
-- fix: zh weekday stays whole before a digit that cannot continue it [\#502](https://github.com/TigreGotico/numtag/pull/502) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.5a1](https://github.com/TigreGotico/numtag/tree/0.53.5a1) (2026-11-29)
 
