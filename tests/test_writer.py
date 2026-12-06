@@ -3256,7 +3256,8 @@ class CitedVariants(unittest.TestCase):
 @pytest.mark.parametrize("name", WRITERS)
 def test_first_is_the_first_spelling(name):
     rng = random.Random(5)
-    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, 10**12)) for _ in range(40))]:
+    top = min(10**12, int(writer_module._writer(name).spec(SpokenForm.CARDINAL, None).get("maximum", 10**12)))
+    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, top)) for _ in range(40))]:
         assert spell(value, name, first=True) == spell(value, name)[:1]
 
 
@@ -3285,3 +3286,56 @@ def test_variant_unknown_name_raises():
         spell("5", "ar", variant="spaced")
     assert caught.value.missing == "form"
     assert "['alif', 'joined']" in str(caught.value)
+
+
+class TestLevantine(unittest.TestCase):
+    """Levantine Arabic (apc), the Syrian and Palestinian words. The values are typed by hand from Haddad & Albright,
+    Spoken Arabic of Palestine (1927), pp. 18-21, and the DLI Syrian Course, module 2, p. 7."""
+
+    def say(self, value, lang="apc", **kw) -> list[str]:
+        return [s.text for s in spell(str(value), lang, **kw)]
+
+    def test_0_to_20(self):
+        words = ("صفر واحد تنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة حدعش تنعش ثلاتعش أربعتعش خمستعش ستعش سبعتعش "
+                 "تمنتعش تسعتعش عشرين").split()
+        self.assertEqual([self.say(n)[0] for n in range(21)], words)
+
+    def test_the_tens(self):
+        tens = "عشرين ثلاثين أربعين خمسين ستين سبعين تمانين تسعين".split()
+        self.assertEqual([self.say(n)[0] for n in range(20, 100, 10)], tens)
+
+    def test_hundreds_and_thousands(self):
+        self.assertEqual(
+            {n: self.say(n)[0] for n in (100, 200, 300, 400, 900, 1000, 2000, 3000, 4000, 100000, 2000000)},
+            {100: "مية", 200: "ميتين", 300: "ثلاثمية", 400: "أربعمية", 900: "تسعمية", 1000: "ألف", 2000: "ألفين",
+             3000: "ثلاث آلاف", 4000: "أربع آلاف", 100000: "مية ألف", 2000000: "مليونين"})
+
+    def test_the_unit_comes_before_the_ten_and_the_hundred_before_the_rest(self):
+        self.assertEqual([self.say(n)[0] for n in (21, 86, 101, 250, 1930)],
+                         ["واحد وعشرين", "ستة وتمانين", "مية وواحد", "ميتين وخمسين", "ألف وتسعمية وثلاثين"])
+        self.assertEqual(self.say(2341)[2], "ألفين وثلاث مية وواحد وأربعين")
+
+    def test_the_variants_carry_their_names(self):
+        spellings = spell("13", "apc")
+        self.assertEqual([(s.text, s.names) for s in spellings], [("ثلاتعش", frozenset()), ("تلتعش", frozenset({"phonetic"}))])
+        self.assertEqual(self.say(1930)[1:], ["ألف وتسعمية وتلاتين", "ألف وتسع مية وثلاثين"])
+
+    def test_the_count_before_a_thousand_takes_the_ending_of_the_teens(self):
+        self.assertEqual([self.say(n)[0] for n in (11000, 13000000)], ["حدعشر ألف", "ثلاتعشر مليون"])
+
+    def test_a_negative_number_and_a_gender_read(self):
+        self.assertEqual(self.say(-5)[0], "ناقص خمسة")
+        self.assertEqual(self.say(5, gender="feminine")[0], "خمسة")
+
+    def test_the_tags_that_read_this_lexicon(self):
+        for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
+            self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
+        self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+
+    def test_every_spelling_reads_back(self):
+        for value in list(range(1100)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 11000000, 999999999]:
+            for text in self.say(value):
+                with self.subTest(text=text):
+                    mentions = tag_numbers(text, "apc")
+                    self.assertEqual([(m.text, m.value) for m in mentions], [(text, str(value))])

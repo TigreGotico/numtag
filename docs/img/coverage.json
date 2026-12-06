@@ -5,16 +5,23 @@
   "fractions",
   "writer"
  ],
- "lexicons": 58,
+ "lexicons": 59,
  "totals": {
-  "cardinals": 58,
-  "ordinals": 57,
-  "fractions": 55,
-  "writer": 40
+  "cardinals": 59,
+  "ordinals": 58,
+  "fractions": 56,
+  "writer": 41
  },
  "rows": [
   {
    "lang": "an",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "apc",
    "cardinals": true,
    "ordinals": true,
    "fractions": true,

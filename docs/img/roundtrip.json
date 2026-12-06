@@ -181,6 +181,12 @@
    "share": 100.0
   },
   {
+   "lang": "apc",
+   "spellings": 236,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
    "lang": "ast",
    "spellings": 354,
    "failures": 0,
