@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "506a1c8f4935d91e9e6ec0c791728258faa5ae50",
+ "revision": "4c25d2fe23daed48b3963d97674a8c213655d731",
  "rows": [
   {
    "lang": "pt-PT",
@@ -93,7 +93,7 @@
  },
  "silver": 987,
  "silver_lexicons": 24,
- "part_silver": 1287,
+ "part_silver": 1289,
  "part_silver_lexicons": 36,
  "lexicons": 58,
  "no_writer": [
