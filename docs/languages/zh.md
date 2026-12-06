@@ -4,7 +4,7 @@
 covers: What numtag reads and writes in Chinese: the Han numerals, the words that hold a numeral and name no number, and the sources for each.
 source: numtag/lexicon/zh.json, tests/test_grammar_zh.py
 generated: no
-verify: python -c "from numtag import spell, tag_numbers; assert spell('105', 'zh')[0].text == '一百零五'; assert tag_numbers('一百零五天', 'zh')[0].value == '105'"
+verify: DOCS_FILES=docs/languages/zh.md python -m pytest -q -p no:cacheprovider tests/test_docs.py -k TestDocExamples
 see: index.md, ja.md, ../lexicon-format.md
 -->
 
@@ -15,11 +15,11 @@ The `zh` lexicon reads Chinese numbers written in Han numerals and in digits. Ch
 | Class | Words | Source |
 |---|---|---|
 | Digits | "〇" and "零" (0), "一" to "九" (1 to 9), "两" and "兩" (2) | CLDR 47 RBNF `zh`, `%spellout-numbering` and `%spellout-cardinal`. "两" from `%spellout-cardinal-alternate2`, "兩" from `zh_Hant` |
-| Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `zh`: "10: 十[→→];", "20: ←←十[→→];" |
+| Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `zh`: `10: 十[→→];`, `20: ←←十[→→];` |
 | Places | "百" (100), "千" (1000), "万" and "萬" (10^4), "亿" and "億" (10^8) | CLDR 47 RBNF `zh`, `%spellout-cardinal`. The Traditional forms from `zh_Hant` |
-| Gap mark | "零" or "〇" where a place is empty: "一百零五" is 105, "一千零五十" is 1050 | CLDR 47 RBNF `zh`, `%%cardinal3`: "1: 零=%spellout-numbering=;" |
-| Ordinals | "第" before a number: "第三" is 3rd, "第3" is 3rd | CLDR 47 RBNF `zh`: "0: 第=%spellout-numbering=;" |
-| Minus | "负" | CLDR 47 RBNF `zh`: "-x: 负→→;" |
+| Gap mark | "零" or "〇" where a place is empty: "一百零五" is 105, "一千零五十" is 1050 | CLDR 47 RBNF `zh`, `%%cardinal3`: `1: 零=%spellout-numbering=;` |
+| Ordinals | "第" before a number: "第三" is 3rd, "第3" is 3rd | CLDR 47 RBNF `zh`: `0: 第=%spellout-numbering=;` |
+| Minus | "负" | CLDR 47 RBNF `zh`: `-x: 负→→;` |
 
 ```python
 >>> from numtag import tag_numbers
@@ -47,4 +47,4 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 - The words of `unspaced_word` are glosses after CC-CEDICT, with no saved copy quoted. They are marked SILVER in the lexicon.
 
 ---
-[← Iberian languages and Occitan](ibero.md) · [Home](../index.md) · [Japanese →](ja.md)
+[← Slavic languages](slavic.md) · [Home](../index.md) · [Japanese →](ja.md)

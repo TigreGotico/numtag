@@ -192,5 +192,31 @@ Mirandese, long scale:
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Galician "mil e"
+
+In Galician, the table of cardinals in RAG Normas 16.1 writes "cento un", with no "e" after "cento". The table ends at "mil", so it shows no form after "mil". Text also writes "dous mil e vinte e seis", and a split reading gives a wrong value, so the "e" between groups is optional. Both forms read as one number.
+
+```python
+>>> read("A lei entra en vigor en dous mil e vinte e seis.", "gl")
+[('dous mil e vinte e seis', '2026')]
+>>> read("en dous mil vinte e seis", "gl")
+[('dous mil vinte e seis', '2026')]
+```
+
+> Maintainer ruling: "be lenient and read 'mil e' as one number"
+
+## Spanish "punto"
+
+Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco" is 2.5. The Ortografía (2010) recommends the point, and much of Latin America writes and says it. "el apartado 3 punto 2" reads 3.2, and that is the known cost.
+
+```python
+>>> read("El valor es dos punto cinco, o dos coma cinco.", "es")
+[('dos punto cinco', '2.5'), ('dos coma cinco', '2.5')]
+```
+
+> RAE-ASALE, Diccionario panhispánico de dudas, 2.ª edición, "punto": "En algunas áreas hispanohablantes, separa la parte entera de la parte decimal en los números escritos con cifras: π = 3.1416… En España y amplias zonas de América se usa para ello la coma (→ coma2, 5): π = 3,1416… Ambas opciones son válidas de acuerdo con la normativa internacional."
+
+> Sociedad Española de Astronomía, "¿Punto o coma?": "hasta 2010 recomendaban la coma (Diccionario panhispánico de dudas, 2005) mientras que ahora recomiendan el punto".
+
 ---
-[← French, Italian, Romanian, Basque, Indonesian and Malay](fr-it-ro-eu-id.md) · [Home](../index.md) · [Chinese →](zh.md)
+[← Portuguese](pt.md) · [Home](../index.md) · [French →](fr.md)

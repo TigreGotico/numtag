@@ -4,7 +4,7 @@
 covers: What numtag reads and writes in Hindi: the number words, the scale words and the sources for each.
 source: numtag/lexicon/hi.json, tests/gold/hi.jsonl
 generated: no
-verify: python -c "from numtag import spell, tag_numbers; assert spell('21', 'hi')[0].text == 'इक्कीस'; assert tag_numbers('इक्कीस', 'hi')[0].value == '21'"
+verify: DOCS_FILES=docs/languages/hi.md python -m pytest -q -p no:cacheprovider tests/test_docs.py -k TestDocExamples
 see: index.md, ../lexicon-format.md
 -->
 
@@ -33,4 +33,4 @@ The `hi` lexicon reads Hindi numbers in the Devanagari script and in Devanagari 
 - "अरब" and "खरब" also name places and peoples, so they give a mention only after a count: "सऊदी अरब" gives no mention, and "दो अरब" is 2000000000.
 
 ---
-[← Bengali](bn.md) · [Home](../index.md) · [Nepali →](ne.md)
+[← Greek, Arabic, Hebrew, Persian, Kabyle and Maltese](el-ar-he-fa-kab.md) · [Home](../index.md) · [Bengali →](bn.md)

@@ -1,0 +1,119 @@
+{
+ "repo": "TigreGotico/numtag-benchmark",
+ "revision": "52dd73ebd202b043bb21ba9343905c7f913abb0d",
+ "rows": [
+  {
+   "lang": "pt-PT",
+   "gold": 100.0,
+   "gold_rows": 14,
+   "silver": 99.0,
+   "silver_rows": 291
+  },
+  {
+   "lang": "pt-BR",
+   "gold": 100.0,
+   "gold_rows": 13,
+   "silver": 100.0,
+   "silver_rows": 293
+  },
+  {
+   "lang": "es-CO",
+   "gold": 100.0,
+   "gold_rows": 132,
+   "silver": 97.7,
+   "silver_rows": 178
+  },
+  {
+   "lang": "fr",
+   "gold": 98.3,
+   "gold_rows": 116,
+   "silver": 99.0,
+   "silver_rows": 300
+  },
+  {
+   "lang": "it",
+   "gold": 100.0,
+   "gold_rows": 121,
+   "silver": 100.0,
+   "silver_rows": 301
+  },
+  {
+   "lang": "de",
+   "gold": 93.4,
+   "gold_rows": 107,
+   "silver": 96.0,
+   "silver_rows": 327
+  },
+  {
+   "lang": "nl",
+   "gold": 100.0,
+   "gold_rows": 74,
+   "silver": 93.6,
+   "silver_rows": 219
+  },
+  {
+   "lang": "da",
+   "gold": 100.0,
+   "gold_rows": 52,
+   "silver": 99.6,
+   "silver_rows": 252
+  },
+  {
+   "lang": "kab",
+   "gold": 100.0,
+   "gold_rows": 2,
+   "silver": 75.2,
+   "silver_rows": 291
+  },
+  {
+   "lang": "hi",
+   "gold": 100.0,
+   "gold_rows": 128,
+   "silver": 97.3,
+   "silver_rows": 188
+  },
+  {
+   "lang": "bn",
+   "gold": 97.0,
+   "gold_rows": 139,
+   "silver": 76.5,
+   "silver_rows": 183
+  },
+  {
+   "lang": "mwr",
+   "gold": 100.0,
+   "gold_rows": 31,
+   "silver": 97.1,
+   "silver_rows": 280
+  }
+ ],
+ "read_rows": {
+  "gold": 1611,
+  "silver": 3252
+ },
+ "silver": 978,
+ "silver_lexicons": 24,
+ "part_silver": 1279,
+ "part_silver_lexicons": 36,
+ "lexicons": 58,
+ "no_writer": [
+  "az",
+  "bg",
+  "el",
+  "eo",
+  "et",
+  "fa",
+  "fi",
+  "fy",
+  "he",
+  "hr",
+  "hu",
+  "lt",
+  "mt",
+  "sk",
+  "sl",
+  "sq",
+  "sr",
+  "uk"
+ ]
+}

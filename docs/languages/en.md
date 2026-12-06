@@ -90,7 +90,7 @@ Digits around a spoken "point" make one decimal: "2 point 5" is 2.5. The digits 
 | `part_after_joiner_needs_article` | true | Wikipedia, "English numerals" |
 | `fraction_of_scale` | true | Cambridge Dictionary and Merriam-Webster, "quarter" |
 
-[../rulings.md](../rulings.md) quotes each source and shows each rule at work.
+The sections below quote each source and show each rule at work.
 
 > CLDR 49 RBNF en %spellout-ordinal: "20: twent[y->>|ieth];", "100: <%spellout-numbering< hundred[ >>|th];".
 
@@ -161,5 +161,83 @@ The Roman numeral after a name needs a cue. numtag reads the "X" after "Pius" an
 
 The gold row expects both, as 10 and 10.
 
+```python
+>>> from numtag import tag_vague_quantities
+```
+
+## The joiner "and"
+
+In English, "and" is optional between groups and after "hundred". Both forms read the same number.
+
+```python
+>>> read("The war ended in two thousand and one.", "en")
+[('two thousand and one', '2001')]
+>>> read("The war ended in two thousand one.", "en")
+[('two thousand one', '2001')]
+>>> read("The book has one hundred and one pages.", "en")
+[('one hundred and one', '101')]
+```
+
+> CLDR 49 RBNF en: %spellout-cardinal writes no "and" ("100: << hundred[ >>];", "1000: << thousand[ >>];") and %spellout-cardinal-verbose writes one before a last group below 100.
+
+> Wikipedia, "English numerals": in American English "many students are taught [...] not to use the word and anywhere in the whole part of a number, so it is not used before the tens and ones"; "Despite this rule, some Americans use the and in reading numbers containing tens and ones as an alternative".
+
+## A comma between classes
+
+In English, a comma after a scale word also links the next class, when that class is a hundred or more. Before a smaller group the comma ends the number, because English writes "and" there, not a comma.
+
+```python
+>>> read("The city has one million, two hundred thousand people.", "en")
+[('one million, two hundred thousand', '1200000')]
+>>> read("They printed two thousand, five of which were signed.", "en")
+[('two thousand', '2000'), ('five', '5')]
+```
+
+> Wikipedia, "English numerals", the table of spoken forms: "One thousand, two hundred (and) twenty-five" for 1225, "One thousand, nine hundred" for 1900, and "One thousand (and) fifty" for 1050, with no comma before a group below a hundred.
+
+## "one hundredth": a fraction or an ordinal
+
+In English "one hundredth" is a fraction or an ordinal. After "the" it is the ordinal. With no article it is the fraction.
+
+```python
+>>> read("We celebrated the one hundredth anniversary.", "en")
+[('one hundredth', '100')]
+>>> read("Each coin is worth one hundredth of a dollar.", "en")
+[('one hundredth', '0.01')]
+```
+
+> Wikipedia, "English numerals": "In spoken English, ordinal numerals and partitive numerals are identical with a few exceptions. Thus 'fifth' can mean the element between fourth and sixth, or the fraction created by dividing the unit into five pieces".
+
+## Two or a few: "a couple"
+
+In English, "a couple" and "a couple of" give two at the score of a homograph, 0.4, with `Reason.HOMOGRAPH`. The dictionaries give the phrase two senses: two, and a small number. numtag cannot tell the senses apart from the text. So it gives two and marks the mention as weak. Only the article makes "couple" a number. With a count before it, "couple" is the noun "two persons paired", and the count counts couples: "one couple" is 1, and "three couple dances" is 3. "The couple" names two persons and has no count, so it gives no number.
+
+```python
+>>> read("Roll a couple of dice.", "en")
+[('a couple', '2')]
+>>> [(m.value, m.confidence) for m in tag_numbers("Take a picture in a couple of seconds.", "en")]
+[('2', 0.4)]
+>>> read("The couple walked in.", "en")
+[]
+>>> read("One couple said they had waited for hours.", "en")
+[('One', '1')]
+```
+
+> Merriam-Webster, "couple", adjective: "two also : few"; noun sense 4: "an indefinite small number : few"; noun sense 1a: "two persons married, engaged, or otherwise romantically paired". Cambridge Dictionary, "couple", noun (SOME): "two or a few things that are similar or the same, or two or a few people who are in some way connected".
+
+Before a scale word or a collective, "a couple" and "a couple of" stand where the count would, as "a few" does. The words give no number, and `tag_vague_quantities` gives a magnitude: "a couple hundred" is a magnitude of a hundred. numtag has no weak count before a scale word. So it does not give 200 at the score of a homograph.
+
+```python
+>>> from numtag import tag_vague_quantities
+>>> read("It cost a couple hundred dollars.", "en")
+[]
+>>> [(q.text, q.kind.value, q.scale) for q in tag_vague_quantities("It cost a couple hundred dollars.", "en")]
+[('a couple hundred', 'magnitude', '100')]
+```
+
+> Merriam-Webster, usage guide: "It is most frequently used with periods of time a couple weeks and numbers. a couple hundred a couple dozen".
+
+A skill that needs one count can take the weak mention of "a couple" as 2. "een paar", "ein paar" and "a few" give no number: the skill uses its own default or asks the user for a number.
+
 ---
-[← Portuguese](pt.md) · [Home](../index.md) · [Greek, Arabic, Hebrew, Persian, Kabyle and Maltese →](el-ar-he-fa-kab.md)
+[← Bengali](bn.md) · [Home](../index.md) · [Uralic and Turkic languages →](uralic-turkic.md)

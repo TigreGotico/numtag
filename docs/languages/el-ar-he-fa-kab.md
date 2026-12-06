@@ -113,5 +113,39 @@ Maltese, short scale:
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Kabyle: "n" between a count and a scale noun, and the decimal marker
+
+A Kabyle count of a scale noun has "n" between the count and the noun: "kṛad n yimelyunen" is 3 x 10^6. The lexicon lists the word in `count_of`. The decimal marker "ticcert" is the Kabyle word for the comma sign. The words "tafrayt", "fasila" and "fasel" are SILVER: the leader-bench sentences write them and no saved source gives them.
+
+```python
+>>> read("Sɛiɣ kṛad n yimelyunen n yidularen.", "kab")
+[('kṛad n yimelyunen', '3000000')]
+>>> read("meyya d setta ticcert rebεa u sebεin", "kab")
+[('meyya d setta ticcert rebεa u sebεin', '106.74')]
+```
+
+> Tatoeba sentence 14128398 "Sɛiɣ kṛad n yimelyunen n yidularen." ("I have three million dollars."), 13729949 "Sɛiɣ 13 n yimelyunen n yidulaṛen." ("I have 13 million dollars.").
+
+> Mahrazi (2013), Lexique de didactique et des sciences du langage, Haut Commissariat à l'Amazighité, p. 111: "Virgule  ticcert / tiskert".
+
+## A joiner prefix before a number
+
+In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و in Arabic, written joined to the next word. A joiner inside a number stays in the span: "עשרים ושלוש" is 23. A joiner before the first word of a number is no part of it, so the span starts after the letter. A one-letter article or preposition glued to a number word ("בשלושה") stays in the span of that word.
+
+```python
+>>> read("עשרים ושלוש", "he")
+[('עשרים ושלוש', '23')]
+>>> read("קניתי ספר ועשרה עטים", "he")
+[('עשרה', '10')]
+>>> read("בשלושה ימים", "he")
+[('בשלושה', '3')]
+>>> read("ובשלושה ימים", "he")
+[('בשלושה', '3')]
+>>> read("بين 15 و20 درجة", "ar")
+[('15', '15'), ('20', '20')]
+```
+
+> CLDR RBNF, common/rbnf/he.xml: "1: ו=%spellout-numbering=;", "2: ושתיים;": ו is written joined to the next word. en.wiktionary "و", usage notes: "Arabic conjunctions and prepositions that have only one letter, such as وَ ( wa ) , are written as a prefix."
+
 ---
-[← English](en.md) · [Home](../index.md) · [Germanic languages →](germanic.md)
+[← Germanic languages](germanic.md) · [Home](../index.md) · [Hindi →](hi.md)

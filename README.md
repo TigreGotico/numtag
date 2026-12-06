@@ -43,16 +43,18 @@ A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an
 | [docs/index.md](docs/index.md) | The map of the documentation |
 | [docs/getting-started.md](docs/getting-started.md) | A walk-through of the first calls and the common tasks |
 | [docs/api.md](docs/api.md) | Every public name |
+| [docs/writing-numbers.md](docs/writing-numbers.md) | `spell`: write a number as words |
+| [docs/errors.md](docs/errors.md) | Each error of `spell` and what the caller does |
 | [docs/values.md](docs/values.md) | The value strings and how to convert them |
 | [docs/number-scale.md](docs/number-scale.md) | Long and short scale |
 | [docs/confidence-and-homographs.md](docs/confidence-and-homographs.md) | Articles, words with two meanings, low scores |
 | [docs/lexicon-format.md](docs/lexicon-format.md) | The format of a lexicon file, version by version |
-| [docs/rulings.md](docs/rulings.md) | The reading rules, each with its source |
+| [docs/reading-rules.md](docs/reading-rules.md) | The reading rules that hold in more than one language |
+| [docs/rulings.md](docs/rulings.md) | Where each reading rule is, with its source |
 | [docs/languages/index.md](docs/languages/index.md) | The support table and the score of each language |
 | [docs/adding-a-language.md](docs/adding-a-language.md) | How to add a language: the source rule, gold rows and test gates |
 | [docs/design.md](docs/design.md) | How the tagger works inside |
 | [docs/benchmarks.md](docs/benchmarks.md) | Accuracy against ovos-number-parser |
-| [docs/roadmap.md](docs/roadmap.md) | Planned features |
 
 Contributors and agents find the setup and test commands in [AGENTS.md](AGENTS.md).
 

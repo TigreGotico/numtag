@@ -88,7 +88,7 @@ The tagger (`numtag/tagger.py`) walks each run from left to right. At each posit
 | After a range cue, the first number ends at a joiner that splits the words into two numbers. The first is smaller. | "entre cem mil e um milhão" is 100000 and 1000000 |
 | The same words can split into two numbers at more than one joiner. The split with the fewest significant digits wins. A tie goes to the longest first number. | "mil milhões e mil e quinhentos milhões" is 10^9 and 1500000000 |
 
-[rulings.md](rulings.md) gives the sources and more examples.
+[reading-rules.md](reading-rules.md) and the language pages give the sources and more examples.
 
 The tagger then fills the other fields. The kind comes from the parse and the value, and the form from the tokens. The gender comes from the last word that shows one. The confidence comes from the article and ambiguity rules, and the number scale from the scale words.
 

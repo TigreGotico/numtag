@@ -4,7 +4,7 @@
 covers: What numtag reads and writes in Bengali: the number words, the scale words and the sources for each.
 source: numtag/lexicon/bn.json, tests/gold/bn.jsonl
 generated: no
-verify: python -c "from numtag import spell, tag_numbers; assert spell('21', 'bn')[0].text == 'একুশ'; assert tag_numbers('একুশ', 'bn')[0].value == '21'"
+verify: DOCS_FILES=docs/languages/bn.md python -m pytest -q -p no:cacheprovider tests/test_docs.py -k TestDocExamples
 see: index.md, ../lexicon-format.md
 -->
 
@@ -15,14 +15,14 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 | Class | Words | Source |
 |---|---|---|
 | 0 to 100 | one word for each number: "একুশ" is 21, "নিরানব্বই" is 99, "একশ" is 100 | Wiktionary, "Appendix:Bengali numerals", and Thompson, *Bengali* (2012), Appendix II |
-| Hundreds, read only | a count and "শ": "দুই শ" is 200; the writer writes "দুইশো" | Thompson: "200 du so"; the Bangla Academy dictionary, CLDR and Wiktionary write the hundred as one word |
-| Hundreds in one word | "একশো" to "নয়শো", "দুশো", "দুইশো": "সাতশো নিরানব্বই" is 799 | CLDR RBNF `bn`: "100: <<শো[ >>];", Thompson: "200 du so", Bangla Academy dictionary for "একশো" and "চারশো" |
+| Hundreds, read only | a count and "শ": "দুই শ" is 200. The writer writes "দুইশো" | Thompson: "200 du so". The Bangla Academy dictionary, CLDR and Wiktionary write the hundred as one word |
+| Hundreds in one word | "একশো" to "নয়শো", "দুশো", "দুইশো": "সাতশো নিরানব্বই" is 799 | CLDR RBNF `bn`: `100: <<শো[ >>];`, Thompson: "200 du so", Bangla Academy dictionary for "একশো" and "চারশো" |
 | Classifiers | "-টা", "-টো", "-টে", "-টি", "-জন", "-খানা", "-খানি" on the last word of a number: "সাতচল্লিশটা" is 47, "দুটো" is 2 | Thompson, 5.2.5: "tais added to numbers with count nouns" |
 | Scale words | "হাজার" (10^3), "লাখ" and "লক্ষ" (10^5), "কোটি" (10^7) | Wiktionary, and Thompson for হাজার and লাখ |
 | Ordinals | "প্রথম" to "দশম", 1st to 10th | Wiktionary, and Thompson, "ordinal numbers" |
-| Ordinals past 10 | the cardinal and "তম": "আটান্নতম" is 58th, "একশো আটান্নতম" is 158th, "এক হাজারতম" is 1000th | CLDR RBNF `bn`: "11: =%spellout-cardinal=তম;", Wiktionary rows 31 to 98 |
+| Ordinals past 10 | the cardinal and "তম": "আটান্নতম" is 58th, "একশো আটান্নতম" is 158th, "এক হাজারতম" is 1000th | CLDR RBNF `bn`: `11: =%spellout-cardinal=তম;`, Wiktionary rows 31 to 98 |
 | Sanskrit ordinals | "একাদশ" to "বিংশ", 11th to 20th, and "ত্রয়োবিংশ", "অষ্টবিংশ", "ঊনত্রিংশ", "ত্রিংশ" | Wiktionary, the Ordinal column |
-| Decimals | "দশমিক" and one word for each digit: "বিশ দশমিক তিন আট" is 20.38 | CLDR RBNF `bn`: "x.x: << দশমিক >>;" |
+| Decimals | "দশমিক" and one word for each digit: "বিশ দশমিক তিন আট" is 20.38 | CLDR RBNF `bn`: `x.x: << দশমিক >>;` |
 | Half | "অর্ধেক", "আধ", "আধা" | Wiktionary, and Thompson: "adha/adh half" |
 | Fractions | the denominator, "ভাগের", the numerator and "ভাগ": "দশ ভাগের ছয় ভাগ" is 6/10. "শতকরা ছয় ভাগ" is 6/100 | Thompson, 9.3.1: "x parts y parts". Bangla Academy dictionary: "তিন ভাগের এক ভাগ", "শতকরা" |
 | Named parts | "তৃতীয়াংশ" (3), "চতুর্থাংশ" (4), "দশমাংশ" (10) after the numerator: "দুই-তৃতীয়াংশ" is 2/3, "এক চতুর্থাংশ" is 1/4 | Bangla Academy dictionary: "তিন-চতুর্থাংশ", "এক চতুর্থাংশ". Wiktionary for "দশমাংশ". No saved source prints "তৃতীয়াংশ" |
@@ -38,11 +38,11 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 ## Limits
 
 - "একটা" and "একটি" also mark an indefinite noun ("a"), but they read as the number 1.
-- The reader does not read "ঋণ" as minus, because "ঋণ" also means "loan": "ঋণ পাঁচ" reads as 5. The writer writes -5 as "ঋণ পাঁচ" (CLDR RBNF `bn`: "-x: ঋণ >>;").
+- The reader does not read "ঋণ" as minus, because "ঋণ" also means "loan": "ঋণ পাঁচ" reads as 5. The writer writes -5 as "ঋণ পাঁচ" (CLDR RBNF `bn`: `-x: ঋণ >>;`).
 - The writer writes ordinals past 10 only with "তম". It reads the Sanskrit ordinals but does not write them.
 - No saved Bengali source spells the digits after "দশমিক". The writer reads each digit as one cardinal.
 - The writer writes 1/2 as "আধা", a fraction of 3 or 4 with the named part ("দুই-তৃতীয়াংশ"), and every other fraction with "ভাগের" ("একশো ভাগের ছয় ভাগ"). It does not write "শতকরা".
 - A suffix on the last "ভাগ" ("ভাগই", "ভাগে") stops the fraction reading.
 
 ---
-[← Baltic languages](baltic.md) · [Home](../index.md) · [Hindi →](hi.md)
+[← Hindi](hi.md) · [Home](../index.md) · [English →](en.md)
