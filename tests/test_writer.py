@@ -405,6 +405,18 @@ class TestHindi(unittest.TestCase):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL, gender="feminine") for n in ("1", "5", "21")],
                          ["पहली", "पाँचवीं", "इक्कीसवीं"])
 
+    def test_the_cldr_spellings_follow_the_khn_words(self):
+        """KHN 2016 §5.1 p. 52 writes चवालीस, तिरपन, सतासी; CLDR hi writes चौवालीस, तिरेपन, सत्तासी."""
+        rows = {"17387825": "एक करोड़ तिहत्तर लाख सत्तासी हज़ार आठ सौ पच्चीस",
+                "16125044": "एक करोड़ इकसठ लाख पच्चीस हज़ार चौवालीस",
+                "853": "आठ सौ तिरेपन",
+                "6687532": "छियासठ लाख सत्तासी हज़ार पाँच सौ बत्तीस"}
+        for value, gold in rows.items():
+            self.assertIn(gold, [s.text for s in spell(value, "hi")], value)
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(gold, "hi")], [(gold, value)], value)
+        self.assertEqual([[s.text for s in spell(n, "hi")] for n in ("44", "53", "87")],
+                         [["चवालीस", "चौवालीस"], ["तिरपन", "तिरेपन"], ["सतासी", "सत्तासी"]])
+
     def test_a_fraction_reads_over(self):
         self.assertEqual([self.say(f) for f in ("1/5", "13/47")], ["एक बटा पाँच", "तेरह बटा सैंतालीस"])
 
@@ -885,6 +897,18 @@ class TestItalian(unittest.TestCase):
     def test_a_compound_that_ends_in_three_takes_the_accent(self):
         self.assertEqual([self.say(n) for n in ("3", "23", "1003", "2003", "100003", "23000", "1000003")],
                          ["tre", "ventitré", "milletré", "duemilatré", "centomilatré", "ventitremila", "un milione tre"])
+
+    def test_a_masculine_one_offers_the_full_uno_after_the_apocope(self):
+        """CLDR RBNF it %spellout-numbering gives the bare «uno»; %spellout-cardinal-masculine the «un» before a noun."""
+        rows = {"1": "uno", "171": "centosettantuno", "251": "duecentocinquantuno", "681": "seicentottantuno",
+                "5991": "cinquemilanovecentonovantuno", "8341": "ottomilatrecentoquarantuno",
+                "21551": "ventunomilacinquecentocinquantuno",
+                "2247751": "due milioni duecentoquarantasettemilasettecentocinquantuno",
+                "4026501": "quattro milioni ventiseimilacinquecentouno",
+                "5284771": "cinque milioni duecentottantaquattromilasettecentosettantuno"}
+        for value, gold in rows.items():
+            self.assertIn(gold, [s.text for s in spell(value, "it", gender="masculine")], value)
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(gold, "it")], [(gold, value)], value)
 
     def test_only_a_bare_one_takes_the_feminine(self):
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "21")], ["una", "ventuno"])
