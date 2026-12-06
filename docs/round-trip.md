@@ -51,7 +51,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | Language | Cardinal | Ordinal | Fraction | Decimal | Negative |
 |---|---|---|---|---|---|
 | pt-PT | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
-| pt-BR | 207/207 | 34/34 | 81/83 | 4/4 | 5/5 |
+| pt-BR | 209/209 | 34/34 | 83/85 | 5/5 | 5/5 |
 | es | 207/207 | 41/42 | 83/84 | 4/4 | 5/5 |
 | fr-FR | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | it | 220/220 | 36/37 | 51/82 | 6/6 | 5/5 |

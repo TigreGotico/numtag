@@ -1496,13 +1496,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 207
+   "spellings": 209
   },
   "decimal": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 4
+   "spellings": 5
   },
   "fraction": {
    "examples": [
@@ -1524,7 +1524,7 @@
    ],
    "failures": 2,
    "not_written": 0,
-   "spellings": 83
+   "spellings": 85
   },
   "negative": {
    "examples": [],

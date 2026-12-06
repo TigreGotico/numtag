@@ -79,15 +79,16 @@ def cardinal(name, one, three="tré", cento=("o", ""), count="count-mila", mille
     return [(name, rules)] + sets
 
 
-def ordinal(name, e, one_word=False):
+def ordinal(name, e, one_word=False, elide=False):
     """An ordinal rule set and its tails, with the ending ``e``: "o" (masculine) or "a" (feminine).
-    ``one_word`` writes 1001 as one word."""
+    ``one_word`` writes 1001 as one word; ``elide`` drops the "o" of "cento" before "ottesimo"."""
     def esim(word):
         return word[:-1] + e
     rules = [R("-x", "meno →→")] + [R(i, esim(w)) for i, w in enumerate(ORDINALS)]
     rules += [R(10 + i, esim(f"{w[:-1]}esimo")) for i, w in enumerate(UNITS[10:]) if i]
     rules += [R(20 + 10 * i, f"{stem}→%{name}-{v}→") for i, (stem, v) in enumerate(TENS)]
-    rules += [R(100, f"cent→%{name}-o→"), R(200, f"←%cardinal-m←cent→%{name}-o→"),
+    cento = f"{name}-cento" if elide else f"{name}-o"
+    rules += [R(100, f"cent→%{cento}→"), R(200, f"←%cardinal-m←cent→%{cento}→"),
               R(1000, f"mill→%{name}-mille→"), R(2000, f"←%count-mila←mil→%{name}-mila→")]
     for exponent, singular, _ in SCALES:
         stem, joined = singular[:-1], f"{name}-scale" if singular.endswith("e") else f"{name}-o"
@@ -99,6 +100,8 @@ def ordinal(name, e, one_word=False):
         if v == "o":  # after "cent": "centottantesimo"
             tails += [R(80, f"=%{name}="), R(90, f"o=%{name}=")]
         sets.append((f"{name}-{v}", tails))
+    if elide:  # after "cent": "centottesimo"
+        sets.append((f"{name}-cento", [R(8, esim("ottesimo")) if r["value"] == "8" else r for r in dict(sets)[f"{name}-o"]]))
     # after "mill": "millesimo", "milleunesimo"; after "mil" of a count of thousands: "duemillesimo", "duemilaunesimo"
     first = R(1, "e" + esim("unesimo")) if one_word else R(1, f"{esim('esimo')} {esim('primo')}", TRECCANI_ORDINALE)
     split = [first, R(2, f"{esim('esimo')} {esim('secondo')}"),
@@ -117,7 +120,8 @@ sets = (cardinal("numbering", "uno") + cardinal("cardinal-m", "un") + [("cardina
 sets += (cardinal("numbering-centoottanta", "uno", cento=("o", "o"))
          + cardinal("numbering-ventunmila", "uno", count="count-mila-un") + cardinal("count-mila-un", "un", three="tre")
          + cardinal("numbering-mille-e", "uno", mille_e=True) + cardinal("numbering-centuno", "uno", cento=("", ""))
-         + ordinal("ordinal-m-milleunesimo", "o", one_word=True) + ordinal("ordinal-f-milleunesima", "a", one_word=True))
+         + ordinal("ordinal-m-milleunesimo", "o", one_word=True) + ordinal("ordinal-f-milleunesima", "a", one_word=True)
+         + ordinal("ordinal-m-centottesimo", "o", elide=True) + ordinal("ordinal-f-centottesima", "a", elide=True))
 SECOND = ("numbering-centoottanta", "numbering-ventunmila", "numbering-mille-e", "numbering-centuno")
 CRUSCA_FILE = CRUSCA_1077 + " (Papers: Languages/Romance/Italian/numerals/crusca_numeri_in_lettere_1077.txt)"
 TRECCANI_MILLE = ("Treccani, Vocabolario, «mille» (Papers: Languages/Romance/Italian/numerals/treccani_vocabolario_mille.txt): "
@@ -129,7 +133,7 @@ TRECCANI_ORDINALE = ("Treccani, Vocabolario, ordinale (Papers: Languages/Romance
                      "«decimo, undicesimo o undecimo o decimoprimo»; «Per singoli ordinali, esistono infine forme "
                      "latineggianti: undecimo, duodecimo, vigesimo».")
 ORDINAL_M = [{"ruleset": "ordinal-m", "reason": "standard"}] + [
-    {"ruleset": f"ordinal-m-{word}", "reason": "variant_spelling"} for word in ELEVENTH + ("milleunesimo",)]
+    {"ruleset": f"ordinal-m-{word}", "reason": "variant_spelling"} for word in ELEVENTH + ("milleunesimo", "centottesimo")]
 SOURCES = {
     "numbering": CLDR + ", %spellout-numbering, with the scale words of this lexicon. " + CRUSCA_108,
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine: \"un\" and \"ventun\" before a noun. The standalone form, "
@@ -156,6 +160,10 @@ SOURCES = {
                          "of \"cento\" and one",
     "ordinal-m-milleunesimo": CRUSCA_FILE + ": \"1001: milleunesimo.\" The second spelling of the ordinal of 1001",
     "ordinal-f-milleunesima": "the feminine of ordinal-m-milleunesimo",
+    "ordinal-m-centottesimo": CRUSCA_FILE + ": \"108: centootto, meno bene centotto\"; Enciclopedia dell'Italiano "
+                              "(Treccani, 2010-11), «numerali», ex. 29: \"centootto [raramente centotto]\". The ordinal "
+                              "of the rarer cardinal. en.wiktionary, centotto (Papers/Languages/Romance/Italian/wiktionary_en_centotto.html): \"Ordinal: centoottesimo, centottesimo\". SILVER: no saved grammar prints \"centottesimo\"",
+    "ordinal-f-centottesima": "the feminine of ordinal-m-centottesimo",
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a tail of " + SOURCES[name.rsplit("-", 1)[0]].split(",")[0],
                    "rules": rules} for name, rules in sets}
@@ -173,7 +181,8 @@ block = {
         "ordinal": {"variants": ORDINAL_M,
                     "gender": {"masculine": ORDINAL_M,
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"},
-                                            {"ruleset": "ordinal-f-milleunesima", "reason": "variant_spelling"}]},
+                                            {"ruleset": "ordinal-f-milleunesima", "reason": "variant_spelling"},
+                                            {"ruleset": "ordinal-f-centottesima", "reason": "variant_spelling"}]},
                     "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "virgola", "places": 3, "variant_read": ["number"],

@@ -1,6 +1,6 @@
 {
  "repo": "TigreGotico/numtag-benchmark",
- "revision": "52dd73ebd202b043bb21ba9343905c7f913abb0d",
+ "revision": "506a1c8f4935d91e9e6ec0c791728258faa5ae50",
  "rows": [
   {
    "lang": "pt-PT",
@@ -39,7 +39,7 @@
   },
   {
    "lang": "de",
-   "gold": 93.4,
+   "gold": 96.3,
    "gold_rows": 107,
    "silver": 96.0,
    "silver_rows": 327
@@ -74,9 +74,9 @@
   },
   {
    "lang": "bn",
-   "gold": 97.0,
+   "gold": 97.8,
    "gold_rows": 139,
-   "silver": 76.5,
+   "silver": 78.1,
    "silver_rows": 183
   },
   {
@@ -93,7 +93,7 @@
  },
  "silver": 978,
  "silver_lexicons": 24,
- "part_silver": 1279,
+ "part_silver": 1281,
  "part_silver_lexicons": 36,
  "lexicons": 58,
  "no_writer": [
