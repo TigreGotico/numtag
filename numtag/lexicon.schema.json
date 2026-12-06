@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 23",
+  "title": "numtag lexicon, format version 24",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 23
+      "const": 24
     },
     "extends": {
       "type": "string"
@@ -50,6 +50,7 @@
         "joiner_tens_units": {"properties": {"value": {"enum": ["required", "optional", "never"]}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_thousand_hundreds": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_after_hundred_one": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "joiner_glued_one": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "half_unit_hyphen": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_thousand_one_only": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_unit_ten": {"properties": {"value": {"enum": ["required", "optional", "never"], "default": "required"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

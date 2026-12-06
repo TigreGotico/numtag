@@ -44,6 +44,27 @@ The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, th
 [('tusen og to', '1002')]
 ```
 
+## "und" glued before a one
+
+German writes "und" inside one word between a hundred or a thousand and a one. Duden gives the digits of "hundertundein" and "tausendundein":
+
+> "Schreibung in Ziffern 101"
+
+> "Schreibung in Ziffern 1001"
+
+The joiner and the one close the word, and the one takes the case ending of its noun. The lexicon setting `joiner_glued_one` turns this reading on, and only the German lexicon sets it. With spaces, "und" joins no part of the number, and "und" before another number is no part of the word.
+
+```python
+>>> read('Er las tausendundeine Nacht.', 'de')
+[('tausendundeine', '1001')]
+>>> read('Sie las hundertundeinen Krimi.', 'de')
+[('hundertundeinen', '101')]
+>>> read('Sie las hundert und einen Krimi.', 'de')
+[('hundert', '100'), ('einen', '1')]
+>>> read('Sie las hundertundzwei Krimis.', 'de')
+[]
+```
+
 ## A fraction in the same word as the whole
 
 German writes a whole number and a quarter as one word. The fraction keeps its own count, so "zweieinviertel" is 2 + 1/4. Duden gives the digits of "eindreiviertel":
