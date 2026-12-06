@@ -264,6 +264,13 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 14, Cardinal: \"চোদ্দো (cōddō)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"14 couddo\""
   },
   {
+   "word": "চৌদ্দ",
+   "role": "unit",
+   "value": "14",
+   "stems": {"চৌদ্দ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 373 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_chaudda.html), entry চৌদ্দ: \"চৌদ্দ caudda (for.) n. & a. fourteen.\"; p. 371 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_choddo.html), entry চোদ্দো: \"coddo, coddui coll. variants of চৌদ্দ and চৌদ্দই respectively.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), p. 476 (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p476_choddo_150dpi.png): \"চোদ্দো /চোদদো/ [স. চতুর্দশ ৯] বি. ১৪ সংখ্যা। বিণ, ১৪ সংখ্যক; “চৌদ্দ'-র কথ্য\"; later spelling, after চোদ্দো"
+  },
+  {
    "word": "পনেরো",
    "role": "unit",
    "value": "15",
@@ -297,6 +304,13 @@
    "value": "19",
    "stems": {"উনিশ": ["bn.classifier"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 19, Cardinal: \"উনিশ (uniś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"19 unis\""
+  },
+  {
+   "word": "ঊনিশ",
+   "role": "unit",
+   "value": "19",
+   "stems": {"ঊনিশ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊনিশ: \"ঊনিশ ūniśa alt, spell. of উনিশ\"; later spelling"
   },
   {
    "word": "বিশ",
@@ -362,11 +376,18 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 27, Cardinal: \"সাতাশ (śataś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"27 satas/satais\""
   },
   {
+   "word": "আটাশ",
+   "role": "unit",
+   "value": "28",
+   "stems": {"আটাশ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_atasha.html), entry আটাশ, আঠাশ: \"আটাশ, আঠাশ āṭāśa, āṭhāśa a. & n. twenty-eight.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), p. 136 (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p136_atash_crop300dpi.png): \"আটাশ /আটাশ্‌/ [স. আষ্টাবিংশতি ৯] বি. ২৮ সংখ্যা\"; first spelling, before আঠাশ"
+  },
+  {
    "word": "আঠাশ",
    "role": "unit",
    "value": "28",
    "stems": {"আঠাশ": ["bn.classifier"]},
-   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 28, Cardinal: \"আঠাশ (aṭhaś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"28 atas  /atais\""
+   "source": "Later spelling, after আটাশ (Samsad p. 106 \"আটাশ, আঠাশ āṭāśa, āṭhāśa a. & n. twenty-eight.\"). en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 28, Cardinal: \"আঠাশ (aṭhaś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"28 atas  /atais\""
   },
   {
    "word": "উনত্রিশ",
@@ -374,6 +395,13 @@
    "value": "29",
    "stems": {"উনত্রিশ": ["bn.classifier"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 29, Cardinal: \"উনত্রিশ (untriś), উনতিরিশ (untiriś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"29 undtris\""
+  },
+  {
+   "word": "ঊনত্রিশ",
+   "role": "unit",
+   "value": "29",
+   "stems": {"ঊনত্রিশ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~ত্রিংশৎ, ~ত্রিশ a. & n. twenty-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনত্রিশ"
   },
   {
    "word": "উনতিরিশ",
@@ -460,6 +488,13 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 39, Cardinal: \"উনচল্লিশ (uncolliś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"39 undcdllis\""
   },
   {
+   "word": "ঊনচল্লিশ",
+   "role": "unit",
+   "value": "39",
+   "stems": {"ঊনচল্লিশ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~চত্বারিংশৎ, ~চল্লিশ a. & n. thirty-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনচল্লিশ"
+  },
+  {
    "word": "চল্লিশ",
    "role": "unit",
    "value": "40",
@@ -530,6 +565,13 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 49, Cardinal: \"উনপঞ্চাশ (unponcaś)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"49 undpahcas\""
   },
   {
+   "word": "ঊনপঞ্চাশ",
+   "role": "unit",
+   "value": "49",
+   "stems": {"ঊনপঞ্চাশ": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~পঞ্চাশ, ~পঞ্চাশৎ a. & n. forty-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনপঞ্চাশ"
+  },
+  {
    "word": "পঞ্চাশ",
    "role": "unit",
    "value": "50",
@@ -551,11 +593,18 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 52, Cardinal: \"বাহান্ন (bahanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"52 bahanné\""
   },
   {
+   "word": "তিপ্পান্ন",
+   "role": "unit",
+   "value": "53",
+   "stems": {"তিপ্পান্ন": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 460 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_tippanna.html), entry তিপ্পান্ন: \"তিপ্পান্ন tippānna n. & a. fifty-three.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016), p. 603, entry of ৫৩ সংখ্যা, pronunciation /তিপ্পানন্নো/ (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p603_tippanna_crop300dpi.png, page image); first spelling, before তিপান্ন"
+  },
+  {
    "word": "তিপান্ন",
    "role": "unit",
    "value": "53",
    "stems": {"তিপান্ন": ["bn.classifier"]},
-   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 53, Cardinal: \"তিপান্ন (tipanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"53 tippannd\""
+   "source": "SILVER, later spelling: in neither Samsad nor Adhunik Bangla Abhidhan, the writer offers it after তিপ্পান্ন. en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 53, Cardinal: \"তিপান্ন (tipanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"53 tippannd\""
   },
   {
    "word": "চুয়ান্ন",
@@ -572,11 +621,18 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 55, Cardinal: \"পঞ্চান্ন (poncanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"55 paAcannd\""
   },
   {
+   "word": "ছাপ্পান্ন",
+   "role": "unit",
+   "value": "56",
+   "stems": {"ছাপ্পান্ন": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 379 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_chappanna.html), entry ছাপ্পান্ন: \"ছাপ্পান্ন chāppānna n. & a. fifty-six.\"; Bangla Academy, Adhunik Bangla Abhidhan (2016), p. 487, entry of ৫৬ সংখ্যা, pronunciation /ছাপ্পান্নো/ (Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_p487_chhappanna_crop300dpi.png, page image); first spelling, before ছাপান্ন"
+  },
+  {
    "word": "ছাপান্ন",
    "role": "unit",
    "value": "56",
    "stems": {"ছাপান্ন": ["bn.classifier"]},
-   "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 56, Cardinal: \"ছাপান্ন (chapanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"56 chappanné\""
+   "source": "SILVER, later spelling: in neither Samsad nor Adhunik Bangla Abhidhan, the writer offers it after ছাপ্পান্ন. en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 56, Cardinal: \"ছাপান্ন (chapanno)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"56 chappanné\""
   },
   {
    "word": "সাতান্ন",
@@ -598,6 +654,13 @@
    "value": "59",
    "stems": {"উনষাট": ["bn.classifier"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 59, Cardinal: \"উনষাট (unośaṭ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"59 undsat\""
+  },
+  {
+   "word": "ঊনষাট",
+   "role": "unit",
+   "value": "59",
+   "stems": {"ঊনষাট": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~ষাট a. & n. fifty-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনষাট"
   },
   {
    "word": "ষাট",
@@ -670,6 +733,13 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 69, Cardinal: \"উনসত্তর (unośottor)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"69 undsdttdr\""
   },
   {
+   "word": "ঊনসত্তর",
+   "role": "unit",
+   "value": "69",
+   "stems": {"ঊনসত্তর": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~সত্তর, ~সপ্ততি a. & n. sixty-nine\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনসত্তর"
+  },
+  {
    "word": "সত্তর",
    "role": "unit",
    "value": "70",
@@ -740,6 +810,13 @@
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 79, Cardinal: \"উনআশি (unaśi)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"79 undasi\""
   },
   {
+   "word": "ঊনআশি",
+   "role": "unit",
+   "value": "79",
+   "stems": {"ঊনআশি": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~আশি a. & n. seventy-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উনআশি"
+  },
+  {
    "word": "আশি",
    "role": "unit",
    "value": "80",
@@ -808,6 +885,13 @@
    "value": "89",
    "stems": {"উননব্বই": ["bn.classifier"]},
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 89, Cardinal: \"উননব্বই (unonbboi)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"89 undndbbdi\""
+  },
+  {
+   "word": "ঊননব্বই",
+   "role": "unit",
+   "value": "89",
+   "stems": {"ঊননব্বই": ["bn.classifier"]},
+   "source": "Samsad Bengali-English Dictionary (DSAL), p. 174 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_long.html), entry ঊন: \"~নবতি, ~নব্বই a. & n. eighty-nine.\"; p. 159 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_una_short.html), entry উন: \"উন una alt. spell. of ঊন\"; reader form, later spelling of উননব্বই"
   },
   {
    "word": "নব্বই",
@@ -898,14 +982,21 @@
    "role": "hundred",
    "value": "200",
    "stems": {"দুইশো": ["bn.classifier"]},
-   "source": "SILVER (CLDR only): CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\" with \"2: দুই;\""
+   "source": "Later spelling, after দুশো. SILVER (CLDR only): CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\" with \"2: দুই;\""
   },
   {
    "word": "দুশো",
    "role": "hundred",
    "value": "200",
    "stems": {"দুশো": ["bn.classifier"]},
-   "source": "SILVER (Thompson only, transliteration): Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"200 du $6\" (OCR of \"du śo\")"
+   "source": "Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan_abhidhan_2005_ia.pdf), headword দুশো (page image Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf225_dusho_crop300dpi.png, PDF page 225); Akademi Banan Bidhi, rule 31.5 p. 562 (page image Papers/Languages/Indo-Aryan/Bengali/akademi_banabidhi_p562_rule31_5_dusho_crop.png); first spelling of 200. Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"200 du $6\" (OCR of \"du śo\")"
+  },
+  {
+   "word": "দেড়শো",
+   "role": "hundred",
+   "value": "150",
+   "stems": {"দেড়শো": ["bn.classifier"]},
+   "source": "Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan_abhidhan_2005_ia.pdf), headword দেড়শো (page image Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf227_deroshoo_crop300dpi.png, PDF page 227); later spelling of 150, the writer offers it after একশো পঞ্চাশ"
   },
   {
    "word": "তিনশো",
@@ -1363,6 +1454,12 @@
    "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"সাতাশ\" of this lexicon"
   },
   {
+   "word": "আটাশতম",
+   "role": "ordinal",
+   "value": "28",
+   "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"আটাশ\" of this lexicon"
+  },
+  {
    "word": "আঠাশতম",
    "role": "ordinal",
    "value": "28",
@@ -1525,6 +1622,12 @@
    "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"বাহান্ন\" of this lexicon; en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 52, Ordinal: \"বাহান্নতম (bahannotom)\""
   },
   {
+   "word": "তিপ্পান্নতম",
+   "role": "ordinal",
+   "value": "53",
+   "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"তিপ্পান্ন\" of this lexicon"
+  },
+  {
    "word": "তিপান্নতম",
    "role": "ordinal",
    "value": "53",
@@ -1541,6 +1644,12 @@
    "role": "ordinal",
    "value": "55",
    "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"পঞ্চান্ন\" of this lexicon"
+  },
+  {
+   "word": "ছাপ্পান্নতম",
+   "role": "ordinal",
+   "value": "56",
+   "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"ছাপ্পান্ন\" of this lexicon"
   },
   {
    "word": "ছাপান্নতম",
@@ -2118,7 +2227,7 @@
         {"value": "25", "text": "পঁচিশ;"},
         {"value": "26", "text": "ছাব্বিশ;"},
         {"value": "27", "text": "সাতাশ;"},
-        {"value": "28", "text": "আঠাশ;"},
+        {"value": "28", "text": "আটাশ;"},
         {"value": "29", "text": "উনত্রিশ;"},
         {"value": "30", "text": "তিরিশ;"},
         {"value": "31", "text": "একত্রিশ;"},
@@ -2143,10 +2252,10 @@
         {"value": "50", "text": "পঞ্চাশ;"},
         {"value": "51", "text": "একান্ন;"},
         {"value": "52", "text": "বাহান্ন;"},
-        {"value": "53", "text": "তিপান্ন;"},
+        {"value": "53", "text": "তিপ্পান্ন;"},
         {"value": "54", "text": "চুয়ান্ন;"},
         {"value": "55", "text": "পঞ্চান্ন;"},
-        {"value": "56", "text": "ছাপান্ন;"},
+        {"value": "56", "text": "ছাপ্পান্ন;"},
         {"value": "57", "text": "সাতান্ন;"},
         {"value": "58", "text": "আটান্ন;"},
         {"value": "59", "text": "উনষাট;"},
@@ -2195,7 +2304,18 @@
         {"value": "100000", "text": "←← লাখ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
       ]},
-      "hundreds": {"source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the count of hundreds and শো as one word", "rules": [
+      "hundreds": {"source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the count of hundreds and শো as one word; Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf225_dusho_crop300dpi.png, page image): the headword দুশো for 200", "rules": [
+        {"value": "1", "text": "একশো;"},
+        {"value": "2", "text": "দুশো;"},
+        {"value": "3", "text": "তিনশো;"},
+        {"value": "4", "text": "চারশো;"},
+        {"value": "5", "text": "পাঁচশো;"},
+        {"value": "6", "text": "ছয়শো;"},
+        {"value": "7", "text": "সাতশো;"},
+        {"value": "8", "text": "আটশো;"},
+        {"value": "9", "text": "নয়শো;"}
+      ]},
+      "hundreds-later": {"source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. “চারশত'র কথ্য\": the count of hundreds with the CLDR word দুইশো", "rules": [
         {"value": "1", "text": "একশো;"},
         {"value": "2", "text": "দুইশো;"},
         {"value": "3", "text": "তিনশো;"},
@@ -2210,6 +2330,115 @@
         {"value": "-x", "text": "ঋণ →→;"},
         {"value": "0", "text": "=%cardinal=;"},
         {"value": "100000", "text": "←%cardinal← লক্ষ[ →%cardinal→];"},
+        {"value": "10000000", "text": "←← কোটি[ →→];"}
+      ]},
+      "cardinal-later": {"source": "Samsad Bengali-English Dictionary (DSAL), p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_atasha.html): \"আটাশ, আঠাশ\"; p. 174 (samsad_dsal_una_long.html): \"ঊন\"; p. 159 (samsad_dsal_una_short.html): \"উন una alt. spell. of ঊন\"; p. 925 (samsad_dsal_lakha_coll.html): \"লাখ lākha coll. var. of লক্ষ2\"; p. 371 (samsad_dsal_choddo.html): \"coll. variants of চৌদ্দ\"; the forms তিপান্ন and ছাপান্ন are in neither dictionary (SILVER); Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf227_deroshoo_crop300dpi.png, page image): the headword দেড়শো; the count of hundreds with দুইশো is SILVER (CLDR only): the cardinal with every later spelling together", "rules": [
+        {"value": "-x", "text": "ঋণ →→;"},
+        {"value": "0", "text": "শূন্য;"},
+        {"value": "1", "text": "এক;"},
+        {"value": "2", "text": "দুই;"},
+        {"value": "3", "text": "তিন;"},
+        {"value": "4", "text": "চার;"},
+        {"value": "5", "text": "পাঁচ;"},
+        {"value": "6", "text": "ছয়;"},
+        {"value": "7", "text": "সাত;"},
+        {"value": "8", "text": "আট;"},
+        {"value": "9", "text": "নয়;"},
+        {"value": "10", "text": "দশ;"},
+        {"value": "11", "text": "এগারো;"},
+        {"value": "12", "text": "বারো;"},
+        {"value": "13", "text": "তেরো;"},
+        {"value": "14", "text": "চৌদ্দ;"},
+        {"value": "15", "text": "পনেরো;"},
+        {"value": "16", "text": "ষোলো;"},
+        {"value": "17", "text": "সতেরো;"},
+        {"value": "18", "text": "আঠারো;"},
+        {"value": "19", "text": "ঊনিশ;"},
+        {"value": "20", "text": "কুড়ি;"},
+        {"value": "21", "text": "একুশ;"},
+        {"value": "22", "text": "বাইশ;"},
+        {"value": "23", "text": "তেইশ;"},
+        {"value": "24", "text": "চব্বিশ;"},
+        {"value": "25", "text": "পঁচিশ;"},
+        {"value": "26", "text": "ছাব্বিশ;"},
+        {"value": "27", "text": "সাতাশ;"},
+        {"value": "28", "text": "আঠাশ;"},
+        {"value": "29", "text": "ঊনত্রিশ;"},
+        {"value": "30", "text": "তিরিশ;"},
+        {"value": "31", "text": "একত্রিশ;"},
+        {"value": "32", "text": "বত্রিশ;"},
+        {"value": "33", "text": "তেত্রিশ;"},
+        {"value": "34", "text": "চৌত্রিশ;"},
+        {"value": "35", "text": "পঁয়ত্রিশ;"},
+        {"value": "36", "text": "ছত্রিশ;"},
+        {"value": "37", "text": "সাঁইত্রিশ;"},
+        {"value": "38", "text": "আটত্রিশ;"},
+        {"value": "39", "text": "ঊনচল্লিশ;"},
+        {"value": "40", "text": "চল্লিশ;"},
+        {"value": "41", "text": "একচল্লিশ;"},
+        {"value": "42", "text": "বিয়াল্লিশ;"},
+        {"value": "43", "text": "তেতাল্লিশ;"},
+        {"value": "44", "text": "চুয়াল্লিশ;"},
+        {"value": "45", "text": "পঁয়তাল্লিশ;"},
+        {"value": "46", "text": "ছেচল্লিশ;"},
+        {"value": "47", "text": "সাতচল্লিশ;"},
+        {"value": "48", "text": "আটচল্লিশ;"},
+        {"value": "49", "text": "ঊনপঞ্চাশ;"},
+        {"value": "50", "text": "পঞ্চাশ;"},
+        {"value": "51", "text": "একান্ন;"},
+        {"value": "52", "text": "বাহান্ন;"},
+        {"value": "53", "text": "তিপান্ন;"},
+        {"value": "54", "text": "চুয়ান্ন;"},
+        {"value": "55", "text": "পঞ্চান্ন;"},
+        {"value": "56", "text": "ছাপান্ন;"},
+        {"value": "57", "text": "সাতান্ন;"},
+        {"value": "58", "text": "আটান্ন;"},
+        {"value": "59", "text": "ঊনষাট;"},
+        {"value": "60", "text": "ষাট;"},
+        {"value": "61", "text": "একষট্টি;"},
+        {"value": "62", "text": "বাষট্টি;"},
+        {"value": "63", "text": "তেষট্টি;"},
+        {"value": "64", "text": "চৌষট্টি;"},
+        {"value": "65", "text": "পঁয়ষট্টি;"},
+        {"value": "66", "text": "ছেষট্টি;"},
+        {"value": "67", "text": "সাতষট্টি;"},
+        {"value": "68", "text": "আটষট্টি;"},
+        {"value": "69", "text": "ঊনসত্তর;"},
+        {"value": "70", "text": "সত্তর;"},
+        {"value": "71", "text": "একাত্তর;"},
+        {"value": "72", "text": "বাহাত্তর;"},
+        {"value": "73", "text": "তিয়াত্তর;"},
+        {"value": "74", "text": "চুয়াত্তর;"},
+        {"value": "75", "text": "পঁচাত্তর;"},
+        {"value": "76", "text": "ছিয়াত্তর;"},
+        {"value": "77", "text": "সাতাত্তর;"},
+        {"value": "78", "text": "আটাত্তর;"},
+        {"value": "79", "text": "ঊনআশি;"},
+        {"value": "80", "text": "আশি;"},
+        {"value": "81", "text": "একাশি;"},
+        {"value": "82", "text": "বিরাশি;"},
+        {"value": "83", "text": "তিরাশি;"},
+        {"value": "84", "text": "চুরাশি;"},
+        {"value": "85", "text": "পঁচাশি;"},
+        {"value": "86", "text": "ছিয়াশি;"},
+        {"value": "87", "text": "সাতাশি;"},
+        {"value": "88", "text": "অষ্টাশি;"},
+        {"value": "89", "text": "ঊননব্বই;"},
+        {"value": "90", "text": "নব্বই;"},
+        {"value": "91", "text": "একানব্বই;"},
+        {"value": "92", "text": "বিরানব্বই;"},
+        {"value": "93", "text": "তিরানব্বই;"},
+        {"value": "94", "text": "চুরানব্বই;"},
+        {"value": "95", "text": "পঁচানব্বই;"},
+        {"value": "96", "text": "ছিয়ানব্বই;"},
+        {"value": "97", "text": "সাতানব্বই;"},
+        {"value": "98", "text": "আটানব্বই;"},
+        {"value": "99", "text": "নিরানব্বই;"},
+        {"value": "100", "text": "←%hundreds-later←[ →→];"},
+        {"value": "150", "text": "দেড়শো;"},
+        {"value": "151", "text": "←%hundreds-later←[ →→];"},
+        {"value": "1000", "text": "←← হাজার[ →→];"},
+        {"value": "100000", "text": "←← লক্ষ[ →→];"},
         {"value": "10000000", "text": "←← কোটি[ →→];"}
       ]},
       "cardinal-kuri": {"source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"20 bis/kuri\": the cardinal with কুড়ি for 20", "rules": [
@@ -2264,7 +2493,7 @@
         {"value": "25", "text": "পঁচিশ;"},
         {"value": "26", "text": "ছাব্বিশ;"},
         {"value": "27", "text": "সাতাশ;"},
-        {"value": "28", "text": "আঠাশ;"},
+        {"value": "28", "text": "আটাশ;"},
         {"value": "29", "text": "উনত্রিশ;"},
         {"value": "30", "text": "তিরিশ;"},
         {"value": "31", "text": "একত্রিশ;"},
@@ -2289,10 +2518,10 @@
         {"value": "50", "text": "পঞ্চাশ;"},
         {"value": "51", "text": "একান্ন;"},
         {"value": "52", "text": "বাহান্ন;"},
-        {"value": "53", "text": "তিপান্ন;"},
+        {"value": "53", "text": "তিপ্পান্ন;"},
         {"value": "54", "text": "চুয়ান্ন;"},
         {"value": "55", "text": "পঞ্চান্ন;"},
-        {"value": "56", "text": "ছাপান্ন;"},
+        {"value": "56", "text": "ছাপ্পান্ন;"},
         {"value": "57", "text": "সাতান্ন;"},
         {"value": "58", "text": "আটান্ন;"},
         {"value": "59", "text": "উনষাট;"},
@@ -2342,7 +2571,7 @@
         {"value": "10000000", "text": "←← কোটি[ →→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}, {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"}, {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}, {"ruleset": "cardinal-later", "reason": "variant_spelling"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999999999"}},
     "decimal": {"word": "দশমিক", "places": 3, "source": "CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-cardinal: \"x.x: << দশমিক >>;\". Each digit after দশমিক reads as one cardinal (\"দশমিক নয় সাত\" for .97): ICU4J 79 RuleBasedNumberFormat class doc, fraction rule (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"The fractional part is formatted as a series of single-digit numbers\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry দশমিক: \"দশমিক /দশোমিক/ [বা.] বি. কোনো রাশির দশমাংশের গণনাপদ্ধতিবিশেষ\"."},
     "fraction": {"mixed": false, "limit": 2, "ordinal": false, "joiner": "-", "plural": "", "single": "", "named": {"3": "তৃতীয়াংশ", "4": "চতুর্থাংশ"}, "words": {"1/2": "আধা", "5/4": "সওয়া", "3/2": "দেড়", "5/2": "আড়াই"}, "mixed_words": {"1/4": "সওয়া {whole}", "1/2": "সাড়ে {whole}", "3/4": "পৌনে {next}"}, "denominator": "{cardinal} ভাগের {numerator} ভাগ", "source": "Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry তেভাগা: \"তিন ভাগের এক ভাগ।\"; Thompson, Bengali (LOALL 18, 2012), 9.3.1, p. 345 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"For all other fractions use of x parts y parts:\", \"tin. bhager  duibhag\", \"two thirds\". Bangla Academy, Adhunik Bangla Abhidhan (2016; Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR), entry পাদৌন: \"বিণ. তিন-চতুর্থাংশ।\"; entry পাদ১: \"৪ চার ভাগের এক ভাগ, চতুর্থাংশ\"; entry আধা: \"আধা /আধা/ [বা.] বিণ. অর্ধ, অর্ধেক। বি. অর্ধাংশ।\". definitions (OCR lines 81991, 83165): \"একভাগ, এক-তৃতীয়াংশ ।\" and \"উৎপাদিত ফসলের দুই_তৃতীয়াংশের দাবি\". Samsad Bengali-English Dictionary (DSAL), p. 963 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_সওয়া.html), entry সওয়া 2: \"one and one-fourth, one and a quarter. ... সওয়া তিন three and a quarter.\"; p. 1002 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_sare.html), entry সাড়ে: \"including also a half. সাড়ে দশ ten and a half.\"; p. 668 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_paune.html), entry পৌনে: \"three quarters of, three-fourths ( পৌনে এক দিন ); a quarter to ( পৌনে বারোটা ).\"; p. 515 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_der.html), entry দেড়: \"one and a half (of)\"; p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_arai.html), entry আড়াই: \"two and a half times.\" Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", p. 374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"one and a half der\", \"two and a half arai\"."}
   }

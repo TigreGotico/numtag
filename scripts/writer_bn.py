@@ -30,6 +30,10 @@ ORDINAL_COUNT = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\": the card
 LAKKHO = (WIKT + ", row 100,000, Sanskritic cardinal: \"লক্ষ (lokkho)\"; row 1,000,000: \"দশ লক্ষ (doś lokkho)\"; Samsad Bengali-English Dictionary (DSAL), p. 921 "
           "(Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_laksha.html), entry লক্ষ 2: \"one hundred thousand, lakh, lac.\"")
 TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi)\"; " + THOMPSON + ": \"20 bis/kuri\""
+LATER_SOURCE = ("Samsad Bengali-English Dictionary (DSAL)" + ", p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_atasha.html): \"আটাশ, আঠাশ\"; p. 174 "
+                "(samsad_dsal_una_long.html): \"ঊন\"; p. 159 (samsad_dsal_una_short.html): \"উন una alt. spell. of ঊন\"; p. 925 "
+                "(samsad_dsal_lakha_coll.html): \"লাখ lākha coll. var. of লক্ষ2\"; p. 371 (samsad_dsal_choddo.html): "
+                "\"coll. variants of চৌদ্দ\"; the forms তিপান্ন and ছাপান্ন are in neither dictionary (SILVER); Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf227_deroshoo_crop300dpi.png, page image): the headword দেড়শো; the count of hundreds with দুইশো is SILVER (CLDR only)")
 FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
                  "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
                  "“চারশত'র কথ্য\"")
@@ -61,7 +65,10 @@ UNITS = {}
 for e in lexicon["entries"]:
     if e["role"] == "unit" and int(e["value"]) < 100:
         UNITS.setdefault(e["value"], []).append(e["word"])
-WORDS = [UNITS[str(i)][-1] for i in range(100)]
+# The later spellings, each with its word before it in WORDS: all together in one rule set.
+LATER = {14: "চৌদ্দ", 19: "ঊনিশ", 28: "আঠাশ", 29: "ঊনত্রিশ", 39: "ঊনচল্লিশ", 49: "ঊনপঞ্চাশ", 53: "তিপান্ন", 56: "ছাপান্ন",
+         59: "ঊনষাট", 69: "ঊনসত্তর", 79: "ঊনআশি", 89: "ঊননব্বই"}
+WORDS = [[w for w in UNITS[str(i)] if w != LATER.get(i)][-1] for i in range(100)]
 WORDS[29] = UNITS["29"][0]  # উনত্রিশ (Bangla Academy, CLDR) before উনতিরিশ (Wiktionary only)
 ORDINALS = {}
 for e in lexicon["entries"]:
@@ -85,7 +92,9 @@ for e in lexicon["entries"]:
     if e["role"] == "hundred" and e["word"].endswith("শো"):
         HUNDREDS.setdefault(e["value"], e["word"])
 FUSED = [HUNDREDS[str(i * 100)] for i in range(1, 10)]
-assert FUSED[1] == "দুইশো"  # CLDR "2: দুই;" with "100: <<শো[ >>];"; দুশো is Thompson's spoken form
+assert FUSED[1] == "দুইশো"  # CLDR "2: দুই;" with "100: <<শো[ >>];"
+FUSED_LATER = FUSED
+FUSED = ["দুশো" if w == "দুইশো" else w for w in FUSED]  # Akademi Banan Abhidhan 2005, headword দুশো
 SCALE_RULES = [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
 
 cardinal = [R("-x", "ঋণ →→", MINUS), *(R(i, w) for i, w in enumerate(WORDS))]
@@ -94,8 +103,13 @@ cardinal += [R(100, "←%hundreds←[ →→]", FUSED_HUNDRED + ": the hundred i
                "Wiktionary, row 100, writes \"একশ\" as one word")]
 cardinal += SCALE_RULES
 hundreds = [R(i, w) for i, w in enumerate(FUSED, 1)]
+hundreds_later = [R(i, w) for i, w in enumerate(FUSED_LATER, 1)]
 cardinal_kuri = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(20, WORDS[20]), R(21, "=%cardinal="),
                  R(100, "←%hundreds←[ →→]"), *SCALE_RULES]
+LATER_SCALES = [(e, "লক্ষ" if e == 5 else w) for e, w in SCALES]
+cardinal_later = [R("-x", "ঋণ →→"), *(R(i, LATER.get(i, w)) for i, w in enumerate(WORDS)),
+                  R(100, "←%hundreds-later←[ →→]"), R(150, "দেড়শো"), R(151, "←%hundreds-later←[ →→]"),
+                  *(R(10 ** e, f"←← {w}[ →→]") for e, w in LATER_SCALES)]
 cardinal_lakkho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(10 ** 5, "←%cardinal← লক্ষ[ →%cardinal→]"),
                    R(10 ** 7, "←← কোটি[ →→]")]
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
@@ -107,15 +121,18 @@ maximum = "9" * 12  # bn.json has no scale word above কোটি
 block = {
     "source": WIKT + "; " + THOMPSON + ". Bengali counts in the Indian scale: লাখ for 10^5, কোটি for 10^7.",
     "rulesets": {"cardinal": {"source": WORDS_SOURCE + ". " + FUSED_HUNDRED + ". " + SCALE, "rules": cardinal},
-                 "hundreds": {"source": FUSED_HUNDRED + ": the count of hundreds and শো as one word", "rules": hundreds},
+                 "hundreds": {"source": FUSED_HUNDRED + ": the count of hundreds and শো as one word; Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf225_dusho_crop300dpi.png, page image): the headword দুশো for 200", "rules": hundreds},
+                 "hundreds-later": {"source": FUSED_HUNDRED + ": the count of hundreds with the CLDR word দুইশো", "rules": hundreds_later},
                  "cardinal-lakkho": {"source": LAKKHO + ": the cardinal with লক্ষ for লাখ", "rules": cardinal_lakkho},
+                 "cardinal-later": {"source": LATER_SOURCE + ": the cardinal with every later spelling together", "rules": cardinal_later},
                  "cardinal-kuri": {"source": TWENTY + ": the cardinal with কুড়ি for 20", "rules": cardinal_kuri},
                  "ordinal": {"source": ORDINAL, "rules": ordinal},
                  "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count}},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-kuri", "reason": "variant_spelling"}],
+                                  {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
+                                  {"ruleset": "cardinal-later", "reason": "variant_spelling"}],
                      "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": maximum},
     },
