@@ -1124,6 +1124,18 @@
         {"value": "1000000000000000000000", "text": "[één ]triljard→%ordinal-thousand→;"},
         {"value": "2000000000000000000000", "text": "←%cardinal← triljard→%ordinal-thousand→;"}
       ]},
+      "hundreds-ordinal": {"source": "e-ANS 7.1.1.1.2, complexe hoofdtelwoorden (Papers/Languages/Germanic/Dutch/number-words/ans-7.1.1.1.2-complexe-hoofdtelwoorden.txt): \"Voor jaartallen geldt dat ze tot 2000 enkel als een veelvoud van honderd worden gerealiseerd\", and \"Veelvouden van 100 tussen 1000 en 2000 worden meestal uitgedrukt zonder de vorm duizend, dus elfhonderd, twaalfhonderd\"; the ordinal adds the ending of the last word. SILVER: no saved source prints an ordinal such as \"elfhonderdzesennegentigste\"", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1100", "text": "←%cardinal←honderd→%ordinal-hundred→;", "radix": 100},
+        {"value": "2000", "text": "=%ordinal=;"}
+      ]},
+      "joined-ordinal": {"source": "e-ANS 7.1.1.1.2: \"rangtelwoorden worden op basis van deze telwoorden gevormd door het achtervoegsel -de of -ste toe te voegen (bijv. vierendertigste, honderdentweede, duizend(en)zevende)\". SILVER: the joined \"duizendzevenenzestigste\"; Taaladvies writes a space after duizend (\"zesduizend achtentwintig\"), the first spelling", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1000", "text": "duizend→%ordinal-hundred→;"},
+        {"value": "1100", "text": "=%ordinal=;"}
+      ]},
       "ordinal-hundred": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "ste;"},
         {"value": "1", "text": "=%ordinal=;"}
@@ -1133,7 +1145,7 @@
         {"value": "1", "text": " =%ordinal=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "hundreds-ordinal", "reason": "variant_spelling"}, {"ruleset": "joined-ordinal", "reason": "variant_spelling"}], "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← komma →→\"."},
     "scientific": {"times": "maal tien tot de macht", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
     "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "variant_words": {"/4": ["{num} kwart"]}, "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". e-ANS 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\". SILVER: n/2 reads \"halve\"; no saved rule."}

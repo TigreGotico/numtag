@@ -19,10 +19,12 @@ ord_t = "décim vigésim trigésim quadragésim quinquagésim sexagésim septuag
 ord_h = "centésim ducentésim trecentésim quadringentésim quingentésim sexcentésim septingentésim octingentésim noningentésim".split()
 def R(v, t): return {"value": str(v), "text": t + ";"}
 def plural(w): return w[:-2] + "ões"
-def cardinal(g, scale):
-    w = f"%cardinal-{g}-{scale}-e"
+def cardinal(g, scale, sfx=""):
+    w = f"%cardinal-{g}-{scale}{sfx}-e"
     r = [R("-x", "menos →→")]
-    u = units[:] 
+    u = units[:]
+    if sfx:
+        u[14] = "catorze"
     if g == "f": u[1], u[2] = "uma", "duas"
     r += [R(i, x) for i, x in enumerate(u)]
     r += [R(20 + 10 * i, f"{x}[ e →→]") for i, x in enumerate(tens)]
@@ -30,12 +32,12 @@ def cardinal(g, scale):
     h = hund_m if g == "m" else [x[:-2] + "as" for x in hund_m]
     r += [R(200 + 100 * i, f"{x}[ e →→]") for i, x in enumerate(h)]
     r += [R(1000, f"mil[→{w}→]"), R(2000, f"←← mil[→{w}→]")]
-    m = f"←%cardinal-m-{scale}←"
+    m = f"←%cardinal-m-{scale}{sfx}←"
     words = [(6, "milhão")] + [((6 * k if scale == "long" else 3 * k + 3), x) for k, x in ill]
     for exp, word in words:
         r += [R(10 ** exp, f"um {word}[→{w}→]"), R(2 * 10 ** exp, f"{m} {plural(word)}[→{w}→]")]
     return r, words
-def ordinal(g, scale):
+def ordinal(g, scale, ord_h=ord_h):
     e = "o" if g == "m" else "a"
     u = [x[:-1] + e if i else x for i, x in enumerate(ord_u_m)]
     r = [R("-x", "menos →→")] + [R(i, x) for i, x in enumerate(u)]
@@ -47,16 +49,25 @@ def ordinal(g, scale):
         o = word.replace("lh", "li")[:-2] + "onésim" + e
         r += [R(10 ** exp, f"{o}[ →→]"), R(2 * 10 ** exp, f"{c} {o}[ →→]")]
     return r
+CUNHA = "Cunha & Cintra, Nova Gramática do Português Contemporâneo (Papers/Languages/Portuguese/number-words/cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt)"
+CATORZE = CUNHA + ": \"No Brasil quatorze alterna com catorze , que é a forma normal portuguesa.\"; ABL VOLP lists both \"catorze\" and \"quatorze\""
+NONGENTESIMO = CUNHA + ", ordinais: \"900. º: nongentésimo ou noningentésimo.\"; ABL, Pequeno Vocabulário Ortográfico (1943): \"nongentésimo\""
+ord_h_non = ord_h[:-1] + ["nongentésim"]
 rs = {}
 for scale in ("long", "short"):
     for g in "mf":
-        rs[f"cardinal-{g}-{scale}"] = {"source": SRC, "rules": cardinal(g, scale)[0]}
-        rs[f"cardinal-{g}-{scale}-e"] = {"source": SRC + ", %%spellout-cardinal-*-with-e", "rules": [R(0, f" e =%cardinal-{g}-{scale}="), R(100, f"→%optional-e→=%cardinal-{g}-{scale}="), R(1000, f"[ |←%class-e←]=%cardinal-{g}-{scale}=")]}
+        for sfx in ("", "-catorze") if BR else ("",):
+            rs[f"cardinal-{g}-{scale}{sfx}"] = {"source": SRC if not sfx else CATORZE, "rules": cardinal(g, scale, sfx)[0]}
+            rs[f"cardinal-{g}-{scale}{sfx}-e"] = {"source": SRC + ", %%spellout-cardinal-*-with-e" + (". " + CATORZE if sfx else ""), "rules": [R(0, f" e =%cardinal-{g}-{scale}{sfx}="), R(100, f"→%optional-e→=%cardinal-{g}-{scale}{sfx}="), R(1000, f"[ |←%class-e←]=%cardinal-{g}-{scale}{sfx}=")]}
         rs[f"ordinal-{g}-{scale}"] = {"source": SRC, "rules": ordinal(g, scale)}
+        if BR:
+            rs[f"ordinal-{g}-{scale}-nongentesimo"] = {"source": NONGENTESIMO, "rules": ordinal(g, scale, ord_h_non)}
 rs["optional-e"] = {"source": SRC + ", %%optional-e", "rules": [R(0, " e "), R(1, " ")]}
 rs["class-e"] = {"source": "Gramática do Português (2013-2020), p. 932/933, as the joiner_before_last_group feature of this lexicon quotes it: the conjunction joins the two rightmost classes with a value when the last one is below 100 or a round hundred («2 300 000 – dois milhões e trezentos mil», «2 007 000 – dois milhões e sete mil»). This rule set reads the count of a last class that has only zeros after it.", "rules": [R(0, " e "), R(100, "→%optional-e→"), R(1000, "[ |←%class-e←]")]}
 def form(kind, scale):
-    v = lambda g: [{"ruleset": f"{kind}-{g}-{scale}", "reason": "standard"}]
+    extra = "-catorze" if kind == "cardinal" else "-nongentesimo"
+    v = lambda g: [{"ruleset": f"{kind}-{g}-{scale}", "reason": "standard"}] + (
+        [{"ruleset": f"{kind}-{g}-{scale}{extra}", "reason": "variant_spelling"}] if BR else [])
     return {"variants": v("m"), "gender": {"masculine": v("m"), "feminine": v("f")}}
 forms = {}
 for kind in ("cardinal", "ordinal"):

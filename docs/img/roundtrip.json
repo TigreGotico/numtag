@@ -26,9 +26,9 @@
   },
   {
    "lang": "nl",
-   "spellings": 342,
+   "spellings": 343,
    "failures": 43,
-   "share": 87.4
+   "share": 87.5
   },
   {
    "lang": "pl",
@@ -98,7 +98,7 @@
   },
   {
    "lang": "pt-BR",
-   "spellings": 333,
+   "spellings": 338,
    "failures": 2,
    "share": 99.4
   },

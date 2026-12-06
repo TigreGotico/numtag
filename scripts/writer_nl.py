@@ -87,11 +87,19 @@ for exponent, word in SCALES:
     ordinal += [R(10 ** exponent, f"[één ]{word}→%ordinal-thousand→", SILVER_ONE if exponent == 6 else None),
                 R(2 * 10 ** exponent, f"←%cardinal← {word}→%ordinal-thousand→")]
 
+# Ordinals of 1100 to 1999 as hundreds ("negentienhonderdveertigste"), the ordinal of hundreds-year.
+hundreds_ordinal = [R("-x", "min →→"), R(0, "=%ordinal="), R(1100, "←%cardinal←honderd→%ordinal-hundred→", radix=100),
+                    R(2000, "=%ordinal=")]
+# Ordinals of 1000 to 1099 as one word ("duizendzevenenzestigste").
+joined_ordinal = [R("-x", "min →→"), R(0, "=%ordinal="), R(1000, "duizend→%ordinal-hundred→"), R(1100, "=%ordinal=")]
+
 sets = [
     ("cardinal", cardinal),
     ("stressed", stressed),
     ("hundreds-year", hundreds_year),
     ("ordinal", ordinal),
+    ("hundreds-ordinal", hundreds_ordinal),
+    ("joined-ordinal", joined_ordinal),
     ("ordinal-hundred", [R(0, "ste"), R(1, "=%ordinal=")]),
     ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal=")]),
 ]
@@ -105,6 +113,16 @@ SOURCES = {
                      "voluit» (Papers/Languages/Germanic/Dutch/taaladvies-jaartallen-voluit.html): "
                      "\"negentienhonderddrieënnegentig\"",
     "ordinal": CLDR + ", %spellout-ordinal. " + ORDINAL + ". " + SILVER_ONE,
+    "hundreds-ordinal": "e-ANS 7.1.1.1.2, complexe hoofdtelwoorden (Papers/Languages/Germanic/Dutch/number-words/ans-7.1.1.1."
+                        "2-complexe-hoofdtelwoorden.txt): \"Voor jaartallen geldt dat ze tot 2000 enkel als een veelvoud "
+                        "van honderd worden gerealiseerd\", and \"Veelvouden van 100 tussen 1000 en 2000 worden meestal "
+                        "uitgedrukt zonder de vorm duizend, dus elfhonderd, twaalfhonderd\"; the ordinal adds the ending "
+                        "of the last word. SILVER: no saved source prints an ordinal such as "
+                        "\"elfhonderdzesennegentigste\"",
+    "joined-ordinal": "e-ANS 7.1.1.1.2: \"rangtelwoorden worden op basis van deze telwoorden gevormd door het "
+                      "achtervoegsel -de of -ste toe te voegen (bijv. vierendertigste, honderdentweede, "
+                      "duizend(en)zevende)\". SILVER: the joined \"duizendzevenenzestigste\"; Taaladvies writes a space "
+                      "after duizend (\"zesduizend achtentwintig\"), the first spelling",
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of ordinal", "rules": rules} for name, rules in sets}
 maximum = "9" * 24
@@ -116,7 +134,9 @@ block = {
         "cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"},
                                   {"ruleset": "cardinal", "reason": "variant_spelling"},
                                   {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum},
+        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"},
+                                 {"ruleset": "hundreds-ordinal", "reason": "variant_spelling"},
+                                 {"ruleset": "joined-ordinal", "reason": "variant_spelling"}], "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "komma", "places": 3, "source": CLDR + ", %spellout-cardinal x.x: \"←← komma →→\"."},
     "scientific": {"times": "maal tien tot de macht", "source": "SILVER: no saved grammar or dictionary prints the phrase."},

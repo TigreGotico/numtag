@@ -3196,6 +3196,51 @@ class CitedVariants(unittest.TestCase):
         for text, value in (("negentienhonderdveertien", "1914"), ("negentienhonderddrieënnegentig", "1993")):
             self.assertEqual([m.value for m in tag_numbers(text, "nl")], [value], text)
 
+    def test_dutch_ordinals_of_1100_to_1999_read_as_hundreds(self):
+        # Taaladvies, «Aaneenschrijven van telwoorden»: "1700 zeventienhonderd"; e-ANS 7.1.1.1.2: years to 2000 are
+        # multiples of a hundred ("negentienhonderddrie"); benchmark rows nl:28, 82, 90, 156, 173, 185, 224, 246, 255
+        for value, hundreds in (("1196", "elfhonderdzesennegentigste"), ("1953", "negentienhonderddrieënvijftigste"),
+                                ("1204", "twaalfhonderdvierde"), ("1362", "dertienhonderdtweeënzestigste"),
+                                ("1599", "vijftienhonderdnegenennegentigste"), ("1100", "elfhonderdste")):
+            spelled = self._spelled(value, "nl", SpokenForm.ORDINAL)
+            self.assertEqual(spelled[0][1], "standard")
+            self.assertIn((hundreds, "variant_spelling"), spelled)
+            self.assertEqual([m.value for m in tag_numbers(hundreds, "nl")], [value], hundreds)
+        self.assertEqual(self._spelled("1196", "nl", SpokenForm.ORDINAL)[0],
+                         ("duizend honderdzesennegentigste", "standard"))
+        self.assertEqual(self._spelled("2020", "nl", SpokenForm.ORDINAL), [("tweeduizend twintigste", "standard")])
+
+    def test_dutch_ordinal_of_1000_to_1099_joined_variant(self):
+        # e-ANS 7.1.1.1.2: "duizend(en)zevende"; SILVER for the tens, as nl:133 "duizendzevenenzestigste"
+        self.assertEqual(self._spelled("1067", "nl", SpokenForm.ORDINAL),
+                         [("duizend zevenenzestigste", "standard"), ("duizendzevenenzestigste", "variant_spelling")])
+        self.assertEqual([m.value for m in tag_numbers("duizendzevenenzestigste", "nl")], ["1067"])
+
+    def test_portuguese_brazil_900_has_nongentesimo(self):
+        # Cunha & Cintra: "900.º: nongentésimo ou noningentésimo."
+        for gender, ending in (("masculine", "o"), ("feminine", "a")):
+            spelled = [t for t, _ in self._spelled("940", "pt-BR", SpokenForm.ORDINAL, gender)]
+            self.assertEqual(spelled[0], f"noningentésim{ending} quadragésim{ending}")
+            self.assertIn(f"nongentésim{ending} quadragésim{ending}", spelled)
+        self.assertIn("nongentésima quinquagésima quinta", [t for t, _ in self._spelled("955", "pt-BR", SpokenForm.ORDINAL, "feminine")])
+        self.assertEqual([m.value for m in tag_numbers("nongentésima quadragésima", "pt-BR")], ["940"])
+
+    def test_portuguese_brazil_14_has_catorze(self):
+        # Cunha & Cintra: "No Brasil quatorze alterna com catorze, que é a forma normal portuguesa."
+        self.assertEqual(self._spelled("14", "pt-BR"), [("quatorze", "standard"), ("catorze", "variant_spelling")])
+        self.assertIn("duzentos e trinta e nove vírgula catorze", [t for t, _ in self._spelled("239.14", "pt-BR")])
+        self.assertEqual(self._spelled("239.14", "pt-BR")[0][0], "duzentos e trinta e nove vírgula quatorze")
+        self.assertIn("catorze mil e catorze", [t for t, _ in self._spelled("14014", "pt-BR")])
+        self.assertEqual([m.value for m in tag_numbers("duzentos e trinta e nove vírgula catorze", "pt-BR")], ["239.14"])
+
+    def test_italian_ordinal_108_elides_cento(self):
+        # Crusca 1077: "108: centootto, meno bene centotto"; the ordinal of the cardinal, SILVER (benchmark row it:169)
+        for gender, ending in (("masculine", "o"), ("feminine", "a")):
+            self.assertEqual(self._spelled("108", "it", SpokenForm.ORDINAL, gender),
+                             [(f"centoottesim{ending}", "standard"), (f"centottesim{ending}", "variant_spelling")])
+        self.assertEqual([m.value for m in tag_numbers("centottesima", "it")], ["108"])
+        self.assertEqual(self._spelled("101", "it", SpokenForm.ORDINAL, "feminine"), [("centunesima", "standard")])
+
 
 @pytest.mark.parametrize("name", WRITERS)
 def test_first_is_the_first_spelling(name):
