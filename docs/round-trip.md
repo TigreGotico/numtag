@@ -88,7 +88,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | 207/207 | 1/34 | 44/82 | 4/4 | 5/5 |
 | ru | 212/212 | 36/36 | 45/82 | 8/8 | 6/6 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
-| tr | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
+| tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 

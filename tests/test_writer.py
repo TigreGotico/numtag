@@ -2085,9 +2085,9 @@ class TestTurkish(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in ("2.5", "-5", "1.05")],
                          ["iki virgül beş", "eksi beş", "bir virgül sıfır beş"])
 
-    def test_a_fraction_has_no_reading(self):
+    def test_a_zero_denominator_has_no_reading(self):
         with self.assertRaises(ValueError):
-            spell("1/3", "tr")
+            spell("1/0", "tr")
 
     def test_every_spelling_to_a_thousand_reads_back(self):
         for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):

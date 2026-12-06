@@ -928,13 +928,22 @@ SRC.update({
  "tr_ordinal_bare": TR_TDK + "; the saved TDK headwords (\"birinci\", \"onuncu\", \"yirminci\") end in the ordinal suffix; " + TR_CLDR + ", %spellout-ordinal: \"200: ←%spellout-numbering← yüz→%%uncu2→;\", \"1000: bin→%%inci→;\". SILVER: no saved source prints the ordinal of a hundred or a thousand as words. ovos-number-parser writes the bare cardinal (\"iki yüz\") for the ordinal of a count of hundreds.",
  "tr_ordinal_scale": TR_CLDR + ", %spellout-ordinal: \"1000000: ←%spellout-numbering← milyon→%%uncu→;\", \"1000000000: ←%spellout-numbering← milyar→%%inci2→;\": a count stands before the scale word, also the count one (\"bir milyonuncu\"). SILVER: no saved source prints the ordinal of a scale word as words. ovos-number-parser writes \"milyonuncu\" without the count, and raises KeyError for a count above one.",
  "tr_range": "numtag/lexicon/tr.json, the tr writer: a number goes up to 999999999999999999, below \"kentilyon\", for which CLDR RBNF tr has no rule (\"1000000000000000000: =#,##0=;\" falls back to digits); past it spell raises ValueError.",
- "tr_no_fraction": "numtag/lexicon/tr.json, the tr writer: the writer block has no fraction words, because the part word is the locative of the denominator (\"üçte bir\", ovos-number-parser) and the case forms are no part of this writer, so spell raises ValueError for a fraction, a zero denominator included.",
+ "tr_fraction_improper": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_kesir.json), kesir sense 1: \"Bir birimin bölündüğü eşit parçalardan birini veya birkaçını anlatan sayı\" (a count of parts, so \"beşte dokuz\" is nine of five parts). SILVER: no saved source prints an improper fraction as words; ovos-number-parser writes the whole and the rest (\"bir ve beşte dört\", \"iki ikinci\"), which no saved source shows.",
+ "tr_fraction_quarter": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_çeyrek.json), çeyrek sense 1: \"Dörtte bir\". The writer gives \"dörtte bir\" first, the pattern of TDK kesir (\"üçte bir\"), and \"çeyrek\" as the variant; ovos-number-parser writes \"çeyrek\" first.",
+ "tr_fraction_locative": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_kesir.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (the denominator in the locative, then the count, also for 100). SILVER: no saved source prints the locative of another denominator above 20 or a numerator of zero; the writer applies the pattern, where ovos-number-parser writes the count and the ordinal (\"bir yüzüncü\", \"sıfır beşinci\") or the two cardinals (\"bir iki yüz\").",
+ "tr_fraction_range": "ovos-number-parser numbers_tr.py raises KeyError for a denominator of 10^8 or 1001000000; numtag writes the locative of the denominator (SILVER, as tr_fraction_locative).",
 })
 def category_tr(row, got):
     kw = row.get("kw", {})
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
     if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
-    if row["fn"] == "fraction": return "tr_no_fraction" if got == {"err": "ValueError"} else None
+    if row["fn"] == "fraction":
+        top, bottom = (int(t) for t in str(row["arg"]).split("/"))
+        if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
+        if "err" in got: return None
+        if abs(top) >= abs(bottom): return "tr_fraction_improper"
+        if out == "çeyrek": return "tr_fraction_quarter"
+        return "tr_fraction_range" if out == "KeyError" else "tr_fraction_locative"
     if kw.get("scientific"): return "scientific"
     ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
     if got == {"err": "ValueError"} and ordinal: return "tr_range"

@@ -118,7 +118,7 @@
     {"word": "ncü", "role": "ordinal_suffix", "source": "Wiktionary, \"birinci\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-birinci.wikitext): \"{{alti|tr|1’inci|1.}}\"; Wiktionary, \"üçüncü\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-üçüncü.wikitext): \"{{alti|tr|3'üncü|3.}}\": the ordinal suffix after digits and an apostrophe."}
   ],
   "writer": {
-    "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\". CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml). The block counts in the short scale of the lexicon, up to katrilyon. It has no fraction words: Turkish names a part with the locative of the denominator (\"üçte bir\"), which needs the case forms.",
+    "source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\". CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml). The block counts in the short scale of the lexicon, up to katrilyon. A fraction names the denominator in the locative and then the count.",
     "rulesets": {
       "cardinal": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\". TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), sense 1 of each headword: \"Sayıların ilki\" (bir), \"Birden sonra gelen sayının adı\" (iki), \"İkiden sonra gelen sayının adı\" (üç), \"Üçten sonra gelen sayının adı\" (dört), \"Dörtten sonra gelen sayının adı\" (beş), \"Beşten sonra gelen sayının adı\" (altı), \"Altıdan sonra gelen sayının adı\" (yedi), \"Yediden sonra gelen sayının adı\" (sekiz), \"Sekizden sonra gelen sayının adı\" (dokuz), \"Dokuzdan sonra gelen sayının adı\" (on), \"On dokuzdan sonra gelen sayının adı\" (yirmi), \"Yirmi dokuzdan sonra gelen sayının adı\" (otuz), \"Otuz dokuzdan sonra gelen sayının adı\" (kırk), \"Kırk dokuzdan sonra gelen sayının adı\" (elli), \"Elli dokuzdan sonra gelen sayının adı\" (altmış), \"Altmış dokuzdan sonra gelen sayının adı\" (yetmiş), \"Yetmiş dokuzdan sonra gelen sayının adı\" (seksen), \"Seksen dokuzdan sonra gelen sayının adı\" (doksan), \"Doksan dokuzdan sonra gelen sayının adı\" (yüz), \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\" (bin). TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), bin sense 1: \"Dokuz yüz doksan dokuzdan sonra gelen sayının adı\"; TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 2: \"Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz, üç yüz altmış beş, bin iki yüz elli bir vb.\"; no TDK example has \"bir\" before \"bin\" or \"yüz\", and CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml) has \"100: yüz[ →→];\", \"1000: bin[ →→];\". TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), milyon sense 1: \"Bin kere bin, 1.000.000\". SILVER: no saved source prints \"bir milyon\" as words; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000: ←← milyon[ →→];\" gives \"bir milyon\" and the TDK rule 1 puts a count before a scale word (\"1 milyar 500 milyon kişi\"). TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 1: \"1 milyar 500 milyon kişi, 3 bin 255 kalem, 8 trilyon 412 milyar\" attests milyar, milyon and trilyon after digits; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), \"1000000000: ←← milyar[ →→];\", \"1000000000000: ←← trilyon[ →→];\", \"1000000000000000: ←← katrilyon[ →→];\". No saved TDK entry spells out milyar, trilyon or katrilyon, so they rest on CLDR and the lexicon entries. CLDR gives no rule for 10^18, the digits take its place, so the writer stops at 999999999999999999", "rules": [
         {"value": "-x", "text": "eksi →→;"},
@@ -180,6 +180,52 @@
         {"value": "1000000000000", "text": "←%cardinal← trilyon→%ordinal-uncu→;"},
         {"value": "1000000000000000", "text": "←%cardinal← katrilyon→%ordinal-uncu→;"}
       ]},
+      "locative": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word", "rules": [
+        {"value": "-x", "text": "eksi →→;"},
+        {"value": "0", "text": "sıfırda;"},
+        {"value": "1", "text": "birde;"},
+        {"value": "2", "text": "ikide;"},
+        {"value": "3", "text": "üçte;"},
+        {"value": "4", "text": "dörtte;"},
+        {"value": "5", "text": "beşte;"},
+        {"value": "6", "text": "altıda;"},
+        {"value": "7", "text": "yedide;"},
+        {"value": "8", "text": "sekizde;"},
+        {"value": "9", "text": "dokuzda;"},
+        {"value": "10", "text": "on→%locative-da→;"},
+        {"value": "20", "text": "yirmi→%locative-de→;"},
+        {"value": "30", "text": "otuz→%locative-da→;"},
+        {"value": "40", "text": "kırk→%locative-ta→;"},
+        {"value": "50", "text": "elli→%locative-de→;"},
+        {"value": "60", "text": "altmış→%locative-ta→;"},
+        {"value": "70", "text": "yetmiş→%locative-te→;"},
+        {"value": "80", "text": "seksen→%locative-de→;"},
+        {"value": "90", "text": "doksan→%locative-da→;"},
+        {"value": "100", "text": "yüz→%locative-de→;"},
+        {"value": "200", "text": "←%cardinal← yüz→%locative-de→;"},
+        {"value": "1000", "text": "bin→%locative-de→;"},
+        {"value": "2000", "text": "←%cardinal← bin→%locative-de→;"},
+        {"value": "1000000", "text": "←%cardinal← milyon→%locative-da→;"},
+        {"value": "1000000000", "text": "←%cardinal← milyar→%locative-da→;"},
+        {"value": "1000000000000", "text": "←%cardinal← trilyon→%locative-da→;"},
+        {"value": "1000000000000000", "text": "←%cardinal← katrilyon→%locative-da→;"}
+      ]},
+      "locative-de": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word", "rules": [
+        {"value": "0", "text": "de;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
+      "locative-da": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word", "rules": [
+        {"value": "0", "text": "da;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
+      "locative-te": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word", "rules": [
+        {"value": "0", "text": "te;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
+      "locative-ta": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word", "rules": [
+        {"value": "0", "text": "ta;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
       "ordinal-inci": {"source": "TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9: \"15., 56., XX.; 15’inci, 56’ncı, XX’nci vb.\": -inci after \"beş\", -ncı after \"altı\", so the vowel follows the last word and -nci/-ncı follows a vowel; Papers/Languages/Turkic/Turkish/p_kesme.txt: \"8’inci madde, 2’nci kat\"; CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-ordinal, private rule sets inci, nci, inci2 (ıncı), uncu, uncu2 (üncü). SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
         {"value": "0", "text": "inci;"},
         {"value": "1", "text": " =%ordinal=;"}
@@ -202,7 +248,7 @@
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999"}},
-    "fraction": null,
+    "fraction": {"mixed": false, "limit": 2, "ordinal": false, "named": {}, "ruleset": "locative", "denominator": "{denominator} {numerator}", "words": {"1/2": "yarım"}, "mixed_words": {"1/2": "{whole} buçuk"}, "variant_words": {"1/4": ["çeyrek"]}, "source": "TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\". Yarım (tdk_yarım.json, sense 3): \"Bir bütünün yarısı olan miktar\". Çeyrek (tdk_çeyrek.json, sense 1): \"Dörtte bir\". Buçuk (tdk_buçuk.json): \"... ve yarım\", example \"Üç buçuk senedir ben bu sallantıya şahit oldum.\". TDK, Yazım Kuralları, \"Sayıların Yazılışı\" (Papers/Languages/Turkic/Turkish/tdk_sayilarin_yazilisi.html), rule 9 gives the suffix of a numeral after an apostrophe, and TDK Güncel Türkçe Sözlük (Papers/Languages/Turkic/Turkish/tdk_<word>.json), kesir sense 1, example: \"Yarım, üçte bir, yüzde üç birer kesirdir.\" (üç + te, yüz + de). The suffix follows vowel harmony and consonant assimilation: -de/-da/-te/-ta. SILVER: the other locative forms have no saved source; the writer applies the rule to each numeral word"},
     "decimal": {"word": "virgül", "places": 3, "source": "CLDR RBNF tr (unicode-rbnf 2.4.0, Papers/Languages/Turkic/Turkish/cldr_rbnf_tr_unicode-rbnf-2.4.0.xml), %spellout-cardinal: \"x.x: ←← virgül →→;\", \"-x: eksi →→;\""}
   }
 }
