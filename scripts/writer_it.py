@@ -162,7 +162,7 @@ SOURCES = {
     "ordinal-f-milleunesima": "the feminine of ordinal-m-milleunesimo",
     "ordinal-m-centottesimo": CRUSCA_FILE + ": \"108: centootto, meno bene centotto\"; Enciclopedia dell'Italiano "
                               "(Treccani, 2010-11), «numerali», ex. 29: \"centootto [raramente centotto]\". The ordinal "
-                              "of the rarer cardinal. SILVER: no saved source prints \"centottesimo\"",
+                              "of the rarer cardinal. en.wiktionary, centotto (Papers/Languages/Romance/Italian/wiktionary_en_centotto.html): \"Ordinal: centoottesimo, centottesimo\". SILVER: no saved grammar prints \"centottesimo\"",
     "ordinal-f-centottesima": "the feminine of ordinal-m-centottesimo",
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a tail of " + SOURCES[name.rsplit("-", 1)[0]].split(",")[0],

@@ -1504,7 +1504,7 @@
         {"value": "9", "text": "novesima;"},
         {"value": "10", "text": "=%ordinal-f-milleunesima=;"}
       ]},
-      "ordinal-m-centottesimo": {"source": "Accademia della Crusca, consulenza 1077 (Papers: Languages/Romance/Italian/numerals/crusca_numeri_in_lettere_1077.txt): \"108: centootto, meno bene centotto\"; Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali», ex. 29: \"centootto [raramente centotto]\". The ordinal of the rarer cardinal. SILVER: no saved source prints \"centottesimo\"", "rules": [
+      "ordinal-m-centottesimo": {"source": "Accademia della Crusca, consulenza 1077 (Papers: Languages/Romance/Italian/numerals/crusca_numeri_in_lettere_1077.txt): \"108: centootto, meno bene centotto\"; Enciclopedia dell'Italiano (Treccani, 2010-11), «numerali», ex. 29: \"centootto [raramente centotto]\". The ordinal of the rarer cardinal. en.wiktionary, centotto (Papers/Languages/Romance/Italian/wiktionary_en_centotto.html): \"Ordinal: centoottesimo, centottesimo\". SILVER: no saved grammar prints \"centottesimo\"", "rules": [
         {"value": "-x", "text": "meno →→;"},
         {"value": "0", "text": "zeresimo;"},
         {"value": "1", "text": "primo;"},

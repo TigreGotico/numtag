@@ -51,7 +51,7 @@ def ordinal(g, scale, ord_h=ord_h):
     return r
 CUNHA = "Cunha & Cintra, Nova Gramática do Português Contemporâneo (Papers/Languages/Portuguese/number-words/cunha_cintra_nova_gramatica_portugues_contemporaneo_djvu.txt)"
 CATORZE = CUNHA + ": \"No Brasil quatorze alterna com catorze , que é a forma normal portuguesa.\"; ABL VOLP lists both \"catorze\" and \"quatorze\""
-NONGENTESIMO = CUNHA + ", ordinais: \"900. º: nongentésimo ou noningentésimo.\"; ABL, Pequeno Vocabulário Ortográfico (1943): \"nongentésimo\""
+NONGENTESIMO = CUNHA + ", table of ordinals, the 900 row: \"novecentos\", \"nongentésimo\"; ABL, Pequeno Vocabulário Ortográfico (1943): \"nongentésimo (zZ), num. ord.\" (OCR text of Papers/Languages/Portuguese/Orthography and Dictionaries/abl-pequeno-vocabulario-ortografico-1943.ocr.txt)"
 ord_h_non = ord_h[:-1] + ["nongentésim"]
 rs = {}
 for scale in ("long", "short"):

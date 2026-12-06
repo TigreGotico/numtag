@@ -3210,14 +3210,8 @@ class CitedVariants(unittest.TestCase):
                          ("duizend honderdzesennegentigste", "standard"))
         self.assertEqual(self._spelled("2020", "nl", SpokenForm.ORDINAL), [("tweeduizend twintigste", "standard")])
 
-    def test_dutch_ordinal_of_1000_to_1099_joined_variant(self):
-        # e-ANS 7.1.1.1.2: "duizend(en)zevende"; SILVER for the tens, as nl:133 "duizendzevenenzestigste"
-        self.assertEqual(self._spelled("1067", "nl", SpokenForm.ORDINAL),
-                         [("duizend zevenenzestigste", "standard"), ("duizendzevenenzestigste", "variant_spelling")])
-        self.assertEqual([m.value for m in tag_numbers("duizendzevenenzestigste", "nl")], ["1067"])
-
     def test_portuguese_brazil_900_has_nongentesimo(self):
-        # Cunha & Cintra: "900.º: nongentésimo ou noningentésimo."
+        # Cunha & Cintra, table of ordinals, 900 row: "novecentos", "nongentésimo"; ABL 1943: "nongentésimo"
         for gender, ending in (("masculine", "o"), ("feminine", "a")):
             spelled = [t for t, _ in self._spelled("940", "pt-BR", SpokenForm.ORDINAL, gender)]
             self.assertEqual(spelled[0], f"noningentésim{ending} quadragésim{ending}")
