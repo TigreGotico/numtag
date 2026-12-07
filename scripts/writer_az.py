@@ -20,9 +20,10 @@ WIKTIONARY_FORMS = f"Wiktionary az inflected forms ({SOURCES}wikt-forms-az.json)
 
 SIMPLE = (SAY + ": \"Azərbaycan dilində quruluşca sadə olan müəyyən miqdar saylarının cəmi 23-dür: bir, iki, üç, dörd, beş, "
           "altı, yeddi, səkkiz, doqquz, on, iyirmi, otuz, qırx, əlli, altmış, yetmiş, səksən, doxsan, milyon.\"")
-WRITTEN = (SAY + ": \"Azərbaycan dilində bəzi sayların yazılışı və tələffüzü fərqlənir. Bu cür saylar, əsasən, aşağıdakılardır: "
+WRITTEN = (SAY + ": \"Azərbaycan dilində bəzi sayların yazılışı və tələffüzü fərqlənir. Bu cür saylar, əsasən aşağıdakılardır: "
            "dörd — [dört], səkkiz — [səkgiz], doqquz — [dokquz], altmış — [atmış]\": the script keeps «altmış» "
            "(the form «atmış» is the pronunciation)")
+MINUS = WIKT + ", mənfi: \"negative\"; \"minus ( below zero degrees Celsius )\": the headword is the minus word"
 ZERO = WIKT + ", sıfır: \"Cardinal : sıfır\", Numeral \"zero\""
 COMPOUND = (SAY + ": \"Mürəkkəb saylar ... on iki, otuz üç, yüz iyirmi beşinci\"; \"Bitişik yazılan mürəkkəb say yoxdur.\": "
             "the parts of a number stand apart")
@@ -35,15 +36,16 @@ THOUSAND = (WIKT + ", min: \"Cardinal : min\", Numeral \"thousand\": the headwor
 MILYON = (SAY + ": the list of simple numbers ends in \"milyon\". SILVER: no saved source prints a count before \"milyon\" "
           "or the word \"milyard\"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000: \"bir milyon\", of "
           "2000000: \"iki milyon\", of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\"")
-CARDINAL = " ".join([COMPOUND + ".", SIMPLE + ".", ZERO + ".", WRITTEN + ".", HUNDRED + ".", THOUSAND + ".", MILYON + "."])
+CARDINAL = " ".join([COMPOUND + ".", SIMPLE + ".", ZERO + ".", MINUS + ".", WRITTEN + ".", HUNDRED + ".", THOUSAND + ".", MILYON + "."])
 
 ORD_RULE = (SAY + ": \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, "
             "doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və "
             "s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\"")
-ORD_HEADWORDS = (WIKT + ", the Cardinal and Ordinal line of each headword: bir birinci, iki ikinci, üç üçüncü, dörd dördüncü, "
-                 "beş beşinci, altı altıncı, yeddi yeddinci, səkkiz səkkizinci, doqquz doqquzuncu, on onuncu, iyirmi "
-                 "iyirminci, otuz otuzuncu, qırx qırxıncı, əlli əllinci, altmış altmışıncı, yetmiş yetmişinci, səksən "
-                 "səksəninci, doxsan doxsanıncı, yüz yüzüncü, min mininci")
+ORD_LINES = [("bir", "birinci"), ("iki", "ikinci"), ("üç", "üçüncü"), ("dörd", "dördüncü"), ("beş", "beşinci"), ("altı", "altıncı"),
+             ("yeddi", "yeddinci"), ("səkkiz", "səkkizinci"), ("doqquz", "doqquzuncu"), ("on", "onuncu"), ("iyirmi", "iyirminci"),
+             ("otuz", "otuzuncu"), ("qırx", "qırxıncı"), ("əlli", "əllinci"), ("altmış", "altmışıncı"), ("yetmiş", "yetmişinci"),
+             ("səksən , həştad", "səksəninci , həştadıncı"), ("doxsan", "doxsanıncı"), ("yüz", "yüzüncü"), ("min", "mininci")]
+ORD_HEADWORDS = WIKT + ", the line of each headword: " + "; ".join(f'"Cardinal : {c} Ordinal : {o}"' for c, o in ORD_LINES)
 ORDINAL = (ORD_RULE + ". " + ORD_HEADWORDS + ". The suffix goes on the last word and the words before it stay cardinal "
            "(\"yüz iyirmi beşinci\"). SILVER: no saved source prints sıfırıncı, milyonuncu or milyardıncı; they follow the "
            "harmony of the last vowel (CLDR 48 RBNF az %spellout-ordinal, ICU 78 rendering of 0: \"sıfırıncı\")")
@@ -97,7 +99,7 @@ def R(value, text, source=None):
 
 
 def cardinal():
-    rules = [R("-x", "mənfi →→")] + [R(i, w, ZERO if i == 0 else None) for i, w in enumerate(UNIT_WORDS)]
+    rules = [R("-x", "mənfi →→", MINUS)] + [R(i, w, ZERO if i == 0 else None) for i, w in enumerate(UNIT_WORDS)]
     rules += [R(v, f"{w}[ →→]") for v, w in TENS.items()]
     rules += [R(100, "yüz[ →→]", HUNDRED), R(200, "←← yüz[ →→]"), R(1000, "min[ →→]", THOUSAND), R(2000, "←← min[ →→]")]
     rules += [R(10 ** e, f"←← {w}[ →→]", MILYON) for e, w in SCALE_WORDS]
@@ -127,6 +129,7 @@ rulesets = {"cardinal": {"source": CARDINAL, "rules": cardinal()}, "ordinal": {"
 for name in ("da", "də"):
     rulesets[f"locative-{name}"] = {"source": LOCATIVE, "rules": [R(0, name), R(1, " =%locative=")]}
 for name, text in SUFFIX_FORMS.items():
+    if name == "nci-back": continue  # no ten or scale word ends in a back vowel
     rulesets[f"ordinal-{name}"] = {"source": SUFFIX, "rules": [R(0, text), R(1, " =%ordinal=")]}
 maximum = "9" * 12
 block = {
