@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.2a1](https://github.com/TigreGotico/numtag/tree/4.1.2a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.1a1...4.1.2a1)
+
+**Merged pull requests:**
+
+- fix\(bn\): spellings follow the dictionaries and the Bangla Akademi rules [\#721](https://github.com/TigreGotico/numtag/pull/721) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.1.1a1](https://github.com/TigreGotico/numtag/tree/4.1.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.0a1...4.1.1a1)
@@ -650,10 +658,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a2...0.53.20a1)
 
-**Merged pull requests:**
-
-- fix\(it\): read and spell decimoprimo and undecimo as ordinal 11 [\#528](https://github.com/TigreGotico/numtag/pull/528) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.19a2](https://github.com/TigreGotico/numtag/tree/0.53.19a2) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.19a1...0.53.19a2)
@@ -678,10 +682,6 @@
 ## [0.53.17a1](https://github.com/TigreGotico/numtag/tree/0.53.17a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.16a2...0.53.17a1)
-
-**Merged pull requests:**
-
-- fix\(hi\): read the Sanskrit ordinals from Guru §180 [\#527](https://github.com/TigreGotico/numtag/pull/527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.16a2](https://github.com/TigreGotico/numtag/tree/0.53.16a2) (2026-12-01)
 
