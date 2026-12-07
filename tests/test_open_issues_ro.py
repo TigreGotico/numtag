@@ -18,3 +18,13 @@ def values(text, lang):
 ])
 def test_fraction_reads_as_one_mention(text, expected):
     assert values(text, "ro") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/715")
+def test_fraction_noun_after_de_joins_the_count():
+    assert values("douăzeci de sferturi", "ro") == ["5"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/716")
+def test_al_o_sutalea_is_the_ordinal_100():
+    assert [(m.value, m.kind.value) for m in tag_numbers("al o sutălea", "ro")] == [("100", "ordinal")]
