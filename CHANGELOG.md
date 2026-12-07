@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.4.0a1](https://github.com/TigreGotico/numtag/tree/4.4.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.3.0a1...4.4.0a1)
+
+**Merged pull requests:**
+
+- feat: Slovenian writer [\#739](https://github.com/TigreGotico/numtag/pull/739) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.3.0a1](https://github.com/TigreGotico/numtag/tree/4.3.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a2...4.3.0a1)
@@ -689,10 +697,6 @@
 ## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.17a1...0.53.18a1)
-
-**Merged pull requests:**
-
-- fix: spell fr «second» and nl hundreds years as cited variants [\#533](https://github.com/TigreGotico/numtag/pull/533) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.17a1](https://github.com/TigreGotico/numtag/tree/0.53.17a1) (2026-12-01)
 
