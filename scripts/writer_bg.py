@@ -68,8 +68,9 @@ PART_NOTE = ("A denominator has a word from 2 to 10, for 100 and for 1000: the w
              "writer has no rule for any other denominator and raises: a part from 11 to 99 (\"една двайсета\") reads as "
              "an ordinal, a part above 100 has no reader entry, and the plural part of 2 (\"три втори\") has no saved source and no reader entry.")
 DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
-           "The decimals read as one number after a zero word for each leading zero (\"две цяло и двайсет и пет\", "
-           "\"две цяло и нула пет\"). SILVER: no saved text prints a decimal in words. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
+           "The whole part takes the masculine count of that rule set and the decimals read as one number after a zero "
+           "word for each leading zero (\"два цяло и двайсет и пет\", \"два цяло и нула пет\"). SILVER: no saved text "
+           "prints a decimal in words; «цяло» is neuter, so the agreeing count (\"две цяло\") is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
 NEGATIVE = CLDR + ", %spellout-cardinal-masculine \"-x: минус >>;\" and %spellout-ordinal-masculine \"-x: минус >>;\""
 ZERO = (CLDR + ", %spellout-cardinal-masculine \"0: нула;\". CLDR %spellout-ordinal-masculine writes the cardinal "
         "\"нула\" for 0 and no source gives an ordinal of 0, so the ordinal form starts at 1")

@@ -3695,6 +3695,14 @@ class TestBulgarian(unittest.TestCase):
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "bg", form=form, **options)]
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal is masculine")
+    def test_the_whole_part_of_a_decimal_agrees_with_tsyalo(self):
+        self.assertEqual(self.say("2.25")[0], "две цяло и двайсет и пет")
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#746: a bare scale ordinal reads as an ordinal")
+    def test_a_bare_scale_ordinal_is_an_adjective(self):
+        self.assertEqual(tag_numbers("София е милионен град с милионна армия", "bg"), [])
+
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#744: «десет трети» reads as 13")
     def test_ten_thirds_reads_back(self):
         self.assertEqual([m.value for m in tag_numbers("десет трети", "bg")], ["10/3"])
