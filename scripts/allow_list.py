@@ -1246,7 +1246,7 @@ SRC.update({
  "bg_fraction_part": "bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): \"(например 5/8, чете се пет осми)\"; Wiktionary (en), Bulgarian, «хиляда» (" + BG_PAPERS + "enwikt_bg_hilyada.txt): \"Fractional: една́ хи́лядна\": the count is a feminine cardinal and the part is the feminine ordinal after 1 and the plural ordinal after any other count; ovos-number-parser writes a neuter count or a masculine part (\"едно стотен\").",
  "bg_quarter": "numtag/lexicon/bg.json, the fraction block: the part of 4 is the feminine ordinal \"четвърта\" (bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): the second word of a fraction \"е редно и означава знаменателя\"); ovos-number-parser writes the noun \"четвърт\", which the reader also reads.",
  "bg_fraction_improper": "numtag/lexicon/bg.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"седем трети\"), as a fraction below 1; ovos-number-parser writes a whole part, \"и\" and the rest (\"две и една трета\"). SILVER: no saved text prints either form.",
- "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 10, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a part from 11 to 99 or of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
+ "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80, 90, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a compound part from 21 to 99 (\"една двайсет и първа\") reads as a count and an ordinal, a part of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
  "bg_fraction_halves": "numtag/lexicon/bg.json, the fraction block: the plural part of 2 (\"три втори\") has no saved source and no reader entry, so the writer raises UnsupportedFormError, a ValueError, for a count other than 1 over 2; ovos-number-parser writes a whole part and \"половина\" (\"една и половина\") or the plural part (\"две втори\").",
  "bg_round_hundred": "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %%spellout-cardinal-masculine-and \"100: =%spellout-cardinal-masculine=;\": no \"и\" stands before a round hundred after a scale word (\"хиляда сто\", \"две хиляди петстотин\"); ovos-number-parser writes \"и\" before it (\"хиляда и сто\"). SILVER: no other saved text prints a round hundred after a scale word.",
  "bg_scientific": "numtag/lexicon/bg.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"едно по десет на степен шест\").",
@@ -1281,9 +1281,14 @@ def category_bg(row, got):
         top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
         if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"} and out is not None:
-            if int(bottom) in (*range(3, 11), 100, 1000): return None
+            if int(bottom) in (*range(3, 21), *range(30, 100, 10), 100, 1000): return None
             return "bg_fraction_halves" if bottom == "2" and top != "1" else "bg_fraction_denominator"
         if out is None or mine is None: return None
+        short = out
+        for long, word in BG_LONG: short = short.replace(long, word)
+        if short != out:
+            if short == mine: return "bg_doublet"
+            return bg_key(["bg_doublet", "bg_fraction_part"]) if short.split()[-2] in ("едно", "две") else None
         if bottom == "2" and top == "1" and "половина" in out and mine.endswith("една втора"): return "bg_half"
         if out == mine or not bg_reads(row, mine, "FRACTION"): return None
         if int(top) > int(bottom) and " и " in out: return "bg_fraction_improper"

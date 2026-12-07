@@ -64,9 +64,13 @@ FRACTION = (BGWIKI + ": \"(например 5/8, чете се пет осми)\
             + WIKT.format("милион", "milion") + ": \"Fractional: една́ милио́нна\": the count is a feminine cardinal and the "
             "part is the feminine ordinal after 1 and the plural ordinal after any other count. SILVER: no saved text "
             "prints \"две трети\", \"три четвърти\" or \"пет стотни\"; they follow \"пет осми\"")
-PART_NOTE = ("A denominator has a word from 2 to 10, for 100 and for 1000: the words the reader reads as a part. The "
-             "writer has no rule for any other denominator and raises: a part from 11 to 99 (\"една двайсета\") reads as "
-             "an ordinal, a part above 100 has no reader entry, and the plural part of 2 (\"три втори\") has no saved source and no reader entry.")
+PART_NOTE = ("A denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80, 90, for 100 and for 1000: the words the "
+             "reader reads as a part. The writer has no rule for any other denominator and raises: a compound part from 21 "
+             "to 99 (\"една двайсет и първа\") reads as a count and an ordinal, a part above 100 has no reader entry, and "
+             "the plural part of 2 (\"три втори\") has no saved source and no reader entry.")
+PART_SILVER = ("SILVER: no saved text prints a part from 11 to 20 or of a round ten up to 90 (\"една единайсета\", \"три двайсети\"); the lexicon "
+               "lists these as denominators. The part follows \"пет осми\" in the short doublet (" + IBL2 + ": "
+               "\"препоръчва употребата на по-кратката форма: шестнайсет\")")
 DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
            "The whole part takes the masculine count of that rule set and the decimals read as one number after a zero "
            "word for each leading zero (\"два цяло и двайсет и пет\", \"два цяло и нула пет\"). SILVER: no saved text "
@@ -155,7 +159,10 @@ def part(name, plural):
     """The word of a denominator: the feminine ordinal after the count 1, the plural ordinal after any other."""
     rules = [R(2, "=%no-part=" if plural else "втора")]
     rules += [R(v, ORD_FIRST[v][:-1] + ("и" if plural else "а")) for v in range(3, 10)]
-    rules += [R(10, "десети" if plural else "десета"), R(11, "=%no-part=")]
+    rules += [R(10, "десети" if plural else "десета")]
+    rules += [R(v, w + ("и" if plural else "а"), PART_SILVER if v == 11 else None) for v, w in enumerate(TEENS["short"][1:], 11)]
+    for v, w in TENS["short"].items():
+        rules += [R(v, w + ("и" if plural else "а"), PART_SILVER if v == 20 else None), R(v + 1, "=%no-part=")]
     rules += [R(100, "стотни" if plural else "стотна"), R(101, "=%no-part="),
               R(1000, "хилядни" if plural else "хилядна"), R(1001, "=%no-part=")]
     return name, rules

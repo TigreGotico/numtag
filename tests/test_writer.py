@@ -3762,8 +3762,18 @@ class TestBulgarian(unittest.TestCase):
         # bg.wikipedia: «5/8, чете се пет осми»; Wiktionary: «една́ вто́ра», «една́ хи́лядна»
         self.assertEqual([self.say(f)[0] for f in ("5/8", "1/2", "1/1000")], ["пет осми", "една втора", "една хилядна"])
 
+    def test_the_parts_from_11_to_99(self):
+        # SILVER: no saved text prints these parts; they follow «пет осми» in the short doublet
+        self.assertEqual([self.say(f)[0] for f in ("1/11", "3/11", "7/20", "1/90")],
+                         ["една единайсета", "три единайсети", "седем двайсети", "една деветдесета"])
+        self.assertEqual([m.value for m in tag_numbers("една единайсета и три единайсети", "bg")], ["1/11", "3/11"])
+
+    def test_an_ordinal_from_11_to_99_stays_an_ordinal(self):
+        for text, value in (("единайсета глава", "11"), ("единайсети век", "11"), ("в двайсети век", "20")):
+            self.assertEqual([(m.value, m.kind.name) for m in tag_numbers(text, "bg")], [(value, "ORDINAL")])
+
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/20", "3/2", "1/200"):
+        for fraction in ("1/21", "3/45", "3/2", "1/200"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "bg")
 
