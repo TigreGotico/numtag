@@ -84,7 +84,7 @@ def test_every_writer_maximum_reads_back_as_one_mention():
         mentions = tag_numbers(text, path.stem)
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
-    assert checked == 46
+    assert checked == 47
 
 
 def test_a_fraction_with_a_zero_denominator_is_a_value_error():

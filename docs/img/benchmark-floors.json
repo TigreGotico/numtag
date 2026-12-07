@@ -91,10 +91,10 @@
   "gold": 1611,
   "silver": 3252
  },
- "silver": 1771,
- "silver_lexicons": 26,
- "part_silver": 1445,
- "part_silver_lexicons": 42,
+ "silver": 1772,
+ "silver_lexicons": 27,
+ "part_silver": 1468,
+ "part_silver_lexicons": 43,
  "lexicons": 59,
  "no_writer": [
   "el",
@@ -107,7 +107,6 @@
   "hu",
   "lt",
   "mt",
-  "sk",
   "sq",
   "sr"
  ]

@@ -598,7 +598,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_slovak_dvojsty_is_200th(self):
         self.assertEqual(read("dvojstý", "sk"), [("dvojstý", "200", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/264")
     def test_slovak_millionth(self):
         self.assertEqual(read("miliónty", "sk"), [("miliónty", "1000000", O)])
 
