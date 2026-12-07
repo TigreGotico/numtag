@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.1a1](https://github.com/TigreGotico/numtag/tree/4.6.1a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a2...4.6.1a1)
+
+**Merged pull requests:**
+
+- fix\(bg\): fractions with denominators 11 to 99 [\#754](https://github.com/TigreGotico/numtag/pull/754) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.6.0a2](https://github.com/TigreGotico/numtag/tree/4.6.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a1...4.6.0a2)
@@ -673,10 +681,6 @@
 ## [0.54.3a1](https://github.com/TigreGotico/numtag/tree/0.54.3a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.2a1...0.54.3a1)
-
-**Merged pull requests:**
-
-- test: pin numtag-benchmark 941cc079 \(nl, da, bn canonical rows\) [\#541](https://github.com/TigreGotico/numtag/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.2a1](https://github.com/TigreGotico/numtag/tree/0.54.2a1) (2026-12-02)
 
