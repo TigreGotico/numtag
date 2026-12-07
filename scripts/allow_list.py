@@ -1022,6 +1022,47 @@ def category_ast(row, got):
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
+AZ_SAY = "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html)"
+AZ_SILVER = "SILVER: no saved source prints this number; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering"
+SRC.update({
+ "az_words": AZ_SAY + ": \"Mürəkkəb saylar ... on iki, otuz üç, yüz iyirmi beşinci\"; \"Bitişik yazılan mürəkkəb say yoxdur.\": the words of a number stand apart, with no comma between the groups; ovos-number-parser writes a comma after each group (\"min, bir\").",
+ "az_decimal": AZ_SAY + ": \"iki tam onda beş (2,5)\" prints the word \"tam\" between the whole part and the rest; ovos-number-parser writes \"nöqtə\".",
+ "az_fraction": AZ_SAY + ": \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\": the denominator takes the locative, then the count; ovos-number-parser writes the count and the ordinal (\"sıfır iyirminci\").",
+ "az_milyard": "numtag/lexicon/az.json, the az writer: " + AZ_SILVER + " of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\"; ovos-number-parser writes \"min milyon\" and has no \"milyard\".",
+ "az_scale_count": "numtag/lexicon/az.json, the az writer: " + AZ_SILVER + " of 1000000: \"bir milyon\", of 1000000000: \"bir milyard\"; a scale word takes its count, also the count one (\"bir milyonuncu\"); ovos-number-parser writes \"milyonuncu\" and \"milyardıncı\" without the count.",
+ "az_range": "numtag/lexicon/az.json, the az writer: a number goes up to 10^12 - 1, below the next scale word, and outside it raises ValueError; ovos-number-parser raises NotImplementedError for these ordinals.",
+})
+def az_milyard(text):
+    """ovos-number-parser counts 10^9 as "min milyon"; the writer reads it "milyard" (the count of millions up to its first scale word)."""
+    words = text.split()
+    for i, word in enumerate(words):
+        if word in ("milyon", "milyonuncu") and "min" in words[:i]:
+            j = words.index("min")
+            if j == i - 1: words[j:i + 1] = ["milyard" if word == "milyon" else "milyardıncı"]
+            else: words[j] = "milyard"
+            return " ".join(words)
+    return text
+def category_az(row, got):
+    kw = row.get("kw", {})
+    out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
+    if row["fn"] == "fraction":
+        if row["arg"].split("/")[1].lstrip("-") == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
+        return "az_fraction"
+    if out == "NotImplementedError" and got == {"err": "ValueError"}: return "az_range"
+    reasons, flat = [], out
+    if "," in flat: reasons.append("az_words"); flat = flat.replace(",", "")
+    if " nöqtə " in flat: reasons.append("az_decimal"); flat = flat.replace(" nöqtə ", " tam ")
+    if kw.get("digits") == "number" and " tam " in flat:
+        reasons.append("digits_number"); flat, mine = flat.split(" tam ")[0], mine.split(" tam ")[0]
+    moved = az_milyard(flat)
+    if moved != flat: reasons.append("az_milyard"); flat = moved
+    if re.match(r"(mənfi )?milyard\b", flat): flat = re.sub(r"^(mənfi )?milyard", r"\1bir milyard", flat)
+    elif re.match(r"(mənfi )?(milyon|milyard)\w*", flat) and row["fn"] == "ordinal":
+        reasons.append("az_scale_count"); flat = re.sub(r"^(mənfi )?(milyon|milyard)", r"\1bir \2", flat)
+    if flat != mine or not reasons: return None
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"

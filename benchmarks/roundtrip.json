@@ -142,6 +142,55 @@
    "spellings": 52
   }
  },
+ "az": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 1,
+   "spellings": 206
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 2",
+      "cardinal 3"
+     ],
+     "text": "ikidə üç",
+     "value": "3/2"
+    },
+    {
+     "read": [
+      "cardinal 3",
+      "cardinal 3"
+     ],
+     "text": "üçdə üç",
+     "value": "3/3"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 83
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "bn": {
   "cardinal": {
    "examples": [],
