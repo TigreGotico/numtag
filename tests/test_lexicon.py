@@ -19,7 +19,7 @@ LEXICONS = sorted((ROOT / "numtag" / "lexicon").glob("*.json"))
 MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "de-CH": "million", "de-LI": "million", "nl": "miljoen",
            "fy": "miljoen", "da": "million", "sv": "miljon", "nb": "million", "nn": "million",
            "fi": "miljoona", "et": "miljon", "hu": "millió", "tr": "milyon", "az": "milyon",
-           "ar": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",
+           "ar": "مليون", "apc": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",
            "ru": "миллион", "uk": "мільйон", "bg": "милион", "pl": "milion", "cs": "milión", "sk": "milión",
            "sl": "milijon", "hr": "milijun", "bn": "লাখ", "hi": "लाख", "ne": "लाख", "mwr": "लाख", "sq": "milion", "sr": "milion", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
            "fr-FR": "million", "id": "juta", "ms": "juta", "it": "milione", "mt": "miljun", "ro": "milion",

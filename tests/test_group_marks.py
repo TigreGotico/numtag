@@ -32,8 +32,8 @@ CLDR = {
 #: Each lexicon keeps the dot; the ruling is in docs/rulings.md.
 DOT_EXCEPTIONS = {"cs": ".", "gl": ".", "oc": ".", "pt-PT": "."}
 NO_BREAK_SPACE_LANGS = ("et", "fi", "hu", "lt", "nb", "nn", "sv")
-#: CLDR 49.0.0 has no numbers file for Aragonese, and Mirandese has no CLDR locale.
-NO_CLDR_DATA = ("an", "mwl")
+#: CLDR 49.0.0 has no numbers file for Aragonese, and Levantine Arabic and Mirandese have no CLDR locale.
+NO_CLDR_DATA = ("an", "apc", "mwl")
 #: A plain space, a no-break space and a narrow no-break space.
 SPACES = (" ", "\u00a0", "\u202f")
 LEXICONS = sorted(path.stem for path in Path(numtag.lexicon.__file__).parent.glob("*.json"))

@@ -31,6 +31,38 @@
    "spellings": 0
   }
  },
+ "apc": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 2,
+   "spellings": 247
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
  "ar": {
   "cardinal": {
    "examples": [],
