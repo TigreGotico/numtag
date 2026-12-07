@@ -583,7 +583,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_croatian_desetak_before_a_scale_word(self):
         self.assertEqual(read("desetak milijuna", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/239")
     def test_ukrainian_quadrillion(self):
         self.assertEqual(read("один квадрильйон", "uk"), [("один квадрильйон", "1000000000000000", C)])
 
