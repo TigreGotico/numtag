@@ -3695,6 +3695,10 @@ class TestBulgarian(unittest.TestCase):
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "bg", form=form, **options)]
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#744: «десет трети» reads as 13")
+    def test_ten_thirds_reads_back(self):
+        self.assertEqual([m.value for m in tag_numbers("десет трети", "bg")], ["10/3"])
+
     def ordinal(self, value, **options) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL, **options)
 
