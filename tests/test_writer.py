@@ -3873,3 +3873,101 @@ class TestCroatian(unittest.TestCase):
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "hr")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
+
+
+class TestSlovak(unittest.TestCase):
+    """Slovak (sk). The values are typed by hand from the saved pages in Papers/Languages/Slavic/: the Pravidlá
+    slovenského pravopisu, 2000 (dvadsaťsedem, stojeden, sedemstodvadsať, tisícpäť, sedemtisícdesať, tritisíc,
+    dvadsaťsedemtisíc, stoosemdesiatdvatisíc, sedemtisíc dvesto osemdesiattri, štyri milióny, päť miliónov, tri miliardy,
+    stodvadsiaty štvrtý, stoprvý, dvetisícdruhý, jedna tretina, dve pätiny) and the Morfológia slovenského jazyka, 1966
+    (jeden milión, dva milióny, desať miliónov, prvý … desiaty, dvadsiaty, stý, tisíci, nultý, miliónty, miliardtý,
+    dve šestiny, päť šestín)."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "sk", form=form, **options)]
+
+    def ordinal(self, value, **options) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL, **options)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#753: «nula pätín» reads as the cardinal 0 only")
+    def test_a_fraction_with_the_count_zero_reads_back(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "sk")], [("nula pätín", "0")])
+
+    def test_a_number_below_a_million_is_one_word(self):
+        # PSP: «pätnásť, dvadsaťsedem, stojeden, sedemstodvadsať, tisícpäť, sedemtisícdesať»
+        self.assertEqual([self.say(n)[0] for n in (15, 27, 101, 720, 1005, 7010)],
+                         ["pätnásť", "dvadsaťsedem", "stojeden", "sedemstodvadsať", "tisícpäť", "sedemtisícdesať"])
+
+    def test_the_variant_separates_the_groups(self):
+        # PSP: «7 283 – sedemtisíc dvesto osemdesiattri, 15 348 848 – pätnásť miliónov tristoštyridsaťosemtisíc osemsto
+        # štyridsaťosem»
+        self.assertEqual(self.say(7283), ["sedemtisícdvestoosemdesiattri", "sedemtisíc dvesto osemdesiattri"])
+        self.assertEqual(self.say(15348848)[1], "pätnásť miliónov tristoštyridsaťosemtisíc osemsto štyridsaťosem")
+
+    def test_0_to_10(self):
+        self.assertEqual([self.say(n)[0] for n in range(11)],
+                         ["nula", "jeden", "dva", "tri", "štyri", "päť", "šesť", "sedem", "osem", "deväť", "desať"])
+
+    def test_the_hundreds_and_thousands(self):
+        # PSP: «dvesto, sedemsto, tritisíc, dvadsaťsedemtisíc, stoosemdesiatdvatisíc», «tisícpäť», «dvetisícdruhý»
+        self.assertEqual([self.say(n)[0] for n in (200, 700, 1000, 2000, 3000, 27000, 182000)],
+                         ["dvesto", "sedemsto", "tisíc", "dvetisíc", "tritisíc", "dvadsaťsedemtisíc",
+                          "stoosemdesiatdvatisíc"])
+
+    def test_the_scale_words_agree_with_the_count(self):
+        # MSJ p. 328: «jeden milión, dva/tri/štyri milióny», «desať miliónov»; PSP: «štyri milióny, päť miliónov, tri
+        # miliardy, sedem biliónov»
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 4 * 10 ** 6, 5 * 10 ** 6, 10 ** 7, 3 * 10 ** 9,
+                                                    7 * 10 ** 12)],
+                         ["jeden milión", "dva milióny", "štyri milióny", "päť miliónov", "desať miliónov",
+                          "tri miliardy", "sedem biliónov"])
+
+    def test_the_gender_changes_1_and_2(self):
+        # CLDR sk: «1: jedna;», «2: dve;», «1: jedno;», «2: dve;»
+        self.assertEqual([self.say(n, gender=g)[0] for g in ("masculine", "feminine", "neuter") for n in (1, 2)],
+                         ["jeden", "dva", "jedna", "dve", "jedno", "dve"])
+
+    def test_the_ordinals(self):
+        # MSJ p. 341: «prvý, druhý, tretí, štvrtý», «piaty, šiesty, siedmy, ôsmy, deviaty, desiaty, dvadsiaty», «stý»,
+        # «1000. — tisíci», «nultý, miliónty, miliardtý»
+        self.assertEqual([self.ordinal(n)[0] for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20)],
+                         ["prvý", "druhý", "tretí", "štvrtý", "piaty", "šiesty", "siedmy", "ôsmy", "deviaty", "desiaty",
+                          "dvadsiaty"])
+        self.assertEqual([self.ordinal(n)[0] for n in (0, 100, 1000, 10 ** 6, 10 ** 9)],
+                         ["nultý", "stý", "tisíci", "miliónty", "miliardtý"])
+
+    def test_the_compound_ordinals(self):
+        # PSP: «stodvadsiaty štvrtý účastník», «stoprvý, dvetisícdruhý»
+        self.assertEqual([self.ordinal(n)[0] for n in (124, 101, 2002)],
+                         ["stodvadsiaty štvrtý", "stoprvý", "dvetisícdruhý"])
+
+    def test_the_ordinal_genders(self):
+        # MSJ p. 341: «príponou -ý, -á, -é»; CLDR sk: «3: tretia;», «3: tretie;»
+        self.assertEqual(self.ordinal(1, gender="feminine") + self.ordinal(1, gender="neuter"), ["prvá", "prvé"])
+        self.assertEqual(self.ordinal(3, gender="feminine") + self.ordinal(3, gender="neuter"), ["tretia", "tretie"])
+
+    def test_the_fractions(self):
+        # PSP p. 66: «1/3 , 2/5 (jedna tretina, dve pätiny)»; MSJ p. 315: «dve šestiny a tri šestiny je päť šestín»
+        self.assertEqual([self.say(f)[0] for f in ("1/3", "2/5", "2/6", "5/6")],
+                         ["jedna tretina", "dve pätiny", "dve šestiny", "päť šestín"])
+
+    def test_a_denominator_with_no_word_is_refused(self):
+        for fraction in ("1/11", "1/20", "1/200", "2/2", "7/1000"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(fraction, "sk")
+
+    def test_the_minus_word(self):
+        # CLDR sk: «-x: mínus >>;»
+        self.assertEqual(self.say(-5)[0], "mínus päť")
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(1001)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 17), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for gender in (None, "masculine", "feminine", "neuter"):
+                for value in values:
+                    for text in self.say(value, form, gender=gender):
+                        if [(m.text, m.value, m.kind) for m in tag_numbers(text, "sk")] != [(text, str(value), kind)]:
+                            failures.append((form.value, gender, value, text))
+        self.assertEqual(failures[:5], [])
