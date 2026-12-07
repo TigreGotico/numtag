@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.0a2](https://github.com/TigreGotico/numtag/tree/4.6.0a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a1...4.6.0a2)
+
+**Merged pull requests:**
+
+- docs: one white PNG per figure [\#750](https://github.com/TigreGotico/numtag/pull/750) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.6.0a1](https://github.com/TigreGotico/numtag/tree/4.6.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.5.0a1...4.6.0a1)
@@ -669,7 +677,6 @@
 **Merged pull requests:**
 
 - test: pin numtag-benchmark 941cc079 \(nl, da, bn canonical rows\) [\#541](https://github.com/TigreGotico/numtag/pull/541) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(writer\): mwr offers डोडौ, साढौ तीन and साढौ तीन सौ [\#540](https://github.com/TigreGotico/numtag/pull/540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.2a1](https://github.com/TigreGotico/numtag/tree/0.54.2a1) (2026-12-02)
 
