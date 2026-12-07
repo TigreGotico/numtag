@@ -756,6 +756,12 @@ def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:
     if top != "0" and digits.compare(top, bottom) < 0:
         count = writer.render(writer.block["fraction"].get("numerator", ruleset), top) if variants else ""
         forms += [form.replace("{num}", count) for form in variants.get(f"/{bottom}", [])]
+    spec = writer.block.get("fraction") or {}
+    for by_count in spec.get("variant_by_count", []):  # bg "една единадесета" after "една единайсета"
+        try:
+            forms.append(_counted(writer, ruleset, {**spec, "by_count": by_count}, top, bottom))
+        except NoRule:
+            pass
     return forms
 
 

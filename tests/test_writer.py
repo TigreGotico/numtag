@@ -3762,8 +3762,30 @@ class TestBulgarian(unittest.TestCase):
         # bg.wikipedia: «5/8, чете се пет осми»; Wiktionary: «една́ вто́ра», «една́ хи́лядна»
         self.assertEqual([self.say(f)[0] for f in ("5/8", "1/2", "1/1000")], ["пет осми", "една втора", "една хилядна"])
 
+    def test_the_parts_from_11_to_99(self):
+        # SILVER: no saved text prints these parts; they follow «пет осми» in the short doublet
+        self.assertEqual([self.say(f)[0] for f in ("1/11", "3/11", "7/20", "1/90")],
+                         ["една единайсета", "три единайсети", "седем двайсети", "една деветдесета"])
+        self.assertEqual([m.value for m in tag_numbers("една единайсета и три единайсети", "bg")], ["1/11", "3/11"])
+
+    def test_the_long_doublet_of_a_part_is_a_variant(self):
+        # ИБЕ: «Формите шестнайсет и шестнадесет са дублетни, т.е. и двата варианта са правилни.»
+        self.assertEqual(self.say("1/11"), ["една единайсета", "една единадесета"])
+        self.assertEqual(self.say("7/20"), ["седем двайсети", "седем двадесети"])
+        self.assertEqual([Fraction(m.value) for m in tag_numbers("една единадесета и три тридесети", "bg")],
+                         [Fraction(1, 11), Fraction(3, 30)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#756: a count of 0 or 1001 before a part does not read")
+    def test_a_count_of_zero_or_1001_reads_back(self):
+        self.assertEqual([m.value for m in tag_numbers("нула двайсети", "bg")], ["0"])
+
+    def test_an_ordinal_from_11_to_99_stays_an_ordinal(self):
+        for text, value in (("единайсета глава", "11"), ("единайсети век", "11"), ("в двайсети век", "20"),
+                            ("единадесета глава", "11"), ("тридесета годишнина", "30")):
+            self.assertEqual([(m.value, m.kind.name) for m in tag_numbers(text, "bg")], [(value, "ORDINAL")])
+
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/20", "3/2", "1/200"):
+        for fraction in ("1/21", "3/45", "3/2", "1/200"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "bg")
 
