@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.5.0a1](https://github.com/TigreGotico/numtag/tree/4.5.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.4.0a1...4.5.0a1)
+
+**Merged pull requests:**
+
+- feat: Bulgarian writer [\#743](https://github.com/TigreGotico/numtag/pull/743) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: Ukrainian writer [\#740](https://github.com/TigreGotico/numtag/pull/740) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.4.0a1](https://github.com/TigreGotico/numtag/tree/4.4.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.3.0a1...4.4.0a1)
@@ -670,10 +679,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.21a1...0.54.0a1)
 
-**Merged pull requests:**
-
-- feat: fraction variant\_words in the writer \(format 14\) [\#535](https://github.com/TigreGotico/numtag/pull/535) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [0.53.21a1](https://github.com/TigreGotico/numtag/tree/0.53.21a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.20a1...0.53.21a1)
@@ -689,10 +694,6 @@
 ## [0.53.19a1](https://github.com/TigreGotico/numtag/tree/0.53.19a1) (2026-12-01)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.53.18a1...0.53.19a1)
-
-**Merged pull requests:**
-
-- test: pin numtag-benchmark db92babb \(cited rows pt, it, bn, hi, mwr, kab\) [\#536](https://github.com/TigreGotico/numtag/pull/536) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
 
