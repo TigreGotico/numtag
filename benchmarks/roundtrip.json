@@ -1923,6 +1923,38 @@
    "spellings": 34
   }
  },
+ "uk": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 37,
+   "spellings": 45
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "zh": {
   "cardinal": {
    "examples": [],

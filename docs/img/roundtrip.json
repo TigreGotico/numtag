@@ -253,6 +253,12 @@
    "share": 100.0
   },
   {
+   "lang": "uk",
+   "spellings": 295,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
    "lang": "zh",
    "spellings": 343,
    "failures": 0,

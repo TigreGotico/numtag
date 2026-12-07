@@ -682,7 +682,10 @@ class TestRoundTrip(unittest.TestCase):
         failures = []
         for lang in FRACTION_WRITERS:
             for numerator, denominator in ((1, 21), (3, 25), (1, 100)):
-                text = spell(f"{numerator}/{denominator}", lang)[0].text
+                try:
+                    text = spell(f"{numerator}/{denominator}", lang)[0].text
+                except writer_module.UnsupportedFormError:
+                    continue  # a refused denominator is "not written", not a round-trip failure
                 found = [(m.text, Fraction(m.value)) for m in tag_numbers(text, lang)]
                 if found != [(text, Fraction(numerator, denominator))]:
                     failures.append((lang, numerator, denominator, text, found))
@@ -2685,6 +2688,12 @@ class TestPortugueseScales(unittest.TestCase):
         with self.assertRaises(ValueError):
             spell("1" + "0" * 69, "pt-BR", form="ordinal")
 
+    # https://github.com/TigreGotico/numtag/issues/738: the pt minus-word rule that blocks "a menos" drops the sign
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#738: «chegou a menos dez graus» loses the minus word")
+    def test_a_menos_dez_is_minus_ten(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("chegou a menos dez graus", "pt-BR")],
+                         [("menos dez", "-10")])
+
 
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
@@ -3565,3 +3574,109 @@ class TestSlovenian(unittest.TestCase):
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "sl")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
+
+
+class TestUkrainian(unittest.TestCase):
+    """Ukrainian (uk). The values are typed by hand from the Wiktionary Ukrainian sections of один, третій, тисяча and
+    мільйон, uk.wikipedia «Числівник» and the forms of CLDR RBNF uk (\"двохсотий\", \"двотисячний\", \"одна тисяча\"). The
+    apostrophe is U+02BC, as in CLDR."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "uk", form=form, **options)]
+
+    def ordinal(self, value, **options) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL, **options)
+
+    def test_0_to_20(self):
+        words = ["нуль", "один", "два", "три", "чотири", "пʼять", "шість", "сім", "вісім", "девʼять", "десять", "одинадцять",
+                 "дванадцять", "тринадцять", "чотирнадцять", "пʼятнадцять", "шістнадцять", "сімнадцять", "вісімнадцять",
+                 "девʼятнадцять", "двадцять"]
+        self.assertEqual([self.say(n)[0] for n in range(21)], words)
+
+    def test_the_tens_and_the_units_are_separate_words(self):
+        self.assertEqual([self.say(n)[0] for n in (21, 22, 30, 40, 50, 90, 99)],
+                         ["двадцять один", "двадцять два", "тридцять", "сорок", "пʼятдесят", "девʼяносто",
+                          "девʼяносто девʼять"])
+
+    def test_the_hundreds(self):
+        self.assertEqual([self.say(n)[0] for n in (100, 101, 200, 300, 400, 500, 900, 999)],
+                         ["сто", "сто один", "двісті", "триста", "чотириста", "пʼятсот", "девʼятсот",
+                          "девʼятсот девʼяносто девʼять"])
+
+    def test_the_thousand_takes_the_plural_category_of_its_count(self):
+        self.assertEqual([self.say(n)[0] for n in (1000, 1001, 2000, 4000, 5000, 11000, 12000, 21000, 22000, 100000)],
+                         ["одна тисяча", "одна тисяча один", "дві тисячі", "чотири тисячі", "пʼять тисяч",
+                          "одинадцять тисяч", "дванадцять тисяч", "двадцять одна тисяча", "двадцять дві тисячі",
+                          "сто тисяч"])
+
+    def test_a_scale_word_takes_the_plural_category_of_its_count(self):
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 5 * 10 ** 6, 21 * 10 ** 6, 10 ** 9, 3 * 10 ** 9,
+                                                   5 * 10 ** 9, 10 ** 12, 10 ** 15)],
+                         ["один мільйон", "два мільйони", "пʼять мільйонів", "двадцять один мільйон", "один мільярд",
+                          "три мільярди", "пʼять мільярдів", "один трильйон", "один квадрильйон"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#741: the lexicon reads «більйон» as 10^12")
+    def test_bilion_is_a_milliard(self):
+        # СУМ-20, «більйон»: «Те саме, що мільярд.»
+        self.assertEqual([m.value for m in tag_numbers("два більйони", "uk")], ["2000000000"])
+
+    def test_the_scale_is_short(self):
+        # Кравчук, Янченко, «Математика 5» (2022), p. 31: «1 000 000 000 000 — один трильйон;»,
+        # «1 000 000 000 000 000 — один квадрильйон;»
+        self.assertEqual([self.say(10 ** 12)[0], self.say(10 ** 15)[0]], ["один трильйон", "один квадрильйон"])
+
+    def test_the_gender_changes_1_and_2(self):
+        self.assertEqual([self.say(n, gender="masculine")[0] for n in range(1, 5)], ["один", "два", "три", "чотири"])
+        self.assertEqual([self.say(n, gender="feminine")[0] for n in range(1, 5)], ["одна", "дві", "три", "чотири"])
+        self.assertEqual([self.say(n, gender="neuter")[0] for n in range(1, 5)], ["одне", "два", "три", "чотири"])
+        self.assertEqual([self.say(n, gender="feminine")[0] for n in (21, 22, 2000)],
+                         ["двадцять одна", "двадцять дві", "дві тисячі"])
+
+    def test_the_ordinal_stems(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 40, 90)],
+                         ["нульовий", "перший", "другий", "третій", "четвертий", "пʼятий", "шостий", "сьомий", "восьмий",
+                          "девʼятий", "десятий", "дванадцятий", "двадцятий", "сороковий", "девʼяностий"])
+
+    def test_only_the_last_word_of_an_ordinal_is_ordinal(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (21, 101, 1001, 2023)],
+                         ["двадцять перший", "сто перший", "тисяча перший", "дві тисячі двадцять третій"])
+
+    def test_a_round_ordinal_is_one_word(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (100, 200, 300, 400, 500, 600, 1000, 2000, 5000, 100000, 10 ** 6, 10 ** 9)],
+                         ["сотий", "двохсотий", "трьохсотий", "чотирьохсотий", "пʼятисотий", "шестисотий", "тисячний",
+                          "двотисячний", "пʼятитисячний", "стотисячний", "мільйонний", "мільярдний"])
+
+    def test_the_ordinal_has_the_endings_of_the_gender(self):
+        self.assertEqual([self.ordinal(n, gender="feminine")[0] for n in (1, 3, 90, 200)],
+                         ["перша", "третя", "девʼяноста", "двохсота"])
+        self.assertEqual([self.ordinal(n, gender="neuter")[0] for n in (1, 3, 40, 1000)],
+                         ["перше", "третє", "сорокове", "тисячне"])
+
+    def test_negative_decimal_and_fraction(self):
+        self.assertEqual([self.say(n)[0] for n in ("-5", "1.05", "2.5", "3/4", "1/2", "2/3")],
+                         ["мінус пʼять", "одна ціла пʼять сотих", "дві цілих пʼять десятих", "три четвертих",
+                          "одна друга", "дві третіх"])
+
+    def test_a_number_above_the_last_scale_word_is_refused(self):
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(ValueError):
+                spell("1000000000000000000", "uk", form=form)
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(1001)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 17), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for gender in (None, "masculine", "feminine", "neuter"):
+                for value in values:
+                    for text in self.say(value, form, gender=gender):
+                        if form is SpokenForm.ORDINAL and gender == "feminine" and text.endswith("девʼяноста"):
+                            continue  # the feminine ordinal of 90 is also the genitive of the cardinal: see the next test
+                        if [(m.text, m.value, m.kind) for m in tag_numbers(text, "uk")] != [(text, str(value), kind)]:
+                            failures.append((form.value, gender, value, text))
+        self.assertEqual(failures[:5], [])
+
+    def test_the_feminine_ordinal_of_90_reads_as_the_cardinal_it_is_a_homograph_of(self):
+        self.assertEqual(self.ordinal(90, gender="feminine"), ["девʼяноста"])
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("девʼяноста", "uk")],
+                         [("девʼяноста", "90", Kind.CARDINAL)])

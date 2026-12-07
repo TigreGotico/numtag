@@ -89,7 +89,7 @@ class TestLexiconFiles(unittest.TestCase):
     def test_ukrainian_apostrophes_are_one_letter(self):
         lexicon = load("uk")
         self.assertIn("п'ять", lexicon.readings)
-        self.assertEqual(lexicon.word_apostrophes, frozenset({"'", "\u2019"}))
+        self.assertEqual(lexicon.word_apostrophes, frozenset({"'", "\u2019", "\u02bc"}))
 
     def test_the_round_hundred_after_the_thousands_joiner_is_per_language(self):
         langs = ("az", "en", "et", "eu", "fi", "fr-FR", "hu", "id", "it", "pt-BR", "pt-PT", "ro", "tr")

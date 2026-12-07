@@ -12,7 +12,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 59 lexicons, 59 read cardinals, 58 read ordinals, 56 read fractions and 43 have a writer." src="../img/coverage.svg">
+  <img alt="Of 59 lexicons, 59 read cardinals, 58 read ordinals, 56 read fractions and 44 have a writer." src="../img/coverage.svg">
 </picture>
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
@@ -85,7 +85,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `sr` | yes | yes | yes | no | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
 | `tr` | yes | yes | yes | yes | 189 | 189 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
-| `uk` | yes | yes | yes | no | 184 | 184 | 100.0% | [slavic.md](slavic.md) |
+| `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |
 | `zh` | yes | yes | no | yes | 152 | 152 | 100.0% | [zh.md](zh.md) |
 
 [^bn]: The score of `bn` rests on 75 rows.
