@@ -53,7 +53,7 @@ def main() -> int:
     fresh = data()
     if "--check" in sys.argv:
         stale = ["docs/img/share.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        stale += [page for page in ("docs/index.md", "docs/languages/index.md") if f'alt="{alt(fresh)}"' not in (ROOT / page).read_text(encoding="utf-8")]
+        stale += [page for page in ("docs/index.md", "docs/languages/index.md") if f"![{alt(fresh)}](" not in (ROOT / page).read_text(encoding="utf-8")]
         for path in stale:
             print(f"{path} differs from the data: run python docs/img/plot_share.py")
         return int(bool(stale))

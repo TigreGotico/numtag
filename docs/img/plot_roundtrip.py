@@ -64,7 +64,7 @@ def main() -> int:
     fresh = data()
     if "--check" in sys.argv:
         stale = ["docs/img/roundtrip.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        stale += ["docs/round-trip.md"] if f'alt="{alt(fresh)}"' not in PAGE.read_text(encoding="utf-8") else []
+        stale += ["docs/round-trip.md"] if f"![{alt(fresh)}](" not in PAGE.read_text(encoding="utf-8") else []
         stale += ["docs/index.md"] if headline(fresh) not in INDEX.read_text(encoding="utf-8") else []
         for path in stale:
             print(f"{path} differs from the data: run python docs/img/plot_roundtrip.py")

@@ -117,7 +117,7 @@ def main() -> int:
     if "--check" in sys.argv:
         stale = ["docs/img/benchmark-floors.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
         page = PAGE.read_text(encoding="utf-8")
-        stale += ["docs/index.md"] if any(text not in page for text in [f'alt="{alt(fresh)}"', *facts(fresh)]) else []
+        stale += ["docs/index.md"] if any(text not in page for text in [f"![{alt(fresh)}](", *facts(fresh)]) else []
         for path in stale:
             print(f"{path} differs from the data: run python docs/img/plot_benchmark_floors.py")
         return int(bool(stale))

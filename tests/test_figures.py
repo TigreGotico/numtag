@@ -1,6 +1,6 @@
 """Each docs figure and the benchmark table match the committed result files.
 
-The checks compare data, not SVG bytes, so they need no matplotlib.
+The checks compare data, not PNG bytes, so they need no matplotlib.
 """
 import subprocess
 import sys

@@ -10,10 +10,7 @@ see: getting-started.md, api.md
 
 numtag finds every number in a text and gives its exact words, its character span and its exact value.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/share-dark.svg">
-  <img alt="36 of 54 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="img/share.svg">
-</picture>
+![36 of 54 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %.](img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of gold rows in `tests/gold/<lang>.jsonl` that numtag reads right. The rules were tuned on these rows, so the score is in-sample.
 
@@ -31,10 +28,7 @@ uv pip install --prerelease=allow numtag
 
 ## Measures and limits
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/benchmark-floors-dark.svg">
-  <img alt="Read floors on the public benchmark: 9 of 12 leader languages have a gold floor of 100 %. The lowest gold floor is de at 96.3 %." src="img/benchmark-floors.svg">
-</picture>
+![Read floors on the public benchmark: 9 of 12 leader languages have a gold floor of 100 %. The lowest gold floor is de at 96.3 %.](img/benchmark-floors.png)
 
 `img/plot_benchmark_floors.py` makes this figure from `tests/hf_benchmark_floor.json`. The public dataset [TigreGotico/numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) holds sentences with their numbers, at the revision that the file pins. A gold row cites a source. An LLM wrote and checked each silver row. The benchmark has 1611 gold rows and 3252 silver rows for reading. Each bar is the row-weighted mean of the floors of its kinds. A floor is the lowest share of rows of one kind that CI accepts, so the true score is equal to the floor or higher. The label of each language gives its count of gold rows: a gold bar of 100 % on a few rows is weak evidence. The rules were tuned on these rows too, so the floors are in-sample and not held-out.
 

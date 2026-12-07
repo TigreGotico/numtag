@@ -70,7 +70,7 @@ STEPS = [
      ["benchmarks/results.json", "docs/languages/index.md"]),
     ("roundtrip", [[PY, "scripts/roundtrip.py"]], [[PY, "scripts/roundtrip.py", "--check"]],
      ["benchmarks/roundtrip.json", "docs/round-trip.md"]),
-    ("figures", figure_commands(), figure_commands(True), ["docs/img/*.json", "docs/img/*.svg"]),
+    ("figures", figure_commands(), figure_commands(True), ["docs/img/*.json", "docs/img/*.png"]),
     ("revisions", [[PY, "scripts/regen.py", "--revisions"]], None, ["tests/golden/revisions/*.txt"]),
 ]
 
@@ -98,8 +98,8 @@ def environment(root: Path) -> dict:
 
 
 def outputs_of(name: str, patterns: list[str]) -> list[str]:
-    """Output patterns of a step; the figures step has no SVG output without matplotlib."""
-    return [p for p in patterns if not (name == "figures" and p.endswith(".svg") and not has_matplotlib())]
+    """Output patterns of a step; the figures step has no PNG output without matplotlib."""
+    return [p for p in patterns if not (name == "figures" and p.endswith(".png") and not has_matplotlib())]
 
 
 def stale_files(step) -> list[str]:
@@ -135,7 +135,7 @@ def main() -> int:
         write_revisions()
         return 0
     if not has_matplotlib():
-        print("matplotlib is missing: the figures step handles the JSON data only, not the SVG files")
+        print("matplotlib is missing: the figures step handles the JSON data only, not the PNG files")
     steps = [s for s in STEPS if args.only in (None, s[0])]
     bad, start = 0, time.time()
     for step in steps:

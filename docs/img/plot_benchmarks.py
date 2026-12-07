@@ -78,7 +78,7 @@ def main() -> int:
         if any(row not in page for row in table(fresh)):
             stale.append("docs/benchmarks.md")
         for page in ("docs/benchmarks.md",):
-            if f'alt="{alt(fresh)}"' not in (ROOT / page).read_text(encoding="utf-8"):
+            if f"![{alt(fresh)}](" not in (ROOT / page).read_text(encoding="utf-8"):
                 stale.append(page)
         for path in stale:
             print(f"{path} differs from benchmarks/*.json: run python docs/img/plot_benchmarks.py")

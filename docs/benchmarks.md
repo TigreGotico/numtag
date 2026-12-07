@@ -39,10 +39,7 @@ Each run writes a JSON report and prints it. `docs/img/plot_benchmarks.py` reads
 
 A row is right when the set of (start, end, value) that the library gives equals the gold set. A gold mention marked `low_confidence` counts when the library reports it at all. A mention is found when the library gives the same span and value.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="img/benchmarks-dark.svg">
-  <img alt="pt-PT: numtag 99.0 %, ovos-number-parser 81.0 %. pt-BR: numtag 98.9 %, ovos-number-parser 83.0 %. en: numtag 99.5 %, ovos-number-parser 80.6 %." src="img/benchmarks.svg">
-</picture>
+![pt-PT: numtag 99.0 %, ovos-number-parser 81.0 %. pt-BR: numtag 98.9 %, ovos-number-parser 83.0 %. en: numtag 99.5 %, ovos-number-parser 80.6 %.](img/benchmarks.png)
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/numtag.json` and `benchmarks/parser.json`.
 
