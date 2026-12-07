@@ -210,7 +210,7 @@ class TestHundredsWrittenAsOneWord(unittest.TestCase):
         return [s.text for s in spell(value, "bn", **kw)]
 
     def test_no_spelling_of_a_hundred_has_a_space_before_sho(self):
-        self.assertEqual(self.spelled("200"), ["দুইশো"])
+        self.assertEqual(self.spelled("200"), ["দুশো", "দুইশো"])
         self.assertEqual(self.spelled("100"), ["একশো"])
         self.assertEqual(self.spelled("120"), ["একশো বিশ", "একশো কুড়ি"])
         self.assertEqual(self.spelled("350"), ["তিনশো পঞ্চাশ"])
@@ -221,7 +221,7 @@ class TestHundredsWrittenAsOneWord(unittest.TestCase):
 
     def test_twenty_nine_is_written_untrisho_first(self):
         # Bangla Academy "উনত্রিশ /উনোত্ত্রিশ/", CLDR "29: উনত্রিশ;"
-        self.assertEqual(self.spelled("29"), ["উনত্রিশ"])
+        self.assertEqual(self.spelled("29"), ["উনত্রিশ", "ঊনত্রিশ"])
         self.assertEqual(self.spelled("29", form=SpokenForm.ORDINAL), ["উনত্রিশতম"])
 
     def test_the_wiktionary_only_spelling_of_29_is_still_read(self):

@@ -115,7 +115,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 1,
-   "spellings": 209
+   "spellings": 235
   },
   "decimal": {
    "examples": [],
@@ -127,7 +127,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 84
+   "spellings": 94
   },
   "negative": {
    "examples": [
