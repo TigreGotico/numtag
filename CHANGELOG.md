@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.3.0a1](https://github.com/TigreGotico/numtag/tree/4.3.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a2...4.3.0a1)
+
+**Merged pull requests:**
+
+- feat\(az\): Azerbaijani writer [\#733](https://github.com/TigreGotico/numtag/pull/733) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.2.0a2](https://github.com/TigreGotico/numtag/tree/4.2.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a1...4.2.0a2)
@@ -641,10 +649,6 @@
 ## [0.54.2a1](https://github.com/TigreGotico/numtag/tree/0.54.2a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.1a1...0.54.2a1)
-
-**Merged pull requests:**
-
-- fix\(hi, mwr\): offer fraction words before a scale word [\#532](https://github.com/TigreGotico/numtag/pull/532) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.1a1](https://github.com/TigreGotico/numtag/tree/0.54.1a1) (2026-12-02)
 
