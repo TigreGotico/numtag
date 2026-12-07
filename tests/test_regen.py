@@ -18,7 +18,7 @@ GENERATED = [
       if json.loads(p.read_text(encoding="utf-8")).get("writer")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "tests/golden/onp-writers-allow").glob("*.json")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.json")),
-    *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.svg")),
+    *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.png")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "tests/golden/revisions").glob("*.txt")),
     "benchmarks/writers_summary.json",
 ]

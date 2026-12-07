@@ -10,17 +10,11 @@ see: ../adding-a-language.md, ../benchmarks.md
 
 Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../img/coverage-dark.svg">
-  <img alt="Of 59 lexicons, 59 read cardinals, 58 read ordinals, 56 read fractions and 46 have a writer." src="../img/coverage.svg">
-</picture>
+![Of 59 lexicons, 59 read cardinals, 58 read ordinals, 56 read fractions and 46 have a writer.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../img/share-dark.svg">
-  <img alt="36 of 54 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %." src="../img/share.svg">
-</picture>
+![36 of 54 gold sets score 100 %. The lowest are mt at 95.7 %, he at 98.1 %, it at 98.5 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
