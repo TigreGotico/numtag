@@ -93,11 +93,10 @@
  },
  "silver": 1771,
  "silver_lexicons": 26,
- "part_silver": 1368,
- "part_silver_lexicons": 40,
+ "part_silver": 1414,
+ "part_silver_lexicons": 41,
  "lexicons": 59,
  "no_writer": [
-  "bg",
   "el",
   "eo",
   "et",
