@@ -91,6 +91,12 @@
    "share": 99.1
   },
   {
+   "lang": "az",
+   "spellings": 333,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
    "lang": "da",
    "spellings": 332,
    "failures": 2,

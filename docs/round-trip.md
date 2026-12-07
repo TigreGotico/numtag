@@ -12,7 +12,7 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="img/roundtrip-dark.svg">
-  <img alt="In 12 of 41 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %." src="img/roundtrip.svg">
+  <img alt="In 12 of 42 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %." src="img/roundtrip.svg">
 </picture>
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
@@ -66,6 +66,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | apc | 247/247 (2 not written) | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ar | 307/307 (1 not written) | 58/60 (3 not written) | none (82 not written) | 4/4 | 6/6 |
 | ast | 208/208 | 52/52 (2 not written) | 82/82 | 7/7 | 5/5 |
+| az | 206/206 (1 not written) | 34/34 | 81/83 | 5/5 | 5/5 |
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |

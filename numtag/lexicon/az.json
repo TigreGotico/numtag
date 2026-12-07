@@ -89,5 +89,129 @@
     {"word": "ci", "role": "ordinal_suffix", "source": "az.wikipedia, \"Sıra sayı\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/azwiki-Sıra_sayı.wikitext): \"Ərəb rəqəmləri və -ıncı şəkilçisinin ixtisar forması olan –cı4 şəkilçisi ilə: 6-cı, 1-ci, 4-cü, 35-ci\"; \"Sıra saylarını ərəb rəqəmləri ilə yazıb, onlardan sonra nöqtə və ya yarımmötərizə (nöqtəsiz) işarəsi qoymaqla da göstərmək olar.\"; \"Bu halda -cı4 şəkilçisindən istifadə edilmir. Məsələn: 1), 1. və s.\": the short ordinal suffix after digits and a hyphen."},
     {"word": "cu", "role": "ordinal_suffix", "source": "az.wikipedia, \"Sıra sayı\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/azwiki-Sıra_sayı.wikitext): \"Ərəb rəqəmləri və -ıncı şəkilçisinin ixtisar forması olan –cı4 şəkilçisi ilə: 6-cı, 1-ci, 4-cü, 35-ci\"; \"Sıra saylarını ərəb rəqəmləri ilə yazıb, onlardan sonra nöqtə və ya yarımmötərizə (nöqtəsiz) işarəsi qoymaqla da göstərmək olar.\"; \"Bu halda -cı4 şəkilçisindən istifadə edilmir. Məsələn: 1), 1. və s.\": the short ordinal suffix after digits and a hyphen."},
     {"word": "cü", "role": "ordinal_suffix", "source": "az.wikipedia, \"Sıra sayı\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/azwiki-Sıra_sayı.wikitext): \"Ərəb rəqəmləri və -ıncı şəkilçisinin ixtisar forması olan –cı4 şəkilçisi ilə: 6-cı, 1-ci, 4-cü, 35-ci\"; \"Sıra saylarını ərəb rəqəmləri ilə yazıb, onlardan sonra nöqtə və ya yarımmötərizə (nöqtəsiz) işarəsi qoymaqla da göstərmək olar.\"; \"Bu halda -cı4 şəkilçisindən istifadə edilmir. Məsələn: 1), 1. və s.\": the short ordinal suffix after digits and a hyphen."}
-  ]
+  ],
+  "writer": {
+    "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Mürəkkəb saylar ... on iki, otuz üç, yüz iyirmi beşinci\"; \"Bitişik yazılan mürəkkəb say yoxdur.\": the parts of a number stand apart. az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html). The block counts in the short scale of the lexicon, up to milyard.",
+    "rulesets": {
+      "cardinal": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Mürəkkəb saylar ... on iki, otuz üç, yüz iyirmi beşinci\"; \"Bitişik yazılan mürəkkəb say yoxdur.\": the parts of a number stand apart. az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Azərbaycan dilində quruluşca sadə olan müəyyən miqdar saylarının cəmi 23-dür: bir, iki, üç, dörd, beş, altı, yeddi, səkkiz, doqquz, on, iyirmi, otuz, qırx, əlli, altmış, yetmiş, səksən, doxsan, milyon.\". Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), sıfır: \"Cardinal : sıfır\", Numeral \"zero\". az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Azərbaycan dilində bəzi sayların yazılışı və tələffüzü fərqlənir. Bu cür saylar, əsasən, aşağıdakılardır: dörd — [dört], səkkiz — [səkgiz], doqquz — [dokquz], altmış — [atmış]\": the script keeps «altmış» (the form «atmış» is the pronunciation). az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Məsələn: beş, on, yüz, otuz üç, yüz on və s.\"; Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), yüz: \"Cardinal : yüz\", derived terms \"iki yüz\", \"üç yüz\", \"dörd yüz\", \"beş yüz\", \"altı yüz\", \"yeddi yüz\", \"səkkiz yüz\", \"doqquz yüz\": the hundred takes no \"bir\" and the count comes before it. Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), min: \"Cardinal : min\", Numeral \"thousand\": the headword stands alone for 1000 and takes no \"bir\". SILVER: no saved source prints a count before \"min\" (\"iki min\", \"yüz min\"); the writer follows the hundred (\"iki yüz\") and CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 2000: \"iki min\". az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): the list of simple numbers ends in \"milyon\". SILVER: no saved source prints a count before \"milyon\" or the word \"milyard\"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000: \"bir milyon\", of 2000000: \"iki milyon\", of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\".", "rules": [
+        {"value": "-x", "text": "mənfi →→;"},
+        {"value": "0", "text": "sıfır;", "source": "Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), sıfır: \"Cardinal : sıfır\", Numeral \"zero\""},
+        {"value": "1", "text": "bir;"},
+        {"value": "2", "text": "iki;"},
+        {"value": "3", "text": "üç;"},
+        {"value": "4", "text": "dörd;"},
+        {"value": "5", "text": "beş;"},
+        {"value": "6", "text": "altı;"},
+        {"value": "7", "text": "yeddi;"},
+        {"value": "8", "text": "səkkiz;"},
+        {"value": "9", "text": "doqquz;"},
+        {"value": "10", "text": "on[ →→];"},
+        {"value": "20", "text": "iyirmi[ →→];"},
+        {"value": "30", "text": "otuz[ →→];"},
+        {"value": "40", "text": "qırx[ →→];"},
+        {"value": "50", "text": "əlli[ →→];"},
+        {"value": "60", "text": "altmış[ →→];"},
+        {"value": "70", "text": "yetmiş[ →→];"},
+        {"value": "80", "text": "səksən[ →→];"},
+        {"value": "90", "text": "doxsan[ →→];"},
+        {"value": "100", "text": "yüz[ →→];", "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Məsələn: beş, on, yüz, otuz üç, yüz on və s.\"; Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), yüz: \"Cardinal : yüz\", derived terms \"iki yüz\", \"üç yüz\", \"dörd yüz\", \"beş yüz\", \"altı yüz\", \"yeddi yüz\", \"səkkiz yüz\", \"doqquz yüz\": the hundred takes no \"bir\" and the count comes before it"},
+        {"value": "200", "text": "←← yüz[ →→];"},
+        {"value": "1000", "text": "min[ →→];", "source": "Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), min: \"Cardinal : min\", Numeral \"thousand\": the headword stands alone for 1000 and takes no \"bir\". SILVER: no saved source prints a count before \"min\" (\"iki min\", \"yüz min\"); the writer follows the hundred (\"iki yüz\") and CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 2000: \"iki min\""},
+        {"value": "2000", "text": "←← min[ →→];"},
+        {"value": "1000000", "text": "←← milyon[ →→];", "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): the list of simple numbers ends in \"milyon\". SILVER: no saved source prints a count before \"milyon\" or the word \"milyard\"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000: \"bir milyon\", of 2000000: \"iki milyon\", of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\""},
+        {"value": "1000000000", "text": "←← milyard[ →→];", "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): the list of simple numbers ends in \"milyon\". SILVER: no saved source prints a count before \"milyon\" or the word \"milyard\"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000: \"bir milyon\", of 2000000: \"iki milyon\", of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\""}
+      ]},
+      "ordinal": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". Wiktionary, \"<word>\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-<word>.rendered.txt), the Cardinal and Ordinal line of each headword: bir birinci, iki ikinci, üç üçüncü, dörd dördüncü, beş beşinci, altı altıncı, yeddi yeddinci, səkkiz səkkizinci, doqquz doqquzuncu, on onuncu, iyirmi iyirminci, otuz otuzuncu, qırx qırxıncı, əlli əllinci, altmış altmışıncı, yetmiş yetmişinci, səksən səksəninci, doxsan doxsanıncı, yüz yüzüncü, min mininci. The suffix goes on the last word and the words before it stay cardinal (\"yüz iyirmi beşinci\"). SILVER: no saved source prints sıfırıncı, milyonuncu or milyardıncı; they follow the harmony of the last vowel (CLDR 48 RBNF az %spellout-ordinal, ICU 78 rendering of 0: \"sıfırıncı\")", "rules": [
+        {"value": "-x", "text": "mənfi →→;"},
+        {"value": "0", "text": "sıfırıncı;"},
+        {"value": "1", "text": "birinci;"},
+        {"value": "2", "text": "ikinci;"},
+        {"value": "3", "text": "üçüncü;"},
+        {"value": "4", "text": "dördüncü;"},
+        {"value": "5", "text": "beşinci;"},
+        {"value": "6", "text": "altıncı;"},
+        {"value": "7", "text": "yeddinci;"},
+        {"value": "8", "text": "səkkizinci;"},
+        {"value": "9", "text": "doqquzuncu;"},
+        {"value": "10", "text": "on→%ordinal-uncu→;"},
+        {"value": "20", "text": "iyirmi→%ordinal-nci→;"},
+        {"value": "30", "text": "otuz→%ordinal-uncu→;"},
+        {"value": "40", "text": "qırx→%ordinal-ici-back→;"},
+        {"value": "50", "text": "əlli→%ordinal-nci→;"},
+        {"value": "60", "text": "altmış→%ordinal-ici-back→;"},
+        {"value": "70", "text": "yetmiş→%ordinal-inci→;"},
+        {"value": "80", "text": "səksən→%ordinal-inci→;"},
+        {"value": "90", "text": "doxsan→%ordinal-ici-back→;"},
+        {"value": "100", "text": "yüz→%ordinal-uncu-front→;"},
+        {"value": "200", "text": "←%cardinal← yüz→%ordinal-uncu-front→;"},
+        {"value": "1000", "text": "min→%ordinal-inci→;"},
+        {"value": "2000", "text": "←%cardinal← min→%ordinal-inci→;"},
+        {"value": "1000000", "text": "←%cardinal← milyon→%ordinal-uncu→;"},
+        {"value": "1000000000", "text": "←%cardinal← milyard→%ordinal-ici-back→;"}
+      ]},
+      "locative": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\"; \"ikidə bir\"; Wiktionary, \"-da\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az--da.rendered.txt): the suffix is -da after a / ı / o / u and -də after the other vowels, with no assimilation of the consonant; Wiktionary az inflected forms (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-forms-az.json) lists beşdə, ikidə, altıda, altmışda, onda, mində, milyonda, milyardda, dörddə. SILVER: the locative of a word that list lacks follows the harmony rule", "rules": [
+        {"value": "-x", "text": "mənfi →→;"},
+        {"value": "0", "text": "sıfırda;"},
+        {"value": "1", "text": "birdə;"},
+        {"value": "2", "text": "ikidə;"},
+        {"value": "3", "text": "üçdə;"},
+        {"value": "4", "text": "dörddə;"},
+        {"value": "5", "text": "beşdə;"},
+        {"value": "6", "text": "altıda;"},
+        {"value": "7", "text": "yeddidə;"},
+        {"value": "8", "text": "səkkizdə;"},
+        {"value": "9", "text": "doqquzda;"},
+        {"value": "10", "text": "on→%locative-da→;"},
+        {"value": "20", "text": "iyirmi→%locative-də→;"},
+        {"value": "30", "text": "otuz→%locative-da→;"},
+        {"value": "40", "text": "qırx→%locative-da→;"},
+        {"value": "50", "text": "əlli→%locative-də→;"},
+        {"value": "60", "text": "altmış→%locative-da→;"},
+        {"value": "70", "text": "yetmiş→%locative-də→;"},
+        {"value": "80", "text": "səksən→%locative-də→;"},
+        {"value": "90", "text": "doxsan→%locative-da→;"},
+        {"value": "100", "text": "yüz→%locative-də→;"},
+        {"value": "200", "text": "←%cardinal← yüz→%locative-də→;"},
+        {"value": "1000", "text": "min→%locative-də→;"},
+        {"value": "2000", "text": "←%cardinal← min→%locative-də→;"},
+        {"value": "1000000", "text": "←%cardinal← milyon→%locative-da→;"},
+        {"value": "1000000000", "text": "←%cardinal← milyard→%locative-da→;"}
+      ]},
+      "locative-da": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\"; \"ikidə bir\"; Wiktionary, \"-da\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az--da.rendered.txt): the suffix is -da after a / ı / o / u and -də after the other vowels, with no assimilation of the consonant; Wiktionary az inflected forms (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-forms-az.json) lists beşdə, ikidə, altıda, altmışda, onda, mində, milyonda, milyardda, dörddə. SILVER: the locative of a word that list lacks follows the harmony rule", "rules": [
+        {"value": "0", "text": "da;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
+      "locative-də": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\"; \"ikidə bir\"; Wiktionary, \"-da\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az--da.rendered.txt): the suffix is -da after a / ı / o / u and -də after the other vowels, with no assimilation of the consonant; Wiktionary az inflected forms (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-forms-az.json) lists beşdə, ikidə, altıda, altmışda, onda, mində, milyonda, milyardda, dörddə. SILVER: the locative of a word that list lacks follows the harmony rule", "rules": [
+        {"value": "0", "text": "də;"},
+        {"value": "1", "text": " =%locative=;"}
+      ]},
+      "ordinal-inci": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "inci;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-ici-back": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "ıncı;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-uncu": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "uncu;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-uncu-front": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "üncü;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-nci": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "nci;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]},
+      "ordinal-nci-back": {"source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və s.\"; \"qırxıncı, səkkizinci, onuncu\"; \"on birinci, otuz ikinci\", \"yüz iyirmi beşinci\". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule", "rules": [
+        {"value": "0", "text": "ncı;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999"}},
+    "fraction": {"mixed": false, "limit": 2, "ordinal": false, "named": {}, "ruleset": "locative", "denominator": "{denominator} {numerator}", "single": "{denominator} bir", "words": {"1/2": "yarım"}, "variant_words": {"1/2": ["ikidə bir"]}, "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\"; \"ikidə bir\"; Wiktionary, \"-da\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az--da.rendered.txt): the suffix is -da after a / ı / o / u and -də after the other vowels, with no assimilation of the consonant; Wiktionary az inflected forms (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-forms-az.json) lists beşdə, ikidə, altıda, altmışda, onda, mində, milyonda, milyardda, dörddə. SILVER: the locative of a word that list lacks follows the harmony rule. Wiktionary, \"yarım\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-az-yarım.rendered.txt): \"Fractional : yarım\" for 1/2; az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"ikidə bir\" is the other spelling of 1/2"},
+    "decimal": {"word": "tam", "places": 3, "source": "az.wikipedia, \"Say (qrammatika)\" (Papers/Languages/Turkic/az_wikipedia_say_dilcilik_miqdar_saylari.html): \"Kəsr sayları ... Məsələn: beşdə üç (3/5), iki tam onda beş (2,5) və s.\" prints the word \"tam\" between the whole part and the rest. SILVER: the writer says each decimal digit after \"tam\" (\"iki tam beş\", CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 2.5); no saved source prints that form, and the printed form \"iki tam onda beş\" has the denominator before the count, which the decimal block cannot write"}
+  }
 }

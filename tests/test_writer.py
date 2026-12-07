@@ -3409,3 +3409,70 @@ class TestLevantine(unittest.TestCase):
                 with self.subTest(text=text):
                     mentions = tag_numbers(text, "apc")
                     self.assertEqual([(m.text, m.value) for m in mentions], [(text, str(value))])
+
+
+class TestAzerbaijani(unittest.TestCase):
+    """Azerbaijani (az). The values are typed by hand from az.wikipedia "Say (qrammatika)" (the 23 simple numbers, "altmış",
+    "yüz iyirmi beşinci", the ordinal rule -ıncı) and the Wiktionary headwords, whose Cardinal and Ordinal lines print
+    "yüz", "min" and the ordinals. CLDR RBNF az wrongly gave 60 "atmış" and 100 "bir yüz"."""
+
+    def say(self, value, form=SpokenForm.CARDINAL) -> list[str]:
+        return [s.text for s in spell(str(value), "az", form=form)]
+
+    def ordinal(self, value) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL)
+
+    def test_0_to_20(self):
+        words = ["sıfır", "bir", "iki", "üç", "dörd", "beş", "altı", "yeddi", "səkkiz", "doqquz", "on", "on bir", "on iki",
+                 "on üç", "on dörd", "on beş", "on altı", "on yeddi", "on səkkiz", "on doqquz", "iyirmi"]
+        self.assertEqual([self.say(n)[0] for n in range(21)], words)
+
+    def test_the_tens_keep_the_written_altmis(self):
+        self.assertEqual([self.say(n)[0] for n in range(20, 100, 10)],
+                         ["iyirmi", "otuz", "qırx", "əlli", "altmış", "yetmiş", "səksən", "doxsan"])
+        self.assertEqual(self.say(60), ["altmış"])
+
+    def test_a_hundred_and_a_thousand_take_no_bir(self):
+        self.assertEqual([self.say(n)[0] for n in (100, 200, 1000, 2000, 100000)],
+                         ["yüz", "iki yüz", "min", "iki min", "yüz min"])
+
+    def test_numbers_of_many_words_are_written_apart(self):
+        self.assertEqual([self.say(n)[0] for n in (21, 33, 110, 125, 1930, 2500)],
+                         ["iyirmi bir", "otuz üç", "yüz on", "yüz iyirmi beş", "min doqquz yüz otuz", "iki min beş yüz"])
+
+    def test_the_scale_words_take_a_count(self):
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 10 ** 9)], ["bir milyon", "iki milyon", "bir milyard"])
+        self.assertEqual(self.say("999999999999"),
+                         ["doqquz yüz doxsan doqquz milyard doqquz yüz doxsan doqquz milyon doqquz yüz doxsan doqquz min "
+                          "doqquz yüz doxsan doqquz"])
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(ValueError):
+                spell("1000000000000", "az", form=form)
+
+    def test_the_ordinals_of_the_headwords(self):
+        self.assertEqual([self.ordinal(n)[0] for n in range(1, 11)],
+                         ["birinci", "ikinci", "üçüncü", "dördüncü", "beşinci", "altıncı", "yeddinci", "səkkizinci",
+                          "doqquzuncu", "onuncu"])
+
+    def test_the_ordinal_suffix_has_four_vowels_and_loses_its_first_after_a_vowel(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (20, 30, 40, 50, 60, 70, 80, 90, 100, 1000)],
+                         ["iyirminci", "otuzuncu", "qırxıncı", "əllinci", "altmışıncı", "yetmişinci",
+                          "səksəninci", "doxsanıncı", "yüzüncü", "mininci"])
+
+    def test_the_ordinal_suffix_goes_on_the_last_word(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (12, 32, 125, 1930)],
+                         ["on ikinci", "otuz ikinci", "yüz iyirmi beşinci", "min doqquz yüz otuzuncu"])
+
+    def test_negative_decimal_and_fraction(self):
+        self.assertEqual([self.say(n)[0] for n in ("-5", "2.5", "3/5", "1/2")],
+                         ["mənfi beş", "iki tam beş", "beşdə üç", "yarım"])
+        self.assertEqual(self.say("1/2"), ["yarım", "ikidə bir"])
+
+    def test_every_spelling_reads_back(self):
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            values = list(range(2200)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+            for value in values:
+                for text in self.say(value, form):
+                    with self.subTest(form=form, value=value, text=text):
+                        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers(text, "az")],
+                                         [(text, str(value), kind)])
