@@ -1315,6 +1315,98 @@ def category_bg(row, got):
     if not reasons: return None
     whole = isinstance(row["arg"], float)
     return bg_key(reasons) if whole or bg_reads(row, mine, "ORDINAL" if ordinal else "CARDINAL") else None
+HR_CLDR = "CLDR RBNF hr (common/rbnf/hr.xml, unicode-org/cldr c0b65ae; scripts/cldr/hr.xml)"
+HR_PAPERS = "Papers/Languages/Slavic/Serbo-Croatian/"
+HR_SR = "Školski rječnik hrvatskoga jezika (IHJJ, rjecnik.hr), «{}» (" + HR_PAPERS + "ihjj_skolski_rjecnik_croatian_numeral_entries.txt)"
+HR_HJP = "Hrvatski jezični portal, «{}» (" + HR_PAPERS + "hjp_croatian_numeral_entries.txt)"
+SRC.update({
+ "hr_sesto": HR_HJP.format("šeststo") + ": \"šȇststo br. (glavni)\"; " + HR_CLDR + ", %%cardinal-prefix-hundreds \"3: =%spellout-cardinal-masculine=;\": numtag writes \"šeststo\" for 600; ovos-number-parser writes \"šesto\", the headword of " + HR_SR.format("šesto") + " (\"šȇsto glav. br.\"), which is also the neuter ordinal of 6, so numtag does not write it.",
+ "hr_tisucu_one": HR_CLDR + ", %spellout-cardinal-masculine \"2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];\": after a count in the category one (21, 31, 101 …) numtag writes \"tisuću\"; ovos-number-parser writes \"tisuća\". SILVER: no saved text prints either form after such a count.",
+ "hr_gender": HR_HJP.format("dvije") + ": \"dvȉje ž br.\"; " + HR_CLDR + ", %spellout-cardinal-feminine \"1: jedna;\", \"2: dvije;\", %spellout-cardinal-neuter \"1: jedno;\": numtag writes the feminine or neuter form of 1 or 2 for a call with gender=\"feminine\" or \"neutral\"; ovos-number-parser writes the masculine form.",
+ "hr_ordinal_gender": HR_SR.format("nulti") + ": \"ž. n ȕ ltā , s. n ȕ ltō\"; " + HR_HJP.format("drugi") + ": \"( drȕgā ž , drȕgo sr )\": the ordinal ends in -a and -o (-e for «treći») for the feminine and the neuter; ovos-number-parser writes the masculine ordinal for gender=\"feminine\" and \"neutral\". SILVER: the neuter «treće»; no saved table gives it.",
+ "hr_ordinal_written": "numtag/lexicon/hr.json, the writer block: numtag writes this ordinal (" + HR_SR.format("tisućiti") + ": \"tȉsućitī prid.\"; " + HR_HJP.format("milijunti") + ": \"milìjūntī br. (redni)\"; SILVER: «milijarditi», «bilijunti» and «bilijarditi» follow «milijunti», and a count before a round scale ordinal is a separate word, \"pet milijunti\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises NotImplementedError.",
+ "hr_tisuci": HR_SR.format("tisućiti") + ": \"tȉsućitī prid.\", \"sin. ( tisući )\": numtag writes the headword «tisućiti»; ovos-number-parser writes the synonym «tisući».",
+ "hr_ordinal_zero": HR_SR.format("nulti") + ": \"nȕltī red. br.\", \"1. koji je prije prvoga\": numtag writes \"nulti\", \"nulta\" or \"nulto\" for the ordinal 0; ovos-number-parser writes an empty string or raises ValueError.",
+ "hr_tisucu": HR_SR.format("tisuću") + ": \"tȉsuću glav. br. broj koji se obilježuje s 1000\", \"za jedan manji od broja tisuću jedan\": numtag writes \"tisuću\" for 1000 with no count before it; ovos-number-parser writes \"tisuća\".",
+ "hr_ordinal_negative": HR_CLDR + ", %spellout-ordinal-masculine \"-x: minus >>;\": numtag writes \"minus\" before the ordinal, and the reader reads the words back as the same negative ordinal; ovos-number-parser raises ValueError.",
+ "hr_decimal": HR_CLDR + ", %spellout-cardinal-masculine \"x.x: << zarez >>;\": the whole part, \"zarez\", then the decimals; numtag reads the decimals as one number by default and with decimals=\"number\" (\"dva zarez dvadeset pet\"); ovos-number-parser reads one word for each decimal digit whatever `digits` says.",
+ "hr_fraction_one": HR_SR.format("polovina") + ", HJP «trećina»: the part is a feminine noun; numtag writes the count before it, \"jedna trećina\", as before any other count; ovos-number-parser writes the bare noun \"trećina\". The reader reads both.",
+ "hr_fraction_part": HR_HJP.format("trećina") + ": \"jednina N trećina G trećine\", \"množina N trećine G trećina\"; " + HR_HJP.format("stotinka") + ": \"množina N stotinke G stotinaka / stotinka / stotinki\"; " + HR_HJP.format("tisućinka") + ": \"tisućiti dio čega; tisùćina\": the part is a feminine noun («trećina», «stotinka», «tisućina»); numtag writes it after the count (\"devet trećina\"); ovos-number-parser writes the masculine ordinal (\"devet treći\"). SILVER: no saved text prints a fraction with a count other than 1.",
+ "hr_fraction_improper": "numtag/lexicon/hr.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"sedam četvrtina\"), as a fraction below 1; ovos-number-parser writes a whole part, \"i\" and the rest (\"jedan i tri četvrtine\"). SILVER: no saved text prints either form.",
+ "hr_fraction_denominator": "numtag/lexicon/hr.json, the fraction block: a denominator has a word from 2 to 10, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError; ovos-number-parser writes a word for it (\"dvadesetina\", \"pedeseti\") or raises NotImplementedError.",
+ "hr_fraction_zero": "numtag/lexicon/hr.json, the fraction block: numtag writes the count \"nula\" and the part noun in the genitive plural (\"nula petina\"), and the reader reads it as two mentions (numtag issue 748); ovos-number-parser writes \"nula\" and the masculine ordinal (\"nula peti\").",
+ "hr_scientific": "numtag/lexicon/hr.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"jedan puta deset na šest\").",
+ "hr_above_maximum": "numtag/lexicon/hr.json, the writer block: the last scale word is «bilijarda» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes such a number with a scale word that the lexicon does not list (\"trilijun\") or as a power of ten, or raises NotImplementedError.",
+})
+HR_ORD_END = re.compile(r"(\w*?)(i)$")
+def hr_reads(row, mine, kind):
+    mentions = tag_numbers(mine, "hr")
+    if kind == "FRACTION":
+        value = Fraction(row["arg"].replace("/-", "/").replace("-", "")) * (-1 if row["arg"].count("-") == 1 else 1)
+        kinds = ("FRACTION", "CARDINAL") if value.denominator == 1 else ("FRACTION",)
+        return [m.text for m in mentions] == [mine] and mentions[0].kind.name in kinds and Fraction(mentions[0].value) == value
+    if [(m.text, m.kind.name) for m in mentions] != [(mine, kind)]: return False
+    if kind == "DECIMAL": return abs(Fraction(mentions[0].value) - Fraction(str(row["arg"]))) < Fraction(1, 10 ** row.get("kw", {}).get("places", 3))
+    return mentions[0].value == gw.digit_string(row["arg"])
+def hr_key(reasons):
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
+def hr_ord_gender(a, b):
+    """Whether ``b`` is the feminine or neuter form of the masculine ordinal ``a``."""
+    return a.endswith("i") and b in (a[:-1] + "a", a[:-1] + ("e" if a.endswith("ći") else "o"))
+def category_hr(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if kw.get("scientific"): return "hr_scientific" if got == {"err": "ValueError"} and " puta deset na " in (out or "") else None
+    if row["fn"] == "ordinal" and row.get("err") == "ValueError" and mine is not None:
+        if row["arg"] == 0: return "hr_ordinal_zero" if mine in ("nulti", "nulta", "nulto") else None
+        return "hr_ordinal_negative" if int(row["arg"]) < 0 and hr_reads(row, mine, "ORDINAL") else None
+    if row["fn"] in ("number", "ordinal") and got == {"err": "ValueError"}:
+        return "hr_above_maximum" if abs(int(row["arg"])) >= 10 ** 18 else None
+    if row["fn"] == "fraction":
+        top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"}:
+            return None if int(bottom) in (*range(2, 11), 100, 1000) else "hr_fraction_denominator"
+        if top == "0" and out is not None and mine is not None:
+            return "hr_fraction_zero" if out.startswith("nula ") and mine.startswith("nula ") else None
+        if out is None or mine is None or not hr_reads(row, mine, "FRACTION"): return None
+        if top == "1" and mine.replace("jedna ", "") == out: return "hr_fraction_one"
+        if int(top) > int(bottom) and " i " in out: return "hr_fraction_improper"
+        A, B = out.split(), mine.split()
+        if len(A) != len(B) or not (A[-1].endswith("i") and B[-1].endswith(("a", "e"))): return None
+        return "hr_fraction_part" if all(a == b or (a, b) in (("jedan", "jedna"), ("dva", "dvije")) for a, b in zip(A[:-1], B[:-1])) else None
+    if row["fn"] == "ordinal" and row.get("err") == "NotImplementedError" and mine is not None:
+        return "hr_ordinal_written" if hr_reads(row, mine, "ORDINAL") else None
+    if out is None or mine is None: return None
+    if kw.get("ordinals") and row["arg"] == 0: return "hr_ordinal_zero" if out == "" and mine == "nulti" else None
+    decimal = "." in str(row["arg"]) and float(row["arg"]) != int(float(row["arg"])) and kw.get("places") != 0
+    reasons = []
+    A, B = out.split(), mine.split()
+    if decimal and " zarez " in out:
+        wa, _, da = out.partition(" zarez ")
+        wb, _, db = mine.partition(" zarez ")
+        if da == db or not hr_reads(row, mine, "DECIMAL"): return None
+        reasons.append("hr_decimal")
+        A, B = wa.split(), wb.split()
+    if len(A) != len(B): return None
+    ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
+    for i, (a, b) in enumerate(zip(A, B)):
+        if a == b: continue
+        if (a, b) == ("šesto", "šeststo"): reasons.append("hr_sesto")
+        elif (a, b) == ("tisuća", "tisuću") and i and B[i - 1] in ("jedna", "jedan"): reasons.append("hr_tisucu_one")
+        elif (a, b) == ("tisuća", "tisuću") and (i == 0 or B[i - 1] == "minus"): reasons.append("hr_tisucu")
+        elif ordinal and i == len(A) - 1 and (a, b) == ("tisući", "tisućiti"): reasons.append("hr_tisuci")
+        elif ordinal and i == len(A) - 1 and kw.get("gender") in ("feminine", "neutral") and a == "tisući" and hr_ord_gender("tisućiti", b):
+            reasons += ["hr_tisuci", "hr_ordinal_gender"]
+        elif ordinal and i == len(A) - 1 and kw.get("gender") in ("feminine", "neutral") and hr_ord_gender(a, b): reasons.append("hr_ordinal_gender")
+        elif kw.get("gender") in ("feminine", "neutral") and (a, b) in (("jedan", "jedna"), ("jedan", "jedno"), ("dva", "dvije")): reasons.append("hr_gender")
+        else: return None
+    if not reasons: return None
+    if decimal: return hr_key(reasons)
+    whole = isinstance(row["arg"], float)
+    return hr_key(reasons) if whole or hr_reads(row, mine, "ORDINAL" if ordinal else "CARDINAL") else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -1349,6 +1441,7 @@ def no_scientific(row, got):
 def categorize(row, got):
     if lang == "uk": return category_uk(row, got)
     if lang == "bg": return category_bg(row, got)
+    if lang == "hr": return category_hr(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})

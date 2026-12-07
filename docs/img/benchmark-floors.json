@@ -93,8 +93,8 @@
  },
  "silver": 1771,
  "silver_lexicons": 26,
- "part_silver": 1414,
- "part_silver_lexicons": 41,
+ "part_silver": 1445,
+ "part_silver_lexicons": 42,
  "lexicons": 59,
  "no_writer": [
   "el",
@@ -104,7 +104,6 @@
   "fi",
   "fy",
   "he",
-  "hr",
   "hu",
   "lt",
   "mt",
