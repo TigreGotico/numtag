@@ -3476,3 +3476,92 @@ class TestAzerbaijani(unittest.TestCase):
                     with self.subTest(form=form, value=value, text=text):
                         self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers(text, "az")],
                                          [(text, str(value), kind)])
+
+
+class TestSlovenian(unittest.TestCase):
+    """Slovenian (sl). The values are typed by hand from the sl.wikipedia number articles «N (število)» (\"21 (ênaindvájset)\",
+    \"42 (dváinštírideset)\", \"101 (stó êna)\"), Fran (SSKJ², Slovenski pravopis: \"dvésto\", \"stópŕvi\", \"dvéstoti\", \"tísoči -a -e\",
+    \"milijárdti\", \"dve ~i; tri ~e\", \"milijarda petsto tisoč\") and the Wiktionary Slovene sections of ena, dva, dve and trije.
+    CLDR RBNF sl wrongly joins the accusative unit \"enega\" to the ten."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "sl", form=form, **options)]
+
+    def ordinal(self, value, **options) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL, **options)
+
+    def test_0_to_20(self):
+        words = ["nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",
+                 "trinajst", "štirinajst", "petnajst", "šestnajst", "sedemnajst", "osemnajst", "devetnajst", "dvajset"]
+        self.assertEqual([self.say(n)[0] for n in range(21)], words)
+
+    def test_the_unit_and_the_ten_are_one_word_with_in(self):
+        self.assertEqual([self.say(n)[0] for n in (21, 22, 23, 24, 25, 31, 42, 43, 51, 99)],
+                         ["enaindvajset", "dvaindvajset", "triindvajset", "štiriindvajset", "petindvajset", "enaintrideset",
+                          "dvainštirideset", "triinštirideset", "enainpetdeset", "devetindevetdeset"])
+
+    def test_the_hundreds_are_one_word_and_the_rest_stands_apart(self):
+        self.assertEqual([self.say(n)[0] for n in (100, 101, 111, 121, 200, 210, 300, 500, 600, 700, 800, 900)],
+                         ["sto", "sto ena", "sto enajst", "sto enaindvajset", "dvesto", "dvesto deset", "tristo", "petsto",
+                          "šeststo", "sedemsto", "osemsto", "devetsto"])
+
+    def test_a_thousand_takes_no_ending_and_1000_no_count(self):
+        self.assertEqual([self.say(n)[0] for n in (1000, 1001, 2000, 3000, 10000, 21000)],
+                         ["tisoč", "tisoč ena", "dva tisoč", "tri tisoč", "deset tisoč", "enaindvajset tisoč"])
+
+    def test_a_scale_word_takes_the_plural_category_of_its_count(self):
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 5 * 10 ** 6, 21 * 10 ** 6, 2 * 10 ** 9, 3 * 10 ** 9,
+                                                   5 * 10 ** 9, 10 ** 12)],
+                         ["milijon", "dva milijona", "pet milijonov", "enaindvajset milijonov", "dve milijardi",
+                          "tri milijarde", "pet milijard", "bilijon"])
+        self.assertEqual(self.say(10 ** 9 + 500000), ["milijarda petsto tisoč"])
+
+    def test_the_gender_changes_1_to_4(self):
+        self.assertEqual([self.say(n, gender="masculine")[0] for n in range(1, 5)], ["en", "dva", "trije", "štirje"])
+        self.assertEqual([self.say(n, gender="feminine")[0] for n in range(1, 5)], ["ena", "dve", "tri", "štiri"])
+        self.assertEqual([self.say(n, gender="neuter")[0] for n in range(1, 5)], ["eno", "dve", "tri", "štiri"])
+        self.assertEqual([self.say(n, gender="feminine")[0] for n in (21, 102)], ["enaindvajset", "sto dve"])
+
+    def test_the_ordinal_stems(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 20)],
+                         ["ničti", "prvi", "drugi", "tretji", "četrti", "peti", "šesti", "sedmi", "osmi", "deveti",
+                          "dvanajsti", "dvajseti"])
+
+    def test_the_ordinal_ends_the_word_of_the_ten_and_the_hundred(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (21, 100, 101, 200, 300, 500, 600)],
+                         ["enaindvajseti", "stoti", "stoprvi", "dvestoti", "tristoti", "petstoti", "šeststoti"])
+
+    def test_the_ordinal_of_a_scale_word(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (1000, 10 ** 6, 10 ** 9, 10 ** 12)],
+                         ["tisoči", "milijonti", "milijardti", "bilijonti"])
+
+    def test_the_ordinal_has_the_endings_of_the_gender(self):
+        self.assertEqual([self.ordinal(n, gender="feminine")[0] for n in (1, 3, 4, 21)],
+                         ["prva", "tretja", "četrta", "enaindvajseta"])
+        self.assertEqual([self.ordinal(n, gender="neuter")[0] for n in (1, 3, 4, 1000)],
+                         ["prvo", "tretje", "četrto", "tisoče"])
+
+    def test_negative_decimal_and_fraction(self):
+        self.assertEqual([self.say(n)[0] for n in ("-5", "1.05", "3/4", "1/2")],
+                         ["minus pet", "ena cela pet stotink", "tri četrtine", "ena polovica"])
+
+    def test_a_denominator_without_a_word_is_not_written(self):
+        with self.assertRaises(UnsupportedLanguageError):
+            spell("1/101", "sl")
+
+    def test_a_number_above_the_last_scale_word_is_refused(self):
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(ValueError):
+                spell("1000000000000000000", "sl", form=form)
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(1001)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 17), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for gender in (None, "masculine", "feminine", "neuter"):
+                for value in values:
+                    for text in self.say(value, form, gender=gender):
+                        if [(m.text, m.value, m.kind) for m in tag_numbers(text, "sl")] != [(text, str(value), kind)]:
+                            failures.append((form.value, gender, value, text))
+        self.assertEqual(failures[:5], [])
