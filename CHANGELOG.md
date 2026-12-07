@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.6.0a1](https://github.com/TigreGotico/numtag/tree/4.6.0a1) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.5.0a1...4.6.0a1)
+
+**Merged pull requests:**
+
+- feat: Croatian writer [\#749](https://github.com/TigreGotico/numtag/pull/749) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.5.0a1](https://github.com/TigreGotico/numtag/tree/4.5.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.4.0a1...4.5.0a1)
@@ -670,10 +678,6 @@
 ## [0.54.1a1](https://github.com/TigreGotico/numtag/tree/0.54.1a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.0a1...0.54.1a1)
-
-**Merged pull requests:**
-
-- fix: offer the hi Sanskrit ordinals as variant spellings [\#539](https://github.com/TigreGotico/numtag/pull/539) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.0a1](https://github.com/TigreGotico/numtag/tree/0.54.0a1) (2026-12-01)
 
