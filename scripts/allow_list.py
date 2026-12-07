@@ -4,7 +4,7 @@ writer differs from ovos-number-parser gets the output of numtag and the source 
 usage: python scripts/allow_list.py LANG [--check]
 A row with no category stops the script, so every entry has a source.
 """
-import sys, json, collections, os, re
+import sys, json, collections, os, re, difflib
 from pathlib import Path
 os.chdir(Path(__file__).parents[1])
 sys.path.insert(0, "tests"); import golden_writers as gw
@@ -1060,6 +1060,85 @@ def category_az(row, got):
     elif re.match(r"(mənfi )?(milyon|milyard)\w*", flat) and row["fn"] == "ordinal":
         reasons.append("az_scale_count"); flat = re.sub(r"^(mənfi )?(milyon|milyard)", r"\1bir \2", flat)
     if flat != mine or not reasons: return None
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
+SL_WP = "sl.wikipedia, «N (število)» (Papers/Languages/Slavic/Slovene/numerals/sl-wikipedia-number-articles.txt)"
+SL_WIKT = "Wiktionary (en), Slovene sections (Papers/Languages/Slavic/Slovene/numerals/wikt-sl-<word>.wikitext)"
+SL_FRAN = "Fran (SSKJ², Slovenski pravopis) (Papers/Languages/Slavic/Slovene/numerals/fran-<word>.txt)"
+SRC.update({
+ "sl_dva": SL_WP + ": \"2 (dvá)\", \"3 (trí)\", \"4 (štíri)\"; " + SL_WIKT.replace("<word>", "dva") + ": \"When counting or reciting numbers, the feminine form dvé is formally used.\"; the default of numtag is the masculine counting form \"dva\", and ovos-number-parser counts with the feminine \"dve\".",
+ "sl_tri": SL_WIKT.replace("<word>", "trije") + ": \"When counting or reciting numbers, the feminine form trí is normally used.\"; " + SL_WP + ": \"101 (stó êna)\", \"121 (stó ênaindvájset)\": the last word of a number is the counting form, so \"sto tri\"; ovos-number-parser writes the agreeing form \"trije\".",
+ "sl_eno": SL_WIKT.replace("<word>", "en") + ": the form of the neuter singular is \"éno\"; numtag writes \"eno\" for gender \"neuter\", and ovos-number-parser writes \"ena\" for every gender.",
+ "sl_en": SL_FRAN.replace("<word>", "milijon") + ": \"milijon\" is masculine, \"dva milijona in pol\"; its count is masculine too, so a count that ends in 1 is \"en\" (\"sto en milijon\"); ovos-number-parser writes the counting form \"ena\". SILVER: no saved text prints a count above 1 that ends in 1 before \"milijon\".",
+ "sl_stiri": SL_FRAN.replace("<word>", "milijon") + ": \"milijoni umirajo od lakote\" (the nominative plural \"milijoni\"); the count of a masculine plural noun is \"trije\", \"štirje\"; ovos-number-parser writes \"štiri milijoni\". SILVER: no saved text prints \"štirje milijoni\"; CLDR RBNF sl writes \"štiri milijoni\" for 4000000.",
+ "sl_scale_names": "numtag/lexicon/sl.json, the scale setting: Slovene counts in the long scale (CLDR RBNF sl \"1000000000: [milijarda >>|ena milijarda];\", \"1000000000000: [bilijon >>|en bilijon];\"; " + SL_FRAN.replace("<word>", "bilijon") + ": \"bilijón -a m ( ọ̑ ) milijon milijonov\"), so 10^9 is \"milijarda\" and 10^12 is \"bilijon\". ovos-number-parser names an ordinal, and a number of the short scale, with the short scale: \"bilijon\" is 10^9 and \"trilijon\" is 10^12. The words of numtag read back to the value of the row.",
+ "sl_ordinal_one": SL_FRAN.replace("<word>", "milijonti") + ": \"milijónti -a -o štev. ( ọ̑ ) ki v zapovrstju ustreza številu milijon\" has no count \"ena\"; ovos-number-parser writes \"enamilijonti\".",
+ "sl_ordinal_ti": SL_FRAN.replace("<word>", "petstoti") + ": \"pétstoti -a -o vrstil. štev.\"; ovos-number-parser leaves the cardinal \"petsto\" at the end of the ordinal \"tisočpetsto\".",
+ "sl_ordinals_flag": SL_FRAN.replace("<word>", "prvi") + ": \"pŕvi -a -o štev. ( ȓ ) 1. ki v zapovrstju ustreza številu ena\"; the call asks for ordinals, and ovos-number-parser ignores the flag for sl and writes the cardinal.",
+ "sl_decimal_fraction": "Fran (SSKJ²), «stotinka» (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): \"mat. ena cela, pet stotink 1,05\": the decimals read as a fraction of a power of ten; ovos-number-parser reads each decimal digit (\"ena cela nič pet\").",
+ "sl_decimal_digits": "numtag/lexicon/sl.json, the decimal block: the digit reading of numtag writes the whole part in the form of the call (\"dva\" for the masculine counting default) and the fixed word \"cela\"; ovos-number-parser agrees the whole word (\"celi\", \"cele\", \"celih\") and writes the feminine whole part. SILVER: no saved text prints a digit reading.",
+ "sl_fraction_part": "Fran (SSKJ²), «stotinka» (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): \"ena cela, pet stotink\"; the lexicon entries of «četrtina», «petina» and «polovica» (SSKJ²): the part is a feminine noun, \"-ina\" and \"-ine\" after 2 to 4 and \"-in\" after 5, so \"tri četrtine\", \"pet šestin\"; ovos-number-parser writes the ordinal of the denominator (\"osem četrti\").",
+ "sl_fraction_improper": "numtag/lexicon/sl.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"devet četrtin\"), as for a fraction below 1; ovos-number-parser reads it as a whole number and a fraction (\"dve in ena četrtina\"). SILVER: no saved text prints either form.",
+ "sl_fraction_denominator": "numtag/lexicon/sl.json, the fraction block: the denominators 2 to 10, 100 and 1000 have words, with the lexicon entries of «polovica» to «desetina», «stotina» and «tisočina» (SSKJ²); every other denominator raises, since no saved text prints \"enajstina\", \"dvajsetina\" or a part of a larger denominator.",
+})
+SRC.update({
+ "sl_trije": SL_WIKT.replace("<word>", "trije") + ": \"trȋje\" is the masculine nominative; the count of a masculine plural noun is \"trije\" (\"trije milijoni\"); ovos-number-parser writes \"tri milijoni\". SILVER: no saved text prints \"trije milijoni\".",
+ "sl_ordinal_gender": SL_FRAN.replace("<word>", "prvi") + ": \"pŕvi -a -o štev.\", \"trétji -a -e štev.\", \"tísoči -a -e štev.\": the ordinal ends in -i (masculine), -a (feminine) and -o or -e (neuter); ovos-number-parser writes the masculine word for every gender.",
+ "sl_ordinal_zero": SL_FRAN.replace("<word>", "ničti") + ": \"níčti -a -o prid. ( ȋ ) publ. nanašajoč se na število nič\"; ovos-number-parser returns the empty string for the ordinal of 0.",
+ "sl_ordinal_minus": "CLDR RBNF sl (knowledge/wiki/audits/numtag/issue-fixes/review-batch-195-213-evidence/sources/sl/cldr-sl.xml), %spellout-ordinal-masculine: \"-x: minus >>;\": the minus word stands apart from the number; ovos-number-parser joins them (\"minusprvi\").",
+})
+SL_PAIRS = {("dve", "dva"): "sl_dva", ("trije", "tri"): "sl_tri", ("tri", "trije"): "sl_trije", ("ena", "eno"): "sl_eno",
+            ("ena", "en"): "sl_en", ("štiri", "štirje"): "sl_stiri"}
+SL_SHORT = re.compile(r"(?:bilijon|trilijon|kvadrilijon|kvintilijon|seksilijon)")
+def sl_reads(row, mine, kind="CARDINAL"):
+    """Whether tag_numbers reads the words of numtag as the value of the row."""
+    if row["fn"] == "ordinal" or row.get("kw", {}).get("ordinals"): kind = "ORDINAL"
+    mentions = tag_numbers(mine, "sl")
+    return [(m.text, m.kind.name) for m in mentions] == [(mine, kind)] and (kind == "DECIMAL" or mentions[0].value == gw.digit_string(row["arg"]))
+def sl_ordinal(row, out, mine):
+    """The reasons that explain the ordinal of ovos-number-parser, or None."""
+    reasons = []
+    if row.get("kw", {}).get("gender") in ("feminine", "neutral"):
+        mine = spell(gw.digit_string(row["arg"]), "sl", form=SpokenForm.ORDINAL)[0].text
+        reasons.append("sl_ordinal_gender")
+    if out == "": out = "ničti"; reasons.append("sl_ordinal_zero")
+    if out.startswith("minus") and not out.startswith("minus "): out = "minus " + out[5:]; reasons.append("sl_ordinal_minus")
+    if "trije" in out: out = out.replace("trije", "tri"); reasons.append("sl_tri")
+    if out.endswith("sto") and mine.endswith("stoti"): out += "ti"; reasons.append("sl_ordinal_ti")
+    if re.match(r"(minus )?enamilijonti$", out): out = out.replace("enamilijonti", "milijonti"); reasons.append("sl_ordinal_one")
+    return (reasons, out == mine)
+def category_sl(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if row["fn"] == "fraction":
+        top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
+        if bottom == "0": return None
+        if got == {"err": "ValueError"} and out is not None: return "sl_fraction_denominator"
+        if mine is None: return None
+        if " in " in out and int(top) > int(bottom): return "sl_fraction_improper"
+        return "sl_fraction_part" if out.split()[:-1] == mine.split()[:-1] else None
+    if out is None or mine is None: return None
+    if kw.get("ordinals"): return "sl_ordinals_flag" if sl_reads(row, mine) else None
+    value = row["arg"]
+    if isinstance(value, float) and value != int(value) and " cel" in mine:
+        if kw.get("digits") in ("digit", "number"): return "sl_decimal_digits" if sl_reads(row, mine, "DECIMAL") else None
+        return "sl_decimal_fraction" if out.split(" cel")[0] == mine.split(" cel")[0] and sl_reads(row, mine, "DECIMAL") else None
+    reasons = []
+    if isinstance(value, float) and value == int(value): reasons.append("whole_float"); row = dict(row, arg=int(value))
+    if SL_SHORT.search(out) and abs(int(row["arg"])) >= 10 ** 9: return "sl_scale_names" if sl_reads(row, mine) else None
+    if row["fn"] == "ordinal":
+        more, same = sl_ordinal(row, out, mine)
+        reasons += more
+        if not same: return None
+    else:
+        A, B = out.split(), mine.split()
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes():
+            if tag == "equal": continue
+            op = (" ".join(A[i1:i2]), " ".join(B[j1:j2]))
+            if op not in SL_PAIRS: return None
+            reasons.append(SL_PAIRS[op])
+    if not reasons: return None
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
