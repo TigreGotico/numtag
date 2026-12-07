@@ -1247,6 +1247,7 @@ SRC.update({
  "bg_quarter": "numtag/lexicon/bg.json, the fraction block: the part of 4 is the feminine ordinal \"четвърта\" (bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): the second word of a fraction \"е редно и означава знаменателя\"); ovos-number-parser writes the noun \"четвърт\", which the reader also reads.",
  "bg_fraction_improper": "numtag/lexicon/bg.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"седем трети\"), as a fraction below 1; ovos-number-parser writes a whole part, \"и\" and the rest (\"две и една трета\"). SILVER: no saved text prints either form.",
  "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80, 90, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a compound part from 21 to 99 (\"една двайсет и първа\") reads as a count and an ordinal, a part of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
+ "bg_fraction_no_readback": "numtag/lexicon/bg.json, the fraction block: numtag writes the count 0 or a count that ends in \"и една\" before the part in the short doublet (\"нула двайсети\", \"хиляда и една трийсети\"), and ovos-number-parser writes the long doublet, with the neuter \"едно\" after \"хиляда и\" (\"нула двадесети\", \"хиляда и едно тридесети\"). The spelling of numtag does not read back yet: the reader reads a cardinal and an ordinal (issue #756).",
  "bg_fraction_halves": "numtag/lexicon/bg.json, the fraction block: the plural part of 2 (\"три втори\") has no saved source and no reader entry, so the writer raises UnsupportedFormError, a ValueError, for a count other than 1 over 2; ovos-number-parser writes a whole part and \"половина\" (\"една и половина\") or the plural part (\"две втори\").",
  "bg_round_hundred": "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %%spellout-cardinal-masculine-and \"100: =%spellout-cardinal-masculine=;\": no \"и\" stands before a round hundred after a scale word (\"хиляда сто\", \"две хиляди петстотин\"); ovos-number-parser writes \"и\" before it (\"хиляда и сто\"). SILVER: no other saved text prints a round hundred after a scale word.",
  "bg_scientific": "numtag/lexicon/bg.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"едно по десет на степен шест\").",
@@ -1287,6 +1288,9 @@ def category_bg(row, got):
         short = out
         for long, word in BG_LONG: short = short.replace(long, word)
         if short != out:
+            if (top == "0" or top.endswith("001")) and not bg_reads(row, mine, "FRACTION"):
+                return "bg_fraction_no_readback" if short == mine or short.split()[-2] == "едно" else None
+            if not bg_reads(row, mine, "FRACTION"): return None
             if short == mine: return "bg_doublet"
             return bg_key(["bg_doublet", "bg_fraction_part"]) if short.split()[-2] in ("едно", "две") else None
         if bottom == "2" and top == "1" and "половина" in out and mine.endswith("една втора"): return "bg_half"

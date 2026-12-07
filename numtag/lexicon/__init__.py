@@ -749,6 +749,7 @@ FRACTION_KEYS = frozenset((
     "plural",
     "ruleset",
     "by_count",
+    "variant_by_count",
     "numerator",
     "variant_words",
     "scale_words",
@@ -885,7 +886,7 @@ def _check_writer(lang: str, writer: dict) -> None:
     for key in ("ruleset", "numerator"):
         if (name := fraction.get(key)) is not None and name not in writer["rulesets"]:
             raise ValueError(f"{lang}: the fraction names the unknown rule set {name!r}")
-    for rule in fraction.get("by_count", []):
+    for rule in [*fraction.get("by_count", []), *(r for rules in fraction.get("variant_by_count", []) for r in rules)]:
         if rule["ruleset"] not in writer["rulesets"]:
             raise ValueError(f"{lang}: the fraction names the unknown rule set {rule['ruleset']!r}")
 
