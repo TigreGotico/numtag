@@ -1410,26 +1410,30 @@ def category_hr(row, got):
 SK_CLDR = "CLDR RBNF sk (common/rbnf/sk.xml, unicode-org/cldr c0b65ae; scripts/cldr/sk.xml)"
 SK_PSP = "Pravidlá slovenského pravopisu (JÚĽŠ SAV, 3rd ed., 2000; Papers/Languages/Slavic/psp2000_pravidla_slovenskeho_pravopisu.pdf)"
 SK_MSJ = "Dvonč et al., Morfológia slovenského jazyka (1966), p. {} (Papers/Languages/Slavic/dvonc_et_al1966_morfologia_slovenskeho_jazyka_lq.pdf)"
+SK_SRAM = "Šrámeková, Kultúra slova 57(5), 2023, p. {} (Papers/Languages/Slavic/sramekova2023_dvojsty_dvesty_kultura_slova_57_5.pdf)"
 SK_SCALES = ("milión", "miliarda", "bilión", "biliarda")
 SRC.update({
  "sk_gender": SK_CLDR + ", %spellout-cardinal-feminine \"1: jedna;\", \"2: dve;\", %spellout-cardinal-neuter \"1: jedno;\", \"2: dve;\": for a call with gender=\"feminine\" or \"neutral\" numtag writes the feminine or neuter form of the last 1 or 2 («jedna», «jedno», «dve», also at the end of a compound: \"osemstoštyridsaťjedna\"); ovos-number-parser writes the masculine form.",
  "sk_miliarda": SK_CLDR + ", %spellout-cardinal-masculine \"1000000000: <%spellout-cardinal-feminine< $(cardinal,one{miliarda}few{miliardy}other{miliárd})$[ >>];\"; " + SK_PSP + ": \"tri miliardy\": the count of «miliarda» and «biliarda» is feminine, so numtag writes «jedna» and «dve» before them; ovos-number-parser writes «jeden» and «dva».",
- "sk_one_scale": SK_MSJ.format(328) + ": \"V spojeniach jeden milión, dva/tri/štyri milióny číslovka milión sa skloňuje\"; " + SK_CLDR + ", %spellout-cardinal-masculine \"1000000: <%spellout-cardinal-masculine< $(cardinal,one{milión}few{milióny}other{miliónov})$[ >>];\": numtag writes the count «jeden» or «jedna» before a scale word of one million or more with the count 1; ovos-number-parser writes the bare scale word.",
- "sk_ordinal_gender": SK_MSJ.format(341) + ": the ordinals take \"príponou -ý, -á, -é\"; " + SK_CLDR + ", %spellout-ordinal-feminine \"3: tretia;\", \"1000: tisícia[ >>];\", %spellout-ordinal-neuter \"3: tretie;\", \"1000: tisície[ >>];\": for a call with gender=\"feminine\" or \"neutral\" numtag writes the feminine or neuter form of every ordinal word; ovos-number-parser writes the masculine form.",
- "sk_hundred_ordinal": SK_CLDR + ", %spellout-ordinal-masculine \"200: <%spellout-cardinal-feminine<­stý[ >>];\": numtag writes the ordinal of a round hundred from the cardinal («dvestý», «tristý», «štyristý»); ovos-number-parser writes «dvojstý», «trojstý», «štvorstý». SILVER: no other saved text prints either form.",
+ "sk_one_scale": SK_MSJ.format(329) + ": \"V spojeniach jeden milión, dva/tri/štyri milióny číslovka milión sa skloňuje\"; " + SK_CLDR + ", %spellout-cardinal-masculine \"1000000: <%spellout-cardinal-masculine< $(cardinal,one{milión}few{milióny}other{miliónov})$[ >>];\": numtag writes the count «jeden» or «jedna» before a scale word of one million or more with the count 1; ovos-number-parser writes the bare scale word.",
+ "sk_ordinal_gender": SK_MSJ.format(342) + ": the ordinals take \"príponou -ý, -á, -é\"; " + SK_CLDR + ", %spellout-ordinal-feminine \"3: tretia;\", %spellout-ordinal-neuter \"3: tretie;\"; " + SK_MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdza — rýdzu — rýdze\": «tisíca», «tisíce». For a call with gender=\"feminine\" or \"neutral\" numtag writes the feminine or neuter form of every ordinal word; ovos-number-parser writes the masculine form.",
+ "sk_hundred_ordinal": SK_CLDR + ", %spellout-ordinal-masculine \"200: <%spellout-cardinal-feminine<\u00adstý[ >>];\": numtag writes the ordinal of 300 to 900 from the cardinal («tristý», «štyristý»); ovos-number-parser writes «trojstý», «štvorstý». SILVER: " + SK_SRAM.format(282) + " calls «*tristý» and «*štyristý» analogical forms that would feel artificial next to «trojstý» and «štvorstý», and no saved text codifies either set.",
  "sk_decimal": SK_CLDR + ", %spellout-cardinal-masculine \"x.x: << čiarka >>;\": numtag writes «čiarka» between the whole part and the decimals and reads the decimals as one number; ovos-number-parser writes «celá» in that place. The reader reads the words of numtag back as the same decimal.",
- "sk_ordinal_written": "numtag/lexicon/sk.json, the writer block: numtag writes this ordinal (" + SK_PSP + ": \"stoprvý, dvetisícdruhý\"; " + SK_MSJ.format(341) + ": \"1000. — tisíci\", \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\"; SILVER: «biliónty» follows «miliónty», and a count before a round scale ordinal is a separate word, \"dva miliónty\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises NotImplementedError.",
- "sk_ordinal_zero": SK_MSJ.format(341) + ": \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\": numtag writes «nultý», «nultá» or «nulté» for the ordinal 0; ovos-number-parser raises ValueError or writes an empty string.",
+ "sk_ordinal_written": "numtag/lexicon/sk.json, the writer block: numtag writes this ordinal (" + SK_PSP + ": \"stoprvý, dvetisícdruhý\"; " + SK_SRAM.format(269) + ": \"dvojstý (kodifikované) – dvestý (nekodifikované)\", \"dvojtisíci (kodifikované) – dvetisíci (nekodifikované)\"; " + SK_MSJ.format(342) + ": \"1000. — tisíci\", \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\"; SILVER: «biliónty» follows «miliónty», and a count before a round scale ordinal is a separate word, \"dva miliónty\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises NotImplementedError.",
+ "sk_tisica": SK_MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdzi — rýdzeho — rýdzemu — rýdzim — rýdza — rýdzu — rýdze\"; " + SK_MSJ.format(333) + ", on older and folk usage: \"tisíca čiastka\": numtag writes «tisíca» and «tisíce» for the feminine and neuter ordinal of a round thousand, and the reader does not read these words back as the ordinal: it reads them as a cardinal («tisíca», «tritisíce») or as no number («tisíce») (numtag issue 757).",
+ "sk_ordinal_raises": "ovos-number-parser raises NotImplementedError for this ordinal.",
+ "sk_ordinal_minus": SK_CLDR + ", %spellout-ordinal-masculine \"-x: mínus >>;\": numtag writes «mínus» before the ordinal; ovos-number-parser raises ValueError.",
+ "sk_ordinal_zero": SK_MSJ.format(342) + ": \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\": numtag writes «nultý», «nultá» or «nulté» for the ordinal 0; ovos-number-parser raises ValueError or writes an empty string.",
  "sk_ordinal_spelling": SK_PSP + ", Písanie čísloviek: \"V číslovkách od 21 vyššie píšeme oddelene od ostatnej časti jednotky\", \"b) v radových číslovkách, napr. stodvadsiaty štvrtý účastník\"; \"Spolu sa píšu aj radové číslovky zložené z jednotiek, stovák a tisícok, napr. stoprvý, dvetisícdruhý.\": numtag writes the ten as an ordinal and the unit as a separate ordinal word (\"dvadsiaty prvý\"), and an ordinal of a hundred and a unit as one word (\"stoprvý\"); ovos-number-parser writes one word with a cardinal ten (\"dvadsaťprvý\") or two words (\"sto prvý\").",
  "sk_fraction_improper": "numtag/lexicon/sk.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"štyri tretiny\"), as a fraction below 1; ovos-number-parser writes a whole part, «a» and the rest (\"jedna a tretina\"). SILVER: no saved text prints either form.",
  "sk_ordinal_negative": SK_CLDR + ", %spellout-ordinal-masculine \"-x: mínus >>;\": numtag writes «mínus» before the ordinal, and the reader reads the words back as the same negative ordinal; ovos-number-parser raises ValueError.",
  "sk_fraction_one": SK_PSP + ", p. 66: \"1/3 , 2/5 (jedna tretina, dve pätiny)\": numtag writes the count «jedna» before the part; ovos-number-parser writes the bare part noun. The reader reads both.",
- "sk_fraction_part": SK_PSP + ", p. 66: \"(jedna tretina, dve pätiny)\"; " + SK_MSJ.format(315) + ": \"dve šestiny a tri šestiny je päť šestín\": numtag writes a feminine count and the part noun («tretina», «stotina», «tisícina») in the nominative singular after 1, the nominative plural after 2 to 4 and the genitive plural after any other count; ovos-number-parser writes the count and the masculine ordinal (\"tri tretí\", \"jeden stý\"). SILVER: the plural of every part but «šestina» follows «šestiny» and «šestín».",
- "sk_fraction_denominator": "numtag/lexicon/sk.json, the fraction block: the writer has a part noun for a denominator from 2 to 10, for 100 and for 1000, the parts that the reader reads; «polovica» only after the count 1, as the reader reads «polovice» as a singular; «tisícina» only after the counts 1 to 4, as no saved text prints its genitive plural. For any other fraction spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes a part word for it (\"jedenástina\", \"dvadsatina\"), an ordinal (\"jeden tridsiaty\", \"dva druhý\"), a whole part and «a polovica» (\"jedna a polovica\"), or raises NotImplementedError.",
+ "sk_fraction_part": SK_PSP + ", p. 66: \"(jedna tretina, dve pätiny)\"; " + SK_MSJ.format(316) + ": \"dve šestiny a tri šestiny je päť šestín\": numtag writes a feminine count and the part noun («tretina», «stotina», «tisícina») in the nominative singular after 1, the nominative plural after 2 to 4 and the genitive plural after any other count; ovos-number-parser writes the count and the masculine ordinal (\"tri tretí\", \"jeden stý\"). SILVER: the plural of every part but «šestina» follows «šestiny» and «šestín».",
+ "sk_fraction_denominator": "numtag/lexicon/sk.json, the fraction block: the writer has a part noun for a denominator from 2 to 10, for 100 and for 1000, the parts that the reader reads; «polovica» only after the count 1, as the reader reads «polovice» as a singular and no saved text prints the genitive plural «polovíc». For any other fraction spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes a part word for it (\"jedenástina\", \"dvadsatina\"), an ordinal (\"jeden tridsiaty\", \"dva druhý\"), a whole part and «a polovica» (\"jedna a polovica\"), or raises NotImplementedError.",
  "sk_fraction_zero": "numtag/lexicon/sk.json, the fraction block: numtag writes the count «nula» and the part noun in the genitive plural (\"nula pätín\"), and the reader reads only «nula» (numtag issue 753); ovos-number-parser writes «nula» and the masculine ordinal (\"nula piaty\").",
  "sk_above_maximum": "numtag/lexicon/sk.json, the writer block: the last scale word is «biliarda» (10^15), so spell raises ValueError for a whole number or an ordinal above 999999999999999999; ovos-number-parser writes such a number with a scale word that the writer does not use («trilión», «triliarda»), as a power of ten, or raises NotImplementedError.",
 })
-SK_HUNDREDS = {"dvojstý": "dvestý", "trojstý": "tristý", "štvorstý": "štyristý"}
+SK_HUNDREDS = {"trojstý": "tristý", "štvorstý": "štyristý"}
 def sk_reads(row, mine, kind):
     mentions = tag_numbers(mine, "sk")
     if kind == "FRACTION":
@@ -1440,7 +1444,8 @@ def sk_reads(row, mine, kind):
     if kind == "DECIMAL": return abs(Fraction(mentions[0].value) - Fraction(str(row["arg"]))) < Fraction(1, 10 ** row.get("kw", {}).get("places", 3))
     return mentions[0].value == gw.digit_string(row["arg"])
 def sk_gform(word, gender):
-    if word.endswith(("í", "i")): return word[:-1] + ("ia" if gender == "feminine" else "ie")
+    if word.endswith("i"): return word[:-1] + ("a" if gender == "feminine" else "e")
+    if word.endswith("í"): return word[:-1] + ("ia" if gender == "feminine" else "ie")
     if word.endswith("ý"): return word[:-1] + ("á" if gender == "feminine" else "é")
     return word[:-1] + ("a" if gender == "feminine" else "e")
 def category_sk(row, got):
@@ -1451,7 +1456,7 @@ def category_sk(row, got):
         top, bottom = (int(part.lstrip("-")) for part in row["arg"].split("/"))
         if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"}:
-            written = bottom in (*range(3, 11), 100) or bottom == 2 and top == 1 or bottom == 1000 and 1 <= top <= 4
+            written = bottom in (*range(3, 11), 100, 1000) or bottom == 2 and top == 1
             return None if written else "sk_fraction_denominator"
         if out is None or mine is None: return None
         if top == 0: return "sk_fraction_zero" if out.startswith("nula ") and mine.startswith("nula ") and not sk_reads(row, mine, "FRACTION") else None
@@ -1467,8 +1472,11 @@ def category_sk(row, got):
     ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
     if row["fn"] == "ordinal" and mine is not None and row.get("err") == "ValueError":
         if row["arg"] == 0: return "sk_ordinal_zero" if mine in ("nultý", "nultá", "nulté") else None
+        if int(row["arg"]) < 0 and mine.split()[-1].endswith(("tisíca", "tisíce")): return hr_key(["sk_ordinal_minus", "sk_tisica"])
         return "sk_ordinal_negative" if int(row["arg"]) < 0 and sk_reads(row, mine, "ORDINAL") else None
+    tisica = row["fn"] == "ordinal" and mine is not None and mine.split()[-1].endswith(("tisíca", "tisíce"))
     if row["fn"] == "ordinal" and row.get("err") == "NotImplementedError" and mine is not None:
+        if tisica: return hr_key(["sk_ordinal_raises", "sk_tisica"])
         return "sk_ordinal_written" if sk_reads(row, mine, "ORDINAL") else None
     if out is None or mine is None: return None
     if kw.get("ordinals") and row["arg"] == 0: return "sk_ordinal_zero" if out == "" and mine == "nultý" else None
@@ -1510,6 +1518,7 @@ def category_sk(row, got):
         return None
     if not reasons: return None
     if decimal: return hr_key(reasons)
+    if tisica: return hr_key(reasons + ["sk_tisica"])
     whole = isinstance(row["arg"], float)
     return hr_key(reasons) if whole or sk_reads(row, mine, "ORDINAL" if ordinal else "CARDINAL") else None
 def category(row, got):

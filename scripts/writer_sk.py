@@ -18,6 +18,8 @@ LEXICON = Path(__file__).parents[1] / "numtag/lexicon/sk.json"
 PAPERS = "Papers/Languages/Slavic/"
 CLDR = "CLDR RBNF sk (common/rbnf/sk.xml, unicode-org/cldr c0b65ae; scripts/cldr/sk.xml)"
 PSP = "Pravidlá slovenského pravopisu (JÚĽŠ SAV, 3rd ed., 2000; " + PAPERS + "psp2000_pravidla_slovenskeho_pravopisu.pdf)"
+SRAM = ("Šrámeková, Kultúra slova 57(5), 2023, p. {} (" + PAPERS
+        + "sramekova2023_dvojsty_dvesty_kultura_slova_57_5.pdf)")
 MSJ = "Dvonč et al., Morfológia slovenského jazyka (1966), p. {} (" + PAPERS + "dvonc_et_al1966_morfologia_slovenskeho_jazyka_lq.pdf)"
 PLURAL_RULES = ("CLDR plural rules sk (common/supplemental/plurals.xml, unicode-org/cldr c0b65ae), whole numbers: \"one\": "
                 "\"i = 1 and v = 0\", \"few\": \"i = 2..4 and v = 0\", other for the rest")
@@ -35,7 +37,7 @@ THOUSAND = (PSP + ": \"tisícpäť\", \"tritisíc\", \"dvadsaťsedemtisíc\", \"
             "«tisíc» with no count, a count joins «tisíc» as one word, and «tisíc» does not change after its count. The count "
             "2 is «dve» (\"dvetisícdruhý\"); a longer count ends in the masculine form (\"stoosemdesiatdvatisíc\"). SILVER: a "
             "count that ends in 1 («dvadsaťjedentisíc») follows the masculine form of that example")
-SCALE = (MSJ.format(328) + ": \"V spojeniach jeden milión, dva/tri/štyri milióny číslovka milión sa skloňuje\", \"Píšu sa "
+SCALE = (MSJ.format(329) + ": \"V spojeniach jeden milión, dva/tri/štyri milióny číslovka milión sa skloňuje\", \"Píšu sa "
          "vždy oddelene: dva milióny, desať miliónov\"; " + PSP + ": \"Číslovky označujúce milióny, miliardy, bilióny sa píšu "
          "oddelene, napr. štyri milióny, päť miliónov, tri miliardy, sedem biliónov.\" The scale word takes the plural "
          "category of its count (" + PLURAL_RULES + "). The count of «milión» and «bilión» is masculine, of «miliarda» and "
@@ -46,33 +48,47 @@ ORDINAL = (PSP + ", Písanie čísloviek: \"V číslovkách od 21 vyššie píš
            "radových číslovkách, napr. stodvadsiaty štvrtý účastník, stodvadsiateho štvrtého účastníka, v "
            "tisícdeväťstoosemdesiatom piatom roku.\"; \"Spolu sa píšu aj radové číslovky zložené z jednotiek, stovák a "
            "tisícok, napr. stoprvý, dvetisícdruhý.\" The thousands and hundreds stay cardinal and join the first ordinal "
-           "word; the ten and the unit are both ordinal and are separate words. " + MSJ.format(341) + ": \"Radové číslovky "
+           "word; the ten and the unit are both ordinal and are separate words. " + MSJ.format(342) + ": \"Radové číslovky "
            "k základným číslovkám jeden, dva, tri, štyri majú nepravidelnú podobu prvý, druhý, tretí, štvrtý. Začínajúc "
            "číslovkou piaty sa radové číslovky tvoria od základu základnej číslovky príponou -ý, -á, -é\", \"piaty, šiesty, "
            "siedmy, ôsmy, deviaty, desiaty, dvadsiaty, tridsiaty, štyridsiaty\", \"jedenásty ... devätnásty; päťdesiaty ... "
            "deväťdesiaty\", \"radovej číslovky stý\", \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\". "
            "The gender forms of «tretí» are those of " + CLDR + ", %spellout-ordinal-feminine \"3: tretia;\", "
            "%spellout-ordinal-neuter \"3: tretie;\"")
-ORD_ROUND = (MSJ.format(341) + ": \"1000. — tisíci\", \"(pri číslovke tisíci príponou -i, -a, -é)\", \"tretí a tisíci sa "
-             "skloňujú podľa vzoru cudzí\"; " + MSJ.format(332) + ": \"tisíca čiastka\". The writer writes the feminine "
-             "«tisícia» and the neuter «tisície» of " + CLDR + ", %spellout-ordinal-feminine \"1000: tisícia[ >>];\", "
-             "%spellout-ordinal-neuter \"1000: tisície[ >>];\": «tisíca» is also the genitive of «tisíc» and «tisíce» its "
-             "plural, so the reader of this lexicon does not read them as ordinals. The ordinals of the hundreds (dvestý) and "
-             "of «miliarda» and «biliarda» (miliardtý, biliardtý) are those of " + CLDR + ". SILVER: «biliónty» follows "
-             "«miliónty»; a count before a round scale ordinal (\"dva miliónty\") is a separate word, as in " + CLDR
-             + ", %spellout-ordinal-masculine \"2000000: <%spellout-cardinal-masculine< milióntý[ >>];\"")
+ORD_ROUND = (MSJ.format(342) + ": \"1000. — tisíci\", \"(pri číslovke tisíci príponou -i, -a, -é)\", \"tretí a tisíci sa "
+             "skloňujú podľa vzoru cudzí\"; " + MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové "
+             "prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdzi — rýdzeho — rýdzemu — rýdzim — "
+             "rýdza — rýdzu — rýdze\": after the long «í» the feminine is «tisíca» and the neuter «tisíce». "
+             + MSJ.format(333) + ", on older and folk usage: \"tretia, siedma, ôsma ... tisíca čiastka\". The reader of this "
+             "lexicon does not read these forms back as ordinals: it reads «tisíca» and «tritisíce» as cardinals and «tisíce» as no number (numtag issue 757). The ordinals of "
+             "«miliarda» and «biliarda» (miliardtý, biliardtý) are those of " + CLDR + "; " + MSJ.format(342) + " prints "
+             "«miliardtý». The ordinals of 200 and 2000 are «dvojstý» and «dvojtisíci» ("
+             "DVOJ below). SILVER: the ordinals of 300 to 900 («tristý», «štyristý») follow " + CLDR + "; " + SRAM.format(282)
+             + " calls «*tristý», «*štyristý», «*tritisíci» analogical forms that would feel artificial next to «trojstý», "
+             "«štvorstý», «trojtisíci», and no saved text codifies either set. «biliónty» follows «miliónty»; a count before a round scale ordinal (\"dva miliónty\") is a separate word, as in "
+             + CLDR + ", %spellout-ordinal-masculine \"2000000: <%spellout-cardinal-masculine< milióntý[ >>];\"")
+DVOJ = (SRAM.format(269) + ": \"Podoba radovej číslovky utvorenej od základnej číslovky dvesto má v slovenskom jazyku "
+        "svoju kodifikovanú podobu dvojstý. V súčasnosti možno nájsť kodifikovaný výraz dvojstý v Krátkom slovníku "
+        "slovenského jazyka (2003; ďalej KSSJ) či v Pravidlách slovenského pravopisu (2013; ďalej PSP).\", \"dvojstý "
+        "(kodifikované) – dvestý (nekodifikované)\", \"dvojtisíci (kodifikované) – dvetisíci (nekodifikované)\"; "
+        + SRAM.format(270) + ": \"dvojstý, dvojstého.\"; " + SRAM.format(272) + ": \"kodifikovanú podobu (dvojsté)\", "
+        "\"kodifikovaná podoba v ženskom rode (dvojstá)\": KSSJ 2003, PSP 2013 and SSSJ 2006 via Šrámeková 2023. The "
+        "feminine and neuter of «dvojtisíci» follow the pattern cudzí of " + MSJ.format(226))
+DVE = (SRAM.format(272) + ": \"Nekodifikovaný výraz dvestý sa bežne používa a nevníma sa ako príznakový.\"; "
+       + SRAM.format(269) + ": \"dvojtisíci (kodifikované) – dvetisíci (nekodifikované)\". The variant writes «dvestý» "
+       "and «dvetisíci», as " + CLDR + " does")
 DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << čiarka >>;\": the whole part, \"čiarka\", then the decimals. "
            "The writer reads the decimals as one number after a \"nula\" for each leading zero (\"tri čiarka štrnásť\", "
            "\"dva čiarka nula päť\"), which the reader of this lexicon reads; ICU reads them digit by digit")
-FRACTION = (PSP + ", p. 66: \"1/3 , 2/5 (jedna tretina, dve pätiny)\"; " + MSJ.format(315) + ": \"dve šestiny a tri šestiny "
+FRACTION = (PSP + ", p. 66: \"1/3 , 2/5 (jedna tretina, dve pätiny)\"; " + MSJ.format(316) + ": \"dve šestiny a tri šestiny "
             "je päť šestín\". The count is a feminine cardinal; the part is the nominative singular after 1, the nominative "
             "plural after 2, 3 and 4 and the genitive plural after any other count (" + PLURAL_RULES + "). SILVER: the "
             "genitive plural of every part but «šestina» follows «šestín», and the nominative plural of every part but «šestina» "
             "follows «šestiny»")
-PART_NOTE = ("A denominator has a word from 2 to 10 and for 100 («stotina»): the words the reader reads as a part. "
-             "«polovica» has a word after 1 only: the reader of this lexicon reads «polovice» as a singular. «tisícina» has a word "
-             "after 1 to 4 only: no saved text prints its genitive plural. The writer has no rule for "
-             "any other denominator and raises UnsupportedFormError")
+PART_NOTE = ("A denominator has a word from 2 to 10, for 100 («stotina») and for 1000 («tisícina»): the words the reader "
+             "reads as a part. «polovica» has a word after 1 only: the reader of this lexicon reads «polovice» as a singular, "
+             "and no saved text prints the genitive plural «polovíc». The writer has no rule for any other denominator or "
+             "count and raises UnsupportedFormError")
 
 UNITS = ("nula", None, None, "tri", "štyri", "päť", "šesť", "sedem", "osem", "deväť")
 ONE_TWO = {"m": ("jeden", "dva"), "f": ("jedna", "dve"), "n": ("jedno", "dve")}
@@ -98,10 +114,12 @@ def R(value, text, source=None):
 
 
 def gform(word, g):
-    """The gender form of an ordinal: prvý/prvá/prvé, piaty/piata/piate, tretí/tretia/tretie, tisíci/tisícia/tisície."""
+    """The gender form of an ordinal: prvý/prvá/prvé, piaty/piata/piate, tretí/tretia/tretie, tisíci/tisíca/tisíce."""
     if g == "m":
         return word
-    if word.endswith(("í", "i")):
+    if word.endswith("i"):
+        return word[:-1] + ("a" if g == "f" else "e")
+    if word.endswith("í"):
         return word[:-1] + ("ia" if g == "f" else "ie")
     return word[:-1] + ("á" if g == "f" else "é") if word.endswith("ý") else word[:-1] + ("a" if g == "f" else "e")
 
@@ -142,27 +160,28 @@ def count_k():
     return "count-k", rules
 
 
-def ordinal(g):
+def ordinal(g, dve):
     rules = [R("-x", "mínus →→", NEGATIVE)]
     rules += [R(i, gform(w, g), ORDINAL if i == 0 else None) for i, w in enumerate(ORD_FIRST)]
     rules += [R(10 + i, gform(w, g)) for i, w in enumerate(ORD_TEENS)]
     rules += [R(v, f"{gform(w, g)}[ →→]") for v, w in ORD_TENS.items()]
-    rules += [R(v, f"[{w}→→|{gform(w[:-1] + 'ý', g)}]",
-                ORD_ROUND if v == 100 else None) for v, w in HUNDREDS.items()]
+    rules += [R(v, f"[{w}→→|{gform(w[:-1] + 'ý' if v != 200 or dve else 'dvojstý', g)}]",
+                ORD_ROUND if v == 100 else (DVE if dve else DVOJ) if v == 200 else None) for v, w in HUNDREDS.items()]
     rules += [R(1000, f"[tisíc→→|{gform('tisíci', g)}]"),
-              R(2000, f"[←%count-k←tisíc→→|←%count-k←{gform('tisíci', g)}]")]
+              R(2000, f"[dvetisíc→→|{gform('dvetisíci' if dve else 'dvojtisíci', g)}]"),
+              R(3000, f"[←%count-k←tisíc→→|←%count-k←{gform('tisíci', g)}]")]
     for e, one, few, other, word, count in SCALES:
         first = "jeden" if count == "m" else "jedna"
         rules += [R(10 ** e, f"[{first} {one} →→|{gform(word, g)}]"),
                   R(2 * 10 ** e, f"[←%cardinal-{count}← {plural(one, few, other)} →→|←%cardinal-{count}← {gform(word, g)}]")]
-    return f"ordinal-{g}", rules
+    return f"ordinal-{g}{'-dve' if dve else ''}", rules
 
 
 PARTS = {2: ("polovica", None, None), 3: ("tretina", "tretiny", "tretín"),
          4: ("štvrtina", "štvrtiny", "štvrtín"), 5: ("pätina", "pätiny", "pätín"), 6: ("šestina", "šestiny", "šestín"),
          7: ("sedmina", "sedminy", "sedmín"), 8: ("osmina", "osminy", "osmín"), 9: ("devätina", "devätiny", "devätín"),
          10: ("desatina", "desatiny", "desatín"), 100: ("stotina", "stotiny", "stotín"),
-         1000: ("tisícina", "tisíciny", None)}
+         1000: ("tisícina", "tisíciny", "tisícín")}
 
 
 def part(category):
@@ -176,7 +195,7 @@ sets = []
 for g in ("m", "f", "n"):
     sets += [cardinal(g, False), cardinal(g, True)]
 sets.append(count_k())
-sets += [ordinal(g) for g in ("m", "f", "n")]
+sets += [ordinal(g, dve) for g in ("m", "f", "n") for dve in (False, True)]
 sets += [part(c) for c in ("one", "few", "other")] + [("no-part", [])]
 
 
@@ -186,7 +205,7 @@ def ruleset_source(name):
     if name.startswith("part"):
         return FRACTION + ". " + PART_NOTE
     if name.startswith("ordinal"):
-        return ORDINAL + ". " + ORD_ROUND
+        return ORDINAL + ". " + ORD_ROUND + ". " + (DVE if name.endswith("-dve") else DVOJ)
     if name == "count-k":
         return THOUSAND
     return (SPLIT if name.endswith("-split") else SOLID) + ". " + GENDER + ". " + THOUSAND + ". " + SCALE
@@ -198,12 +217,13 @@ def standard(name):
 
 
 def ordinals(g):
-    return [{"ruleset": f"ordinal-{g}", "reason": "standard"}]
+    return [{"ruleset": f"ordinal-{g}", "reason": "standard"},
+            {"ruleset": f"ordinal-{g}-dve", "reason": "variant_spelling", "source": DVE}]
 
 
 maximum = "9" * 18
 block = {
-    "source": CLDR + "; " + PSP + "; " + MSJ.format("315-341") + ". Slovak counts in the long scale: «miliarda» for "
+    "source": CLDR + "; " + PSP + "; " + MSJ.format("226-342") + ". Slovak counts in the long scale: «miliarda» for "
               "10^9, «bilión» for 10^12, «biliarda» for 10^15.",
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
     "forms": {

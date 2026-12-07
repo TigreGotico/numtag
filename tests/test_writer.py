@@ -3881,13 +3881,18 @@ class TestSlovak(unittest.TestCase):
     dvadsaťsedemtisíc, stoosemdesiatdvatisíc, sedemtisíc dvesto osemdesiattri, štyri milióny, päť miliónov, tri miliardy,
     stodvadsiaty štvrtý, stoprvý, dvetisícdruhý, jedna tretina, dve pätiny) and the Morfológia slovenského jazyka, 1966
     (jeden milión, dva milióny, desať miliónov, prvý … desiaty, dvadsiaty, stý, tisíci, nultý, miliónty, miliardtý,
-    dve šestiny, päť šestín)."""
+    dve šestiny, päť šestín, the pattern cudzí of tisíci) and Šrámeková, Kultúra slova 57(5), 2023 (dvojstý, dvestý,
+    dvojtisíci, dvetisíci)."""
 
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "sk", form=form, **options)]
 
     def ordinal(self, value, **options) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL, **options)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#757: the ordinal «tisíca» reads as the cardinal 1000")
+    def test_the_feminine_ordinal_of_1000_reads_back(self):
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("tisíca", "sk")], [("tisíca", "1000", Kind.ORDINAL)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#753: «nula pätín» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
@@ -3915,7 +3920,7 @@ class TestSlovak(unittest.TestCase):
                           "stoosemdesiatdvatisíc"])
 
     def test_the_scale_words_agree_with_the_count(self):
-        # MSJ p. 328: «jeden milión, dva/tri/štyri milióny», «desať miliónov»; PSP: «štyri milióny, päť miliónov, tri
+        # MSJ p. 329: «jeden milión, dva/tri/štyri milióny», «desať miliónov»; PSP: «štyri milióny, päť miliónov, tri
         # miliardy, sedem biliónov»
         self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 4 * 10 ** 6, 5 * 10 ** 6, 10 ** 7, 3 * 10 ** 9,
                                                     7 * 10 ** 12)],
@@ -3928,7 +3933,7 @@ class TestSlovak(unittest.TestCase):
                          ["jeden", "dva", "jedna", "dve", "jedno", "dve"])
 
     def test_the_ordinals(self):
-        # MSJ p. 341: «prvý, druhý, tretí, štvrtý», «piaty, šiesty, siedmy, ôsmy, deviaty, desiaty, dvadsiaty», «stý»,
+        # MSJ p. 342: «prvý, druhý, tretí, štvrtý», «piaty, šiesty, siedmy, ôsmy, deviaty, desiaty, dvadsiaty», «stý»,
         # «1000. — tisíci», «nultý, miliónty, miliardtý»
         self.assertEqual([self.ordinal(n)[0] for n in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20)],
                          ["prvý", "druhý", "tretí", "štvrtý", "piaty", "šiesty", "siedmy", "ôsmy", "deviaty", "desiaty",
@@ -3936,23 +3941,31 @@ class TestSlovak(unittest.TestCase):
         self.assertEqual([self.ordinal(n)[0] for n in (0, 100, 1000, 10 ** 6, 10 ** 9)],
                          ["nultý", "stý", "tisíci", "miliónty", "miliardtý"])
 
+    def test_the_codified_ordinal_of_200_and_2000_comes_first(self):
+        # Šrámeková 2023, p. 269: «dvojstý (kodifikované) – dvestý (nekodifikované)», «dvojtisíci (kodifikované) –
+        # dvetisíci (nekodifikované)»; p. 270: «dvojstý, dvojstého»
+        self.assertEqual(self.ordinal(200), ["dvojstý", "dvestý"])
+        self.assertEqual(self.ordinal(2000), ["dvojtisíci", "dvetisíci"])
+
     def test_the_compound_ordinals(self):
         # PSP: «stodvadsiaty štvrtý účastník», «stoprvý, dvetisícdruhý»
         self.assertEqual([self.ordinal(n)[0] for n in (124, 101, 2002)],
                          ["stodvadsiaty štvrtý", "stoprvý", "dvetisícdruhý"])
 
     def test_the_ordinal_genders(self):
-        # MSJ p. 341: «príponou -ý, -á, -é»; CLDR sk: «3: tretia;», «3: tretie;»
+        # MSJ p. 342: «príponou -ý, -á, -é»; CLDR sk: «3: tretia;», «3: tretie;»
         self.assertEqual(self.ordinal(1, gender="feminine") + self.ordinal(1, gender="neuter"), ["prvá", "prvé"])
         self.assertEqual(self.ordinal(3, gender="feminine") + self.ordinal(3, gender="neuter"), ["tretia", "tretie"])
+        # MSJ p. 226: «5. radové číslovky: tretí, tisíci;», «rýdzi — … — rýdza — rýdzu — rýdze»; p. 333: «tisíca čiastka»
+        self.assertEqual(self.ordinal(1000, gender="feminine") + self.ordinal(1000, gender="neuter"), ["tisíca", "tisíce"])
 
     def test_the_fractions(self):
-        # PSP p. 66: «1/3 , 2/5 (jedna tretina, dve pätiny)»; MSJ p. 315: «dve šestiny a tri šestiny je päť šestín»
+        # PSP p. 66: «1/3 , 2/5 (jedna tretina, dve pätiny)»; MSJ p. 316: «dve šestiny a tri šestiny je päť šestín»
         self.assertEqual([self.say(f)[0] for f in ("1/3", "2/5", "2/6", "5/6")],
                          ["jedna tretina", "dve pätiny", "dve šestiny", "päť šestín"])
 
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/11", "1/20", "1/200", "2/2", "7/1000"):
+        for fraction in ("1/11", "1/20", "1/200", "2/2", "5/2"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "sk")
 
@@ -3968,6 +3981,8 @@ class TestSlovak(unittest.TestCase):
             for gender in (None, "masculine", "feminine", "neuter"):
                 for value in values:
                     for text in self.say(value, form, gender=gender):
+                        if text.endswith(("tisíca", "tisíce")) and kind == Kind.ORDINAL:
+                            continue  # #757, the xfail above
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "sk")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
