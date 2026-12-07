@@ -152,7 +152,7 @@ Russian, short scale:
 
 Ukrainian, short scale:
 
-> CLDR RBNF uk renders 10^9 as "один мільярд" and 10^12 as "один більйон": Ukrainian names 10^9 "мільярд" and 10^12 "більйон", so a -illion counts in the short scale. Wiktionary (en), "трильйон": "trillion".
+> Ukrainian counts in the short scale: 10^9 "мільярд", 10^12 "трильйон", 10^15 "квадрильйон" (Кравчук, Янченко, «Математика 5», 2022, p. 31). CLDR RBNF uk writes "більйон" and "більярд"; the writer replaces them.
 
 Bulgarian, short scale:
 

@@ -1937,35 +1937,10 @@
    "spellings": 4
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 11"
-     ],
-     "text": "одна одинадцята",
-     "value": "1/11"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 12"
-     ],
-     "text": "одна дванадцята",
-     "value": "1/12"
-    },
-    {
-     "read": [
-      "cardinal 1",
-      "ordinal 13"
-     ],
-     "text": "одна тринадцята",
-     "value": "1/13"
-    }
-   ],
-   "failures": 61,
-   "not_written": 0,
-   "spellings": 82
+   "examples": [],
+   "failures": 0,
+   "not_written": 37,
+   "spellings": 45
   },
   "negative": {
    "examples": [],

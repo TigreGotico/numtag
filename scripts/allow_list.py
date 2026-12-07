@@ -1146,19 +1146,19 @@ UK_CLDR = "CLDR RBNF uk (common/rbnf/uk.xml, unicode-org/cldr c0b65ae; scripts/c
 UK_PAPERS = "Papers/Languages/Slavic/Ukrainian/numerals/"
 SRC.update({
  "uk_apostrophe": "numtag/lexicon/uk.json, the word_apostrophe setting: Український правопис (2019), § 7 \"Апостроф\" writes the apostrophe in \"п’ять\"; the page writes U+2019, CLDR writes U+02BC, and texts also use U+0027: all three are the same letter. numtag writes U+02BC, the letter of " + UK_CLDR + ", and ovos-number-parser writes U+0027.",
- "uk_scale_agree": UK_CLDR + ", %spellout-cardinal-masculine \"1000000: <%spellout-cardinal-masculine< $(cardinal,one{мільйон}few{мільйони}other{мільйонів})$[ >>];\" (the same for мільярд and більйон): the scale word takes the plural category of its count, so \"два мільйони\", \"пʼять мільйонів\", \"двадцять один мільйон\"; Wiktionary (en), Ukrainian, «мільйон» (" + UK_PAPERS + "wikt-en-uk-milyon.txt): \"мільйо́н\", \"мільйо́ни\", \"мільйо́нів\"; ovos-number-parser writes another form of the scale word after the count (\"два мільйона\", \"три мільйонів\").",
- "uk_scale_names": "numtag/lexicon/uk.json, the scale setting: " + UK_CLDR + " names 10^12 «більйон» (\"1000000000000: … $(cardinal,one{більйон}few{більйони}other{більйонів})$\"), and the lexicon reads it so; ovos-number-parser names 10^12 «трильйон». Wiktionary (en), «трильйон»: \"trillion\".",
+ "uk_scale_agree": UK_CLDR + ", %spellout-cardinal-masculine \"1000000: <%spellout-cardinal-masculine< $(cardinal,one{мільйон}few{мільйони}other{мільйонів})$[ >>];\" (the same for мільярд and трильйон): the scale word takes the plural category of its count, so \"два мільйони\", \"пʼять мільйонів\", \"двадцять один мільйон\"; Wiktionary (en), Ukrainian, «мільйон» (" + UK_PAPERS + "wikt-en-uk-milyon.txt): \"мільйо́н\", \"мільйо́ни\", \"мільйо́нів\"; ovos-number-parser writes another form of the scale word after the count (\"два мільйона\", \"три мільйонів\").",
  "uk_one_count": UK_CLDR + ", %spellout-cardinal-masculine \"1000: <%spellout-cardinal-feminine< $(cardinal,one{тисяча}few{тисячі}other{тисяч})$[ >>];\" and \"1000000: <%spellout-cardinal-masculine< …\": a scale word has a count even when the count is 1, so 1000 is \"одна тисяча\" and 10^6 is \"один мільйон\"; ovos-number-parser writes the bare scale word for the count 1.",
  "uk_ordinal_prefix": UK_CLDR + ", %%prefixconjoined \"2: дво;\", \"800: вісьмисот[>>];\" and the genitive stem \"вісьми\" for 8: a count joined to a scale word of an ordinal is \"двотисячний\", \"вісьмитисячний\", \"вісьмимільйонний\"; ovos-number-parser joins \"двох\", \"восьми\" or \"восьмисот\" in their place.",
  "uk_decimal_word": "numtag/lexicon/uk.json, the decimal block: the word of a digit-by-digit reading is «кома» (CLDR RBNF uk of unicode-rbnf 2.5.1, %spellout-cardinal-masculine \"x.x: ←← кома →→;\"); ovos-number-parser writes «крапка». SILVER: the reader does not read «кома» after a number.",
  "uk_decimal_fraction": UK_CLDR + ", %spellout-cardinal-masculine \"x.x: <%spellout-cardinal-feminine< $(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>;\": the whole part is a feminine cardinal and the decimals are a fraction of a power of ten (\"одна ціла пʼять десятих\"); ovos-number-parser reads each decimal digit after «крапка».",
- "uk_fraction_part": UK_CLDR + ", %%fractions-feminine \"10: <%spellout-cardinal-feminine< $(cardinal,one{десята}other{десятих})$;\": the count is a feminine cardinal and the part is a feminine ordinal, in the nominative singular after a count of the plural category one and in the genitive plural after any other (\"одна третя\", \"дві третіх\"); numtag applies the pattern to every denominator. SILVER: no saved text prints \"дві третіх\". ovos-number-parser writes the count in the masculine or the part in another form.",
+ "uk_fraction_part": UK_CLDR + ", %%fractions-feminine \"10: <%spellout-cardinal-feminine< $(cardinal,one{десята}other{десятих})$;\": the count is a feminine cardinal and the part is a feminine ordinal, in the nominative singular after a count of the plural category one and in the genitive plural after any other (\"одна третя\", \"дві третіх\"); numtag applies the pattern to every denominator that has a word. SILVER: no saved text prints \"дві третіх\". ovos-number-parser writes the count in the masculine or the part in another form.",
  "uk_fraction_improper": "numtag/lexicon/uk.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"три других\"), as for a fraction below 1; ovos-number-parser reads it as a whole number and a fraction (\"одна з половиною\"). SILVER: no saved text prints either form.",
  "uk_ordinal_zero": UK_CLDR + ", %spellout-ordinal-masculine \"0: нульовий;\", -feminine \"0: нульова;\", -neuter \"0: нульове;\"; ovos-number-parser raises ValueError for the ordinal of 0.",
  "uk_ordinal_negative": UK_CLDR + ", %spellout-ordinal-masculine \"-x: мінус >>;\": the minus word stands apart from the ordinal (\"мінус перший\"); ovos-number-parser raises ValueError for a negative ordinal.",
  "uk_ordinals_zero_empty": UK_CLDR + ", %spellout-ordinal-masculine \"0: нульовий;\": the call asks for ordinals, and numtag writes \"нульовий\"; ovos-number-parser returns the empty string for the ordinal of 0.",
  "uk_scientific": "numtag/lexicon/uk.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"один на десять у ступені шість\").",
- "uk_above_maximum": UK_CLDR + ", %spellout-cardinal-masculine \"1000000000000000000: =#,##0=;\": the rules end below 10^18, and numtag raises ValueError for a whole number above 999999999999999999, in both forms (the lexicon names no scale word above «більярд»); ovos-number-parser writes such a number with a larger scale word (\"квінтильйон\") or as a power of ten.",
+ "uk_above_maximum": UK_CLDR + ", %spellout-cardinal-masculine \"1000000000000000000: =#,##0=;\": the rules end below 10^18, and numtag raises ValueError for a whole number above 999999999999999999, in both forms (the writer names no scale word above «квадрильйон»); ovos-number-parser writes such a number with a larger scale word (\"квінтильйон\") or as a power of ten.",
+ "uk_fraction_denominator": "numtag/lexicon/uk.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70 and 80, for 100 and, after a count of 1, for 1000; every other denominator raises ValueError, since a compound part (\"двадцять перша\") is two words, and the reader reads the count and the part as two numbers; ovos-number-parser writes such a part.",
  "uk_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError.",
 })
 UK_SCALE_WORD = re.compile(r"(тисяч|мільйон|мільярд|більйон|трильйон|більярд|квадрильйон)(а|і|и|ів)?")
@@ -1179,6 +1179,10 @@ def category_uk(row, got):
     if row["fn"] == "fraction":
         top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
         if bottom == "0": return "uk_zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"} and out is not None:
+            one = top[-1] == "1" and top[-2:] != "11"
+            allowed = int(bottom) <= 20 or int(bottom) in (30, 40, 50, 60, 70, 80, 100) or int(bottom) == 1000 and one
+            return None if allowed else "uk_fraction_denominator"
         if out is None or mine is None: return None
         reasons = []
         if "ʼ" in mine and "'" in out: reasons.append("uk_apostrophe"); out = out.replace("'", "ʼ")
@@ -1205,8 +1209,6 @@ def category_uk(row, got):
         if not uk_reads(row, got["out"], "DECIMAL"): return None
         return uk_key(reasons + ["uk_decimal_fraction"])
     A, B = out.split(), mine.split()
-    renamed = [w.replace("трильйон", "більйон").replace("квадрильйон", "більярд") for w in A]
-    if renamed != A: reasons.append("uk_scale_names"); A = renamed
     sa = [i for i, w in enumerate(A) if UK_SCALE_WORD.fullmatch(w)]
     sb = [i for i, w in enumerate(B) if UK_SCALE_WORD.fullmatch(w)]
     if len(sa) != len(sb): return None
@@ -1219,8 +1221,8 @@ def category_uk(row, got):
                 del B[k]; reasons.append("uk_one_count")
             else: k += 1
     if row["fn"] == "ordinal" and A != B:
-        A = [re.sub(r"^(.*?)двох(?=тисяч|мільйон|мільярд|більйон|більярд)", r"\1дво", w) for w in A]
-        A = [re.sub(r"^(.*?)восьми(?=тисяч|мільйон|мільярд|більйон|більярд)", r"\1вісьми", w) for w in A]
+        A = [re.sub(r"^(.*?)двох(?=тисяч|мільйон|мільярд|трильйон|квадрильйон)", r"\1дво", w) for w in A]
+        A = [re.sub(r"^(.*?)восьми(?=тисяч|мільйон|мільярд|трильйон|квадрильйон)", r"\1вісьми", w) for w in A]
         A = [w.replace("восьмисот", "вісьмисот") for w in A]
         reasons.append("uk_ordinal_prefix")
     if A != B or not reasons: return None

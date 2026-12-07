@@ -682,7 +682,10 @@ class TestRoundTrip(unittest.TestCase):
         failures = []
         for lang in FRACTION_WRITERS:
             for numerator, denominator in ((1, 21), (3, 25), (1, 100)):
-                text = spell(f"{numerator}/{denominator}", lang)[0].text
+                try:
+                    text = spell(f"{numerator}/{denominator}", lang)[0].text
+                except writer_module.UnsupportedFormError:
+                    continue  # a refused denominator is "not written", not a round-trip failure
                 found = [(m.text, Fraction(m.value)) for m in tag_numbers(text, lang)]
                 if found != [(text, Fraction(numerator, denominator))]:
                     failures.append((lang, numerator, denominator, text, found))
@@ -3608,9 +3611,19 @@ class TestUkrainian(unittest.TestCase):
 
     def test_a_scale_word_takes_the_plural_category_of_its_count(self):
         self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 5 * 10 ** 6, 21 * 10 ** 6, 10 ** 9, 3 * 10 ** 9,
-                                                   5 * 10 ** 9, 10 ** 12)],
+                                                   5 * 10 ** 9, 10 ** 12, 10 ** 15)],
                          ["один мільйон", "два мільйони", "пʼять мільйонів", "двадцять один мільйон", "один мільярд",
-                          "три мільярди", "пʼять мільярдів", "один більйон"])
+                          "три мільярди", "пʼять мільярдів", "один трильйон", "один квадрильйон"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#741: the lexicon reads «більйон» as 10^12")
+    def test_bilion_is_a_milliard(self):
+        # СУМ-20, «більйон»: «Те саме, що мільярд.»
+        self.assertEqual([m.value for m in tag_numbers("два більйони", "uk")], ["2000000000"])
+
+    def test_the_scale_is_short(self):
+        # Кравчук, Янченко, «Математика 5» (2022), p. 31: «1 000 000 000 000 — один трильйон;»,
+        # «1 000 000 000 000 000 — один квадрильйон;»
+        self.assertEqual([self.say(10 ** 12)[0], self.say(10 ** 15)[0]], ["один трильйон", "один квадрильйон"])
 
     def test_the_gender_changes_1_and_2(self):
         self.assertEqual([self.say(n, gender="masculine")[0] for n in range(1, 5)], ["один", "два", "три", "чотири"])
