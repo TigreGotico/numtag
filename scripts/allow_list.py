@@ -1146,6 +1146,7 @@ UK_CLDR = "CLDR RBNF uk (common/rbnf/uk.xml, unicode-org/cldr c0b65ae; scripts/c
 UK_PAPERS = "Papers/Languages/Slavic/Ukrainian/numerals/"
 SRC.update({
  "uk_apostrophe": "numtag/lexicon/uk.json, the word_apostrophe setting: Український правопис (2019), § 7 \"Апостроф\" writes the apostrophe in \"п’ять\"; the page writes U+2019, CLDR writes U+02BC, and texts also use U+0027: all three are the same letter. numtag writes U+02BC, the letter of " + UK_CLDR + ", and ovos-number-parser writes U+0027.",
+ "uk_long_scale": "numtag/lexicon/uk.json, the writer block: numtag writes the short scale only and ignores scale=\"long\". Кравчук, Янченко, «Математика 5» (2022), p. 31 (Papers/Languages/Slavic/Ukrainian/numerals/scale/kravchuk_yanchenko2022_matematyka5.pdf): «1 000 000 000 000 — один трильйон;», «1 000 000 000 000 000 — один квадрильйон;»; СУМ-20, «більйон» (slovnykme_sum20_bilion.html): «Те саме, що мільярд.»; ovos-number-parser with scale=\"long\" writes «більйон» for 10^12 and «більярд» for 10^15.",
  "uk_scale_agree": UK_CLDR + ", %spellout-cardinal-masculine \"1000000: <%spellout-cardinal-masculine< $(cardinal,one{мільйон}few{мільйони}other{мільйонів})$[ >>];\" (the same for мільярд and трильйон): the scale word takes the plural category of its count, so \"два мільйони\", \"пʼять мільйонів\", \"двадцять один мільйон\"; Wiktionary (en), Ukrainian, «мільйон» (" + UK_PAPERS + "wikt-en-uk-milyon.txt): \"мільйо́н\", \"мільйо́ни\", \"мільйо́нів\"; ovos-number-parser writes another form of the scale word after the count (\"два мільйона\", \"три мільйонів\").",
  "uk_one_count": UK_CLDR + ", %spellout-cardinal-masculine \"1000: <%spellout-cardinal-feminine< $(cardinal,one{тисяча}few{тисячі}other{тисяч})$[ >>];\" and \"1000000: <%spellout-cardinal-masculine< …\": a scale word has a count even when the count is 1, so 1000 is \"одна тисяча\" and 10^6 is \"один мільйон\"; ovos-number-parser writes the bare scale word for the count 1.",
  "uk_ordinal_prefix": UK_CLDR + ", %%prefixconjoined \"2: дво;\", \"800: вісьмисот[>>];\" and the genitive stem \"вісьми\" for 8: a count joined to a scale word of an ordinal is \"двотисячний\", \"вісьмитисячний\", \"вісьмимільйонний\"; ovos-number-parser joins \"двох\", \"восьми\" or \"восьмисот\" in their place.",
@@ -1158,7 +1159,7 @@ SRC.update({
  "uk_ordinals_zero_empty": UK_CLDR + ", %spellout-ordinal-masculine \"0: нульовий;\": the call asks for ordinals, and numtag writes \"нульовий\"; ovos-number-parser returns the empty string for the ordinal of 0.",
  "uk_scientific": "numtag/lexicon/uk.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"один на десять у ступені шість\").",
  "uk_above_maximum": UK_CLDR + ", %spellout-cardinal-masculine \"1000000000000000000: =#,##0=;\": the rules end below 10^18, and numtag raises ValueError for a whole number above 999999999999999999, in both forms (the writer names no scale word above «квадрильйон»); ovos-number-parser writes such a number with a larger scale word (\"квінтильйон\") or as a power of ten.",
- "uk_fraction_denominator": "numtag/lexicon/uk.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70 and 80, for 100 and, after a count of 1, for 1000; every other denominator raises ValueError, since a compound part (\"двадцять перша\") is two words, and the reader reads the count and the part as two numbers; ovos-number-parser writes such a part.",
+ "uk_fraction_denominator": "numtag/lexicon/uk.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70 and 80, for 100 and, after a count of 1, for 1000 (SILVER from 11 to 99: no saved text prints «одинадцята» or «двадцятих»). The writer has no rule for any other denominator and raises UnsupportedFormError: the compound ones (21, 25, 99), 90, whose feminine ordinal «девʼяноста» is also a case form of the cardinal, and the larger ones (200, 1000 after a count other than 1, 10^6); ovos-number-parser writes a word for them (\"один мільйонний\").",
  "uk_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError.",
 })
 UK_SCALE_WORD = re.compile(r"(тисяч|мільйон|мільярд|більйон|трильйон|більярд|квадрильйон)(а|і|и|ів)?")
@@ -1213,7 +1214,8 @@ def category_uk(row, got):
     sb = [i for i, w in enumerate(B) if UK_SCALE_WORD.fullmatch(w)]
     if len(sa) != len(sb): return None
     for i, j in zip(sa, sb):
-        if A[i] != B[j]: reasons.append("uk_scale_agree"); A[i] = B[j]
+        if A[i] != B[j]:
+            reasons.append("uk_long_scale" if A[i].startswith(("більйон", "більярд")) else "uk_scale_agree"); A[i] = B[j]
     if A != B:
         k = 0
         while k < len(B) - 1:

@@ -66,8 +66,9 @@ PART_ROUND = {"30", "40", "50", "60", "70", "80", "100"}
 PART_REFUSED = (21, 31, 41, 51, 61, 71, 81, 90, 101, 1001)
 PART_NOTE = ("A denominator has a word from 2 to 20, for 30, 40, 50, 60, 70 and 80, for 100 and, after a count of 1, for 1000: the "
              "feminine ordinal. SILVER: no saved text prints a part from 11 to 99 (\"одинадцята\", \"двадцятих\"); the "
-             "lexicon lists these as denominators. Any other denominator raises, since a compound part (\"двадцять "
-             "перша\") is two words and the reader reads the count and the part as two numbers.")
+             "lexicon lists these as denominators. The writer has no rule for any other denominator and raises: a compound "
+             "part (\"двадцять перша\") reads as two numbers, the feminine ordinal of 90 (\"девʼяноста\") is also a case "
+             "form of the cardinal, and a larger part (200, 10^6) has no cited form.")
 
 NAMES = {"spellout-cardinal-masculine": "cardinal-m", "spellout-cardinal-feminine": "cardinal-f",
          "spellout-cardinal-neuter": "cardinal-n", "spellout-ordinal-masculine": "ordinal-m",
