@@ -3575,6 +3575,10 @@ class TestSlovenian(unittest.TestCase):
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#742: a digit reading takes «cela» after every whole part")
+    def test_the_whole_word_of_a_digit_reading_takes_the_plural_category(self):
+        self.assertEqual(spell("3.5", "sl", decimals="digits")[0].text, "tri cele pet")
+
 
 class TestUkrainian(unittest.TestCase):
     """Ukrainian (uk). The values are typed by hand from the Wiktionary Ukrainian sections of один, третій, тисяча and
@@ -3680,3 +3684,102 @@ class TestUkrainian(unittest.TestCase):
         self.assertEqual(self.ordinal(90, gender="feminine"), ["девʼяноста"])
         self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("девʼяноста", "uk")],
                          [("девʼяноста", "90", Kind.CARDINAL)])
+
+
+class TestBulgarian(unittest.TestCase):
+    """Bulgarian (bg). The values are typed by hand from the saved pages in Papers/Languages/Slavic/Bulgarian/: the ИБЕ
+    БАН «Числителни имена» answers (шестнайсет, шейсет, четиресети, двайсети, трийсет и шести, осемдесет и една хиляди
+    триста и два), bg.wikipedia «Числително име» (тридесет и три, хиляда сто тридесет и три, пет осми) and the
+    Wiktionary entries of един, два, двеста, четиристотин, хиляда and милион."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "bg", form=form, **options)]
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal is masculine")
+    def test_the_whole_part_of_a_decimal_agrees_with_tsyalo(self):
+        self.assertEqual(self.say("2.25")[0], "две цяло и двайсет и пет")
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#746: a bare scale ordinal reads as an ordinal")
+    def test_a_bare_scale_ordinal_is_an_adjective(self):
+        self.assertEqual(tag_numbers("София е милионен град с милионна армия", "bg"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#744: «десет трети» reads as 13")
+    def test_ten_thirds_reads_back(self):
+        self.assertEqual([m.value for m in tag_numbers("десет трети", "bg")], ["10/3"])
+
+    def ordinal(self, value, **options) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL, **options)
+
+    def test_the_short_doublet_comes_first_and_the_long_one_is_a_variant(self):
+        # ИБЕ: «Официалният правописен речник препоръчва употребата на по-кратката форма: шестнайсет.»
+        self.assertEqual(self.say(16), ["шестнайсет", "шестнадесет"])
+        self.assertEqual(self.say(60), ["шейсет", "шестдесет"])
+        self.assertEqual(self.say(40), ["четиресет", "четиридесет"])
+        self.assertEqual(self.say(11), ["единайсет", "единадесет"])
+
+    def test_0_to_10(self):
+        self.assertEqual([self.say(n)[0] for n in range(11)],
+                         ["нула", "един", "два", "три", "четири", "пет", "шест", "седем", "осем", "девет", "десет"])
+
+    def test_the_joiner_stands_before_the_last_element(self):
+        # bg.wikipedia: «тридесет и три, сто тридесет и три, хиляда сто тридесет и три»
+        self.assertEqual([self.say(n)[1] for n in (33, 133, 1133)],
+                         ["тридесет и три", "сто тридесет и три", "хиляда сто тридесет и три"])
+        self.assertEqual([self.say(n)[0] for n in (33, 133, 1133)],
+                         ["трийсет и три", "сто трийсет и три", "хиляда сто трийсет и три"])
+
+    def test_the_count_of_a_thousand_is_feminine(self):
+        # ИБЕ: «осемдесет и една хиляди триста и два лева»
+        self.assertEqual(self.say(81302)[0], "осемдесет и една хиляди триста и два")
+        self.assertEqual([self.say(n)[0] for n in (1000, 2000, 3000)], ["хиляда", "две хиляди", "три хиляди"])
+
+    def test_the_hundreds(self):
+        # Wiktionary: «две́ста», «че́тиристотин»
+        self.assertEqual([self.say(n)[0] for n in (100, 200, 400)], ["сто", "двеста", "четиристотин"])
+
+    def test_a_million_takes_the_count_form_after_a_count_above_one(self):
+        # Wiktionary, «милион»: count form «милио́на»
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6)], ["един милион", "два милиона"])
+
+    def test_the_gender_changes_1_and_2(self):
+        # Wiktionary: «еди́н • (edín) m (feminine една́, neuter едно́)», «два • (dva) (feminine/neuter две)»
+        self.assertEqual([self.say(n, gender=g)[0] for g in ("masculine", "feminine", "neuter") for n in (1, 2)],
+                         ["един", "два", "една", "две", "едно", "две"])
+
+    def test_the_ordinals(self):
+        # ИБЕ: «1. (първи), 2. (втори), 3. (трети), 4. (четвърти), 5. (пети), 20. (двайсети), 36. (трийсет и шести)»
+        self.assertEqual([self.ordinal(n)[0] for n in (1, 2, 3, 4, 5, 20, 36)],
+                         ["първи", "втори", "трети", "четвърти", "пети", "двайсети", "трийсет и шести"])
+        # ИБЕ: «Правилната форма на числителното е четиресети»
+        self.assertEqual(self.ordinal(40), ["четиресети"])
+
+    def test_the_round_ordinals(self):
+        # Wiktionary: «двусто́тен», «четиристо́тен», «хи́ляден», «милио́нен»
+        self.assertEqual([self.ordinal(n)[0] for n in (200, 400, 1000, 10 ** 6)],
+                         ["двустотен", "четиристотен", "хиляден", "милионен"])
+
+    def test_the_fractions(self):
+        # bg.wikipedia: «5/8, чете се пет осми»; Wiktionary: «една́ вто́ра», «една́ хи́лядна»
+        self.assertEqual([self.say(f)[0] for f in ("5/8", "1/2", "1/1000")], ["пет осми", "една втора", "една хилядна"])
+
+    def test_a_denominator_with_no_word_is_refused(self):
+        for fraction in ("1/20", "3/2", "1/200"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(fraction, "bg")
+
+    def test_the_minus_word(self):
+        self.assertEqual(self.say(-5)[0], "минус пет")
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(1001)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 17), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for gender in (None, "masculine", "feminine", "neuter"):
+                for value in values:
+                    if form is SpokenForm.ORDINAL and value == 0:
+                        continue  # the ordinal form starts at 1
+                    for text in self.say(value, form, gender=gender):
+                        if [(m.text, m.value, m.kind) for m in tag_numbers(text, "bg")] != [(text, str(value), kind)]:
+                            failures.append((form.value, gender, value, text))
+        self.assertEqual(failures[:5], [])

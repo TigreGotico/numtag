@@ -5,6 +5,7 @@ usage: python scripts/allow_list.py LANG [--check]
 A row with no category stops the script, so every entry has a source.
 """
 import sys, json, collections, os, re, difflib
+from fractions import Fraction
 from pathlib import Path
 os.chdir(Path(__file__).parents[1])
 sys.path.insert(0, "tests"); import golden_writers as gw
@@ -1095,7 +1096,9 @@ def sl_reads(row, mine, kind="CARDINAL"):
     """Whether tag_numbers reads the words of numtag as the value of the row."""
     if row["fn"] == "ordinal" or row.get("kw", {}).get("ordinals"): kind = "ORDINAL"
     mentions = tag_numbers(mine, "sl")
-    return [(m.text, m.kind.name) for m in mentions] == [(mine, kind)] and (kind == "DECIMAL" or mentions[0].value == gw.digit_string(row["arg"]))
+    if [(m.text, m.kind.name) for m in mentions] != [(mine, kind)]: return False
+    if kind == "FRACTION": return Fraction(mentions[0].value) == Fraction(row["arg"].replace("/-", "/").replace("-", "")) * (-1 if row["arg"].count("-") == 1 else 1)
+    return kind == "DECIMAL" or mentions[0].value == gw.digit_string(row["arg"])
 def sl_ordinal(row, out, mine):
     """The reasons that explain the ordinal of ovos-number-parser, or None."""
     reasons = []
@@ -1230,6 +1233,88 @@ def category_uk(row, got):
     if A != B or not reasons: return None
     if reasons == ["uk_apostrophe"]: return "uk_apostrophe"
     return uk_key(reasons) if decimal or uk_reads(row, got["out"], "ORDINAL" if row["fn"] == "ordinal" else "CARDINAL") else None
+BG_CLDR = "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml)"
+BG_PAPERS = "Papers/Languages/Slavic/Bulgarian/"
+SRC.update({
+ "bg_doublet": "ИБЕ БАН, Езикови справки, «Числителни имена», page 2 (" + BG_PAPERS + "ibl_ezikovi_spravki_chislitelni_p2.txt): \"Формите шестнайсет и шестнадесет са дублетни, т.е. и двата варианта са правилни. Официалният правописен речник препоръчва употребата на по-кратката форма: шестнайсет.\"; the same institute, page 1: \"посочва като препоръчителен по-краткия вариант шейсет\", and page 2: \"Правилно е четиресетте разбойници.\". numtag writes the short form first and the long form as a variant spelling; ovos-number-parser writes the long form (двадесет, четиридесет, шестдесет, -надесет).",
+ "bg_masculine_default": "numtag/lexicon/bg.json, the writer block: the default cardinal is the masculine counting form (\"един\", \"два\"; Wiktionary (en), Bulgarian, «един» (" + BG_PAPERS + "enwikt_bg_edin.txt): \"еди́н • (edín) m (feminine една́, neuter едно́)\"); ovos-number-parser writes the neuter form of 1 or 2 (\"едно\", \"две\") where numtag writes the masculine one, for a call with no gender and for some calls with gender=\"masculine\" (\"хиляда и едно\").",
+ "bg_feminine": "Wiktionary (en), Bulgarian, «един» (" + BG_PAPERS + "enwikt_bg_edin.txt): \"еди́н • (edín) m (feminine една́, neuter едно́)\"; ovos-number-parser writes another gender form of 1 or 2 for a call with gender=\"feminine\" or \"neutral\".",
+ "bg_ordinal_gender": BG_CLDR + ", %spellout-ordinal-feminine \"1: първа;\" and %spellout-ordinal-neuter \"1: първо;\": the ordinal ends in -а, -о (-на, -но) for the feminine and the neuter; ovos-number-parser writes the masculine ordinal for gender=\"feminine\" and \"neutral\".",
+ "bg_ordinal_written": "numtag/lexicon/bg.json, the writer block: numtag writes this ordinal (\"двустотен\": Wiktionary (en), Bulgarian, «двеста» (" + BG_PAPERS + "enwikt_bg_dvesta.txt): \"Ordinal: двусто́тен\"; \"хиляден\", \"милионен\": «хиляда», «милион»: \"Ordinal: хи́ляден\", \"Ordinal: милио́нен\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises ValueError.",
+ "bg_decimal": BG_CLDR + ", %spellout-cardinal-masculine \"x.x: << цяло и >>;\": the whole part, then \"цяло и\"; numtag reads the decimals as one number, or one word for each digit with digits=\"digit\" (SILVER: no saved text prints a decimal in words); ovos-number-parser writes \"запетая\" and one word for each decimal digit it keeps.",
+ "bg_half": "Wiktionary (en), Bulgarian, «два» (" + BG_PAPERS + "enwikt_bg_dva.txt): \"Fractional: полови́на (polovína), една́ вто́ра (edná vtóra)\": both are words for 1/2; numtag writes \"една втора\" and ovos-number-parser writes \"половина\".",
+ "bg_fraction_part": "bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): \"(например 5/8, чете се пет осми)\"; Wiktionary (en), Bulgarian, «хиляда» (" + BG_PAPERS + "enwikt_bg_hilyada.txt): \"Fractional: една́ хи́лядна\": the count is a feminine cardinal and the part is the feminine ordinal after 1 and the plural ordinal after any other count; ovos-number-parser writes a neuter count or a masculine part (\"едно стотен\").",
+ "bg_quarter": "numtag/lexicon/bg.json, the fraction block: the part of 4 is the feminine ordinal \"четвърта\" (bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): the second word of a fraction \"е редно и означава знаменателя\"); ovos-number-parser writes the noun \"четвърт\", which the reader also reads.",
+ "bg_fraction_improper": "numtag/lexicon/bg.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"седем трети\"), as a fraction below 1; ovos-number-parser writes a whole part, \"и\" and the rest (\"две и една трета\"). SILVER: no saved text prints either form.",
+ "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 10, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a part from 11 to 99 or of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
+ "bg_fraction_halves": "numtag/lexicon/bg.json, the fraction block: the plural part of 2 (\"три втори\") has no saved source and no reader entry, so the writer raises UnsupportedFormError, a ValueError, for a count other than 1 over 2; ovos-number-parser writes a whole part and \"половина\" (\"една и половина\") or the plural part (\"две втори\").",
+ "bg_round_hundred": "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %%spellout-cardinal-masculine-and \"100: =%spellout-cardinal-masculine=;\": no \"и\" stands before a round hundred after a scale word (\"хиляда сто\", \"две хиляди петстотин\"); ovos-number-parser writes \"и\" before it (\"хиляда и сто\"). SILVER: no other saved text prints a round hundred after a scale word.",
+ "bg_scientific": "numtag/lexicon/bg.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"едно по десет на степен шест\").",
+ "bg_above_maximum": "numtag/lexicon/bg.json, the writer block: the last scale word is «квадрилион» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes such a number as a power of ten (\"едно по десет на степен осемнадесет\").",
+ "bg_ordinal_zero": "numtag/lexicon/bg.json, the ordinal form starts at 1: " + BG_CLDR + " writes the cardinal \"нула\" for the ordinal 0 and no saved source gives an ordinal of 0; spell raises ValueError.",
+})
+BG_LONG = (("надесет", "найсет"), ("двадесет", "двайсет"), ("тридесет", "трийсет"), ("четиридесет", "четиресет"), ("шестдесет", "шейсет"))
+BG_SCALE = re.compile(r"(хиляд|милион|милиард|трилион|квадрилион)\w*")
+def bg_reads(row, mine, kind):
+    mentions = tag_numbers(mine, "bg")
+    if [(m.text, m.kind.name) for m in mentions] != [(mine, kind)]: return False
+    if kind == "FRACTION": return Fraction(mentions[0].value) == Fraction(row["arg"].replace("/-", "/").replace("-", "")) * (-1 if row["arg"].count("-") == 1 else 1)
+    return kind == "DECIMAL" or mentions[0].value == gw.digit_string(row["arg"])
+def bg_key(reasons):
+    key = "+".join(sorted(set(reasons)))
+    SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
+    return key
+def bg_ord_gender(onp, mine):
+    """Whether ``mine`` is the feminine or neuter form of the masculine ordinal ``onp``."""
+    stem = onp[:-2] + "н" if onp.endswith("ен") else onp[:-1]
+    return mine in (stem + "а", stem + "о")
+def category_bg(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if kw.get("scientific") and got == {"err": "ValueError"}: return "bg_scientific" if " по десет на степен " in out else None
+    if row["fn"] in ("number", "ordinal") and got == {"err": "ValueError"} and out is not None:
+        value = int(row["arg"])
+        if abs(value) >= 10 ** 18: return "bg_above_maximum" if " по десет на степен " in out else None
+        if row["fn"] == "ordinal" and value == 0: return "bg_ordinal_zero"
+        return None
+    if row["fn"] == "fraction":
+        top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
+        if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"} and out is not None:
+            if int(bottom) in (*range(3, 11), 100, 1000): return None
+            return "bg_fraction_halves" if bottom == "2" and top != "1" else "bg_fraction_denominator"
+        if out is None or mine is None: return None
+        if bottom == "2" and top == "1" and "половина" in out and mine.endswith("една втора"): return "bg_half"
+        if out == mine or not bg_reads(row, mine, "FRACTION"): return None
+        if int(top) > int(bottom) and " и " in out: return "bg_fraction_improper"
+        if out.endswith(" четвърт") and mine.endswith(" четвърта"): return "bg_quarter"
+        return "bg_fraction_part" if out.split()[-2] in ("едно", "две") or out.endswith("ен") else None
+    if row["fn"] == "ordinal" and row.get("err") == "ValueError" and mine is not None:
+        return "bg_ordinal_written" if bg_reads(row, mine, "ORDINAL") else None
+    if out is None or mine is None: return None
+    reasons = []
+    decimal = isinstance(row["arg"], float) and row["arg"] != int(row["arg"]) and kw.get("places") != 0
+    if decimal:
+        return "bg_decimal" if " запетая " in out and " цяло и " in mine and bg_reads(row, mine, "DECIMAL") else None
+    for long, short in BG_LONG:
+        if long in out: out = out.replace(long, short); reasons.append("bg_doublet")
+    A, B = out.split(), mine.split()
+    for i in range(len(A) - 2, 0, -1):
+        if A[i] == "и" and BG_SCALE.fullmatch(A[i - 1]) and re.fullmatch(r"(сто|двеста|триста|\w+стотин|\w*стот(ен|на|но))", A[i + 1]):
+            del A[i]; reasons.append("bg_round_hundred")
+    if len(A) != len(B): return None
+    ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
+    for i, (a, b) in enumerate(zip(A, B)):
+        if a == b: continue
+        if not ordinal or i < len(A) - 1:
+            if {a, b} <= {"един", "една", "едно", "два", "две"}:
+                reasons.append("bg_feminine" if kw.get("gender") in ("feminine", "neutral") else "bg_masculine_default")
+            else: return None
+        elif kw.get("gender") in ("feminine", "neutral") and bg_ord_gender(a, b): reasons.append("bg_ordinal_gender")
+        else: return None
+    if not reasons: return None
+    whole = isinstance(row["arg"], float)
+    return bg_key(reasons) if whole or bg_reads(row, mine, "ORDINAL" if ordinal else "CARDINAL") else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -1263,6 +1348,7 @@ def no_scientific(row, got):
     return "no_scientific" if row.get("kw", {}).get("scientific") and got == {"err": "ValueError"} and "scientific" not in (writer_block(lang) or {}) else None
 def categorize(row, got):
     if lang == "uk": return category_uk(row, got)
+    if lang == "bg": return category_bg(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
