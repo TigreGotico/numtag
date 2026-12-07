@@ -1923,6 +1923,63 @@
    "spellings": 34
   }
  },
+ "uk": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 11"
+     ],
+     "text": "одна одинадцята",
+     "value": "1/11"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 12"
+     ],
+     "text": "одна дванадцята",
+     "value": "1/12"
+    },
+    {
+     "read": [
+      "cardinal 1",
+      "ordinal 13"
+     ],
+     "text": "одна тринадцята",
+     "value": "1/13"
+    }
+   ],
+   "failures": 61,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "zh": {
   "cardinal": {
    "examples": [],

@@ -676,7 +676,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_63">
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #666666" x="87.942427" y="116.33025" transform="rotate(-0 87.942427 116.33025)">writer (43/59)</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #666666" x="87.942427" y="116.33025" transform="rotate(-0 87.942427 116.33025)">writer (44/59)</text>
      </g>
     </g>
    </g>
@@ -950,6 +950,7 @@ z
      <use xlink:href="#m6416982f88" x="580.826405" y="112.531031" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="608.329271" y="112.531031" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="617.496893" y="112.531031" style="fill: #257de0; stroke: #257de0"/>
+     <use xlink:href="#m6416982f88" x="626.664516" y="112.531031" style="fill: #257de0; stroke: #257de0"/>
      <use xlink:href="#m6416982f88" x="635.832138" y="112.531031" style="fill: #257de0; stroke: #257de0"/>
     </g>
    </g>
@@ -1006,9 +1007,6 @@ z
     </g>
     <g clip-path="url(#pa522ee8b82)">
      <use xlink:href="#C0_0_2562c61fa0" x="599.161649" y="112.531031" style="fill: none; stroke: #666666"/>
-    </g>
-    <g clip-path="url(#pa522ee8b82)">
-     <use xlink:href="#C0_0_2562c61fa0" x="626.664516" y="112.531031" style="fill: none; stroke: #666666"/>
     </g>
    </g>
    <g id="patch_3">

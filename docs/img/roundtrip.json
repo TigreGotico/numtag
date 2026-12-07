@@ -7,6 +7,12 @@
    "share": 78.5
   },
   {
+   "lang": "uk",
+   "spellings": 332,
+   "failures": 61,
+   "share": 81.6
+  },
+  {
    "lang": "kab",
    "spellings": 522,
    "failures": 78,
