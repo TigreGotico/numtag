@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.2.0a2](https://github.com/TigreGotico/numtag/tree/4.2.0a2) (2026-12-07)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a1...4.2.0a2)
+
+**Merged pull requests:**
+
+- test\(ro\): strict xfails for \#715 and \#716 [\#725](https://github.com/TigreGotico/numtag/pull/725) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.2.0a1](https://github.com/TigreGotico/numtag/tree/4.2.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.2a1...4.2.0a1)
@@ -673,7 +681,6 @@
 **Merged pull requests:**
 
 - test: pin numtag-benchmark db92babb \(cited rows pt, it, bn, hi, mwr, kab\) [\#536](https://github.com/TigreGotico/numtag/pull/536) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(es\): una tercera parte reads 1/3, apocopated ordinals as variants [\#530](https://github.com/TigreGotico/numtag/pull/530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.53.18a1](https://github.com/TigreGotico/numtag/tree/0.53.18a1) (2026-12-01)
 
