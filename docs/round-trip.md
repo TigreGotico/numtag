@@ -60,7 +60,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | none (4 not written) | none (5 not written) |
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
-| bn | 209/209 (1 not written) | 34/34 | 84/84 | 6/6 | 0/5 |
+| bn | 235/235 (1 not written) | 34/34 | 94/94 | 6/6 | 0/5 |
 | mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | apc | 247/247 (2 not written) | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
