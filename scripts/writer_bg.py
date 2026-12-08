@@ -64,9 +64,13 @@ FRACTION = (BGWIKI + ": \"(например 5/8, чете се пет осми)\
             + WIKT.format("милион", "milion") + ": \"Fractional: една́ милио́нна\": the count is a feminine cardinal and the "
             "part is the feminine ordinal after 1 and the plural ordinal after any other count. SILVER: no saved text "
             "prints \"две трети\", \"три четвърти\" or \"пет стотни\"; they follow \"пет осми\"")
-PART_NOTE = ("A denominator has a word from 2 to 10, for 100 and for 1000: the words the reader reads as a part. The "
-             "writer has no rule for any other denominator and raises: a part from 11 to 99 (\"една двайсета\") reads as "
-             "an ordinal, a part above 100 has no reader entry, and the plural part of 2 (\"три втори\") has no saved source and no reader entry.")
+PART_NOTE = ("A denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80, 90, for 100 and for 1000: the words the "
+             "reader reads as a part. The writer has no rule for any other denominator and raises: a compound part from 21 "
+             "to 99 (\"една двайсет и първа\") reads as a count and an ordinal, a part above 100 has no reader entry, and "
+             "the plural part of 2 (\"три втори\") has no saved source and no reader entry.")
+PART_SILVER = ("SILVER: no saved text prints a part from 11 to 20 or of a round ten up to 90 (\"една единайсета\", \"три двайсети\"); the lexicon "
+               "lists these as denominators. The part follows \"пет осми\"; the short doublet comes first (" + IBL2 + ": "
+               "\"препоръчва употребата на по-кратката форма: шестнайсет\") and the long one is a variant (\"и двата варианта са правилни\")")
 DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
            "The whole part takes the masculine count of that rule set and the decimals read as one number after a zero "
            "word for each leading zero (\"два цяло и двайсет и пет\", \"два цяло и нула пет\"). SILVER: no saved text "
@@ -151,11 +155,14 @@ def and_rest(name, kind, g, style):
     return name, rules + [R(100, f"=%{main}=")]
 
 
-def part(name, plural):
+def part(name, plural, style="short"):
     """The word of a denominator: the feminine ordinal after the count 1, the plural ordinal after any other."""
     rules = [R(2, "=%no-part=" if plural else "втора")]
     rules += [R(v, ORD_FIRST[v][:-1] + ("и" if plural else "а")) for v in range(3, 10)]
-    rules += [R(10, "десети" if plural else "десета"), R(11, "=%no-part=")]
+    rules += [R(10, "десети" if plural else "десета")]
+    rules += [R(v, w + ("и" if plural else "а"), PART_SILVER if v == 11 else None) for v, w in enumerate(TEENS[style][1:], 11)]
+    for v, w in TENS[style].items():
+        rules += [R(v, w + ("и" if plural else "а"), PART_SILVER if v == 20 else None), R(v + 1, "=%no-part=")]
     rules += [R(100, "стотни" if plural else "стотна"), R(101, "=%no-part="),
               R(1000, "хилядни" if plural else "хилядна"), R(1001, "=%no-part=")]
     return name, rules
@@ -166,14 +173,15 @@ for g in ("m", "f", "n"):
     for style, suffix in (("short", ""), ("long", "-long")):
         sets += [number(f"cardinal-{g}{suffix}", "c", g, style), and_rest(f"cardinal-{g}{suffix}-and", "c", g, style)]
     sets += [number(f"ordinal-{g}", "o", g, "short"), and_rest(f"ordinal-{g}-and", "o", g, "short")]
-sets += [part("part-f", False), part("part-p", True), ("no-part", [])]
+sets += [part("part-f", False), part("part-p", True), part("part-f-long", False, "long"), part("part-p-long", True, "long"),
+         ("no-part", [])]
 
 
 def ruleset_source(name):
     if name == "no-part":
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
     if name.startswith("part"):
-        return FRACTION + ". " + PART_NOTE
+        return FRACTION + ". " + PART_NOTE + (". The long doublets are a variant spelling: " + LONG if "-long" in name else "")
     if name.startswith("ordinal"):
         return ORDINAL + ". " + ORD_ROUND
     return (LONG if "-long" in name else DOUBLETS) + ". " + GENDER + ". " + SCALE + ". " + JOINER
@@ -203,6 +211,7 @@ block = {
     "fraction": {"mixed": False, "limit": 10, "single": "една {denominator}", "named": {},
                  "denominator": "{cardinal}", "numerator": "cardinal-f",
                  "by_count": [{"count": "1", "ruleset": "part-f"}, {"count": r"\d+", "ruleset": "part-p"}],
+                 "variant_by_count": [[{"count": "1", "ruleset": "part-f-long"}, {"count": r"\d+", "ruleset": "part-p-long"}]],
                  "source": FRACTION + ". " + PART_NOTE},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

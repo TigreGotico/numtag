@@ -1246,7 +1246,8 @@ SRC.update({
  "bg_fraction_part": "bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): \"(например 5/8, чете се пет осми)\"; Wiktionary (en), Bulgarian, «хиляда» (" + BG_PAPERS + "enwikt_bg_hilyada.txt): \"Fractional: една́ хи́лядна\": the count is a feminine cardinal and the part is the feminine ordinal after 1 and the plural ordinal after any other count; ovos-number-parser writes a neuter count or a masculine part (\"едно стотен\").",
  "bg_quarter": "numtag/lexicon/bg.json, the fraction block: the part of 4 is the feminine ordinal \"четвърта\" (bg.wikipedia, «Числително име» (" + BG_PAPERS + "bgwiki_chislitelno_ime.txt): the second word of a fraction \"е редно и означава знаменателя\"); ovos-number-parser writes the noun \"четвърт\", which the reader also reads.",
  "bg_fraction_improper": "numtag/lexicon/bg.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"седем трети\"), as a fraction below 1; ovos-number-parser writes a whole part, \"и\" and the rest (\"две и една трета\"). SILVER: no saved text prints either form.",
- "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 10, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a part from 11 to 99 or of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
+ "bg_fraction_denominator": "numtag/lexicon/bg.json, the fraction block: a denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80, 90, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError: a compound part from 21 to 99 (\"една двайсет и първа\") reads as a count and an ordinal, a part of 10^6 reads as an ordinal, and a part from 101 to 999 has no reader entry; ovos-number-parser writes a word for it.",
+ "bg_fraction_no_readback": "numtag/lexicon/bg.json, the fraction block: numtag writes the count 0 or a count that ends in \"и една\" before the part in the short doublet (\"нула двайсети\", \"хиляда и една трийсети\"), and ovos-number-parser writes the long doublet, with the neuter \"едно\" after \"хиляда и\" (\"нула двадесети\", \"хиляда и едно тридесети\"). The spelling of numtag does not read back yet: the reader reads a cardinal and an ordinal (issue #756).",
  "bg_fraction_halves": "numtag/lexicon/bg.json, the fraction block: the plural part of 2 (\"три втори\") has no saved source and no reader entry, so the writer raises UnsupportedFormError, a ValueError, for a count other than 1 over 2; ovos-number-parser writes a whole part and \"половина\" (\"една и половина\") or the plural part (\"две втори\").",
  "bg_round_hundred": "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %%spellout-cardinal-masculine-and \"100: =%spellout-cardinal-masculine=;\": no \"и\" stands before a round hundred after a scale word (\"хиляда сто\", \"две хиляди петстотин\"); ovos-number-parser writes \"и\" before it (\"хиляда и сто\"). SILVER: no other saved text prints a round hundred after a scale word.",
  "bg_scientific": "numtag/lexicon/bg.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"едно по десет на степен шест\").",
@@ -1281,9 +1282,17 @@ def category_bg(row, got):
         top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
         if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"} and out is not None:
-            if int(bottom) in (*range(3, 11), 100, 1000): return None
+            if int(bottom) in (*range(3, 21), *range(30, 100, 10), 100, 1000): return None
             return "bg_fraction_halves" if bottom == "2" and top != "1" else "bg_fraction_denominator"
         if out is None or mine is None: return None
+        short = out
+        for long, word in BG_LONG: short = short.replace(long, word)
+        if short != out:
+            if (top == "0" or top.endswith("001")) and not bg_reads(row, mine, "FRACTION"):
+                return "bg_fraction_no_readback" if short == mine or short.split()[-2] == "едно" else None
+            if not bg_reads(row, mine, "FRACTION"): return None
+            if short == mine: return "bg_doublet"
+            return bg_key(["bg_doublet", "bg_fraction_part"]) if short.split()[-2] in ("едно", "две") else None
         if bottom == "2" and top == "1" and "половина" in out and mine.endswith("една втора"): return "bg_half"
         if out == mine or not bg_reads(row, mine, "FRACTION"): return None
         if int(top) > int(bottom) and " и " in out: return "bg_fraction_improper"
@@ -1419,7 +1428,7 @@ SRC.update({
  "sk_ordinal_gender": SK_MSJ.format(342) + ": the ordinals take \"príponou -ý, -á, -é\"; " + SK_CLDR + ", %spellout-ordinal-feminine \"3: tretia;\", %spellout-ordinal-neuter \"3: tretie;\"; " + SK_MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdza — rýdzu — rýdze\": «tisíca», «tisíce». For a call with gender=\"feminine\" or \"neutral\" numtag writes the feminine or neuter form of every ordinal word; ovos-number-parser writes the masculine form.",
  "sk_decimal": SK_CLDR + ", %spellout-cardinal-masculine \"x.x: << čiarka >>;\": numtag writes «čiarka» between the whole part and the decimals and reads the decimals as one number; ovos-number-parser writes «celá» in that place. The reader reads the words of numtag back as the same decimal.",
  "sk_ordinal_written": "numtag/lexicon/sk.json, the writer block: numtag writes this ordinal (" + SK_PSP + ": \"stoprvý, dvetisícdruhý\"; " + SK_SRAM.format(269) + ": \"dvojstý (kodifikované) – dvestý (nekodifikované)\", \"dvojtisíci (kodifikované) – dvetisíci (nekodifikované)\"; " + SK_SRAM.format(270) + ", on Ondrus 1969: \"trojstý, štvorstý, dvojtisíci, trojtisíci, štvortisíci\"; " + SK_MSJ.format(342) + ": \"1000. — tisíci\", \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\"; SILVER: «biliónty» follows «miliónty», and a count before a round scale ordinal is a separate word, \"dva miliónty\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises NotImplementedError.",
- "sk_tisica": SK_MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdzi — rýdzeho — rýdzemu — rýdzim — rýdza — rýdzu — rýdze\"; " + SK_MSJ.format(333) + ", on older and folk usage: \"tisíca čiastka\": numtag writes «tisíca» and «tisíce» for the feminine and neuter ordinal of a round thousand, and the reader does not read these words back as the ordinal: it reads them as a cardinal («tisíca», «päťtisíce») or as no number («tisíce») (numtag issue 757).",
+ "sk_tisica": SK_MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdzi — rýdzeho — rýdzemu — rýdzim — rýdza — rýdzu — rýdze\"; " + SK_MSJ.format(333) + ", on older and folk usage: \"tisíca čiastka\": numtag writes «tisíca» and «tisíce» for the feminine and neuter ordinal of a round thousand (other than «dvojtisíca», «trojtisíca», «štvortisíca» and their neuters, which the reader reads), and the reader does not read these words back as the ordinal: it reads them as a cardinal («tisíca», «päťtisíce») or as no number («tisíce») (numtag issue 757).",
  "sk_ordinal_raises": "ovos-number-parser raises NotImplementedError for this ordinal.",
  "sk_ordinal_minus": SK_CLDR + ", %spellout-ordinal-masculine \"-x: mínus >>;\": numtag writes «mínus» before the ordinal; ovos-number-parser raises ValueError.",
  "sk_ordinal_zero": SK_MSJ.format(342) + ": \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\": numtag writes «nultý», «nultá» or «nulté» for the ordinal 0; ovos-number-parser raises ValueError or writes an empty string.",
@@ -1441,6 +1450,11 @@ def sk_reads(row, mine, kind):
     if [(m.text, m.kind.name) for m in mentions] != [(mine, kind)]: return False
     if kind == "DECIMAL": return abs(Fraction(mentions[0].value) - Fraction(str(row["arg"]))) < Fraction(1, 10 ** row.get("kw", {}).get("places", 3))
     return mentions[0].value == gw.digit_string(row["arg"])
+SK_READ_TISIC = tuple(p + e for p in ("dvoj", "troj", "štvor") for e in ("tisíca", "tisíce"))
+def sk_unread_tisic(text):
+    """Whether the last word is a feminine or neuter round-thousand ordinal that the reader does not read (#757)."""
+    word = text.split()[-1]
+    return word.endswith(("tisíca", "tisíce")) and not word.endswith(SK_READ_TISIC)
 def sk_gform(word, gender):
     if word.endswith("i"): return word[:-1] + ("a" if gender == "feminine" else "e")
     if word.endswith("í"): return word[:-1] + ("ia" if gender == "feminine" else "ie")
@@ -1470,9 +1484,9 @@ def category_sk(row, got):
     ordinal = row["fn"] == "ordinal" or kw.get("ordinals")
     if row["fn"] == "ordinal" and mine is not None and row.get("err") == "ValueError":
         if row["arg"] == 0: return "sk_ordinal_zero" if mine in ("nultý", "nultá", "nulté") else None
-        if int(row["arg"]) < 0 and mine.split()[-1].endswith(("tisíca", "tisíce")): return hr_key(["sk_ordinal_minus", "sk_tisica"])
+        if int(row["arg"]) < 0 and sk_unread_tisic(mine): return hr_key(["sk_ordinal_minus", "sk_tisica"])
         return "sk_ordinal_negative" if int(row["arg"]) < 0 and sk_reads(row, mine, "ORDINAL") else None
-    tisica = row["fn"] == "ordinal" and mine is not None and mine.split()[-1].endswith(("tisíca", "tisíce"))
+    tisica = row["fn"] == "ordinal" and mine is not None and sk_unread_tisic(mine)
     if row["fn"] == "ordinal" and row.get("err") == "NotImplementedError" and mine is not None:
         if tisica: return hr_key(["sk_ordinal_raises", "sk_tisica"])
         return "sk_ordinal_written" if sk_reads(row, mine, "ORDINAL") else None
