@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.7.0a1](https://github.com/TigreGotico/numtag/tree/4.7.0a1) (2026-12-08)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.1a1...4.7.0a1)
+
+**Merged pull requests:**
+
+- feat: Slovak writer [\#755](https://github.com/TigreGotico/numtag/pull/755) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.6.1a1](https://github.com/TigreGotico/numtag/tree/4.6.1a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a2...4.6.1a1)
@@ -669,10 +677,6 @@
 ## [0.54.4a1](https://github.com/TigreGotico/numtag/tree/0.54.4a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.3a2...0.54.4a1)
-
-**Merged pull requests:**
-
-- fix\(pt\): write "e" before a round last class [\#545](https://github.com/TigreGotico/numtag/pull/545) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.3a2](https://github.com/TigreGotico/numtag/tree/0.54.3a2) (2026-12-02)
 
