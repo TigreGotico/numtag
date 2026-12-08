@@ -4016,3 +4016,83 @@ class TestSlovak(unittest.TestCase):
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "sk")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
+
+
+class TestHungarian(unittest.TestCase):
+    """Hungarian (hu). The values are typed by hand from A magyar helyesírás szabályai, 12th ed., 2015 (AkH), saved in
+    Papers/Languages/Uralic/Hungarian/; the online edition prints the point number and no page. Point 291:
+    tizennégy, nyolcszázkilencvenhat, ezerhétszázhetvenkettő, ötvenháromezer, hatvankétmillió,
+    nyolcszázkilencvenhatodik, hatmilliomodik, kétezer-egy, háromezer-tizenhat, negyvenhétezer-ötszázhatvanhárom,
+    hétmillió-négyszázkilencvenezer-ötszázharminc, négyezer-hatszázötödik. Point 293: egy negyed, két harmad,
+    harmincnyolc egész egy tized. English Wiktionary, Hungarian entries «második» (tizenkettedik, huszonkettedik,
+    ezerkettedik, mínusz kettedik), «fél» (half, 1/2), «század» (1/100)."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "hu", form=form, **options)]
+
+    def ordinal(self, value) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#761: «nulla ötöd» reads as the cardinal 0 only")
+    def test_a_fraction_with_the_count_zero_reads_back(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hu")], [("nulla ötöd", "0")])
+
+    def test_up_to_2000_a_number_is_one_word(self):
+        # AkH 291: «tizennégy, nyolcszázkilencvenhat, ezerhétszázhetvenkettő»
+        self.assertEqual([self.say(n)[0] for n in (14, 896, 1772)],
+                         ["tizennégy", "nyolcszázkilencvenhat", "ezerhétszázhetvenkettő"])
+
+    def test_round_thousands_and_millions_are_one_word(self):
+        # AkH 291: «ötvenháromezer, hatvankétmillió»
+        self.assertEqual([self.say(n)[0] for n in (53000, 62000000)], ["ötvenháromezer", "hatvankétmillió"])
+
+    def test_above_2000_a_hyphen_separates_the_groups(self):
+        # AkH 291: «kétezer-egy háromezer-tizenhat negyvenhétezer-ötszázhatvanhárom
+        # hétmillió-négyszázkilencvenezer-ötszázharminc»
+        self.assertEqual([self.say(n)[0] for n in (2001, 3016, 47563, 7490530)],
+                         ["kétezer-egy", "háromezer-tizenhat", "negyvenhétezer-ötszázhatvanhárom",
+                          "hétmillió-négyszázkilencvenezer-ötszázharminc"])
+
+    def test_the_counter_form_két_is_the_variant(self):
+        # Wiktionary «kettő»: «kettő meg egy az három»; «két»: «két ember»
+        self.assertEqual(self.say(2), ["kettő", "két"])
+
+    def test_the_ordinals(self):
+        # AkH 291: «nyolcszázkilencvenhatodik, hatmilliomodik», «négyezer-hatszázötödik»
+        self.assertEqual([self.ordinal(n)[0] for n in (896, 6000000, 4605)],
+                         ["nyolcszázkilencvenhatodik", "hatmilliomodik", "négyezer-hatszázötödik"])
+
+    def test_kettedik_in_compounds_and_negatives(self):
+        # Wiktionary «második»: «tizenkettedik, huszonkettedik, ezerkettedik», «mínusz kettedik»
+        self.assertEqual([self.ordinal(n)[0] for n in (2, 12, 22, 1002, -2)],
+                         ["második", "tizenkettedik", "huszonkettedik", "ezerkettedik", "mínusz kettedik"])
+
+    def test_the_fractions(self):
+        # AkH 293: «egy negyed, két harmad»; Wiktionary «fél»: «half (1/2)»; «század»: «one hundredth (1/100)»
+        self.assertEqual([self.say(f)[0] for f in ("1/4", "2/3", "1/2", "1/100")],
+                         ["egy negyed", "két harmad", "fél", "egy század"])
+
+    def test_a_denominator_with_no_word_is_refused(self):
+        for fraction in ("1/11", "1/20", "1/200", "2/2", "3/2"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(fraction, "hu")
+
+    def test_the_decimal(self):
+        # AkH 293: «harmincnyolc egész egy tized»
+        self.assertEqual(self.say("38.1")[0], "harmincnyolc egész egy tized")
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(1, 1001)) + [2001, 10 ** 5, 123456, 10 ** 6, 1001500, 3500000, 21 * 10 ** 6, 999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 9), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for value in values:
+                for text in self.say(value, form):
+                    if [(m.text, m.value, m.kind) for m in tag_numbers(text, "hu")] != [(text, str(value), kind)]:
+                        failures.append((form.value, value, text))
+        big = random.Random(7).sample(range(10 ** 9, 10 ** 18), 100)
+        for value in big:
+            for text in self.say(value):
+                if [(m.text, m.value) for m in tag_numbers(text, "hu")] != [(text, str(value))]:
+                    failures.append(("cardinal", value, text))
+        self.assertEqual(failures[:5], [])
