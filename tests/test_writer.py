@@ -3882,7 +3882,7 @@ class TestSlovak(unittest.TestCase):
     stodvadsiaty štvrtý, stoprvý, dvetisícdruhý, jedna tretina, dve pätiny) and the Morfológia slovenského jazyka, 1966
     (jeden milión, dva milióny, desať miliónov, prvý … desiaty, dvadsiaty, stý, tisíci, nultý, miliónty, miliardtý,
     dve šestiny, päť šestín, the pattern cudzí of tisíci) and Šrámeková, Kultúra slova 57(5), 2023 (dvojstý, dvestý,
-    dvojtisíci, dvetisíci)."""
+    dvojtisíci, dvetisíci, trojstý, štvorstý, trojtisíci, štvortisíci)."""
 
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "sk", form=form, **options)]
@@ -3947,6 +3947,13 @@ class TestSlovak(unittest.TestCase):
         self.assertEqual(self.ordinal(200), ["dvojstý", "dvestý"])
         self.assertEqual(self.ordinal(2000), ["dvojtisíci", "dvetisíci"])
 
+    def test_the_ordinals_of_300_400_3000_and_4000_follow_ondrus(self):
+        # Šrámeková 2023, p. 270, on Ondrus 1969: «trojstý, štvorstý, dvojtisíci, trojtisíci, štvortisíci»;
+        # p. 282: «trojstý – *tristý, štvorstý – *štyristý, trojtisíci – *tritisíci»
+        self.assertEqual([self.ordinal(n) for n in (300, 400, 3000, 4000)],
+                         [["trojstý", "tristý"], ["štvorstý", "štyristý"], ["trojtisíci", "tritisíci"],
+                          ["štvortisíci", "štyritisíci"]])
+
     def test_the_compound_ordinals(self):
         # PSP: «stodvadsiaty štvrtý účastník», «stoprvý, dvetisícdruhý»
         self.assertEqual([self.ordinal(n)[0] for n in (124, 101, 2002)],
@@ -3956,7 +3963,7 @@ class TestSlovak(unittest.TestCase):
         # MSJ p. 342: «príponou -ý, -á, -é»; CLDR sk: «3: tretia;», «3: tretie;»
         self.assertEqual(self.ordinal(1, gender="feminine") + self.ordinal(1, gender="neuter"), ["prvá", "prvé"])
         self.assertEqual(self.ordinal(3, gender="feminine") + self.ordinal(3, gender="neuter"), ["tretia", "tretie"])
-        # MSJ p. 226: «5. radové číslovky: tretí, tisíci;», «rýdzi — … — rýdza — rýdzu — rýdze»; p. 333: «tisíca čiastka»
+        # MSJ p. 342: «(pri číslovke tisíci príponou -i, -a, -e)»; p. 226: «rýdzi — … — rýdza — rýdzu — rýdze»
         self.assertEqual(self.ordinal(1000, gender="feminine") + self.ordinal(1000, gender="neuter"), ["tisíca", "tisíce"])
 
     def test_the_fractions(self):

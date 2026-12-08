@@ -55,17 +55,16 @@ ORDINAL = (PSP + ", Písanie čísloviek: \"V číslovkách od 21 vyššie píš
            "deväťdesiaty\", \"radovej číslovky stý\", \"Číslovky nultý, miliónty, miliardtý majú rozšírenú príponu -tý/-ty.\". "
            "The gender forms of «tretí» are those of " + CLDR + ", %spellout-ordinal-feminine \"3: tretia;\", "
            "%spellout-ordinal-neuter \"3: tretie;\"")
-ORD_ROUND = (MSJ.format(342) + ": \"1000. — tisíci\", \"(pri číslovke tisíci príponou -i, -a, -é)\", \"tretí a tisíci sa "
-             "skloňujú podľa vzoru cudzí\"; " + MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové "
+ORD_ROUND = (MSJ.format(342) + ": \"1000. — tisíci\", \"(pri číslovke tisíci príponou -i, -a, -e)\", \"tretí a tisíci sa "
+             "skloňujú podľa vzoru cudzí\": the feminine is «tisíca» and the neuter «tisíce». In support, " + MSJ.format(226) + ": \"5. radové číslovky: tretí, tisíci;\", \"Pádové "
              "prípony sa v rámci vzoru cudzí skracujú podľa rytmického zákona\", \"rýdzi — rýdzeho — rýdzemu — rýdzim — "
-             "rýdza — rýdzu — rýdze\": after the long «í» the feminine is «tisíca» and the neuter «tisíce». "
+             "rýdza — rýdzu — rýdze\". "
              + MSJ.format(333) + ", on older and folk usage: \"tretia, siedma, ôsma ... tisíca čiastka\". The reader of this "
-             "lexicon does not read these forms back as ordinals: it reads «tisíca» and «tritisíce» as cardinals and «tisíce» as no number (numtag issue 757). The ordinals of "
+             "lexicon does not read these forms back as ordinals: it reads «tisíca» and «päťtisíce» as cardinals and «tisíce» as no number (numtag issue 757). The ordinals of "
              "«miliarda» and «biliarda» (miliardtý, biliardtý) are those of " + CLDR + "; " + MSJ.format(342) + " prints "
-             "«miliardtý». The ordinals of 200 and 2000 are «dvojstý» and «dvojtisíci» ("
-             "DVOJ below). SILVER: the ordinals of 300 to 900 («tristý», «štyristý») follow " + CLDR + "; " + SRAM.format(282)
-             + " calls «*tristý», «*štyristý», «*tritisíci» analogical forms that would feel artificial next to «trojstý», "
-             "«štvorstý», «trojtisíci», and no saved text codifies either set. «biliónty» follows «miliónty»; a count before a round scale ordinal (\"dva miliónty\") is a separate word, as in "
+             "«miliardtý». The ordinals of 200, 300, 400, 2000, 3000 and 4000 "
+             "are «dvojstý», «trojstý», «štvorstý», «dvojtisíci», «trojtisíci» and «štvortisíci» (DVOJ and TROJ below). "
+             "SILVER: the ordinals of 500 to 900 («päťstý») follow " + CLDR + ". «biliónty» follows «miliónty»; a count before a round scale ordinal (\"dva miliónty\") is a separate word, as in "
              + CLDR + ", %spellout-ordinal-masculine \"2000000: <%spellout-cardinal-masculine< milióntý[ >>];\"")
 DVOJ = (SRAM.format(269) + ": \"Podoba radovej číslovky utvorenej od základnej číslovky dvesto má v slovenskom jazyku "
         "svoju kodifikovanú podobu dvojstý. V súčasnosti možno nájsť kodifikovaný výraz dvojstý v Krátkom slovníku "
@@ -74,9 +73,15 @@ DVOJ = (SRAM.format(269) + ": \"Podoba radovej číslovky utvorenej od základne
         + SRAM.format(270) + ": \"dvojstý, dvojstého.\"; " + SRAM.format(272) + ": \"kodifikovanú podobu (dvojsté)\", "
         "\"kodifikovaná podoba v ženskom rode (dvojstá)\": KSSJ 2003, PSP 2013 and SSSJ 2006 via Šrámeková 2023. The "
         "feminine and neuter of «dvojtisíci» follow the pattern cudzí of " + MSJ.format(226))
+TROJ = (SRAM.format(270) + ", on Ondrus 1969: \"uvádza len tvary dvojstý a ďalšie prípady trojstý, štvorstý, dvojtisíci, "
+        "trojtisíci, štvortisíci\"; in support, " + SRAM.format(282) + ": \"trojstý – *tristý, štvorstý – *štyristý, "
+        "trojtisíci – *tritisíci; štvortisíci – *štyritisíci, ktoré by sa pociťovali už ako priveľmi kakofonické či "
+        "umelé\". Ondrus 1969 via Šrámeková 2023; no saved text codifies «trojstý», «štvorstý», «trojtisíci» or "
+        "«štvortisíci». The feminine and neuter of «trojtisíci» and «štvortisíci» follow the pattern cudzí of "
+        + MSJ.format(342))
 DVE = (SRAM.format(272) + ": \"Nekodifikovaný výraz dvestý sa bežne používa a nevníma sa ako príznakový.\"; "
        + SRAM.format(269) + ": \"dvojtisíci (kodifikované) – dvetisíci (nekodifikované)\". The variant writes «dvestý» "
-       "and «dvetisíci», as " + CLDR + " does")
+       "and «dvetisíci», as " + CLDR + " does, and «tristý», «štyristý», «tritisíci» and «štyritisíci» of " + CLDR)
 DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << čiarka >>;\": the whole part, \"čiarka\", then the decimals. "
            "The writer reads the decimals as one number after a \"nula\" for each leading zero (\"tri čiarka štrnásť\", "
            "\"dva čiarka nula päť\"), which the reader of this lexicon reads; ICU reads them digit by digit")
@@ -165,11 +170,15 @@ def ordinal(g, dve):
     rules += [R(i, gform(w, g), ORDINAL if i == 0 else None) for i, w in enumerate(ORD_FIRST)]
     rules += [R(10 + i, gform(w, g)) for i, w in enumerate(ORD_TEENS)]
     rules += [R(v, f"{gform(w, g)}[ →→]") for v, w in ORD_TENS.items()]
-    rules += [R(v, f"[{w}→→|{gform(w[:-1] + 'ý' if v != 200 or dve else 'dvojstý', g)}]",
-                ORD_ROUND if v == 100 else (DVE if dve else DVOJ) if v == 200 else None) for v, w in HUNDREDS.items()]
-    rules += [R(1000, f"[tisíc→→|{gform('tisíci', g)}]"),
-              R(2000, f"[dvetisíc→→|{gform('dvetisíci' if dve else 'dvojtisíci', g)}]"),
-              R(3000, f"[←%count-k←tisíc→→|←%count-k←{gform('tisíci', g)}]")]
+    prefix = {2: "dvoj", 3: "troj", 4: "štvor"}
+    note = {2: DVOJ, 3: TROJ}
+    rules += [R(v, f"[{w}→→|{gform(prefix[v // 100] + 'stý' if v // 100 in prefix and not dve else w[:-1] + 'ý', g)}]",
+                ORD_ROUND if v == 100 else DVE if dve and v == 200 else note.get(v // 100) if not dve else None)
+              for v, w in HUNDREDS.items()]
+    rules += [R(1000, f"[tisíc→→|{gform('tisíci', g)}]")]
+    rules += [R(n * 1000, f"[{c}tisíc→→|{gform((c if dve else prefix[n]) + 'tisíci', g)}]")
+              for n, c in ((2, "dve"), (3, "tri"), (4, "štyri"))]
+    rules += [R(5000, f"[←%count-k←tisíc→→|←%count-k←{gform('tisíci', g)}]")]
     for e, one, few, other, word, count in SCALES:
         first = "jeden" if count == "m" else "jedna"
         rules += [R(10 ** e, f"[{first} {one} →→|{gform(word, g)}]"),
