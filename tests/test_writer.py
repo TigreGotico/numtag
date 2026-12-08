@@ -4037,6 +4037,15 @@ class TestHungarian(unittest.TestCase):
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hu")], [("nulla ötöd", "0")])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#762: the reader does not read «nulladik»")
+    def test_the_ordinal_of_0_reads_back(self):
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("nulladik", "hu")], [("nulladik", "0", Kind.ORDINAL)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#763: «egész ötszázhatvannyolc» reads as two cardinals")
+    def test_the_decimals_as_one_number_read_back(self):
+        text = self.say("1234.568", decimals="number")[0]
+        self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "hu")], [(text, "1234.568")])
+
     def test_up_to_2000_a_number_is_one_word(self):
         # AkH 291: «tizennégy, nyolcszázkilencvenhat, ezerhétszázhetvenkettő»
         self.assertEqual([self.say(n)[0] for n in (14, 896, 1772)],
@@ -4080,6 +4089,8 @@ class TestHungarian(unittest.TestCase):
     def test_the_decimal(self):
         # AkH 293: «harmincnyolc egész egy tized»
         self.assertEqual(self.say("38.1")[0], "harmincnyolc egész egy tized")
+        # AkH 274: «38,6 (= harmincnyolc egész hat tized); 1,23 (= egy egész huszonhárom század)»
+        self.assertEqual([self.say(v)[0] for v in ("38.6", "1.23")], ["harmincnyolc egész hat tized", "egy egész huszonhárom század"])
 
     def test_every_spelling_reads_back(self):
         values = list(range(1, 1001)) + [2001, 10 ** 5, 123456, 10 ** 6, 1001500, 3500000, 21 * 10 ** 6, 999999999]
