@@ -4062,9 +4062,14 @@ class TestHungarian(unittest.TestCase):
                          ["kétezer-egy", "háromezer-tizenhat", "negyvenhétezer-ötszázhatvanhárom",
                           "hétmillió-négyszázkilencvenezer-ötszázharminc"])
 
-    def test_the_counter_form_két_is_the_variant(self):
-        # Wiktionary «kettő»: «kettő meg egy az három»; «két»: «két ember»
-        self.assertEqual(self.say(2), ["kettő", "két"])
+    def test_két_is_only_a_count(self):
+        # Singer 1882, p. 29, footnote: «Kettő if standing by itself, and két if followed by a substantive»
+        self.assertEqual([self.say(n) for n in (2, 22)], [["kettő"], ["huszonkettő"]])
+        # AkH 293: «két harmad»
+        self.assertEqual([self.say(v)[0] for v in ("2/3", "22.2")], ["két harmad", "huszonkét egész két tized"])
+        self.assertEqual(self.say("2.25", decimals="digits"), ["két egész kettő öt"])
+        self.assertEqual(self.say("2.002", decimals="digits"), ["két egész nulla nulla kettő"])
+        self.assertEqual(self.say("22.2", decimals="digits"), ["huszonkét egész kettő"])
 
     def test_the_ordinals(self):
         # AkH 291: «nyolcszázkilencvenhatodik, hatmilliomodik», «négyezer-hatszázötödik»

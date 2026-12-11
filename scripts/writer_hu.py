@@ -25,8 +25,8 @@ AKH = ("A magyar helyesírás szabályai, 12th ed., MTA, 2015 (AkH), point {}; t
 WIKT = ("English Wiktionary, entry «{}», Hungarian section (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/"
         "sources/wikt-hu-{}.wikitext{})")
 SINGER = ("Singer, Simplified Grammar of the Hungarian Language, 1882, p. {} (" + PAPERS
-          + "singer_1882_simplified_grammar_hungarian.pdf). Its 1882 spelling is not cited for a form; the modern spelling "
-          "is that of AkH")
+          + "singer_1882_simplified_grammar_hungarian.pdf)")
+SINGER_SPELLING = "Singer's 1882 spelling is not cited for a form; the modern spelling is that of AkH"
 WIKT_PAPERS = "English Wiktionary, entry «{}», Hungarian section (" + PAPERS + "wiktionary_hu_{}.txt)"
 
 ONE_WORD = (AKH.format(291) + ", a): \"Ha a tő- és sorszámneveket betűvel írjuk, kétezerig minden szám nevét egybeírjuk; "
@@ -42,9 +42,7 @@ TWO = (WIKT.format("kettő", "kettő", "") + ": \"two (mostly used in place of a
        + ": \"two (only as counter before nouns)\", \"két ember\"; " + AKH.format(291) + ": \"ezerhétszázhetvenkettő\", "
        "\"kétezer-egy\"; " + AKH.format(293) + ": \"két harmad\". A number ends in «kettő»; the count of «száz», «ezer», "
        "a scale word, a part word and «egész» is «két». " + SINGER.format(29) + ", footnote: \"Kettő if standing by itself, and két if followed by a "
-       "substantive; for instance két ember, two men.\"")
-COUNTER = ("The variant ends in the counter form «két», as before a noun: " + WIKT.format("két", "két", "")
-           + ": \"két ember\"")
+       "substantive; for instance két ember, two men.\". " + SINGER_SPELLING)
 THOUSAND = (AKH.format(291) + ": \"ezerhétszázhetvenkettő\": 1000 is «ezer» with no count; "
             + WIKT.format("ezer", "ezer", "") + " gives «egyezer» as a synonym. CLDR hu, %spellout-cardinal \"1000: "
             "ezer[­>>];\". SILVER: a group of 1 after a million is «ezer» too (\"egymillió-ezer-ötszáz\"), as in CLDR")
@@ -66,12 +64,14 @@ ORDINAL = (AKH.format(291) + ": \"nyolcszázkilencvenhatodik, hatmilliomodik\", 
            "\"5: ötödik;\", \"6: hatodik;\", \"7: hetedik;\", \"8: nyolcadik;\", \"9: kilencedik;\", \"10: tizedik;\", "
            "\"20: huszadik;\", \"30: harminc>%%spellout-ordinal-adik>;\", \"40: negyven>>;\", \"100: "
            "száz>%%spellout-ordinal-adik>;\", \"1000: ezr>>;\". The pattern of the suffix: " + SINGER.format("28-29") + ", Table of Numerals, "
-           "Ordinals: -adik after «harminc», «száz», -edik after «negyven», «ötven», «hetven», «kilencven», «ezer». The reader does not read an ordinal of «milliárd» or a "
+           "Ordinals: -adik after «harminc», «száz», -edik after «negyven», «ötven», «hetven», «kilencven», «ezer». " + SINGER_SPELLING + ". The reader does not read an ordinal of «milliárd» or a "
            "larger scale word, and no saved text prints one: the ordinal stops at 999999999")
 DECIMAL = (AKH.format(293) + ": \"harmincnyolc egész egy tized\"; " + AKH.format(274) + ": \"38,6 (= harmincnyolc "
            "egész hat tized); 1,23 (= egy egész huszonhárom század)\": the whole part, «egész», then the decimals as a "
-           "fraction of a power of ten. SILVER: the count of «egész» and of the part is the counter form «két». "
-           + CLDR + ", %spellout-cardinal \"x.x: << egész >>;\" reads the decimals digit by digit, which is the variant")
+           "fraction of a power of ten. " + CLDR + ", %spellout-cardinal \"x.x: << egész >>;\" reads the decimals digit by digit, "
+           "which is the variant. SILVER: in both readings the count of «egész» is the counter form «két» («két egész öt "
+           "tized», «két egész kettő öt»), as before a part word (AkH 293: \"két harmad\"); a digit name is «kettő», as "
+           "it stands by itself")
 FRACTION = (AKH.format(293) + ": \"Ha a törtszámnévnek tőszámnévi jelzője van, s a jelzett szó főnévi értékű, a kapcsolat "
             "két tagját különírjuk, például: egy negyed, két harmad, harmincnyolc egész egy tized\". The part word does "
             "not change after the count. " + WIKT.format("fél", "fél", "") + ": \"half (1/2)\"; "
@@ -85,11 +85,12 @@ FRACTION = (AKH.format(293) + ": \"Ha a törtszámnévnek tőszámnévi jelzője
             + WIKT.format("tized", "tized", "") + ": \"a tenth (one of ten equal parts of a whole)\"; "
             + WIKT.format("század", "század", "") + ": \"one hundredth (1/100)\"; English Wiktionary, entry «ezred», "
             "Hungarian section: \"thousandth (1/1000)\". The pattern of the part word, the ordinal with no -ik: " + SINGER.format("28-29")
-            + ", Table of Numerals, Distributives, with the values 1/3 to 1/10, 1/100 and 1/1000. SILVER: Singer prints "
+            + ", Table of Numerals, Distributives, with the values 1/3 to 1/10, 1/100 and 1/1000. " + SINGER_SPELLING + ". SILVER: Singer prints "
             "«másod» for 1/2; «fél» for 1/2 follows Wiktionary only")
-PART_NOTE = ("A denominator has a word from 3 to 10, for 100 and for 1000: the words the reader reads as a part. 1/2 is "
-             "«fél»; the reader reads «egy fél» as two numbers, so the writer has no other count of «fél». The writer has "
-             "no rule for any other denominator and raises UnsupportedFormError")
+PART_NOTE = ("A denominator has a word from 3 to 10, for 100 and for 1000. The writer has no rule for any other "
+             "denominator and raises UnsupportedFormError, as some compound part words do not read back (\"egy tizenegyed\" "
+             "and \"egy harmincad\" read as the cardinal 1; numtag issue 763). 1/2 is «fél»; the reader reads «egy fél» "
+             "as two numbers, so the writer has no other count of «fél»")
 
 UNITS = ("nulla", "egy", None, "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc")
 TENS = {30: "harminc", 40: "negyven", 50: "ötven", 60: "hatvan", 70: "hetven", 80: "nyolcvan", 90: "kilencven"}
@@ -173,12 +174,10 @@ block = {
               "«billió» for 10^12, «billiárd» for 10^15.",
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
-                                  {"ruleset": "cardinal-attr", "reason": "variant_spelling", "source": COUNTER}],
-                     "maximum": maximum},
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "9" * 9},
     },
-    "decimal": {"word": "egész", "places": 3, "read": "fraction", "variant_read": ["digits"],
+    "decimal": {"word": "egész", "places": 3, "read": "fraction", "variant_read": ["digits"], "whole_ruleset": "cardinal-attr",
                 "by_case": {"nominative": {"numerator": "cardinal-attr", "one": "part", "other": "part",
                                            "whole": {"one": "egész", "other": "egész"}}},
                 "source": DECIMAL},
