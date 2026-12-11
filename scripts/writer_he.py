@@ -85,12 +85,27 @@ def saved_texts() -> list[str]:
     return texts + [normal(path.read_text(encoding="utf-8")) for path in names if path.exists()]
 
 
+def spellings(phrase: str) -> str:
+    """A regex for the phrase in every spelling: each «י» and «ו» that is no word start may be missing or doubled, and up to two prefix letters may go before it, unless it starts with «ו»."""
+    words = [w[0] + "".join("[יו]{0,2}" if c in "יו" else c for c in w[1:]) for w in phrase.split()]
+    prefix = "" if phrase.startswith("ו") else "[הובלמשכ]{0,2}"
+    return "(?<![א-ת])" + prefix + " ".join(words) + "(?![א-ת])"
+
+
 def printed(*phrases: str) -> list[str]:
-    """The phrases that a saved text prints, as whole words; empty when the saved files are not on this machine."""
+    """The phrases that a saved text prints in any spelling (full or defective, with a prefix); empty when the saved files are not on this machine."""
     texts = saved_texts()
     if len(texts) < 2:
         return []
-    return [p for p in phrases if any(re.search("(?<![א-ת])" + re.escape(p) + "(?![א-ת])", t) for t in texts)]
+    return [p for p in phrases if any(re.search(spellings(p), t) for t in texts)]
+
+
+def printed_exactly(*phrases: str) -> list[str]:
+    """The phrases that a saved text prints in exactly this spelling, as whole words, with or without a prefix letter."""
+    texts = saved_texts()
+    if len(texts) < 2:
+        return []
+    return [p for p in phrases if any(re.search("(?<![א-ת])" + ("" if p.startswith("ו") else "[הובלמשכ]{0,2}") + re.escape(p) + "(?![א-ת])", t) for t in texts)]
 
 
 def silver(*phrases: str) -> str:
@@ -114,8 +129,9 @@ PART_MANY = {5: "חמישיות", 6: "שישיות", 7: "שביעיות", 8: "ש
 COUNT = (hewiki("והצורה הבסיסית שלהם כאשר סופרים היא בנקבה") + "; "
          + meir("native speakers of Hebrew tend to use the (shorter) feminine forms of the numerals, irrespective of the gender of the head noun")
          + "; " + enwiki("the feminine form is used") + "; " + cldr("1: אחת;", "2: שתיים;", "3: שלוש;", "3: שלושה;")
-         + ". The feminine form is the default and the masculine form is the gender variant. «שתיים» is printed 3 times and «שתים» alone never"
-         " in the saved texts (hewiki, English Wiktionary «שני»; the niqqud-free «שתים» there is only the first word of «שתים עשרה»)")
+         + ". The feminine form is the default and the masculine form is the gender variant. «שתיים» is printed 3 times without niqqud"
+         " (hewiki, English Wiktionary «שני»). «שתים» alone is printed with niqqud only («שְׁתַּיִם» in hewiki, English Wikipedia and English Wiktionary "
+         "«שני»); without niqqud the saved texts print «שתים» only as the first word of «שתים עשרה»")
 JOIN = (meir("ve- ‘and’, used in numerals consisting of tens and ones", "ve-šaloš ‘ﬁve thousand, six hundred, ﬁfty and three’") + "; "
         + wiki("wikt-מאה.txt", "English Wiktionary, entry «מאה»", "עַד מֵאָה וְעֶשְׂרִים") + "; "
         + cldr("1: ו=%spellout-numbering=;", "20: עשרים;", "100: מאה;")
@@ -129,7 +145,15 @@ SILVER_JOIN = ("SILVER: no saved text prints " + silver("ומאה", "ומאתי�
 TEENS = (cldr("11: אחת עשרה;", "12: שתים עשרה;", "13: >> עשרה;", "11: אחד עשר;", "12: שניים עשר;", "13: >> עשר;") + "; "
          + hewiki("אחת עשרה, שתים עשרה, שלוש עשרה") + "; " + meir("שנים עשר", "שלושה עשר")
          + ". The masculine 12 is «שנים עשר» (Meir) and «שניים עשר» (CLDR; the second variant)")
-SILVER_TEEN = "SILVER: no saved text prints " + silver("חמישה עשר", "שישה עשר") + "; each follows «שלושה עשר» and «שבעה עשר»"
+assert printed_exactly("שישה עשר") == [] and len(printed("שישה עשר")) in (0, 1)
+assert printed_exactly("חמישה עשר") in ([], ["חמישה עשר"])
+SILVER_TEEN = ("SILVER: no saved text prints the full spelling «שישה עשר»; it follows «שלושה עשר» and «שבעה עשר». "
+               "The defective spelling «ששה עשר» is printed: " + meir("ששה עשר") + "; "
+               + enwiki("(shishah-'asar) שִׁשָּׁה-עָשָׂר") + "; " + wiki("wikt-ששה.txt", "English Wiktionary, entry «ששה»", "defective spelling of שישה")
+               + ". «חמישה עשר» is printed with the prefix «ה» and the defective «חמשה עשר» without it: "
+               + hewiki("שם המספר בזכר ומיודע = החמישה עשר", "חֲמִשָּׁה עָשָׂר אֶלֶף חיילות") + "; " + meir("חמשה עשר") + "; "
+               + enwiki("(ḥamishah-'asar) חֲמִשָּׁה-עָשָׂר") + "; "
+               + wiki("wikt-חמשה.txt", "English Wiktionary, entry «חמשה»", "defective spelling of חֲמִישָּׁה"))
 HUNDREDS_SRC = (cldr("100: מאה[ >%%and-feminine>];", "200: מאתיים[ >%%and-feminine>];", "300: <%spellout-numbering< מאות[ >%%and-feminine>];",
                      "300: שלוש מאות;") + "; " + hewiki("שלוש מאות", "ארבע מאות אלף")
                 + ". The hundreds have one form for both genders: CLDR «300: שלוש מאות;» is in both the masculine and the feminine rule set")
@@ -137,8 +161,11 @@ THOUSANDS_SRC = (cldr("1000: אלף[ >%%and-feminine>];", "2000: אלפיים[ >
                       "8: שמונת;", "11000/1000: <%%spellout-numbering-m< אלף[ >%%and-feminine>];") + "; "
                  + hewiki("שלושת אלפים, ארבעת אלפים, עשרת אלפים", "אחד עשר אלף, עשרים אלף... ('אלף' ביחיד)") + "; " + meir("חמשת אלפים")
                  + ". The count before «אלף» from 11 on is the masculine cardinal")
-SILVER_THOUSAND = ("SILVER: of the counts from 11 to 999 before «אלף», a saved text prints «אחד עשר», «עשרים», «מאה», «ארבע מאות», «שש מאות» and "
-                   "«תשע מאות» only; every other count follows the CLDR rule. No saved text prints "
+assert printed_exactly("מאתיים אלף") == [] and len(printed("מאתיים אלף")) in (0, 1)
+SILVER_THOUSAND = ("SILVER: of the counts from 11 to 999 before «אלף», a saved text prints «אחד עשר», «חמשה עשר» (the defective spelling of «חמישה עשר»), "
+                   "«עשרים», «מאה», «מאתים» (the defective spelling of «מאתיים»), «ארבע מאות», «שש מאות» and «תשע מאות» only: "
+                   + hewiki("חֲמִשָּׁה עָשָׂר אֶלֶף חיילות") + "; " + wiki("hewikt-אלף.txt", "Hebrew Wiktionary, entry «אלף»", "מָאתַיִם אֶלֶף רַגְלִי")
+                   + "; every other count follows the CLDR rule, and no saved text prints «מאתיים אלף» in the full spelling. No saved text prints "
                    + silver("שמונת אלפים", "ששת אלפים", "שבעת אלפים", "תשעת אלפים", "שניים עשר אלף", "ושניים") + "")
 SCALE_SRC = (cldr("1000000: מיליון[ >%%and-feminine>];", "2000000: שני מיליון[ >%%and-feminine>];",
                   "3000000: <%%spellout-numbering-m< מיליון[ >%%and-feminine>];", "1000000000: מיליארד[ >%%and-feminine>];",
@@ -160,7 +187,8 @@ ORD_SRC = (cldr("1: ראשון;", "3: שלישי;", "5: חמישי;", "10: עש�
            + enwiki("Note: For ordinal numbers greater than 10, cardinal numbers are used instead.") + "; "
            + hewiki("פרק ראשון, פרק שני, קבוצה ראשונה וקבוצה שנייה", "כאשר משתמשים במספר סודר מ־11 ומעלה, חוזרים להשתמש במספר היסודי ביידוע")
            + ". The default is the masculine; the feminine is the gender variant")
-ORD_F = ("«שנייה» is printed 4 times without niqqud (English Wiktionary «שני» and «שנייה», hewiki) and «שניה» never; " + cldr("2: שניה;")
+ORD_F = ("«שנייה» is printed without niqqud in hewiki and in English Wiktionary «שני» and «שנייה»; «שניה» is printed with niqqud "
+         "(«שְׁנִיָּה» in English Wikipedia and English Wiktionary «שני») and without niqqud once, as the title of English Wiktionary «שניה»; " + cldr("2: שניה;")
          + ". CLDR gives the short spelling «שניה»: the standard feminine 2 is «שנייה» and the variant is «שניה»")
 ORD_CAP = ("The ordinal form stops at 10. The writer's own limit: the saved texts say that above 10 the cardinal serves as the ordinal, and the reader "
            "reads that spelling as a cardinal, so the writer writes no ordinal of 11 or more and raises ValueError there; use the cardinal")
@@ -180,7 +208,10 @@ PART_NOTE = ("The part word is written for the denominators that the reader read
              "for those and raises UnsupportedFormError. The bare «חמישית» of Hebrew Wikipedia reads as the ordinal 5 ({FIFTH}), so 1/5 is «אחת חמישית». «אפס חמישיות» reads as the cardinal 0 only ({ZERO}), so the writer writes no fraction with the count 0")
 
 SILVER_FRACTION_CHECK = [f"{U_F[n]} {PART_MANY[d]}" for d in PART_MANY for n in range(3, 11)] + [f"שתי {w}" for w in PART_MANY.values()] + [f"אחת {w}" for w in PART_ONE.values()]
-assert printed(*SILVER_FRACTION_CHECK) in ([], ["שלוש חמישיות"]), printed(*SILVER_FRACTION_CHECK)
+# The loose search also finds other words that differ in «י» or «ו» only («מאות» for «מאיות», «עשרית» for «עשיריות»); each hit below was read in its text.
+LOOSE_HITS = {"שמונה שמיניות", "שש עשיריות", "שלוש מאיות", "ארבע מאיות", "חמש מאיות", "שש מאיות", "שבע מאיות", "שמונה מאיות", "תשע מאיות", "שתי שביעיות"}
+assert printed_exactly(*SILVER_FRACTION_CHECK) in ([], ["שלוש חמישיות"]), printed_exactly(*SILVER_FRACTION_CHECK)
+assert set(printed(*SILVER_FRACTION_CHECK)) <= LOOSE_HITS | {"שלוש חמישיות"}, printed(*SILVER_FRACTION_CHECK)
 
 
 def R(value, text, source=None, radix=None):

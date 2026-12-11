@@ -701,7 +701,9 @@ class TestRoundTrip(unittest.TestCase):
                 try:
                     text = spell(value, lang)[0].text
                 except writer_module.UnsupportedFormError:
-                    continue  # he writes no part word for 31/3
+                    if lang != "he":
+                        raise
+                    continue  # he writes the counts 2 to 10 over 3 and no count of 31 or 32
                 values = [m.value for m in tag_numbers(text, lang)]
                 if not values or set(values) - allowed:
                     failures.append((lang, value, text, values))
@@ -790,6 +792,8 @@ class TestRoundTrip(unittest.TestCase):
                 try:
                     words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
                 except writer_module.UnsupportedFormError:
+                    if (lang, number) != ("he", 2):
+                        raise
                     continue  # he: the masculine ordinal 2 reads as a cardinal (#782)
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
@@ -3075,6 +3079,8 @@ class TestZeroFraction(unittest.TestCase):
             try:
                 return spell(value, lang)[0].text
             except writer_module.UnsupportedFormError:
+                if lang != "he" or value not in ("0/3", "-0/3"):
+                    raise
                 return None  # he writes no fraction with the count 0 (#787)
 
         self.assertEqual([written("-0/3", lang) for lang in FRACTION_WRITERS], [written("0/3", lang) for lang in FRACTION_WRITERS])
@@ -4620,7 +4626,7 @@ class TestHebrew(unittest.TestCase):
             spell("2", "he", form=SpokenForm.ORDINAL)
 
     def test_an_ordinal_above_ten_is_out_of_range(self):
-        # Hebrew Wikipedia: «מ־11 ומעלה, חוזרים להשתמש במספר היסודי»; English Wikipedia: «For ordinal numbers greater than 10, the cardinal is used»
+        # Hebrew Wikipedia: «מ־11 ומעלה, חוזרים להשתמש במספר היסודי»; English Wikipedia: «For ordinal numbers greater than ten, the cardinal is used»
         with self.assertRaises(writer_module.OutOfRangeError):
             spell("11", "he", form=SpokenForm.ORDINAL)
 
