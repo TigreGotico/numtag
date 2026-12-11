@@ -77,8 +77,7 @@ ORDINAL = (KOTUS_JARJ("Järjestysluvun tunnus") + ": \"Järjestysluvun merkkinä
            "\"1000000000000: biljoonas[ >>];\", %%spellout-ordinal-larger \"2: kahdes;\". " + WIKIPEDIA.format(461)
            + ": \"kolmas-kymmenes-kahdes miljoonas viides-sadas-kolmas-kymmenes-neljäs-tuhannes "
            "seitsemäs-sadas-viides-kymmenes-kuudes\": a space after «miljoonas», where CLDR has none. SILVER: «nollas», "
-           "«miljardis» and «biljoonas» follow CLDR only, and no saved text prints the ordinal of a number above "
-           "a million with its count")
+           "«miljardis» and «biljoonas» follow CLDR only")
 ORD_21 = (KOTUS_JARJ("Ensimmäinen ja yhdes, toinen ja kahdes") + ": \"yhdes ja kahdes esiintyvät joskus "
           "yhdyssanan jälkiosana, esim. kahdeskymmenesyhdes, kolmaskymmeneskahdes, mutta tavallisempia ovat kuitenkin "
           "vaihtoehdot kahdeskymmenesensimmäinen, kolmaskymmenestoinen\"; " + WIKIPEDIA.format("417-435")
@@ -91,7 +90,9 @@ DECIMAL = (KOTUS.format("Luvut ja numerot: desimaaliluvut", DESIM, DESIM, "Koko 
 FRACTION = (KOTUS.format("Luvut ja numerot: murtoluvut", MURTO, MURTO, "Ohje lyhyesti") + ": \"Murtoluku ½ "
             "luetaan tavallisesti sanana puoli. Muiden murtolukujen lopussa on -nnes, tai ne ilmaistaan osa-loppuisina "
             "yhdyssanoina:\", \"kolme neljännestä ~ kolme neljäsosaa\"; " + KOTUS.format("Luvut ja numerot: murtoluvut",
-            MURTO, MURTO, "Koko ohje") + ": \"(kolmasosa, kuudesosa)\"; " + KOTUS.format("Luvut ja numerot: "
+            MURTO, MURTO, "Koko ohje") + ": \"(kolmasosa, kuudesosa)\", \"viidennes viidesosa\"; " + KOTUS.format(
+            "Luvut ja numerot: murtoluvut", MURTO, MURTO, "Murtolukujen taivuttaminen") + ": \"1/5:aan [yhteen "
+            "viidesosaan ~ yhteen viidenteenosaan]\"; " + KOTUS.format("Luvut ja numerot: "
             "desimaaliluvut", DESIM, DESIM, "Koko ohje") + ": \"sekunnin kymmenesosat ja sadasosat\". The writer "
             "writes the -osa words only; the -nnes words are not written. " + WIKT.format("kolmasosa") + ": \"one-third (third part)\", {{fi-p|kolmas-osa}}; " + WIKT.format("neljäsosa")
             + ": \"quarter, fourth, one-fourth (fourth part of something)\", {{fi-p|neljäs-osa}}: the part word is the "
@@ -100,7 +101,7 @@ FRACTION = (KOTUS.format("Luvut ja numerot: murtoluvut", MURTO, MURTO, "Ohje lyh
             "merkitystä erottava tehtävä, sillä myös perusmuodossa olevaa numeroa seuraava sana tulee partitiiviin\": "
             "after a count in the nominative the next word is in the partitive, «kaksi kolmasosaa». "
             + WIKT.format("puoli") + ": \"half (consisting of a half; such that two of them make one whole)\". SILVER: "
-            "«viidesosa», «seitsemäsosa», «kahdeksasosa», «yhdeksäsosa» and «tuhannesosa» follow the pattern of «kolmasosa»; no saved "
+            "«seitsemäsosa», «kahdeksasosa», «yhdeksäsosa» and «tuhannesosa» follow the pattern of «kolmasosa»; no saved "
             "text prints them")
 PART_NOTE = ("A denominator has a word from 3 to 10, for 100 and for 1000. The writer has no rule for any other "
              "denominator and raises UnsupportedFormError, as a compound part word does not read back (\"yksi "
