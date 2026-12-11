@@ -4189,9 +4189,23 @@ class TestHungarian(unittest.TestCase):
         self.assertEqual([self.say(f)[0] for f in ("1/4", "2/3", "1/2", "1/100")],
                          ["egy negyed", "két harmad", "fél", "egy század"])
 
+    def test_the_odd_halves(self):
+        # Wiktionary «másfél»: "one and a half"; Beszéd és szöveg 2024: «összesen kettő és fél», «négy és fél órát»
+        self.assertEqual([self.say(f)[0] for f in ("3/2", "5/2", "7/2", "9/2", "199/2", "-3/2", "-5/2")],
+                         ["másfél", "kettő és fél", "három és fél", "négy és fél", "kilencvenkilenc és fél",
+                          "mínusz másfél", "mínusz kettő és fél"])
+        self.assertIn("kettő és fél", self.say("2.5"))
+        self.assertIn("másfél", self.say("1.5"))
+
+    def test_the_odd_halves_read_back(self):
+        for fraction, value in (("3/2", "1.5"), ("5/2", "2.5"), ("7/2", "3.5"), ("199/2", "99.5"), ("-5/2", "-2.5")):
+            self.assertEqual([m.value for m in tag_numbers(self.say(fraction)[0], "hu")], [value])
+        for text, value in (("két és fél", "2.5"), ("másfél", "1.5"), ("három és fél", "3.5")):
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "hu")], [(text, value)])
+
     def test_a_denominator_with_no_word_is_refused(self):
         # «fél» is the only part word of 2; a hyphen group inside a part word does not read back (#237)
-        for fraction in ("2/2", "3/2", "1/4605", "1/1001000000", "1/1500000"):
+        for fraction in ("2/2", "4/2", "201/2", "1/4605", "1/1001000000", "1/1500000"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "hu")
 

@@ -1552,7 +1552,9 @@ SRC.update({
  "hu_fraction_numerator": "numtag writes the count and the part word («ezeregy harmincad»), as " + AKH_HU + ", point 293, writes a count before the part word: \"két harmad\"; the reader reads no count of 1000 or more before a part word (numtag issue 808); ovos-number-parser writes the ordinal as the part («ezeregy harmincadik»).",
  "hu_fraction_ket": "ovos-number-parser writes «kettő» before the part word («kettő huszonegyedik»); numtag writes the counter form «két» before a part word, as " + AKH_HU + ", point 293: \"két harmad\" (SILVER: the part word of 21 is not printed there; Singer 1882, p. 29, footnote: \"Kettő if standing by itself, and két if followed by a substantive\").",
  "hu_decimal": "ovos-number-parser numbers_hu.py, pronounce_number_hu, writes the decimals as a count of the last place of the call («nulla egész ötszáz ezred» for 0.5) and ignores `digits`; numtag writes the decimals over their own power of ten, as " + AKH_HU + ", point 274: \"38,6 (= harmincnyolc egész hat tized); 1,23 (= egy egész huszonhárom század)\", or digit by digit or as one number when `digits` asks for it.",
- "hu_fraction_half": "numtag/lexicon/hu.json, the fraction block: «fél» is written for 1/2 only, so spell raises UnsupportedFormError, a ValueError, for any other fraction over 2; ovos-number-parser writes the whole part, «és» and «fél» («egy és fél»).",
+ "hu_fraction_half": "numtag/lexicon/hu.json, the fraction block: the writer gives the whole part, «és» and «fél» for a whole part below 100 only, so spell raises UnsupportedFormError, a ValueError, for a half above that; ovos-number-parser writes the whole part, «és» and «fél» for any whole part.",
+ "hu_half_masfel": "English Wiktionary, entry «másfél», Hungarian section: \"# [[one and a half]]\"; ovos-number-parser writes 3/2 as «egy és fél».",
+ "hu_half_kettő": "Beszéd és szöveg, \"Másfél\" (2024): \"összesen kettő és fél\"; no saved text prints «két és fél», which ovos-number-parser writes, so the writer gives the cardinal «kettő» before «és fél».",
  "hu_above_maximum": "numtag/lexicon/hu.json, the writer block: the last scale word is «billiárd» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes «trillió» or «trilliárd», or returns the digits.",
  "hu_decimal_unread": "numtag writes the decimals as one number when `digits` asks for it («ezerkétszázharmincnégy egész ötszázhatvannyolc»), which the reader does not read when the decimals start with a count of «száz» (numtag issue 763); ovos-number-parser writes them as thousandths («ötszázhatvannyolc ezred»).",
  "hu_ket": "ovos-number-parser writes «kettő» before «egész»; numtag writes the counter form «két» before «egész» in both readings of decimals, the fraction («két egész öt tized») and the digits («két egész kettő öt») (SILVER), as before a part word (" + AKH_HU + ", point 293: \"két harmad\").",
@@ -1581,6 +1583,9 @@ def category_hu(row, got):
             if bottom == 2 and out.endswith(" és fél"): return "hu_fraction_half"
             return None
         if out is None or mine is None: return None
+        if bottom == 2 and top % 2 and mine.endswith(("másfél", " és fél")):
+            if mine.endswith("másfél") and out == mine.removesuffix("másfél") + "egy és fél": return "hu_half_masfel"
+            if out == mine.replace("kettő és fél", "két és fél"): return "hu_half_kettő"
         if top == 0: return "hu_fraction_zero" if out == mine + "ik" and not hu_reads(row, mine, "FRACTION") else None
         if not hu_reads(row, mine, "FRACTION"): return "hu_fraction_numerator" if top > 999 and out == mine + "ik" else None
         words, ours_last = out.split(), mine.split()[-1]

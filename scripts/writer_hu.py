@@ -94,6 +94,12 @@ FRACTION = (AKH.format(293) + ": \"Ha a törtszámnévnek tőszámnévi jelzője
             "Hungarian section: \"thousandth (1/1000)\". The pattern of the part word, the ordinal with no -ik: " + SINGER.format("28-29")
             + ", Table of Numerals, Distributives, with the values 1/3 to 1/10, 1/100 and 1/1000. " + SINGER_SPELLING + ". SILVER: Singer prints "
             "«másod» for 1/2; «fél» for 1/2 follows Wiktionary only")
+HALVES = ("English Wiktionary, entry «másfél», Hungarian section: \"# [[one and a half]]\", with coordinate terms "
+          "\"harmadfél\", \"negyedfél\", \"ötödfél\" that \"are considered archaic today\" (saved as wiktionary_en_masfel.html). "
+          "Beszéd és szöveg, \"Másfél\" (2024), prints the half after a whole as separate words: \"összesen kettő és fél\", "
+          "\"négy és fél órát\" (saved as beszedesszoveg_2024_masfel.html). SILVER: the odd halves 5/2 to 199/2 are the "
+          "cardinal of the whole part and «és fél»; no saved text prints «két és fél», so the writer gives the cardinal «kettő» "
+          "and no other count; 3/2 is «másfél»; no saved text prints an even n/2 as a whole number, so the writer refuses it")
 PART_NOTE = (MODULE + ": the part word of each number from 3 to 99 (fractional = \"tizenegyed\" for 11, fractional = "
              "\"huszad\" for 20, fractional = \"harmincad\" for 30), of each hundred (fractional = \"kétszázad\"), of each "
              "thousand (fractional = \"kétezred\"), of 10000, 20000, 50000 and 100000 (fractional = \"tízezred\", "
@@ -109,7 +115,7 @@ PART_NOTE = (MODULE + ": the part word of each number from 3 to 99 (fractional =
              "\"kétszázadik\" and fractional = \"kétszázad\" for 200. A denominator with a hyphen group after «ezer» or a "
              "scale word («négyezer-hatszázötöd») has no rule, as the reader does not read it (numtag issue 237). "
              "A denominator of 2 has no part word but «fél» for 1/2, and the reader reads «egy fél» as two numbers, "
-             "so the writer has no other count of «fél»")
+             "so the writer has no other count of «fél». " + HALVES)
 
 UNITS = ("nulla", "egy", None, "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc")
 TENS = {30: "harminc", 40: "negyven", 50: "ötven", 60: "hatvan", 70: "hetven", 80: "nyolcvan", 90: "kilencven"}
@@ -222,7 +228,7 @@ block = {
                 "by_case": {"nominative": {"numerator": "cardinal-attr", "one": "part", "other": "part",
                                            "whole": {"one": "egész", "other": "egész"}}},
                 "source": DECIMAL},
-    "fraction": {"mixed": False, "limit": 10, "single": "egy {denominator}", "named": {}, "words": {"1/2": "fél"}, "denominator": "{cardinal}",
+    "fraction": {"mixed": False, "limit": 10, "single": "egy {denominator}", "named": {}, "words": {"1/2": "fél", "3/2": "másfél"}, "mixed_words": {"1/2": "{whole} és fél"}, "denominator": "{cardinal}",
                  "numerator": "cardinal-attr", "by_count": [{"count": r"\d+", "ruleset": "part"}],
                  "source": FRACTION + ". " + PART_NOTE},
 }
