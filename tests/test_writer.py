@@ -3510,9 +3510,27 @@ class TestAzerbaijani(unittest.TestCase):
         self.assertEqual(self.say("999999999999"),
                          ["doqquz yüz doxsan doqquz milyard doqquz yüz doxsan doqquz milyon doqquz yüz doxsan doqquz min "
                           "doqquz yüz doxsan doqquz"])
+
+    def test_trilyon_and_katrilyon_take_a_count(self):
+        """Wikibooks \"Cardinal numbers\" 1000+ prints trilyon (10^12) and katrilyon (10^15); az.wikipedia \"Trilyon\":
+        \"Min milyarda bərabər ədəd\"; the languagesandnumbers page prints \"bir trilyon\"."""
+        self.assertEqual([self.say(n)[0] for n in (10 ** 12, 2 * 10 ** 12, 10 ** 15, 3 * 10 ** 15)],
+                         ["bir trilyon", "iki trilyon", "bir katrilyon", "üç katrilyon"])
+        self.assertEqual(self.say("9694130896505"),
+                         ["doqquz trilyon altı yüz doxsan dörd milyard yüz otuz milyon səkkiz yüz doxsan altı min beş yüz beş"])
+        self.assertEqual(self.say("1000000000001"), ["bir trilyon bir"])
+        self.assertEqual(self.say("999999999999999999"),
+                         ["doqquz yüz doxsan doqquz katrilyon doqquz yüz doxsan doqquz trilyon doqquz yüz doxsan doqquz milyard "
+                          "doqquz yüz doxsan doqquz milyon doqquz yüz doxsan doqquz min doqquz yüz doxsan doqquz"])
+
+    def test_the_ordinal_goes_on_the_scale_word(self):
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 12, 2 * 10 ** 12, 10 ** 15, 10 ** 12 + 60)],
+                         ["bir trilyonuncu", "iki trilyonuncu", "bir katrilyonuncu", "bir trilyon altmışıncı"])
+
+    def test_the_writer_stops_below_10_18(self):
         for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
             with self.assertRaises(ValueError):
-                spell("1000000000000", "az", form=form)
+                spell("1000000000000000000", "az", form=form)
 
     def test_the_ordinals_of_the_headwords(self):
         self.assertEqual([self.ordinal(n)[0] for n in range(1, 11)],
@@ -3535,7 +3553,7 @@ class TestAzerbaijani(unittest.TestCase):
 
     def test_every_spelling_reads_back(self):
         for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
-            values = list(range(2200)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999]
+            values = list(range(2200)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999, 10 ** 12, 9694130896505, 10 ** 15, 999999999999999999]
             for value in values:
                 for text in self.say(value, form):
                     with self.subTest(form=form, value=value, text=text):

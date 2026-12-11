@@ -1034,8 +1034,10 @@ SRC.update({
  "az_decimal": AZ_SAY + ": \"iki tam onda beş (2,5)\" prints the word \"tam\" between the whole part and the rest; ovos-number-parser writes \"nöqtə\".",
  "az_fraction": AZ_SAY + ": \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\": the denominator takes the locative, then the count; ovos-number-parser writes the count and the ordinal (\"sıfır iyirminci\").",
  "az_milyard": "numtag/lexicon/az.json, the az writer: " + AZ_SILVER + " of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\"; ovos-number-parser writes \"min milyon\" and has no \"milyard\".",
- "az_scale_count": "numtag/lexicon/az.json, the az writer: " + AZ_SILVER + " of 1000000: \"bir milyon\", of 1000000000: \"bir milyard\"; a scale word takes its count, also the count one (\"bir milyonuncu\"); ovos-number-parser writes \"milyonuncu\" and \"milyardıncı\" without the count.",
- "az_range": "numtag/lexicon/az.json, the az writer: a number goes up to 10^12 - 1, below the next scale word, and outside it raises ValueError; ovos-number-parser raises NotImplementedError for these ordinals.",
+ "az_scale_count": "numtag/lexicon/az.json, the az writer: " + AZ_SILVER + " of 1000000: \"bir milyon\", of 1000000000: \"bir milyard\"; a scale word takes its count, also the count one (\"bir milyonuncu\", \"bir trilyonuncu\"); ovos-number-parser writes \"milyonuncu\", \"milyardıncı\" and \"trilyonuncu\" without the count.",
+ "az_trilyon": "Wikibooks (Papers/Languages/Turkic/Azerbaijani/enwikibooks_azerbaijani_cardinal_numbers_1000plus.wikitext): \"|align=center|\'\'\'1,000,000,000,000\'\'\'\" with \"|align=center|\'\'\'trilyon\'\'\'\"; az.wikipedia, \"Trilyon\" (Papers/Languages/Turkic/Azerbaijani/azwiki_Trilyon.wikitext): \"Min milyarda bərabər ədəd (say).\": 10^12 is a thousand milyard, so it is \"trilyon\"; ovos-number-parser writes \"milyard\" for 10^12 when the call asks for the long scale, and the az lexicon has the short scale only.",
+ "az_katrilyon": "Wikibooks (Papers/Languages/Turkic/Azerbaijani/enwikibooks_azerbaijani_cardinal_numbers_1000plus.wikitext): \"|align=center|\'\'\'1,000,000,000,000,000\'\'\'\" with \"|align=center|\'\'\'katrilyon\'\'\'\"; the writer uses that word for 10^15; no saved source prints \"kvadrilyon\", the word of ovos-number-parser.",
+ "az_range": "numtag/lexicon/az.json, the az writer: a number goes up to 10^18 - 1, because no saved source names a word for 10^18, and outside it raises ValueError; ovos-number-parser raises NotImplementedError for these ordinals.",
 })
 def az_milyard(text):
     """ovos-number-parser counts 10^9 as "min milyon"; the writer reads it "milyard" (the count of millions up to its first scale word)."""
@@ -1061,9 +1063,12 @@ def category_az(row, got):
         reasons.append("digits_number"); flat, mine = flat.split(" tam ")[0], mine.split(" tam ")[0]
     moved = az_milyard(flat)
     if moved != flat: reasons.append("az_milyard"); flat = moved
+    if kw.get("scale") == "long" and isinstance(row["arg"], int) and abs(row["arg"]) >= 10 ** 12 and "milyard" in flat:
+        reasons.append("az_trilyon"); flat = flat.replace("milyardıncı", "trilyonuncu").replace("milyard", "trilyon")
+    if "kvadrilyon" in flat: reasons.append("az_katrilyon"); flat = flat.replace("kvadrilyon", "katrilyon")
     if re.match(r"(mənfi )?milyard\b", flat): flat = re.sub(r"^(mənfi )?milyard", r"\1bir milyard", flat)
-    elif re.match(r"(mənfi )?(milyon|milyard)\w*", flat) and row["fn"] == "ordinal":
-        reasons.append("az_scale_count"); flat = re.sub(r"^(mənfi )?(milyon|milyard)", r"\1bir \2", flat)
+    elif re.match(r"(mənfi )?(milyon|milyard|trilyon|katrilyon)\w*", flat) and row["fn"] == "ordinal":
+        reasons.append("az_scale_count"); flat = re.sub(r"^(mənfi )?(milyon|milyard|trilyon|katrilyon)", r"\1bir \2", flat)
     if flat != mine or not reasons: return None
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))

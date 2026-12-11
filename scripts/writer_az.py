@@ -3,7 +3,7 @@
 usage: python scripts/writer_az.py [az] [--check]
 
 The words stand apart ("iyirmi beş", "yüz iyirmi beşinci"). A hundred and a thousand take no "bir"; the scale
-words milyon and milyard take a count. The ordinal suffix follows the last word, with four-way vowel harmony.
+words milyon, milyard, trilyon and katrilyon take a count. The ordinal suffix follows the last word, with four-way vowel harmony.
 """
 import sys
 from pathlib import Path
@@ -36,7 +36,26 @@ THOUSAND = (WIKT + ", min: \"Cardinal : min\", Numeral \"thousand\": the headwor
 MILYON = (SAY + ": the list of simple numbers ends in \"milyon\". SILVER: no saved source prints a count before \"milyon\" "
           "or the word \"milyard\"; CLDR 48 RBNF az %spellout-cardinal, ICU 78 rendering of 1000000: \"bir milyon\", of "
           "2000000: \"iki milyon\", of 1000000000: \"bir milyard\", of 2000000000: \"iki milyard\"")
-CARDINAL = " ".join([COMPOUND + ".", SIMPLE + ".", ZERO + ".", MINUS + ".", WRITTEN + ".", HUNDRED + ".", THOUSAND + ".", MILYON + "."])
+AZ_SRC = PAPERS + "Azerbaijani/"
+WIKIBOOKS = (f"English Wikibooks, \"Azerbaijani/Contents (Latin)/Cardinal numbers\", section 1000+ ({AZ_SRC}"
+             "enwikibooks_azerbaijani_cardinal_numbers_1000plus.wikitext)")
+TRILYON = (WIKIBOOKS + ": \"|align=center|'''1,000,000,000,000'''\" with \"|align=center|'''trilyon'''\", and \"After millions, all "
+           "values have the same names as their English equivalents, although spelt differently (e.g. trillion = ''trilyon'' in "
+           "English and Azerbaijani respectively).\"; az.wikipedia, \"Trilyon\" (" + AZ_SRC + "azwiki_Trilyon.wikitext): \"Min "
+           "milyarda bərabər ədəd (say). Qısa yazılışı 10<sup>12</sup>.\"; Of Languages and Numbers, \"Azerbaijani numbers\" (" + AZ_SRC
+           + "languagesandnumbers_count_in_azerbaijani.html): \"Azerbaijani language uses the short scale for big numbers\" and \"<i>bir "
+           "trilyon</i> (<i>бир трилжон</i>) is 10<sup>12</sup>\"; CLDR 49, \"Verify Number Formats: Azerbaijani\" (" + AZ_SRC +
+           "cldr49_verify_numbers_az.html): \"<td class='dtf-s'>2 trilyon</td>\". SILVER: no saved source prints a spelled count before "
+           "\"trilyon\" except \"bir trilyon\"; the writer follows \"iki milyon\" (the count comes first)")
+KATRILYON = (WIKIBOOKS + ": \"|align=center|\'\'\'1,000,000,000,000,000\'\'\'\" with \"|align=center|\'\'\'katrilyon\'\'\'\"; CLDR 48 RBNF az "
+             "%spellout-cardinal, ICU 78 rendering of 1000000000000000: \"bir katrilyon\"; unicode-rbnf 2.5.2 (CLDR RBNF az data), "
+             "%spellout-cardinal, rule 1000000000000000: \"←← katrilyon[ →→];\", and %spellout-ordinal, rule 1000000000000000: "
+             "\"←%spellout-numbering← katrilyon→%%uncu→;\". SILVER: no saved text prints a count before \"katrilyon\" or any "
+             "ordinal of it. The CLDR 49 chart \"Verify Number Formats: Azerbaijani\" (" + AZ_SRC + "cldr49_verify_numbers_az.html) "
+             "prints 1.100.000.000.000.000 as \"1100 trilyon\" in its compact patterns, which stop at \"trilyon\". The writer stops below "
+             "10^18 because no saved source names a word for 10^18")
+SCALE_SOURCES = {12: TRILYON, 15: KATRILYON}
+CARDINAL = " ".join([COMPOUND + ".", SIMPLE + ".", ZERO + ".", MINUS + ".", WRITTEN + ".", HUNDRED + ".", THOUSAND + ".", MILYON + ".", TRILYON + ".", KATRILYON + "."])
 
 ORD_RULE = (SAY + ": \"Sıra sayları müəyyən miqdar saylarına -ıncı⁴ şəkilçisini artırmaqla düzəlir: altmışıncı, səksəninci, "
             "doqquzuncu, dördüncü.\"; \"Kökü saitlə bitən saylara qoşulduqda bu şəkilçinin ilk saiti düşür: altıncı, ikinci və "
@@ -47,7 +66,7 @@ ORD_LINES = [("bir", "birinci"), ("iki", "ikinci"), ("üç", "üçüncü"), ("d�
              ("səksən , həştad", "səksəninci , həştadıncı"), ("doxsan", "doxsanıncı"), ("yüz", "yüzüncü"), ("min", "mininci")]
 ORD_HEADWORDS = WIKT + ", the line of each headword: " + "; ".join(f'"Cardinal : {c} Ordinal : {o}"' for c, o in ORD_LINES)
 ORDINAL = (ORD_RULE + ". " + ORD_HEADWORDS + ". The suffix goes on the last word and the words before it stay cardinal "
-           "(\"yüz iyirmi beşinci\"). SILVER: no saved source prints sıfırıncı, milyonuncu or milyardıncı; they follow the "
+           "(\"yüz iyirmi beşinci\"). SILVER: no saved source prints sıfırıncı, milyonuncu, milyardıncı, trilyonuncu or katrilyonuncu; they follow the "
            "harmony of the last vowel (CLDR 48 RBNF az %spellout-ordinal, ICU 78 rendering of 0: \"sıfırıncı\")")
 SUFFIX = ORD_RULE + ". SILVER: the suffix of a word with no printed ordinal is chosen by the harmony rule"
 LOCATIVE = (SAY + ": \"Kəsr sayları müəyyən miqdar sayları və -da² şəkilçisinin köməyi ilə yaranır. Məsələn: beşdə üç (3/5)\"; "
@@ -64,7 +83,7 @@ DECIMAL = (SAY + ": \"Kəsr sayları ... Məsələn: beşdə üç (3/5), iki tam
 
 UNIT_WORDS = "sıfır bir iki üç dörd beş altı yeddi səkkiz doqquz".split()
 TENS = {10: "on", 20: "iyirmi", 30: "otuz", 40: "qırx", 50: "əlli", 60: "altmış", 70: "yetmiş", 80: "səksən", 90: "doxsan"}
-SCALE_WORDS = [(6, "milyon"), (9, "milyard")]
+SCALE_WORDS = [(6, "milyon"), (9, "milyard"), (12, "trilyon"), (15, "katrilyon")]
 FRONT_ROUNDED, BACK_ROUNDED, BACK, FRONT = "öü", "ou", "aı", "eəi"
 SUFFIX_FORMS = {"inci": "inci", "ici-back": "ıncı", "uncu": "uncu", "uncu-front": "üncü", "nci": "nci", "nci-back": "ncı"}
 
@@ -102,7 +121,7 @@ def cardinal():
     rules = [R("-x", "mənfi →→", MINUS)] + [R(i, w, ZERO if i == 0 else None) for i, w in enumerate(UNIT_WORDS)]
     rules += [R(v, f"{w}[ →→]") for v, w in TENS.items()]
     rules += [R(100, "yüz[ →→]", HUNDRED), R(200, "←← yüz[ →→]"), R(1000, "min[ →→]", THOUSAND), R(2000, "←← min[ →→]")]
-    rules += [R(10 ** e, f"←← {w}[ →→]", MILYON) for e, w in SCALE_WORDS]
+    rules += [R(10 ** e, f"←← {w}[ →→]", SCALE_SOURCES.get(e, MILYON)) for e, w in SCALE_WORDS]
     return rules
 
 
@@ -131,9 +150,9 @@ for name in ("da", "də"):
 for name, text in SUFFIX_FORMS.items():
     if name == "nci-back": continue  # no ten or scale word ends in a back vowel
     rulesets[f"ordinal-{name}"] = {"source": SUFFIX, "rules": [R(0, text), R(1, " =%ordinal=")]}
-maximum = "9" * 12
+maximum = "9" * 18
 block = {
-    "source": COMPOUND + ". " + SAY + ". The block counts in the short scale of the lexicon, up to milyard.",
+    "source": COMPOUND + ". " + SAY + ". The block counts in the short scale of the lexicon, up to katrilyon (10^15). The writer stops at 10^18 - 1 because no saved source names a word for 10^18.",
     "rulesets": rulesets,
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
               "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum}},
