@@ -2902,7 +2902,7 @@ class TestSpell(unittest.TestCase):
 
     def test_a_language_with_no_writer_raises_unsupported_language(self):
         with self.assertRaises(UnsupportedLanguageError):
-            spell("1", "fi")
+            spell("1", "et")
         with self.assertRaises(UnsupportedLanguageError):
             spell("1", "xx")
 
