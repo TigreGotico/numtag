@@ -104,7 +104,7 @@ SILVER_CARD = ("SILVER: «neliteist» follows the pattern of «kolmteist»; no s
                "EKK example")
 SILVER_ORD = ("SILVER: no saved text prints «kahekümnes», «neljakümnes», «seitsmekümnes», «kaheksakümnes», "
               "«üheksakümnes», «kuuesajas», «neljasajas», «seitsmesajas», «kaheksasajas», «üheksasajas», "
-              "«neljateistkümnes», «viieteistkümnes», «seitsmeteistkümnes», «kaheksateistkümnes», "
+              "«viieteistkümnes», «seitsmeteistkümnes», «kaheksateistkümnes», "
               "«üheksateistkümnes», the genitives «kaheksasaja», «neljateistkümne», «kuueteistkümne», "
               "«seitsmeteistkümne» and «üheksateistkümne»; each follows the "
               "pattern of the printed forms «kolmekümnes», «viiekümnes», «kahesajas», «kolmeteistkümnes», "
@@ -128,9 +128,10 @@ FRACTION = (ak("45", "Nt üks kolmandik, kaks viiendikku, viis kaheteistkümnend
 VEERAND = (os_("veerand", "veerand < 2 e : -i > neljandik", "Veerand raamatut v raamatust on loetud") + ". «veerandit» "
            "after a count above 1 follows the partitive of the entry «veerand < 2 e : -i >»; "
            + WIKT.format("veerand") + " has it too")
-PART_NOTE = ("A part word exists for the denominators 3 and 4; the reader reads no other, so the writer has no rule for "
-             "any other denominator and raises UnsupportedFormError. 1/2 is «pool»; the writer has no other count of "
-             "«pool»")
+PART_NOTE = ("The et writer has a part word for the denominators 3 and 4 only. Estonian has more («kaks viiendikku», "
+             "Arvukirjutus p. 45), but the reader reads no other counted part word (#773), so the writer has no rule "
+             "for any other denominator and raises UnsupportedFormError. 1/2 is «pool»; the writer has no other count "
+             "of «pool»")
 
 UNITS = ("null", "üks", "kaks", "kolm", "neli", "viis", "kuus", "seitse", "kaheksa", "üheksa")
 GENITIVE = ("", "ühe", "kahe", "kolme", "nelja", "viie", "kuue", "seitsme", "kaheksa", "üheksa")
