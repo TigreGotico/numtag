@@ -31,7 +31,7 @@ def say(value, lang, form=SpokenForm.CARDINAL):
 
 
 print(say("21", "en"))
-print(say("3", "fi"))
+print(say("3", "et"))
 print(say("3", "an", form=SpokenForm.ORDINAL))
 print(say("-1", "kab"))
 print(say("1" + "0" * 40, "en"))
@@ -68,7 +68,7 @@ from numtag import SpokenForm, spell
 
 calls = [
     (("3", "ko"), {}),
-    (("3", "fi"), {}),
+    (("3", "et"), {}),
     (("3", "an"), {"form": SpokenForm.ORDINAL}),
     (("3/4", "an"), {}),
     (("2.5", "en"), {"decimals": "fraction"}),
@@ -91,7 +91,7 @@ for args, options in calls:
 
 ```text
 UnsupportedLanguageError | - | no lexicon for language 'ko'
-NoWriterError | - | no writer for language 'fi'
+NoWriterError | - | no writer for language 'et'
 UnsupportedFormError | form | an: no ordinal form
 UnsupportedFormError | form | an: no fraction form
 UnsupportedFormError | decimal | en: no fraction reading of decimals
@@ -130,10 +130,10 @@ True
 ... except numtag.UnsupportedFormError as error:
 ...     print(error.missing)
 sign
->>> spell("1", "fi")
+>>> spell("1", "et")
 Traceback (most recent call last):
   ...
-numtag.writer.NoWriterError: no writer for language 'fi'
+numtag.writer.NoWriterError: no writer for language 'et'
 ```
 
 ## Ask first: capabilities
@@ -142,10 +142,10 @@ numtag.writer.NoWriterError: no writer for language 'fi'
 
 ```python
 >>> import numtag
->>> "it" in numtag.languages(), "fi" in numtag.languages(), "fi" in numtag.writer_languages()
+>>> "it" in numtag.languages(), "et" in numtag.languages(), "et" in numtag.writer_languages()
 (True, True, False)
->>> numtag.capabilities("fi")
-{'lang': 'fi', 'writer': False, 'negative': False}
+>>> numtag.capabilities("et")
+{'lang': 'et', 'writer': False, 'negative': False}
 >>> numtag.capabilities("xx")
 {'lang': 'xx', 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
 >>> numtag.capabilities("en")["negative"], numtag.capabilities("kab")["negative"]
