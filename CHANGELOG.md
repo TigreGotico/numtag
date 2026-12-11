@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.16.0a1](https://github.com/TigreGotico/numtag/tree/4.16.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.15.0a1...4.16.0a1)
+
+**Merged pull requests:**
+
+- feat\(hu\): write the odd halves «\<whole\> és fél» above 199/2 [\#813](https://github.com/TigreGotico/numtag/pull/813) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.15.0a1](https://github.com/TigreGotico/numtag/tree/4.15.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.1a1...4.15.0a1)
@@ -681,10 +689,6 @@
 ## [0.59.0a1](https://github.com/TigreGotico/numtag/tree/0.59.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.1a2...0.59.0a1)
-
-**Merged pull requests:**
-
-- feat\(ar\): cardinal writer with gender [\#561](https://github.com/TigreGotico/numtag/pull/561) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.1a2](https://github.com/TigreGotico/numtag/tree/0.58.1a2) (2026-12-02)
 
