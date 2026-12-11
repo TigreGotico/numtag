@@ -1,0 +1,328 @@
+"""Write the writer block of fy (West Frisian cardinals, ordinals, decimals and fractions).
+
+usage: python scripts/writer_fy.py [fy] [--check] [--silver]
+
+CLDR has no RBNF for fy (common/rbnf at unicode-org/cldr c0b65ae has no fy.xml), so every rule comes from the three
+Taalportaal pages in Papers/Languages/Germanic/Frisian/. A unit stands before «en» and the ten (ienentweintich); a
+hundred and a thousand take their count in one word (twahûndert, seistûzen); miljoen and miljard stand apart
+(fjouwer miljoen). An ordinal takes -de below 20 and -ste above, on the last word only. A fraction is a cardinal and
+an ordinal (trije fjirde), with the special forms «in heal» and «in kwart».
+
+``--silver`` lists, for each spelling that the writer gives, whether a saved text prints it, and each printed
+numeral that the writer never gives. The set PRINTED is the result of that search; the script asserts that it
+holds when the saved files are on this machine.
+"""
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from splice_writer import splice
+
+ROOT = Path(__file__).parents[1]
+LEXICON = ROOT / "numtag/lexicon/fy.json"
+PAPERS = "Papers/Languages/Germanic/Frisian/"
+VAULT = Path.home() / "Vault/TigreGotico" / PAPERS
+FILES = {"cardinal": "taalportaal_fy_cardinal_numbers.txt", "ordinal": "taalportaal_fy_ordinal_numbers.txt",
+         "fraction": "taalportaal_fy_fractions.txt"}
+GLOSS = ("wiktionary_fy_hundert.html", "wiktionary_fy_ienentweintich.html", "wikivoyage_phrasebook.md")
+NO_CLDR = "CLDR has no RBNF for fy: common/rbnf at unicode-org/cldr c0b65ae has no fy.xml"
+
+
+def saved(file: str) -> str | None:
+    path = VAULT / file
+    return path.read_text(encoding="utf-8") if path.exists() else None
+
+
+def quote(kind: str, text: str) -> str:
+    """The quote in straight double quotes; where the saved file is on this machine, the text must be in it."""
+    body = saved(FILES[kind])
+    if body is not None:
+        assert text in body, (kind, text)
+    return f'"{text}"'
+
+
+# ---- the search of the saved texts -------------------------------------------------------------------------------
+
+FOLD = str.maketrans("ûúùâàêéèëôòîïü", "uuuaaeeeeooiiu")
+# older and Dutch-influenced spellings of the numeral words, folded to the current spelling
+OLD = (("tûzend", "tûzen"), ("tuzend", "tuzen"), ("milljoen", "miljoen"), ("milliard", "miljard"))
+
+
+def variants(token: str) -> set[str]:
+    """The spellings that one printed token stands for: an optional part «(s)» or «(en)» both ways, hyphens as a
+    compound boundary (joined, and each part alone), and the folded spellings."""
+    out = {token}
+    while any("(" in t and ")" in t[t.index("("):] for t in out):
+        out = {v for t in out
+               for v in ((re.sub(r"\(([^)]*)\)", r"\1", t, count=1), re.sub(r"\([^)]*\)", "", t, count=1))
+                         if re.search(r"\([^)]*\)", t) else (t,))}
+    out = {t.replace("(", "").replace(")", "") for t in out}
+    more = set()
+    for t in out:
+        t = t.strip("-")
+        more |= {t, t.replace("-", "")} | set(t.split("-"))
+    out = {t for t in more if t}
+    for old, new in OLD:
+        out |= {t.replace(old, new) for t in out}
+    return out | {t.translate(FOLD) for t in out}
+
+
+def words(text: str) -> list[str]:
+    text = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", text, flags=re.S)
+    text = unicodedata.normalize("NFC", text).lower().replace("­", "")
+    return re.findall(r"[^\s,.;:!?\"'«»=*+/\[\]{}|]+", text)
+
+
+def search_set(files) -> dict[str, set[int]] | None:
+    """Each spelling that a saved text prints, with the positions where it stands; None without the files."""
+    if saved(FILES["cardinal"]) is None:
+        return None
+    index: dict[str, set[int]] = {}
+    base = 0
+    for text in filter(None, (saved(f) for f in files)):
+        tokens = words(text)
+        for i, token in enumerate(tokens):
+            for v in variants(token):
+                index.setdefault(v, set()).add(base + i)
+        base += len(tokens) + 1
+    return index
+
+
+def printed(form: str, index: dict[str, set[int]]) -> bool:
+    """Whether a saved text prints the spelling, in any notation that ``variants`` joins: one word, or the same
+    words in a row, or the words joined."""
+    form = unicodedata.normalize("NFC", form).lower()
+    for spelling in {form, form.translate(FOLD)}:
+        if spelling.replace(" ", "") in index or (
+                " " in spelling and set.intersection(*({p - i for p in index.get(w, ())}
+                                                      for i, w in enumerate(spelling.split())))):
+            return True
+    return False
+
+
+INDEX = search_set(FILES.values())
+INDEX_OTHER = search_set(GLOSS)
+
+UNITS = ("nul", "ien", "twa", "trije", "fjouwer", "fiif", "seis", "sân", "acht", "njoggen")
+TEENS = ("tsien", "alve", "tolve", "trettjin", "fjirtjin", "fyftjin", "sechstjin", "santjin", "achttjin", "njoggentjin")
+TENS = {20: "tweintich", 30: "tritich", 40: "fjirtich", 50: "fyftich", 60: "sechstich", 70: "santich", 80: "tachtich",
+        90: "njoggentich"}
+# The ordinal of 1 to 19: the printed variants that the reader reads (fyfte, sechste).
+ORD_UNITS = ("nulde", "earste", "twadde", "tredde", "fjirde", "fyfte", "sechste", "sânde", "achtste", "njoggende")
+ORD_TEENS = ("tsiende", "alfde", "tolfde", "trettjinde", "fjirtjinde", "fyftjinde", "sechstjinde", "santjinde",
+             "achttjinde", "njoggentjinde")
+# 10^exponent, the scale word
+SCALES = [(6, "miljoen"), (9, "miljard"), (12, "biljoen")]
+
+
+def cardinal_word(n: int) -> str:
+    """The spelling of 0 to 99."""
+    if n < 10:
+        return UNITS[n]
+    if n < 20:
+        return TEENS[n - 10]
+    ten, unit = n // 10 * 10, n % 10
+    return TENS[ten] if not unit else UNITS[unit] + "en" + TENS[ten]
+
+
+def ordinal_word(n: int) -> str:
+    """The spelling of the ordinal 1 to 99."""
+    if n < 10:
+        return ORD_UNITS[n]
+    if n < 20:
+        return ORD_TEENS[n - 10]
+    ten, unit = n // 10 * 10, n % 10
+    return (UNITS[unit] + "en" if unit else "") + TENS[ten] + "ste"
+
+
+# The spellings whose printing is checked: 0 to 99, the hundreds, 1000 to 9000, the ordinals 1 to 99.
+CHECKED = ([cardinal_word(n) for n in range(100)] + [UNITS[n] + "hûndert" for n in range(2, 10)]
+           + ["hûndert", "tûzen", "miljoen", "miljard", "biljoen"] + [UNITS[n] + "tûzen" for n in range(2, 10)]
+           + [ordinal_word(n) for n in range(1, 100)] + ["hûndertste", "tûzenste", "twahûndertste", "twatûzenste"])
+
+# The spellings of CHECKED that a saved text prints. ``python scripts/writer_fy.py --silver`` computes them.
+PRINTED = frozenset("""
+acht achtste achttjin alfde alve biljoen earste fiif fiifentweintich fjirde fjirtich fjirtichste fjirtjin fjirtjinde
+fjouwer fjouwerentritich fjouwerhûndert fyfte fyftich fyftichste fyftjin fyftjinde hûndert hûndertste ien ienentritich
+ienentweintich miljard miljoen njoggen njoggende njoggentich njoggentichste njoggentjin nul santich santichste santjin
+santjinde sechste sechstich sechstichste sechstjin seis seishûndert seistûzen sân sânde tachtich tachtichste tolfde
+tolve tredde trettjin trettjinde trije trijeensechstich trijehûndert tritich tritichste tsien tsiende twa twadde
+twaentritich twaentweintich tweintich tweintichste tûzen tûzenste
+""".split())
+# Those printed in no Taalportaal page but in the Wiktionary or Wikivoyage copies of the library.
+PRINTED_OTHER = frozenset("""
+trijeentweintich twahûndert twatûzen
+""".split())
+if INDEX is not None and "--silver" not in sys.argv:
+    FOUND = {form for form in CHECKED if printed(form, INDEX)}
+    assert FOUND == PRINTED, ("PRINTED is stale", sorted(FOUND ^ PRINTED))
+    OTHER = {form for form in CHECKED if form not in FOUND and printed(form, INDEX_OTHER)}
+    assert OTHER == PRINTED_OTHER, ("PRINTED_OTHER is stale", sorted(OTHER ^ PRINTED_OTHER))
+
+
+def say(n: int, ordinal: bool = False) -> str:
+    return ordinal_word(n) if ordinal else cardinal_word(n)
+
+
+# ---- sources -----------------------------------------------------------------------------------------------------
+
+CARD = "Taalportaal, «Cardinal numbers» (Dyk, de Vries, Weening 2015; " + PAPERS + "taalportaal_fy_cardinal_numbers.txt)"
+ORD = "Taalportaal, «Ordinal numbers» (Dyk, Weening 2015; " + PAPERS + "taalportaal_fy_ordinal_numbers.txt)"
+FRAC = "Taalportaal, «Fractions» (Dyk, Weening; " + PAPERS + "taalportaal_fy_fractions.txt)"
+TABLE = quote("cardinal", "Table 2 1 ien 12 tolve (tolf) 30 tritich 2 twa 13 trettjin 40 fjirtich 3 trije 14 fjirtjin 50 fyftich "
+              "4 fjouwer 15 fyftjin 60 sechtich 5 fiif 16 sechtjin 70 santich 6 seis 17 santjin 80 tachtich 7 sân 18 achttjin "
+              "90 njoggentich 8 acht 19 njoggentjin 100 hûndert 9 njoggen 20 tweintich 1000 tûzen 10 tsien 21 ienentweintich "
+              "1.000.000 miljoen 11 alve (âlf) 22 twaentweintich 1.000.000.000 miljard")
+S_ALLOMORPH = quote("cardinal", "sech(s)- in sech(s)tjin sixteen and sech(s)tich sixty")
+EN_BELOW = quote("cardinal", "In numbers below 100, the conjunction element is obligatory: ienentweintich twenty-one vs "
+                 "*ientwintich twenty-one")
+EN_ABOVE = quote("cardinal", "The conjunction element en can be omitted in numbers above 100.")
+MULTIPLE = quote("cardinal", "trijehûndert 3*100 three hundred , seistûzen 6*1000 six thousand , fjouwerentritich-miljoen "
+                 "34*1000000 thirty four million")
+APART = quote("cardinal", "c. fjouwer miljoen / miljard boeken four million / billion books")
+ALONE = quote("cardinal", "Hûndert one-hundred and tûzen thousand are different from miljoen million and miljard billion , "
+                          "in that they can be used without a preceding numeral (a), where miljoen and miljard cannot (b) "
+                          "and (c)")
+SPACED = quote("cardinal", "tûzen fjouwerhûndert ienentweintich thousand four.hundred one.and.twenty")
+NUM363 = quote("cardinal", "the number 363 is trijehûnderttrije-en-sechtich (3*100)+(3+60)")
+BILJOEN = quote("cardinal", "miljoen million , miljard billion and biljoen ten to the power twelve")
+ORD_TABLE = quote("ordinal", "Table 1 0 nul-de 10 tsien-de 50 fyftich-ste 1 earste 11 alf-de 60 sech(s)tich-ste 2 twad-de 12 "
+                  "tolf-de 70 santich-ste 3 tred-de 13 trett(s)jin-de 80 tachtich-ste 4 fjir-de 14 fjirt(s)jin-de 90 "
+                  "njoggentich-ste 5 fiif-de 15 fyftjin-de 100 hûndert-ste 6 sech(s)-de 20 twintich-ste 1000 tûzen-ste 7 "
+                  "sân-de 21 ienentwintich-ste 1.000.000 miljoen-ste 8 acht-ste 30 tritich-ste 1.000.000.000 miljard-ste 9 "
+                  "njoggen-de 40 fjirtich-ste")
+ORD_SUFFIX = quote("ordinal", "Ordinals above the number 19 all take the suffix -ste . The suffix -de occurs on the ordinals "
+                   "below 20 when the cardinal number ends in a voiced segment, as in san-de seventh , njoggen-de ninth , "
+                   "fjirtjin-de fourteenth .")
+ORD_VARIANTS = quote("ordinal", "fiifde fifth (also fyfte and fyfste ), sechde sixth (also: sechsde/sechste sixth ), alfde "
+                     "eleventh (also: alfte/alfste eleventh ) and tolfde twelfth")
+ORD_LAST = quote("ordinal", "Ordinals for complex numerals are created by using the ordinal form of the last numeral only. For "
+                 "example: hûndert-fjirtich-ste 140th vs. *hûnderste-fjirtich .")
+ORD_FIRST = quote("ordinal", "Irregular forms of ordinals such as earste first recur in the ordinals for complex numerals ( "
+                  "hûndert en earste one hundred first , not *hûndert en iende )")
+FRACTION = quote("fraction", "Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal "
+                 ", such as trije fjirde three fourth three quarters . There are special forms for heal half half and in "
+                 "kwart a quarter a quarter (but also in fjirde a fourth a quarter ).")
+FRACTION_ANY = quote("fraction", "ien sânde one seventh 1/7 , twa sechsde two sixth 2/6 . In fractions, only one word order is "
+                     "possible, viz., cardinal before ordinal")
+FRACTION_MIXED = quote("fraction", "trije-en-fiif-achtste three and five eighth 3 5/8 , twa en in heal two and a half 2 and 1/2")
+FRACTION_PLURAL = quote("fraction", "Twa fjirde part two fourth part Two fourth part")
+DECIMAL = (quote("fraction", "twa komma sân two comma seven two point seven (= 2.7)") + "; "
+           + quote("fraction", "fjouwerentritich komma ien acht ien four.and.thirty comma one eight one thirty-four point "
+                   "onehundred and eighty-one (= 34.181)") + "; "
+           + quote("fraction", "An idiom built on this construction schema is nul komma nul zero comma zero zero, nothing"))
+SILVER_NEGATIVE = ("SILVER: no saved text prints a negative number; «min» is the word of the lexicon entry, and the reader "
+                   "reads it")
+
+
+def where(form: str, pattern: str, page: str = CARD) -> str:
+    """The source of one spelling: its page when a saved text prints it, else the pattern that it follows."""
+    if form in PRINTED:
+        return f"{page} prints «{form}»"
+    if form in PRINTED_OTHER:
+        return f"«{form}» is printed in the Wikivoyage or Wiktionary copy of the library; {pattern}"
+    return f"SILVER: no saved text prints «{form}»; {pattern}"
+
+
+def R(value, text, source=None):
+    rule = {"value": str(value), "text": text + ";"}
+    if source:
+        rule["source"] = source
+    return rule
+
+
+# ---- rule sets ---------------------------------------------------------------------------------------------------
+
+def cardinal_rules():
+    rules = [R("-x", "min →→", SILVER_NEGATIVE)]
+    for n in range(100):
+        word = cardinal_word(n)
+        if n < 21 or n % 10 == 0:
+            source = where(word, "the word of Table 2, with «(s)» of «sech(s)tich» and «sech(s)tjin» written «s»" if n in (16, 60) else "Table 2")
+            if n in (16, 60):
+                source = where(word, "Table 2 prints «sechtjin» and «sechtich», the allomorphy text «sech(s)tjin» and «sech(s)tich»") \
+                    + ": " + S_ALLOMORPH
+            elif n == 0:
+                source = where(word, "the zero of the idiom «nul komma nul»", FRAC)
+            elif n == 1:
+                source = TABLE
+        else:
+            source = where(word, "a unit, «en» and the ten, as «ienentweintich»") + "; " + EN_BELOW
+        rules.append(R(n, word, source))
+    rules += [R(100, "hûndert[→→]", ALONE + "; " + EN_ABOVE + ": the writer leaves «en» out, as «hûndertienentachtich» does ("
+                + quote("fraction", "fjouwerentritich komma hûndertienentachtich") + ")"),
+              R(200, "←←hûndert[→→]", MULTIPLE + "; " + NUM363 + ": a hundred is joined to its rest"),
+              R(1000, "tûzen[ →→]", ALONE + "; " + SPACED + "; the rest after «tûzen» stands apart, as in the printed example. The printed example also spaces «fjouwerhûndert» "
+                "from «ienentweintich»; the writer joins a hundred and its rest, as in " + NUM363),
+              R(2000, "←←tûzen[ →→]", MULTIPLE + "; SILVER: no saved text prints a count of more than one word before «tûzen»; "
+                "the count is joined to it, as «seistûzen»")]
+    for exponent, word in SCALES:
+        source = APART + "; " + BILJOEN if exponent == 12 else APART
+        rules.append(R(10 ** exponent, f"←← {word}[ →→]", source if exponent != 6 else APART + "; " + ALONE + ": «miljoen» has its count, «ien miljoen»"))
+    return rules
+
+
+def ordinal_rules():
+    rules = []
+    for n in range(1, 100):
+        word = ordinal_word(n)
+        rules.append(R(n, word, where(word, "the ordinal ending of the cardinal; " + ORD_SUFFIX, ORD) if n > 1
+                       else ORD_TABLE + "; " + ORD_FIRST))
+    rules += [R(100, "hûndert→%ordinal-hundred→", ORD_TABLE + "; " + ORD_LAST),
+              R(200, "←%cardinal←hûndert→%ordinal-hundred→", "SILVER: no saved text prints «twahûndertste»; " + ORD_LAST),
+              R(1000, "tûzen→%ordinal-thousand→", ORD_TABLE),
+              R(2000, "←%cardinal←tûzen→%ordinal-thousand→", "SILVER: no saved text prints «twatûzenste»; " + ORD_LAST)]
+    return rules
+
+
+ordinal_source = (ORD_TABLE + "; " + ORD_SUFFIX + "; " + ORD_VARIANTS + ": the writer gives «fyfte» and «sechste», the "
+                  "variants that the reader reads. " + ORD_LAST + " SILVER: no saved text prints «hûndertearste»; the text prints «hûndert en earste» ("
+                  + ORD_FIRST + "), and the writer leaves «en» out as the cardinal does (" + EN_ABOVE + ")")
+ordinal_hundred = [R(0, "ste"), R(1, "=%ordinal=")]
+ordinal_thousand = [R(0, "ste"), R(1, " =%ordinal=")]
+rulesets = {
+    "cardinal": {"source": NO_CLDR + ". " + TABLE + "; " + EN_BELOW + "; " + MULTIPLE + "; " + APART, "rules": cardinal_rules()},
+    "ordinal": {"source": NO_CLDR + ". " + ordinal_source, "rules": ordinal_rules()},
+    "ordinal-hundred": {"source": ORD_LAST + " A part of «ordinal»", "rules": ordinal_hundred},
+    "ordinal-thousand": {"source": ORD_LAST + " A part of «ordinal»", "rules": ordinal_thousand},
+}
+# A denominator has a part word from 3 to 10. The reader reads no fraction with a denominator above 10 (numtag issue 792), and the
+# count of 2 has no word, so any other denominator raises UnsupportedFormError.
+part = [rule for rule in ordinal_rules() if rule["value"] != "-x" and 3 <= int(rule["value"]) <= 10]
+part = [R(2, "=%no-part=")] + part + [R(11, "=%no-part=")]
+rulesets["part"] = {"source": FRACTION + "; " + FRACTION_ANY + ": the part word is the ordinal of the denominator, with no "
+                    "plural (" + FRACTION_PLURAL + "). The writer has the part words of the denominators 3 to 10. The "
+                    "reader reads no fraction with a denominator above 10 (numtag issue 792), and reads «twa heal» as "
+                    "two numbers, so the writer has no rule for another denominator and raises UnsupportedFormError. The numerators "
+                    "are 1 to 19: the reader reads a round ten or hundred before a part word as an ordinal (numtag issue 796), "
+                    "and «nul» before a part word as an ordinal (numtag issue 797). "
+                    "1/2 is «in heal» and 1/4 is «in kwart»; the writer has no other count of «heal»", "rules": part}
+rulesets["no-part"] = {"source": "A rule set with no rule: a denominator that has no word raises", "rules": []}
+
+block = {
+    "source": NO_CLDR + ". " + TABLE + ". West Frisian counts in the long scale of this lexicon: miljard is 10^9 and biljoen "
+              "10^12 (" + BILJOEN + "). The writer ends below 10^15: no saved text names a larger scale word.",
+    "rulesets": rulesets,
+    "forms": {
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "9" * 15},
+        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "999999"},
+    },
+    "decimal": {"word": "komma", "places": 3, "read": "digits", "source": DECIMAL + ". The writer reads each decimal digit "
+                "(the form «ien acht ien»); the printed form «komma hûndertienentachtich» is the reading with decimals=\"number\", whose spelling of 200 or "
+                "more does not read back (numtag issue 795)."},
+    "fraction": {"mixed": False, "limit": 10, "single": "ien {denominator}", "named": {},
+                 "words": {"1/2": "in heal", "1/4": "in kwart"}, "denominator": "{cardinal}",
+                 "by_count": [{"count": r"[1-9]|1\d", "ruleset": "part"}, {"count": r"\d+", "ruleset": "no-part"}],
+                 "source": FRACTION + "; " + FRACTION_ANY + "; " + FRACTION_MIXED + ". The writer gives no mixed number: a "
+                           "fraction above 1 reads the numerator and the part word («njoggen achtste» for 9/8). The "
+                           "denominators are 3 to 10 and the numerators 1 to 19, the limits of the reader (numtag issues 792, 796 and 797), and "
+                           "the writer's own."},
+}
+if "--silver" in sys.argv:
+    print("PRINTED =", sorted(f for f in CHECKED if printed(f, INDEX)))
+    print("PRINTED_OTHER =", sorted(f for f in CHECKED if not printed(f, INDEX) and printed(f, INDEX_OTHER)))
+    print("NOT PRINTED", len([f for f in CHECKED if not printed(f, INDEX)]), "of", len(CHECKED))
+    sys.exit()
+splice(LEXICON, block, check="--check" in sys.argv)

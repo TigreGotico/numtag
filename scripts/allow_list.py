@@ -1904,6 +1904,88 @@ def category_he(row, got):
         elif plain != mine: return None
         return hr_key(reasons) if reasons and he_reads(row, mine) else None
     return None
+FY_JSON = "numtag/lexicon/fy.json, the writer"
+FY_ONP = "ovos-number-parser 0.32.1a3 numbers_fy.py"
+FY_TP = "Taalportaal, «{}» (Papers/Languages/Germanic/Frisian/taalportaal_fy_{}.txt)"
+FY_CARD, FY_ORD, FY_FRAC = (FY_TP.format("Cardinal numbers", "cardinal_numbers"), FY_TP.format("Ordinal numbers", "ordinal_numbers"),
+                            FY_TP.format("Fractions", "fractions"))
+SRC.update({
+ "fy_one_count": FY_CARD + ": \"Hûndert one-hundred and tûzen thousand are different from miljoen million and miljard billion , in that they can be used without a preceding numeral (a), where miljoen and miljard cannot (b) and (c)\"; " + FY_ONP + " writes a count of «ien» before «hûndert» and «tûzen» («ienhûndert», «ientûzen»); " + FY_JSON + " writes «hûndert» and «tûzen» alone.",
+ "fy_space_tusen": FY_CARD + ": \"tûzen fjouwerhûndert ienentweintich thousand four.hundred one.and.twenty\": the rest of a number stands apart after «tûzen»; " + FY_ONP + " joins the rest to «tûzen» («ientûzenienhûndert»); " + FY_JSON + " writes a space.",
+ "fy_trailing_space": "numtag docs/lexicon-format.md: \"runs of spaces become one space, and the ends are trimmed\"; " + FY_ONP + " leaves a space after a scale word with no rest («ien miljoen », «ien miljoen  komma fiif»).",
+ "fy_decimal_zeros": FY_FRAC + ": \"twa komma sân two comma seven two point seven (= 2.7)\": the decimals stop at the last digit; " + FY_ONP + " pads the decimals with «nul» to the places of the call, three by default («ien komma fiif nul nul»); " + FY_JSON + " writes the digits that the value has.",
+ "fy_ordinal_ending": FY_ORD + ": \"Ordinals above the number 19 all take the suffix -ste . The suffix -de occurs on the ordinals below 20 when the cardinal number ends in a voiced segment\"; \"nulde zero , twadde second , tredde third , fjirde fourth , fiifde fifth (also fyfte and fyfste )\"; \"Irregular forms of ordinals such as earste first recur in the ordinals for complex numerals ( hûndert en earste one hundred first , not *hûndert en iende )\"; " + FY_ONP + " adds «ste» to the cardinal of the last two digits for 1 to 19 («trijeste», «fjouwerste», «ienste», «alveste»); " + FY_JSON + " writes the printed ordinal.",
+ "fy_ordinal_above_maximum": FY_JSON + " ordinal form has the maximum 999999, the writer's own limit: the reader reads no ordinal of a scale word with «-ste» (numtag issue 793), so spell raises ValueError above it; " + FY_ONP + " writes the cardinal of the scale word and «ste», or raises NotImplementedError for a very large number.",
+ "fy_ordinal_zero": FY_JSON + " ordinal form has the minimum 1, the writer's own limit: the reader reads no «nulde» (numtag issue 791), so spell raises ValueError for 0; " + FY_ORD + " prints \"nulde zero\"; " + FY_ONP + " writes «nulste».",
+ "fy_ordinal_negative": FY_JSON + " ordinal form has the minimum 1, so spell raises ValueError for a negative ordinal; " + FY_ONP + " returns the digits unchanged.",
+ "fy_above_maximum": FY_JSON + " cardinal form has the maximum 10^15 - 1, the writer's own limit: no saved text names a scale word above «biljoen» (" + FY_CARD + ": \"miljoen million , miljard billion and biljoen ten to the power twelve\"), so spell raises ValueError above it; " + FY_ONP + " writes a larger scale word («biljard», «triljoen», «triljard») or, for a very large number, returns the digits unchanged.",
+ "fy_part_denominator": FY_JSON + " has a part word for the denominators 3 to 10 only: the reader reads no fraction with a denominator above 10 (numtag issue 792), so spell raises UnsupportedFormError, a ValueError; " + FY_FRAC + ": \"ien sânde one seventh 1/7 , twa sechsde two sixth 2/6\"; " + FY_ONP + " writes the count and the ordinal of the denominator.",
+ "fy_part_numerator": FY_JSON + " has a count of 1 to 19 before a part word: the reader reads a round ten or hundred before a part word as an ordinal («tweintich tredde» is the ordinal 23, numtag issue 796), so spell raises UnsupportedFormError, a ValueError, for a larger numerator; " + FY_FRAC + ": \"a definite cardinal and a definite ordinal\"; " + FY_ONP + " writes the count and the ordinal of the denominator.",
+ "fy_part_zero": FY_JSON + " has no rule for a fraction with the numerator 0: the reader reads «nul fyfte» as the ordinal 5 (numtag issue 797), so spell raises UnsupportedFormError, a ValueError; " + FY_ONP + " writes «nul» and the ordinal of the denominator.",
+ "fy_half_count": FY_JSON + " writes 1/2 as «in heal» and no other count of «heal»: " + FY_FRAC + " prints \"twa en in heal two and a half\" and no counted «heal», and the reader reads «twa heal» as two numbers, so spell raises UnsupportedFormError, a ValueError, for n/2 with another n; " + FY_ONP + " writes «ien en ien heal».",
+ "fy_half_article": FY_FRAC + ": \"twa en in heal two and a half 2 and 1/2\": the half has the article «in»; " + FY_ONP + " writes «ien heal»; " + FY_JSON + " writes «in heal».",
+ "fy_quarter": FY_FRAC + ": \"There are special forms for heal half half and in kwart a quarter a quarter (but also in fjirde a fourth a quarter )\"; " + FY_ONP + " writes «ien fjirde»; " + FY_JSON + " writes the special form «in kwart».",
+ "fy_fraction_improper": FY_FRAC + ": \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\": the cardinal has no limit, and the page prints a mixed number too (\"trije-en-fiif-achtste three and five eighth 3 5/8\"); " + FY_ONP + " writes a whole part, «en» and the part; " + FY_JSON + " writes a fraction above 1 as the numerator and the part word.",
+})
+FY_HAND_ORD = {1: "earste", 2: "twadde", 3: "tredde", 4: "fjirde", 5: "fyfte", 6: "sechste", 7: "sânde", 8: "achtste", 9: "njoggende",
+               10: "tsiende", 11: "alfde", 12: "tolfde", 13: "trettjinde", 14: "fjirtjinde", 15: "fyftjinde", 16: "sechstjinde",
+               17: "santjinde", 18: "achttjinde", 19: "njoggentjinde"}  # Taalportaal, «Ordinal numbers», Table 1 and the text
+FY_ONP_CARD = {r["arg"]: r["out"] for r in gw.stored() if r["lang"] == "fy" and r["fn"] == "number" and "kw" not in r and isinstance(r["arg"], int) and 0 <= r["arg"] < 100}
+def fy_reads(row, text):
+    mentions = tag_numbers(text, "fy")
+    if len(mentions) != 1 or mentions[0].char_span != (0, len(text)): return False
+    if row["fn"] == "ordinal" or row.get("kw", {}).get("ordinals"): return mentions[0].kind.name == "ORDINAL" and Fraction(mentions[0].value) == Fraction(str(row["arg"]))
+    if row["fn"] == "fraction":
+        top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
+        return Fraction(mentions[0].value) == top / bottom
+    return abs(Fraction(mentions[0].value) - Fraction(str(row["arg"]))) < Fraction(1, 10 ** row.get("kw", {}).get("places", 3))
+def category_fy(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction":
+        top, bottom = (int(x) for x in row["arg"].split("/"))
+        if got == {"err": "ValueError"}:
+            if bottom == 0 or out is None: return None
+            if abs(bottom) == 2: return "fy_half_count" if abs(top) != 1 else None
+            if abs(bottom) > 10: return "fy_part_denominator"
+            if top == 0: return "fy_part_zero"
+            return "fy_part_numerator" if abs(top) >= 20 else None
+        if out is None or mine is None or not fy_reads(row, mine): return None
+        words, onp = mine.split(), out.split()
+        if words[0] == onp[0] == "min": words, onp = words[1:], onp[1:]
+        if (abs(top), abs(bottom)) == (1, 2) and onp == ["ien", "heal"] and words == ["in", "heal"]: return "fy_half_article"
+        if (abs(top), abs(bottom)) == (1, 4) and onp == ["ien", "fjirde"] and words == ["in", "kwart"]: return "fy_quarter"
+        if abs(top) > abs(bottom) and "en" in onp and "en" not in words and onp[-1] == words[-1]: return "fy_fraction_improper"
+        return None
+    number = Fraction(str(row["arg"]))
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        if got == {"err": "ValueError"}:
+            if out is None and row.get("err") != "NotImplementedError": return None
+            if number < 0: return "fy_ordinal_negative"
+            return "fy_ordinal_zero" if number == 0 else "fy_ordinal_above_maximum" if number > 999999 else None
+        if not isinstance(out, str) or mine is None or not fy_reads(row, mine): return None
+        reasons, onp = [], out.strip()
+        last = int(number) % 100
+        if 1 <= last <= 19:
+            if not onp.endswith(FY_ONP_CARD[last] + "ste") or not mine.endswith(FY_HAND_ORD[last]): return None
+            onp = onp[:-len(FY_ONP_CARD[last] + "ste")] + FY_HAND_ORD[last]
+            reasons.append("fy_ordinal_ending")
+    else:
+        if got == {"err": "ValueError"}: return "fy_above_maximum" if out is not None and abs(number) >= 10 ** 15 else None
+        if kw.get("digits") == "number" and mine is not None and " komma " in mine and isinstance(out, str): return "digits_number"
+        if out is None or mine is None or not fy_reads(row, mine): return None
+        reasons, onp = [], out
+        if onp != " ".join(onp.split()): onp = " ".join(onp.split()); reasons.append("fy_trailing_space")
+        if " komma " in onp:
+            stripped = re.sub(r"( nul)+$", "", onp)
+            if stripped != onp and (str(row["arg"]).rstrip("0") != str(row["arg"]) or len(onp.split(" komma ")[1].split()) != kw.get("places", 3)): return None
+            if stripped != onp: onp = stripped; reasons.append("fy_decimal_zeros")
+    changed = re.sub(r"(?:(?<=^)|(?<=\s)|(?<=tûzen))ien(?=hûndert|tûzen)", "", onp)
+    if changed != onp: onp = changed; reasons.append("fy_one_count")
+    changed = re.sub(r"(?<=tûzen)(?=[a-zû])(?!ste$)", " ", onp)
+    if changed != onp: onp = changed; reasons.append("fy_space_tusen")
+    return hr_key(reasons) if reasons and onp == mine else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
