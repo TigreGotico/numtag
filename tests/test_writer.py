@@ -2052,7 +2052,7 @@ class TestMirandese(unittest.TestCase):
                 "2600000": "dous milhones i seicientos mil"}
         self.assertEqual({n: self.say(n) for n in rows}, {n: [t] for n, t in rows.items()})
         self.assertEqual([self.say(n, gender="feminine")[0] for n in ("300", "400", "500", "600", "700", "800")],
-                         ["trés cientas", "quatrocientas", "quenhientas", "seicientas", "sietecientas", "uitocientas"])
+                         ["trezientas", "quatrocientas", "quenhientas", "seicientas", "sietecientas", "uitocientas"])
 
     def test_the_masculine_and_the_feminine(self):
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22")],
@@ -2060,7 +2060,18 @@ class TestMirandese(unittest.TestCase):
         self.assertEqual([self.say(n, gender="feminine") for n in ("1", "2", "21", "22")],
                          [["ũa", "ua"], ["dues"], ["bint'i ũa", "bint'i ua"], ["bint'i dues"]])
         self.assertEqual(self.say("1", gender="neuter"), ["un"])
-        self.assertEqual(self.say("200", gender="feminine"), ["dues cientas"])
+        self.assertEqual(self.say("200", gender="feminine"), ["duzientas"])
+
+    def test_the_feminine_hundreds_200_and_300_are_one_word(self):
+        """SILVER: unattested in the corpora checked; by analogy with duzientos, trezientos and nuobecientas."""
+        rows = {"200": "duzientas", "300": "trezientas", "250": "duzientas i cinquenta", "312": "trezientas i doze"}
+        self.assertEqual({n: self.say(n, gender="feminine")[0] for n in rows}, rows)
+        for n, text in rows.items():
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "mwl")], [(text, n)])
+        for text, n in (("dues cientas", "200"), ("trés cientas", "300"), ("dues cientas i cinquenta", "250")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "mwl")], [(text, n)])
 
     def test_the_adenda_spelling_has_no_circumflex(self):
         rows = {"9": "nuobe", "19": "dezanuobe", "29": "bint'i nuobe", "900": "nuobecientos",
