@@ -61,20 +61,20 @@ def test_each_cell_of_the_table_spells_and_each_missing_cell_raises(lang):
     for form in ("cardinal", "ordinal"):
         if form not in table["forms"]:
             with pytest.raises(UnsupportedFormError):
-                spell("2", lang, form=form)
+                spell("3", lang, form=form)
             continue
         spec = table["forms"][form]
-        assert spell("2", lang, form=form)
+        assert spell("3", lang, form=form)
         for gender in spec["genders"]:
-            assert spell("2", lang, form=form, gender=gender)
+            assert spell("3", lang, form=form, gender=gender)
         for case, genders in spec["cases"].items():
             for gender in genders:
-                assert spell("2", lang, form=form, case=case, gender=gender), (form, case, gender)
+                assert spell("3", lang, form=form, case=case, gender=gender), (form, case, gender)
             if None not in genders:
                 with pytest.raises(ValueError):
-                    spell("2", lang, form=form, case=case)
+                    spell("3", lang, form=form, case=case)
         with pytest.raises(ValueError):
-            spell("2", lang, form=form, case="no-such-case")
+            spell("3", lang, form=form, case="no-such-case")
         assert spell(spec["maximum"], lang, form=form)
         with pytest.raises(ValueError):
             spell(str(int(spec["maximum"]) + 1), lang, form=form)
