@@ -43,12 +43,21 @@ ADENDA = ("M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Fil
           "Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), "
           "as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (" + CONV_DIPHTHONGS + ") stay in "
           "the lexicon for the reader")
+CORPUS = ("occurrences counted with `git grep -o -i <form>` in TigreGotico/pt2mirandese at commit "
+          "8fd8c5f8862fc77f32a316abc2d80148e1b48f0a, over gold/wikipedia_backtranslated.tsv and "
+          "gold/wikipedia_mined.tsv together")
 ONE_WORD_SOURCE = ("SILVER: the hundreds 400 to 900 are one word (\"quatrocientos\", \"quenhientos\", \"seicientos\", "
                    "\"sietecientos\", \"uitocientos\", \"nuobecientos\"), as \"duzientos\" and \"trezientos\". No printed "
-                   "rule gives it; the basis is corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for "
-                   "\"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 "
-                   "against 0; the mwl Wikipedia has only the one-word forms. The two-word forms (\"quatro cientos\", "
+                   "rule gives it; the basis is the " + CORPUS + ": \"duzientos\" 36 against 0 for \"dous cientos\", "
+                   "\"trezientos\" 26 against 2 for \"trés cientos\", \"quatrocientos\" 8 against 1 for \"quatro cientos\", "
+                   "\"quenhientos\" 13 against 0 for \"cinco cientos\", \"seicientos\" 7 against 0 for \"seis cientos\", "
+                   "\"sietecientos\" 4 against 0 for \"siete cientos\", \"uitocientos\" 1 against 0 for \"uito cientos\", "
+                   "\"nuobecientos\" 7 against 1 for \"nuobe cientos\". The two-word forms (\"quatro cientos\", "
                    "\"quatro ciêntos\") stay in the lexicon for the reader")
+FEMININE_SOURCE = ("SILVER: the feminine hundreds are one word, \"duzientas\", \"trezientas\" and \"quatrocientas\" to "
+                   "\"nuobecientas\": unattested in the corpora checked; by analogy with duzientos, trezientos and "
+                   "nuobecientas. The " + CORPUS + " give 0 for \"duzientas\", \"trezientas\", \"dues cientas\" and "
+                   "\"trés cientas\". \"dues cientas\" and \"trés cientas\" stay in the lexicon for the reader")
 SILVER = ("SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser "
           "(tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, "
           "\"Numbers in Mirandese\"")
@@ -76,7 +85,7 @@ def cardinal(name, feminine=False, ua=False):
     units[1], units[2] = one, two
     hundreds = HUNDREDS + ONE_WORD
     if feminine:
-        hundreds = [f"{two} cientas", "trés cientas"] + [w[:-2] + "as" for w in ONE_WORD]
+        hundreds = [w[:-2] + "as" for w in HUNDREDS + ONE_WORD]
     rules = [R("-x", "menos →→")] + [R(i, w) for i, w in enumerate(units)]
     rules += [R(21, "bint'i →→"), R(28, "bint' uito"), R(29, "bint'i nuobe")]
     rules += [R(30 + 10 * i, f"{w}[ i →→]") for i, w in enumerate(TENS)]
@@ -103,9 +112,8 @@ M_SOURCE = (CONV + ". " + ONP + ". The tens and a unit join with \"i\" (\"trinta
 SOURCES = {
     "cardinal-m": M_SOURCE,
     "cardinal-f": (CONV + ". The feminine of \"un\" is \"ũa\" and of \"dous\" is \"dues\", in the compounds too (21 and 22 "
-                   "printed). SILVER: the feminine of a hundred (\"dues cientas\", \"trezientas\", \"quatrocientas\" to \"nuobecientas\") and the "
-                   "feminine count before \"mil\" (\"dues mil\") are no printed forms; the lexicon entry cientas and "
-                   "ovos-number-parser (\"dous cientas\") give the hundred. A count before a scale noun is masculine, as "
+                   "printed). " + FEMININE_SOURCE + ". SILVER: the feminine count before \"mil\" (\"dues mil\") is no printed "
+                   "form. A count before a scale noun is masculine, as "
                    "the noun is. " + ADENDA + ". " + ONE_WORD_SOURCE + ". " + JOIN),
     "cardinal-f-ua": (CONV + ". The Convenção, \"Representação da nasalidade\" (PDF page 19): \"Se isso não for "
                       "possível por dificuldades técnicas, admite-se a sua omissão.\" so \"ua\" is \"ũa\" without the "
