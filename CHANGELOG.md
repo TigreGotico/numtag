@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.14.0a1](https://github.com/TigreGotico/numtag/tree/4.14.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.13.0a1...4.14.0a1)
+
+**Merged pull requests:**
+
+- feat: az writer names 10^12 and 10^15 [\#806](https://github.com/TigreGotico/numtag/pull/806) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.13.0a1](https://github.com/TigreGotico/numtag/tree/4.13.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.12.0a1...4.13.0a1)
@@ -699,7 +707,6 @@
 
 - chore: one command that rebuilds every generated file [\#560](https://github.com/TigreGotico/numtag/pull/560) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for open issues with no test \(batch 1\) [\#559](https://github.com/TigreGotico/numtag/pull/559) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: simplify the reader modules [\#558](https://github.com/TigreGotico/numtag/pull/558) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.0a1](https://github.com/TigreGotico/numtag/tree/0.58.0a1) (2026-12-02)
 
