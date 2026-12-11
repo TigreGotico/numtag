@@ -2747,7 +2747,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 24, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 25, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2761,13 +2761,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 24, "extends": "id"})
+        variants.write("variant", {"format_version": 25, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 24, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 25, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -4197,6 +4197,21 @@ class TestHungarian(unittest.TestCase):
         self.assertIn("kettő és fél", self.say("2.5"))
         self.assertIn("másfél", self.say("1.5"))
 
+    def test_the_odd_halves_of_a_large_whole(self):
+        # SILVER: the pattern «négy és fél» (Beszéd és szöveg 2024) with a whole part of any size; typed by hand
+        self.assertEqual([self.say(f)[0] for f in (
+            "201/2", "1001/2", "1000000000001/2", "-201/2", "-1001/2", "-1000000000001/2", "2000001/2", "999999999999999999/2")],
+            ["száz és fél", "ötszáz és fél", "ötszázmilliárd és fél", "mínusz száz és fél", "mínusz ötszáz és fél",
+             "mínusz ötszázmilliárd és fél", "egymillió és fél",
+             "négyszázkilencvenkilencbilliárd-kilencszázkilencvenkilencbillió-kilencszázkilencvenkilencmilliárd-"
+             "kilencszázkilencvenkilencmillió-kilencszázkilencvenkilencezer-kilencszázkilencvenkilenc és fél"])
+
+    def test_the_odd_halves_of_a_large_whole_read_back(self):
+        for fraction, value in (("201/2", "100.5"), ("1001/2", "500.5"), ("1000000000001/2", "500000000000.5"),
+                                ("-201/2", "-100.5"), ("-1000000000001/2", "-500000000000.5"),
+                                ("999999999999999999/2", "499999999999999999.5")):
+            self.assertEqual([m.value for m in tag_numbers(self.say(fraction)[0], "hu")], [value])
+
     def test_the_odd_halves_read_back(self):
         for fraction, value in (("3/2", "1.5"), ("5/2", "2.5"), ("7/2", "3.5"), ("199/2", "99.5"), ("-5/2", "-2.5")):
             self.assertEqual([m.value for m in tag_numbers(self.say(fraction)[0], "hu")], [value])
@@ -4205,7 +4220,7 @@ class TestHungarian(unittest.TestCase):
 
     def test_a_denominator_with_no_word_is_refused(self):
         # «fél» is the only part word of 2; a hyphen group inside a part word does not read back (#237)
-        for fraction in ("2/2", "4/2", "201/2", "1/4605", "1/1001000000", "1/1500000"):
+        for fraction in ("2/2", "4/2", "202/2", "1/4605", "1/1001000000", "1/1500000"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "hu")
 

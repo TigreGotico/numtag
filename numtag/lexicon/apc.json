@@ -1,5 +1,5 @@
 {
-  "format_version": 24,
+  "format_version": 25,
   "extends": "ar",
   "entries": [
     {"word": "تنين", "role": "unit", "value": "2", "source": "DLI Arabic Syrian Course, module 2 (1982; Papers/Languages/Semitic/Arabic/dli1983_syrian_course_module2.pdf), printed page 7, \"The SD cardinal numbers from one to 12 are:\" 2 تنين; English Wikibooks, Levantine Arabic/Numbers (revision 4672979; Papers/Languages/Semitic/Arabic/wikibooks_levantine_arabic_numbers_rev4672979.wikitext): \"{{ajp-wikt|تنين}} tnēn\""},

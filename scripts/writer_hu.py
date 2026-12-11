@@ -97,8 +97,10 @@ FRACTION = (AKH.format(293) + ": \"Ha a törtszámnévnek tőszámnévi jelzője
 HALVES = ("English Wiktionary, entry «másfél», Hungarian section: \"# [[one and a half]]\", with coordinate terms "
           "\"harmadfél\", \"negyedfél\", \"ötödfél\" that \"are considered archaic today\" (saved as wiktionary_en_masfel.html). "
           "Beszéd és szöveg, \"Másfél\" (2024), prints the half after a whole as separate words: \"összesen kettő és fél\", "
-          "\"négy és fél órát\" (saved as beszedesszoveg_2024_masfel.html). SILVER: the odd halves 5/2 to 199/2 are the "
-          "cardinal of the whole part and «és fél»; no saved text prints «két és fél», so the writer gives the cardinal «kettő» "
+          "\"négy és fél órát\" (saved as beszedesszoveg_2024_masfel.html). SILVER: the odd halves 5/2 up to the "
+          "cardinal maximum are the cardinal of the whole part and «és fél» (the saved texts print the pattern «négy és fél» "
+          "with a small whole part; the same pattern with a large whole part, «száz és fél», «ötszázmilliárd és fél», is a "
+          "generalisation that no saved text prints); no saved text prints «két és fél», so the writer gives the cardinal «kettő» "
           "and no other count; 3/2 is «másfél»; no saved text prints an even n/2 as a whole number, so the writer refuses it")
 PART_NOTE = (MODULE + ": the part word of each number from 3 to 99 (fractional = \"tizenegyed\" for 11, fractional = "
              "\"huszad\" for 20, fractional = \"harmincad\" for 30), of each hundred (fractional = \"kétszázad\"), of each "
@@ -228,7 +230,7 @@ block = {
                 "by_case": {"nominative": {"numerator": "cardinal-attr", "one": "part", "other": "part",
                                            "whole": {"one": "egész", "other": "egész"}}},
                 "source": DECIMAL},
-    "fraction": {"mixed": False, "limit": 10, "single": "egy {denominator}", "named": {}, "words": {"1/2": "fél", "3/2": "másfél"}, "mixed_words": {"1/2": "{whole} és fél"}, "denominator": "{cardinal}",
+    "fraction": {"mixed": False, "limit": 10, "single": "egy {denominator}", "named": {}, "words": {"1/2": "fél", "3/2": "másfél"}, "mixed_words": {"1/2": "{whole} és fél"}, "mixed_words_below": "1" + "0" * 18, "denominator": "{cardinal}",
                  "numerator": "cardinal-attr", "by_count": [{"count": r"\d+", "ruleset": "part"}],
                  "source": FRACTION + ". " + PART_NOTE},
 }

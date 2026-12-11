@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `24`. Required. |
+| `format_version` | The integer `25`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 24. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 25. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -376,7 +376,8 @@ The `fraction` object holds these keys, one option in each item:
 - `ordinal` (optional, `"mixed": false` only): `false` reads every denominator that `named` does not hold with the `denominator` text, also when its ordinal is one word: in bn, `"{cardinal} ভাগের {numerator} ভাগ"` reads 6/10 as "দশ ভাগের ছয় ভাগ".
 - `joiner` (optional, `"mixed": false` only): the text between the numerator and the word of the denominator, a space by default: in bn, `"-"` reads 2/3 as "দুই-তৃতীয়াংশ".
 - `words` (optional, `"mixed": false` only): maps a fraction "n/m" to the one text that reads it: in bn, `{"1/2": "আধা"}`.
-- `mixed_words` (optional, `"mixed": false` only): maps the rest "n/m" of a fraction above one to a text with `{whole}`, the cardinal of the whole part, or `{next}`, the cardinal of the whole part plus one: in hi, `{"1/4": "सवा {whole}", "3/4": "पौने {next}"}` reads 9/4 as "सवा दो" and 7/4 as "पौने दो". The text is used only when the number it spells is below 100, because before a hundred word the prefix counts the hundred ("सवा सौ" is 125). A fraction in `words` reads with `words`.
+- `mixed_words` (optional, `"mixed": false` only): maps the rest "n/m" of a fraction above one to a text with `{whole}`, the cardinal of the whole part, or `{next}`, the cardinal of the whole part plus one: in hi, `{"1/4": "सवा {whole}", "3/4": "पौने {next}"}` reads 9/4 as "सवा दो" and 7/4 as "पौने दो". The text is used only when the number it spells is below `mixed_words_below`, 100 by default, because before a hundred word the prefix counts the hundred ("सवा सौ" is 125). A fraction in `words` reads with `words`.
+- `mixed_words_below` (optional, `"mixed": false` only): a digit string, the exclusive upper bound of the number that `mixed_words` spells. In hu, `"1000000000000000000"` reads 1001/2 as "ötszáz és fél" and 201/2 as "száz és fél"; with the default 100, both read with the denominator words.
 - `capitalise` (optional, `"mixed": false` only): `true` starts the word of the denominator with a capital letter: in de, 2/3 reads "zwei Drittel".
 
 A fraction "n/m" with a denominator from 2 to `limit` reads as a mixed number: the whole part, if it is not 0, then the rest. A fraction with a rest of 0 reads as in the last case below. When the object has `mixed_named` and the whole part is not 0, a denominator that `mixed_named` does not hold reads as in the last case below. When `named` holds the denominator, its word follows the whole part for a numerator of 1. For another numerator the word follows the cardinal of the numerator and takes the `plural` ending (kab "sin ifekṛad"). When `plural` is a map with no ending of that word, the fraction reads as in the last case below. For another denominator the rest is the cardinal of the numerator and the `denominator` text. A numerator of 1 with no whole part reads the `single` text. Every other fraction reads as the cardinal of the numerator and the ordinal of the denominator. A negative fraction starts with the minus word. A denominator of 0 raises `ValueError`.
