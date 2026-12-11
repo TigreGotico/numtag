@@ -1043,6 +1043,38 @@
    "spellings": 34
   }
  },
+ "he": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 215
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 6
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 62,
+   "spellings": 20
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 25,
+   "spellings": 9
+  }
+ },
  "hi": {
   "cardinal": {
    "examples": [],
