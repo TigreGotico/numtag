@@ -3553,7 +3553,7 @@ class TestAzerbaijani(unittest.TestCase):
 
     def test_every_spelling_reads_back(self):
         for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
-            values = list(range(2200)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999, 10 ** 12, 9694130896505, 10 ** 15, 999999999999999999], 999999999999]
+            values = list(range(2200)) + [10 ** 5, 123456, 10 ** 6, 3500000, 10 ** 9, 21 * 10 ** 6, 999999999999, 10 ** 12, 9694130896505, 10 ** 15, 999999999999999999]
             for value in values:
                 for text in self.say(value, form):
                     with self.subTest(form=form, value=value, text=text):
