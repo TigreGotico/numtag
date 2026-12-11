@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.14.1a1](https://github.com/TigreGotico/numtag/tree/4.14.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.0a1...4.14.1a1)
+
+**Merged pull requests:**
+
+- fix\(hu\): write the ordinal of 0, ordinals to 10^18, and part words above ten [\#809](https://github.com/TigreGotico/numtag/pull/809) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.14.0a1](https://github.com/TigreGotico/numtag/tree/4.14.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.13.0a1...4.14.0a1)
@@ -706,7 +714,6 @@
 **Merged pull requests:**
 
 - chore: one command that rebuilds every generated file [\#560](https://github.com/TigreGotico/numtag/pull/560) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: strict xfails for open issues with no test \(batch 1\) [\#559](https://github.com/TigreGotico/numtag/pull/559) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.0a1](https://github.com/TigreGotico/numtag/tree/0.58.0a1) (2026-12-02)
 
