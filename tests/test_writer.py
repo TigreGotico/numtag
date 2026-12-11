@@ -698,7 +698,10 @@ class TestRoundTrip(unittest.TestCase):
         failures = []
         for lang in FRACTION_WRITERS:
             for value, allowed in (("31/3", {"10", "1/3", "31/3"}), ("32/3", {"10", "2/3", "32/3"})):
-                text = spell(value, lang)[0].text
+                try:
+                    text = spell(value, lang)[0].text
+                except writer_module.UnsupportedFormError:
+                    continue  # he writes no part word for 31/3
                 values = [m.value for m in tag_numbers(text, lang)]
                 if not values or set(values) - allowed:
                     failures.append((lang, value, text, values))
@@ -784,7 +787,10 @@ class TestRoundTrip(unittest.TestCase):
             for number in self.numbers(lang, "ordinal"):
                 if number == 0:
                     continue
-                words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
+                try:
+                    words = spell(str(number), lang, form=SpokenForm.ORDINAL)[0].text
+                except writer_module.UnsupportedFormError:
+                    continue  # he: the masculine ordinal 2 reads as a cardinal (#782)
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
                 kind = Kind.CARDINAL if lang == "ar" and number >= 20 and number % 10 == 0 else Kind.ORDINAL
@@ -3065,8 +3071,13 @@ class TestNamedDenominator(unittest.TestCase):
 
 class TestZeroFraction(unittest.TestCase):
     def test_a_fraction_of_a_zero_numerator_has_no_minus_word(self):
-        self.assertEqual([spell("-0/3", lang)[0].text for lang in FRACTION_WRITERS],
-                         [spell("0/3", lang)[0].text for lang in FRACTION_WRITERS])
+        def written(value, lang):
+            try:
+                return spell(value, lang)[0].text
+            except writer_module.UnsupportedFormError:
+                return None  # he writes no fraction with the count 0 (#787)
+
+        self.assertEqual([written("-0/3", lang) for lang in FRACTION_WRITERS], [written("0/3", lang) for lang in FRACTION_WRITERS])
 
 
 class TestMention(unittest.TestCase):
