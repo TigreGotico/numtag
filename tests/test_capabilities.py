@@ -6,16 +6,16 @@ from numtag import NoWriterError, UnsupportedFormError, capabilities, languages,
 
 
 def test_the_language_lists():
-    assert "pt-PT" in languages() and "et" in languages()
-    assert "pt-PT" in writer_languages() and "et" not in writer_languages()
+    assert "pt-PT" in languages() and "mt" in languages()
+    assert "pt-PT" in writer_languages() and "mt" not in writer_languages()
     assert set(writer_languages()) < set(languages())
     assert list(languages()) == sorted(languages())
 
 
 def test_a_language_with_no_writer():
-    assert capabilities("et") == {"lang": "et", "writer": False, "negative": False}
+    assert capabilities("mt") == {"lang": "mt", "writer": False, "negative": False}
     with pytest.raises(NoWriterError):
-        spell("1", "et")
+        spell("1", "mt")
 
 
 def test_a_tag_resolves_to_its_lexicon():
