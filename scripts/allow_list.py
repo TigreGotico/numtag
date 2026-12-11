@@ -873,29 +873,30 @@ def category_oc(row, got):
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
+MWL_ADENDA = "M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341: \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\""
 CONV_MWL = "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image)"
 SRC.update({
- "mwl_forms": CONV_MWL + ": \"7 - Siête\", \"9 - Nuôbe\", \"12 - Doze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"28 - Bint' uito\"; ovos-number-parser writes the forms of Omniglot, \"Numbers in Mirandese\" (\"siete\", \"nuobe\", \"duoze\", \"zasseis\", \"zassiete\", \"zuio\", \"zanuobe\", \"bint'i uito\"), which the Convenção does not print.",
- "mwl_hundreds": CONV_MWL + ": \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\"; ovos-number-parser writes \"dous cientos\", \"trés cientos\" and \"cientos\" for the rest, with no circumflex. The feminine \"ciêntas\" is SILVER (no saved source writes it).",
+ "mwl_forms": CONV_MWL + ": \"12 - Doze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"28 - Bint' uito\"; " + MWL_ADENDA + "; ovos-number-parser writes the forms of Omniglot, \"Numbers in Mirandese\" (\"duoze\", \"zasseis\", \"zassiete\", \"zuio\", \"zanuobe\", \"bint'i uito\"), which the Convenção does not print.",
+ "mwl_hundreds": CONV_MWL + ": \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"900 - Nuôbe ciêntos\"; " + MWL_ADENDA + ". The writer gives \"duzientos\", \"trezientos\" and the one word \"nuobecientos\" (SILVER); ovos-number-parser writes \"dous cientos\", \"trés cientos\" and \"nuobe cientos\". The feminine \"cientas\" is SILVER (no saved source writes it).",
  "mwl_joiner": "ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"dous milhones i quinhentos\" has \"i\" between the scale noun and its rest; ovos-number-parser writes no \"i\" there. SILVER for a rest that is no round hundred.",
- "mwl_feminine": CONV_MWL + ": \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"21 - Bint'i un, Bint'i ũa\"; numtag/lexicon/mwl.json, the writer block: the feminine \"ũa\", \"dues\" and \"ciêntas\" agree with the count before \"mil\" (SILVER: no saved source writes the feminine of a hundred or before \"mil\"); ovos-number-parser keeps the masculine in some places.",
+ "mwl_feminine": CONV_MWL + ": \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"21 - Bint'i un, Bint'i ũa\"; numtag/lexicon/mwl.json, the writer block: the feminine \"ũa\", \"dues\" and \"cientas\" agree with the count before \"mil\" (SILVER: no saved source writes the feminine of a hundred or before \"mil\"); ovos-number-parser keeps the masculine in some places.",
  "mwl_short": "numtag/lexicon/mwl.json, the setting scale: ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"mil milhones\" is 10^9 and \"un bilion\" 10^12, so Mirandese counts in the long scale only and a call for the short scale reads the long one.",
  "mwl_range": "numtag/lexicon/mwl.json, the mwl writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trilion\"); past it spell raises ValueError.",
  "mwl_no_ordinal": "numtag/lexicon/mwl.json, the mwl writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
  "mwl_no_fraction": "numtag/lexicon/mwl.json, the mwl writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
 })
-MWL_FORMS = {"siete": "siête", "nuobe": "nuôbe", "duoze": "doze", "zasseis": "dezasseis", "zassiete": "dezassiête",
-             "dezassiete": "dezassiête", "zuio": "dezuito", "zuia": "dezuito", "zanuobe": "dezanuôbe", "dezanuobe": "dezanuôbe"}
+MWL_FORMS = {"duoze": "doze", "zasseis": "dezasseis", "zassiete": "dezassiete", "zuio": "dezuito", "zuia": "dezuito",
+             "zanuobe": "dezanuobe"}
+MWL_HUNDREDS = {"cientas": "cientos", "duzientos": "dous cientos", "trezientos": "trés cientos",
+                "quenhientos": "cinco cientos", "nuobecientas": "nuobe cientos", "nuobecientos": "nuobe cientos"}
 MWL_SCALE = {"milhon", "milhones", "bilion", "biliones"}
-def mwl_canon(tokens):
+def mwl_canon(tokens, hundreds=True):
     """The tokens with the spelling, hundred, gender and joiner choices of the two writers removed."""
     out = []
     for i, t in enumerate(tokens):
         if t == "i" and i and tokens[i - 1] in MWL_SCALE: continue
-        t = {"ũa": "un", "ua": "un", "dues": "dous", "ciêntas": "ciêntos", "cientas": "ciêntos", "cientos": "ciêntos",
-             "duziêntos": "dous ciêntos", "treziêntos": "trés ciêntos", "quenhiêntos": "cinco ciêntos",
-             "bint'": "bint'i"}.get(MWL_FORMS.get(t, t), MWL_FORMS.get(t, t))
-        out += t.split()
+        t = {"ũa": "un", "ua": "un", "dues": "dous", "bint'": "bint'i"}.get(MWL_FORMS.get(t, t), MWL_FORMS.get(t, t))
+        out += (MWL_HUNDREDS.get(t, t) if hundreds else t).split()
     return out
 def category_mwl(row, got):
     kw = row.get("kw", {})
@@ -913,9 +914,9 @@ def category_mwl(row, got):
     if mwl_canon(a) != mwl_canon(b): return None
     reasons = []
     if any(t in MWL_FORMS for t in a) or "bint'" in b: reasons.append("mwl_forms")
-    if any(t in ("cientos", "cientas") for t in a): reasons.append("mwl_hundreds")
+    if mwl_canon(a, False) != mwl_canon(b, False): reasons.append("mwl_hundreds")
     if any(t == "i" and j and b[j - 1] in MWL_SCALE for j, t in enumerate(b)): reasons.append("mwl_joiner")
-    if kw.get("gender") == "feminine" and any(t in ("ũa", "ua", "dues", "ciêntas") for t in b): reasons.append("mwl_feminine")
+    if kw.get("gender") == "feminine" and any(t in ("ũa", "ua", "dues", "cientas", "nuobecientas") for t in b): reasons.append("mwl_feminine")
     if kw.get("digits") == "number": reasons.insert(0, "digits_number")
     if not reasons: return None
     key = "+".join(sorted(set(reasons)))
