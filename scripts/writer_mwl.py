@@ -37,13 +37,18 @@ ADENDA = ("M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Fil
           "escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante "
           "(II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/"
           "mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a "
-          "primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de "
-          "'tiêrra' e 'puôrta'\". So the block writes "
+          "primeira, que elimina os acentos circunflexos\". So the block writes "
           "\"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", "
           "\"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana "
           "Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), "
           "as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (" + CONV_DIPHTHONGS + ") stay in "
           "the lexicon for the reader")
+ONE_WORD_SOURCE = ("SILVER: the hundreds 400 to 900 are one word (\"quatrocientos\", \"quenhientos\", \"seicientos\", "
+                   "\"sietecientos\", \"uitocientos\", \"nuobecientos\"), as \"duzientos\" and \"trezientos\". No printed "
+                   "rule gives it; the basis is corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for "
+                   "\"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 "
+                   "against 0; the mwl Wikipedia has only the one-word forms. The two-word forms (\"quatro cientos\", "
+                   "\"quatro ciêntos\") stay in the lexicon for the reader")
 SILVER = ("SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser "
           "(tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, "
           "\"Numbers in Mirandese\"")
@@ -52,6 +57,7 @@ UNITS = ("zero un dous trés quatro cinco seis siete uito nuobe dieç onze doze 
          "dezuito dezanuobe binte").split()
 TENS = "trinta quarenta cinquenta sessenta setenta uitenta nobenta".split()
 HUNDREDS = "duzientos trezientos".split()
+ONE_WORD = "quatrocientos quenhientos seicientos sietecientos uitocientos nuobecientos".split()
 TOP = 2
 SCALES = {1: ("milhon", "milhones"), 2: ("bilion", "biliones")}
 
@@ -63,17 +69,14 @@ def R(value, text, source=None):
     return rule
 
 
-def cardinal(name, feminine=False, quenh=False, ua=False):
+def cardinal(name, feminine=False, ua=False):
     """A rule set for the cardinals, and the rule set `join-<name>` for the rest after "mil"."""
     one, two = ("ua" if ua else "ũa", "dues") if feminine else ("un", "dous")
     units = UNITS[:]
     units[1], units[2] = one, two
+    hundreds = HUNDREDS + ONE_WORD
     if feminine:
-        counts = [two] + UNITS[3:10]
-        hundreds = [f"{c} cientas" for c in counts[:-1]] + ["nuobecientas"]
-    else:
-        hundreds = HUNDREDS + ["quatro cientos", "quenhientos" if quenh else "cinco cientos", "seis cientos",
-                               "siete cientos", "uito cientos", "nuobecientos"]
+        hundreds = [f"{two} cientas", "trés cientas"] + [w[:-2] + "as" for w in ONE_WORD]
     rules = [R("-x", "menos →→")] + [R(i, w) for i, w in enumerate(units)]
     rules += [R(21, "bint'i →→"), R(28, "bint' uito"), R(29, "bint'i nuobe")]
     rules += [R(30 + 10 * i, f"{w}[ i →→]") for i, w in enumerate(TENS)]
@@ -81,36 +84,29 @@ def cardinal(name, feminine=False, quenh=False, ua=False):
     rules += [R(200 + 100 * i, f"{w}[ i →→]") for i, w in enumerate(hundreds)]
     rules += [R(1000, f"mil[ →%join-{name}→]"), R(2000, f"←%{name}← mil[ →%join-{name}→]")]
     for rank, (sing, plur) in SCALES.items():
-        rules += [R(10 ** (6 * rank), f"un {sing}[ i →→]"), R(2 * 10 ** (6 * rank), f"←%{mname(name)}← {plur}[ i →→]")]
+        rules += [R(10 ** (6 * rank), f"un {sing}[ i →→]"), R(2 * 10 ** (6 * rank), f"←%cardinal-m← {plur}[ i →→]")]
     join = [R(1, f"i =%{name}="), R(100, f"=%{name}=")]
     return name, rules, f"join-{name}", join
 
 
-def mname(name):
-    """The masculine rule set that counts a scale noun, as the noun is masculine."""
-    return "cardinal-m-quenh" if name.endswith("quenh") else "cardinal-m"
-
-
-specs = [cardinal("cardinal-m"), cardinal("cardinal-m-quenh", quenh=True),
+specs = [cardinal("cardinal-m"),
          cardinal("cardinal-f", feminine=True), cardinal("cardinal-f-ua", feminine=True, ua=True)]
 JOIN = ("The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: " + ONP +
         " (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")")
 M_SOURCE = (CONV + ". " + ONP + ". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred "
             "and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms "
-            "with no circumflex, 400 to 800 with the count before \"cientos\" and 900 as one word. 100 is \"cien\", and 101 to 199 begin \"ciento i\" "
+            "with no circumflex. " + ONE_WORD_SOURCE + ". 100 is \"cien\", and 101 to 199 begin \"ciento i\" "
             "(the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). " + JOIN + ". \"i\" "
             "stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no "
             "round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", "
             "\"biliones\" (SILVER), 10^9 is \"mil milhones\". " + ADENDA + ". " + SILVER)
 SOURCES = {
     "cardinal-m": M_SOURCE,
-    "cardinal-m-quenh": (M_SOURCE + ". This set writes the second printed form of 500, \"Quenhiêntos\", for the "
-                         "hundred, with no circumflex"),
     "cardinal-f": (CONV + ". The feminine of \"un\" is \"ũa\" and of \"dous\" is \"dues\", in the compounds too (21 and 22 "
-                   "printed). SILVER: the feminine of a hundred (\"dues cientas\", the count before \"cientas\", \"nuobecientas\") and the "
+                   "printed). SILVER: the feminine of a hundred (\"dues cientas\", \"trezientas\", \"quatrocientas\" to \"nuobecientas\") and the "
                    "feminine count before \"mil\" (\"dues mil\") are no printed forms; the lexicon entry cientas and "
                    "ovos-number-parser (\"dous cientas\") give the hundred. A count before a scale noun is masculine, as "
-                   "the noun is. " + ADENDA + ". " + JOIN),
+                   "the noun is. " + ADENDA + ". " + ONE_WORD_SOURCE + ". " + JOIN),
     "cardinal-f-ua": (CONV + ". The Convenção, \"Representação da nasalidade\" (PDF page 19): \"Se isso não for "
                       "possível por dificuldades técnicas, admite-se a sua omissão.\" so \"ua\" is \"ũa\" without the "
                       "tilde. The rest is the set cardinal-f, SILVER for the feminine of a hundred and before \"mil\""),
@@ -120,10 +116,8 @@ for name, rules, join_name, join in specs:
     rulesets[name] = {"source": SOURCES[name], "rules": rules}
     rulesets[join_name] = {"source": JOIN, "rules": join}
 maximum = "9" * (6 * TOP + 6)
-forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                   {"ruleset": "cardinal-m-quenh", "reason": "variant_spelling"}],
-                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                               {"ruleset": "cardinal-m-quenh", "reason": "variant_spelling"}],
+forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
+                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                                  "feminine": [{"ruleset": "cardinal-f", "reason": "standard"},
                                               {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]},
                       "maximum": maximum}}

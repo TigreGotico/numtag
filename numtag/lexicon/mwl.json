@@ -579,6 +579,12 @@
    "source": "Omniglot, \"Numbers in Mirandese\": \"7 siete\", \"9 nuobe\", \"12 duoze\", \"16 dezasseis, zasseis\", \"17 dezassiete, zassiete\", \"18 dezuito, zuio\", \"19 dezanuobe, zanuobe\", \"21 bint'i un\", \"200 duzientos\", \"400 quatrocientos\", \"500 quinhentos\", \"700 sietecientos\"; ordinals \"purmerio\", \"segundo\", \"terceiro\", \"sesto\", \"uitabo\", \"nono\", \"décimo\", \"undécimo\", \"duodécimo\", \"décimo terceiro\", \"bigésimo\", \"trigésimo\", \"quadragésimo\", \"quinquagésimo\", \"sessagésimo\", \"setuagésimo\", \"uctogésimo\", \"nonagésimo\", \"centésimo\", \"ducentésimo\", \"tricentésimo\", \"quadringentésimo\", \"quingentésimo\", \"seiscentésimo\", \"setingentésimo\", \"uctingentésimo\", \"noningentésimo\", \"milésimo\", \"un milhon\""
   },
   {
+   "word": "seicientos",
+   "role": "hundred",
+   "value": "600",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word."
+  },
+  {
    "word": "sietecientos",
    "role": "hundred",
    "value": "700",
@@ -601,6 +607,36 @@
    "role": "hundred",
    "value": "900",
    "source": "M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341: \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\"; SILVER: \"nuobecientas\" is the feminine of \"nuobecientos\", as \"cientas\" of \"cientos\""
+  },
+  {
+   "word": "quatrocientas",
+   "role": "hundred",
+   "value": "400",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word. \"quatrocientas\" is the feminine of \"quatrocientos\", as \"cientas\" of \"cientos\"."
+  },
+  {
+   "word": "quenhientas",
+   "role": "hundred",
+   "value": "500",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word. \"quenhientas\" is the feminine of \"quenhientos\", as \"cientas\" of \"cientos\"."
+  },
+  {
+   "word": "seicientas",
+   "role": "hundred",
+   "value": "600",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word. \"seicientas\" is the feminine of \"seicientos\", as \"cientas\" of \"cientos\"."
+  },
+  {
+   "word": "sietecientas",
+   "role": "hundred",
+   "value": "700",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word. \"sietecientas\" is the feminine of \"sietecientos\", as \"cientas\" of \"cientos\"."
+  },
+  {
+   "word": "uitocientas",
+   "role": "hundred",
+   "value": "800",
+   "source": "SILVER: corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. No printed rule gives the one word. \"uitocientas\" is the feminine of \"uitocientos\", as \"cientas\" of \"cientos\"."
   },
   {
    "word": "mil",
@@ -1602,7 +1638,7 @@
   "writer": {
     "source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". The block spells the cardinals in the long scale, with the scale nouns of this lexicon (milhon, bilion) and a count up to 999999 before each.",
     "rulesets": {
-      "cardinal-m": {"source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms with no circumflex, 400 to 800 with the count before \"cientos\" and 900 as one word. 100 is \"cien\", and 101 to 199 begin \"ciento i\" (the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\"). \"i\" stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", \"biliones\" (SILVER), 10^9 is \"mil milhones\". M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341 (Papers/Languages/Iberian/Mirandese/ferreira_resposta_recensao_convencao_rfa.pdf, PDF page 15): \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\", \"hoje, há os que escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante (II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de 'tiêrra' e 'puôrta'\". So the block writes \"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", \"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (Convenção Ortográfica da Língua Mirandesa (1999), \"Grafia dos ditongos\", \"1. Ditongos crescentes orais\" (PDF page 18): \"Nas palavras graves e esdrúxulas, estes ditongos são invariavelmente marcados por acento circunflexo, tanto em sílaba oral como em nasal. Escreve-se, por conseguinte, tiêrra, tiêmpo, puôrta e fuônte (mas cien, nien, mulhier)\") stay in the lexicon for the reader. SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser (tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, \"Numbers in Mirandese\"", "rules": [
+      "cardinal-m": {"source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms with no circumflex. SILVER: the hundreds 400 to 900 are one word (\"quatrocientos\", \"quenhientos\", \"seicientos\", \"sietecientos\", \"uitocientos\", \"nuobecientos\"), as \"duzientos\" and \"trezientos\". No printed rule gives it; the basis is corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. The two-word forms (\"quatro cientos\", \"quatro ciêntos\") stay in the lexicon for the reader. 100 is \"cien\", and 101 to 199 begin \"ciento i\" (the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\"). \"i\" stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", \"biliones\" (SILVER), 10^9 is \"mil milhones\". M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341 (Papers/Languages/Iberian/Mirandese/ferreira_resposta_recensao_convencao_rfa.pdf, PDF page 15): \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\", \"hoje, há os que escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante (II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de 'tiêrra' e 'puôrta'\". So the block writes \"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", \"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (Convenção Ortográfica da Língua Mirandesa (1999), \"Grafia dos ditongos\", \"1. Ditongos crescentes orais\" (PDF page 18): \"Nas palavras graves e esdrúxulas, estes ditongos são invariavelmente marcados por acento circunflexo, tanto em sílaba oral como em nasal. Escreve-se, por conseguinte, tiêrra, tiêmpo, puôrta e fuônte (mas cien, nien, mulhier)\") stay in the lexicon for the reader. SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser (tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, \"Numbers in Mirandese\"", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "zero;"},
         {"value": "1", "text": "un;"},
@@ -1639,11 +1675,11 @@
         {"value": "101", "text": "ciento i →→;"},
         {"value": "200", "text": "duzientos[ i →→];"},
         {"value": "300", "text": "trezientos[ i →→];"},
-        {"value": "400", "text": "quatro cientos[ i →→];"},
-        {"value": "500", "text": "cinco cientos[ i →→];"},
-        {"value": "600", "text": "seis cientos[ i →→];"},
-        {"value": "700", "text": "siete cientos[ i →→];"},
-        {"value": "800", "text": "uito cientos[ i →→];"},
+        {"value": "400", "text": "quatrocientos[ i →→];"},
+        {"value": "500", "text": "quenhientos[ i →→];"},
+        {"value": "600", "text": "seicientos[ i →→];"},
+        {"value": "700", "text": "sietecientos[ i →→];"},
+        {"value": "800", "text": "uitocientos[ i →→];"},
         {"value": "900", "text": "nuobecientos[ i →→];"},
         {"value": "1000", "text": "mil[ →%join-cardinal-m→];"},
         {"value": "2000", "text": "←%cardinal-m← mil[ →%join-cardinal-m→];"},
@@ -1656,61 +1692,7 @@
         {"value": "1", "text": "i =%cardinal-m=;"},
         {"value": "100", "text": "=%cardinal-m=;"}
       ]},
-      "cardinal-m-quenh": {"source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms with no circumflex, 400 to 800 with the count before \"cientos\" and 900 as one word. 100 is \"cien\", and 101 to 199 begin \"ciento i\" (the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\"). \"i\" stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", \"biliones\" (SILVER), 10^9 is \"mil milhones\". M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341 (Papers/Languages/Iberian/Mirandese/ferreira_resposta_recensao_convencao_rfa.pdf, PDF page 15): \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\", \"hoje, há os que escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante (II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de 'tiêrra' e 'puôrta'\". So the block writes \"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", \"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (Convenção Ortográfica da Língua Mirandesa (1999), \"Grafia dos ditongos\", \"1. Ditongos crescentes orais\" (PDF page 18): \"Nas palavras graves e esdrúxulas, estes ditongos são invariavelmente marcados por acento circunflexo, tanto em sílaba oral como em nasal. Escreve-se, por conseguinte, tiêrra, tiêmpo, puôrta e fuônte (mas cien, nien, mulhier)\") stay in the lexicon for the reader. SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser (tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, \"Numbers in Mirandese\". This set writes the second printed form of 500, \"Quenhiêntos\", for the hundred, with no circumflex", "rules": [
-        {"value": "-x", "text": "menos →→;"},
-        {"value": "0", "text": "zero;"},
-        {"value": "1", "text": "un;"},
-        {"value": "2", "text": "dous;"},
-        {"value": "3", "text": "trés;"},
-        {"value": "4", "text": "quatro;"},
-        {"value": "5", "text": "cinco;"},
-        {"value": "6", "text": "seis;"},
-        {"value": "7", "text": "siete;"},
-        {"value": "8", "text": "uito;"},
-        {"value": "9", "text": "nuobe;"},
-        {"value": "10", "text": "dieç;"},
-        {"value": "11", "text": "onze;"},
-        {"value": "12", "text": "doze;"},
-        {"value": "13", "text": "treze;"},
-        {"value": "14", "text": "catorze;"},
-        {"value": "15", "text": "quinze;"},
-        {"value": "16", "text": "dezasseis;"},
-        {"value": "17", "text": "dezassiete;"},
-        {"value": "18", "text": "dezuito;"},
-        {"value": "19", "text": "dezanuobe;"},
-        {"value": "20", "text": "binte;"},
-        {"value": "21", "text": "bint'i →→;"},
-        {"value": "28", "text": "bint' uito;"},
-        {"value": "29", "text": "bint'i nuobe;"},
-        {"value": "30", "text": "trinta[ i →→];"},
-        {"value": "40", "text": "quarenta[ i →→];"},
-        {"value": "50", "text": "cinquenta[ i →→];"},
-        {"value": "60", "text": "sessenta[ i →→];"},
-        {"value": "70", "text": "setenta[ i →→];"},
-        {"value": "80", "text": "uitenta[ i →→];"},
-        {"value": "90", "text": "nobenta[ i →→];"},
-        {"value": "100", "text": "cien;"},
-        {"value": "101", "text": "ciento i →→;"},
-        {"value": "200", "text": "duzientos[ i →→];"},
-        {"value": "300", "text": "trezientos[ i →→];"},
-        {"value": "400", "text": "quatro cientos[ i →→];"},
-        {"value": "500", "text": "quenhientos[ i →→];"},
-        {"value": "600", "text": "seis cientos[ i →→];"},
-        {"value": "700", "text": "siete cientos[ i →→];"},
-        {"value": "800", "text": "uito cientos[ i →→];"},
-        {"value": "900", "text": "nuobecientos[ i →→];"},
-        {"value": "1000", "text": "mil[ →%join-cardinal-m-quenh→];"},
-        {"value": "2000", "text": "←%cardinal-m-quenh← mil[ →%join-cardinal-m-quenh→];"},
-        {"value": "1000000", "text": "un milhon[ i →→];"},
-        {"value": "2000000", "text": "←%cardinal-m-quenh← milhones[ i →→];"},
-        {"value": "1000000000000", "text": "un bilion[ i →→];"},
-        {"value": "2000000000000", "text": "←%cardinal-m-quenh← biliones[ i →→];"}
-      ]},
-      "join-cardinal-m-quenh": {"source": "The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")", "rules": [
-        {"value": "1", "text": "i =%cardinal-m-quenh=;"},
-        {"value": "100", "text": "=%cardinal-m-quenh=;"}
-      ]},
-      "cardinal-f": {"source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". The feminine of \"un\" is \"ũa\" and of \"dous\" is \"dues\", in the compounds too (21 and 22 printed). SILVER: the feminine of a hundred (\"dues cientas\", the count before \"cientas\", \"nuobecientas\") and the feminine count before \"mil\" (\"dues mil\") are no printed forms; the lexicon entry cientas and ovos-number-parser (\"dous cientas\") give the hundred. A count before a scale noun is masculine, as the noun is. M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341 (Papers/Languages/Iberian/Mirandese/ferreira_resposta_recensao_convencao_rfa.pdf, PDF page 15): \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\", \"hoje, há os que escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante (II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de 'tiêrra' e 'puôrta'\". So the block writes \"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", \"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (Convenção Ortográfica da Língua Mirandesa (1999), \"Grafia dos ditongos\", \"1. Ditongos crescentes orais\" (PDF page 18): \"Nas palavras graves e esdrúxulas, estes ditongos são invariavelmente marcados por acento circunflexo, tanto em sílaba oral como em nasal. Escreve-se, por conseguinte, tiêrra, tiêmpo, puôrta e fuônte (mas cien, nien, mulhier)\") stay in the lexicon for the reader. The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")", "rules": [
+      "cardinal-f": {"source": "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image): \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"3 - Trés\", \"4 - Quatro\", \"5 - Cinco\", \"6 - Seis\", \"7 - Siête\", \"8 -Uito\", \"9 - Nuôbe\", \"10 - Dieç\", \"11 - Onze\", \"12 - Doze\", \"13 - Treze\", \"14 - Catorze\", \"15 - Quinze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"20 - Binte\", \"21 - Bint'i un, Bint'i ũa\", \"22 - Bint'i dous, Bint'i dues\", \"23 - Bint'i trés\", \"28 - Bint' uito\", \"29 - Bint'i nuôbe\", \"30 - Trinta\", \"40 - Quarenta\", \"50 - Cinquenta\", \"60 - Sessenta\", \"70 - Setenta\", \"80 - Uitenta\", \"90 - Nobenta\", \"100 - Cien\", \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"600 - Seis ciêntos\", \"700 - Siête ciêntos\", \"800 - Uito ciêntos\", \"900 - Nuôbe ciêntos\", \"1 000 - Mil\", \"1 000 000 - Milhon.\". The feminine of \"un\" is \"ũa\" and of \"dous\" is \"dues\", in the compounds too (21 and 22 printed). SILVER: the feminine of a hundred (\"dues cientas\", \"trezientas\", \"quatrocientas\" to \"nuobecientas\") and the feminine count before \"mil\" (\"dues mil\") are no printed forms; the lexicon entry cientas and ovos-number-parser (\"dous cientas\") give the hundred. A count before a scale noun is masculine, as the noun is. M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341 (Papers/Languages/Iberian/Mirandese/ferreira_resposta_recensao_convencao_rfa.pdf, PDF page 15): \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\", \"hoje, há os que escrevem -ie e -uo (e que constituem a maioria); há os que escrevem -iê e -uô\". Support: \"Nota dissonante (II)\" (2002), a blog post attributed to Manuela Barros Ferreira (Papers/Languages/Iberian/Mirandese/mbf2002_nota_dissonante_II_blogger_mirandes_adenda_circunflexo.html): \"Tem, de facto, uma Adenda, a primeira, que elimina os acentos circunflexos\", \"escrevendo 'tierra' e 'puorta' em vez de 'tiêrra' e 'puôrta'\". So the block writes \"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", \"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (Convenção Ortográfica da Língua Mirandesa (1999), \"Grafia dos ditongos\", \"1. Ditongos crescentes orais\" (PDF page 18): \"Nas palavras graves e esdrúxulas, estes ditongos são invariavelmente marcados por acento circunflexo, tanto em sílaba oral como em nasal. Escreve-se, por conseguinte, tiêrra, tiêmpo, puôrta e fuônte (mas cien, nien, mulhier)\") stay in the lexicon for the reader. SILVER: the hundreds 400 to 900 are one word (\"quatrocientos\", \"quenhientos\", \"seicientos\", \"sietecientos\", \"uitocientos\", \"nuobecientos\"), as \"duzientos\" and \"trezientos\". No printed rule gives it; the basis is corpus counts in pt2mirandese: \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0, \"sietecientos\" 100 against 0, \"uitocientos\" 15 against 0; the mwl Wikipedia has only the one-word forms. The two-word forms (\"quatro cientos\", \"quatro ciêntos\") stay in the lexicon for the reader. The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")", "rules": [
         {"value": "-x", "text": "menos →→;"},
         {"value": "0", "text": "zero;"},
         {"value": "1", "text": "ũa;"},
@@ -1747,11 +1729,11 @@
         {"value": "101", "text": "ciento i →→;"},
         {"value": "200", "text": "dues cientas[ i →→];"},
         {"value": "300", "text": "trés cientas[ i →→];"},
-        {"value": "400", "text": "quatro cientas[ i →→];"},
-        {"value": "500", "text": "cinco cientas[ i →→];"},
-        {"value": "600", "text": "seis cientas[ i →→];"},
-        {"value": "700", "text": "siete cientas[ i →→];"},
-        {"value": "800", "text": "uito cientas[ i →→];"},
+        {"value": "400", "text": "quatrocientas[ i →→];"},
+        {"value": "500", "text": "quenhientas[ i →→];"},
+        {"value": "600", "text": "seicientas[ i →→];"},
+        {"value": "700", "text": "sietecientas[ i →→];"},
+        {"value": "800", "text": "uitocientas[ i →→];"},
         {"value": "900", "text": "nuobecientas[ i →→];"},
         {"value": "1000", "text": "mil[ →%join-cardinal-f→];"},
         {"value": "2000", "text": "←%cardinal-f← mil[ →%join-cardinal-f→];"},
@@ -1801,11 +1783,11 @@
         {"value": "101", "text": "ciento i →→;"},
         {"value": "200", "text": "dues cientas[ i →→];"},
         {"value": "300", "text": "trés cientas[ i →→];"},
-        {"value": "400", "text": "quatro cientas[ i →→];"},
-        {"value": "500", "text": "cinco cientas[ i →→];"},
-        {"value": "600", "text": "seis cientas[ i →→];"},
-        {"value": "700", "text": "siete cientas[ i →→];"},
-        {"value": "800", "text": "uito cientas[ i →→];"},
+        {"value": "400", "text": "quatrocientas[ i →→];"},
+        {"value": "500", "text": "quenhientas[ i →→];"},
+        {"value": "600", "text": "seicientas[ i →→];"},
+        {"value": "700", "text": "sietecientas[ i →→];"},
+        {"value": "800", "text": "uitocientas[ i →→];"},
         {"value": "900", "text": "nuobecientas[ i →→];"},
         {"value": "1000", "text": "mil[ →%join-cardinal-f-ua→];"},
         {"value": "2000", "text": "←%cardinal-f-ua← mil[ →%join-cardinal-f-ua→];"},
@@ -1819,7 +1801,7 @@
         {"value": "100", "text": "=%cardinal-f-ua=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-quenh", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-quenh", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}},
     "decimal": {"word": "bírgula", "places": 3, "read": "number", "source": "ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"un bírgula cinco\"; the lexicon entry bírgula. SILVER: the decimals read as one number, as in pt-PT, and no saved source reads a decimal part"}
   }
 }

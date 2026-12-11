@@ -877,7 +877,7 @@ MWL_ADENDA = "M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de 
 CONV_MWL = "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image)"
 SRC.update({
  "mwl_forms": CONV_MWL + ": \"12 - Doze\", \"16 - Dezasseis\", \"17 - Dezassiête\", \"18 - Dezuito\", \"19 - Dezanuôbe\", \"28 - Bint' uito\"; " + MWL_ADENDA + "; ovos-number-parser writes the forms of Omniglot, \"Numbers in Mirandese\" (\"duoze\", \"zasseis\", \"zassiete\", \"zuio\", \"zanuobe\", \"bint'i uito\"), which the Convenção does not print.",
- "mwl_hundreds": CONV_MWL + ": \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"900 - Nuôbe ciêntos\"; " + MWL_ADENDA + ". The writer gives \"duzientos\", \"trezientos\" and the one word \"nuobecientos\" (SILVER); ovos-number-parser writes \"dous cientos\", \"trés cientos\" and \"nuobe cientos\". The feminine \"cientas\" is SILVER (no saved source writes it).",
+ "mwl_hundreds": CONV_MWL + ": \"200 - Duziêntos\", \"300 - Treziêntos\", \"400 - Quatro ciêntos\", \"500 - Cinco ciêntos / Quenhiêntos\", \"900 - Nuôbe ciêntos\"; " + MWL_ADENDA + ". The writer gives \"duzientos\", \"trezientos\" and the one words \"quatrocientos\" to \"nuobecientos\" (SILVER: corpus counts in pt2mirandese, \"quatrocientos\" 145 against 15 for \"quatro cientos\", \"seicientos\" 145 against 0); ovos-number-parser writes \"dous cientos\", \"trés cientos\" and \"quatro cientos\". The feminine \"cientas\" is SILVER (no saved source writes it).",
  "mwl_joiner": "ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"dous milhones i quinhentos\" has \"i\" between the scale noun and its rest; ovos-number-parser writes no \"i\" there. SILVER for a rest that is no round hundred.",
  "mwl_feminine": CONV_MWL + ": \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"21 - Bint'i un, Bint'i ũa\"; numtag/lexicon/mwl.json, the writer block: the feminine \"ũa\", \"dues\" and \"cientas\" agree with the count before \"mil\" (SILVER: no saved source writes the feminine of a hundred or before \"mil\"); ovos-number-parser keeps the masculine in some places.",
  "mwl_short": "numtag/lexicon/mwl.json, the setting scale: ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"mil milhones\" is 10^9 and \"un bilion\" 10^12, so Mirandese counts in the long scale only and a call for the short scale reads the long one.",
@@ -888,7 +888,9 @@ SRC.update({
 MWL_FORMS = {"duoze": "doze", "zasseis": "dezasseis", "zassiete": "dezassiete", "zuio": "dezuito", "zuia": "dezuito",
              "zanuobe": "dezanuobe"}
 MWL_HUNDREDS = {"cientas": "cientos", "duzientos": "dous cientos", "trezientos": "trés cientos",
-                "quenhientos": "cinco cientos", "nuobecientas": "nuobe cientos", "nuobecientos": "nuobe cientos"}
+                **{f"{word}{end}": f"{count} cientos" for word, count in
+                   (("quatrocient", "quatro"), ("quenhient", "cinco"), ("seicient", "seis"), ("sietecient", "siete"),
+                    ("uitocient", "uito"), ("nuobecient", "nuobe")) for end in ("os", "as")}}
 MWL_SCALE = {"milhon", "milhones", "bilion", "biliones"}
 def mwl_canon(tokens, hundreds=True):
     """The tokens with the spelling, hundred, gender and joiner choices of the two writers removed."""

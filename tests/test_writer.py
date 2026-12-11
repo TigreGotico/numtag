@@ -2041,13 +2041,18 @@ class TestMirandese(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in ("40", "50", "60", "70", "80", "90", "100")],
                          ["quarenta", "cinquenta", "sessenta", "setenta", "uitenta", "nobenta", "cien"])
         self.assertEqual([self.say(n)[0] for n in ("200", "300", "400", "500", "600", "700", "800", "900")],
-                         ["duzientos", "trezientos", "quatro cientos", "cinco cientos", "seis cientos",
-                          "siete cientos", "uito cientos", "nuobecientos"])
+                         ["duzientos", "trezientos", "quatrocientos", "quenhientos", "seicientos",
+                          "sietecientos", "uitocientos", "nuobecientos"])
         self.assertEqual([self.say(n) for n in ("1000", "1000000")], [["mil"], ["un milhon"]])
 
-    def test_five_hundred_has_two_printed_spellings(self):
-        self.assertEqual(self.say("500"), ["cinco cientos", "quenhientos"])
-        self.assertEqual(self.say("1500"), ["mil cinco cientos", "mil quenhientos"])
+    def test_the_hundreds_from_400_are_one_word(self):
+        rows = {"400": "quatrocientos", "434": "quatrocientos i trinta i quatro", "500": "quenhientos",
+                "600": "seicientos", "607": "seicientos i siete", "700": "sietecientos", "777": "sietecientos i setenta i siete",
+                "800": "uitocientos", "828": "uitocientos i bint' uito", "1500": "mil quenhientos",
+                "2600000": "dous milhones i seicientos mil"}
+        self.assertEqual({n: self.say(n) for n in rows}, {n: [t] for n, t in rows.items()})
+        self.assertEqual([self.say(n, gender="feminine")[0] for n in ("300", "400", "500", "600", "700", "800")],
+                         ["trés cientas", "quatrocientas", "quenhientas", "seicientas", "sietecientas", "uitocientas"])
 
     def test_the_masculine_and_the_feminine(self):
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22")],
@@ -2068,7 +2073,10 @@ class TestMirandese(unittest.TestCase):
                                 ("bint'i nuôbe", "bint'i nuobe", "29"), ("siête", "siete", "7"),
                                 ("duziêntos", "duzientos", "200"), ("quenhiêntos", "quenhientos", "500"),
                                 ("nuôbe ciêntos", "nuobecientos", "900"), ("nuôbe ciêntas", "nuobecientas", "900"),
-                                ("quatro ciêntos", "quatro cientos", "400")):
+                                ("quatro ciêntos", "quatro cientos", "400"), ("quatro cientos", "quatrocientos", "400"),
+                                ("seis cientos", "seicientos", "600"), ("siete cientos", "sietecientos", "700"),
+                                ("uito cientos", "uitocientos", "800"), ("quatro cientas", "quatrocientas", "400"),
+                                ("cinco cientos", "quenhientos", "500")):
             for text in (old, new):
                 with self.subTest(text=text):
                     self.assertEqual([m.value for m in tag_numbers(f"a las {text} de la nuite", "mwl")], [value])
@@ -2077,7 +2085,7 @@ class TestMirandese(unittest.TestCase):
     def test_the_joiner(self):
         self.assertEqual([self.say(n)[0] for n in ("34", "101", "234", "1001", "1234", "2000500")],
                          ["trinta i quatro", "ciento i un", "duzientos i trinta i quatro", "mil i un",
-                          "mil duzientos i trinta i quatro", "dous milhones i cinco cientos"])
+                          "mil duzientos i trinta i quatro", "dous milhones i quenhientos"])
 
     def test_the_long_scale(self):
         self.assertEqual([self.say(n)[0] for n in ("2000000", "1000000000", "1000000000000", "2000000000000")],
