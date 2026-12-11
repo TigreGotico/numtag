@@ -36,7 +36,7 @@ Of 16933 spellings that `spell` writes in 49 languages, 16399 (96.8 %) read back
 
 These limits apply:
 
-- 1885 source fields in 29 of the 59 lexicons are SILVER: no saved source gives the word or rule. A further 1498 source fields in 45 lexicons cite a source and mark one part SILVER.
+- 1887 source fields in 29 of the 59 lexicons are SILVER: no saved source gives the word or rule. A further 1498 source fields in 45 lexicons cite a source and mark one part SILVER.
 - 10 lexicons have no writer: el, eo, et, fa, fy, he, lt, mt, sq, sr. `spell` raises `NoWriterError` for them, and `capabilities` tells it first ([errors.md](errors.md)).
 
 ## Scope
