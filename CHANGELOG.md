@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.9.0a1](https://github.com/TigreGotico/numtag/tree/4.9.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.3a1...4.9.0a1)
+
+**Merged pull requests:**
+
+- feat: Finnish writer [\#772](https://github.com/TigreGotico/numtag/pull/772) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.8.3a1](https://github.com/TigreGotico/numtag/tree/4.8.3a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.2a1...4.8.3a1)
@@ -675,7 +683,6 @@
 **Merged pull requests:**
 
 - feat\(hi\): offer हजार without the nukta as a variant of हज़ार [\#554](https://github.com/TigreGotico/numtag/pull/554) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(format 16\): plural categories for the decimal whole word; cs says "celá" [\#553](https://github.com/TigreGotico/numtag/pull/553) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.56.1a1](https://github.com/TigreGotico/numtag/tree/0.56.1a1) (2026-12-02)
 
