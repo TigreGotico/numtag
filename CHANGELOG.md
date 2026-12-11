@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.8.0a1](https://github.com/TigreGotico/numtag/tree/4.8.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.7.0a1...4.8.0a1)
+
+**Merged pull requests:**
+
+- feat: Hungarian writer [\#764](https://github.com/TigreGotico/numtag/pull/764) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.7.0a1](https://github.com/TigreGotico/numtag/tree/4.7.0a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.1a1...4.7.0a1)
@@ -648,10 +656,6 @@
 ## [0.56.1a1](https://github.com/TigreGotico/numtag/tree/0.56.1a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.56.0a2...0.56.1a1)
-
-**Merged pull requests:**
-
-- fix\(ro\): read the named fractions the writer writes [\#547](https://github.com/TigreGotico/numtag/pull/547) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.56.0a2](https://github.com/TigreGotico/numtag/tree/0.56.0a2) (2026-12-02)
 
