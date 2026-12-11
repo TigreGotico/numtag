@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.8.1a1](https://github.com/TigreGotico/numtag/tree/4.8.1a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.0a1...4.8.1a1)
+
+**Merged pull requests:**
+
+- fix\(mwl\): post-Adenda spelling without the circumflex [\#767](https://github.com/TigreGotico/numtag/pull/767) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.8.0a1](https://github.com/TigreGotico/numtag/tree/4.8.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.7.0a1...4.8.0a1)
@@ -673,10 +681,6 @@
 ## [0.55.0a1](https://github.com/TigreGotico/numtag/tree/0.55.0a1) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.54.4a1...0.55.0a1)
-
-**Merged pull requests:**
-
-- feat\(bn\): offer the লক্ষ spelling as a variant of লাখ [\#549](https://github.com/TigreGotico/numtag/pull/549) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.54.4a1](https://github.com/TigreGotico/numtag/tree/0.54.4a1) (2026-12-02)
 
