@@ -663,7 +663,7 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
            decimals: str, word: str | None, case: str | None = None) -> str:
     if digits.normalise(whole) == "0" and not fraction:
         negative = False
-    text = writer.render(ruleset, whole, negative)
+    text = writer.render(writer.decimal.get("whole_ruleset", ruleset) if fraction else ruleset, whole, negative)
     if fraction and word is None:
         raise UnsupportedFormError(f"{writer.name}: no decimal word; a number with decimals has no reading",
                                    "decimal")
