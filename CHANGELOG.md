@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.15.0a1](https://github.com/TigreGotico/numtag/tree/4.15.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.1a1...4.15.0a1)
+
+**Merged pull requests:**
+
+- feat\(hu\): write the odd halves 3/2, 5/2, 7/2 [\#812](https://github.com/TigreGotico/numtag/pull/812) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.14.1a1](https://github.com/TigreGotico/numtag/tree/4.14.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.0a1...4.14.1a1)
@@ -710,10 +718,6 @@
 ## [0.58.0a2](https://github.com/TigreGotico/numtag/tree/0.58.0a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a1...0.58.0a2)
-
-**Merged pull requests:**
-
-- chore: one command that rebuilds every generated file [\#560](https://github.com/TigreGotico/numtag/pull/560) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.0a1](https://github.com/TigreGotico/numtag/tree/0.58.0a1) (2026-12-02)
 
