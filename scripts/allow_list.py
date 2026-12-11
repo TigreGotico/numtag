@@ -1754,6 +1754,67 @@ def category_et(row, got):
         if counted != mine_whole or not reasons: return None
         return hr_key(reasons)
     return None
+FA_PART = (*range(2, 11), 100, 1000)
+FA_ZWNJ = "\u200c"
+FA_ACAD = "Farhangestan, «Dastur-e khatt-e farsi» (2022; Papers/Languages/Iranian/Persian/farhangestan-dastur-khat-farsi-1402.pdf), rule 10"
+FA_JSON = "numtag/lexicon/fa.json, the writer"
+SRC.update({
+ "fa_no_scientific": FA_JSON + " has no scientific reading, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser 0.32.1a3 numbers_fa.py writes a power of ten: «یک ضرب در ده به توان شش».",
+ "fa_scale": "CLDR RBNF fa (scripts/cldr/fa.xml), %spellout-cardinal \"1000000000000: << هزار میلیارد[ و >>];\": 10^12 is «هزار میلیارد», a count before it; ovos-number-parser writes the borrowed «تریلیون», which the lexicon reads too.",
+ "fa_above_maximum": FA_JSON + " cardinal form has the maximum 10^15 - 1: the reader does not read a count of thousands before «هزار میلیارد» (numtag issue 777), so spell raises ValueError above it; ovos-number-parser writes «تریلیارد» or a power of ten.",
+ "fa_decimal": "CLDR RBNF fa (scripts/cldr/fa.xml), %spellout-cardinal \"x.x: << ممیز >>;\": the whole part, «ممیز», then each decimal digit, or the decimals as one number when the call asks for it (digits=\"number\"); ovos-number-parser writes the decimals as a fraction of a power of ten, «سه و چهارده صدم». The reading of numtag reads back to the value within the places of the call.",
+ "fa_half": "Mace, Persian Grammar (2003; Papers/Languages/Iranian/Persian/mace2003_persian-grammar-reference-revision.pdf), p. 174: \"do sal o nim two and a half years\": «nim» is the word for a half and follows «o» (و) after a count; numtag writes 1/2 as «نیم», and a rest of 1/2 as «و نیم»; ovos-number-parser writes «یک دوم».",
+ "fa_fraction_improper": FA_ACAD + ", p. 66: a fraction is a cardinal and an ordinal («چهارششم», «هفت‌دهم»); " + FA_JSON + " fraction object has \"mixed\": false, so a fraction above one reads as the count and the part word, which reads back to its value; ovos-number-parser writes a whole part, «و» and a part.",
+ "fa_fraction_refused": FA_JSON + " rule set part has a part word for the denominators 2 to 10, 100 and 1000, the denominators that the reader reads as a part; any other fraction raises UnsupportedFormError, a ValueError, because the reader reads no other part word, not because Persian lacks one.",
+ "fa_ordinal_range": FA_JSON + " ordinal form has the maximum 1999: the reader reads the ordinal of 989 of the 998 round thousands from 2000 to 999000 as a fraction or as two mentions (numtag issue 776), so spell raises ValueError above it; ovos-number-parser writes the ordinal.",
+ "fa_ordinal_zero": FA_JSON + " ordinal form has the minimum 1: the lexicon has no ordinal word for 0, so spell raises ValueError; ovos-number-parser writes «صفرم».",
+ "fa_ordinal_zwnj": FA_ACAD + ", p. 66: \"بیست و سوم ،سی و یکمین ،یکصد و چهل و چهارم\": the ordinal is the cardinal and «م» with no half-space; Mace p. 172 prints «avval», «dovvom», «sevvom» and says that the others add «-om»; numtag writes «دوم», «سوم», «نهم», «دهم», «پنجاهم»; ovos-number-parser 0.32.1a3 numbers_fa.py writes «ام» with a half-space after a last word that ends in ا, و, ه or ی («پنجاه‌ام», «دو‌ام», «سه‌ام»).",
+ "fa_first": "English Wiktionary, entry «یکم» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/wikt-یکم.txt): \"اول ( awwal / avval ) is the standard word for \"first\" in modern Persian\"; numtag writes «اول» first and «یکم» as a variant; ovos-number-parser writes «یکم» for ordinals=True.",
+ "fa_thirtieth": FA_ACAD + ", p. 59, point ب: «سی‌ام» with a half-space; English Wiktionary, entry «سی»: \"Ordinal : سی‌ام ( siom )\"; ovos-number-parser writes «سیم» for ordinals=True.",
+})
+def fa_reads(row, text):
+    mentions = tag_numbers(text, "fa")
+    if len(mentions) != 1 or mentions[0].char_span != (0, len(text)): return False
+    if row["fn"] == "ordinal" or row.get("kw", {}).get("ordinals"):
+        return mentions[0].kind.name == "ORDINAL" and Fraction(mentions[0].value) == Fraction(str(row["arg"]))
+    value = Fraction(mentions[0].value)
+    if row["fn"] == "fraction":
+        top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
+        return value == top / bottom
+    return abs(value - Fraction(str(row["arg"]))) < Fraction(1, 10 ** row.get("kw", {}).get("places", 3))
+def category_fa(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if kw.get("scientific"): return "fa_no_scientific" if no_scientific(row, got) and "ضرب در ده به توان" in (out or "") else None
+    if row["fn"] == "fraction":
+        top, bottom = (int(x) for x in row["arg"].split("/"))
+        if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"}: return "fa_fraction_refused" if abs(bottom) not in FA_PART and out is not None else None
+        if out is None or mine is None or not fa_reads(row, mine): return None
+        reasons = []
+        halved = re.sub(r"(?<!\S)یک دوم$", "نیم", out)
+        if halved != out: reasons.append("fa_half")
+        if abs(top) > abs(bottom) and " و " in halved and " و " not in mine.replace("نیم", ""): reasons.append("fa_fraction_improper")
+        if abs(top) > abs(bottom) and " و " in halved and not reasons: reasons.append("fa_fraction_improper")
+        return hr_key(reasons) if reasons else None
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        number = Fraction(str(row["arg"]))
+        if got == {"err": "ValueError"}:
+            if out is None: return None
+            return "fa_ordinal_zero" if number < 1 and out == "صفرم" else "fa_ordinal_range" if number > 1999 and re.search(r"[\u0600-\u06FF]", out) else None
+        if out is None or mine is None or not fa_reads(row, mine): return None
+        if number == 1 and out == "یکم" and mine == "اول": return "fa_first"
+        if number == 30 and out == "سیم" and mine == "سی" + FA_ZWNJ + "ام": return "fa_thirtieth"
+        last = out.split()[-1]
+        fixed = {"دو": "دوم", "سه": "سوم"}.get(last.removesuffix(FA_ZWNJ + "ام"), last.removesuffix(FA_ZWNJ + "ام") + "م")
+        if last.endswith(FA_ZWNJ + "ام") and last.removesuffix(FA_ZWNJ + "ام") not in ("سی",) and " ".join([*out.split()[:-1], fixed]) == mine: return "fa_ordinal_zwnj"
+        return None
+    if row["fn"] == "number":
+        if got == {"err": "ValueError"}: return "fa_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 15 and ("تریلیارد" in (out or "") or "ضرب در ده به توان" in (out or "")) else None
+        if out is None or mine is None: return None
+        if " ممیز " in mine and " ممیز " not in out: return "fa_decimal" if fa_reads(row, mine) else None
+        if "تریلیون" in out and out.replace("تریلیون", "هزار میلیارد") == mine: return "fa_scale"
+    return None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -1793,6 +1854,7 @@ def categorize(row, got):
     if lang == "hu": return category_hu(row, got)
     if lang == "fi": return category_fi(row, got)
     if lang == "et": return category_et(row, got)
+    if lang == "fa": return category_fa(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})

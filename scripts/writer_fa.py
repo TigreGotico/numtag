@@ -1,0 +1,202 @@
+"""Write the writer block of fa (Persian cardinals, ordinals, decimals and fractions).
+
+usage: python scripts/writer_fa.py [fa] [--check]
+
+The parts of a number are written apart and joined with «و»: بیست و یک, هزار و دویست و شصت و سه (Academy, rule 10).
+100 is «صد» and 1000 is «هزار»; the variant counts the one: «یکصد», «یک هزار». A scale word has its count:
+یک میلیون. An ordinal puts the suffix on the last part: بیست و یکم, and «سی‌ام» has a half-space. 1 is «اول»; inside a number it is
+«یکم». A fraction is the count and the ordinal: سه چهارم. 1/2 is «نیم». A decimal reads each digit after «ممیز».
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from splice_writer import splice
+
+ROOT = Path(__file__).parents[1]
+LEXICON = ROOT / "numtag/lexicon/fa.json"
+PAPERS = "Papers/Languages/Iranian/Persian/"
+VAULT = Path.home() / "Vault/TigreGotico" / PAPERS
+SOURCES = "knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/"
+WIKI = Path.home() / "AgentWorkspaces" / SOURCES
+CLDR_FILE = ROOT / "scripts/cldr/fa.xml"
+CLDR = "CLDR RBNF fa (common/rbnf/fa.xml, unicode-org/cldr c0b65ae; scripts/cldr/fa.xml)"
+Z = "‌"
+
+
+def quote(path: Path, text: str) -> str:
+    """The quote in straight double quotes; where the saved file is on this machine, the text must be in it."""
+    if path.exists():
+        assert text in path.read_text(encoding="utf-8"), (path.name, text)
+    return f'"{text}"'
+
+
+def cldr(*rules: str) -> str:
+    text = CLDR_FILE.read_text(encoding="utf-8")
+    for rule in rules:
+        assert rule in text, rule
+    return CLDR + ", %spellout-cardinal " + ", ".join(f'"{rule}"' for rule in rules)
+
+
+ACAD_F, MACE_F = "farhangestan-dastur-khat-farsi-1402", "mace2003_persian-grammar-reference-revision"
+ACAD = ("Farhangestan (Academy of Persian Language and Literature), «Dastur-e khatt-e farsi» (2022; " + PAPERS + ACAD_F
+        + ".pdf, text " + ACAD_F + ".txt; the text has no half-spaces), rule 10, {}: ")
+MACE = "Mace, Persian Grammar (RoutledgeCurzon, 2003; " + PAPERS + MACE_F + ".pdf, OCR text " + MACE_F + ".txt), {}: "
+
+
+def acad(page: str, *texts: str) -> str:
+    return ACAD.format(page) + "; ".join(quote(VAULT / (ACAD_F + ".txt"), t) for t in texts)
+
+
+def mace(page: str, *texts: str) -> str:
+    return MACE.format(page) + "; ".join(quote(VAULT / (MACE_F + ".txt"), t) for t in texts)
+
+
+def wikt(entry: str, *texts: str) -> str:
+    return ("English Wiktionary, entry «" + entry + "», Persian section (" + SOURCES + "wikt-" + entry + ".txt): "
+            + "; ".join(quote(WIKI / f"wikt-{entry}.txt", t) for t in texts))
+
+
+def fawiki(*texts: str) -> str:
+    return ("Persian Wikipedia, «عدد» (" + SOURCES + "fawiki-عدد.txt): " + "; ".join(quote(WIKI / "fawiki-عدد.txt", t) for t in texts))
+
+
+COMPOUND = (acad("p. 65", "بیست و یک ،نود و پنج ،یکصد و پنجاه و نه ،هزار و دویست و شصت و سه") + "; "
+            + mace("p. 171", "Compound numbers run from greatest to smallest") + "; "
+            + cldr("20: بیست[ و >>];", "100: صد[ و >>];", "1000: << هزار[ و >>];") + ". The Academy writes the parts of a number with «و» with a full space")
+APART = ("The Academy joins the parts of a number with no «و» with a half-space or none: " + acad("p. 65", "دوهزار ،یازدههزار", "یکمیلیون ،صدمیلیارد")
+         + ". CLDR writes them with a space. The reader does not read the joined form (numtag issue {JOINED}), so the writer writes the space")
+HUNDREDS_SRC = (mace("p. 170", "devist", "pansad") + "; " + cldr("200: دویست[ و >>];", "300: سیصد[ و >>];", "500: پانصد[ و >>];",
+                                                          "600: ششصد[ و >>];", "900: نهصد[ و >>];")
+            + "; " + acad("p. 65", "یکصد ،چهارصد ،ششصد ،هفتصد ،هشتصد") + ": «نهصد» is the exception of the Academy; "
+            + acad("p. 65", "نگارش اعداد یکصد ،ششصد ،هفتصد و هشتصد بهصورت پیوسته نیز رایج است"))
+ONE = (mace("p. 171", "yek ‘one’ only when ‘one’ is") + "; " + acad("p. 65", "یکصد ،چهارصد") + "; "
+       + cldr("1000: << هزار[ و >>];") + ": a variant counts the one, «یکصد», «یک هزار». Mace prints «hezar» for 1000 with no «yek»")
+TEENS = (wikt("شانزده", "شانزده") + "; " + wikt("پانزده", "پانزده") + "; " + wikt("هفده", "هفده") + "; " + wikt("هجده", "هجده") + "; "
+         + cldr("15: پانزده;", "16: شانزده;", "17: هفده;", "18: هجده;"))
+SCALE = (cldr("1000000: << میلیون[ و >>];", "1000000000: << میلیارد[ و >>];", "1000000000000: << هزار میلیارد[ و >>];")
+         + ": a scale word has its count, «یک میلیون»; 10^12 is «هزار میلیارد», and CLDR has no rule from 10^18 on. "
+         + mace("p. 171", "yek ‘one’ only when ‘one’ is") + ": Mace prints «melyun» for 1000000 with no «yek», and the reader "
+         "does not read a bare «میلیون», so the writer follows CLDR. No saved text prints «هزار میلیارد»; only the CLDR rule gives it. "
+         "The reader does not read a count of thousands before «هزار میلیارد», 10^15 and up (numtag issue {BIG}), so the writer stops at 10^15 - 1")
+NEGATIVE = cldr("-x: منفی >>;")
+ORDINAL = (acad("p. 66", "اعداد ترتیبی :اجزای اعداد ترتیبی با فاصلۀ کامل از یکدیگر نوشته میشود", "بیست و سوم ،سی و یکمین ،یکصد و چهل و چهارم ،دوهزار و ششصدمین")
+           + "; " + mace("p. 172", "first three ordinal numbers are irregular:", "avval first", "dovvom second", "sevvom third")
+           + "; " + acad("p. 59", "سیام ،سیامی") + ": «سی‌ام» has a half-space; " + wikt("سی", "Ordinal : سی‌ام ( siom )") + "; "
+           + wikt("یکم", "Compound numbers, however, are always formed with یکم") + "; "
+           + wikt("یکم", 'اول ( awwal / avval ) is the standard word for "first" in modern Persian') + "; "
+           + "Virastaran, «عددنویسی» (" + PAPERS + "virastaran-adadnevisi.html): " + quote(VAULT / "virastaran-adadnevisi.html", "سی\u200cوششمین")
+           + "; Virastaran, «قوانین دستورخط» (" + PAPERS + "virastaran-khat-dastur-summary.html): "
+           + quote(VAULT / "virastaran-khat-dastur-summary.html", "دویست\u200cوسی\u200cوششمین")
+           + "; " + mace("p. 173", "cahdrdahomin hafteye sal", "in dahomin ast"))
+SILVER_CARD = "SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them"
+SILVER_ORD = ("SILVER: no saved text prints the hundreds «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», "
+              "«هزارمین», or the -مین form of «چهارم», «هفتم», «هشتم», «یازدهم», «دوازدهم», «سیزدهم», «پانزدهم», «شانزدهم», «هفدهم», "
+              "«هجدهم», «نوزدهم», «بیستم», «چهلم», «هشتادم», «چهارصدم»; each follows the printed pattern. «پنجاه‌ام» with a "
+              "half-space is no spelling of the writer, which writes «پنجاهم»")
+ORD_RANGE = ("The ordinal ends at 1999: the reader reads no ordinal of a round thousand with a count above 1 except the nine round "
+             "hundred-thousands («دو هزارم» reads as the fraction 2/1000, «دو هزارمین» as two mentions; numtag issue {THOUSAND}), and the "
+             "writer stops where every spelling reads back. «اولین» is no spelling of the writer: the reader does not read it (numtag issue {FIRST})")
+DECIMAL = (cldr("x.x: << ممیز >>;") + ": the decimal word «ممیز», then each decimal digit. "
+           + fawiki("هر رقم سمت راست ممیز دارای ارزش مکانی") + ". Persian Wikipedia, same page, also reads «۱۲۳٫۴۵۶» as a sum of "
+           "fractions of ten, «چهار دهم و پنج صدم و شش هزارم»; the writer does not write that reading")
+FRACTION = (acad("p. 66", "اعداد کسری :اجزای اعداد کسری با نیمفاصله /بیفاصله نوشته میشود", "یکچهارم ،دوپنجم ،چهارششم ،هفتدهم") + "; "
+            + mace("p. 174", "Ordinal numbers (9/3 above) from", "do sal o nim two and a half years") + "; "
+            + fawiki("یک‌دوم برابر ۰٫۵، یک‌پنجم برابر ۰٫۲، یک‌دهم برابر ۰٫۱ و یک‌پنجاهم برابر ۰٫۰۲ است")
+            + ". The part word is the ordinal and the count is the cardinal: «سه چهارم». The Academy writes them joined; "
+            "the reader does not read the joined form (numtag issue {JOINED}), so the writer writes a space. 1/2 is «نیم», and a "
+            "rest of 1/2 is «و نیم» («یک و نیم»)")
+PART_NOTE = ("The fa writer has a part word for the denominators 2 to 10, 100 and 1000, the denominators that the reader reads as a part. "
+             "Persian has more («پنجاهم»: fawiki «یک‌پنجاهم»), but the reader reads no other, so the writer has no rule for any other "
+             "denominator and raises UnsupportedFormError. The writer has no rule for the count 0: «صفر سوم» does not read back (numtag issue {ZERO})")
+
+UNITS = ("صفر", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه")
+TEENS_W = ("ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده")
+TENS = ("بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود")
+HUNDREDS = ("صد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد")
+SCALES = [(6, "میلیون"), (9, "میلیارد"), (12, "هزار میلیارد")]
+ISSUES = {"JOINED": "780", "BIG": "777", "THOUSAND": "776", "FIRST": "779", "ZERO": "778"}
+
+
+def fill(text: str) -> str:
+    for key, number in ISSUES.items():
+        text = text.replace("{" + key + "}", "#" + number)
+    return text
+
+
+def R(value, text, source=None):
+    rule = {"value": str(value), "text": text + ";"}
+    if source:
+        rule["source"] = fill(source)
+    return rule
+
+
+def cardinal(counted):
+    rules = [R("-x", "منفی →→", NEGATIVE)]
+    rules += [R(i, w, COMPOUND if i == 1 else None) for i, w in enumerate(UNITS)]
+    rules += [R(10 + i, w, TEENS if i == 5 else None) for i, w in enumerate(TEENS_W)]
+    rules += [R(20 + 10 * i, w + "[ و →→]") for i, w in enumerate(TENS)]
+    for i, w in enumerate(HUNDREDS):
+        text = ("یکصد" if counted and i == 0 else w) + "[ و →→]"
+        rules.append(R(100 * (i + 1), text, (ONE if counted else HUNDREDS_SRC) if i == 0 else None))
+    rules += [R(1000, ("←← " if counted else "") + "هزار[ و →→]", ONE if counted else None), R(2000, "←← هزار[ و →→]", APART)]
+    rules += [R(10 ** e, f"←← {w}[ و →→]", SCALE if e == 6 else None) for e, w in SCALES]
+    return "cardinal-one" if counted else "cardinal", rules
+
+
+def ordinal(name, suffix):
+    rules = [R(1, "یک" + suffix, ORDINAL), R(2, "دو" + suffix), R(3, "سو" + suffix)]
+    rules += [R(i, UNITS[i] + suffix) for i in range(4, 10)]
+    rules += [R(10 + i, w + suffix) for i, w in enumerate(TEENS_W)]
+    for i, w in enumerate(TENS):
+        end = (Z + "ا" + suffix) if w == "سی" else suffix
+        rules.append(R(20 + 10 * i, f"[{w} و →%{name}→|{w}{end}]"))
+    rules += [R(100 * (i + 1), f"[{w} و →%{name}→|{w}{suffix}]") for i, w in enumerate(HUNDREDS)]
+    rules += [R(1000, f"[هزار و →%{name}→|هزار{suffix}]")]
+    return name, rules
+
+
+def first():
+    return "ordinal-first", [R(1, "اول"), R(2, "=%ordinal=")]
+
+
+PART = (*range(2, 11), 100, 1000)
+
+
+def part():
+    rules = [R(v, "=%ordinal=") for v in PART] + [R(g, "=%no-part=") for g in (0, 11, 101, 1001)]
+    return "part", sorted(rules, key=lambda rule: int(rule["value"]))
+
+
+sets = [cardinal(False), cardinal(True), first(), ordinal("ordinal", "م"), ordinal("ordinal-min", "مین"), part(), ("no-part", [])]
+
+
+def ruleset_source(name):
+    if name == "no-part":
+        return fill("A rule set with no rule: a denominator that has no word raises. " + PART_NOTE)
+    if name == "part":
+        return fill(FRACTION + ". " + PART_NOTE)
+    if name.startswith("ordinal"):
+        return fill(ORDINAL + ". " + SILVER_ORD + ". " + ORD_RANGE)
+    return fill(COMPOUND + ". " + HUNDREDS_SRC + ". " + TEENS + ". " + SILVER_CARD + ". " + SCALE + ". " + APART
+                + (". " + ONE if name.endswith("one") else ""))
+
+
+block = {
+    "source": fill(COMPOUND + "; " + CLDR),
+    "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
+    "forms": {
+        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
+                                  {"ruleset": "cardinal-one", "reason": "variant_spelling", "source": fill(ONE)}],
+                     "maximum": "9" * 15},
+        "ordinal": {"variants": [{"ruleset": "ordinal-first", "reason": "standard"},
+                                 {"ruleset": "ordinal", "reason": "variant_spelling", "source": fill(ORDINAL)},
+                                 {"ruleset": "ordinal-min", "reason": "variant_spelling", "source": fill(ORDINAL)}],
+                    "minimum": "1", "maximum": "1999"},
+    },
+    "decimal": {"word": "ممیز", "places": 3, "read": "digits", "source": fill(DECIMAL)},
+    "fraction": {"mixed": False, "limit": 10, "single": "یک {denominator}", "named": {}, "words": {"1/2": "نیم"},
+                 "mixed_words": {"1/2": "{whole} و نیم"}, "denominator": "{cardinal}",
+                 "by_count": [{"count": r"\d+", "ruleset": "part"}], "source": fill(FRACTION + ". " + PART_NOTE)},
+}
+splice(LEXICON, block, check="--check" in sys.argv)
