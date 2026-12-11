@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 22 of 52 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 23 of 53 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -78,6 +78,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | fi | 208/208 | 39/39 | 21/21 (61 not written) | 5/5 | 5/5 |
 | fr-BE | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | fr-CH | 227/227 | 35/35 | 81/82 | 6/6 | 5/5 |
+| fy | 207/207 | 34/34 | 17/17 (65 not written) | 5/5 | 5/5 |
 | gl | 207/207 | 34/34 | 81/82 | 8/8 | 6/6 |
 | he | 215/215 | 9/9 (25 not written) | 20/20 (62 not written) | 6/6 | 5/5 |
 | hr | 352/352 | 34/34 | 22/22 (60 not written) | 4/4 | 6/6 |
