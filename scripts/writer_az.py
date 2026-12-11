@@ -47,10 +47,13 @@ TRILYON = (WIKIBOOKS + ": \"|align=center|'''1,000,000,000,000'''\" with \"|alig
            "trilyon</i> (<i>бир трилжон</i>) is 10<sup>12</sup>\"; CLDR 49, \"Verify Number Formats: Azerbaijani\" (" + AZ_SRC +
            "cldr49_verify_numbers_az.html): \"<td class='dtf-s'>2 trilyon</td>\". SILVER: no saved source prints a spelled count before "
            "\"trilyon\" except \"bir trilyon\"; the writer follows \"iki milyon\" (the count comes first)")
-KATRILYON = (WIKIBOOKS + ": \"|align=center|'''1,000,000,000,000,000'''\" with \"|align=center|'''katrilyon'''\". SILVER: no saved "
-             "source other than that learner table prints \"katrilyon\", none prints a count before it, and CLDR 49 \"Verify Number "
-             "Formats: Azerbaijani\" prints 10^15 as \"1100 trilyon\" (the writer reaches 10^15 with the word of the table; "
-             "the writer stops below 10^18 because no saved source names a word for 10^18)")
+KATRILYON = (WIKIBOOKS + ": \"|align=center|\'\'\'1,000,000,000,000,000\'\'\'\" with \"|align=center|\'\'\'katrilyon\'\'\'\"; CLDR 48 RBNF az "
+             "%spellout-cardinal, ICU 78 rendering of 1000000000000000: \"bir katrilyon\"; unicode-rbnf 2.5.2 (CLDR RBNF az data), "
+             "%spellout-cardinal, rule 1000000000000000: \"←← katrilyon[ →→];\", and %spellout-ordinal, rule 1000000000000000: "
+             "\"←%spellout-numbering← katrilyon→%%uncu→;\". SILVER: no saved text prints a count before \"katrilyon\" or any "
+             "ordinal of it. The CLDR 49 chart \"Verify Number Formats: Azerbaijani\" (" + AZ_SRC + "cldr49_verify_numbers_az.html) "
+             "prints 1.100.000.000.000.000 as \"1100 trilyon\" in its compact patterns, which stop at \"trilyon\". The writer stops below "
+             "10^18 because no saved source names a word for 10^18")
 SCALE_SOURCES = {12: TRILYON, 15: KATRILYON}
 CARDINAL = " ".join([COMPOUND + ".", SIMPLE + ".", ZERO + ".", MINUS + ".", WRITTEN + ".", HUNDRED + ".", THOUSAND + ".", MILYON + ".", TRILYON + ".", KATRILYON + "."])
 
