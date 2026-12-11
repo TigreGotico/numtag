@@ -4426,3 +4426,126 @@ class TestEstonian(unittest.TestCase):
                 if self.read(text) != [(text, value)]:
                     failures.append(("decimal", value, text))
         self.assertEqual(failures[:5], [])
+
+
+class TestPersian(unittest.TestCase):
+    """Persian (fa). The values are typed by hand from the saved texts in Papers/Languages/Iranian/Persian/.
+    Farhangestan, Dastur-e khatt-e farsi, rule 10, p. 65-66: بیست و یک, هزار و دویست و شصت و سه, بیست و سوم, سی و یکمین,
+    سه چهارم, دوپنجم. Mace, Persian Grammar, p. 169-174: hezar o devist o si o panj, panzdahom, do sal o nim.
+    CLDR RBNF fa: صد و بیست و سه, یک میلیون, دو هزار میلیارد, منفی پنج, سه ممیز پنج."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "fa", form=form, **options)]
+
+    def ordinal(self, value) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL)
+
+    def read(self, text) -> list[tuple]:
+        return [(m.text, m.value) for m in tag_numbers(text, "fa")]
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#776: «دو هزارم» reads as the fraction 2/1000")
+    def test_the_ordinal_of_a_round_thousand_reads_back(self):
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("دو هزارم", "fa")],
+                         [("دو هزارم", "2000", Kind.ORDINAL)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#777: «هزار هزار میلیارد» reads as two numbers")
+    def test_a_count_of_thousands_before_the_scale_word_reads_back(self):
+        # CLDR RBNF fa: «1000000000000: << هزار میلیارد[ و >>];»
+        self.assertEqual(self.read("هزار هزار میلیارد"), [("هزار هزار میلیارد", "1000000000000000")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#778: «صفر سوم» reads as 0 and the ordinal 3")
+    def test_a_fraction_with_the_count_zero_reads_back(self):
+        self.assertEqual(self.read(self.say("0/3")[0]), [("صفر سوم", "0")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#779: «اولین» reads no number")
+    def test_the_ordinal_avvalin_reads_back(self):
+        # English Wiktionary, entry «اولین»: adjective «first»
+        self.assertEqual(self.read("اولین"), [("اولین", "1")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#780: the half-space spelling reads no number")
+    def test_the_half_space_spelling_reads_back(self):
+        # Farhangestan, rule 10, p. 65: «یک‌میلیون»; Virastaran: «بیست‌ویکم»
+        self.assertEqual(self.read("یک‌میلیون"), [("یک‌میلیون", "1000000")])
+
+    def test_the_ordinal_of_a_round_thousand_is_out_of_range(self):
+        with self.assertRaises(writer_module.OutOfRangeError):
+            spell("2000", "fa", form=SpokenForm.ORDINAL)
+
+    def test_a_count_of_thousands_before_the_scale_word_is_out_of_range(self):
+        with self.assertRaises(writer_module.OutOfRangeError):
+            spell(str(10 ** 15), "fa")
+
+    def test_the_parts_are_joined_with_va(self):
+        # Academy p. 65: «بیست و یک، نود و پنج، هزار و دویست و شصت و سه»; Mace p. 171: hezar o devist o si o panj
+        self.assertEqual([self.say(n)[0] for n in (21, 95, 1263, 1235)],
+                         ["بیست و یک", "نود و پنج", "هزار و دویست و شصت و سه", "هزار و دویست و سی و پنج"])
+
+    def test_the_hundreds_and_the_teens(self):
+        # Mace p. 170: devist, pansad; CLDR: «300: سیصد», «600: ششصد»; Wiktionary: شانزده, هفده, هجده
+        self.assertEqual([self.say(n)[0] for n in (200, 300, 500, 600, 900, 15, 16, 17, 18, 19)],
+                         ["دویست", "سیصد", "پانصد", "ششصد", "نهصد", "پانزده", "شانزده", "هفده", "هجده", "نوزده"])
+
+    def test_the_variant_counts_the_one(self):
+        # Academy p. 65: «یکصد و پنجاه و نه»; CLDR: «1000: << هزار[ و >>];»; Mace p. 171: «hezar» alone
+        self.assertEqual(self.say(159), ["صد و پنجاه و نه", "یکصد و پنجاه و نه"])
+        self.assertEqual(self.say(1000), ["هزار", "یک هزار"])
+
+    def test_the_scale_words_have_a_count(self):
+        # CLDR: «1000000: << میلیون[ و >>];», «1000000000000: << هزار میلیارد[ و >>];»
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 9, 2 * 10 ** 12, 10 ** 12 + 1)],
+                         ["یک میلیون", "دو میلیارد", "دو هزار میلیارد", "یک هزار میلیارد و یک"])
+
+    def test_the_ordinals(self):
+        # Academy p. 66: «بیست و سوم، سی و یکمین»; Mace p. 172: panzdahom, «bist o yekom»; Academy p. 59: «سی‌ام»
+        self.assertEqual([self.ordinal(n)[0] for n in (23, 15, 21, 30, 2, 3, 1999)],
+                         ["بیست و سوم", "پانزدهم", "بیست و یکم", "سی‌ام", "دوم", "سوم",
+                          "هزار و نهصد و نود و نهم"])
+        self.assertEqual(self.ordinal(31), ["سی و یکم", "سی و یکمین"])
+
+    def test_the_first_is_avval_and_yekom_inside_a_number(self):
+        # Wiktionary «یکم»: «اول ... is the standard word for "first"», «Compound numbers, however, are always formed with یکم»
+        self.assertEqual(self.ordinal(1), ["اول", "یکم", "یکمین"])
+
+    def test_the_fractions(self):
+        # Academy p. 66: «یک‌چهارم، دوپنجم، چهارششم، هفت‌دهم»; Mace p. 174: «do sal o nim»
+        self.assertEqual([self.say(f)[0] for f in ("1/4", "2/5", "4/6", "7/10", "3/4", "1/2", "3/2")],
+                         ["یک چهارم", "دو پنجم", "چهار ششم", "هفت دهم", "سه چهارم", "نیم", "یک و نیم"])
+
+    def test_a_denominator_with_no_word_is_refused(self):
+        for fraction in ("1/11", "3/20", "1/1"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(fraction, "fa")
+
+    def test_the_decimal_and_the_minus(self):
+        # CLDR: «x.x: << ممیز >>;», «-x: منفی >>;»
+        self.assertEqual(self.say("3.5"), ["سه ممیز پنج", "سه و نیم"])
+        self.assertEqual(self.say(-5), ["منفی پنج"])
+
+    def test_number_words_in_sentences(self):
+        self.assertEqual(self.read("بیست و یک کتاب و یک میلیون تومان"),
+                         [("بیست و یک", "21"), ("یک میلیون", "1000000")])
+        self.assertEqual(self.read("روز سی‌ام"), [("سی‌ام", "30")])
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(0, 1301)) + [2000, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 10 ** 9, 10 ** 12, 10 ** 15 - 1]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 12), 300)
+        values += random.Random(8).sample(range(10 ** 12, 10 ** 15), 100)
+        failures = []
+        for value in values:
+            for text in self.say(value):
+                if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.CARDINAL)]:
+                    failures.append(("cardinal", value, text))
+        for value in range(1, 2000):
+            for text in self.ordinal(value):
+                if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.ORDINAL)]:
+                    failures.append(("ordinal", value, text))
+        for top in range(1, 30):
+            for bottom in (2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000):
+                for text in self.say(f"{top}/{bottom}"):
+                    if [str(Fraction(m.value)) for m in tag_numbers(text, "fa")] != [str(Fraction(top, bottom))]:
+                        failures.append(("fraction", f"{top}/{bottom}", text))
+        for value in ("0.5", "3.05", "-2.25", "12.345"):
+            for text in self.say(value):
+                if self.read(text) != [(text, value)]:
+                    failures.append(("decimal", value, text))
+        self.assertEqual(failures[:5], [])
