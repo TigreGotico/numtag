@@ -66,7 +66,22 @@ def variants(token: str) -> set[str]:
     out = {t for t in more if t}
     for old, new in OLD:
         out |= {t.replace(old, new) for t in out}
+    out |= {t.replace("twin", "twein") for t in out}  # the allomorph «twin-» of «tweintich»
+    out |= {rest for t in out for rest in _parts(t)}
     return out | {t.translate(FOLD) for t in out}
+
+
+COUNT = r"(?:ien|twa|trije|fjouwer|fiif|seis|sân|san|acht|njoggen)?(?:hûndert|hundert|tûzen|tuzen)"
+
+
+def _parts(token: str) -> set[str]:
+    """The numerals that stand after a hundred or a thousand in a closed compound: «ienentachtich» in
+    «hûndertienentachtich»."""
+    found = set()
+    while (m := re.match(rf"{COUNT}(.+)", token)):
+        token = m.group(1)
+        found.add(token)
+    return found
 
 
 def words(text: str) -> list[str]:
@@ -104,6 +119,7 @@ def printed(form: str, index: dict[str, set[int]]) -> bool:
 
 INDEX = search_set(FILES.values())
 INDEX_OTHER = search_set(GLOSS)
+INDEX_PAGE = {kind: search_set([file]) for kind, file in FILES.items()}
 
 UNITS = ("nul", "ien", "twa", "trije", "fjouwer", "fiif", "seis", "sân", "acht", "njoggen")
 TEENS = ("tsien", "alve", "tolve", "trettjin", "fjirtjin", "fyftjin", "sechstjin", "santjin", "achttjin", "njoggentjin")
@@ -145,21 +161,42 @@ CHECKED = ([cardinal_word(n) for n in range(100)] + [UNITS[n] + "hûndert" for n
 # The spellings of CHECKED that a saved text prints. ``python scripts/writer_fy.py --silver`` computes them.
 PRINTED = frozenset("""
 acht achtste achttjin alfde alve biljoen earste fiif fiifentweintich fjirde fjirtich fjirtichste fjirtjin fjirtjinde
-fjouwer fjouwerentritich fjouwerhûndert fyfte fyftich fyftichste fyftjin fyftjinde hûndert hûndertste ien ienentritich
-ienentweintich miljard miljoen njoggen njoggende njoggentich njoggentichste njoggentjin nul santich santichste santjin
-santjinde sechste sechstich sechstichste sechstjin seis seishûndert seistûzen sân sânde tachtich tachtichste tolfde
-tolve tredde trettjin trettjinde trije trijeensechstich trijehûndert tritich tritichste tsien tsiende twa twadde
-twaentritich twaentweintich tweintich tweintichste tûzen tûzenste
+fjouwer fjouwerentritich fjouwerhûndert fyfte fyftich fyftichste fyftjin fyftjinde hûndert hûndertste ien
+ienentachtich ienentritich ienentweintich ienentweintichste miljard miljoen njoggen njoggende njoggentich
+njoggentichste njoggentjin nul santich santichste santjin santjinde sechste sechstich sechstichste sechstjin seis
+seishûndert seistûzen sân sânde tachtich tachtichste tolfde tolve tredde trettjin trettjinde trije trijeensechstich
+trijehûndert tritich tritichste tsien tsiende twa twadde twaentritich twaentweintich tweintich tweintichste tûzen
+tûzenste
 """.split())
 # Those printed in no Taalportaal page but in the Wiktionary or Wikivoyage copies of the library.
 PRINTED_OTHER = frozenset("""
 trijeentweintich twahûndert twatûzen
 """.split())
+PRINTED_IN = {
+    "cardinal": frozenset("""
+    acht achttjin alve biljoen earste fiif fiifentweintich fjirtich fjirtjin fjouwer fjouwerentritich fjouwerhûndert
+    fyftich fyftjin hûndert ien ienentritich ienentweintich miljard miljoen njoggen njoggentich njoggentjin santich
+    santjin sechstich sechstjin seis seishûndert seistûzen sân tachtich tolve trettjin trije trijeensechstich
+    trijehûndert tritich tsien twa twaentritich twaentweintich tweintich tweintichste tûzen
+    """.split()),
+    "ordinal": frozenset("""
+    acht achtste alfde earste fiif fjirde fjirtich fjirtichste fjirtjin fjirtjinde fjouwer fyfte fyftich fyftichste
+    fyftjin fyftjinde hûndert hûndertste ien ienentweintich ienentweintichste miljard miljoen njoggen njoggende
+    njoggentich njoggentichste nul santich santichste santjin santjinde sechste sechstich sechstichste seis sân
+    sânde tachtich tachtichste tolfde tredde trettjin trettjinde trije tritich tritichste tsien tsiende twa twadde
+    tweintich tweintichste tûzen tûzenste
+    """.split()),
+    "fraction": frozenset("""
+    acht achtste fiif fjirde fjouwer fjouwerentritich ien ienentachtich nul sân sânde trije twa
+    """.split()),
+}
 if INDEX is not None and "--silver" not in sys.argv:
     FOUND = {form for form in CHECKED if printed(form, INDEX)}
     assert FOUND == PRINTED, ("PRINTED is stale", sorted(FOUND ^ PRINTED))
     OTHER = {form for form in CHECKED if form not in FOUND and printed(form, INDEX_OTHER)}
     assert OTHER == PRINTED_OTHER, ("PRINTED_OTHER is stale", sorted(OTHER ^ PRINTED_OTHER))
+    for kind, index in INDEX_PAGE.items():
+        assert {form for form in CHECKED if printed(form, index)} == PRINTED_IN[kind], ("PRINTED_IN is stale", kind)
 
 
 def say(n: int, ordinal: bool = False) -> str:
@@ -175,6 +212,7 @@ TABLE = quote("cardinal", "Table 2 1 ien 12 tolve (tolf) 30 tritich 2 twa 13 tre
               "4 fjouwer 15 fyftjin 60 sechtich 5 fiif 16 sechtjin 70 santich 6 seis 17 santjin 80 tachtich 7 sân 18 achttjin "
               "90 njoggentich 8 acht 19 njoggentjin 100 hûndert 9 njoggen 20 tweintich 1000 tûzen 10 tsien 21 ienentweintich "
               "1.000.000 miljoen 11 alve (âlf) 22 twaentweintich 1.000.000.000 miljard")
+TWIN = quote("cardinal", "It has an allomorph twein- or twin- in tweintich/twintich twenty")
 S_ALLOMORPH = quote("cardinal", "sech(s)- in sech(s)tjin sixteen and sech(s)tich sixty")
 EN_BELOW = quote("cardinal", "In numbers below 100, the conjunction element is obligatory: ienentweintich twenty-one vs "
                  "*ientwintich twenty-one")
@@ -217,10 +255,15 @@ SILVER_NEGATIVE = ("SILVER: no saved text prints a negative number; «min» is t
                    "reads it")
 
 
-def where(form: str, pattern: str, page: str = CARD) -> str:
-    """The source of one spelling: its page when a saved text prints it, else the pattern that it follows."""
-    if form in PRINTED:
-        return f"{page} prints «{form}»"
+PAGES = {"cardinal": CARD, "ordinal": ORD, "fraction": FRAC}
+
+
+def where(form: str, pattern: str, kind: str = "cardinal") -> str:
+    """The source of one spelling: the Taalportaal page that prints it (the page of ``kind`` first), else the pattern
+    that it follows."""
+    for page in sorted(PAGES, key=lambda k: k != kind):
+        if form in PRINTED_IN[page]:
+            return f"{PAGES[page]} prints «{form}»"
     if form in PRINTED_OTHER:
         return f"«{form}» is printed in the Wikivoyage or Wiktionary copy of the library; {pattern}"
     return f"SILVER: no saved text prints «{form}»; {pattern}"
@@ -245,11 +288,15 @@ def cardinal_rules():
                 source = where(word, "Table 2 prints «sechtjin» and «sechtich», the allomorphy text «sech(s)tjin» and «sech(s)tich»") \
                     + ": " + S_ALLOMORPH
             elif n == 0:
-                source = where(word, "the zero of the idiom «nul komma nul»", FRAC)
+                source = where(word, "the zero of the idiom «nul komma nul»", "fraction")
             elif n == 1:
                 source = TABLE
         else:
             source = where(word, "a unit, «en» and the ten, as «ienentweintich»") + "; " + EN_BELOW
+            if n == 81:
+                source = (FRAC + " prints «hûndertienentachtich», which holds «ienentachtich»: " + quote(
+                    "fraction", "fjouwerentritich komma hûndertienentachtich four.and.thirty comma hundred.one.and.eighty")
+                          + "; " + EN_BELOW)
         rules.append(R(n, word, source))
     rules += [R(100, "hûndert[→→]", ALONE + "; " + EN_ABOVE + ": the writer leaves «en» out, as «hûndertienentachtich» does ("
                 + quote("fraction", "fjouwerentritich komma hûndertienentachtich") + ")"),
@@ -269,10 +316,15 @@ def ordinal_rules():
     for n in range(1, 100):
         word = ordinal_word(n)
         pattern = "the ordinal ending of the cardinal; " + ORD_SUFFIX
-        if 21 <= n <= 29:
-            pattern += ("; Table 1 prints «ienentwintich-ste» for 21, the same form with the allomorph «twin-» of "
+        if 22 <= n <= 29:
+            pattern += ("; Table 1 prints «ienentwintich-ste» for 21, the form with the allomorph «twin-» of "
                         "«tweintich» (numtag issue 790)")
-        rules.append(R(n, word, where(word, pattern, ORD) if n > 1 else ORD_TABLE + "; " + ORD_FIRST))
+        if n == 21:
+            source = (ORD_TABLE + ": «ienentwintich-ste»; " + TWIN + ". The writer spells the allomorph «twin-» as «twein-» "
+                      "as the cardinal does: the reader reads no «twintich» (numtag issue 790)")
+        else:
+            source = where(word, pattern, "ordinal") if n > 1 else ORD_TABLE + "; " + ORD_FIRST
+        rules.append(R(n, word, source))
     rules += [R(100, "hûndert→%ordinal-hundred→", ORD_TABLE + "; " + ORD_LAST),
               R(200, "←%cardinal←hûndert→%ordinal-hundred→", "SILVER: no saved text prints «twahûndertste»; " + ORD_LAST),
               R(1000, "tûzen→%ordinal-thousand→", ORD_TABLE),
@@ -326,6 +378,8 @@ block = {
 if "--silver" in sys.argv:
     print("PRINTED =", sorted(f for f in CHECKED if printed(f, INDEX)))
     print("PRINTED_OTHER =", sorted(f for f in CHECKED if not printed(f, INDEX) and printed(f, INDEX_OTHER)))
+    for kind, index in INDEX_PAGE.items():
+        print("IN", kind, sorted(f for f in CHECKED if printed(f, index)))
     print("NOT PRINTED", len([f for f in CHECKED if not printed(f, INDEX)]), "of", len(CHECKED))
     sys.exit()
 splice(LEXICON, block, check="--check" in sys.argv)
