@@ -1689,6 +1689,71 @@ def category_fi(row, got):
         if counted != whole and [m.value for m in tag_numbers(whole, "fi")] != [m.value for m in tag_numbers(mine_whole, "fi")]: return None
         return hr_key(reasons)
     return None
+ET_R = "Rehemaa, Arvukirjutus (EKI, 2020; Papers/Languages/Uralic/Estonian/eki_rehemaa2020_arvukirjutus.pdf), p. 45: \"Nt üks kolmandik, kaks viiendikku, viis kaheteistkümnendikku.\""
+SRC.update({
+ "et_scale_one": "CLDR RBNF et (scripts/cldr/et.xml), %spellout-cardinal \"1000000: << miljon[ >>];\", \"1000000000: << miljard[ >>];\", \"1000000000000: << biljon[ >>];\": a scale word after 1 has its count, «üks miljon»; ovos-number-parser writes the scale word alone.",
+ "et_ordinal_joined": "EKK (Eesti keele käsiraamat, EKI, 2020; Papers/Languages/Uralic/Estonian/eki_ekk2020_eesti_keele_kasiraamat.pdf), rule O 43, p. 103: \"Nii kokku kui ka lahku võib kirjutada:\", \"kaks tuhat kahetuhandes, kahetuhandik, kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe tuhande(li)ne\": the ordinal of a round thousand may be one word or two; numtag writes the count and «tuhandes» apart, ovos-number-parser writes one word.",
+ "et_ordinal_range": "numtag/lexicon/et.json, the writer ordinal form has the maximum 999999: the reader reads no ordinal that ends in «miljones», «miljardes» or «biljones» (numtag issue 264), so the writer stops below 10^6 and spell raises ValueError above it; ovos-number-parser writes the ordinal.",
+ "et_ordinal_onp_error": "numtag/lexicon/et.json, the writer ordinal form has the maximum 999999 (numtag issue 264): spell raises ValueError above it; ovos-number-parser raises NotImplementedError for this number.",
+ "et_ordinal_digits": "numtag/lexicon/et.json, the writer ordinal form has the minimum 1 and the maximum 999999 (numtag issue 264): spell raises ValueError outside them; ovos-number-parser returns the digits for this ordinal.",
+ "et_ordinal_zero": "numtag/lexicon/et.json, the writer ordinal form has the minimum 1: the lexicon has no ordinal word for 0, so spell raises ValueError; ovos-number-parser writes the cardinal «null» or the digits.",
+ "et_fraction_single": ET_R + ": the count stands before the part word, the count 1 too, «üks kolmandik»; ovos-number-parser writes the part word alone.",
+ "et_fraction_part": "ÕS 2018 (Papers/Languages/Uralic/Estonian/eki_os2018_kolmandik.html), entry «kolmandik»: \"kolmand`ik < 25 : -diku, -d`ikku >\", \"Kolm (ja) kaks kolmandikku\": the part word is the ordinal stem and «-dik», in the partitive «-dikku» after a count above 1; ovos-number-parser writes the ordinal («kolm kolmas»).",
+ "et_fraction_improper": "numtag/lexicon/et.json, the writer fraction object has \"mixed\": false: a fraction above one reads as the count and the part word, «neli kolmandikku», which reads back to its value; ovos-number-parser writes a whole part and «ja».",
+ "et_fraction_refused": "numtag/lexicon/et.json, the writer rule sets part-one and part-other: a part word exists for the denominators 3 and 4, and «pool» for 1/2 only; any other fraction raises UnsupportedFormError, a ValueError, because the reader reads no other counted part word (numtag issue 773).",
+ "et_above_maximum": "numtag/lexicon/et.json, the writer forms have the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on; spell raises ValueError above it. ovos-number-parser returns the digits or raises NotImplementedError.",
+ "et_onp_digits": "CLDR RBNF et (scripts/cldr/et.xml), %spellout-cardinal \"1000000000000: << biljon[ >>];\", \"2000000000000: << biljonit[ >>];\": 10^15 reads «tuhat biljonit»; ovos-number-parser returns the digits.",
+ "et_digits_number": "ovos-number-parser numbers_et.py reads each decimal digit whatever `digits` says; numtag.spell(decimals=\"number\") reads the decimals as one number, as the call asks.",
+})
+ET_UNITS = ("null", "üks", "kaks", "kolm", "neli", "viis", "kuus", "seitse", "kaheksa", "üheksa")
+def et_reads(row, text):
+    mentions = tag_numbers(text, "et")
+    if len(mentions) != 1 or mentions[0].text != text: return False
+    if row["fn"] == "fraction":
+        top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
+        return Fraction(mentions[0].value) == top / bottom
+    return Fraction(mentions[0].value) == Fraction(str(row["arg"]))
+def category_et(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if kw.get("scientific"): return no_scientific(row, got)
+    if row["fn"] == "fraction":
+        top, bottom = (int(x) for x in row["arg"].split("/"))
+        if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"}:
+            written = bottom in (3, 4) or (top, bottom) == (1, 2)
+            return "et_fraction_refused" if not written and out is not None else None
+        if out is None or mine is None or not et_reads(row, mine): return None
+        if abs(top) > abs(bottom) and " ja " in out: return "et_fraction_improper"
+        if top == 1 and mine == "üks " + out: return "et_fraction_single"
+        if out.split()[:-1] == mine.split()[:-1] and mine.split()[-1] == out.split()[-1].removesuffix("as") + "andikku": return "et_fraction_part"
+        return None
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        if got == {"err": "ValueError"}:
+            number = Fraction(str(row["arg"]))
+            if row.get("err") == "NotImplementedError": return "et_ordinal_onp_error" if number >= 10 ** 6 else None
+            if str(out) == str(row["arg"]): return "et_ordinal_digits" if number < 1 or number >= 10 ** 6 else None
+            if out is None: return None
+            return "et_ordinal_zero" if number < 1 else "et_ordinal_range" if number >= 10 ** 6 else None
+        if out is None or mine is None or not et_reads(row, mine): return None
+        spaced = re.sub(r"(?<=\S)tuhandes", " tuhandes", out)
+        return "et_ordinal_joined" if spaced == mine else None
+    if row["fn"] == "number":
+        if got == {"err": "ValueError"}: return "et_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 18 else None
+        if out is None or mine is None: return None
+        if str(out) == str(row["arg"]): return "et_onp_digits" if 10 ** 15 <= abs(Fraction(str(row["arg"]))) < 10 ** 18 and et_reads(row, mine) else None
+        reasons = []
+        whole, _, decimals = out.partition(" koma ")
+        mine_whole, _, mine_decimals = mine.partition(" koma ")
+        if decimals != mine_decimals:
+            if kw.get("digits") != "number" or not decimals: return None
+            if mine_decimals != spell(str(int("".join(str(ET_UNITS.index(w)) for w in decimals.split()))), "et")[0].text: return None
+            reasons.append("et_digits_number")
+        counted = re.sub(r"(?<!\S)(?<!üks )(miljon|miljard|biljon)\b", r"üks \1", whole)
+        if counted != whole: reasons.append("et_scale_one")
+        if counted != mine_whole or not reasons: return None
+        return hr_key(reasons)
+    return None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -1727,6 +1792,7 @@ def categorize(row, got):
     if lang == "sk": return category_sk(row, got)
     if lang == "hu": return category_hu(row, got)
     if lang == "fi": return category_fi(row, got)
+    if lang == "et": return category_et(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
