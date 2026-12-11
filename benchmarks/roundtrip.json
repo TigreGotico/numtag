@@ -738,19 +738,19 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 309
+   "spellings": 312
   },
   "decimal": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 77,
-   "spellings": 7
+   "not_written": 36,
+   "spellings": 49
   },
   "negative": {
    "examples": [],
