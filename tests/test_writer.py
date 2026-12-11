@@ -4159,3 +4159,124 @@ class TestHungarian(unittest.TestCase):
                 if [(m.text, m.value) for m in tag_numbers(text, "hu")] != [(text, str(value))]:
                     failures.append(("cardinal", value, text))
         self.assertEqual(failures[:5], [])
+
+
+class TestFinnish(unittest.TestCase):
+    """Finnish (fi). The values are typed by hand from Kotus, Kielitoimiston ohjepankki, saved in
+    Papers/Languages/Uralic/Finnish/; the web pages print the section heading and no page. «Luvut ja numerot:
+    peruslukujen taivuttaminen», Tiesitkö?: kaksikymmentäkuusi, viisisataaviisi. «Luvut ja numerot: pitkät luvut ääneen
+    luettaessa», Koko ohje: kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolme(en), kolmetuhatta
+    neljäsataa(kuudessakymmenessä), kolmastuhannes neljässadas, kolmeatuhattakuutta. «Luvut ja numerot: järjestysluvut»:
+    toinen, neljäskymmeneskuudes, sadaskolmaskymmeneskolmas, neljäs, kolmastoista, yhdestoista, ensimmäinen,
+    kahdeskymmenesensimmäinen ~ kahdeskymmenesyhdes, kolmaskymmenestoinen ~ kolmaskymmeneskahdes. «Luvut ja numerot:
+    murtoluvut», Ohje lyhyesti: puoli, kolme neljäsosaa. «Luvut ja numerot: desimaaliluvut», Koko ohje: 18,4:ään
+    [kahdeksaantoista pilkku neljään]. English Wikipedia, «Finnish numerals»: kolmekymmentäkaksi miljoonaa
+    viisisataakolmekymmentäneljätuhatta seitsemänsataaviisikymmentäkuusi and its ordinal."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "fi", form=form, **options)]
+
+    def ordinal(self, value) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL)
+
+    def read(self, text) -> list[tuple]:
+        return [(m.text, m.value) for m in tag_numbers(text, "fi")]
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#771: «nolla viidesosaa» reads as the cardinal 0 only")
+    def test_a_fraction_with_the_count_zero_reads_back(self):
+        self.assertEqual(self.read(self.say("0/5")[0]), [("nolla viidesosaa", "0")])
+
+    def test_below_a_thousand_a_number_is_one_word(self):
+        # Kotus, peruslukujen taivuttaminen, Tiesitkö?: «kaksikymmentäkuusi (26) viisisataaviisi (505)»
+        self.assertEqual([self.say(n) for n in (26, 505)], [["kaksikymmentäkuusi"], ["viisisataaviisi"]])
+
+    def test_a_space_follows_the_thousands(self):
+        # Kotus, pitkät luvut: «kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen», «kolmetuhatta neljäsataa…»;
+        # «3 006:ta [kolmeatuhattakuutta]» writes one word, the variant
+        self.assertEqual(self.say(29153)[0], "kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolme")
+        self.assertEqual(self.say(3400)[0], "kolmetuhatta neljäsataa")
+        self.assertEqual(self.say(3006), ["kolmetuhatta kuusi", "kolmetuhattakuusi"])
+
+    def test_millions_are_separate_words(self):
+        # Wikipedia, «Finnish numerals»: «kolme-kymmentä-kaksi miljoonaa viisi-sataa-kolme-kymmentä-neljä-tuhatta
+        # seitsemän-sataa-viisi-kymmentä-kuusi» (no dashes); Kotus: «yli viisi miljoonaa»
+        self.assertEqual(self.say(32534756)[0], "kolmekymmentäkaksi miljoonaa viisisataakolmekymmentäneljätuhatta "
+                                                "seitsemänsataaviisikymmentäkuusi")
+        self.assertEqual(self.say(5000000), ["viisi miljoonaa"])
+
+    def test_the_ordinals(self):
+        # Kotus, järjestysluvut: «2. [toinen]», «46. [neljäskymmeneskuudes]», «133. [sadaskolmaskymmeneskolmas]»,
+        # «4:s [neljäs]», «13:s [kolmastoista]», «11:s. [yhdestoista]», «1:nen [ensimmäinen]»
+        self.assertEqual([self.ordinal(n)[0] for n in (2, 46, 133, 4, 13, 11, 1)],
+                         ["toinen", "neljäskymmeneskuudes", "sadaskolmaskymmeneskolmas", "neljäs", "kolmastoista",
+                          "yhdestoista", "ensimmäinen"])
+        # Kotus, pitkät luvut: «3 400. [kolmastuhannes neljässadas]»
+        self.assertEqual(self.ordinal(3400)[0], "kolmastuhannes neljässadas")
+
+    def test_yhdes_and_kahdes_are_variants(self):
+        # Kotus, järjestysluvut: «kahdeskymmenesyhdes, kolmaskymmeneskahdes, mutta tavallisempia ovat kuitenkin
+        # vaihtoehdot kahdeskymmenesensimmäinen, kolmaskymmenestoinen»
+        self.assertEqual(self.ordinal(21), ["kahdeskymmenesensimmäinen", "kahdeskymmenesyhdes"])
+        self.assertEqual(self.ordinal(32), ["kolmaskymmenestoinen", "kolmaskymmeneskahdes"])
+
+    def test_a_long_ordinal(self):
+        # Wikipedia, «Finnish numerals»: «kolmas-kymmenes-kahdes miljoonas viides-sadas-kolmas-kymmenes-neljäs-tuhannes
+        # seitsemäs-sadas-viides-kymmenes-kuudes» (no dashes)
+        self.assertEqual(self.ordinal(32534756)[0], "kolmaskymmeneskahdes miljoonas viidessadaskolmaskymmenesneljästuhannes "
+                                                    "seitsemässadasviideskymmeneskuudes")
+
+    def test_the_fractions(self):
+        # Kotus, murtoluvut: «Murtoluku ½ luetaan tavallisesti sanana puoli», «kolme neljännestä ~ kolme neljäsosaa»
+        self.assertEqual([self.say(f)[0] for f in ("1/2", "3/4")], ["puoli", "kolme neljäsosaa"])
+
+    def test_a_denominator_with_no_word_is_refused(self):
+        for fraction in ("1/11", "1/20", "1/200", "2/2", "3/2"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(fraction, "fi")
+
+    def test_the_decimal(self):
+        # Kotus, desimaaliluvut: «18,4:ään. [kahdeksaantoista pilkku neljään]», in the nominative
+        self.assertEqual(self.say("18.4"), ["kahdeksantoista pilkku neljä"])
+
+    def test_the_minus_word(self):
+        # CLDR RBNF fi, %spellout-cardinal «-x: miinus >>;»
+        self.assertEqual(self.say(-7), ["miinus seitsemän"])
+
+    def test_number_words_in_sentences(self):
+        self.assertEqual(self.read("Hänellä on kaksi miljoonaa euroa ja kolmetuhatta neljäsataa kirjaa."),
+                         [("kaksi miljoonaa", "2000000"), ("kolmetuhatta neljäsataa", "3400")])
+        self.assertEqual(self.read("Hän tuli maaliin neljäskymmeneskuudes."), [("neljäskymmeneskuudes", "46")])
+        self.assertEqual(self.read("Kolme neljäsosaa jäsenistä äänesti."), [("Kolme neljäsosaa", "0.75")])
+        self.assertEqual(self.read("Kannatus laski kahdeksantoista pilkku neljä prosenttiin."),
+                         [("kahdeksantoista pilkku neljä", "18.4")])
+
+    def test_homographs_get_the_low_score(self):
+        # «toinen» is also «other» and «puoli» also «side»: docs/confidence-and-homographs.md gives such a word 0.4
+        for sentence, word in (("Joku toinen voi tehdä sen.", "toinen"), ("Se on hyvä puoli asiassa.", "puoli")):
+            self.assertEqual([(m.text, m.confidence) for m in tag_numbers(sentence, "fi")], [(word, 0.4)])
+        self.assertEqual([m.confidence for m in tag_numbers("kaksi miljoonaa ja neljäskymmeneskuudes", "fi")], [1.0, 1.0])
+
+    def test_every_spelling_reads_back(self):
+        values = list(range(0, 1001)) + [2001, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 3500000, 21 * 10 ** 6, 999999999]
+        values += random.Random(7).sample(range(10 ** 3, 10 ** 9), 300)
+        failures = []
+        for form, kind in ((SpokenForm.CARDINAL, Kind.CARDINAL), (SpokenForm.ORDINAL, Kind.ORDINAL)):
+            for value in values:
+                for text in self.say(value, form):
+                    if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fi")] != [(text, str(value), kind)]:
+                        failures.append((form.value, value, text))
+        for value in random.Random(7).sample(range(10 ** 9, 10 ** 18), 100):
+            for text in self.say(value):
+                if self.read(text) != [(text, str(value))]:
+                    failures.append(("cardinal", value, text))
+        for top in range(1, 30):
+            for bottom in (2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000):
+                if (top, bottom) == (1, 2) or bottom != 2:
+                    text = self.say(f"{top}/{bottom}")[0]
+                    if [str(Fraction(m.value)) for m in tag_numbers(text, "fi")] != [str(Fraction(top, bottom))]:
+                        failures.append(("fraction", f"{top}/{bottom}", text))
+        for value in ("0.5", "3.05", "-2.25", "12.345"):
+            for text in self.say(value):
+                if self.read(text) != [(text, value)]:
+                    failures.append(("decimal", value, text))
+        self.assertEqual(failures[:5], [])

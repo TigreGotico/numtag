@@ -1609,6 +1609,85 @@ def category_hu(row, got):
         if not out.endswith((" tized", " század", " ezred")): return None
         reasons.append("hu_decimal")
     return hr_key(reasons) if reasons else None
+FI_K = "Kotus, Kielitoimiston ohjepankki (Papers/Languages/Uralic/Finnish/), «Luvut ja numerot: "
+FI_WP = "English Wikipedia, «Finnish numerals» (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikipedia-Finnish_numerals.rendered.txt), line 461"
+SRC.update({
+ "fi_thousands_space": FI_K + "pitkät luvut ääneen luettaessa», Koko ohje: \"kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen\", \"kolmetuhatta neljäsataakuudessakymmenessä\": a space follows the thousands when the number goes on; ovos-number-parser writes the thousands and the rest as one word.",
+ "fi_scale_one": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-cardinal \"1000000: << miljoona[ >>];\", \"1000000000: << miljardi[ >>];\", \"1000000000000: << biljoona[ >>];\": a scale word after 1 has its count, «yksi miljoona»; ovos-number-parser writes the scale word alone.",
+ "fi_ordinal_space": FI_WP + ": \"kolmas-kymmenes-kahdes miljoonas viides-sadas-kolmas-kymmenes-neljäs-tuhannes seitsemäs-sadas-viides-kymmenes-kuudes\"; " + FI_K + "pitkät luvut ääneen luettaessa»: \"3 400. [kolmastuhannes neljässadas]\": a space separates a scale ordinal from its count and from the rest, and a space follows «tuhannes» when the number goes on; ovos-number-parser writes one word.",
+ "fi_ordinal_count": FI_WP + ": \"kolmas-kymmenes-kahdes miljoonas\"; " + FI_K + "järjestysluvut», Ensimmäinen ja yhdes, toinen ja kahdes: \"Järjestyslukumuotoja yhdes ja kahdes käytetään varsinkin luvuissa yhdestoista ja kahdestoista, kahdeskymmenes, kahdessadas jne.\": the count of «tuhannes» or of a scale ordinal ends in «yhdes» or «kahdes»; ovos-number-parser writes «ensimmäinen» and «toinen» there.",
+ "fi_ordinal_negative": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-ordinal \"-x: miinus >>;\": numtag writes the minus word and the ordinal; ovos-number-parser returns the digits.",
+ "fi_fraction_part": FI_K + "murtoluvut», Ohje lyhyesti: \"Muiden murtolukujen lopussa on -nnes, tai ne ilmaistaan osa-loppuisina yhdyssanoina:\", \"kolme neljännestä ~ kolme neljäsosaa\": the part word ends in -osa, in the partitive -osaa after a count other than 1; ovos-number-parser writes the bare ordinal, which is no fraction word.",
+ "fi_fraction_single": FI_K + "murtoluvut»: the count stands before the part word, \"kolme neljäsosaa\"; numtag writes the count 1 too, «yksi yhdeksäsosa», and ovos-number-parser writes the part word alone.",
+ "fi_fraction_improper": "numtag/lexicon/fi.json, the writer fraction object has \"mixed\": false: a fraction above one reads as the count and the part word, «neljä kolmasosaa», which reads back to its value; ovos-number-parser writes a whole part and «ja».",
+ "fi_fraction_refused": "numtag/lexicon/fi.json, the writer rule sets part-one and part-other: a part word exists for the denominators 3 to 10, 100 and 1000, and «puoli» for 1/2 only; any other fraction raises UnsupportedFormError, a ValueError, as a compound part word does not read back (\"yksi yhdestoistaosa\" reads as the cardinal 1).",
+ "fi_above_maximum": "numtag/lexicon/fi.json, the writer forms have the maximum 10^18 - 1, as CLDR RBNF fi (scripts/cldr/fi.xml) has no rule from 10^18 on; spell raises ValueError above it. ovos-number-parser returns the digits or raises NotImplementedError.",
+ "fi_onp_digits": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-cardinal \"1000000000000: << biljoona[ >>];\", %spellout-ordinal \"1000000000000: biljoonas[ >>];\": 10^15 reads «tuhat biljoonaa», the ordinal «tuhannes biljoonas»; ovos-number-parser returns the digits or raises NotImplementedError.",
+ "fi_digits_number": "ovos-number-parser numbers_fi.py reads each decimal digit whatever `digits` says; numtag.spell(decimals=\"number\") reads the decimals as one number, as the call asks.",
+})
+FI_UNITS = ("nolla", "yksi", "kaksi", "kolme", "neljä", "viisi", "kuusi", "seitsemän", "kahdeksan", "yhdeksän")
+FI_SCALES = ("miljoonas", "miljardis", "biljoonas")
+def fi_reads(row, text):
+    mentions = tag_numbers(text, "fi")
+    if len(mentions) != 1 or mentions[0].text != text: return False
+    if row["fn"] == "fraction":
+        top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
+        return Fraction(mentions[0].value) == top / bottom
+    return Fraction(mentions[0].value) == Fraction(str(row["arg"]))
+def category_fi(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if kw.get("scientific"): return no_scientific(row, got)
+    if row["fn"] == "fraction":
+        top, bottom = (int(x) for x in row["arg"].split("/"))
+        if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
+        if got == {"err": "ValueError"}:
+            written = abs(bottom) in (*range(3, 11), 100, 1000) or (top, bottom) == (1, 2)
+            return "fi_fraction_refused" if not written and out is not None else None
+        if out is None or mine is None: return None
+        if top == 0: return "fi_fraction_part" if out == "nolla " + mine.split()[-1].removesuffix("osaa") else None
+        if not fi_reads(row, mine): return None
+        if abs(top) > abs(bottom) and " ja " in out: return "fi_fraction_improper"
+        if top == 1 and mine == "yksi " + out: return "fi_fraction_single"
+        if out.split()[:-1] == mine.split()[:-1] and mine.split()[-1] in (out.split()[-1] + "osa", out.split()[-1] + "osaa"): return "fi_fraction_part"
+        return None
+    if row["fn"] == "ordinal":
+        if row.get("err") == "NotImplementedError":
+            if got == {"err": "ValueError"}: return "fi_above_maximum" if int(row["arg"]) >= 10 ** 18 else None
+            return "fi_onp_digits" if mine == "tuhannes biljoonas" and fi_reads(row, mine) else None
+        if out is None or mine is None: return None
+        if int(row["arg"]) < 0: return "fi_ordinal_negative" if str(out) == str(row["arg"]) and mine.startswith("miinus ") and fi_reads(row, mine) else None
+        if not fi_reads(row, mine): return None
+        reasons, text = [], out
+        for word in FI_SCALES:
+            text = re.sub(rf"(?<=\S){word}", " " + word, text)
+            text = re.sub(rf"{word}(?=\S)", word + " ", text)
+        text = re.sub(r"tuhannes(?=\S)", "tuhannes ", text)
+        if text != out: reasons.append("fi_ordinal_space")
+        scale = "|".join(FI_SCALES)
+        counted = re.sub(rf"toinen(?=tuhannes| (?:{scale}))", "kahdes", text)
+        counted = re.sub(rf"ensimmäinen(?=tuhannes| (?:{scale}))", "yhdes", counted)
+        if counted != text: reasons.append("fi_ordinal_count")
+        return hr_key(reasons) if reasons and counted == mine else None
+    if row["fn"] == "number":
+        if got == {"err": "ValueError"}: return "fi_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 18 else None
+        if out is None or mine is None: return None
+        if str(out) == str(row["arg"]): return "fi_onp_digits" if abs(Fraction(str(row["arg"]))) >= 10 ** 15 and fi_reads(row, mine) else None
+        reasons = []
+        whole, _, decimals = out.partition(" pilkku ")
+        mine_whole, _, mine_decimals = mine.partition(" pilkku ")
+        if decimals != mine_decimals:
+            if kw.get("digits") != "number" or not decimals: return None
+            if mine_decimals != spell(str(int("".join(str(FI_UNITS.index(w)) for w in decimals.split()))), "fi")[0].text: return None
+            reasons.append("fi_digits_number")
+        spaced = re.sub(r"(tuhatta|tuhat)(?=\S)", r"\1 ", whole)
+        if spaced != whole: reasons.append("fi_thousands_space")
+        counted = re.sub(r"(?<!\S)(?<!yksi )(miljoona|miljardi|biljoona)\b", r"yksi \1", spaced)
+        if counted != spaced: reasons.append("fi_scale_one")
+        if counted != mine_whole or not reasons: return None
+        if counted != whole and [m.value for m in tag_numbers(whole, "fi")] != [m.value for m in tag_numbers(mine_whole, "fi")]: return None
+        return hr_key(reasons)
+    return None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -1646,6 +1725,7 @@ def categorize(row, got):
     if lang == "hr": return category_hr(row, got)
     if lang == "sk": return category_sk(row, got)
     if lang == "hu": return category_hu(row, got)
+    if lang == "fi": return category_fi(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
