@@ -84,7 +84,7 @@ def test_every_writer_maximum_reads_back_as_one_mention():
         mentions = tag_numbers(text, path.stem)
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
-    assert checked == 51
+    assert checked == 52
 
 
 def test_a_fraction_with_a_zero_denominator_is_a_value_error():
@@ -305,13 +305,19 @@ def test_a_name_that_no_language_has_is_a_plain_value_error(call, message):
     assert type(raised.value) is ValueError
 
 
+# he writes no masculine ordinal 2 (#782); tests/test_capabilities.py holds the strict xfail
+REFUSED_CELLS = {("he", "ordinal", None), ("he", "ordinal", "masculine")}
+
+
 @pytest.mark.parametrize("lang", numtag.writer_languages())
 def test_capabilities_says_what_spell_writes(lang):
     table = numtag.capabilities(lang)
     for form, spec in table["forms"].items():
-        assert numtag.spell("2", lang, form=form)
+        if (lang, form, None) not in REFUSED_CELLS:
+            assert numtag.spell("2", lang, form=form)
         for gender in spec["genders"]:
-            assert numtag.spell("2", lang, form=form, gender=gender)
+            if (lang, form, gender) not in REFUSED_CELLS:
+                assert numtag.spell("2", lang, form=form, gender=gender)
         for case, genders in spec["cases"].items():
             for gender in genders:
                 assert numtag.spell("2", lang, form=form, case=case, gender=gender)
