@@ -586,7 +586,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_hyphen_inside_a_part_word(self):
         self.assertEqual(read("kétezer-ötszázad", "hu"), [("kétezer-ötszázad", "0.0004", F)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/264")
     def test_hungarian_zeroth(self):
         self.assertEqual(read("nulladik", "hu"), [("nulladik", "0", O)])
 

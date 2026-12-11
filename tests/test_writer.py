@@ -4111,9 +4111,19 @@ class TestHungarian(unittest.TestCase):
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hu")], [("nulla ötöd", "0")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#762: the reader does not read «nulladik»")
     def test_the_ordinal_of_0_reads_back(self):
         self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("nulladik", "hu")], [("nulladik", "0", Kind.ORDINAL)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#237: a hyphen inside a part word splits it")
+    def test_a_part_word_with_a_hyphen_reads_back(self):
+        # the writer refuses 1/4605 until the reader reads «négyezer-hatszázötöd»; AkH 291: «négyezer-hatszázötödik»
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("egy négyezer-hatszázötöd", "hu")],
+                         [("egy négyezer-hatszázötöd", "1/4605")])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#808: a count of 1000 or more before a part word reads no fraction")
+    def test_a_count_of_1000_or_more_before_a_part_word_reads_back(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("1001/3")[0], "hu")],
+                         [("ezeregy harmad", "1001/3")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#763: «egész ötszázhatvannyolc» reads as two cardinals")
     def test_the_decimals_as_one_number_read_back(self):
@@ -4180,9 +4190,58 @@ class TestHungarian(unittest.TestCase):
                          ["egy negyed", "két harmad", "fél", "egy század"])
 
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/11", "1/20", "1/200", "2/2", "3/2"):
+        # «fél» is the only part word of 2; a hyphen group inside a part word does not read back (#237)
+        for fraction in ("2/2", "3/2", "1/4605", "1/1001000000", "1/1500000"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "hu")
+
+    def test_the_ordinal_of_0(self):
+        # Wiktionary, Module:number list/data/hu, numbers[0]: ordinal = "nulladik"
+        self.assertEqual(self.ordinal(0), ["nulladik"])
+        self.assertEqual(self.ordinal(10), ["tizedik"])
+
+    def test_the_ordinals_of_the_scale_words(self):
+        # Wiktionary, Module:number list/data/hu: ordinal = "milliárdodik" (10^9), "billiomodik" (10^12),
+        # "billiárdodik" (10^15); the count stands before the scale word, as in AkH 291 «hatmilliomodik»
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 9, 10 ** 12, 10 ** 15, 2 * 10 ** 9, 6 * 10 ** 12, 10 ** 10)],
+                         ["egymilliárdodik", "egybilliomodik", "egybilliárdodik", "kétmilliárdodik", "hatbilliomodik",
+                          "tízmilliárdodik"])
+
+    def test_an_ordinal_with_a_rest_after_a_scale_word_takes_a_hyphen(self):
+        # AkH 291: «hétmillió-négyszázkilencvenezer-ötszázharminc», «négyezer-hatszázötödik» (SILVER above 10^9)
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 9 + 1, 10 ** 9 + 10 ** 6, 3 * 10 ** 9 + 5)],
+                         ["egymilliárd-egyedik", "egymilliárd-egymilliomodik", "hárommilliárd-ötödik"])
+        self.assertEqual(self.ordinal(999999999999999999)[0], "kilencszázkilencvenkilencbilliárd-"
+                         "kilencszázkilencvenkilencbillió-kilencszázkilencvenkilencmilliárd-kilencszázkilencvenkilencmillió-"
+                         "kilencszázkilencvenkilencezer-kilencszázkilencvenkilencedik")
+
+    def test_the_part_words_above_10(self):
+        # Wiktionary, Module:number list/data/hu, fractional: 11 «tizenegyed», 12 «tizenketted», 20 «huszad»,
+        # 21 «huszonegyed», 30 «harmincad», 90 «kilencvened», 200 «kétszázad», 2000 «kétezred»;
+        # AkH 12 point 27: «huszad»
+        self.assertEqual([self.say(f)[0] for f in ("1/11", "1/12", "1/20", "1/21", "1/30", "1/90", "1/200", "1/2000")],
+                         ["egy tizenegyed", "egy tizenketted", "egy huszad", "egy huszonegyed", "egy harmincad",
+                          "egy kilencvened", "egy kétszázad", "egy kétezred"])
+        self.assertEqual(self.say("2/11"), ["két tizenegyed"])
+
+    def test_the_part_words_of_the_scale_words(self):
+        # Wiktionary, Module:number list/data/hu, fractional: 10000 «tízezred», 100000 «százezred», 10^6 «milliomod»,
+        # 10^9 «milliárdod», 10^12 «billiomod», 10^15 «billiárdod»
+        self.assertEqual([self.say(f)[0] for f in ("1/10000", "1/100000", "1/1000000", "1/1000000000", "1/1000000000000",
+                                                     "1/1000000000000000")],
+                         ["egy tízezred", "egy százezred", "egy milliomod", "egy milliárdod", "egy billiomod",
+                          "egy billiárdod"])
+
+    def test_a_part_word_of_a_compound_denominator(self):
+        # SILVER: the ordinal with no -ik; AkH 291 «nyolcszázkilencvenhatodik»
+        self.assertEqual([self.say(f)[0] for f in ("1/101", "1/231", "1/1001", "3/896")],
+                         ["egy százegyed", "egy kétszázharmincegyed", "egy ezeregyed", "három nyolcszázkilencvenhatod"])
+
+    def test_the_decimals_over_a_large_power_of_ten(self):
+        # AkH 274: «egy egész huszonhárom század»; Module fractional: 10000 «tízezred», 100000 «százezred»
+        self.assertEqual(self.say("0.00001")[0], "nulla egész egy százezred")
+        self.assertEqual(self.say("3.0001", places=4)[0], "három egész egy tízezred")
+        self.assertEqual(self.say("0.000001")[0], "nulla egész egy milliomod")
 
     def test_the_decimal(self):
         # AkH 293: «harmincnyolc egész egy tized»
@@ -4205,6 +4264,42 @@ class TestHungarian(unittest.TestCase):
                 if [(m.text, m.value) for m in tag_numbers(text, "hu")] != [(text, str(value))]:
                     failures.append(("cardinal", value, text))
         self.assertEqual(failures[:5], [])
+
+    def test_the_big_ordinals_and_the_part_words_read_back(self):
+        failures = []
+        ordinals = [0, *(m * 10 ** e for e in (9, 10, 11, 12, 13, 14, 15, 16, 17) for m in (1, 2, 5)), 10 ** 9 + 1,
+                    10 ** 12 + 10 ** 6, 999999999999999999]
+        for value in ordinals:
+            for text in self.ordinal(value):
+                if [(m.text, m.value, m.kind) for m in tag_numbers(text, "hu")] != [(text, str(value), Kind.ORDINAL)]:
+                    failures.append(("ordinal", value, text))
+        for denominator in [*range(3, 260), 999, 1000, 1001, 1999, 2000, 3000, 10000, 20000, 100000, 10 ** 6, 3 * 10 ** 7,
+                            10 ** 9, 10 ** 12, 10 ** 15]:
+            for numerator in (1, 3):
+                value = f"{numerator}/{denominator}"
+                for text in self.say(value):
+                    if [(m.text, Fraction(m.value)) for m in tag_numbers(text, "hu")] != [(text, Fraction(value))]:
+                        failures.append((value, text))
+        for value in ("0.00001", "0.000001", "0.0000001", "3.0001", "2.00001"):
+            for text in self.say(value, places=7)[:1]:
+                if [(m.text, Fraction(m.value)) for m in tag_numbers(text, "hu")] != [(text, Fraction(value))]:
+                    failures.append((value, text))
+        self.assertEqual(failures[:5], [])
+
+    def test_a_denominator_word_reads_in_a_sentence(self):
+        # Module fractional: «harmincad», «tizenegyed»; no 1/1 reading of the name «Egyed»
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("Egy harmincad része elveszett.", "hu")],
+                         [("Egy harmincad", "1/30")])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("Három tizenegyed rész.", "hu")], [("Három tizenegyed", "3/11")])
+        self.assertEqual(tag_numbers("Egyed Péter megérkezett.", "hu"), [])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("egy huszonegyed", "hu")], [("egy huszonegyed", "1/21")])
+
+    def test_the_noun_egyed_is_no_part_word(self):
+        # «egyed» (individual) and «ketted» read only inside «huszonegyed», «huszonketted»: the spans and scores of
+        # the reader before the part-word stems
+        for text, span, value, score in (("A populációban két egyed maradt.", "két", "2", 1.0),
+                                         ("Egy egyed sem maradt életben.", "Egy", "1", 0.3)):
+            self.assertEqual([(m.text, m.value, m.confidence) for m in tag_numbers(text, "hu")], [(span, value, score)])
 
 
 class TestFinnish(unittest.TestCase):
