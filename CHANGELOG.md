@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.8.2a1](https://github.com/TigreGotico/numtag/tree/4.8.2a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.1a1...4.8.2a1)
+
+**Merged pull requests:**
+
+- fix\(hu\): write years above 2000 as one word [\#769](https://github.com/TigreGotico/numtag/pull/769) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.8.1a1](https://github.com/TigreGotico/numtag/tree/4.8.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.0a1...4.8.1a1)
@@ -676,7 +684,6 @@
 **Merged pull requests:**
 
 - test: pin numtag-benchmark 531e4ce7 \(variant row sources\) [\#552](https://github.com/TigreGotico/numtag/pull/552) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(zh, ja\): write fractions denominator first [\#551](https://github.com/TigreGotico/numtag/pull/551) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.55.0a1](https://github.com/TigreGotico/numtag/tree/0.55.0a1) (2026-12-02)
 
