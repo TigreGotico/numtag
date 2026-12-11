@@ -4051,7 +4051,7 @@ class TestHungarian(unittest.TestCase):
     Papers/Languages/Uralic/Hungarian/; the online edition prints the point number and no page. Point 291:
     tizennégy, nyolcszázkilencvenhat, ezerhétszázhetvenkettő, ötvenháromezer, hatvankétmillió,
     nyolcszázkilencvenhatodik, hatmilliomodik, kétezer-egy, háromezer-tizenhat, negyvenhétezer-ötszázhatvanhárom,
-    hétmillió-négyszázkilencvenezer-ötszázharminc, négyezer-hatszázötödik. Point 293: egy negyed, két harmad,
+    hétmillió-négyszázkilencvenezer-ötszázharminc, négyezer-hatszázötödik, kétezertizennégy (a year). Point 293: egy negyed, két harmad,
     harmincnyolc egész egy tized. English Wiktionary, Hungarian entries «második» (tizenkettedik, huszonkettedik,
     ezerkettedik, mínusz kettedik), «fél» (half, 1/2), «század» (1/100)."""
 
@@ -4089,6 +4089,25 @@ class TestHungarian(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in (2001, 3016, 47563, 7490530)],
                          ["kétezer-egy", "háromezer-tizenhat", "negyvenhétezer-ötszázhatvanhárom",
                           "hétmillió-négyszázkilencvenezer-ötszázharminc"])
+
+    def test_a_year_above_2000_is_one_word(self):
+        # AkH 291: «Kétezren felül (kivéve az évszámokat)», «de: kétezertizennégy májusában»
+        year = {"form": SpokenForm.YEAR}
+        self.assertEqual([self.say(n, **year) for n in (2014, 2026, 1999, 2000)],
+                         [["kétezertizennégy"], ["kétezerhuszonhat"], ["ezerkilencszázkilencvenkilenc"], ["kétezer"]])
+        self.assertEqual(self.say(2026), ["kétezer-huszonhat"])
+
+    def test_every_year_to_9999_reads_back(self):
+        failures = []
+        for value in range(1, 10000):
+            for text in self.say(value, SpokenForm.YEAR):
+                if [(m.text, m.value) for m in tag_numbers(text, "hu")] != [(text, str(value))]:
+                    failures.append((value, text))
+        self.assertEqual(failures[:5], [])
+        # «kétezres» (of the 2000s) is an adjective, not a year
+        self.assertEqual(tag_numbers("a kétezres évek", "hu"), [])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("kétezertizennégy májusában", "hu")],
+                         [("kétezertizennégy", "2014")])
 
     def test_két_is_only_a_count(self):
         # Singer 1882, p. 29, footnote: «Kettő if standing by itself, and két if followed by a substantive»
