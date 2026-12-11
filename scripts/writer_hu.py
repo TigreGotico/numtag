@@ -8,7 +8,7 @@ a round thousand or million stays one word: ötvenháromezer, hatvankétmillió 
 and the scale words is the counter form «két»; a number ends in «kettő». An ordinal ends in -adik, -edik, -odik, or
 -ödik, and «első» and «második» stand alone only. A fraction is the counter cardinal and the part word, which does
 not change after the count: egy negyed, két harmad (AkH 293). A decimal reads as a fraction of a power of ten after
-«egész»: harmincnyolc egész egy tized (AkH 293).
+«egész»: harmincnyolc egész egy tized (AkH 293). A year above 2000 is one word: kétezertizennégy (AkH 291).
 """
 import sys
 from pathlib import Path
@@ -35,8 +35,10 @@ ONE_WORD = (AKH.format(291) + ", a): \"Ha a tő- és sorszámneveket betűvel í
 HYPHEN = (AKH.format(291) + ", a): \"Kétezren felül (kivéve az évszámokat), ha az ezres után a szám még folytatódik, az "
           "összetett számnevet a hátulról számolt szokásos hármas számcsoportok szerint tagoljuk, és a csoportok közé "
           "kötőjelet teszünk, például: kétezer-egy háromezer-tizenhat negyvenhétezer-ötszázhatvanhárom "
-          "hétmillió-négyszázkilencvenezer-ötszázharminc négyezer-hatszázötödik\". The writer has no year form, so "
-          "it does not write the year exception \"kétezertizennégy\"")
+          "hétmillió-négyszázkilencvenezer-ötszázharminc négyezer-hatszázötödik\"")
+YEAR = (AKH.format(291) + ", a): \"Kétezren felül (kivéve az évszámokat)\", \"de: kétezertizennégy májusában\". A year "
+        "from 2001 to 9999 is one word. A year up to 2000 is the cardinal, which is one word. No saved source writes a "
+        "year above 9999, so such a year is the cardinal")
 TWO = (WIKT.format("kettő", "kettő", "") + ": \"two (mostly used in place of a whole noun phrase or as a predicate, but "
        "not usually as a counter before nouns)\", \"kettő meg egy az három\"; " + WIKT.format("két", "két", "")
        + ": \"two (only as counter before nouns)\", \"két ember\"; " + AKH.format(291) + ": \"ezerhétszázhetvenkettő\", "
@@ -143,6 +145,11 @@ def ordinal():
                        R(3, "=%ordinal-tail=")]
 
 
+def year():
+    return "year", [R("-x", "mínusz →→"), R(0, "=%cardinal="), R(2000, f"{COUNT}ezer[→%cardinal→]", YEAR),
+                    R(10000, "=%cardinal=")]
+
+
 PARTS = {3: "harmad", 4: "negyed", 5: "ötöd", 6: "hatod", 7: "heted", 8: "nyolcad", 9: "kilenced", 10: "tized",
          100: "század", 1000: "ezred"}
 
@@ -153,12 +160,14 @@ def part():
 
 
 sets = [cardinal(two, grouped) for two in ("kettő", "két") for grouped in (False, True)]
-sets += [ordinal(), ordinal_tail(False), ordinal_tail(True), part(), ("no-part", [])]
+sets += [year(), ordinal(), ordinal_tail(False), ordinal_tail(True), part(), ("no-part", [])]
 
 
 def ruleset_source(name):
     if name == "no-part":
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
+    if name == "year":
+        return YEAR
     if name == "part":
         return FRACTION + ". " + PART_NOTE
     if name.startswith("ordinal"):
@@ -176,6 +185,7 @@ block = {
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "9" * 9},
+        "year": {"variants": [{"ruleset": "year", "reason": "standard"}], "maximum": maximum},
     },
     "decimal": {"word": "egész", "places": 3, "read": "fraction", "variant_read": ["digits"], "whole_ruleset": "cardinal-attr",
                 "by_case": {"nominative": {"numerator": "cardinal-attr", "one": "part", "other": "part",
