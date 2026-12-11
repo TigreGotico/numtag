@@ -1541,19 +1541,19 @@ AKH_HU = "A magyar helyesírás szabályai, 12th ed., 2015 (Papers/Languages/Ura
 SRC.update({
  "hu_ordinal_harmony": "ovos-number-parser numbers_hu.py, pronounce_ordinal_hu, writes -adik after a round ten that ends a number above 100 («száznegyvenadik», «hétszázkilencvenadik»); numtag writes -edik after the front-vowel tens «negyven», «ötven», «hetven» and «kilencven», as CLDR hu %%spellout-ordinal-larger \"40: negyven>>;\" with \"0: edik;\".",
  "hu_ordinal_tiz": "ovos-number-parser numbers_hu.py, pronounce_ordinal_hu, writes «tízadik» and «húszadik» at the end of a number above 100 («száztízadik», «százhúszadik»); numtag writes «tizedik» and «huszadik», as English Wiktionary «tized», usage notes: \"Compare tizedik and huszadik\".",
- "hu_ordinal_zero": "numtag/lexicon/hu.json, the writer block: the ordinal starts at 1, as the reader does not read «nulladik» (numtag issue 762), so spell raises ValueError for 0; ovos-number-parser writes «nulladik».",
- "hu_ordinal_maximum": "numtag/lexicon/hu.json, the writer block: the ordinal stops at 999999999, as the reader does not read the ordinal of «milliárd» or a larger scale word (numtag issue 762), so spell raises ValueError for an ordinal whose size is above it; ovos-number-parser writes such an ordinal («egymilliárdodik»), returns a negative one as digits, or raises NotImplementedError.",
+ "hu_ordinal_maximum": "numtag/lexicon/hu.json, the writer block: the last scale word of the ordinal is «billiárdodik» (10^15), so spell raises ValueError for an ordinal of 10^18 or more; ovos-number-parser returns such an ordinal as digits or raises NotImplementedError.",
  "hu_ordinal_negative": "ovos-number-parser numbers_hu.py, pronounce_ordinal_hu: \"only for whole positive numbers including zero\", it returns a negative number as digits («-1»); numtag writes «mínusz» and the ordinal, as English Wiktionary «második», usage notes: \"mínusz kettedik\".",
  "hu_ordinals_flag": "ovos-number-parser numbers_hu.py, pronounce_number_hu: \"TODO short_scale, scientific and ordinals\", \"currently ignored\": the row is the cardinal; numtag writes the ordinal that ordinals=True asks for.",
  "hu_fraction_part": "ovos-number-parser writes the ordinal as the part of a fraction («egy ezredik», «három harmadik»); numtag writes the part word with no -ik, as " + AKH_HU + ", point 293: \"egy negyed, két harmad\".",
  "hu_fraction_improper": "ovos-number-parser writes a fraction above 1 as a whole part, «egész» and the rest («egy egész egy harmad»); numtag writes the count and the part word («négy harmad»), as " + AKH_HU + ", point 293, writes a count before the part word: \"két harmad\".",
  "hu_fraction_zero": "numtag/lexicon/hu.json, the fraction block: numtag writes «nulla» and the part word («nulla ötöd»), which the reader reads as the cardinal 0 only (numtag issue 761); ovos-number-parser writes «nulla» and the ordinal («nulla ötödik»).",
- "hu_fraction_denominator": "numtag/lexicon/hu.json, the fraction block: the writer has a part word for a denominator from 3 to 10, for 100 and for 1000, and «fél» for 1/2 only. It has no rule for any other denominator, as some compound part words do not read back («egy tizenegyed» and «egy harmincad» read as the cardinal 1; numtag issue 763). For any other fraction spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes an ordinal as the part («egy harmincadik», «hat második»).",
+ "hu_fraction_denominator": "numtag/lexicon/hu.json, the fraction block: the part word of a denominator with a hyphen group after «ezer» or a scale word («egymilliárd-egymilliomod») has no rule, as the reader does not read a part word with a hyphen (numtag issue 237). A denominator of 2 has no part word either: «fél» is written for 1/2 only. For these fractions spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes an ordinal as the part («egy egymilliárd-egymilliomodik», «hat második»).",
+ "hu_fraction_scale": "ovos-number-parser writes the ordinal of the scale word with its count as the part («egy egymilliomodik»); numtag writes the part word of the scale word alone, as English Wiktionary, Module:number list/data/hu (Papers/Languages/Uralic/Hungarian/wiktionary_module_number_list_data_hu.lua): fractional = \"milliomod\", fractional = \"milliárdod\", as it writes «ezred» for 1000.",
+ "hu_fraction_numerator": "numtag writes the count and the part word («ezeregy harmincad»), as " + AKH_HU + ", point 293, writes a count before the part word: \"két harmad\"; the reader reads no count of 1000 or more before a part word (numtag issue 808); ovos-number-parser writes the ordinal as the part («ezeregy harmincadik»).",
+ "hu_fraction_ket": "ovos-number-parser writes «kettő» before the part word («kettő huszonegyedik»); numtag writes the counter form «két» before a part word, as " + AKH_HU + ", point 293: \"két harmad\" (SILVER: the part word of 21 is not printed there; Singer 1882, p. 29, footnote: \"Kettő if standing by itself, and két if followed by a substantive\").",
  "hu_decimal": "ovos-number-parser numbers_hu.py, pronounce_number_hu, writes the decimals as a count of the last place of the call («nulla egész ötszáz ezred» for 0.5) and ignores `digits`; numtag writes the decimals over their own power of ten, as " + AKH_HU + ", point 274: \"38,6 (= harmincnyolc egész hat tized); 1,23 (= egy egész huszonhárom század)\", or digit by digit or as one number when `digits` asks for it.",
- "hu_fraction_compound": "numtag/lexicon/hu.json, the fraction block: the writer has no rule for a denominator above 10 other than 100 and 1000, as some compound part words do not read back («egy tizenegyed» and «egy harmincad» read as the cardinal 1; numtag issue 763), so spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes a compound part word («egy tizenegyed», «három huszad»).",
  "hu_fraction_half": "numtag/lexicon/hu.json, the fraction block: «fél» is written for 1/2 only, so spell raises UnsupportedFormError, a ValueError, for any other fraction over 2; ovos-number-parser writes the whole part, «és» and «fél» («egy és fél»).",
  "hu_above_maximum": "numtag/lexicon/hu.json, the writer block: the last scale word is «billiárd» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes «trillió» or «trilliárd», or returns the digits.",
- "hu_ordinals_zero": "numtag/lexicon/hu.json, the writer block: the ordinal starts at 1, as the reader does not read «nulladik» (numtag issue 762), so spell raises ValueError for ordinals=True with 0; ovos-number-parser ignores ordinals and writes «nulla».",
  "hu_decimal_unread": "numtag writes the decimals as one number when `digits` asks for it («ezerkétszázharmincnégy egész ötszázhatvannyolc»), which the reader does not read when the decimals start with a count of «száz» (numtag issue 763); ovos-number-parser writes them as thousandths («ötszázhatvannyolc ezred»).",
  "hu_ket": "ovos-number-parser writes «kettő» before «egész»; numtag writes the counter form «két» before «egész» in both readings of decimals, the fraction («két egész öt tized») and the digits («két egész kettő öt») (SILVER), as before a part word (" + AKH_HU + ", point 293: \"két harmad\").",
 })
@@ -1575,22 +1575,26 @@ def category_hu(row, got):
         top, bottom = (int(part.lstrip("-")) for part in row["arg"].split("/"))
         if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"}:
-            written = bottom in (*range(3, 11), 100, 1000) or bottom == 2 and top == 1
+            written = bottom >= 3 and bottom < 10 ** 9 or bottom == 2 and top == 1
             if written or out is None: return None
             if out.endswith("ik"): return "hu_fraction_denominator"
             if bottom == 2 and out.endswith(" és fél"): return "hu_fraction_half"
-            return "hu_fraction_compound" if bottom > 10 and out.split()[-1].endswith("d") else None
+            return None
         if out is None or mine is None: return None
         if top == 0: return "hu_fraction_zero" if out == mine + "ik" and not hu_reads(row, mine, "FRACTION") else None
-        if not hu_reads(row, mine, "FRACTION"): return None
-        if out == mine + "ik": return "hu_fraction_part"
+        if not hu_reads(row, mine, "FRACTION"): return "hu_fraction_numerator" if top > 999 and out == mine + "ik" else None
+        words, ours_last = out.split(), mine.split()[-1]
+        count = words[-2].removesuffix("kettő") + "két" if words[-2].endswith("kettő") else words[-2]
+        if words[-1] == "egy" + ours_last + "ik" and words[:-1] == mine.split()[:-1]:
+            return "hu_fraction_scale"
+        if " ".join(words[:-2] + [count, words[-1]]) == mine + "ik":
+            return "hu_fraction_ket" if count != words[-2] else "hu_fraction_part"
         if top > bottom and " egész " in out and " egész " not in mine: return "hu_fraction_improper"
         return None
     if row["fn"] == "ordinal":
         n = int(row["arg"])
         if got == {"err": "ValueError"}:
-            if n == 0: return "hu_ordinal_zero" if out == "nulladik" else None
-            if abs(n) >= 10 ** 9 and (str(out).endswith("dik") or str(out) == str(n) or row.get("err") == "NotImplementedError"): return "hu_ordinal_maximum"
+            if abs(n) >= 10 ** 18: return "hu_ordinal_maximum"
             return None
         if mine is None or not hu_reads(row, mine, "ORDINAL"): return None
         if n < 0: return "hu_ordinal_negative" if str(out) == str(n) and mine.startswith("mínusz ") else None
@@ -1599,7 +1603,6 @@ def category_hu(row, got):
             if out and out.endswith(wrong) and mine == out[:-len(wrong)] + right: return "hu_ordinal_tiz"
         return None
     if row["fn"] == "number" and got == {"err": "ValueError"}:
-        if kw.get("ordinals") and row["arg"] == 0: return "hu_ordinals_zero" if out == "nulla" else None
         return "hu_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 18 and "out" in row else None
     if out is None or mine is None: return None
     if kw.get("digits") == "number" and out.endswith(" ezred") and mine == out[:-6] and not hu_reads(row, mine, "DECIMAL"): return "hu_decimal_unread"

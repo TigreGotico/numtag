@@ -6,8 +6,8 @@ A number up to 2000 is one word: ezerhétszázhetvenkettő. Above 2000 a hyphen 
 when the number goes on after a thousand or a million: kétezer-egy, hétmillió-négyszázkilencvenezer-ötszázharminc;
 a round thousand or million stays one word: ötvenháromezer, hatvankétmillió (AkH 291). The count of «száz», «ezer»
 and the scale words is the counter form «két»; a number ends in «kettő». An ordinal ends in -adik, -edik, -odik, or
--ödik, and «első» and «második» stand alone only. A fraction is the counter cardinal and the part word, which does
-not change after the count: egy negyed, két harmad (AkH 293). A decimal reads as a fraction of a power of ten after
+-ödik, and «első» and «második» stand alone only. A fraction is the counter cardinal and the part word, the ordinal
+with no -ik, which does not change after the count: egy negyed, két harmad (AkH 293), egy tizenegyed. A decimal reads as a fraction of a power of ten after
 «egész»: harmincnyolc egész egy tized (AkH 293). A year above 2000 is one word: kétezertizennégy (AkH 291).
 """
 import sys
@@ -26,6 +26,7 @@ WIKT = ("English Wiktionary, entry «{}», Hungarian section (knowledge/wiki/aud
         "sources/wikt-hu-{}.wikitext{})")
 SINGER = ("Singer, Simplified Grammar of the Hungarian Language, 1882, p. {} (" + PAPERS
           + "singer_1882_simplified_grammar_hungarian.pdf)")
+MODULE = ("English Wiktionary, Module:number list/data/hu (" + PAPERS + "wiktionary_module_number_list_data_hu.lua)")
 SINGER_SPELLING = "Singer's 1882 spelling is not cited for a form; the modern spelling is that of AkH"
 WIKT_PAPERS = "English Wiktionary, entry «{}», Hungarian section (" + PAPERS + "wiktionary_hu_{}.txt)"
 
@@ -66,8 +67,12 @@ ORDINAL = (AKH.format(291) + ": \"nyolcszázkilencvenhatodik, hatmilliomodik\", 
            "\"5: ötödik;\", \"6: hatodik;\", \"7: hetedik;\", \"8: nyolcadik;\", \"9: kilencedik;\", \"10: tizedik;\", "
            "\"20: huszadik;\", \"30: harminc>%%spellout-ordinal-adik>;\", \"40: negyven>>;\", \"100: "
            "száz>%%spellout-ordinal-adik>;\", \"1000: ezr>>;\". The pattern of the suffix: " + SINGER.format("28-29") + ", Table of Numerals, "
-           "Ordinals: -adik after «harminc», «száz», -edik after «negyven», «ötven», «hetven», «kilencven», «ezer». " + SINGER_SPELLING + ". The reader does not read an ordinal of «milliárd» or a "
-           "larger scale word, and no saved text prints one: the ordinal stops at 999999999")
+           "Ordinals: -adik after «harminc», «száz», -edik after «negyven», «ötven», «hetven», «kilencven», «ezer». " + SINGER_SPELLING + ". " + MODULE
+           + ": the ordinal of 0 is: ordinal = \"nulladik\"; the ordinals of the scale words are: ordinal = \"milliomodik\", "
+           "ordinal = \"milliárdodik\", ordinal = \"billiomodik\", ordinal = \"billiárdodik\". SILVER: a count before a "
+           "scale word and a hyphen after it, as AkH 291 writes the cardinal (\"hétmillió-négyszázkilencvenezer-ötszázharminc\") "
+           "and the ordinal (\"négyezer-hatszázötödik\"); no saved text prints an ordinal above 999999999, so "
+           "«egymilliárd-egyedik» follows that pattern")
 DECIMAL = (AKH.format(293) + ": \"harmincnyolc egész egy tized\"; " + AKH.format(274) + ": \"38,6 (= harmincnyolc "
            "egész hat tized); 1,23 (= egy egész huszonhárom század)\": the whole part, «egész», then the decimals as a "
            "fraction of a power of ten. " + CLDR + ", %spellout-cardinal \"x.x: << egész >>;\" reads the decimals digit by digit, "
@@ -89,15 +94,26 @@ FRACTION = (AKH.format(293) + ": \"Ha a törtszámnévnek tőszámnévi jelzője
             "Hungarian section: \"thousandth (1/1000)\". The pattern of the part word, the ordinal with no -ik: " + SINGER.format("28-29")
             + ", Table of Numerals, Distributives, with the values 1/3 to 1/10, 1/100 and 1/1000. " + SINGER_SPELLING + ". SILVER: Singer prints "
             "«másod» for 1/2; «fél» for 1/2 follows Wiktionary only")
-PART_NOTE = ("A denominator has a word from 3 to 10, for 100 and for 1000. The writer has no rule for any other "
-             "denominator and raises UnsupportedFormError, as some compound part words do not read back (\"egy tizenegyed\" "
-             "and \"egy harmincad\" read as the cardinal 1; numtag issue 763). 1/2 is «fél»; the reader reads «egy fél» "
-             "as two numbers, so the writer has no other count of «fél»")
+PART_NOTE = (MODULE + ": the part word of each number from 3 to 99 (fractional = \"tizenegyed\" for 11, fractional = "
+             "\"huszad\" for 20, fractional = \"harmincad\" for 30), of each hundred (fractional = \"kétszázad\"), of each "
+             "thousand (fractional = \"kétezred\"), of 10000, 20000, 50000 and 100000 (fractional = \"tízezred\", "
+             "fractional = \"százezred\") and of the scale words (fractional = \"milliomod\", fractional = "
+             "\"milliárdod\", fractional = \"billiomod\", fractional = \"billiárdod\"); for 1 fractional = \"egyed\" and "
+             "for 2 fractional = {\"fél\", \"ketted\"}. " + AKH.format(27) + ": \"huszadik, huszad, huszon-\"; "
+             "\"tizedik, tized, tizen-\"; " + AKH.format(131) + ": \"huszonötödmagunkkal, tizenkilenced-magunkkal\". "
+             "SILVER: the part word of a denominator that no saved text prints (101, 231, 1001 and others above 100 "
+             "that are no round hundred, thousand or listed power of ten) is the ordinal with no -ik, as the listed "
+             "ones are: the module has ordinal = \"huszonegyedik\" and fractional = \"huszonegyed\" for 21, ordinal = "
+             "\"kétszázadik\" and fractional = \"kétszázad\" for 200. A denominator with a hyphen group after «ezer» or a "
+             "scale word («négyezer-hatszázötöd») has no rule, as the reader does not read it (numtag issue 237). "
+             "A denominator of 2 has no part word but «fél» for 1/2, and the reader reads «egy fél» as two numbers, "
+             "so the writer has no other count of «fél»")
 
 UNITS = ("nulla", "egy", None, "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc")
 TENS = {30: "harminc", 40: "negyven", 50: "ötven", 60: "hatvan", 70: "hetven", 80: "nyolcvan", 90: "kilencven"}
 # 10^exponent, the cardinal word, the ordinal of the round number
-SCALES = [(6, "millió", "milliomodik"), (9, "milliárd", None), (12, "billió", None), (15, "billiárd", None)]
+SCALES = [(6, "millió", "milliomodik"), (9, "milliárd", "milliárdodik"), (12, "billió", "billiomodik"),
+          (15, "billiárd", "billiárdodik")]
 ORD_UNITS = ("nulladik", "egyedik", "kettedik", "harmadik", "negyedik", "ötödik", "hatodik", "hetedik", "nyolcadik",
              "kilencedik")
 ORD_TENS = {30: "harmincadik", 40: "negyvenedik", 50: "ötvenedik", 60: "hatvanadik", 70: "hetvenedik",
@@ -136,13 +152,13 @@ def ordinal_tail(grouped):
     rules += [R(v, f"[{TENS[v]}→→|{w}]") for v, w in ORD_TENS.items()]
     rules += [R(100, "[száz→→|századik]"), R(200, f"[{COUNT}száz→→|{COUNT}századik]")]
     rules += [R(1000, f"[ezer{'-' if grouped else ''}→→|ezredik]"), R(2000, f"[{COUNT}ezer-→→|{COUNT}ezredik]")]
-    rules += [R(10 ** e, f"[{COUNT}{word}-→%ordinal-tail-grouped→|{COUNT}{last}]") for e, word, last in SCALES[:1]]
+    rules += [R(10 ** e, f"[{COUNT}{word}-→%ordinal-tail-grouped→|{COUNT}{last}]") for e, word, last in SCALES]
     return name, rules
 
 
 def ordinal():
-    return "ordinal", [R("-x", "mínusz →%ordinal-tail→", NEGATIVE), R(1, "első", ORDINAL), R(2, "második"),
-                       R(3, "=%ordinal-tail=")]
+    return "ordinal", [R("-x", "mínusz →%ordinal-tail→", NEGATIVE), R(0, ORD_UNITS[0], ORDINAL), R(1, "első"),
+                       R(2, "második"), R(3, "=%ordinal-tail=")]
 
 
 def year():
@@ -150,17 +166,30 @@ def year():
                     R(10000, "=%cardinal=")]
 
 
-PARTS = {3: "harmad", 4: "negyed", 5: "ötöd", 6: "hatod", 7: "heted", 8: "nyolcad", 9: "kilenced", 10: "tized",
-         100: "század", 1000: "ezred"}
+PARTS = ("egyed", "ketted", "harmad", "negyed", "ötöd", "hatod", "heted", "nyolcad", "kilenced")
+PART_TENS = {v: w.removesuffix("ik") for v, w in ORD_TENS.items()}
+
+
+def part_tail():
+    """The part word at the end of a denominator: the ordinal with no -ik. A hyphen group after «ezer» or a scale
+    word has no rule: the reader does not read a part word with a hyphen (#237)."""
+    rules = [R(i + 1, w) for i, w in enumerate(PARTS)]
+    rules += [R(10, "tized"), R(11, "tizen→→"), R(20, "huszad"), R(21, "huszon→→")]
+    rules += [R(v, f"[{TENS[v]}→→|{PART_TENS[v]}]") for v in TENS]
+    rules += [R(100, "[száz→→|század]"), R(200, f"[{COUNT}száz→→|{COUNT}század]")]
+    rules += [R(1000, "[ezer→→|ezred]"), R(2000, f"[{COUNT}ezer-→%no-part→|{COUNT}ezred]")]
+    for e, word, last in SCALES:  # the part word of a scale word has no count of 1: «milliomod», «milliárdod»
+        part = last.removesuffix("ik")
+        rules += [R(10 ** e, f"[→%no-part→|{part}]"), R(2 * 10 ** e, f"[{COUNT}{word}-→%no-part→|{COUNT}{part}]")]
+    return "part-tail", rules
 
 
 def part():
-    rules = [R(v, w) for v, w in PARTS.items()] + [R(b, "=%no-part=") for b in (2, 11, 101, 1001)]
-    return "part", sorted(rules, key=lambda rule: int(rule["value"]))
+    return "part", [R(1, "=%no-part="), R(2, "=%no-part="), R(3, "=%part-tail=")]
 
 
 sets = [cardinal(two, grouped) for two in ("kettő", "két") for grouped in (False, True)]
-sets += [year(), ordinal(), ordinal_tail(False), ordinal_tail(True), part(), ("no-part", [])]
+sets += [year(), ordinal(), ordinal_tail(False), ordinal_tail(True), part(), part_tail(), ("no-part", [])]
 
 
 def ruleset_source(name):
@@ -168,7 +197,7 @@ def ruleset_source(name):
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
     if name == "year":
         return YEAR
-    if name == "part":
+    if name.startswith("part"):
         return FRACTION + ". " + PART_NOTE
     if name.startswith("ordinal"):
         return ORDINAL + ". " + HYPHEN
@@ -184,7 +213,7 @@ block = {
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": "9" * 9},
+        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum},
         "year": {"variants": [{"ruleset": "year", "reason": "standard"}], "maximum": maximum},
     },
     "decimal": {"word": "egész", "places": 3, "read": "fraction", "variant_read": ["digits"], "whole_ruleset": "cardinal-attr",
