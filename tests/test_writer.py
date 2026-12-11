@@ -4292,6 +4292,14 @@ class TestHungarian(unittest.TestCase):
                          [("Egy harmincad", "1/30")])
         self.assertEqual([(m.text, m.value) for m in tag_numbers("Három tizenegyed rész.", "hu")], [("Három tizenegyed", "3/11")])
         self.assertEqual(tag_numbers("Egyed Péter megérkezett.", "hu"), [])
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("egy huszonegyed", "hu")], [("egy huszonegyed", "1/21")])
+
+    def test_the_noun_egyed_is_no_part_word(self):
+        # «egyed» (individual) and «ketted» read only inside «huszonegyed», «huszonketted»: the spans and scores of
+        # the reader before the part-word stems
+        for text, span, value, score in (("A populációban két egyed maradt.", "két", "2", 1.0),
+                                         ("Egy egyed sem maradt életben.", "Egy", "1", 0.3)):
+            self.assertEqual([(m.text, m.value, m.confidence) for m in tag_numbers(text, "hu")], [(span, value, score)])
 
 
 class TestFinnish(unittest.TestCase):
