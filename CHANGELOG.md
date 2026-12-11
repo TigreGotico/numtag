@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.11.0a1](https://github.com/TigreGotico/numtag/tree/4.11.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.10.0a1...4.11.0a1)
+
+**Merged pull requests:**
+
+- feat: Persian writer [\#781](https://github.com/TigreGotico/numtag/pull/781) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.10.0a1](https://github.com/TigreGotico/numtag/tree/4.10.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.9.0a1...4.10.0a1)
@@ -655,7 +663,6 @@
 
 - test: strict xfail hygiene and full-value assertions [\#563](https://github.com/TigreGotico/numtag/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(kab\): tens and units joined by d are one number [\#562](https://github.com/TigreGotico/numtag/pull/562) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- docs: README, docs index, navigation and agent hints [\#555](https://github.com/TigreGotico/numtag/pull/555) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.0a5](https://github.com/TigreGotico/numtag/tree/0.58.0a5) (2026-12-02)
 
