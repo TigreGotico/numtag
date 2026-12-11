@@ -4430,7 +4430,7 @@ class TestEstonian(unittest.TestCase):
 
 class TestPersian(unittest.TestCase):
     """Persian (fa). The values are typed by hand from the saved texts in Papers/Languages/Iranian/Persian/.
-    Farhangestan, Dastur-e khatt-e farsi, rule 10, p. 65-66: بیست و یک, هزار و دویست و شصت و سه, بیست و سوم, سی و یکمین,
+    Farhangestan, Dastur-e khatt-e farsi, rule 10, p. 65-66: بیست و یک, …, هزار و دویست و شصت و سه, بیست و سوم, سی و یکمین,
     سه چهارم, دوپنجم. Mace, Persian Grammar, p. 169-174: hezar o devist o si o panj, panzdahom, do sal o nim.
     CLDR RBNF fa: صد و بیست و سه, یک میلیون, دو هزار میلیارد, منفی پنج, سه ممیز پنج."""
 
@@ -4476,7 +4476,7 @@ class TestPersian(unittest.TestCase):
             spell(str(10 ** 15), "fa")
 
     def test_the_parts_are_joined_with_va(self):
-        # Academy p. 65: «بیست و یک، نود و پنج، هزار و دویست و شصت و سه»; Mace p. 171: hezar o devist o si o panj
+        # Academy p. 65: «بیست و یک، نود و پنج، … هزار و دویست و شصت و سه»; Mace p. 171: hezar o devist o si o panj
         self.assertEqual([self.say(n)[0] for n in (21, 95, 1263, 1235)],
                          ["بیست و یک", "نود و پنج", "هزار و دویست و شصت و سه", "هزار و دویست و سی و پنج"])
 

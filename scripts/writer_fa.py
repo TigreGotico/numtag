@@ -84,12 +84,16 @@ ORDINAL = (acad("p. 66", "اعداد ترتیبی :اجزای اعداد ترت�
            + "; " + mace("p. 172", "first three ordinal numbers are irregular:", "avval first", "dovvom second", "sevvom third")
            + "; " + acad("p. 59", "سیام ،سیامی") + ": «سی‌ام» has a half-space; " + wikt("سی", "Ordinal : سی‌ام ( siom )") + "; "
            + wikt("یکم", "Compound numbers, however, are always formed with یکم") + "; "
-           + wikt("یکم", 'اول ( awwal / avval ) is the standard word for "first" in modern Persian'))
+           + wikt("یکم", 'اول ( awwal / avval ) is the standard word for "first" in modern Persian') + "; "
+           + "Virastaran, «عددنویسی» (" + PAPERS + "virastaran-adadnevisi.html): " + quote(VAULT / "virastaran-adadnevisi.html", "سی\u200cوششمین")
+           + "; Virastaran, «قوانین دستورخط» (" + PAPERS + "virastaran-khat-dastur-summary.html): "
+           + quote(VAULT / "virastaran-khat-dastur-summary.html", "دویست\u200cوسی\u200cوششمین")
+           + "; " + mace("p. 173", "cahdrdahomin hafteye sal", "in dahomin ast"))
 SILVER_CARD = "SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them"
-SILVER_ORD = ("SILVER: no saved text prints «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», «هزارمین», or the -مین "
-              "form of «چهارم», «ششم», «هفتم», «هشتم», «دهم», «یازدهم», «دوازدهم», «سیزدهم», «چهاردهم», «پانزدهم», «شانزدهم», «هفدهم», "
-              "«هجدهم», «نوزدهم», «بیستم», «چهلم», «هشتادم», «دویستم», «سیصدم», «چهارصدم», «پانصدم», «هفتصدم», «هشتصدم», «نهصدم»; each "
-              "follows the printed pattern. «پنجاه‌ام» with a half-space is no spelling of the writer, which writes «پنجاهم»")
+SILVER_ORD = ("SILVER: no saved text prints the hundreds «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», "
+              "«هزارمین», or the -مین form of «چهارم», «هفتم», «هشتم», «یازدهم», «دوازدهم», «سیزدهم», «پانزدهم», «شانزدهم», «هفدهم», "
+              "«هجدهم», «نوزدهم», «بیستم», «چهلم», «هشتادم», «چهارصدم»; each follows the printed pattern. «پنجاه‌ام» with a "
+              "half-space is no spelling of the writer, which writes «پنجاهم»")
 ORD_RANGE = ("The ordinal ends at 1999: the reader reads no ordinal of a round thousand with a count above 1 except the nine round "
              "hundred-thousands («دو هزارم» reads as the fraction 2/1000, «دو هزارمین» as two mentions; numtag issue {THOUSAND}), and the "
              "writer stops where every spelling reads back. «اولین» is no spelling of the writer: the reader does not read it (numtag issue {FIRST})")
