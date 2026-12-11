@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.13.0a1](https://github.com/TigreGotico/numtag/tree/4.13.0a1) (2026-12-11)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.12.0a1...4.13.0a1)
+
+**Merged pull requests:**
+
+- feat: West Frisian writer [\#798](https://github.com/TigreGotico/numtag/pull/798) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.12.0a1](https://github.com/TigreGotico/numtag/tree/4.12.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.11.0a1...4.12.0a1)
@@ -637,7 +645,6 @@
 **Merged pull requests:**
 
 - fix\(fr, gl\): a whole number in units and a decimal fraction is one number [\#568](https://github.com/TigreGotico/numtag/pull/568) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: benchmark and gold floors only go up [\#557](https://github.com/TigreGotico/numtag/pull/557) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a1](https://github.com/TigreGotico/numtag/tree/0.59.1a1) (2026-12-02)
 
