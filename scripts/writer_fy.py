@@ -268,8 +268,11 @@ def ordinal_rules():
     rules = []
     for n in range(1, 100):
         word = ordinal_word(n)
-        rules.append(R(n, word, where(word, "the ordinal ending of the cardinal; " + ORD_SUFFIX, ORD) if n > 1
-                       else ORD_TABLE + "; " + ORD_FIRST))
+        pattern = "the ordinal ending of the cardinal; " + ORD_SUFFIX
+        if 21 <= n <= 29:
+            pattern += ("; Table 1 prints «ienentwintich-ste» for 21, the same form with the allomorph «twin-» of "
+                        "«tweintich» (numtag issue 790)")
+        rules.append(R(n, word, where(word, pattern, ORD) if n > 1 else ORD_TABLE + "; " + ORD_FIRST))
     rules += [R(100, "hûndert→%ordinal-hundred→", ORD_TABLE + "; " + ORD_LAST),
               R(200, "←%cardinal←hûndert→%ordinal-hundred→", "SILVER: no saved text prints «twahûndertste»; " + ORD_LAST),
               R(1000, "tûzen→%ordinal-thousand→", ORD_TABLE),
