@@ -140,7 +140,7 @@ ORD_JOINED = ekk("rule O 43, p. 103", "Nii kokku kui ka lahku võib kirjutada:",
                  "kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe tuhande(li)ne", "kolm miljonit kolmemiljones, "
                  "kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, kolme miljondik, kolme miljoni(li)ne") \
     + ": the ordinal of a round count of a thousand, a million or a milliard may be one word or two. The one-word variant "\
-      "has a count from 2 to 9; the sources print «kahetuhandes» and «kolmemiljones». SILVER: no saved text prints the "\
+      "has a count from 2 to 9; the sources print «kahetuhandes» and «kolmemiljones». SILVER: the nearest printed pattern is «poolemiljardes, poolemiljardik» (EKK p. 103, «pool miljardit»); no saved text prints the "\
       "one-word spelling of «miljardes» with a count, nor of 10 to 999 with a scale word; the writer joins a count from 2 to 9 "\
       "before «miljardes» after the pattern of «kolmemiljones»"
 ORD_ZERO = (wikt("null", "Ordinal : nullis") + ": the Estonian numbers box of the entry «null» (the Module:number list data) lists "

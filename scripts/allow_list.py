@@ -1711,6 +1711,7 @@ SRC.update({
  "et_ordinal_digits": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1 and the scale words «miljones», «miljardes» and «biljones» (EKK p. 103: \"kolme miljones\"); ovos-number-parser returns the digits for this ordinal.",
  "et_ordinal_range_digits": "numtag/lexicon/et.json, the writer ordinal form has the minimum 0 and the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on: spell raises ValueError outside them; ovos-number-parser returns the digits for this ordinal.",
  "et_ordinal_range_onp_error": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on: spell raises ValueError above it; ovos-number-parser raises NotImplementedError for this number.",
+ "et_fraction_even_half": "numtag/lexicon/et.json, the writer rule sets part-one and part-other have no rule for the denominator 2: no saved text prints an even n/2 as a whole number or as a count of halves (the odd halves are «poolteist» and «kaks ja pool», EKK p. 423, ÕS «pool»), so spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes «kaks teine».",
  "et_fraction_unread": "numtag/lexicon/et.json, the writer rule sets part-one and part-other: the count and the part word, as Rehemaa, Arvukirjutus p. 45 prints «kaks viiendikku»; the count 0 or a count of 1000 or more is read as the count alone, so the spelling reads back as the cardinal only (numtag issues 774 and 816); ovos-number-parser writes the ordinal of the denominator.",
  "et_ordinal_zero": "English Wiktionary, entry «null», Estonian section (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-et-null.rendered.txt): \"Ordinal : nullis\"; ovos-number-parser writes the cardinal «null» or the digits.",
  "et_fraction_single": ET_R + ": the count stands before the part word, the count 1 too, «üks kolmandik»; ovos-number-parser writes the part word alone.",
@@ -1741,6 +1742,7 @@ def category_et(row, got):
         top, bottom = (int(x) for x in row["arg"].split("/"))
         if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"}:
+            if abs(bottom) == 2 and top % 2 == 0 and out is not None: return "et_fraction_even_half"
             written = abs(bottom) in et_part_denominators() or abs(bottom) == 2 and top % 2 != 0
             return "et_fraction_refused" if not written and out is not None else None
         if out is None or mine is None: return None
