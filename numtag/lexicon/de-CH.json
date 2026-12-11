@@ -1,5 +1,5 @@
 {
-  "format_version": 24,
+  "format_version": 25,
   "extends": "de",
   "settings": {
     "group_mark": {"value": "'", "source": "CLDR 49.0.0 cldr-numbers-full/main/de-CH/numbers.json (Papers/Reference/Standards/cldr49_de-CH_numbers.json), symbols-numberSystem-latn: decimal \".\", group \"'\" (U+0027)"},
