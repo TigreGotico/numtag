@@ -1804,8 +1804,9 @@ SRC.update({
  "fa_decimal_unreadable": "numtag.tag_numbers reads a whole part that ends in a round hundred or ten, a joiner and a numerator below 100 (or below 10) as one cardinal and a part: it reads «صد و بیست و پنج صدم» as 1.25 and «بیست و پنج دهم» as 2.5, so the spelling does not read back to the value. numtag writes the digits after «ممیز» and leaves the part word out for such a number. ovos-number-parser writes the part word.",
  "fa_scientific": "Persian Wikipedia, «نماد علمی» (Papers/Languages/Iranian/Persian/fawiki_nemad_elmi.html): \"(آ ضربدر ۱۰ به توان ب) نوشته می‌شوند\": «ضربدر» is one word, and numtag writes the base «ده» as a word; Persian Wikipedia, «تریلیون» (knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-trilyun.wikitext) prints \"(ده به توان دوازده)\", and the page «نماد علمی» prints the base as the digits «۱۰». ovos-number-parser writes «ضرب در» as two words.",
  "fa_ordinal_thousand": "numtag/lexicon/fa.json, the writer: «دو هزارم» is also the fraction 2/1000, and the reader reads it so (numtag issue 776), so the writer writes the -مین form after a count of thousands, which reads as the ordinal; Farhangestan, «Dastur-e khatt-e farsi» (2022; Papers/Languages/Iranian/Persian/farhangestan-dastur-khat-farsi-1402.pdf), rule 10, p. 66, prints the -مین ordinal of a count of thousands: \"دوهزار و ششصدمین\". ovos-number-parser writes the -م form after a count of thousands.",
- "fa_ordinal_one": "English Wiktionary, entry «میلیونم» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/wikt-میلیونم.txt): \"millionth\", with no count of one; numtag/lexicon/fa.json, the reader reads «یک میلیونم» as the cardinal 1 and the ordinal 10^6, so the writer writes no «یک» before a scale ordinal. SILVER: no saved text prints the ordinal of a milliard or of 10^12. ovos-number-parser writes «یک» before the scale word of such an ordinal.",
- "fa_above_maximum": FA_JSON + " cardinal and ordinal forms have the maximum 10^15 - 1: the reader does not read a count of thousands before «هزار میلیارد» (numtag issue 777), so spell raises ValueError above it; ovos-number-parser writes a word with «تریلیارد» or a power of ten.",
+ "fa_ordinal_one": "English Wiktionary, entry «میلیونم» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/wikt-میلیونم.txt): \"millionth\", with no count of one; numtag/lexicon/fa.json, the reader reads «یک میلیونم» as the cardinal 1 and the ordinal 10^6, so the writer writes no «یک» before a scale ordinal. SILVER: no saved text prints the ordinal of a milliard, of 10^12 or of 10^15. ovos-number-parser writes «یک» before the scale word of such an ordinal.",
+ "fa_above_maximum": FA_JSON + " cardinal and ordinal forms have the maximum 10^18 - 1: CLDR RBNF fa (scripts/cldr/fa.xml) has the rule \"1000000000000000000: =#,##0=;\" and no word rule from 10^18, so spell raises ValueError above it; ovos-number-parser writes a power of ten with «ضرب در».",
+ "fa_trilyard": "Persian Wikipedia, «پتا» (knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-peta.wikitext): \"۱۰<sup>۱۵</sup> که این عدد [[کادریلیون]] نام دارد\"; Persian Wikipedia, «تریلیارد» (knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-trilyard.wikitext): \"برابر با یک [[میلیون]] [[بیلیارد (عدد)|بیلیارد]] یعنی ۱۰ به توان ۲۱ است\". «کادریلیون» names 10^15 and «تریلیارد» names 10^21, so numtag writes «کادریلیون» for the scale of 10^15. ovos-number-parser writes «تریلیارد» as the scale word of 10^15.",
  "fa_fraction_improper": FA_ACAD + ", p. 66: a fraction is a cardinal and an ordinal («چهارششم», «هفت‌دهم»); " + FA_JSON + " fraction object has \"mixed\": false, so a fraction above one reads as the count and the part word, which reads back to its value; ovos-number-parser writes a whole part, «و» and a part.",
  "fa_fraction_refused": FA_JSON + " rule set part has a part word for the denominators 2 to 10, 100 and 1000, the denominators that the reader reads as a part; any other fraction raises UnsupportedFormError, a ValueError, because the reader reads no other part word, not because Persian lacks one.",
  "fa_ordinal_zero": "Persian Wikipedia, «صفر» (Papers/Languages/Iranian/Persian/fawiki_sefr_zero.html): \"اصلی صفر ترتیبی صفرمین\": the printed ordinal of 0 ends in -مین, so numtag writes it first and the -م form as a variant. SILVER: no saved text prints the -م form. ovos-number-parser writes the -م form.",
@@ -1845,7 +1846,7 @@ def category_fa(row, got):
         if abs(top) > abs(bottom) and " و " in halved and not reasons: reasons.append("fa_fraction_improper")
         return hr_key(reasons) if reasons else None
     if got == {"err": "ValueError"} and out is not None and re.search(r"تریلیارد|ضرب در ده به توان", out):
-        return "fa_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 15 else None
+        return "fa_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 18 else None
     if row.get("err") == "ValueError" and row["fn"] == "ordinal" and Fraction(str(row["arg"])) == 0 and mine == "صفرمین": return "fa_ordinal_zero_error"
     if out is None or mine is None: return None
     if kw.get("scientific"):
@@ -1859,6 +1860,10 @@ def category_fa(row, got):
             texts = [t.text for t in spell(shown[0].value, "fa")]
             if body in texts and mantissa_body in texts: return hr_key(["fa_scientific", "fa_decimal_variant"])
         return None
+    if "تریلیارد" in out and fa_reads(row, mine):
+        fixed = out.replace("تریلیارد", "کادریلیون")
+        if fixed == mine: return "fa_trilyard"
+        if row["fn"] == "ordinal" and fixed.removeprefix("یک ") == mine: return hr_key(["fa_trilyard", "fa_ordinal_one"])
     if row["fn"] == "ordinal" or kw.get("ordinals"):
         number = Fraction(str(row["arg"]))
         if not fa_reads(row, mine): return None

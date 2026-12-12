@@ -85,11 +85,40 @@ ONE = (mace("p. 171", "yek ‘one’ only when ‘one’ is") + "; " + acad("p. 
        + cldr("1000: << هزار[ و >>];") + ": a variant counts the one, «یکصد», «یک هزار». Mace prints «hezar» for 1000 with no «yek»")
 TEENS = (wikt("شانزده", "شانزده") + "; " + wikt("پانزده", "پانزده") + "; " + wikt("هفده", "هفده") + "; " + wikt("هجده", "هجده") + "; "
          + cldr("15: پانزده;", "16: شانزده;", "17: هفده;", "18: هجده;"))
+PETA = SCALE_NAMES / "fa-wp-peta.wikitext"
+NAMES_TABLE = SCALE_NAMES / "fa-wp-template-nam-adad-bozorg.wikitext"
+TRILYARD = SCALE_NAMES / "fa-wp-trilyard.wikitext"
+NAMES_PATH = "knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/"
+
+
+def table_row(power: str, long: str, short: str = "") -> str:
+    """The row of a power of ten in the saved table of Persian Wikipedia, «الگو:نام اعداد بزرگ»: its long-scale name and, when given, its short-scale name."""
+    if NAMES_TABLE.exists():
+        name = r"(\[\[([^]|]*\|)?)?{}(\]\])?"
+        cells = rf"<td>۱۰<sup>{power}</sup></td>\s*<td>{name.format(short) if short else '[^<]*'}</td>\s*<td>{name.format(long)}</td>"
+        assert re.search(cells, NAMES_TABLE.read_text(encoding="utf-8")), (power, short, long)
+    shorts = f"short scale «{short}», " if short else ""
+    return f"row of 10^{power}: {shorts}long scale «{long}»"
+
+
+QUADRILLION = ("Persian Wikipedia, «پتا» (" + NAMES_PATH + "fa-wp-peta.wikitext): " + quote(PETA, "۱۰<sup>۱۵</sup> که این عدد [[کادریلیون]] نام دارد")
+               + "; Persian Wikipedia, «الگو:نام اعداد بزرگ» (" + NAMES_PATH + "fa-wp-template-nam-adad-bozorg.wikitext), "
+               + table_row("۱۵", "بیلیارد", "کادریلیون") + "; " + table_row("۲۴", "کادریلیون")
+               + ". «کادریلیون» names 10^15 in the short scale, the scale of the lexicon, and 10^24 in the long scale")
+TRILYARD_SRC = ("Persian Wikipedia, «تریلیارد» (" + NAMES_PATH + "fa-wp-trilyard.wikitext): "
+                + quote(TRILYARD, "برابر با یک [[میلیون]] [[بیلیارد (عدد)|بیلیارد]] یعنی ۱۰ به توان ۲۱ است") + "; "
+                + "Persian Wikipedia, «الگو:نام اعداد بزرگ», " + table_row("۲۱", "تریلیارد")
+                + ". «تریلیارد» names 10^21, so it is no word for 10^15, and the writer does not write it")
 SCALE = (cldr("1000000: << میلیون[ و >>];", "1000000000: << میلیارد[ و >>];", "1000000000000: << هزار میلیارد[ و >>];")
          + ": a scale word has its count, «یک میلیون»; 10^12 is «هزار میلیارد», and CLDR has no rule from 10^18 on. "
          + mace("p. 171", "yek ‘one’ only when ‘one’ is") + ": Mace prints «melyun» for 1000000 with no «yek», and the reader "
          "does not read a bare «میلیون», so the writer follows CLDR. No saved text prints «هزار میلیارد»; only the CLDR rule gives it. "
-         "The reader does not read a count of thousands before «هزار میلیارد», 10^15 and up (numtag issue {BIG}), so the writer stops at 10^15 - 1")
+         "From 10^15 CLDR puts a count of thousands before «هزار میلیارد» («هزار هزار میلیارد»). The reader does not read that "
+         "as one number (numtag issue {BIG}), so the writer names 10^15 with «کادریلیون» and a count of 1 to 999. "
+         + QUADRILLION + ". " + TRILYARD_SRC + ". English Wiktionary, Module:number list/data/fa "
+         "(" + NAMES_PATH + "en-wikt-module-number_list-data-fa.lua), has no entry above 1000000")
+
+
 NEGATIVE = cldr("-x: منفی >>;")
 ORDINAL = (acad("p. 66", "اعداد ترتیبی :اجزای اعداد ترتیبی با فاصلۀ کامل از یکدیگر نوشته میشود", "بیست و سوم ،سی و یکمین ،یکصد و چهل و چهارم ،دوهزار و ششصدمین")
            + "; " + mace("p. 172", "first three ordinal numbers are irregular:", "avval first", "dovvom second", "sevvom third")
@@ -107,7 +136,9 @@ TRILLION = ("Persian Wikipedia, «تریلیون» (knowledge/wiki/audits/numtag
             "the same article also prints, for the long definition of «تریلیون» and «میلیارد» elsewhere: "
             + quote(SCALE_NAMES / "fa-wp-trilyun.wikitext", "10¹² (ده به توان دوازده)")
             + "; fa.wiktionary «تریلیون» cites Moin for 10^18, the long-scale sense, which the lexicon reads with scale=long")
-SILVER_CARD = "SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them"
+SILVER_CARD = ("SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them. No saved text prints a count before "
+               "«کادریلیون» («یک کادریلیون», «دو کادریلیون»); the count follows the printed «میلیون» and «تریلیون» with a count, and the "
+               "word is printed as the name of 10^15 only")
 SILVER_ORD = ("SILVER: no saved text prints the hundreds «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», "
               "«هزارمین», or the -مین form of «چهارم», «هفتم», «هشتم», «یازدهم», «دوازدهم», «سیزدهم», «پانزدهم», «شانزدهم», «هفدهم», "
               "«هجدهم», «نوزدهم», «بیستم», «چهلم», «هشتادم», «چهارصدم»; each follows the printed pattern. «پنجاه‌ام» with a "
@@ -116,7 +147,7 @@ ORD_RANGE = ("The ordinal of a round thousand with a count above 1 ends in «ه�
              "so, numtag issue {THOUSAND}), while «دو هزارمین» and «دو میلیونم» read as the ordinal. «اولین» is no spelling of the writer: the "
              "reader does not read it (numtag issue {FIRST}). SILVER: no saved text prints an ordinal of a round thousand, a million or a "
              "milliard; each follows the printed pattern of the cardinal and the suffix, and «میلیاردم», «میلیاردمین» and «میلیونمین» "
-             "follow «میلیونم» (en.wiktionary «میلیونم»)")
+             "follow «میلیونم» (en.wiktionary «میلیونم»). SILVER: no saved text prints «کادریلیونم» or «کادریلیونمین»; they follow «میلیونم»")
 ZERO = ("Persian Wikipedia, «صفر» (" + PAPERS + "fawiki_sefr_zero.html): "
         + page_quote(VAULT / "fawiki_sefr_zero.html", "اصلی صفر ترتیبی صفرمین") + ". No dictionary prints «صفرم» (abadis.ir finds no "
         "entry); the -م form is the pattern of the other ordinals (en.wiktionary «ـم»: \"-th ; creates ordinal numbers\"), so it is a variant")
@@ -157,7 +188,7 @@ UNITS = ("صفر", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت
 TEENS_W = ("ده", "یازده", "دوازده", "سیزده", "چهارده", "پانزده", "شانزده", "هفده", "هجده", "نوزده")
 TENS = ("بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود")
 HUNDREDS = ("صد", "دویست", "سیصد", "چهارصد", "پانصد", "ششصد", "هفتصد", "هشتصد", "نهصد")
-SCALES = [(6, "میلیون"), (9, "میلیارد"), (12, "هزار میلیارد")]
+SCALES = [(6, "میلیون"), (9, "میلیارد"), (12, "هزار میلیارد"), (15, "کادریلیون")]
 ISSUES = {"JOINED": "780", "BIG": "777", "THOUSAND": "776", "FIRST": "779", "ZERO": "778"}
 
 
@@ -184,7 +215,7 @@ def cardinal(counted, trillion=False):
         rules.append(R(100 * (i + 1), text, (ONE if counted else HUNDREDS_SRC) if i == 0 else None))
     rules += [R(1000, ("←← " if counted else "") + "هزار[ و →→]", ONE if counted else None), R(2000, "←← هزار[ و →→]", APART)]
     rules += [R(10 ** e, f"←← {'تریلیون' if trillion and e == 12 else w}[ و →→]",
-                SCALE if e == 6 else TRILLION if trillion and e == 12 else None) for e, w in SCALES]
+                SCALE if e == 6 else TRILLION if trillion and e == 12 else QUADRILLION if e == 15 else None) for e, w in SCALES]
     return "cardinal-trillion" if trillion else "cardinal-one" if counted else "cardinal", rules
 
 
@@ -201,11 +232,9 @@ def ordinal(name, suffix, rest=False):
         rules.append(R(20 + 10 * i, f"[{w} و {tail}|{w}{end}]"))
     rules += [R(100 * (i + 1), f"[{w} و {tail}|{w}{suffix}]") for i, w in enumerate(HUNDREDS)]
     rules += [R(1000, f"[هزار و {tail}|هزار{suffix}]"), R(2000, f"←%cardinal← [هزار و {tail}|هزارمین]")]
-    for exponent, word in SCALES[:2]:
+    for exponent, word in SCALES:
         rules += [R(10 ** exponent, f"[یک {word} و {tail}|{one}{word}{suffix}]"),
                   R(2 * 10 ** exponent, f"←%cardinal← [{word} و {tail}|{word}{suffix}]")]
-    rules += [R(10 ** 12, f"[یک هزار میلیارد و {tail}|{one}هزار میلیارد{suffix}]"),
-              R(2 * 10 ** 12, f"←%cardinal← [هزار میلیارد و {tail}|هزار میلیارد{suffix}]")]
     return name + ("-rest" if rest else ""), rules
 
 
@@ -252,11 +281,11 @@ block = {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-one", "reason": "variant_spelling", "source": fill(ONE)},
                                   {"ruleset": "cardinal-trillion", "reason": "variant_spelling", "source": fill(TRILLION)}],
-                     "maximum": "9" * 15},
+                     "maximum": "9" * 18},
         "ordinal": {"variants": [{"ruleset": "ordinal-first", "reason": "standard"},
                                  {"ruleset": "ordinal", "reason": "variant_spelling", "source": fill(ORDINAL)},
                                  {"ruleset": "ordinal-min", "reason": "variant_spelling", "source": fill(ORDINAL)}],
-                    "minimum": "0", "maximum": "9" * 15},
+                    "minimum": "0", "maximum": "9" * 18},
     },
     "decimal": {"word": "ممیز", "places": 3, "read": "digits", "variant_read": ["fraction"],
                 "by_case": {"nominative": {"numerator": "cardinal", "one": "decimal-part", "other": "decimal-part", "whole": {"zero": "", "one": "و", "other": "و"}}},
