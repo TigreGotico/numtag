@@ -17,13 +17,14 @@ def test_feminine_count_with_genitive_ordinal_is_a_fraction():
     assert values("три тысячных", "ru") == ["0.003"]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#857: ru writer: «сто двадцать вторых» is 120/2 and 100/22")
-def test_a_hundred_over_twenty_two_reads_back():
-    for spelling in spell("100/22", "ru"):
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#857: ru writer: a fraction whose words are also an ordinal reads as the ordinal")
+@pytest.mark.parametrize("value", ["100/22", "20/3", "20/2", "250/3"])
+def test_a_fraction_spelled_like_an_ordinal_reads_back(value):
+    for spelling in spell(value, "ru"):
         mention, = tag_numbers(spelling.text, "ru")
-        assert Fraction(mention.value) == Fraction(100, 22), spelling.text
+        assert Fraction(mention.value) == Fraction(value), spelling.text
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#858: ru: «десять третьих выборов» reads as the ordinal 13")
 def test_ten_thirds_before_a_noun_is_a_fraction():
+    # 13 is «тринадцатый», so «десять третьих» is no ordinal
     assert values("десять третьих выборов", "ru") == ["10/3"]

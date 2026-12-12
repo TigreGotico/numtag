@@ -259,6 +259,28 @@ class Grammar:
             return any(e.gender == "feminine" and not e.plural for e in self._readings(i, "ordinal"))
         return self._plural_ordinal(i)
 
+    def _composes(self, ordinal: Parse, start: int) -> bool:
+        """The words before the last one and that ordinal word make one ordinal. The count must end above
+        the place of the word, and a ten word before a unit makes no ordinal: 13 is "тринадцатый", so
+        "двадцать третьих" and "сто вторых" are ordinals and "десять третьих" and "пять десятых" are not."""
+        last = ordinal.end - 1
+        # one word: "двухтысячных"
+        if all(t.glued for t in self.tokens[start + 1:ordinal.end]):
+            return True
+        words = [e.value for e in self._readings(last, "ordinal") if e.value.isdigit()]
+        if not words or not ordinal.value.is_whole():
+            return False
+        total = int(_whole(ordinal.value))
+        for word in map(int, words):
+            count = total - word
+            if count > 0 and count % 10 ** len(str(word)) == 0 and not (word < 10 and count // 10 % 10 == 1):
+                return True
+        return False
+
+    def _plural_part(self, i: int) -> bool:
+        """The word is the plural form of a part word, an ordinal or a scale ordinal ("третьих", "тысячных")."""
+        return any(e.plural for e in self._readings(i, "denominator"))
+
     def _plural_ordinal(self, i: int) -> bool:
         """A plural ordinal that can name parts: no collective and no feminine form (ca "dotzenes" and oc
         "dotzenas" are dozens)."""
@@ -2026,8 +2048,10 @@ class Grammar:
         if self.lex.fraction_agreement:
             # "tres cent-unens": a plural ordinal after a count names parts, so the fraction of the same words wins
             ends = {f.end for f in fractions}
-            ordinals = [o for o in ordinals if not (o.end in ends and self._plural_ordinal(o.end - 1)
-                                                    and (self._ends_part(o.end) or not self.lex.plural_ordinal_before_noun))]
+            by_place = self.lex.ordinal_composes_by_place
+            ordinals = [o for o in ordinals if not (
+                o.end in ends and (self._plural_part(o.end - 1) if by_place else self._plural_ordinal(o.end - 1))
+                and not (by_place and self._composes(o, i)))]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):
