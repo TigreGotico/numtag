@@ -4761,9 +4761,36 @@ class TestPersian(unittest.TestCase):
         # Farhangestan, rule 10, p. 65: «یک‌میلیون»; Virastaran: «بیست‌ویکم»
         self.assertEqual(self.read("یک‌میلیون"), [("یک‌میلیون", "1000000")])
 
-    def test_the_ordinal_of_a_round_thousand_is_out_of_range(self):
-        with self.assertRaises(writer_module.OutOfRangeError):
-            spell("2000", "fa", form=SpokenForm.ORDINAL)
+    def test_the_ordinal_of_a_round_thousand_takes_the_min_ending(self):
+        # Academy p. 66: «دوهزار و ششصدمین» (-مین after a count of thousands); «دو هزارم» is the fraction 2/1000
+        self.assertEqual([self.ordinal(n)[0] for n in (2000, 100000, 2000000, 5 * 10 ** 9, 3 * 10 ** 12)],
+                         ["دو هزارمین", "صد هزارمین", "دو میلیونم", "پنج میلیاردم", "سه هزار میلیاردم"])
+        self.assertEqual(self.ordinal(1000000), ["میلیونم", "میلیونمین"])
+        self.assertEqual(self.ordinal(2001), ["دو هزار و یکم", "دو هزار و یکمین"])
+        self.assertEqual(self.read("دو هزارمین"), [("دو هزارمین", "2000")])
+        self.assertEqual(self.read("دو میلیونم"), [("دو میلیونم", "2000000")])
+
+    def test_the_ordinal_of_zero(self):
+        # Persian Wikipedia «صفر»: «اصلی صفر ترتیبی صفرمین»
+        self.assertEqual(self.ordinal(0), ["صفرمین", "صفرم"])
+        self.assertEqual(self.read("صفرمین"), [("صفرمین", "0")])
+
+    def test_a_trillion_is_a_variant_of_a_thousand_milliards(self):
+        # CLDR: «هزار میلیارد»; Persian Wikipedia «عدد»: «(۱ تریلیون = ۱۰ ۱۲ = ۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰)»
+        self.assertEqual(self.say(10 ** 12), ["یک هزار میلیارد", "یک تریلیون"])
+        self.assertEqual(self.say(2 * 10 ** 12 + 5), ["دو هزار میلیارد و پنج", "دو تریلیون و پنج"])
+
+    def test_a_decimal_reads_as_the_part_word_first(self):
+        # Gama: «پنج و هفتاد و چهار صدم» for 5.74; Mace p. 174: «do sal o nim» for 2.5
+        self.assertEqual(self.say("5.74"), ["پنج و هفتاد و چهار صدم", "پنج ممیز هفت چهار"])
+        self.assertEqual(self.say("3.14")[0], "سه و چهارده صدم")
+        self.assertEqual(self.say("0.001")[0], "یک هزارم")
+        self.assertEqual(self.say("0.5"), ["پنج دهم", "صفر ممیز پنج", "نیم"])
+        self.assertEqual(self.say("1234.5")[-1], "هزار و دویست و سی و چهار و نیم")
+
+    def test_the_scientific_form(self):
+        # Persian Wikipedia «نماد علمی»: «آ ضربدر ۱۰ به توان ب»; 1.5 x 10^6
+        self.assertEqual(self.say(1500000, scientific=True)[0], "یک و پنج دهم ضربدر ده به توان شش")
 
     def test_a_count_of_thousands_before_the_scale_word_is_out_of_range(self):
         with self.assertRaises(writer_module.OutOfRangeError):
@@ -4812,7 +4839,7 @@ class TestPersian(unittest.TestCase):
 
     def test_the_decimal_and_the_minus(self):
         # CLDR: «x.x: << ممیز >>;», «-x: منفی >>;»
-        self.assertEqual(self.say("3.5"), ["سه ممیز پنج", "سه و نیم"])
+        self.assertEqual(self.say("3.5"), ["سه و پنج دهم", "سه ممیز پنج", "سه و نیم"])
         self.assertEqual(self.say(-5), ["منفی پنج"])
 
     def test_number_words_in_sentences(self):
@@ -4829,7 +4856,7 @@ class TestPersian(unittest.TestCase):
             for text in self.say(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.CARDINAL)]:
                     failures.append(("cardinal", value, text))
-        for value in range(1, 2000):
+        for value in [*range(0, 2000), 2000, 5000, 12000, 10 ** 5, 10 ** 6, 2 * 10 ** 6, 10 ** 9, 10 ** 12, 3 * 10 ** 12, 10 ** 15 - 1]:
             for text in self.ordinal(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.ORDINAL)]:
                     failures.append(("ordinal", value, text))
@@ -4838,7 +4865,7 @@ class TestPersian(unittest.TestCase):
                 for text in self.say(f"{top}/{bottom}"):
                     if [str(Fraction(m.value)) for m in tag_numbers(text, "fa")] != [str(Fraction(top, bottom))]:
                         failures.append(("fraction", f"{top}/{bottom}", text))
-        for value in ("0.5", "3.05", "-2.25", "12.345"):
+        for value in ("0.5", "3.05", "-2.25", "12.345", "3.14", "0.001"):
             for text in self.say(value):
                 if self.read(text) != [(text, value)]:
                     failures.append(("decimal", value, text))
