@@ -796,7 +796,13 @@
    "word": "nullte",
    "role": "ordinal",
    "value": "0",
-   "source": "CLDR RBNF nb (unicode-rbnf 2.4.1 data, no.xml), %spellout-ordinal-masculine: 0 → \"nullte\""
+   "source": "Reader form only. Bokmålsordboka (article 41245) has the headword «nulte»: \"ordenstall til $\", and no «nullte» entry. SILVER: CLDR RBNF nb (unicode-rbnf 2.4.1 data, no.xml), %spellout-ordinal-masculine: 0 → \"nullte\""
+  },
+  {
+   "word": "nulte",
+   "role": "ordinal",
+   "value": "0",
+   "source": "Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_nulte_article41245.json), «nulte» (article 41245): \"ordenstall til $\", with «null» (article 41235) as the cardinal"
   },
   {
    "word": "hundrede",
@@ -891,7 +897,25 @@
   {"word": "milliarddel", "role": "denominator", "value": "1000000000", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
   {"word": "milliarddeler", "role": "denominator", "value": "1000000000", "plural": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"en tredel eller en tredjedel en firedel eller en fjerdedel en femdel eller en femtedel tre sjudeler eller tre sjuendedeler ni tideler eller ni tiendedeler åtte tolvdeler eller åtte tolvtedeler\""},
   {"word": "endel", "role": "denominator", "value": "1", "part": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogendel\")"},
-  {"word": "endeler", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogendel\")"}
+  {"word": "endeler", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\". SILVER: no saved example writes the part of 1 in a compound denominator (\"hundreogendel\")"},
+  {"word": "sjuendedel", "role": "denominator", "value": "7", "source": "Bokmålsordboka, «sjuendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 51989; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_sjuendedel_article51989.json)"},
+  {"word": "sjuendedeler", "role": "denominator", "value": "7", "plural": true, "source": "Bokmålsordboka, «sjuendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 51989; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_sjuendedel_article51989.json)"},
+  {"word": "åttendedel", "role": "denominator", "value": "8", "source": "Bokmålsordboka, «åttendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 1185; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_aattedel_article1185.json)"},
+  {"word": "åttendedeler", "role": "denominator", "value": "8", "plural": true, "source": "Bokmålsordboka, «åttendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 1185; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_aattedel_article1185.json)"},
+  {"word": "niendedel", "role": "denominator", "value": "9", "source": "Bokmålsordboka, «niendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 40799; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_niendedel_article40799.json)"},
+  {"word": "niendedeler", "role": "denominator", "value": "9", "plural": true, "source": "Bokmålsordboka, «niendedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 40799; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_niendedel_article40799.json)"},
+  {"word": "ellevtedel", "role": "denominator", "value": "11", "source": "Bokmålsordboka, «ellevtedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 12430; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_ellevtedel_article12430.json)"},
+  {"word": "ellevtedeler", "role": "denominator", "value": "11", "plural": true, "source": "Bokmålsordboka, «ellevtedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 12430; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_ellevtedel_article12430.json)"},
+  {"word": "tolvtedel", "role": "denominator", "value": "12", "source": "Bokmålsordboka, «tolvtedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 61402; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_tolvtedel_article61402.json)"},
+  {"word": "tolvtedeler", "role": "denominator", "value": "12", "plural": true, "source": "Bokmålsordboka, «tolvtedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 61402; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_tolvtedel_article61402.json)"},
+  {"word": "milliontedel", "role": "denominator", "value": "1000000", "source": "Bokmålsordboka, «milliontedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 38427; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_milliondel_article38427.json)"},
+  {"word": "milliontedeler", "role": "denominator", "value": "1000000", "plural": true, "source": "Bokmålsordboka, «milliontedel»: a listed lemma, masculine, plural «-deler» (ordbokene.no article 38427; Papers/Languages/Germanic/Norwegian Bokmål/ordbokene_bm_milliondel_article38427.json)"},
+  {"word": "billiondel", "role": "denominator", "value": "1000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "billiondeler", "role": "denominator", "value": "1000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "billiarddel", "role": "denominator", "value": "1000000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "billiarddeler", "role": "denominator", "value": "1000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "trilliondel", "role": "denominator", "value": "1000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "trilliondeler", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"}
  ],
   "writer": {
     "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1). Norwegian counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\".",
@@ -1130,7 +1154,7 @@
       ]},
       "ordinal": {"source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine: \"13: =%spellout-cardinal-neuter=de;\", \"20: tjue→%%ord-masc-nde→;\". Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «tjueførste»: \"ordenstall til 21\"; «hundrede»: \"ordenstall til 100\". Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"for tusende gang\". SILVER: \"hundre og første\" and \"to hundrede\" follow the cardinal (\"hundre og en\"); no saved example. CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine: \"1000000: én million→%%ord-masc-te→;\", \"2000000: ←%%spellout-cardinal-reale← million→%%ord-masc-teer→;\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
-        {"value": "0", "text": "nullte;"},
+        {"value": "0", "text": "nulte;"},
         {"value": "1", "text": "første;"},
         {"value": "2", "text": "andre;"},
         {"value": "3", "text": "tredje;"},
@@ -1262,11 +1286,45 @@
         {"value": "90", "text": "nitti[→→];"},
         {"value": "100", "text": "hundre[og→→];"},
         {"value": "200", "text": "←←hundre[og→→];"}
+      ]},
+      "part-ordinal-one": {"source": "Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"", "rules": [
+        {"value": "0", "text": "=%no-part=;"},
+        {"value": "3", "text": "tredjedel;", "source": "Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\""},
+        {"value": "4", "text": "fjerdedel;"},
+        {"value": "5", "text": "femtedel;"},
+        {"value": "6", "text": "sjettedel;"},
+        {"value": "7", "text": "sjuendedel;"},
+        {"value": "8", "text": "åttendedel;"},
+        {"value": "9", "text": "niendedel;"},
+        {"value": "10", "text": "tiendedel;"},
+        {"value": "11", "text": "ellevtedel;"},
+        {"value": "12", "text": "tolvtedel;"},
+        {"value": "13", "text": "=%no-part=;"},
+        {"value": "1000000", "text": "milliontedel;"},
+        {"value": "1000001", "text": "=%no-part=;"}
+      ]},
+      "part-ordinal-other": {"source": "Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"", "rules": [
+        {"value": "0", "text": "=%no-part=;"},
+        {"value": "3", "text": "tredjedeler;", "source": "Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\""},
+        {"value": "4", "text": "fjerdedeler;"},
+        {"value": "5", "text": "femtedeler;"},
+        {"value": "6", "text": "sjettedeler;"},
+        {"value": "7", "text": "sjuendedeler;"},
+        {"value": "8", "text": "åttendedeler;"},
+        {"value": "9", "text": "niendedeler;"},
+        {"value": "10", "text": "tiendedeler;"},
+        {"value": "11", "text": "ellevtedeler;"},
+        {"value": "12", "text": "tolvtedeler;"},
+        {"value": "13", "text": "=%no-part=;"},
+        {"value": "1000000", "text": "milliontedeler;"},
+        {"value": "1000001", "text": "=%no-part=;"}
+      ]},
+      "no-part": {"source": "A rule set with no rule: a denominator that has no ordinal part word raises. Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"", "rules": [
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": "999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale x.x: \"←← komma →→\"."},
     "scientific": {"times": "ganger ti opphøyd i", "source": "Not checked against a grammar."},
-    "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "deler"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-m", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren. en tredel eller en tredjedel\"; the writer uses the first form. SILVER: \"en halv\", \"tre halve\" (Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"); a denominator from 100 is one word with \"og\", as the years of Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html) (\"nittenhundreogåttifire\"): \"hundreogendeler\"."}
+    "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "deler"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "mixed_words": {"1/2": "{whole} og en halv"}, "mixed_words_below": "1000000000000000000", "variant_by_count": [[{"count": "1", "ruleset": "part-ordinal-one"}, {"count": "\\d+", "ruleset": "part-ordinal-other"}]], "numerator": "cardinal-m", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren. en tredel eller en tredjedel\"; the writer uses the first form. SILVER: \"en halv\", \"tre halve\" (Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"); a denominator from 100 is one word with \"og\", as the years of Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html) (\"nittenhundreogåttifire\"): \"hundreogendeler\". Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"; Bokmålsordboka, «halv»: \"to og en $ (halv)\". Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"."}
   }
 }
