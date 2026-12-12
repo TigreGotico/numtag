@@ -1668,6 +1668,11 @@ class Grammar:
                 found += self._ordinal_words(j, run, run_parts + _joined(start, j),
                                              scales=not by_place or (j == start and not last_group_counts),
                                              teens=teens, one_is_fraction=one_is_fraction)
+            if self.lex.scale_ordinal_after_count and prefix is not None and start not in positions \
+                    and not self._readings(start, "denominator"):
+                # the joiner of a unit ordinal stands before no scale ordinal: "دو میلیونم"; a count and a
+                # word that is also a denominator stay a fraction: "دو هزارم" is 2/1000
+                found += self._ordinal_words(start, run, run_parts, only_scales=True, one_is_fraction=one_is_fraction)
             if not last_group_counts:
                 continue
             # "six thousand nine hundredth": the scale ordinal counts only the
@@ -1719,7 +1724,7 @@ class Grammar:
         return self.lex.joiner_tens_units
 
     def _ordinal_words(self, j: int, run: tuple[Group, ...], before: Pieces, scales: bool = True,
-                       teens: bool = False, one_is_fraction: bool = True) -> list[Parse]:
+                       teens: bool = False, one_is_fraction: bool = True, only_scales: bool = False) -> list[Parse]:
         """The ordinal words at ``j`` after the cardinal ``run``, with the
         scale ordinals that multiply its last group when ``scales``. Where the
         joiner goes by place, no joiner stands before a scale ordinal ("to
@@ -1746,6 +1751,8 @@ class Grammar:
                     continue
                 parts = _times_power(before, j, scale.exponent)
             found += self._ordinal_rest(j + 1, value, scale.ambiguous and prefix is None, parts)
+        if only_scales:
+            return found
         words = [(j + 1, entry.value, entry) for entry in self._readings(j, "ordinal")]
         if self.lex.tens_order != TensOrder.TEN_UNIT:
             units = [e.value for e in self._readings(j, "unit")]

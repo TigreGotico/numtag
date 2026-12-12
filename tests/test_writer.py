@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
 from unittest import mock
@@ -2747,7 +2748,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 26, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2761,13 +2762,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id"})
+        variants.write("variant", {"format_version": 26, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 26, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -4761,9 +4762,54 @@ class TestPersian(unittest.TestCase):
         # Farhangestan, rule 10, p. 65: «یک‌میلیون»; Virastaran: «بیست‌ویکم»
         self.assertEqual(self.read("یک‌میلیون"), [("یک‌میلیون", "1000000")])
 
-    def test_the_ordinal_of_a_round_thousand_is_out_of_range(self):
-        with self.assertRaises(writer_module.OutOfRangeError):
-            spell("2000", "fa", form=SpokenForm.ORDINAL)
+    def test_the_ordinal_of_a_round_thousand_takes_the_min_ending(self):
+        # Academy p. 66: «دوهزار و ششصدمین» (-مین after a count of thousands); «دو هزارم» is the fraction 2/1000
+        self.assertEqual([self.ordinal(n)[0] for n in (2000, 100000, 2000000, 5 * 10 ** 9, 3 * 10 ** 12)],
+                         ["دو هزارمین", "صد هزارمین", "دو میلیونم", "پنج میلیاردم", "سه هزار میلیاردم"])
+        self.assertEqual(self.ordinal(1000000), ["میلیونم", "میلیونمین"])
+        self.assertEqual(self.ordinal(2001), ["دو هزار و یکم", "دو هزار و یکمین"])
+        self.assertEqual(self.read("دو هزارمین"), [("دو هزارمین", "2000")])
+        self.assertEqual(self.read("دو میلیونم"), [("دو میلیونم", "2000000")])
+
+    def test_the_ordinal_of_zero(self):
+        # Persian Wikipedia «صفر»: «اصلی صفر ترتیبی صفرمین»
+        self.assertEqual(self.ordinal(0), ["صفرمین", "صفرم"])
+        self.assertEqual(self.read("صفرمین"), [("صفرمین", "0")])
+
+    def test_a_trillion_is_a_variant_of_a_thousand_milliards(self):
+        # CLDR: «هزار میلیارد»; Persian Wikipedia «عدد»: «(۱ تریلیون = ۱۰ ۱۲ = ۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰)»
+        self.assertEqual(self.say(10 ** 12), ["یک هزار میلیارد", "یک تریلیون"])
+        self.assertEqual(self.say(2 * 10 ** 12 + 5), ["دو هزار میلیارد و پنج", "دو تریلیون و پنج"])
+
+    def test_the_part_word_decimal_is_a_variant_that_reads_back(self):
+        # CLDR: «x.x: << ممیز >>»; Gama: «پنج و هفتاد و چهار صدم» for 5.74; Faradars: «دو و سی‌وپنج صدم»; Mace p. 174: «do sal o nim»
+        self.assertEqual(self.say("5.74"), ["پنج ممیز هفت چهار", "پنج و هفتاد و چهار صدم"])
+        self.assertEqual(self.say("3.14"), ["سه ممیز یک چهار", "سه و چهارده صدم"])
+        self.assertEqual(self.say("0.001"), ["صفر ممیز صفر صفر یک", "یک هزارم"])
+        self.assertEqual(self.say("0.5"), ["صفر ممیز پنج", "پنج دهم", "نیم"])
+        self.assertEqual(self.say("1234.5")[-1], "هزار و دویست و سی و چهار و نیم")
+
+    def test_the_part_word_decimal_is_left_out_where_it_would_not_read_back(self):
+        # «بیست و پنج دهم» is 25/10: the whole part 20 and the numerator 5 join, as 100 and 5, 200 and 1
+        self.assertEqual(self.say("20.5"), ["بیست ممیز پنج", "بیست و نیم"])
+        self.assertEqual(self.say("100.05"), ["صد ممیز صفر پنج", "یکصد ممیز صفر پنج"])
+        self.assertEqual(self.say("200.1"), ["دویست ممیز یک"])
+        self.assertEqual(self.say("1100.99"), ["هزار و صد ممیز نه نه", "یک هزار و یکصد ممیز نه نه"])
+        self.assertEqual(self.say("21.5"), ["بیست و یک ممیز پنج", "بیست و یک و پنج دهم", "بیست و یک و نیم"])
+        # four decimals and more have no part word that reads back: «دو میلیونم» is an ordinal
+        self.assertEqual(self.say("0.000002", places=6), ["صفر ممیز صفر صفر صفر صفر صفر دو"])
+        with self.assertRaises(writer_module.UnsupportedFormError):
+            spell("20.5", "fa", decimals="fraction")
+        # «صد هزارم» is the ordinal 100000th, and «میلیون و نیم» is 1.5 million
+        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج"])
+        self.assertEqual(self.say("0.100"), ["صفر ممیز یک صفر صفر"])
+        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک"])
+        self.assertEqual(self.say("1000000.5")[-1], "یک میلیون و پنج دهم")
+        self.assertEqual(self.say("0.011", places=1), ["صفر ممیز صفر یک", "یک صدم"])
+
+    def test_the_scientific_form(self):
+        # Persian Wikipedia «نماد علمی»: «آ ضربدر ۱۰ به توان ب»; 1.5 x 10^6
+        self.assertEqual(self.say(1500000, scientific=True)[0], "یک ممیز پنج ضربدر ده به توان شش")
 
     def test_a_count_of_thousands_before_the_scale_word_is_out_of_range(self):
         with self.assertRaises(writer_module.OutOfRangeError):
@@ -4812,7 +4858,7 @@ class TestPersian(unittest.TestCase):
 
     def test_the_decimal_and_the_minus(self):
         # CLDR: «x.x: << ممیز >>;», «-x: منفی >>;»
-        self.assertEqual(self.say("3.5"), ["سه ممیز پنج", "سه و نیم"])
+        self.assertEqual(self.say("3.5"), ["سه ممیز پنج", "سه و پنج دهم", "سه و نیم"])
         self.assertEqual(self.say(-5), ["منفی پنج"])
 
     def test_number_words_in_sentences(self):
@@ -4829,7 +4875,7 @@ class TestPersian(unittest.TestCase):
             for text in self.say(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.CARDINAL)]:
                     failures.append(("cardinal", value, text))
-        for value in range(1, 2000):
+        for value in [*range(0, 2000), 2000, 5000, 12000, 10 ** 5, 10 ** 6, 2 * 10 ** 6, 10 ** 9, 10 ** 12, 3 * 10 ** 12, 10 ** 15 - 1]:
             for text in self.ordinal(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.ORDINAL)]:
                     failures.append(("ordinal", value, text))
@@ -4838,10 +4884,31 @@ class TestPersian(unittest.TestCase):
                 for text in self.say(f"{top}/{bottom}"):
                     if [str(Fraction(m.value)) for m in tag_numbers(text, "fa")] != [str(Fraction(top, bottom))]:
                         failures.append(("fraction", f"{top}/{bottom}", text))
-        for value in ("0.5", "3.05", "-2.25", "12.345"):
-            for text in self.say(value):
-                if self.read(text) != [(text, value)]:
-                    failures.append(("decimal", value, text))
+        values = ["0.5", "3.05", "-2.25", "12.345", "3.14", "0.001"]
+        for whole in (0, 1, 5, 9, 10, 11, 19, 20, 21, 30, 90, 99, 100, 101, 110, 120, 200, 900, 999, 1000, 1001, 1100, 2000,
+                      100000, 1100000, 1000000, 5000000, 1000000000, 10 ** 12):
+            values += [f"{whole}.{decimals}" for decimals in ("1", "5", "9", "05", "25", "99", "001", "005", "125", "999",
+                                                            "100", "500", "010")]
+        # the value that the writer shows may be rounded to `places`; half up and half even both count as right
+        for value in values:
+            for places in (None, 1, 2, 3, 4, 6):
+                for sign in ("", "-") if "-" not in value else ("",):
+                    number = sign + value
+                    exact = Fraction(number)
+                    shown = {exact}
+                    if places:
+                        shown = set()
+                        fraction_digits = number.partition(".")[2]
+                        zeros = len(fraction_digits) - len(fraction_digits.lstrip("0"))
+                        for mode in (ROUND_HALF_UP, ROUND_HALF_EVEN):
+                            rounded = Decimal(number).quantize(Decimal(1).scaleb(-places), mode)
+                            if not rounded and exact:  # under half a place the first digit that is not 0 is kept
+                                rounded = Decimal(number).quantize(Decimal(1).scaleb(-zeros - 1), mode)
+                            shown.add(Fraction(rounded))
+                    for text in (self.say(number, places=places) if places else self.say(number)):
+                        found = tag_numbers(text, "fa")
+                        if len(found) != 1 or found[0].char_span != (0, len(text)) or Fraction(found[0].value) not in shown:
+                            failures.append(("decimal", number, places, text))
         self.assertEqual(failures[:5], [])
 
 

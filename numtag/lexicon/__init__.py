@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 25
+FORMAT_VERSION = 26
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -213,6 +213,7 @@ class Lexicon:
     unit_ten_one_word: bool
     # A count of one before an ordinal scale word makes a fraction ("um milésimo").
     one_before_ordinal_scale_is_fraction: bool
+    scale_ordinal_after_count: bool
     # Ordinal values that stay ordinals before a part noun (hi "दूसरा भाग").
     part_noun_skips_ordinals: frozenset[str]
     # The joiner before an ordinal word stands where it stands before the
@@ -613,6 +614,7 @@ DEFAULT_SETTINGS = {
     "tens_order": TensOrder.TEN_UNIT.value,
     "joiner_unit_ten": Joiner.REQUIRED.value,
     "one_before_ordinal_scale_is_fraction": True,
+    "scale_ordinal_after_count": False,
     "part_noun_skips_ordinals": [],
     "ordinal_joiner_by_place": False,
     "ten_joins_unit_ordinal": True,
@@ -733,7 +735,7 @@ FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scal
 VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
-                          "source"))
+                          "fraction_limit", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source"))
 FRACTION_KEYS = frozenset((
     "limit",
@@ -1103,6 +1105,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiner_unit_ten=Joiner(settings["joiner_unit_ten"]),
         unit_ten_one_word=settings["unit_ten_one_word"],
         one_before_ordinal_scale_is_fraction=settings["one_before_ordinal_scale_is_fraction"],
+        scale_ordinal_after_count=settings["scale_ordinal_after_count"],
         part_noun_skips_ordinals=frozenset(settings["part_noun_skips_ordinals"]),
         ordinal_joiner_by_place=settings["ordinal_joiner_by_place"],
         ten_joins_unit_ordinal=settings["ten_joins_unit_ordinal"],

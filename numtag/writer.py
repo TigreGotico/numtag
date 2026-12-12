@@ -27,6 +27,10 @@ class NoWriterError(UnsupportedLanguageError):
     """The language has a lexicon and no writer."""
 
 
+class FractionRefused(Exception):
+    """The decimal has no fraction reading that reads back as itself."""
+
+
 class UnsupportedFormError(UnsupportedLanguageError):
     """The language has a writer and no words for the form that the call asks for. ``missing`` names what
     it lacks: "form", "gender", "case", "sign", "decimal" or "scientific"."""
@@ -458,6 +462,10 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
             try:
                 text = _speak(writer, each["ruleset"], value, form, places, scientific, read, spec, word, case,
                               maximum)
+            except FractionRefused:
+                if decimals:
+                    raise UnsupportedFormError(f"{writer.name}: the fraction reading of {value} reads back as another number", "decimal") from None
+                continue
             except NoRule as error:
                 raise _no_rule_error(writer, each["ruleset"], case, value, error) from None
             add(text, each["reason"] if number == 0 else "variant_spelling", each.get("names", ()))
@@ -670,6 +678,7 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
     if fraction and decimals == "fraction":
         fraction = fraction[:places]
         top, bottom = fraction.lstrip("0"), "1" + "0" * len(fraction)
+        _check_fraction_limit(writer, whole, fraction, top)
         by_case = writer.decimal["by_case"]
         if (case or "nominative") not in by_case:
             raise UnsupportedFormError(f"{writer.name}: no case {case!r} for decimals; it has {sorted(by_case)}",
@@ -688,6 +697,20 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             spoken = [writer.render(ruleset, d) for d in fraction]
         text += " " + " ".join([word, *spoken])
     return text
+
+
+def _check_fraction_limit(writer: Writer, whole: str, fraction: str, top: str) -> None:
+    """Refuse the fraction reading of more decimals than the limit allows, or of a whole part that ends in a
+    word that the numerator would join."""
+    limit = writer.decimal.get("fraction_limit")
+    if not limit:
+        return
+    if len(fraction) > limit.get("places", len(fraction)):
+        raise FractionRefused
+    for rule in limit.get("unless", ()):
+        if (re.search(rule.get("whole", ""), whole) and re.search(rule.get("numerator", ""), top)
+                and digits.compare(top, rule.get("numerator_below", "1" + "0" * len(top))) < 0):
+            raise FractionRefused
 
 
 def _category(writer: Writer, forms: dict, number: str) -> str:
