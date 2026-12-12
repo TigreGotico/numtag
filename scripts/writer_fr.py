@@ -2,6 +2,7 @@
 
 usage: python scripts/writer_fr.py fr-FR|fr-BE|fr-CH [--check]
 """
+import re
 import sys
 from pathlib import Path
 
@@ -24,7 +25,19 @@ ORDINAL_2000 = ("Not checked against a quoted example: \"deux millième\" applie
                 "pour les adjectifs ordinaux\"")
 ACADEMIE_UNIEME = ("Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, "
                    "trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with "
-                   "the example \"la mille et unième nuit\"; the writer prints the usual form after cent and mille")
+                   "the example \"la mille et unième nuit\"; the writer prints \"cent unième\" and \"mille et unième\"")
+UNIEME_CENT = ("TLFi, «unième» (Papers/Languages/Romance/French/cnrtl_tlfi_unieme.html): \"vingt et unième, quatre "
+               "vingt-unième, cent unième, etc.\"; Académie française, «Étonnants numéraux ordinaux» "
+               "(Papers/Languages/Romance/French/academie_francaise_etonnants-numeraux-ordinaux.html): \"Unième, sans "
+               "existence autonome, ne se rencontre qu’en composition : vingt et unième, cent unième, etc.\"")
+UNIEME_MILLE = (ACADEMIE_UNIEME.split("; the writer")[0] + "; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved "
+                "source prints \"mille unième\"")
+ZEROIEME = ("TLFi, «zéro» (Papers/Languages/Romance/French/tlfi_zero.html): \"Ou enfin le zéroième anniversaire "
+            "(Péguy, Clio, 1914, p. 114)\"; Wiktionnaire «zéroième»: \"(Rare) Adjectif numéral ordinal correspondant au "
+            "nombre 0\". SILVER: no dictionary of the Académie or the OQLF lists it")
+HYPHEN = ("OQLF, Banque de dépannage linguistique 23163 (Papers/Languages/Romance/French/"
+          "oqlf_bdl_23163_numeraux_composes_rectifications.html): \"Les nombres composés et les adjectifs ordinaux composés "
+          "sont systématiquement reliés par des traits d’union\"; the rectified spelling is the second spelling")
 SOURCE_CH = ("Académie française, «Questions de langue: nombres»: \"octante, qui a été supplanté par quatre-vingts et "
              "huitante – en Suisse – tant dans l’usage courant que dans l’enseignement ou les textes administratifs\"; "
              "Avanzi 2017, Français de nos régions, «Comment dit-on 80 en Belgique et en Suisse?»: in Vaud, Fribourg "
@@ -112,7 +125,7 @@ def cardinal(name, one, plural=True, family=""):
 
 def ordinal(name, first):
     """An ordinal rule set: the cardinal with its last word in -ième, and "premier" or "première" for 1."""
-    rules = [R("-x", "moins →→"), R(0, "zéroième"), R(1, first)] + [R(n, w) for n, w in ORDINALS.items() if n > 1]
+    rules = [R("-x", "moins →→"), R(0, "zéroième", ZEROIEME), R(1, first)] + [R(n, w) for n, w in ORDINALS.items() if n > 1]
     rules += [R(17, f"dix-→%{name}-unit→")]
     rules += tens(f"{name}-unit", True)
     big = [R(100, f"cent→%{name}-rest→"), R(200, f"←%count← cent→%{name}-rest→"),
@@ -130,9 +143,9 @@ def ordinal(name, first):
                     R(c * radix + 1, f"←%cardinal-m← {noun}→%{name}-scale→", None, radix)]
     rules += big
     unit = [R(n, w) for n, w in ORDINALS.items()]
-    rest = [R(0, "ième"), R(1, " et unième", ACADEMIE_UNIEME), R(2, f" =%{name}-unit=")]
+    rest = [R(0, "ième"), R(1, " unième", UNIEME_CENT), R(2, f" =%{name}-unit=")]
     scale = [R(0, "ième"), R(1, f"s =%{name}-unit=")]
-    mille = [R(0, "ième"), R(1, "e et unième", ACADEMIE_UNIEME), R(2, f"e =%{name}-unit=")]
+    mille = [R(0, "ième"), R(1, "e et unième", UNIEME_MILLE), R(2, f"e =%{name}-unit=")]
     inner = [r if not r["text"].endswith("ième;") or r["value"] not in {str(10 ** e) for e, _ in SCALES}
              else R(r["value"], "un " + r["text"][:-1]) for r in big]
     sets = [(name, rules), (f"{name}-unit", unit + [R(17, f"dix-→%{name}-unit→")] + tens(f"{name}-unit", True)
@@ -155,6 +168,14 @@ SECOND = ("TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Se
 for name, word in (("ordinal-m", "second"), ("ordinal-f", "seconde")):
     rulesets[f"{name}-second"] = {"source": SECOND, "rules": [R("-x", "moins →→"), R(0, f"=%{name}="), R(2, word),
                                                                R(3, f"=%{name}=")]}
+FAMILY = ("ordinal-m", "ordinal-f", "cardinal-m", "cardinal-f", "count")
+members = [n for n in rulesets if any(n == f or n.startswith(f + "-") for f in FAMILY) and not n.endswith("-second")]
+for n in members:
+    def hyphenate(text):
+        text = re.sub(r"%([a-z-]+)(?=[←→=])", lambda m: "%" + m.group(1) + ("-hyphen" if m.group(1) in members else ""), text)
+        return text.replace("moins →→", "\0").replace(" ", "-").replace("\0", "moins →→")
+    rulesets[n + "-hyphen"] = {"source": HYPHEN,
+                               "rules": [{**r, "text": hyphenate(r["text"])} for r in rulesets[n]["rules"]]}
 EIGHTY = {}
 if variety == "fr-CH":  # the cardinals again with "quatre-vingts", as fr-BE counts
     del TENS[80]
@@ -173,11 +194,14 @@ block = {
         "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}] + EIGHTY.get("numbering", []),
                      "gender": gender, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
-                                 {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}],
+                                 {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
+                                 {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
-                                             {"ruleset": "ordinal-m-second", "reason": "variant_spelling"}],
+                                             {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
+                                             {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"},
-                                            {"ruleset": "ordinal-f-second", "reason": "variant_spelling"}]},
+                                            {"ruleset": "ordinal-f-second", "reason": "variant_spelling"},
+                                            {"ruleset": "ordinal-f-hyphen", "reason": "variant_spelling"}]},
                     "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "virgule", "places": 3, "variant_read": ["number"],
