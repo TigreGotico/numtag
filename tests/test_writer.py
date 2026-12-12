@@ -1043,6 +1043,18 @@ class TestGalician(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "gl", **kw)[0].text
 
+    def test_decimals_with_a_count_of_ten_before_the_part_word_read_back(self):
+        """Xunta de Galicia, Matemáticas, unidade 8: «Cento oitenta e tres dez milésimas: 0,0183»."""
+        for value, places, words in (
+                ("12.3456", 4, "doce unidades e tres mil catrocentas cincuenta e seis dez milésimas"),
+                ("12.3456", 6, "doce unidades e tres mil catrocentas cincuenta e seis dez milésimas"),
+                ("0.0183", 4, "cento oitenta e tres dez milésimas"), ("0.0001", 4, "unha dez milésima")):
+            self.assertIn(words, [s.text for s in spell(value, "gl", places=places, decimals="fraction")], value)
+            for spelling in spell(value, "gl", places=places):
+                mention, = tag_numbers(spelling.text, "gl")
+                self.assertEqual((Fraction(mention.value), mention.char_span),
+                                 (Fraction(value), (0, len(spelling.text))), spelling.text)
+
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("21", "100", "101", "121", "200", "500", "1001", "2000000")],
                          ["vinte e un", "cen", "cento un", "cento vinte e un", "douscentos", "cincocentos", "mil un",
@@ -1067,6 +1079,11 @@ class TestGalician(unittest.TestCase):
                           "quince unidades e once centésimas"])
         self.assertEqual(self.say("0.0183", places=4), "cento oitenta e tres dez milésimas")
         self.assertEqual(self.say("1.00001", places=5), "unha unidade e unha cenmilésima")
+
+    def test_a_plain_count_before_a_plural_part_word_is_the_numerator(self):
+        self.assertEqual([m.value for m in tag_numbers("trescentas milésimas", "gl")], ["0.3"])
+        self.assertEqual([m.value for m in tag_numbers("trescentas dez milésimas", "gl")], ["0.31"])
+        self.assertEqual([m.value for m in tag_numbers("cento oitenta e tres dez milésimas", "gl")], ["0.0183"])
 
     def test_the_hundred_thousandth_reads_back(self):
         # Xunta unidade 8, exercise 2: "unha unidade e unha cenmilésima" is 1,00001
@@ -1512,6 +1529,17 @@ class TestCzech(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "cs", **kw)[0].text
+
+    def test_a_plain_count_of_hundreds_before_a_plural_part_word_is_the_numerator(self):
+        for text, value in (("tři sta tisícin", "0.3"), ("nula celá tři sta tisícin", "0.3"),
+                            ("čtyři sta tisícin", "0.4")):
+            self.assertEqual([m.value for m in tag_numbers(text, "cs")], [value], text)
+
+    def test_decimals_over_ten_thousandths_read_back(self):
+        for value, places in (("0.0001", 4), ("0.00001", 5), ("0.00003", 5), ("0.0123", 4), ("0.0000001", 7)):
+            words = self.say(value, places=places)
+            mention, = tag_numbers(words, "cs")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(words))), words)
 
     def test_each_word_apart(self):
         self.assertEqual([self.say(n) for n in ("21", "54", "900", "2168", "2231", "1300783")],
@@ -3124,14 +3152,15 @@ class TestRussian(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "ru", **kw)[0].text
 
-    def test_a_fraction_of_decimals_keeps_the_zeros_and_follows_places(self):
+    def test_a_fraction_of_decimals_keeps_the_zeros_as_written_and_places_adds_none(self):
         fraction = {"decimals": "fraction"}
         for value, places, words in (
                 ("2.50", 2, "две целых пятьдесят сотых"), ("3.10", 2, "три целых десять сотых"),
-                ("1.500", 3, "одна целая пятьсот тысячных"), ("2.5", 2, "две целых пятьдесят сотых"),
+                ("1.500", 3, "одна целая пятьсот тысячных"), ("2.5", 2, "две целых пять десятых"),
                 ("2.50", None, "две целых пятьдесят сотых"), ("2.5", None, "две целых пять десятых"),
                 ("1.500", None, "одна целая пятьсот тысячных"), ("2.504", 2, "две целых пятьдесят сотых"),
-                ("2.5", 3, "две целых пятьсот тысячных")):
+                ("2.5", 3, "две целых пять десятых"), ("0.5", 3, "ноль целых пять десятых"),
+                ("1.5", 5, "одна целая пять десятых")):
             self.assertEqual(self.say(value, places=places, **fraction), words, (value, places))
 
     def test_a_fraction_of_decimals_with_trailing_zeros_in_every_case(self):
@@ -3142,6 +3171,35 @@ class TestRussian(unittest.TestCase):
             self.assertEqual(self.say("2.50", decimals="fraction", places=2, case=case, gender="masculine"), words, case)
         self.assertEqual(self.say("1.500", decimals="fraction", places=3, case="instrumental", gender="masculine"),
                          "одной целой пятьюстами тысячными")
+
+    def test_idiomatic_fractions_follow_the_printed_forms(self):
+        """Gramota.ru, questions 237066 and 229776: «две трети», «две третьих»; Русская грамматика (1980), § 1377:
+        «полтора (один с половиной)»."""
+        def all_of(value):
+            return [s.text for s in spell(value, "ru")]
+        self.assertEqual(all_of("2/3"), ["две трети", "две третьих"])
+        self.assertEqual(all_of("3/4"), ["три четвёртых"])
+        self.assertEqual(all_of("1/2"), ["одна вторая", "половина"])
+        self.assertEqual(all_of("1/3"), ["одна третья", "треть"])
+        self.assertEqual(all_of("1/4"), ["одна четвёртая", "четверть"])
+        self.assertEqual(all_of("3/2"), ["полтора", "один с половиной", "полторы", "три вторых"])
+        self.assertEqual(all_of("5/2"), ["пять вторых", "два с половиной"])
+        self.assertEqual(all_of("41/2"), ["сорок одна вторая", "двадцать с половиной"])
+
+    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+                       reason="#851: a denominator from 21 to 29, or a numerator that ends in a tens word, reads back as an ordinal")
+    def test_a_fraction_with_a_compound_denominator_or_a_tens_numerator_reads_back(self):
+        for value in ("3/21", "10/2"):
+            for spelling in spell(value, "ru"):
+                mention, = tag_numbers(spelling.text, "ru")
+                self.assertEqual(Fraction(mention.value), Fraction(value), spelling.text)
+
+    def test_every_idiomatic_fraction_reads_back(self):
+        for value in ("1/2", "1/3", "1/4", "2/3", "3/2", "5/2", "9/2"):
+            for spelling in spell(value, "ru"):
+                mention, = tag_numbers(spelling.text, "ru")
+                self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(spelling.text))),
+                                 spelling.text)
 
     def test_ordinals_reach_ten_to_the_eighteen_minus_one(self):
         """Д. Э. Розенталь (1985), § 45, п. 4: an ordinal is written like the compound cardinal."""
@@ -3713,6 +3771,14 @@ class TestUkrainian(unittest.TestCase):
     """Ukrainian (uk). The values are typed by hand from the Wiktionary Ukrainian sections of один, третій, тисяча and
     мільйон, uk.wikipedia «Числівник» and the forms of CLDR RBNF uk (\"двохсотий\", \"двотисячний\", \"одна тисяча\"). The
     apostrophe is U+02BC, as in CLDR."""
+
+    def test_decimals_over_thousandths_read_back(self):
+        for value, places, words in (("0.0001", 6, "нуль цілих одна десятитисячна"),
+                                     ("0.00001", 5, "нуль цілих одна стотисячна"),
+                                     ("0.0123", 4, "нуль цілих сто двадцять три десятитисячних")):
+            self.assertEqual(self.say(value, places=places)[0], words)
+            mention, = tag_numbers(words, "uk")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(words))), words)
 
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "uk", form=form, **options)]
@@ -4854,10 +4920,10 @@ class TestPersian(unittest.TestCase):
         self.assertEqual(self.say("0.000002", places=6), ["صفر ممیز صفر صفر صفر صفر صفر دو"])
         with self.assertRaises(writer_module.UnsupportedFormError):
             spell("20.5", "fa", decimals="fraction")
-        # «صد هزارم» is the ordinal 100000th, and «میلیون و نیم» is 1.5 million
-        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج"])
+        # `places` pads no decimals, so 0.5 reads as written; «میلیون و نیم» is 1.5 million
+        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج", "پنج دهم"])
         self.assertEqual(self.say("0.100"), ["صفر ممیز یک صفر صفر"])
-        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک"])
+        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک", "یک میلیون و یک دهم"])
         self.assertEqual(self.say("1000000.5")[-1], "یک میلیون و پنج دهم")
         self.assertEqual(self.say("0.011", places=1), ["صفر ممیز صفر یک", "یک صدم"])
 

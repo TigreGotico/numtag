@@ -5,6 +5,14 @@
    "value": "long",
    "source": "Dicionario da Real Academia Galega, \"billón\": \"Un millón de millóns.\""
   },
+  "glued_denominators": {
+   "value": true,
+   "source": "Xunta de Galicia, Matemáticas, unidade 8, «Números racionais decimais», sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Cento oitenta e tres dez milésimas: 0,0183\": a count of ten before the part word multiplies it, so \"dez milésimas\" is 1/10000"
+  },
+  "spaced_denominator_counts": {
+   "value": true,
+   "source": "Xunta de Galicia, Matemáticas, unidade 8, «Números racionais decimais», sec. 1.1 (Papers: Languages/Iberian/Galician/xunta_edu_matematicas_unidade8_numeros_racionais_decimais.pdf): \"Cento oitenta e tres dez milésimas: 0,0183\": a count of ten before the part word multiplies it, so \"dez milésimas\" is 1/10000"
+  },
   "group_mark": {
    "value": ".",
    "source": "CLDR 48 numbers, gl (latn): decimal \",\", group \" \"; the dot groups digits as in es and pt-PT (\"1.000.000\"), as ovos-number-parser reads gl."

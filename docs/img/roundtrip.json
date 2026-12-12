@@ -37,12 +37,6 @@
    "share": 88.9
   },
   {
-   "lang": "ru",
-   "spellings": 344,
-   "failures": 37,
-   "share": 89.2
-  },
-  {
    "lang": "ca",
    "spellings": 332,
    "failures": 35,
@@ -52,6 +46,12 @@
    "lang": "ca-ES-valencia",
    "spellings": 332,
    "failures": 35,
+   "share": 89.5
+  },
+  {
+   "lang": "ru",
+   "spellings": 351,
+   "failures": 37,
    "share": 89.5
   },
   {

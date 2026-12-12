@@ -48,7 +48,9 @@ BARE = (GR80 + "; Д. Э. Розенталь, Справочник по прав
         "рассматривается как существительное и управляет родительным падежом следующего слова)\". The § 1378 paradigm "
         "shows the bare form \"тысяча\" for 1000. SILVER: \"миллион\" and the larger scale words follow the same pattern; "
         "no saved example shows them. Розенталь п. 1 г) says that in \"одна тысяча\" the scale word acts as a noun. "
-        "CLDR ru writes \"одна тысяча\", the variant here")
+        "CLDR ru writes \"одна тысяча\", the variant here. SILVER: no saved text says whether 1001000 reads "
+        "\"миллион тысяча один\" or \"миллион одна тысяча\" in the count after a larger scale word; the writer keeps the "
+        "bare form first")
 ORDINAL_PLURAL = (ROSENTAL + ", п. 3: \"Д р о б н ы е числительные пишутся раздельно, например: две пятых ( 2/ 5)\". "
                   "The plural of an ordinal has one form for the three genders, with the adjective endings -ые, -ых, "
                   "-ым, -ыми (\"пятых\", \"пятыми\") and -ьи, -ьих, -ьим, -ьими for \"третий\"")
@@ -59,6 +61,36 @@ DECIMAL = (CLDR + ", %spellout-cardinal-feminine: \"x.x: [←← $(cardinal,one{
            "\"нормально изменение по падежам каждого слова\"; " + ROSENTAL + ", п. 3: \"три целых и шесть седьмых\". "
            "The standard decimal reads the whole part with \"целая\" or \"целых\" and the decimals as a fraction of a "
            "power of ten, every word in the case; \"запятая\" and one word for each decimal is the variant")
+FRACTION_SOURCE = (
+    "Gramota.ru, question 237066 (Papers/Languages/Slavic/Russian/gramota_vopros_237066_dve_treti_dve_tretikh.html): "
+    "\"Правильно: две трети (дробное числительное)\"; question 229776 "
+    "(gramota_vopros_229776_sklonenie_dve_treti.html): \"Возможны оба варианта: две трети и две третьих.\": "
+    "\"две трети\" first, \"две третьих\" after it. Question 320681 "
+    "(gramota_vopros_320681_dve_treti_drobnoe_chislitelnoe.html): \"две трети, одна вторая, шесть седьмых\" and "
+    "\"три четвертых\": the other fractions keep the ordinal. Русская грамматика (1980), § 1377 "
+    "(Papers/Languages/Slavic/russkaya_grammatika_1980_rusgram_html.zip, 1366-1383.html): \"полтора (один с "
+    "половиной)\", § 1369: \"полтора\" and \"полторы\": \"полтора\" for 3/2 first, \"один с половиной\" and "
+    "\"полторы\" after it. Gramota.ru, краткий курс "
+    "(gramota_krattkurs_grammaticheskie_priznaki_kolichestvennykh_chislitelnykh.html): \"Не являются числительными "
+    "такие слова, как половина, четверть, треть\": the nouns are variants of 1/2, 1/4 and 1/3. SILVER: no saved text "
+    "reads the fraction 1/2, 1/3 or 1/4 as \"половина\", \"треть\" or \"четверть\", and none prints \"два с половиной\", "
+    "\"три с половиной\" or any whole number with \"с половиной\" above \"один с половиной\"; they read back to their "
+    "fractions")
+FRACTION_WORDS = {"2/3": "две трети", "3/2": "полтора"}
+WHOLE_WORDS = ("один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать",
+               "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать",
+               "девятнадцать", "двадцать")
+
+
+def variant_fractions() -> dict:
+    """The forms after the first reading: "две третьих" after "две трети", and the nouns and halves of a whole."""
+    variants = {"1/2": ["половина"], "1/3": ["треть"], "1/4": ["четверть"], "2/3": ["две третьих"],
+                "3/2": ["один с половиной", "полторы", "три вторых"]}
+    for whole, word in enumerate(WHOLE_WORDS[1:], 2):
+        variants[f"{2 * whole + 1}/2"] = [word + " с половиной"]
+    return variants
+
+
 SILVER = ("SILVER: the decimal word \"запятая\" (CLDR ru numbers write the decimal sign \",\") and \"умножить на десять в "
           "степени\"; no saved example")
 
@@ -274,7 +306,12 @@ def main():
 
     block = {
         "source": CLDR + ". Russian counts in the short scale of this lexicon: \"миллиард\" for 10^9, \"триллион\" for "
-                  "10^12. " + ORDINAL + ".",
+                  "10^12. Википедия, «Именные названия степеней тысячи» (Papers/Languages/Slavic/Russian/"
+                  "ru_wikipedia_imennye_nazvaniya_stepeney_tysyachi.wikitext): \"Единица четвёртого класса называется "
+                  "миллиардом, или, иначе, биллионом (1 миллиард = 1000 миллионов). Единица пятого класса называется "
+                  "триллионом\": 10^12 is \"триллион\", and \"биллион\" is no variant of it, because the same text "
+                  "prints \"биллион\" as a name of 10^9 and a financial use names 10^12 \"триллион\" against "
+                  "\"биллион\" 10^9. " + ORDINAL + ".",
         "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": PLURAL},
                    {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": PLURAL}],
         "rulesets": rulesets,
@@ -291,11 +328,11 @@ def main():
         "scientific": {"times": "умножить на десять в степени", "source": SILVER + "."},
         "fraction": {"mixed": False, "limit": 10, "single": "одна {denominator}", "plural": {"ья": "ьих", "ая": "ых"},
                      "named": {}, "denominator": "{cardinal}", "ruleset": "ordinal-f-nominative",
-                     "numerator": "cardinal-f",
+                     "numerator": "cardinal-f", "words": FRACTION_WORDS, "variant_words": variant_fractions(),
                      "source": ROSENTAL + ", п. 3: \"Д р о б н ы е числительные пишутся раздельно, например: две "
                                "пятых ( 2/ 5)\": the numerator in the feminine, the denominator an ordinal, in the "
                                "nominative singular after one (" + PLURAL + ") and in the genitive plural after any "
-                               "other count."},
+                               "other count. " + FRACTION_SOURCE},
     }
     splice(LEXICON, block, check=check)
 
