@@ -3,7 +3,9 @@
 usage: python scripts/writer_fi.py [fi] [--check]
 
 A number below a thousand is one word: kaksikymmentäyksi, viisisataaviisi. A space follows the thousands when the
-number goes on: kolmetuhatta neljäsataakuusikymmentä (Kotus); the variant writes one word: kolmetuhattakuusi. «miljoona» and
+number goes on: kolmetuhatta neljäsataakuusikymmentä (Kotus); the variant writes one word: kolmetuhattakuusi. The sources
+conflict for a rest of one word: Kotus prints 3006 solid, «kolmeatuhattakuutta», and every spaced Kotus print has a rest of
+several parts; the spaced «tuhat yksi» rests on the Wiktionary module alone. The space stays first. «miljoona» and
 the larger scale words are separate words: kaksi miljoonaa, and the scale word of 1 stands alone (miljoona); the variant
 gives it a count: yksi miljoona. After a count above 1, «sata», «tuhat» and the scale words take the partitive: kaksisataa,
 kaksituhatta, kaksi miljoonaa (Kotus). An ordinal marks each part: neljäskymmeneskuudes, sadaskolmaskymmeneskolmas; 1 and 2
@@ -48,6 +50,12 @@ SOLID = (KOTUS_PERUS("Tiesitkö? Viisikolmatta") + ": \"kaksikymmentä ('2 × 10
          "as one long word with no dashes in between)\"; " + KOTUS_PITKAT + ": \"3 006:ta [kolmeatuhattakuutta]\"; " + CLDR + ", %spellout-cardinal \"20: <<­kymmentä[­>>];\", "
          "\"100: sata[­>>];\", \"200: <<­sataa[­>>];\", \"1000: tuhat[­>>];\", \"2000: <<­tuhatta[­>>];\". The soft "
          "hyphens of CLDR are not written")
+CONFLICT = ("The sources conflict for a thousand and a rest of one word. Kotus prints 3006 solid twice: \"3 006:ta "
+            "[kolmeatuhattakuutta]\" and \"(epäselvempi: kolmetuhattakuutta)\". Every spaced Kotus print has a rest of several "
+            "parts: 29 153, 3 460 and 3 760. English Wiktionary, entries «tuhat» (" + SOURCES + "wikt-fi-tuhat.wikitext) and «yksi» ("
+            + PAPERS + "wiktionary_fi_yksi.md), lists the solid compound \"tuhatyksi\". The only source for a spaced «tuhat yksi» is "
+            + MODULE + ", make_first_decade, line 401: \'local separator = base >= 1000 and \" \" or \"\"\'. The first spelling "
+            "keeps the space, as the lexicon had it before; the solid spelling is the variant")
 SPLIT = (KOTUS_PITKAT + ": \"29 153:een kahteenkymmeneenyhdeksääntuhanteen sataanviiteenkymmeneenkolmeen ~ "
          "kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen\", \"3 460:ssä [kolmessatuhannessa "
          "neljässäsadassakuudessakymmenessä ~ kolmetuhatta neljäsataakuudessakymmenessä]\", \"3 400. [kolmastuhannes "
@@ -55,7 +63,7 @@ SPLIT = (KOTUS_PITKAT + ": \"29 153:een kahteenkymmeneenyhdeksääntuhanteen sat
          "viidestäsadastakuudestakymmenestäneljästä\"; " + WIKIPEDIA.format(247) + ": \"Long numbers (like 32534756) "
          "are separated in three-digit sections with spaces beginning from the end of the number (for example 32 534 "
          "756). Writing it with letters follows the same spacing\". A space follows the thousands when the number goes on; the variant writes "
-         "the number as one word")
+         "the number as one word. " + CONFLICT)
 TEENS = (KOTUS_PERUS("Tiesitkö? Viisikolmatta") + ": \"Luvut 11–19 ovat poikkeus. Sana -toista viittaa siihen, että "
          "ollaan toisella kymmenluvulla: kaksitoista kahdeksantoista\"; " + CLDR + ", %spellout-cardinal \"11: >>toista;\"")
 SCALE = (WIKIPEDIA.format(247) + ": \"in numbers over one million, miljoona \\\"million\\\" is written separately\", "
@@ -143,7 +151,7 @@ PART_ENTRIES = (PART_WORDS.format("yhdestoistaosa, kahdestoistaosa, kolmastoista
                 '[[billionth]]/thousand millionth"; ' + MODULE + ': \'fractional = {"seitsemäsosa", "seitsemännes"}\', '
                 '\'fractional = {"kahdeksasosa", "kahdeksannes"}\', \'fractional = {"yhdeksäsosa", "yhdeksännes"}\', '
                 '\'fractional = {"tuhannesosa", "tuhannennes"}\'. SILVER: no saved text prints «neljästoistaosa», '
-                "«seitsemästoistaosa», «kahdeksastoistaosa» or «yhdeksästoistaosa», or any part word from 20 on: «kahdeskymmenesosa», "
+                "«seitsemästoistaosa», «kahdeksastoistaosa» or «yhdeksästoistaosa», or any part word from 20 to 99: «kahdeskymmenesosa», "
                 "«kahdeskymmeneskolmasosa», «kolmaskymmenesosa». They follow the pattern of the ordinal and «osa» (Kotus, murtoluvut: "
                 '"(kolmasosa, kuudesosa)"; Kotus, järjestysluvut: "Moniosaisissa järjestysluvuissa tunnus toistuu periaatteessa '
                 'luvun kaikissa osissa")')

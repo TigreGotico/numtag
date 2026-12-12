@@ -4366,6 +4366,8 @@ class TestFinnish(unittest.TestCase):
         self.assertEqual(self.say(29153)[0], "kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolme")
         self.assertEqual(self.say(3400)[0], "kolmetuhatta neljäsataa")
         self.assertEqual(self.say(3006), ["kolmetuhatta kuusi", "kolmetuhattakuusi"])
+        # the sources conflict for a rest of one word: Kotus prints 3006 solid, the spaced «tuhat yksi» rests on the
+        # Wiktionary module alone (make_first_decade); the space stays first, as on dev
         self.assertEqual(self.say(1001), ["tuhat yksi", "tuhatyksi"])
 
     def test_millions_are_separate_words(self):
