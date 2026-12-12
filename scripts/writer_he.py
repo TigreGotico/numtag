@@ -230,8 +230,9 @@ SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «ש�
                    "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
                    + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
-             "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. The plural of «תשיעית» is «תשיעיות»: "
-             + wiki("hewiki-שבר_עשרוני.txt", "Hebrew Wikipedia, «שבר עשרוני»", "אינסוף תשיעיות בסופו") + "; the reader reads it. The reader reads no plural of "
+             "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. Hebrew Wikipedia prints the plural spelling «תשיעיות» in the digit sense only (the 9s of a decimal expansion): "
+             + wiki("hewiki-שבר_עשרוני.txt", "Hebrew Wikipedia, «שבר עשרוני»", "אינסוף תשיעיות בסופו") + ". SILVER: no saved text prints a count of ninths as a fraction: "
+             + silver("שתי תשיעיות", "שלוש תשיעיות") + "; the writer forms the plural of «תשיעית» as the plural of the other part words, and the reader reads it. The reader reads no plural of "
              "«אלפית» ({THOUSANDTH}); «שבע חלקי אלף» stands for it. A number over 1 with a rest below its denominator is the whole count, «ו» and the rest "
              "(«שלוש ושני שלישים» is 11/3, «אחת ותשיעית» is 10/9), as «שלושה וחצי» is the printed mixed number; the whole takes the gender of the call. After a whole that ends in 0 a count of the rest joins the whole («עשרים ושני שלישים» reads 22/3), so "
              "the rests of two parts or more are left out there and the fraction reads as the part words, or raises UnsupportedFormError over 3 or 4. "
