@@ -1448,7 +1448,8 @@ class Grammar:
                     and not glued and end < len(self.tokens):
                 # "сто двадцать вторых" is 120/2 before it is 100/22: the longer count ends at the part word
                 for part in self._plural_ordinal_parts(i, end, numerator):
-                    (later if part.end - 1 in plain_ends and self._readings(part.end - 1, "denominator") else found).append(part)
+                    (later if part.end - 1 in plain_ends and self._readings(part.end - 1, "denominator")
+                     and not (end - i > 1 and numerator.endswith("00")) else found).append(part)
             # "one twenty-first", "un onzième": where an article marks the ordinal, a count of one before
             # an ordinal above ten with no denominator word names one part, as in "one hundredth", when
             # the words end there. Before a noun or "of" the ordinal stays ("a twenty-first birthday",
