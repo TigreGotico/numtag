@@ -1248,6 +1248,32 @@ class TestNorwegianNynorsk(unittest.TestCase):
         # CLDR nn %spellout-cardinal-neuter differs only in "1: eitt;", so 21 x 1000 counts with "tjueein"
         self.assertEqual([self.say(n) for n in ("21000", "101000")], ["tjueein tusen", "hundre og ein tusen"])
 
+    def test_part_words_in_both_spellings(self):
+        """Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare»: tredel og tredjedel are equal forms. Nynorskordboka, «nulte» (article 53264): rekkjetal til null."""
+        got = lambda v: [s.text for s in spell(v, "nn")]
+        self.assertEqual(got("1/3"), ["ein tredel", "ein tredjedel"])
+        self.assertEqual(got("3/4"), ["tre firedelar", "tre fjerdedelar"])
+        self.assertEqual(got("1/10"), ["ein tidel", "ein tiandedel"])
+        self.assertEqual(got("1/7")[1], "ein sjuandedel")
+        self.assertEqual(got("1/8")[1], "ein åttandedel")
+        self.assertEqual(got("1/11")[1], "ein ellevtedel")
+        self.assertEqual(got("7/12")[1], "sju tolvtedelar")
+        self.assertEqual(got("1/1000000"), ["ein milliondel", "ein milliontedel"])
+        self.assertEqual(got("1/13"), ["ein trettendel"])
+
+    def test_every_part_word_reads_back(self):
+        for d in list(range(2, 31)) + [10**k for k in range(1, 12)]:
+            for n in (1, 2, 3, 7, 13, 99, 600):
+                for s in spell(f"{n}/{d}", "nn"):
+                    found = tag_numbers(s.text, "nn")
+                    self.assertEqual([(m.char_span, Fraction(m.value)) for m in found],
+                                     [((0, len(s.text)), Fraction(n, d))], s.text)
+
+    def test_mixed_half_and_ordinal_zero(self):
+        self.assertEqual([s.text for s in spell("5/2", "nn")], ["to og ein halv"])
+        self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nn")], [("0", Kind.ORDINAL)])
+
 
 class TestBengali(unittest.TestCase):
     """en.wiktionary «Appendix:Bengali numerals» (oldid 95460450) and Thompson, Bengali (2012), Appendix II."""
@@ -1489,6 +1515,32 @@ class TestNorwegianBokmal(unittest.TestCase):
         # CLDR no %spellout-cardinal-reale "2000: ←%spellout-cardinal-neuter← tusen"; the count of tusen is neuter
         self.assertEqual([self.say(n) for n in ("21000", "101000", "2000")], ["tjueett tusen", "hundre og ett tusen", "to tusen"])
         self.assertEqual(self.say("21000", gender="feminine"), "tjueett tusen")
+
+    def test_part_words_in_both_spellings(self):
+        """Språkrådet, «Tall, tid og dato»: en tredel eller en tredjedel; to og en halv side. Bokmålsordboka, «nulte» (article 41245): ordenstall til $, with no «nullte» entry."""
+        got = lambda v: [s.text for s in spell(v, "nb")]
+        self.assertEqual(got("1/3"), ["en tredel", "en tredjedel"])
+        self.assertEqual(got("3/4"), ["tre firedeler", "tre fjerdedeler"])
+        self.assertEqual(got("1/10"), ["en tidel", "en tiendedel"])
+        self.assertEqual(got("1/7")[1], "en sjuendedel")
+        self.assertEqual(got("1/8")[1], "en åttendedel")
+        self.assertEqual(got("1/11")[1], "en ellevtedel")
+        self.assertEqual(got("7/12")[1], "sju tolvtedeler")
+        self.assertEqual(got("1/1000000"), ["en milliondel", "en milliontedel"])
+        self.assertEqual(got("1/13"), ["en trettendel"])
+
+    def test_every_part_word_reads_back(self):
+        for d in list(range(2, 31)) + [10**k for k in range(1, 12)]:
+            for n in (1, 2, 3, 7, 13, 99, 600):
+                for s in spell(f"{n}/{d}", "nb"):
+                    found = tag_numbers(s.text, "nb")
+                    self.assertEqual([(m.char_span, Fraction(m.value)) for m in found],
+                                     [((0, len(s.text)), Fraction(n, d))], s.text)
+
+    def test_mixed_half_and_ordinal_zero(self):
+        self.assertEqual([s.text for s in spell("5/2", "nb")], ["to og en halv"])
+        self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nb")], [("0", Kind.ORDINAL)])
 
 
 class TestPolish(unittest.TestCase):
