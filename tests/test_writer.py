@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
 from unittest import mock
@@ -4799,6 +4800,12 @@ class TestPersian(unittest.TestCase):
         self.assertEqual(self.say("0.000002", places=6), ["صفر ممیز صفر صفر صفر صفر صفر دو"])
         with self.assertRaises(writer_module.UnsupportedFormError):
             spell("20.5", "fa", decimals="fraction")
+        # «صد هزارم» is the ordinal 100000th, and «میلیون و نیم» is 1.5 million
+        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج"])
+        self.assertEqual(self.say("0.100"), ["صفر ممیز یک صفر صفر"])
+        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک"])
+        self.assertEqual(self.say("1000000.5")[-1], "یک میلیون و پنج دهم")
+        self.assertEqual(self.say("0.011", places=1), ["صفر ممیز صفر یک", "یک صدم"])
 
     def test_the_scientific_form(self):
         # Persian Wikipedia «نماد علمی»: «آ ضربدر ۱۰ به توان ب»; 1.5 x 10^6
@@ -4878,12 +4885,30 @@ class TestPersian(unittest.TestCase):
                     if [str(Fraction(m.value)) for m in tag_numbers(text, "fa")] != [str(Fraction(top, bottom))]:
                         failures.append(("fraction", f"{top}/{bottom}", text))
         values = ["0.5", "3.05", "-2.25", "12.345", "3.14", "0.001"]
-        for whole in (0, 1, 5, 9, 10, 11, 19, 20, 21, 30, 90, 99, 100, 101, 110, 120, 200, 900, 999, 1000, 1001, 1100, 2000, 100000, 1000000):
-            values += [f"{whole}.{decimals}" for decimals in ("1", "5", "9", "05", "25", "99", "001", "005", "125", "999")]
+        for whole in (0, 1, 5, 9, 10, 11, 19, 20, 21, 30, 90, 99, 100, 101, 110, 120, 200, 900, 999, 1000, 1001, 1100, 2000,
+                      100000, 1100000, 1000000, 5000000, 1000000000, 10 ** 12):
+            values += [f"{whole}.{decimals}" for decimals in ("1", "5", "9", "05", "25", "99", "001", "005", "125", "999",
+                                                            "100", "500", "010")]
+        # the value that the writer shows may be rounded to `places`; half up and half even both count as right
         for value in values:
-            for text in self.say(value, places=len(value.partition(".")[2])):
-                if self.read(text) != [(text, value.lstrip("-"))] and [(m.text, m.value) for m in tag_numbers(text, "fa")] != [(text, value)]:
-                    failures.append(("decimal", value, text))
+            for places in (None, 1, 2, 3, 4, 6):
+                for sign in ("", "-") if "-" not in value else ("",):
+                    number = sign + value
+                    exact = Fraction(number)
+                    shown = {exact}
+                    if places:
+                        shown = set()
+                        fraction_digits = number.partition(".")[2]
+                        zeros = len(fraction_digits) - len(fraction_digits.lstrip("0"))
+                        for mode in (ROUND_HALF_UP, ROUND_HALF_EVEN):
+                            rounded = Decimal(number).quantize(Decimal(1).scaleb(-places), mode)
+                            if not rounded and exact:  # under half a place the first digit that is not 0 is kept
+                                rounded = Decimal(number).quantize(Decimal(1).scaleb(-zeros - 1), mode)
+                            shown.add(Fraction(rounded))
+                    for text in (self.say(number, places=places) if places else self.say(number)):
+                        found = tag_numbers(text, "fa")
+                        if len(found) != 1 or found[0].char_span != (0, len(text)) or Fraction(found[0].value) not in shown:
+                            failures.append(("decimal", number, places, text))
         self.assertEqual(failures[:5], [])
 
 

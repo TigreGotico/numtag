@@ -708,7 +708,8 @@ def _check_fraction_limit(writer: Writer, whole: str, fraction: str, top: str) -
     if len(fraction) > limit.get("places", len(fraction)):
         raise FractionRefused
     for rule in limit.get("unless", ()):
-        if re.search(rule["whole"], whole) and digits.compare(top, rule["numerator_below"]) < 0:
+        if (re.search(rule.get("whole", ""), whole) and re.search(rule.get("numerator", ""), top)
+                and digits.compare(top, rule.get("numerator_below", "1" + "0" * len(top))) < 0):
             raise FractionRefused
 
 

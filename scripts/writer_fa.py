@@ -131,15 +131,17 @@ DECIMAL = (cldr("x.x: << ممیز >>;") + ": the first form is the decimal word 
            + ". The variant reads the whole part, «و», the decimals as one number and the part word, as these two pages do for two places; "
            "the pages write «سی\u200cوپنج» joined, the writer writes spaces (numtag issue {JOINED}). The variant is left out where it would not "
            "read back: for more than 3 decimals, and where the whole part ends in a ten from 20 to 90 and the numerator is below 10, or in a "
-           "round hundred and the numerator is below 100, because «و» then joins the numerator to the whole part («بیست و پنج دهم» reads as 2.5). "
-           "The part word of 10 to 1000 is the ordinal of the power. A half is «نیم» and «و نیم» ("
-           + mace("p. 174", "do sal o nim two and a half years") + "), given as variants. SILVER: no saved text prints a three-place numerator "
-           "as one number («پانصد و شصت و هشت هزارم»; Gama prints the sum of three fractions), or a one-place part word after a whole part and «و» "
-           "(«پنج دهم»); the pages above print two places")
+           "round hundred and the numerator is below 100, because «و» then joins the numerator to the whole part («بیست و پنج دهم» reads as 2.5); "
+           "and where the numerator is 100 to 900 in whole hundreds over «هزارم» and the whole part is 0 or ends in a million, because «صد هزارم» is the "
+           "ordinal 100000th. The part word of 10 to 1000 is the ordinal of the power. A half is «نیم» and «و نیم» ("
+           + mace("p. 174", "do sal o nim two and a half years") + "), given as variants below one million: after a scale word the reader reads «میلیون و نیم» as 1.5 million. "
+           "The Gama sum above prints a one-place part word after «و» («سه\u200cدهم»). SILVER: no saved text prints a three-place numerator "
+           "as one number («پانصد و شصت و هشت هزارم»; Gama prints the sum of three fractions); the pages above print two places")
 SCIENTIFIC = ("Persian Wikipedia, «نماد علمی» (" + PAPERS + "fawiki_nemad_elmi.html): "
               + page_quote(VAULT / "fawiki_nemad_elmi.html", "(آ ضربدر ۱۰ به توان ب) نوشته می\u200cشوند")
-              + ": the words are «ضربدر», the base and «به توان»; the writer says the base as the word «ده». SILVER: the page prints the "
-              "base as the digits «۱۰»; no saved text prints the spoken word. The reader does not read the exponent phrase, so a "
+              + ": the words are «ضربدر», the base and «به توان»; the writer says the base as the word «ده», as Persian Wikipedia, «تریلیون» does: "
+              + quote(SCALE_NAMES / "fa-wp-trilyun.wikitext", "10¹² (ده به توان دوازده)")
+              + ". The page «نماد علمی» prints the base as the digits «۱۰». The reader does not read the exponent phrase, so a "
               "scientific spelling reads back as separate numbers")
 FRACTION = (acad("p. 66", "اعداد کسری :اجزای اعداد کسری با نیمفاصله /بیفاصله نوشته میشود", "یکچهارم ،دوپنجم ،چهارششم ،هفتدهم") + "; "
             + mace("p. 174", "Ordinal numbers (9/3 above) from", "do sal o nim two and a half years") + "; "
@@ -259,11 +261,12 @@ block = {
     "decimal": {"word": "ممیز", "places": 3, "read": "digits", "variant_read": ["fraction"],
                 "by_case": {"nominative": {"numerator": "cardinal", "one": "decimal-part", "other": "decimal-part", "whole": {"zero": "", "one": "و", "other": "و"}}},
                 "fraction_limit": {"places": 3, "unless": [{"whole": "[2-9]0$", "numerator_below": "10"},
-                                                           {"whole": "[1-9]00$", "numerator_below": "100"}]},
+                                                           {"whole": "[1-9]00$", "numerator_below": "100"},
+                                                           {"whole": "^0$|0{6}$", "numerator": "^[1-9]00$"}]},
                 "source": fill(DECIMAL)},
     "scientific": {"times": "ضربدر ده به توان", "source": fill(SCIENTIFIC)},
     "fraction": {"mixed": False, "limit": 10, "single": "یک {denominator}", "named": {}, "words": {"1/2": "نیم"},
-                 "mixed_words": {"1/2": "{whole} و نیم"}, "mixed_words_below": "1" + "0" * 18, "denominator": "{cardinal}",
+                 "mixed_words": {"1/2": "{whole} و نیم"}, "mixed_words_below": "1" + "0" * 6, "denominator": "{cardinal}",
                  "by_count": [{"count": r"\d+", "ruleset": "part"}], "source": fill(FRACTION + ". " + PART_NOTE)},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
