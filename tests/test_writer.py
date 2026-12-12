@@ -13,7 +13,7 @@ from unittest import mock
 import pytest
 
 import numtag
-from numtag import Kind, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
+from numtag import Kind, OutOfRangeError, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
 from numtag.lexicon import load
 from numtag import lexicon as lexicon_module
 from numtag import tagger as tagger_module
@@ -3172,6 +3172,58 @@ class TestRussian(unittest.TestCase):
                 mention, = tag_numbers(spelling.text, "ru")
                 self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(spelling.text))),
                                  spelling.text)
+
+    def test_ordinals_reach_ten_to_the_eighteen_minus_one(self):
+        """Д. Э. Розенталь (1985), § 45, п. 4: an ordinal is written like the compound cardinal."""
+        ordinal = SpokenForm.ORDINAL
+        self.assertEqual([self.say("1000000000000000", form=ordinal, gender=g) for g in ("masculine", "feminine", "neuter")],
+                         ["квадриллионный", "квадриллионная", "квадриллионное"])
+        self.assertEqual(self.say("1000000000000000", form=ordinal, case="genitive", gender="masculine"),
+                         "квадриллионного")
+        self.assertEqual(self.say("2000000000000000", form=ordinal), "двухквадриллионный")
+        self.assertEqual(self.say("1000000000000001", form=ordinal), "квадриллион первый")
+        nines = self.say("999999999999999999", form=ordinal)
+        self.assertTrue(nines.startswith("девятьсот девяносто девять квадриллионов девятьсот девяносто девять "
+                                         "триллионов"), nines)
+        self.assertTrue(nines.endswith("девятьсот девяносто девятый"), nines)
+        with self.assertRaises(OutOfRangeError):
+            self.say("1000000000000000000", form=ordinal)
+
+    def test_a_decimal_fraction_with_a_compound_denominator_reads_back(self):
+        """Википедия, «Десятичная дробь»: the denominator is an ordinal, "десятая, сотая, тысячная, десятитысячная"."""
+        for value, words in (("0.0001", "ноль целых одна десятитысячная"),
+                             ("0.00015", "ноль целых пятнадцать стотысячных"),
+                             ("0.0000001", "ноль целых одна десятимиллионная"),
+                             ("0.00000001", "ноль целых одна стомиллионная"),
+                             ("0.000000000001", "ноль целых одна триллионная"),
+                             ("0.000000000000001", "ноль целых одна квадриллионная"),
+                             ("0.00000000000000001", "ноль целых одна стоквадриллионная")):
+            self.assertEqual(self.say(value, places=len(value) - 2), words, value)
+            mention, = tag_numbers(words, "ru")
+            self.assertEqual(mention.char_span, (0, len(words)), value)
+            self.assertEqual(Fraction(mention.value), Fraction(value), value)
+
+    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+                       reason="#848: a thousands word in the numerator of a decimal fraction reads as a second number")
+    def test_a_decimal_with_a_thousands_word_in_the_numerator_reads_back(self):
+        for value, places in (("3.8685", 4), ("3.03802", 5), ("3.881169", 6), ("0.99999", 5)):
+            words = self.say(value, places=places)
+            mention, = tag_numbers(words, "ru")
+            self.assertEqual(Fraction(mention.value), Fraction(value), words)
+
+    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+                       reason="#849: a decimal in the dative or the instrumental reads back as a cardinal and a fraction")
+    def test_a_decimal_in_the_dative_and_the_instrumental_reads_back(self):
+        for value in ("0.1", "2.5"):
+            for case in ("dative", "instrumental"):
+                words = self.say(value, case=case, gender="masculine")
+                mention, = tag_numbers(words, "ru")
+                self.assertEqual(Fraction(mention.value), Fraction(value), words)
+
+    def test_a_decimal_past_seventeen_places_reads_digit_by_digit(self):
+        words = self.say("0.000000000000000000000007")
+        self.assertEqual(words, "ноль запятая " + "ноль " * 23 + "семь")
+        self.assertEqual(Fraction(tag_numbers(words, "ru")[0].value), Fraction("0.000000000000000000000007"))
 
     def test_cardinals_agree_with_the_scale_noun(self):
         self.assertEqual([self.say(n) for n in ("21", "2000", "5000", "21000", "2000000", "5000000")],
