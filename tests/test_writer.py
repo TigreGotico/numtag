@@ -1043,6 +1043,18 @@ class TestGalician(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "gl", **kw)[0].text
 
+    def test_decimals_with_a_count_of_ten_before_the_part_word_read_back(self):
+        """Xunta de Galicia, Matemáticas, unidade 8: «Cento oitenta e tres dez milésimas: 0,0183»."""
+        for value, places, words in (
+                ("12.3456", 4, "doce unidades e tres mil catrocentas cincuenta e seis dez milésimas"),
+                ("12.3456", 6, "doce unidades e tres mil catrocentas cincuenta e seis dez milésimas"),
+                ("0.0183", 4, "cento oitenta e tres dez milésimas"), ("0.0001", 4, "unha dez milésima")):
+            self.assertIn(words, [s.text for s in spell(value, "gl", places=places, decimals="fraction")], value)
+            for spelling in spell(value, "gl", places=places):
+                mention, = tag_numbers(spelling.text, "gl")
+                self.assertEqual((Fraction(mention.value), mention.char_span),
+                                 (Fraction(value), (0, len(spelling.text))), spelling.text)
+
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("21", "100", "101", "121", "200", "500", "1001", "2000000")],
                          ["vinte e un", "cen", "cento un", "cento vinte e un", "douscentos", "cincocentos", "mil un",
@@ -1512,6 +1524,12 @@ class TestCzech(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "cs", **kw)[0].text
+
+    def test_decimals_over_ten_thousandths_read_back(self):
+        for value, places in (("0.0001", 4), ("0.00001", 5), ("0.00003", 5), ("0.0123", 4), ("0.0000001", 7)):
+            words = self.say(value, places=places)
+            mention, = tag_numbers(words, "cs")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(words))), words)
 
     def test_each_word_apart(self):
         self.assertEqual([self.say(n) for n in ("21", "54", "900", "2168", "2231", "1300783")],
@@ -3145,7 +3163,7 @@ class TestRussian(unittest.TestCase):
                          "одной целой пятьюстами тысячными")
 
     def test_idiomatic_fractions_follow_the_printed_forms(self):
-        """Gramota.ru, questions 237066 and 229776: «две трети», «две третьих»; Русская грамматика (1980), § 1373:
+        """Gramota.ru, questions 237066 and 229776: «две трети», «две третьих»; Русская грамматика (1980), § 1377:
         «полтора (один с половиной)»."""
         def all_of(value):
             return [s.text for s in spell(value, "ru")]
@@ -3743,6 +3761,14 @@ class TestUkrainian(unittest.TestCase):
     """Ukrainian (uk). The values are typed by hand from the Wiktionary Ukrainian sections of один, третій, тисяча and
     мільйон, uk.wikipedia «Числівник» and the forms of CLDR RBNF uk (\"двохсотий\", \"двотисячний\", \"одна тисяча\"). The
     apostrophe is U+02BC, as in CLDR."""
+
+    def test_decimals_over_thousandths_read_back(self):
+        for value, places, words in (("0.0001", 6, "нуль цілих одна десятитисячна"),
+                                     ("0.00001", 5, "нуль цілих одна стотисячна"),
+                                     ("0.0123", 4, "нуль цілих сто двадцять три десятитисячних")):
+            self.assertEqual(self.say(value, places=places)[0], words)
+            mention, = tag_numbers(words, "uk")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(words))), words)
 
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "uk", form=form, **options)]

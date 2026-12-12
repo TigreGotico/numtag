@@ -208,7 +208,7 @@ SRC.update({
  "ru_decimal": "SILVER: the decimal word \"запятая\" (CLDR ru numbers write the decimal sign \",\"); ovos-number-parser writes \"точка\" and pads the decimals with \"ноль\".",
  "ru_long": "numtag/lexicon/ru.json, the setting scale: Russian counts in the short scale (CLDR RBNF ru: \"миллиард\", \"триллион\"); the writer has no long-scale reading, and ovos-number-parser writes \"биллион\".",
  "ru_fraction": RU_ROSENTAL + ", п. 3: \"Д р о б н ы е числительные пишутся раздельно, например: две пятых ( 2/ 5)\": the numerator in the feminine and the denominator an ordinal, -ая after one and -ых after other counts; ovos-number-parser writes the masculine (\"один миллионный\"), the nominative plural (\"две девятые\") or a mixed number.",
- "ru_idiom_fraction": "Русская грамматика (1980), § 1373 (Papers/Languages/Slavic/russkaya_grammatika_1980_rusgram_html.zip, 1366-1383.html): \"полтора (один с половиной)\": the writer reads 3/2 \"полтора\" first and \"один с половиной\" after it; ovos-number-parser writes the form with \"с половиной\" for the fraction.",
+ "ru_idiom_fraction": "Русская грамматика (1980), § 1377 (Papers/Languages/Slavic/russkaya_grammatika_1980_rusgram_html.zip, 1366-1383.html): \"полтора (один с половиной)\": the writer reads 3/2 \"полтора\" first and \"один с половиной\" after it; ovos-number-parser writes the form with \"с половиной\" for the fraction.",
  "ru_range": "numtag/lexicon/ru.json, the ru writer: a cardinal goes up to 10^42 - 1 and an ordinal up to 10^15 - 1; past it both raise ValueError.",
  "ru_negative": "numtag/lexicon/ru.json, the ru writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
 })

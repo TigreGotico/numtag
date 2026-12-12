@@ -317,6 +317,9 @@ class Lexicon:
     # A count glued to the part word of a hundred or more multiplies it, as
     # it multiplies the scale word ("kétszázad" is 1/200, as "kétszáz" is 200).
     glued_denominators: bool = False
+    # With glued_denominators: the count of ten, a hundred or a thousand stands apart from the part word
+    # ("dez milésimas" is 1/10000).
+    spaced_denominator_counts: bool = False
     # The glued part word with no number before it is one part of the
     # product ("háromszázad" is 1/300); False where it names no number.
     glued_denominator_alone: bool = False
@@ -638,6 +641,7 @@ DEFAULT_SETTINGS = {
     "fraction_agreement": True,
     "decimal_fraction": False,
     "glued_denominators": False,
+    "spaced_denominator_counts": False,
     "glued_denominator_alone": False,
     "glued_denominator_alone_ambiguous": False,
     "dot_ordinal": False,
@@ -1160,6 +1164,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         fraction_agreement=settings["fraction_agreement"],
         decimal_fraction=settings["decimal_fraction"],
         glued_denominators=settings["glued_denominators"],
+        spaced_denominator_counts=settings["spaced_denominator_counts"],
         glued_denominator_alone=settings["glued_denominator_alone"],
         glued_denominator_alone_ambiguous=settings["glued_denominator_alone_ambiguous"],
         dot_ordinal=settings["dot_ordinal"],
