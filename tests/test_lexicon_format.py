@@ -110,7 +110,7 @@ class TestSchema(unittest.TestCase):
         bad = _file("fi")
         bad["entries"] = [{"word": "x", "role": "unit", "value": "1", "rank": 3, "source": "s"}]
         self.assertTrue(list(validator.iter_errors(bad)))
-        for version in (25, 27):
+        for version in (25, 26):
             bad = _file("fi")
             bad["format_version"] = version
             self.assertTrue(list(validator.iter_errors(bad)))
@@ -163,10 +163,10 @@ class TestVersion(unittest.TestCase):
     def test_a_base_lexicon_with_an_unknown_version_is_refused_by_name(self):
         variants = Variants(self)
         base = _file("pt-PT")
-        base["format_version"] = 27
+        base["format_version"] = 26
         variants.write("base", base)
         variants.write("variant", {**_file("pt-BR"), "extends": "base"})
-        with self.assertRaisesRegex(ValueError, "base: format_version 27 is unknown"):
+        with self.assertRaisesRegex(ValueError, "base: format_version 26 is unknown"):
             load.__wrapped__("variant")
 
     def test_a_cue_of_unspaced_cued_word_needs_a_verdict_that_it_reads(self):
