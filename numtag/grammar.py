@@ -725,7 +725,7 @@ class Grammar:
         return _piece(Role.DECIMAL_MARK, i, i + 1) + _joined(i + 1, start) \
             + _piece(Role.DECIMALS, start, end, Rational.from_decimal("0", fraction))
 
-    def _glued_denominators(self, i: int) -> list[tuple[int, str, bool]]:
+    def _glued_denominators(self, i: int, plural: bool = False) -> list[tuple[int, str, bool]]:
         """(end, value, ambiguous) of a denominator of a hundred or more glued
         to the count before it in one word: the count multiplies it, as it
         multiplies the scale word ("tízezred" is a ten-thousandth, as
@@ -740,7 +740,7 @@ class Grammar:
             if not all(t.glued for t in self.tokens[i + 1:end + 1]):
                 continue
             found += [(end + 1, digits.multiply(count, e.value), e.ambiguous) for e in self._readings(end, "denominator")
-                      if not e.plural and len(e.value) > 2 and e.value == digits.shift("1", len(e.value) - 1)]
+                      if (plural or not e.plural) and len(e.value) > 2 and e.value == digits.shift("1", len(e.value) - 1)]
         return found
 
     def _lone_glued_denominator(self, i: int) -> list[Parse]:
@@ -786,10 +786,12 @@ class Grammar:
         written = self._plain_digits(i)
         numerators = self.small(i, nonzero=True) + ([(i + 1, written)] if written else [])
         for end, numerator in numerators:
-            for entry in self._readings(end, "denominator"):
-                zeros = len(entry.value) - 1
-                if entry.value == digits.shift("1", zeros) and 0 < len(numerator) <= zeros:
-                    found.append((end + 1, numerator.rjust(zeros, "0")))
+            denominators = [(end + 1, e.value) for e in self._readings(end, "denominator")] \
+                + [(stop, value) for stop, value, _ in self._glued_denominators(end, plural=True)]
+            for stop, value in denominators:
+                zeros = len(value) - 1
+                if value == digits.shift("1", zeros) and 0 < len(numerator) <= zeros:
+                    found.append((stop, numerator.rjust(zeros, "0")))
         return found
 
     def _decimal_fractions(self, i: int) -> list[tuple[int, str]]:

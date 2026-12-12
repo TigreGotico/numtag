@@ -97,7 +97,8 @@ JOIN_TENS = {20: "двадцати", 30: "тридцати", 40: "сорока",
 # 10^exponent, the noun forms one/few/other in the nominative, the ordinal stem.
 SCALES = [(3, ("тысяча", "тысячи", "тысяч"), "тысячн"), (6, ("миллион", "миллиона", "миллионов"), "миллионн"),
           (9, ("миллиард", "миллиарда", "миллиардов"), "миллиардн"),
-          (12, ("триллион", "триллиона", "триллионов"), "триллионн")]
+          (12, ("триллион", "триллиона", "триллионов"), "триллионн"),
+          (15, ("квадриллион", "квадриллиона", "квадриллионов"), "квадриллионн")]
 
 
 # The short-scale words above 10^15, copied from "квадриллион", with the sense line of each in the saved
@@ -281,10 +282,12 @@ def main():
             "cardinal": {"variants": pair("cardinal-m"), "gender": by_gender("cardinal"),
                          "case": by_case("cardinal"), "maximum": "9" * 42},
             "ordinal": {"variants": pair("ordinal-m-nominative"),
-                        "gender": by_gender("ordinal"), "case": by_case("ordinal"), "minimum": "0", "maximum": "9" * 15},
+                        "gender": by_gender("ordinal"), "case": by_case("ordinal"), "minimum": "0", "maximum": "9" * 18},
         },
         "decimal": {"word": "запятая", "places": 3, "read": "fraction", "variant_read": ["digits"],
-                    "by_case": decimal_cases(), "source": DECIMAL + ". " + SILVER + "."},
+                    "by_case": decimal_cases(), "fraction_limit": {"places": 17},
+                    "source": DECIMAL + ". " + SILVER + ". The fraction read stops at 17 decimals, the largest "
+                    "denominator that the ordinal rule sets name (\"стоквадриллионная\"); more decimals read digit by digit."},
         "scientific": {"times": "умножить на десять в степени", "source": SILVER + "."},
         "fraction": {"mixed": False, "limit": 10, "single": "одна {denominator}", "plural": {"ья": "ьих", "ая": "ых"},
                      "named": {}, "denominator": "{cardinal}", "ruleset": "ordinal-f-nominative",
