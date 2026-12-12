@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.20.1a1](https://github.com/TigreGotico/numtag/tree/4.20.1a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.0a1...4.20.1a1)
+
+**Merged pull requests:**
+
+- fix\(nb,nn\): both spellings of every part word, the mixed half and the ordinal of 0 [\#863](https://github.com/TigreGotico/numtag/pull/863) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.20.0a1](https://github.com/TigreGotico/numtag/tree/4.20.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.8a1...4.20.0a1)
@@ -736,10 +744,6 @@
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a4...0.60.1a1)
-
-**Merged pull requests:**
-
-- fix\(oc\): «cent» after a scale word stays in the number [\#585](https://github.com/TigreGotico/numtag/pull/585) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.0a4](https://github.com/TigreGotico/numtag/tree/0.60.0a4) (2026-12-03)
 
