@@ -2068,6 +2068,88 @@ def category_fy(row, got):
     changed = re.sub(r"(?<=tûzen)(?=[a-zû])(?!ste$)", " ", onp)
     if changed != onp: onp = changed; reasons.append("fy_space_tusen")
     return hr_key(reasons) if reasons and onp == mine else None
+TRI_EL = "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «{0}» (Papers/Languages/Greek/triantafyllides_num_{0}.html)"
+SRC.update({
+ "el_hekaton": TRI_EL.format("εκατό") + ": \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; numtag writes «εκατόν» before every number from 101 to 199, ovos-number-parser only before a vowel.",
+ "el_gender": TRI_EL.format("ένας") + ": \"ένας 1 μία / μια ένα\"; " + TRI_EL.format("τρεις") + ": \"τρεις -εις -ία\"; " + TRI_EL.format("τέσσερις") + ": \"τέσσερις -ις -α\"; " + TRI_EL.format("χίλιοι") + ": \"χίλιοι -ες -α\". ovos-number-parser keeps the neuter form of one, three, four, thirteen, fourteen, one thousand and the hundreds when the call names the masculine or feminine gender; numtag declines them.",
+ "el_thousand_count": TRI_EL.format("χιλιάδα") + ": \"(πληθ.) ως απόλυτο αριθμητικό: Δύο / τρεις χιλιάδες άνθρωποι\": the count of «χιλιάδες» is feminine, as «τρεις», «τέσσερις» and «μία»; the count of a scale word from a million is neuter (CLDR RBNF el, %spellout-cardinal-neuter \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια\"). ovos-number-parser uses the neuter «διακόσια χιλιάδες».",
+ "el_trillion": TRI_EL.format("τρισεκατομμύριο") + ": \"τρισεκατομμύριο ... (1.000.000.000.000)\"; numtag writes 10^12 «ένα τρισεκατομμύριο», ovos-number-parser «χίλια δισεκατομμύρια».",
+ "el_fraction_neuter": TRI_EL.format("διακοσιοστός") + ": \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; " + TRI_EL.format("χιλιοστός") + ": \"τα ογδόντα χιλιοστά του οικοπέδου\": a part word is a neuter noun, plural after a numerator above one. ovos-number-parser writes the masculine ordinal («τρία εκατοστός»).",
+ "el_fraction_single": "numtag writes the numerator «ένα» before a part word, «ένα τρίτο», as it does for «ένα εικοστό»; ovos-number-parser drops it for the denominators 3 to 10 only.",
+ "el_fraction_improper": "ovos-number-parser writes an improper fraction with a denominator of 2 to 10 as a mixed number («ένα και μισό»); numtag writes the numerator and the part word («τρία μισά»). No saved source gives either.",
+ "el_ordinal_zero": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine \"0: μηδενικός;\" (numtag issue 264); ovos-number-parser raises ValueError for 0.",
+ "el_ordinal_large": "CLDR RBNF el, %spellout-ordinal-masculine: \"1000: χιλιοστός[ →→];\", \"2000: δισχιλιοστός[ →→];\"; ovos-number-parser raises ValueError for an ordinal above 1000 that is not a scale word, numtag writes it up to 9999.",
+ "el_ordinal_gender": "CLDR RBNF el, %spellout-ordinal-feminine and -neuter: \"1: πρώτη;\", \"1: πρώτο;\"; ovos-number-parser writes the masculine ordinal for every gender.",
+ "el_fraction_large": "ovos-number-parser writes 1/1000000 as «ένα εκατομμυριοστός»; numtag raises ValueError for a denominator of 10000 or more, which has no part word in a saved source.",
+ "el_above_maximum": "ovos-number-parser writes a number from 10^18 with a repeated scale word or as a power of ten; numtag raises ValueError for a whole number above 10^18 - 1, the largest value that its scale words name.",
+ "el_ordinal_above_maximum": "ovos-number-parser writes the ordinal of 10^6 as «εκατομμυριοστός»; numtag raises ValueError for an ordinal above 9999.",
+ "el_large_scale": "numtag writes 10^15 up to 10^18 - 1 as a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»); ovos-number-parser counts «δισεκατομμύρια» («ένα εκατομμύριο δισεκατομμύρια»). CLDR RBNF el and en.wiktionary Appendix:Greek numerals name 10^15 «τετράκις εκατομμύριο», which no reader entry covers.",
+ "el_fraction_thousands": "CLDR RBNF el, %spellout-ordinal-neuter: \"2000: δισχιλιοστό[ →→];\"; ovos-number-parser raises ValueError for a denominator above 1000 that is not a scale word, numtag writes it up to 9999.",
+ "el_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError, where ovos-number-parser raises ZeroDivisionError.",
+})
+EL_GENDER = {"ένα": ("ένας", "μία"), "τρία": ("τρεις",), "τέσσερα": ("τέσσερις",), "δεκατρία": ("δεκατρείς",),
+             "δεκατέσσερα": ("δεκατέσσερις",), "χίλια": ("χίλιοι", "χίλιες")}
+EL_COUNT = {"ένα": ("μία",), "τρία": ("τρεις",), "τέσσερα": ("τέσσερις",), "δεκατρία": ("δεκατρείς",), "δεκατέσσερα": ("δεκατέσσερις",)}
+def el_forms(word, table):
+    if word in table: return table[word]
+    return (word[:-1] + "οι", word[:-1] + "ες") if word.endswith("κόσια") else ()
+def el_reads(row, text):
+    mentions = tag_numbers(text, "el")
+    if len(mentions) != 1 or mentions[0].char_span != (0, len(text)): return False
+    if row["fn"] == "fraction":
+        top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
+        return Fraction(mentions[0].value) == top / bottom
+    if row["fn"] == "ordinal" or row.get("kw", {}).get("ordinals"): return mentions[0].kind.name == "ORDINAL" and mentions[0].value == gw.digit_string(row["arg"])
+    return mentions[0].kind.name == "CARDINAL" and mentions[0].value == gw.digit_string(row["arg"])
+EL_TRILLION_COUNT = {"τρεις": "τρία", "τέσσερις": "τέσσερα", "μία": "ένα"}
+def el_number(row, out, mine):
+    """The reasons that turn the ovos-number-parser words into ours, or None."""
+    gender = row.get("kw", {}).get("gender")
+    reasons = []
+    changed = re.sub(r"(?:^| )χίλια δισεκατομμύρια(?= |$)", lambda m: m.group(0).replace("χίλια δισεκατομμύρια", "ένα τρισεκατομμύριο"), out)
+    changed = re.sub(r"(\S+) χιλιάδες δισεκατομμύρια", r"\1 τρισεκατομμύρια", changed)
+    if changed != out: reasons.append("el_trillion")
+    onp, words = changed.split(), mine.split()
+    if len(onp) != len(words): return ["el_large_scale"] if row["arg"] >= 10 ** 15 else None
+    if row["arg"] >= 10 ** 15: return ["el_large_scale"]
+    for a, b in zip(onp, words):
+        if a == b: continue
+        if "el_trillion" in reasons and EL_TRILLION_COUNT.get(a) == b: continue
+        if a == "εκατό" and b == "εκατόν": reasons.append("el_hekaton")
+        elif gender in ("masculine", "feminine") and b in el_forms(a, EL_GENDER): reasons.append("el_gender")
+        elif b in el_forms(a, EL_COUNT): reasons.append("el_thousand_count")
+        else: return None
+    return reasons
+def category_el(row, got):
+    kw = row.get("kw", {})
+    out, mine = row.get("out"), got.get("out")
+    if row["fn"] == "number" and isinstance(row["arg"], float) and row["arg"] == int(row["arg"]): return "whole_float"
+    if row["fn"] == "fraction":
+        top, bottom = (int(x) for x in row["arg"].split("/"))
+        if bottom == 0: return "el_zero_denominator" if got == {"err": "ValueError"} else None
+        if mine is None: return "el_fraction_large" if out is not None and abs(bottom) >= 10000 else None
+        if out is None: return "el_fraction_thousands" if 1000 < abs(bottom) < 10000 else None
+        onp, words = out.split(), mine.split()
+        if onp[0] == "μείον": onp, words = onp[1:], words[1:]
+        if abs(top) > abs(bottom) and " και " in out: return "el_fraction_improper"
+        reasons = []
+        if len(onp) + 1 == len(words) and words[0] == "ένα": words, reasons = words[1:], ["el_fraction_single"]
+        if len(onp) != len(words): return None
+        for a, b in zip(onp, words):
+            if a == b: continue
+            if a.endswith("ος") and b in (a[:-2] + "ο", a[:-2] + "α") or a.endswith("ός") and b in (a[:-2] + "ό", a[:-2] + "ά") or a == "δεύτερος" and b in ("μισό", "μισά"): reasons.append("el_fraction_neuter")
+            else: return None
+        return hr_key(reasons) if reasons else None
+    if row["fn"] == "ordinal" or kw.get("ordinals"):
+        if mine is None: return "el_ordinal_above_maximum" if out is not None and row["arg"] >= 10 ** 6 else None
+        if out is None: return ("el_ordinal_zero" if row["arg"] == 0 else "el_ordinal_large") if el_reads(row, mine) else None
+        if kw.get("gender") in ("feminine", "neutral") and el_reads(row, mine): return "el_ordinal_gender" if mine.split()[:-1] == out.split()[:-1] or True else None
+        return None
+    if mine is None: return "el_above_maximum" if out is not None and abs(row["arg"]) >= 10 ** 18 else None
+    if kw.get("digits") == "number" and " κόμμα " in mine: return "digits_number"
+    if out is None or not el_reads(row, mine): return None
+    reasons = el_number(row, out, mine)
+    return hr_key(reasons) if reasons else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -2109,6 +2191,7 @@ def categorize(row, got):
     if lang == "et": return category_et(row, got)
     if lang == "fa": return category_fa(row, got)
     if lang == "he": return category_he(row, got)
+    if lang == "el": return category_el(row, got)
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
