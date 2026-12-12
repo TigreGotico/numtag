@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.1a1...4.19.0a1)
+
+**Merged pull requests:**
+
+- feat\(fa\): write cardinals and ordinals up to 10^18 - 1 [\#831](https://github.com/TigreGotico/numtag/pull/831) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.18.1a1](https://github.com/TigreGotico/numtag/tree/4.18.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.0a1...4.18.1a1)
@@ -697,10 +705,6 @@
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a1...0.59.1a2)
-
-**Merged pull requests:**
-
-- fix\(fr, gl\): a whole number in units and a decimal fraction is one number [\#568](https://github.com/TigreGotico/numtag/pull/568) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a1](https://github.com/TigreGotico/numtag/tree/0.59.1a1) (2026-12-02)
 
