@@ -69,6 +69,8 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
+| `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
+| `plural_ordinal_before_noun` | boolean | `false` | A plural ordinal after a count names parts only where the words end. Before another word the ordinal stays ("двадцать третьих выборов"). | ru: `true` |
 | `fraction_of_scale` | boolean | `false` | A fraction before "de" and a scale noun takes that part of it ("um quarto de milhão" is 250000). | pt-PT: `true` |
 | `glued_denominator_alone` | boolean | `false` | With `glued_denominators`: the glued part word with no number before it is one part of the product ("háromszázad" is 1/300). `false` where it names no number. | de: `true` |
 | `glued_denominator_alone_ambiguous` | boolean | `false` | With `glued_denominator_alone`: the lone reading has a second meaning, the count of parts, and has the confidence of a homograph. | de: `true` |

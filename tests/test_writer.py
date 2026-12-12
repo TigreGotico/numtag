@@ -3186,13 +3186,25 @@ class TestRussian(unittest.TestCase):
         self.assertEqual(all_of("5/2"), ["пять вторых", "два с половиной"])
         self.assertEqual(all_of("41/2"), ["сорок одна вторая", "двадцать с половиной"])
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
-                       reason="#851: a denominator from 21 to 29, or a numerator that ends in a tens word, reads back as an ordinal")
     def test_a_fraction_with_a_compound_denominator_or_a_tens_numerator_reads_back(self):
-        for value in ("3/21", "10/2"):
+        """CLDR RBNF ru, %%fractions-feminine: \"$(cardinal,one{десятая}other{десятых})$\"; the part word agrees with
+        the last word of the count."""
+        for text, value in (("двадцать одна вторая", "21/2"), ("сто двадцать одна вторая", "121/2"),
+                            ("двадцать третьих", "20/3"), ("десять третьих", "10/3"), ("десять вторых", "10/2"),
+                            ("сто десять вторых", "110/2"), ("три двадцать первых", "3/21"),
+                            ("одна двадцать первая", "1/21"), ("четыреста пятьдесят одна двадцать первая", "451/21"),
+                            ("три двадцать вторых", "3/22")):
+            mention, = tag_numbers(text, "ru")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(text))), text)
+        for value in ("3/21", "10/2", "21/2", "451/21", "120/2"):
             for spelling in spell(value, "ru"):
                 mention, = tag_numbers(spelling.text, "ru")
                 self.assertEqual(Fraction(mention.value), Fraction(value), spelling.text)
+
+    def test_an_ordinal_before_a_noun_stays_an_ordinal(self):
+        for text, value in (("двадцать третьего мая", "23"), ("двадцать третьих выборов", "23")):
+            mention, = tag_numbers(text, "ru")
+            self.assertEqual((mention.kind, mention.value), (Kind.ORDINAL, value), text)
 
     def test_every_idiomatic_fraction_reads_back(self):
         for value in ("1/2", "1/3", "1/4", "2/3", "3/2", "5/2", "9/2"):
