@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.6a2](https://github.com/TigreGotico/numtag/tree/4.19.6a2) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.6a1...4.19.6a2)
+
+**Merged pull requests:**
+
+- test\(uk,gl\): strict xfails for \#853 and \#854 [\#855](https://github.com/TigreGotico/numtag/pull/855) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.6a1](https://github.com/TigreGotico/numtag/tree/4.19.6a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.5a1...4.19.6a1)
@@ -724,10 +732,6 @@
 ## [0.60.0a3](https://github.com/TigreGotico/numtag/tree/0.60.0a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a2...0.60.0a3)
-
-**Merged pull requests:**
-
-- feat\(mwl\): cardinal writer [\#578](https://github.com/TigreGotico/numtag/pull/578) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.0a2](https://github.com/TigreGotico/numtag/tree/0.60.0a2) (2026-12-03)
 
