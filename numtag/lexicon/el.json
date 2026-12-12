@@ -3590,6 +3590,1115 @@
       "role": "ordinal_suffix",
       "gender": "feminine",
       "source": "el.wikipedia page 25η Μαρτίου: \"Κατά τον εορτασμό της 25ης Μαρτίου του 1914\": a digit takes the ending of the ordinal word."
+    },
+    {
+      "word": "δισχιλιοστός",
+      "role": "ordinal",
+      "value": "2000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"2000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "δισχιλιοστή",
+      "role": "ordinal",
+      "value": "2000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"2000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "δισχιλιοστό",
+      "role": "ordinal",
+      "value": "2000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"2000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "δισχιλιοστά",
+      "role": "ordinal",
+      "value": "2000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"2000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τρισχιλιοστός",
+      "role": "ordinal",
+      "value": "3000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"3000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τρισχιλιοστή",
+      "role": "ordinal",
+      "value": "3000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"3000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τρισχιλιοστό",
+      "role": "ordinal",
+      "value": "3000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"3000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τρισχιλιοστά",
+      "role": "ordinal",
+      "value": "3000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"3000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τετρακισχιλιοστός",
+      "role": "ordinal",
+      "value": "4000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"4000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τετρακισχιλιοστή",
+      "role": "ordinal",
+      "value": "4000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"4000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τετρακισχιλιοστό",
+      "role": "ordinal",
+      "value": "4000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"4000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "τετρακισχιλιοστά",
+      "role": "ordinal",
+      "value": "4000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"4000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "πεντακισχιλιοστός",
+      "role": "ordinal",
+      "value": "5000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"5000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "πεντακισχιλιοστή",
+      "role": "ordinal",
+      "value": "5000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"5000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "πεντακισχιλιοστό",
+      "role": "ordinal",
+      "value": "5000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"5000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "πεντακισχιλιοστά",
+      "role": "ordinal",
+      "value": "5000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"5000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εξακισχιλιοστός",
+      "role": "ordinal",
+      "value": "6000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"6000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εξακισχιλιοστή",
+      "role": "ordinal",
+      "value": "6000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"6000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εξακισχιλιοστό",
+      "role": "ordinal",
+      "value": "6000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"6000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εξακισχιλιοστά",
+      "role": "ordinal",
+      "value": "6000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"6000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "επτακισχιλιοστός",
+      "role": "ordinal",
+      "value": "7000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"7000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "επτακισχιλιοστή",
+      "role": "ordinal",
+      "value": "7000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"7000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "επτακισχιλιοστό",
+      "role": "ordinal",
+      "value": "7000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"7000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "επτακισχιλιοστά",
+      "role": "ordinal",
+      "value": "7000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"7000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "οκτακισχιλιοστός",
+      "role": "ordinal",
+      "value": "8000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"8000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "οκτακισχιλιοστή",
+      "role": "ordinal",
+      "value": "8000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"8000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "οκτακισχιλιοστό",
+      "role": "ordinal",
+      "value": "8000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"8000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "οκτακισχιλιοστά",
+      "role": "ordinal",
+      "value": "8000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"8000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εννεακισχιλιοστός",
+      "role": "ordinal",
+      "value": "9000",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"9000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εννεακισχιλιοστή",
+      "role": "ordinal",
+      "value": "9000",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"9000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εννεακισχιλιοστό",
+      "role": "ordinal",
+      "value": "9000",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"9000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "εννεακισχιλιοστά",
+      "role": "ordinal",
+      "value": "9000",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"9000: ...χιλιοστός[ >>];\"; en.wiktionary page Appendix:Greek numerals: \"δισχιλιοστός\" for 2000. SILVER: the joined multiplier forms of 3000 to 9000 follow the pattern of \"δισχιλιοστός\"; CLDR writes the multiplier as a separate word (\"τετράκις χιλιοστός\")."
+    },
+    {
+      "word": "μηδενικός",
+      "role": "ordinal",
+      "value": "0",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"0: μηδενικός;\"; %spellout-ordinal-feminine \"0: μηδενική;\"; %spellout-ordinal-neuter \"0: μηδενικό;\""
+    },
+    {
+      "word": "μηδενική",
+      "role": "ordinal",
+      "value": "0",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"0: μηδενικός;\"; %spellout-ordinal-feminine \"0: μηδενική;\"; %spellout-ordinal-neuter \"0: μηδενικό;\""
+    },
+    {
+      "word": "μηδενικό",
+      "role": "ordinal",
+      "value": "0",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"0: μηδενικός;\"; %spellout-ordinal-feminine \"0: μηδενική;\"; %spellout-ordinal-neuter \"0: μηδενικό;\""
+    },
+    {
+      "word": "ενδέκατο",
+      "role": "denominator",
+      "value": "11",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"11: ...;\""
+    },
+    {
+      "word": "ενδέκατα",
+      "role": "denominator",
+      "value": "11",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"11: ...;\""
+    },
+    {
+      "word": "δωδέκατο",
+      "role": "denominator",
+      "value": "12",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"12: ...;\""
+    },
+    {
+      "word": "δωδέκατα",
+      "role": "denominator",
+      "value": "12",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"12: ...;\""
+    },
+    {
+      "word": "εικοστό",
+      "role": "denominator",
+      "value": "20",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"20: ...;\""
+    },
+    {
+      "word": "εικοστά",
+      "role": "denominator",
+      "value": "20",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"20: ...;\""
+    },
+    {
+      "word": "τριακοστό",
+      "role": "denominator",
+      "value": "30",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"30: ...;\""
+    },
+    {
+      "word": "τριακοστά",
+      "role": "denominator",
+      "value": "30",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"30: ...;\""
+    },
+    {
+      "word": "τεσσαρακοστό",
+      "role": "denominator",
+      "value": "40",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"40: ...;\""
+    },
+    {
+      "word": "τεσσαρακοστά",
+      "role": "denominator",
+      "value": "40",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"40: ...;\""
+    },
+    {
+      "word": "πεντηκοστό",
+      "role": "denominator",
+      "value": "50",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"50: ...;\""
+    },
+    {
+      "word": "πεντηκοστά",
+      "role": "denominator",
+      "value": "50",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"50: ...;\""
+    },
+    {
+      "word": "εξηκοστό",
+      "role": "denominator",
+      "value": "60",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"60: ...;\""
+    },
+    {
+      "word": "εξηκοστά",
+      "role": "denominator",
+      "value": "60",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"60: ...;\""
+    },
+    {
+      "word": "εβδομηκοστό",
+      "role": "denominator",
+      "value": "70",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"70: ...;\""
+    },
+    {
+      "word": "εβδομηκοστά",
+      "role": "denominator",
+      "value": "70",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"70: ...;\""
+    },
+    {
+      "word": "ογδοηκοστό",
+      "role": "denominator",
+      "value": "80",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"80: ...;\""
+    },
+    {
+      "word": "ογδοηκοστά",
+      "role": "denominator",
+      "value": "80",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"80: ...;\""
+    },
+    {
+      "word": "ενενηκοστό",
+      "role": "denominator",
+      "value": "90",
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"90: ...;\""
+    },
+    {
+      "word": "ενενηκοστά",
+      "role": "denominator",
+      "value": "90",
+      "plural": true,
+      "ambiguous": true,
+      "source": "SILVER: the neuter ordinal is the part word, as for 3 to 10 and 100 (en.wiktionary page Appendix:Greek numerals: \"εκατοστό\", \"χιλιοστό\" in the Fraction column); CLDR %spellout-ordinal-neuter \"90: ...;\""
+    },
+    {
+      "word": "μισά",
+      "role": "denominator",
+      "value": "2",
+      "plural": true,
+      "source": "SILVER: the plural of \"μισό\" after a count (\"τρία μισά\" is 3/2); ovos-number-parser numbers_el.py nice_number_el gives the neuter plural of every part word; en.wiktionary page μισός: \"μισός • ( misós ) m ( f\""
+    },
+    {
+      "word": "εννιακοσιοστός",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστού",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστό",
+      "role": "ordinal",
+      "value": "900",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστοί",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστούς",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστή",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστής",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστές",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "feminine",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστά",
+      "role": "ordinal",
+      "value": "900",
+      "gender": "neuter",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "εννιακοσιοστών",
+      "role": "ordinal",
+      "value": "900",
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
+    },
+    {
+      "word": "διακοσιοστό",
+      "role": "denominator",
+      "value": "200",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "διακοσιοστά",
+      "role": "denominator",
+      "value": "200",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τριακοσιοστό",
+      "role": "denominator",
+      "value": "300",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τριακοσιοστά",
+      "role": "denominator",
+      "value": "300",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τετρακοσιοστό",
+      "role": "denominator",
+      "value": "400",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τετρακοσιοστά",
+      "role": "denominator",
+      "value": "400",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "πεντακοσιοστό",
+      "role": "denominator",
+      "value": "500",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "πεντακοσιοστά",
+      "role": "denominator",
+      "value": "500",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εξακοσιοστό",
+      "role": "denominator",
+      "value": "600",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εξακοσιοστά",
+      "role": "denominator",
+      "value": "600",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "επτακοσιοστό",
+      "role": "denominator",
+      "value": "700",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "επτακοσιοστά",
+      "role": "denominator",
+      "value": "700",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "οκτακοσιοστό",
+      "role": "denominator",
+      "value": "800",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "οκτακοσιοστά",
+      "role": "denominator",
+      "value": "800",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εννιακοσιοστό",
+      "role": "denominator",
+      "value": "900",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εννιακοσιοστά",
+      "role": "denominator",
+      "value": "900",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "δισχιλιοστό",
+      "role": "denominator",
+      "value": "2000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "δισχιλιοστά",
+      "role": "denominator",
+      "value": "2000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τρισχιλιοστό",
+      "role": "denominator",
+      "value": "3000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τρισχιλιοστά",
+      "role": "denominator",
+      "value": "3000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τετρακισχιλιοστό",
+      "role": "denominator",
+      "value": "4000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "τετρακισχιλιοστά",
+      "role": "denominator",
+      "value": "4000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "πεντακισχιλιοστό",
+      "role": "denominator",
+      "value": "5000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "πεντακισχιλιοστά",
+      "role": "denominator",
+      "value": "5000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εξακισχιλιοστό",
+      "role": "denominator",
+      "value": "6000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εξακισχιλιοστά",
+      "role": "denominator",
+      "value": "6000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "επτακισχιλιοστό",
+      "role": "denominator",
+      "value": "7000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "επτακισχιλιοστά",
+      "role": "denominator",
+      "value": "7000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "οκτακισχιλιοστό",
+      "role": "denominator",
+      "value": "8000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "οκτακισχιλιοστά",
+      "role": "denominator",
+      "value": "8000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εννεακισχιλιοστό",
+      "role": "denominator",
+      "value": "9000",
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
+    },
+    {
+      "word": "εννεακισχιλιοστά",
+      "role": "denominator",
+      "value": "9000",
+      "plural": true,
+      "ambiguous": true,
+      "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός»: \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; SILVER: the other hundreds and the multiplied thousands follow the same pattern (en.wiktionary Appendix:Greek numerals, the Fraction column lists «εκατοστό» and «χιλιοστό»)"
     }
-  ]
+  ],
+  "writer": {
+    "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml); English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext); ovos-number-parser numbers_el.py (the spellings that the writer checks). CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\"",
+    "rulesets": {
+      "cardinal-m": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\". Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read", "rules": [
+        {"value": "-x", "text": "μείον →→;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-neuter \"-x: μείον →→;\""},
+        {"value": "0", "text": "μηδέν;"},
+        {"value": "1", "text": "ένας;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\""},
+        {"value": "2", "text": "δύο;"},
+        {"value": "3", "text": "τρεις;"},
+        {"value": "4", "text": "τέσσερις;"},
+        {"value": "5", "text": "πέντε;"},
+        {"value": "6", "text": "έξι;"},
+        {"value": "7", "text": "επτά;"},
+        {"value": "8", "text": "οκτώ;"},
+        {"value": "9", "text": "εννέα;"},
+        {"value": "10", "text": "δέκα;"},
+        {"value": "11", "text": "έντεκα;"},
+        {"value": "12", "text": "δώδεκα;"},
+        {"value": "13", "text": "δεκατρείς;"},
+        {"value": "14", "text": "δεκατέσσερις;"},
+        {"value": "15", "text": "δεκαπέντε;"},
+        {"value": "16", "text": "δεκαέξι;"},
+        {"value": "17", "text": "δεκαεπτά;"},
+        {"value": "18", "text": "δεκαοκτώ;"},
+        {"value": "19", "text": "δεκαεννέα;"},
+        {"value": "20", "text": "είκοσι[ →→];"},
+        {"value": "30", "text": "τριάντα[ →→];"},
+        {"value": "40", "text": "σαράντα[ →→];"},
+        {"value": "50", "text": "πενήντα[ →→];"},
+        {"value": "60", "text": "εξήντα[ →→];"},
+        {"value": "70", "text": "εβδομήντα[ →→];"},
+        {"value": "80", "text": "ογδόντα[ →→];"},
+        {"value": "90", "text": "ενενήντα[ →→];"},
+        {"value": "100", "text": "[εκατόν →→|εκατό];", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\""},
+        {"value": "200", "text": "διακόσιοι[ →→];"},
+        {"value": "300", "text": "τριακόσιοι[ →→];"},
+        {"value": "400", "text": "τετρακόσιοι[ →→];"},
+        {"value": "500", "text": "πεντακόσιοι[ →→];"},
+        {"value": "600", "text": "εξακόσιοι[ →→];"},
+        {"value": "700", "text": "επτακόσιοι[ →→];"},
+        {"value": "800", "text": "οκτακόσιοι[ →→];"},
+        {"value": "900", "text": "εννιακόσιοι[ →→];"},
+        {"value": "1000", "text": "χίλιοι[ →→];"},
+        {"value": "2000", "text": "←%cardinal-f← χιλιάδες[ →→];"},
+        {"value": "1000000", "text": "ένα εκατομμύριο[ →→];", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read"},
+        {"value": "2000000", "text": "←%cardinal-n← εκατομμύρια[ →→];"},
+        {"value": "1000000000", "text": "ένα δισεκατομμύριο[ →→];"},
+        {"value": "2000000000", "text": "←%cardinal-n← δισεκατομμύρια[ →→];"},
+        {"value": "1000000000000", "text": "ένα τρισεκατομμύριο[ →→];"},
+        {"value": "2000000000000", "text": "←%cardinal-n← τρισεκατομμύρια[ →→];"}
+      ]},
+      "cardinal-f": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\". Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read", "rules": [
+        {"value": "-x", "text": "μείον →→;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-neuter \"-x: μείον →→;\""},
+        {"value": "0", "text": "μηδέν;"},
+        {"value": "1", "text": "μία;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\""},
+        {"value": "2", "text": "δύο;"},
+        {"value": "3", "text": "τρεις;"},
+        {"value": "4", "text": "τέσσερις;"},
+        {"value": "5", "text": "πέντε;"},
+        {"value": "6", "text": "έξι;"},
+        {"value": "7", "text": "επτά;"},
+        {"value": "8", "text": "οκτώ;"},
+        {"value": "9", "text": "εννέα;"},
+        {"value": "10", "text": "δέκα;"},
+        {"value": "11", "text": "έντεκα;"},
+        {"value": "12", "text": "δώδεκα;"},
+        {"value": "13", "text": "δεκατρείς;"},
+        {"value": "14", "text": "δεκατέσσερις;"},
+        {"value": "15", "text": "δεκαπέντε;"},
+        {"value": "16", "text": "δεκαέξι;"},
+        {"value": "17", "text": "δεκαεπτά;"},
+        {"value": "18", "text": "δεκαοκτώ;"},
+        {"value": "19", "text": "δεκαεννέα;"},
+        {"value": "20", "text": "είκοσι[ →→];"},
+        {"value": "30", "text": "τριάντα[ →→];"},
+        {"value": "40", "text": "σαράντα[ →→];"},
+        {"value": "50", "text": "πενήντα[ →→];"},
+        {"value": "60", "text": "εξήντα[ →→];"},
+        {"value": "70", "text": "εβδομήντα[ →→];"},
+        {"value": "80", "text": "ογδόντα[ →→];"},
+        {"value": "90", "text": "ενενήντα[ →→];"},
+        {"value": "100", "text": "[εκατόν →→|εκατό];", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\""},
+        {"value": "200", "text": "διακόσιες[ →→];"},
+        {"value": "300", "text": "τριακόσιες[ →→];"},
+        {"value": "400", "text": "τετρακόσιες[ →→];"},
+        {"value": "500", "text": "πεντακόσιες[ →→];"},
+        {"value": "600", "text": "εξακόσιες[ →→];"},
+        {"value": "700", "text": "επτακόσιες[ →→];"},
+        {"value": "800", "text": "οκτακόσιες[ →→];"},
+        {"value": "900", "text": "εννιακόσιες[ →→];"},
+        {"value": "1000", "text": "χίλιες[ →→];"},
+        {"value": "2000", "text": "←%cardinal-f← χιλιάδες[ →→];"},
+        {"value": "1000000", "text": "ένα εκατομμύριο[ →→];", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read"},
+        {"value": "2000000", "text": "←%cardinal-n← εκατομμύρια[ →→];"},
+        {"value": "1000000000", "text": "ένα δισεκατομμύριο[ →→];"},
+        {"value": "2000000000", "text": "←%cardinal-n← δισεκατομμύρια[ →→];"},
+        {"value": "1000000000000", "text": "ένα τρισεκατομμύριο[ →→];"},
+        {"value": "2000000000000", "text": "←%cardinal-n← τρισεκατομμύρια[ →→];"}
+      ]},
+      "cardinal-n": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\". Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read", "rules": [
+        {"value": "-x", "text": "μείον →→;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-neuter \"-x: μείον →→;\""},
+        {"value": "0", "text": "μηδέν;"},
+        {"value": "1", "text": "ένα;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-cardinal-masculine, -feminine and -neuter: «ένας», «μία», «ένα»; «τρεις», «τρία»; «διακόσιοι», «διακόσιες», «διακόσια»; \"1000: χίλιοι[ →→];\"; \"2000: ←%spellout-cardinal-feminine← χιλιάδες[ →→];\"; \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\". CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml) spells «χίλιάδες» and «εννενήντα»; the writer spells «χιλιάδες» and «ενενήντα». Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιάδα» (Papers/Languages/Greek/triantafyllides_num_χιλιάδα.html): \"Δύο / τρεις χιλιάδες άνθρωποι\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «ενενήντα» (Papers/Languages/Greek/triantafyllides_num_ενενήντα.html): \"ενενήντα [enenínda] (άκλ.) αριθμτ. επίθ. απόλ.\""},
+        {"value": "2", "text": "δύο;"},
+        {"value": "3", "text": "τρία;"},
+        {"value": "4", "text": "τέσσερα;"},
+        {"value": "5", "text": "πέντε;"},
+        {"value": "6", "text": "έξι;"},
+        {"value": "7", "text": "επτά;"},
+        {"value": "8", "text": "οκτώ;"},
+        {"value": "9", "text": "εννέα;"},
+        {"value": "10", "text": "δέκα;"},
+        {"value": "11", "text": "έντεκα;"},
+        {"value": "12", "text": "δώδεκα;"},
+        {"value": "13", "text": "δεκατρία;"},
+        {"value": "14", "text": "δεκατέσσερα;"},
+        {"value": "15", "text": "δεκαπέντε;"},
+        {"value": "16", "text": "δεκαέξι;"},
+        {"value": "17", "text": "δεκαεπτά;"},
+        {"value": "18", "text": "δεκαοκτώ;"},
+        {"value": "19", "text": "δεκαεννέα;"},
+        {"value": "20", "text": "είκοσι[ →→];"},
+        {"value": "30", "text": "τριάντα[ →→];"},
+        {"value": "40", "text": "σαράντα[ →→];"},
+        {"value": "50", "text": "πενήντα[ →→];"},
+        {"value": "60", "text": "εξήντα[ →→];"},
+        {"value": "70", "text": "εβδομήντα[ →→];"},
+        {"value": "80", "text": "ογδόντα[ →→];"},
+        {"value": "90", "text": "ενενήντα[ →→];"},
+        {"value": "100", "text": "[εκατόν →→|εκατό];", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατό» (Papers/Languages/Greek/triantafyllides_num_εκατό.html): \"εκατό [ekató] & (μόνο για τα αριθμητικά με δύο ή περισσότερες λέξεις από το 101-199) εκατόν [ekatón]\", \"Εκατόν δέκα / εκατόν ένα / εκατόν μία\"; CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"100: εκατό[ν →→];\""},
+        {"value": "200", "text": "διακόσια[ →→];"},
+        {"value": "300", "text": "τριακόσια[ →→];"},
+        {"value": "400", "text": "τετρακόσια[ →→];"},
+        {"value": "500", "text": "πεντακόσια[ →→];"},
+        {"value": "600", "text": "εξακόσια[ →→];"},
+        {"value": "700", "text": "επτακόσια[ →→];"},
+        {"value": "800", "text": "οκτακόσια[ →→];"},
+        {"value": "900", "text": "εννιακόσια[ →→];"},
+        {"value": "1000", "text": "χίλια[ →→];"},
+        {"value": "2000", "text": "←%cardinal-f← χιλιάδες[ →→];"},
+        {"value": "1000000", "text": "ένα εκατομμύριο[ →→];", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"1000000: ←%spellout-cardinal-neuter← εκατομμύρια[ →→];\", \"1000000000: ... δισεκατομμύρια\", \"1000000000000: ... τρισεκατομμύρια\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): 10^12 «τρισεκατομμύριο». SILVER: a number from 10^15 is a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»), as in ovos-number-parser numbers_el.py, which counts «χίλια δισεκατομμύρια» for 10^12; CLDR and English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext) name 10^15 «τετράκις εκατομμύριο», which the reader of el does not read"},
+        {"value": "2000000", "text": "←%cardinal-n← εκατομμύρια[ →→];"},
+        {"value": "1000000000", "text": "ένα δισεκατομμύριο[ →→];"},
+        {"value": "2000000000", "text": "←%cardinal-n← δισεκατομμύρια[ →→];"},
+        {"value": "1000000000000", "text": "ένα τρισεκατομμύριο[ →→];"},
+        {"value": "2000000000000", "text": "←%cardinal-n← τρισεκατομμύρια[ →→];"}
+      ]},
+      "ordinal-m": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells", "rules": [
+        {"value": "0", "text": "μηδενικός;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells"},
+        {"value": "1", "text": "πρώτος;"},
+        {"value": "2", "text": "δεύτερος;"},
+        {"value": "3", "text": "τρίτος;"},
+        {"value": "4", "text": "τέταρτος;"},
+        {"value": "5", "text": "πέμπτος;"},
+        {"value": "6", "text": "έκτος;"},
+        {"value": "7", "text": "έβδομος;"},
+        {"value": "8", "text": "όγδοος;"},
+        {"value": "9", "text": "ένατος;"},
+        {"value": "10", "text": "δέκατος;"},
+        {"value": "11", "text": "ενδέκατος;"},
+        {"value": "12", "text": "δωδέκατος;"},
+        {"value": "13", "text": "δέκατος[ →→];"},
+        {"value": "20", "text": "εικοστός[ →→];"},
+        {"value": "30", "text": "τριακοστός[ →→];"},
+        {"value": "40", "text": "τεσσαρακοστός[ →→];"},
+        {"value": "50", "text": "πεντηκοστός[ →→];"},
+        {"value": "60", "text": "εξηκοστός[ →→];"},
+        {"value": "70", "text": "εβδομηκοστός[ →→];"},
+        {"value": "80", "text": "ογδοηκοστός[ →→];"},
+        {"value": "90", "text": "ενενηκοστός[ →→];"},
+        {"value": "100", "text": "εκατοστός[ →→];"},
+        {"value": "200", "text": "διακοσιοστός[ →→];"},
+        {"value": "300", "text": "τριακοσιοστός[ →→];"},
+        {"value": "400", "text": "τετρακοσιοστός[ →→];"},
+        {"value": "500", "text": "πεντακοσιοστός[ →→];"},
+        {"value": "600", "text": "εξακοσιοστός[ →→];"},
+        {"value": "700", "text": "επτακοσιοστός[ →→];"},
+        {"value": "800", "text": "οκτακοσιοστός[ →→];"},
+        {"value": "900", "text": "εννιακοσιοστός[ →→];"},
+        {"value": "1000", "text": "χιλιοστός[ →→];"},
+        {"value": "2000", "text": "δισχιλιοστός[ →→];"},
+        {"value": "3000", "text": "τρισχιλιοστός[ →→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστός[ →→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστός[ →→];"},
+        {"value": "6000", "text": "εξακισχιλιοστός[ →→];"},
+        {"value": "7000", "text": "επτακισχιλιοστός[ →→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστός[ →→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστός[ →→];"}
+      ]},
+      "ordinal-f": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells", "rules": [
+        {"value": "0", "text": "μηδενική;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells"},
+        {"value": "1", "text": "πρώτη;"},
+        {"value": "2", "text": "δεύτερη;"},
+        {"value": "3", "text": "τρίτη;"},
+        {"value": "4", "text": "τέταρτη;"},
+        {"value": "5", "text": "πέμπτη;"},
+        {"value": "6", "text": "έκτη;"},
+        {"value": "7", "text": "έβδομη;"},
+        {"value": "8", "text": "όγδοη;"},
+        {"value": "9", "text": "ένατη;"},
+        {"value": "10", "text": "δέκατη;"},
+        {"value": "11", "text": "ενδέκατη;"},
+        {"value": "12", "text": "δωδέκατη;"},
+        {"value": "13", "text": "δέκατη[ →→];"},
+        {"value": "20", "text": "εικοστή[ →→];"},
+        {"value": "30", "text": "τριακοστή[ →→];"},
+        {"value": "40", "text": "τεσσαρακοστή[ →→];"},
+        {"value": "50", "text": "πεντηκοστή[ →→];"},
+        {"value": "60", "text": "εξηκοστή[ →→];"},
+        {"value": "70", "text": "εβδομηκοστή[ →→];"},
+        {"value": "80", "text": "ογδοηκοστή[ →→];"},
+        {"value": "90", "text": "ενενηκοστή[ →→];"},
+        {"value": "100", "text": "εκατοστή[ →→];"},
+        {"value": "200", "text": "διακοσιοστή[ →→];"},
+        {"value": "300", "text": "τριακοσιοστή[ →→];"},
+        {"value": "400", "text": "τετρακοσιοστή[ →→];"},
+        {"value": "500", "text": "πεντακοσιοστή[ →→];"},
+        {"value": "600", "text": "εξακοσιοστή[ →→];"},
+        {"value": "700", "text": "επτακοσιοστή[ →→];"},
+        {"value": "800", "text": "οκτακοσιοστή[ →→];"},
+        {"value": "900", "text": "εννιακοσιοστή[ →→];"},
+        {"value": "1000", "text": "χιλιοστή[ →→];"},
+        {"value": "2000", "text": "δισχιλιοστή[ →→];"},
+        {"value": "3000", "text": "τρισχιλιοστή[ →→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστή[ →→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστή[ →→];"},
+        {"value": "6000", "text": "εξακισχιλιοστή[ →→];"},
+        {"value": "7000", "text": "επτακισχιλιοστή[ →→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστή[ →→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστή[ →→];"}
+      ]},
+      "ordinal-n": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells", "rules": [
+        {"value": "0", "text": "μηδενικό;", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells"},
+        {"value": "1", "text": "πρώτο;"},
+        {"value": "2", "text": "δεύτερο;"},
+        {"value": "3", "text": "τρίτο;"},
+        {"value": "4", "text": "τέταρτο;"},
+        {"value": "5", "text": "πέμπτο;"},
+        {"value": "6", "text": "έκτο;"},
+        {"value": "7", "text": "έβδομο;"},
+        {"value": "8", "text": "όγδοο;"},
+        {"value": "9", "text": "ένατο;"},
+        {"value": "10", "text": "δέκατο;"},
+        {"value": "11", "text": "ενδέκατο;"},
+        {"value": "12", "text": "δωδέκατο;"},
+        {"value": "13", "text": "δέκατο[ →→];"},
+        {"value": "20", "text": "εικοστό[ →→];"},
+        {"value": "30", "text": "τριακοστό[ →→];"},
+        {"value": "40", "text": "τεσσαρακοστό[ →→];"},
+        {"value": "50", "text": "πεντηκοστό[ →→];"},
+        {"value": "60", "text": "εξηκοστό[ →→];"},
+        {"value": "70", "text": "εβδομηκοστό[ →→];"},
+        {"value": "80", "text": "ογδοηκοστό[ →→];"},
+        {"value": "90", "text": "ενενηκοστό[ →→];"},
+        {"value": "100", "text": "εκατοστό[ →→];"},
+        {"value": "200", "text": "διακοσιοστό[ →→];"},
+        {"value": "300", "text": "τριακοσιοστό[ →→];"},
+        {"value": "400", "text": "τετρακοσιοστό[ →→];"},
+        {"value": "500", "text": "πεντακοσιοστό[ →→];"},
+        {"value": "600", "text": "εξακοσιοστό[ →→];"},
+        {"value": "700", "text": "επτακοσιοστό[ →→];"},
+        {"value": "800", "text": "οκτακοσιοστό[ →→];"},
+        {"value": "900", "text": "εννιακοσιοστό[ →→];"},
+        {"value": "1000", "text": "χιλιοστό[ →→];"},
+        {"value": "2000", "text": "δισχιλιοστό[ →→];"},
+        {"value": "3000", "text": "τρισχιλιοστό[ →→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστό[ →→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστό[ →→];"},
+        {"value": "6000", "text": "εξακισχιλιοστό[ →→];"},
+        {"value": "7000", "text": "επτακισχιλιοστό[ →→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστό[ →→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστό[ →→];"}
+      ]},
+      "ordinal-p": {"source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), %spellout-ordinal-masculine, -feminine and -neuter: «πρώτος», «πρώτη», «πρώτο»; \"13: δέκατος[ →→];\"; \"20: εικοστός[ →→];\"; \"1000: χιλιοστός[ →→];\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): «εικοστός πρώτος», «δισχιλιοστός». CLDR spells «εννενηκοστός», «τρετρακοσιοστή», «εξακοσιοστός» (neuter) and «όγδο» (neuter); the writer spells «ενενηκοστός», «τετρακοσιοστή», «εξακοσιοστό» and «όγδοο»; Triantafyllidis: «εννιακοσιοστός ... [λόγ. εννεακοσιοστός]», the form that the writer spells", "rules": [
+        {"value": "1", "text": "πρώτα;"},
+        {"value": "2", "text": "δεύτερα;"},
+        {"value": "3", "text": "τρίτα;"},
+        {"value": "4", "text": "τέταρτα;"},
+        {"value": "5", "text": "πέμπτα;"},
+        {"value": "6", "text": "έκτα;"},
+        {"value": "7", "text": "έβδομα;"},
+        {"value": "8", "text": "όγδοα;"},
+        {"value": "9", "text": "ένατα;"},
+        {"value": "10", "text": "δέκατα;"},
+        {"value": "11", "text": "ενδέκατα;"},
+        {"value": "12", "text": "δωδέκατα;"},
+        {"value": "13", "text": "δέκατα[ →→];"},
+        {"value": "20", "text": "εικοστά[ →→];"},
+        {"value": "30", "text": "τριακοστά[ →→];"},
+        {"value": "40", "text": "τεσσαρακοστά[ →→];"},
+        {"value": "50", "text": "πεντηκοστά[ →→];"},
+        {"value": "60", "text": "εξηκοστά[ →→];"},
+        {"value": "70", "text": "εβδομηκοστά[ →→];"},
+        {"value": "80", "text": "ογδοηκοστά[ →→];"},
+        {"value": "90", "text": "ενενηκοστά[ →→];"},
+        {"value": "100", "text": "εκατοστά[ →→];"},
+        {"value": "200", "text": "διακοσιοστά[ →→];"},
+        {"value": "300", "text": "τριακοσιοστά[ →→];"},
+        {"value": "400", "text": "τετρακοσιοστά[ →→];"},
+        {"value": "500", "text": "πεντακοσιοστά[ →→];"},
+        {"value": "600", "text": "εξακοσιοστά[ →→];"},
+        {"value": "700", "text": "επτακοσιοστά[ →→];"},
+        {"value": "800", "text": "οκτακοσιοστά[ →→];"},
+        {"value": "900", "text": "εννιακοσιοστά[ →→];"},
+        {"value": "1000", "text": "χιλιοστά[ →→];"},
+        {"value": "2000", "text": "δισχιλιοστά[ →→];"},
+        {"value": "3000", "text": "τρισχιλιοστά[ →→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστά[ →→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστά[ →→];"},
+        {"value": "6000", "text": "εξακισχιλιοστά[ →→];"},
+        {"value": "7000", "text": "επτακισχιλιοστά[ →→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστά[ →→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστά[ →→];"}
+      ]},
+      "part-n": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word", "rules": [
+        {"value": "0", "text": "=%no-part=;"},
+        {"value": "1", "text": "=%no-part=;"},
+        {"value": "2", "text": "μισό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word"},
+        {"value": "3", "text": "τρίτο;"},
+        {"value": "4", "text": "τέταρτο;"},
+        {"value": "5", "text": "πέμπτο;"},
+        {"value": "6", "text": "έκτο;"},
+        {"value": "7", "text": "έβδομο;"},
+        {"value": "8", "text": "όγδοο;"},
+        {"value": "9", "text": "ένατο;"},
+        {"value": "10", "text": "δέκατο;"},
+        {"value": "11", "text": "ενδέκατο;"},
+        {"value": "12", "text": "δωδέκατο;"},
+        {"value": "13", "text": "δέκατο[ →%ordinal-n→];"},
+        {"value": "20", "text": "εικοστό[ →%ordinal-n→];"},
+        {"value": "30", "text": "τριακοστό[ →%ordinal-n→];"},
+        {"value": "40", "text": "τεσσαρακοστό[ →%ordinal-n→];"},
+        {"value": "50", "text": "πεντηκοστό[ →%ordinal-n→];"},
+        {"value": "60", "text": "εξηκοστό[ →%ordinal-n→];"},
+        {"value": "70", "text": "εβδομηκοστό[ →%ordinal-n→];"},
+        {"value": "80", "text": "ογδοηκοστό[ →%ordinal-n→];"},
+        {"value": "90", "text": "ενενηκοστό[ →%ordinal-n→];"},
+        {"value": "100", "text": "εκατοστό[ →%ordinal-n→];"},
+        {"value": "200", "text": "διακοσιοστό[ →%ordinal-n→];"},
+        {"value": "300", "text": "τριακοσιοστό[ →%ordinal-n→];"},
+        {"value": "400", "text": "τετρακοσιοστό[ →%ordinal-n→];"},
+        {"value": "500", "text": "πεντακοσιοστό[ →%ordinal-n→];"},
+        {"value": "600", "text": "εξακοσιοστό[ →%ordinal-n→];"},
+        {"value": "700", "text": "επτακοσιοστό[ →%ordinal-n→];"},
+        {"value": "800", "text": "οκτακοσιοστό[ →%ordinal-n→];"},
+        {"value": "900", "text": "εννιακοσιοστό[ →%ordinal-n→];"},
+        {"value": "1000", "text": "χιλιοστό[ →%ordinal-n→];"},
+        {"value": "2000", "text": "δισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "3000", "text": "τρισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "6000", "text": "εξακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "7000", "text": "επτακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστό[ →%ordinal-n→];"},
+        {"value": "10000", "text": "=%no-part=;"}
+      ]},
+      "part-p": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word", "rules": [
+        {"value": "0", "text": "=%no-part=;"},
+        {"value": "1", "text": "=%no-part=;"},
+        {"value": "2", "text": "μισά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word"},
+        {"value": "3", "text": "τρίτα;"},
+        {"value": "4", "text": "τέταρτα;"},
+        {"value": "5", "text": "πέμπτα;"},
+        {"value": "6", "text": "έκτα;"},
+        {"value": "7", "text": "έβδομα;"},
+        {"value": "8", "text": "όγδοα;"},
+        {"value": "9", "text": "ένατα;"},
+        {"value": "10", "text": "δέκατα;"},
+        {"value": "11", "text": "ενδέκατα;"},
+        {"value": "12", "text": "δωδέκατα;"},
+        {"value": "13", "text": "δέκατα[ →%ordinal-p→];"},
+        {"value": "20", "text": "εικοστά[ →%ordinal-p→];"},
+        {"value": "30", "text": "τριακοστά[ →%ordinal-p→];"},
+        {"value": "40", "text": "τεσσαρακοστά[ →%ordinal-p→];"},
+        {"value": "50", "text": "πεντηκοστά[ →%ordinal-p→];"},
+        {"value": "60", "text": "εξηκοστά[ →%ordinal-p→];"},
+        {"value": "70", "text": "εβδομηκοστά[ →%ordinal-p→];"},
+        {"value": "80", "text": "ογδοηκοστά[ →%ordinal-p→];"},
+        {"value": "90", "text": "ενενηκοστά[ →%ordinal-p→];"},
+        {"value": "100", "text": "εκατοστά[ →%ordinal-p→];"},
+        {"value": "200", "text": "διακοσιοστά[ →%ordinal-p→];"},
+        {"value": "300", "text": "τριακοσιοστά[ →%ordinal-p→];"},
+        {"value": "400", "text": "τετρακοσιοστά[ →%ordinal-p→];"},
+        {"value": "500", "text": "πεντακοσιοστά[ →%ordinal-p→];"},
+        {"value": "600", "text": "εξακοσιοστά[ →%ordinal-p→];"},
+        {"value": "700", "text": "επτακοσιοστά[ →%ordinal-p→];"},
+        {"value": "800", "text": "οκτακοσιοστά[ →%ordinal-p→];"},
+        {"value": "900", "text": "εννιακοσιοστά[ →%ordinal-p→];"},
+        {"value": "1000", "text": "χιλιοστά[ →%ordinal-p→];"},
+        {"value": "2000", "text": "δισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "3000", "text": "τρισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "4000", "text": "τετρακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "5000", "text": "πεντακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "6000", "text": "εξακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "7000", "text": "επτακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "8000", "text": "οκτακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "9000", "text": "εννεακισχιλιοστά[ →%ordinal-p→];"},
+        {"value": "10000", "text": "=%no-part=;"}
+      ]},
+      "no-part": {"source": "A rule set with no rule: a denominator that has no word raises. Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word", "rules": [
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-n", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]}, "minimum": "0", "maximum": "9999"}},
+    "decimal": {"word": "κόμμα", "places": 3, "read": "digits", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"x.x: ←← κόμμα →→;\": each decimal is a cardinal; ovos-number-parser numbers_el.py: «ένα κόμμα δύο πέντε»"},
+    "scientific": {"times": "επί δέκα στη δύναμη του", "source": "ovos-number-parser numbers_el.py pronounce_number_el, scientific=True: «ένα κόμμα πέντε επί δέκα στη δύναμη του εννέα». SILVER: no saved source names the reading"},
+    "fraction": {"mixed": false, "limit": 10, "single": "ένα {denominator}", "named": {}, "words": {"1/2": "μισό"}, "denominator": "{cardinal}", "numerator": "cardinal-n", "by_count": [{"count": "1", "ruleset": "part-n"}, {"count": "\\d+", "ruleset": "part-p"}], "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». A denominator from 10000 has no word"}
+  }
 }
