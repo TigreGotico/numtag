@@ -2747,7 +2747,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 26, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2761,13 +2761,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id"})
+        variants.write("variant", {"format_version": 26, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 25, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 26, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -4780,17 +4780,29 @@ class TestPersian(unittest.TestCase):
         self.assertEqual(self.say(10 ** 12), ["یک هزار میلیارد", "یک تریلیون"])
         self.assertEqual(self.say(2 * 10 ** 12 + 5), ["دو هزار میلیارد و پنج", "دو تریلیون و پنج"])
 
-    def test_a_decimal_reads_as_the_part_word_first(self):
-        # Gama: «پنج و هفتاد و چهار صدم» for 5.74; Mace p. 174: «do sal o nim» for 2.5
-        self.assertEqual(self.say("5.74"), ["پنج و هفتاد و چهار صدم", "پنج ممیز هفت چهار"])
-        self.assertEqual(self.say("3.14")[0], "سه و چهارده صدم")
-        self.assertEqual(self.say("0.001")[0], "یک هزارم")
-        self.assertEqual(self.say("0.5"), ["پنج دهم", "صفر ممیز پنج", "نیم"])
+    def test_the_part_word_decimal_is_a_variant_that_reads_back(self):
+        # CLDR: «x.x: << ممیز >>»; Gama: «پنج و هفتاد و چهار صدم» for 5.74; Faradars: «دو و سی‌وپنج صدم»; Mace p. 174: «do sal o nim»
+        self.assertEqual(self.say("5.74"), ["پنج ممیز هفت چهار", "پنج و هفتاد و چهار صدم"])
+        self.assertEqual(self.say("3.14"), ["سه ممیز یک چهار", "سه و چهارده صدم"])
+        self.assertEqual(self.say("0.001"), ["صفر ممیز صفر صفر یک", "یک هزارم"])
+        self.assertEqual(self.say("0.5"), ["صفر ممیز پنج", "پنج دهم", "نیم"])
         self.assertEqual(self.say("1234.5")[-1], "هزار و دویست و سی و چهار و نیم")
+
+    def test_the_part_word_decimal_is_left_out_where_it_would_not_read_back(self):
+        # «بیست و پنج دهم» is 25/10: the whole part 20 and the numerator 5 join, as 100 and 5, 200 and 1
+        self.assertEqual(self.say("20.5"), ["بیست ممیز پنج", "بیست و نیم"])
+        self.assertEqual(self.say("100.05"), ["صد ممیز صفر پنج", "یکصد ممیز صفر پنج"])
+        self.assertEqual(self.say("200.1"), ["دویست ممیز یک"])
+        self.assertEqual(self.say("1100.99"), ["هزار و صد ممیز نه نه", "یک هزار و یکصد ممیز نه نه"])
+        self.assertEqual(self.say("21.5"), ["بیست و یک ممیز پنج", "بیست و یک و پنج دهم", "بیست و یک و نیم"])
+        # four decimals and more have no part word that reads back: «دو میلیونم» is an ordinal
+        self.assertEqual(self.say("0.000002", places=6), ["صفر ممیز صفر صفر صفر صفر صفر دو"])
+        with self.assertRaises(writer_module.UnsupportedFormError):
+            spell("20.5", "fa", decimals="fraction")
 
     def test_the_scientific_form(self):
         # Persian Wikipedia «نماد علمی»: «آ ضربدر ۱۰ به توان ب»; 1.5 x 10^6
-        self.assertEqual(self.say(1500000, scientific=True)[0], "یک و پنج دهم ضربدر ده به توان شش")
+        self.assertEqual(self.say(1500000, scientific=True)[0], "یک ممیز پنج ضربدر ده به توان شش")
 
     def test_a_count_of_thousands_before_the_scale_word_is_out_of_range(self):
         with self.assertRaises(writer_module.OutOfRangeError):
@@ -4839,7 +4851,7 @@ class TestPersian(unittest.TestCase):
 
     def test_the_decimal_and_the_minus(self):
         # CLDR: «x.x: << ممیز >>;», «-x: منفی >>;»
-        self.assertEqual(self.say("3.5"), ["سه و پنج دهم", "سه ممیز پنج", "سه و نیم"])
+        self.assertEqual(self.say("3.5"), ["سه ممیز پنج", "سه و پنج دهم", "سه و نیم"])
         self.assertEqual(self.say(-5), ["منفی پنج"])
 
     def test_number_words_in_sentences(self):
@@ -4865,9 +4877,12 @@ class TestPersian(unittest.TestCase):
                 for text in self.say(f"{top}/{bottom}"):
                     if [str(Fraction(m.value)) for m in tag_numbers(text, "fa")] != [str(Fraction(top, bottom))]:
                         failures.append(("fraction", f"{top}/{bottom}", text))
-        for value in ("0.5", "3.05", "-2.25", "12.345", "3.14", "0.001"):
-            for text in self.say(value):
-                if self.read(text) != [(text, value)]:
+        values = ["0.5", "3.05", "-2.25", "12.345", "3.14", "0.001"]
+        for whole in (0, 1, 5, 9, 10, 11, 19, 20, 21, 30, 90, 99, 100, 101, 110, 120, 200, 900, 999, 1000, 1001, 1100, 2000, 100000, 1000000):
+            values += [f"{whole}.{decimals}" for decimals in ("1", "5", "9", "05", "25", "99", "001", "005", "125", "999")]
+        for value in values:
+            for text in self.say(value, places=len(value.partition(".")[2])):
+                if self.read(text) != [(text, value.lstrip("-"))] and [(m.text, m.value) for m in tag_numbers(text, "fa")] != [(text, value)]:
                     failures.append(("decimal", value, text))
         self.assertEqual(failures[:5], [])
 

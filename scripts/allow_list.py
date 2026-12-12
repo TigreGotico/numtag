@@ -1799,9 +1799,11 @@ FA_JSON = "numtag/lexicon/fa.json, the writer"
 SRC.update({
  "fa_scale": "CLDR RBNF fa (scripts/cldr/fa.xml), %spellout-cardinal \"1000000000000: << هزار میلیارد[ و >>];\": the first spelling of 10^12 is a count and «هزار میلیارد»; Persian Wikipedia, «عدد» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/fawiki-عدد.txt): \"(۱ تریلیون = ۱۰ ۱۲ = ۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰)\", so «تریلیون» is a variant spelling of the same value. The rows hold a count of 10^12 in the cardinal or the ordinal that onp writes with the word «تریلیون».",
  "fa_half": "Mace, Persian Grammar (2003; Papers/Languages/Iranian/Persian/mace2003_persian-grammar-reference-revision.pdf), p. 174: \"do sal o nim two and a half years\": «nim» is the word for a half and follows «o» (و) after a count; numtag writes 1/2 as «نیم», and a rest of 1/2 as «و نیم»; ovos-number-parser writes «یک دوم».",
- "fa_decimal_half": "Mace, Persian Grammar (2003; Papers/Languages/Iranian/Persian/mace2003_persian-grammar-reference-revision.pdf), p. 174: \"do sal o nim two and a half years\"; Gama, «ارزش مکانی اعداد اعشاری» (Papers/Languages/Iranian/Persian/gama_3401_arzesh_makani_ashari.html): \"پنج و هفتاد و چهار صدم\" is the form the page calls more exact. numtag.spell reads the decimals of a number as the whole part, «و», and the part word first («پنج دهم», «یک و پنج دهم»); «نیم» and «و نیم» are variant spellings of a half. ovos-number-parser writes a number whose decimals are .5 with «نیم» or «و نیم» only.",
+ "fa_decimal_variant": "CLDR RBNF fa (scripts/cldr/fa.xml), %spellout-cardinal \"x.x: << ممیز >>;\": the first spelling is the decimal word «ممیز» and each decimal digit. Gama, «ارزش مکانی اعداد اعشاری» (Papers/Languages/Iranian/Persian/gama_3401_arzesh_makani_ashari.html): \"پنج و هفتاد و چهار صدم\"; Faradars, «اعداد اعشاری» (Papers/Languages/Iranian/Persian/faradars_adad_ashari.html): \"دو و سی‌وپنج صدم\"; Mace, Persian Grammar (2003), p. 174: \"do sal o nim two and a half years\". numtag gives the part word, «نیم» and «و نیم» as variant spellings, and leaves the part word out where it would not read back. ovos-number-parser writes the part word, «نیم» or «و نیم» as the only spelling of a decimal.",
+ "fa_decimal_half_call": "Mace, Persian Grammar (2003), p. 174: \"do sal o nim two and a half years\". numtag gives «نیم» and «و نیم» as variant spellings of a positive decimal for a call with no `places`, so a negative decimal or a call with `places` has the digits and the part word only. ovos-number-parser writes «نیم» or «و نیم» as the only spelling of a half.",
+ "fa_decimal_unreadable": "numtag.tag_numbers reads a whole part that ends in a round hundred or ten, a joiner and a numerator below 100 (or below 10) as one cardinal and a part: it reads «صد و بیست و پنج صدم» as 1.25 and «بیست و پنج دهم» as 2.5, so the spelling does not read back to the value. numtag writes the digits after «ممیز» and leaves the part word out for such a number. ovos-number-parser writes the part word.",
  "fa_scientific": "Persian Wikipedia, «نماد علمی» (Papers/Languages/Iranian/Persian/fawiki_nemad_elmi.html): \"(آ ضربدر ۱۰ به توان ب) نوشته می‌شوند\": «ضربدر» is one word, and numtag writes the base «ده» as a word. SILVER: the page prints the base as the digits «۱۰». ovos-number-parser writes «ضرب در» as two words.",
- "fa_ordinal_thousand": "Farhangestan, «Dastur-e khatt-e farsi» (2022; Papers/Languages/Iranian/Persian/farhangestan-dastur-khat-farsi-1402.pdf), rule 10, p. 66: \"دوهزار و ششصدمین\": the ordinal of a number with a count of thousands takes -مین. numtag/lexicon/fa.json, the writer: «دو هزارم» is also the fraction 2/1000, and the reader reads it so (numtag issue 776), so the writer writes the form that reads as the ordinal. ovos-number-parser writes the -م form after a count of thousands.",
+ "fa_ordinal_thousand": "numtag/lexicon/fa.json, the writer: «دو هزارم» is also the fraction 2/1000, and the reader reads it so (numtag issue 776), so the writer writes the -مین form after a count of thousands, which reads as the ordinal; Farhangestan, «Dastur-e khatt-e farsi» (2022; Papers/Languages/Iranian/Persian/farhangestan-dastur-khat-farsi-1402.pdf), rule 10, p. 66, prints the -مین ordinal of a count of thousands: \"دوهزار و ششصدمین\". ovos-number-parser writes the -م form after a count of thousands.",
  "fa_ordinal_one": "English Wiktionary, entry «میلیونم» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/fa/wikt-میلیونم.txt): \"millionth\", with no count of one; numtag/lexicon/fa.json, the reader reads «یک میلیونم» as the cardinal 1 and the ordinal 10^6, so the writer writes no «یک» before a scale ordinal. SILVER: no saved text prints the ordinal of a milliard or of 10^12. ovos-number-parser writes «یک» before the scale word of such an ordinal.",
  "fa_above_maximum": FA_JSON + " cardinal and ordinal forms have the maximum 10^15 - 1: the reader does not read a count of thousands before «هزار میلیارد» (numtag issue 777), so spell raises ValueError above it; ovos-number-parser writes a word with «تریلیارد» or a power of ten.",
  "fa_fraction_improper": FA_ACAD + ", p. 66: a fraction is a cardinal and an ordinal («چهارششم», «هفت‌دهم»); " + FA_JSON + " fraction object has \"mixed\": false, so a fraction above one reads as the count and the part word, which reads back to its value; ovos-number-parser writes a whole part, «و» and a part.",
@@ -1850,9 +1852,13 @@ def category_fa(row, got):
         before, _, power = out.partition(" ضرب در ده به توان ")
         mantissa, _, mine_power = mine.partition(" ضربدر ده به توان ")
         if not power or power != mine_power: return None
-        reasons = ["fa_scientific"]
-        if re.sub(r"(?<!\S)نیم$", "پنج دهم", before) != before: reasons.append("fa_decimal_half")
-        return hr_key(reasons) if before in (mantissa, re.sub(r"(?<!\S)نیم$", "پنج دهم", mantissa)) or re.sub(r"(?<!\S)نیم$", "پنج دهم", before) == mantissa or before == mantissa else None
+        if before == mantissa: return "fa_scientific"
+        sign, body, mantissa_body = ("منفی ", before.removeprefix("منفی "), mantissa.removeprefix("منفی ")) if before.startswith("منفی ") and mantissa.startswith("منفی ") else ("", before, mantissa)
+        shown = tag_numbers(body, "fa")
+        if len(shown) == 1 and shown[0].char_span == (0, len(body)):
+            texts = [t.text for t in spell(shown[0].value, "fa")]
+            if body in texts and mantissa_body in texts: return hr_key(["fa_scientific", "fa_decimal_variant"])
+        return None
     if row["fn"] == "ordinal" or kw.get("ordinals"):
         number = Fraction(str(row["arg"]))
         if not fa_reads(row, mine): return None
@@ -1874,9 +1880,11 @@ def category_fa(row, got):
     if row["fn"] == "number":
         if not fa_reads(row, mine): return None
         if kw.get("digits") and " ممیز " in mine: return "fa_decimal_digits"
-        if kw.get("places") and out.replace("یک دهم", "ده صدم") == mine: return "fa_decimal_places"
-        halved = re.sub(r"(?<!\S)نیم$", "پنج دهم", out)
-        if halved != out and fa_decimals_agree(halved, mine): return "fa_decimal_half"
+        texts = gw.spellings(row)
+        if " ممیز " in mine and out in texts[1:]: return "fa_decimal_variant"
+        if " ممیز " in mine and re.search(r"(?<!\S)نیم$", out) and (row["arg"] < 0 or kw.get("places") is not None): return "fa_decimal_half_call"
+        if " ممیز " in mine and " ممیز " not in out and not fa_reads(row, out): return "fa_decimal_unreadable"
+        if kw.get("places") and out.replace("یک دهم", "ده صدم") in texts: return "fa_decimal_places"
         if "تریلیون" in out and out.replace("تریلیون", "هزار میلیارد") == mine: return "fa_scale"
     return None
 HE_JSON = "numtag/lexicon/he.json, the writer"

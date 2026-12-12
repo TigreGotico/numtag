@@ -1668,7 +1668,8 @@ class Grammar:
                 found += self._ordinal_words(j, run, run_parts + _joined(start, j),
                                              scales=not by_place or (j == start and not last_group_counts),
                                              teens=teens, one_is_fraction=one_is_fraction)
-            if prefix is not None and start not in positions and not self._readings(start, "denominator"):
+            if self.lex.scale_ordinal_after_count and prefix is not None and start not in positions \
+                    and not self._readings(start, "denominator"):
                 # the joiner of a unit ordinal stands before no scale ordinal: "دو میلیونم"; a count and a
                 # word that is also a denominator stay a fraction: "دو هزارم" is 2/1000
                 found += self._ordinal_words(start, run, run_parts, only_scales=True, one_is_fraction=one_is_fraction)

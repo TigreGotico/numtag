@@ -5,7 +5,7 @@ usage: python scripts/writer_fa.py [fa] [--check]
 The parts of a number are written apart and joined with «و»: بیست و یک, هزار و دویست و شصت و سه (Academy, rule 10).
 100 is «صد» and 1000 is «هزار»; the variant counts the one: «یکصد», «یک هزار». A scale word has its count:
 یک میلیون. An ordinal puts the suffix on the last part: بیست و یکم, and «سی‌ام» has a half-space. 1 is «اول»; inside a number it is
-«یکم». A fraction is the count and the ordinal: سه چهارم. 1/2 is «نیم». A decimal reads as the whole part, «و» and the part word: سه و چهارده صدم; the variant reads each digit after «ممیز».
+«یکم». A fraction is the count and the ordinal: سه چهارم. 1/2 is «نیم». A decimal reads each digit after «ممیز»; the variant is the whole part, «و» and the part word: سه و چهارده صدم.
 """
 import html
 import re
@@ -104,7 +104,9 @@ TRILLION = ("Persian Wikipedia, «تریلیون» (knowledge/wiki/audits/numtag
             + quote(SCALE_NAMES / "fa-wp-trilyun.wikitext", "۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰، یعنی یک میلیون میلیون یا 10¹² (ده تا توان دوازدهم)، همان‌طور که در مقیاس کوتاه تعریف شده‌است")
             + "; Persian Wikipedia, «عدد» (" + SOURCES + "fawiki-عدد.txt): " + quote(WIKI / "fawiki-عدد.txt", "(۱ تریلیون = ۱۰ ۱۲ = ۱٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰)")
             + ". Both «هزار میلیارد» (CLDR) and «تریلیون» name 10^12 in print; the CLDR spell-out rule is the first form and «تریلیون» is a variant. "
-            "fa.wiktionary «تریلیون» cites Moin for 10^18, the long-scale sense, which the lexicon reads with scale=long")
+            "the same article also prints, for the long definition of «تریلیون» and «میلیارد» elsewhere: "
+            + quote(SCALE_NAMES / "fa-wp-trilyun.wikitext", "10¹² (ده به توان دوازده)")
+            + "; fa.wiktionary «تریلیون» cites Moin for 10^18, the long-scale sense, which the lexicon reads with scale=long")
 SILVER_CARD = "SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them"
 SILVER_ORD = ("SILVER: no saved text prints the hundreds «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», "
               "«هزارمین», or the -مین form of «چهارم», «هفتم», «هشتم», «یازدهم», «دوازدهم», «سیزدهم», «پانزدهم», «شانزدهم», «هفدهم», "
@@ -118,17 +120,22 @@ ORD_RANGE = ("The ordinal of a round thousand with a count above 1 ends in «ه�
 ZERO = ("Persian Wikipedia, «صفر» (" + PAPERS + "fawiki_sefr_zero.html): "
         + page_quote(VAULT / "fawiki_sefr_zero.html", "اصلی صفر ترتیبی صفرمین") + ". No dictionary prints «صفرم» (abadis.ir finds no "
         "entry); the -م form is the pattern of the other ordinals (en.wiktionary «ـم»: \"-th ; creates ordinal numbers\"), so it is a variant")
-DECIMAL = ("Gama, «ارزش مکانی اعداد اعشاری» (" + PAPERS + "gama_3401_arzesh_makani_ashari.html): "
+DECIMAL = (cldr("x.x: << ممیز >>;") + ": the first form is the decimal word «ممیز», then each decimal digit. "
+           + fawiki("هر رقم سمت راست ممیز دارای ارزش مکانی") + ". Gama, «ارزش مکانی اعداد اعشاری» (" + PAPERS + "gama_3401_arzesh_makani_ashari.html): "
            + page_quote(VAULT / "gama_3401_arzesh_makani_ashari.html", "پنج ممیز هفتاد و چهار") + "; "
            + page_quote(VAULT / "gama_3401_arzesh_makani_ashari.html", "با توجه به ارزش مکانی، به صورت صحیح\u200cتر \"پنج و هفتاد و چهار صدم\" خواند")
-           + ": the whole part, «و», the decimals as one number and the part word, is the form that the page calls more exact, so it is the first "
-           "form (a learner site, not a grammar). " + cldr("x.x: << ممیز >>;") + ": the variant is the decimal word «ممیز», then each decimal "
-           "digit. " + fawiki("هر رقم سمت راست ممیز دارای ارزش مکانی") + ". Persian Wikipedia, same page, also reads «۱۲۳٫۴۵۶» as a sum of "
-           "fractions of ten, «چهار دهم و پنج صدم و شش هزارم»; the writer does not write that reading. A half is «نیم» and «و نیم» "
-           "(" + mace("p. 174", "do sal o nim two and a half years") + "): the lexicon gives them as variants, because a decimal reads "
-           "first as the part word («پنج دهم»). The part word of 10^4 to 10^6 is the ordinal of the power («ده هزارم», «صد هزارم», «میلیونم»); "
-           "a call for more than 6 places raises. SILVER: no saved text prints the part words of one decimal place («پنج دهم») or three («هزارم») "
-           "after a whole part")
+           + "; the same page reads 12.345 as a sum: "
+           + page_quote(VAULT / "gama_3401_arzesh_makani_ashari.html", "دوازده و سه\u200cدهم و چهارصدم و پنج\u200cهزارم است")
+           + ". Faradars, «اعداد اعشاری» (" + PAPERS + "faradars_adad_ashari.html): "
+           + page_quote(VAULT / "faradars_adad_ashari.html", "این عدد را به صورت «دو و سی\u200cوپنج صدم» می\u200cخوانیم")
+           + ". The variant reads the whole part, «و», the decimals as one number and the part word, as these two pages do for two places; "
+           "the pages write «سی\u200cوپنج» joined, the writer writes spaces (numtag issue {JOINED}). The variant is left out where it would not "
+           "read back: for more than 3 decimals, and where the whole part ends in a ten from 20 to 90 and the numerator is below 10, or in a "
+           "round hundred and the numerator is below 100, because «و» then joins the numerator to the whole part («بیست و پنج دهم» reads as 2.5). "
+           "The part word of 10 to 1000 is the ordinal of the power. A half is «نیم» and «و نیم» ("
+           + mace("p. 174", "do sal o nim two and a half years") + "), given as variants. SILVER: no saved text prints a three-place numerator "
+           "as one number («پانصد و شصت و هشت هزارم»; Gama prints the sum of three fractions), or a one-place part word after a whole part and «و» "
+           "(«پنج دهم»); the pages above print two places")
 SCIENTIFIC = ("Persian Wikipedia, «نماد علمی» (" + PAPERS + "fawiki_nemad_elmi.html): "
               + page_quote(VAULT / "fawiki_nemad_elmi.html", "(آ ضربدر ۱۰ به توان ب) نوشته می\u200cشوند")
               + ": the words are «ضربدر», the base and «به توان»; the writer says the base as the word «ده». SILVER: the page prints the "
@@ -249,8 +256,10 @@ block = {
                                  {"ruleset": "ordinal-min", "reason": "variant_spelling", "source": fill(ORDINAL)}],
                     "minimum": "0", "maximum": "9" * 15},
     },
-    "decimal": {"word": "ممیز", "places": 3, "read": "fraction", "variant_read": ["digits"],
+    "decimal": {"word": "ممیز", "places": 3, "read": "digits", "variant_read": ["fraction"],
                 "by_case": {"nominative": {"numerator": "cardinal", "one": "decimal-part", "other": "decimal-part", "whole": {"zero": "", "one": "و", "other": "و"}}},
+                "fraction_limit": {"places": 3, "unless": [{"whole": "[2-9]0$", "numerator_below": "10"},
+                                                           {"whole": "[1-9]00$", "numerator_below": "100"}]},
                 "source": fill(DECIMAL)},
     "scientific": {"times": "ضربدر ده به توان", "source": fill(SCIENTIFIC)},
     "fraction": {"mixed": False, "limit": 10, "single": "یک {denominator}", "named": {}, "words": {"1/2": "نیم"},
