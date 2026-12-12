@@ -856,19 +856,19 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 208
+   "spellings": 211
   },
   "decimal": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 61,
-   "spellings": 21
+   "not_written": 8,
+   "spellings": 75
   },
   "negative": {
    "examples": [],
