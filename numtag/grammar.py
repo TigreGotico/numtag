@@ -270,10 +270,13 @@ class Grammar:
         words = [e.value for e in self._readings(last, "ordinal") if e.value.isdigit()]
         if not words or not ordinal.value.is_whole():
             return False
-        total = int(_whole(ordinal.value))
-        for word in map(int, words):
-            count = total - word
-            if count > 0 and count % 10 ** len(str(word)) == 0 and not (word < 10 and count // 10 % 10 == 1):
+        total = _whole(ordinal.value)
+        for word in words:
+            if digits.compare(total, word) <= 0:
+                continue
+            count = digits.subtract(total, word)
+            round_enough = count.endswith("0" * len(word))
+            if round_enough and not (len(word) == 1 and count[-2:-1] == "1"):
                 return True
         return False
 
