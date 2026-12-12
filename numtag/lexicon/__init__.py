@@ -311,6 +311,12 @@ class Lexicon:
     # A denominator after a numerator above one takes its plural form
     # ("dois terços"); False where it keeps one form ("két harmad").
     fraction_agreement: bool = True
+    # With fraction_agreement: a count that ends in one but not in eleven takes
+    # the singular part word ("двадцать одна вторая").
+    fraction_one_ending_is_singular: bool = False
+    # A plural ordinal that the count and the ordinal word compose stays the
+    # ordinal, not the fraction ("двадцать третьих" is the 23rd, "десять третьих" is 10/3).
+    ordinal_composes_by_place: bool = False
     # After a decimal marker a numerator and a power-of-ten denominator
     # give the decimals ("öt egész két tized" is 5.2).
     decimal_fraction: bool = False
@@ -639,6 +645,8 @@ DEFAULT_SETTINGS = {
     "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
+    "fraction_one_ending_is_singular": False,
+    "ordinal_composes_by_place": False,
     "decimal_fraction": False,
     "glued_denominators": False,
     "spaced_denominator_counts": False,
@@ -1162,6 +1170,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         dotted_i=settings["dotted_i"],
         fraction_agreement=settings["fraction_agreement"],
+        fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
+        ordinal_composes_by_place=settings["ordinal_composes_by_place"],
         decimal_fraction=settings["decimal_fraction"],
         glued_denominators=settings["glued_denominators"],
         spaced_denominator_counts=settings["spaced_denominator_counts"],

@@ -197,7 +197,7 @@ class Grammar:
         self._last_fraction_word = max((k for k, t in enumerate(tokens)
                                         if not t.is_digits and t.norm in lexicon.fraction_words), default=-1)
         if lexicon.fraction_agreement:  # a plural ordinal names the parts: "trois onzièmes"
-            self._last_fraction_word = max([self._last_fraction_word] + [k for k in self._roles if self._plural_ordinal(k)])
+            self._last_fraction_word = max([self._last_fraction_word] + [k for k in self._roles if self._plural_ordinal(k) or self._part_ordinal(k, "1")])
         if lexicon.ordinal_articles and lexicon.one_before_ordinal_scale_is_fraction:  # "one twenty-first"
             self._last_fraction_word = max(self._last_fraction_word, self._last_ordinal_word)
         group, decimal = re.escape(lexicon.group_mark), re.escape(lexicon.decimal_mark)
@@ -244,6 +244,45 @@ class Grammar:
 
     def _readings(self, i: int, role: str) -> tuple[Entry, ...]:
         return self._roles.get(i, _NO_ROLES).get(role, ())
+
+    def _singular_count(self, numerator: str) -> bool:
+        """The part word takes the singular after this count: one, and where ``fraction_one_ending_is_singular``
+        every count that ends in one but not in eleven ("двадцать одна вторая")."""
+        if numerator == "1":
+            return True
+        return self.lex.fraction_one_ending_is_singular and numerator.endswith("1") and not numerator.endswith("11")
+
+    def _part_ordinal(self, i: int, numerator: str) -> bool:
+        """The last word of an ordinal denominator agrees with the count: a singular feminine ordinal
+        after a count that takes the singular, a plural ordinal after any other."""
+        if self.lex.fraction_one_ending_is_singular and self._singular_count(numerator):
+            return any(e.gender == "feminine" and not e.plural for e in self._readings(i, "ordinal"))
+        return self._plural_ordinal(i)
+
+    def _composes(self, ordinal: Parse, start: int) -> bool:
+        """The words before the last one and that ordinal word make one ordinal. The count must end above
+        the place of the word, and a ten word before a unit makes no ordinal: 13 is "тринадцатый", so
+        "двадцать третьих" and "сто вторых" are ordinals and "десять третьих" and "пять десятых" are not."""
+        last = ordinal.end - 1
+        # one word: "двухтысячных"
+        if all(t.glued for t in self.tokens[start + 1:ordinal.end]):
+            return True
+        words = [e.value for e in self._readings(last, "ordinal") if e.value.isdigit()]
+        if not words or not ordinal.value.is_whole():
+            return False
+        total = _whole(ordinal.value)
+        for word in words:
+            if digits.compare(total, word) <= 0:
+                continue
+            count = digits.subtract(total, word)
+            round_enough = count.endswith("0" * len(word))
+            if round_enough and not (len(word) == 1 and count[-2:-1] == "1"):
+                return True
+        return False
+
+    def _plural_part(self, i: int) -> bool:
+        """The word is the plural form of a part word, an ordinal or a scale ordinal ("третьих", "тысячных")."""
+        return any(e.plural for e in self._readings(i, "denominator"))
 
     def _plural_ordinal(self, i: int) -> bool:
         """A plural ordinal that can name parts: no collective and no feminine form (ca "dotzenes" and oc
@@ -1392,6 +1431,8 @@ class Grammar:
                         parts=below(i, i + 1, e.value) + _piece(Role.COUNT, i + 1, i + 2, ONE))
                   for e in self._readings(i, "denominator")
                   if not e.plural and self._is_word(i + 1, self.lex.one_after_noun)]
+        later = []
+        plain_ends = {end for end, _ in numerators}
         for end, numerator in numerators:
             # a count glued to its part word lies inside that word: "tre og
             # trettifiredeler" has no count "tre og tretti", and in nb
@@ -1418,7 +1459,7 @@ class Grammar:
             glued = self._inside_glued_denominator(end)
             for entry in () if glued else self._readings(end, "denominator"):
                 # "um terço", "dois terços"; "dois milésimo" is the ordinal 2000.º
-                if self.lex.fraction_agreement and not entry.invariant and entry.plural == (numerator == "1"):
+                if self.lex.fraction_agreement and not entry.invariant and entry.plural == self._singular_count(numerator):
                     continue
                 if ordinal_after_article:
                     continue
@@ -1428,8 +1469,12 @@ class Grammar:
                       for stop, value in self._glued_compound_denominators(end)]
             # "tres vint-e-unens": a count above one and a plural ordinal of
             # several words are the parts of that ordinal
-            if self.lex.fraction_agreement and numerator != "1" and not glued and end < len(self.tokens):
-                found += self._plural_ordinal_parts(i, end, numerator)
+            if self.lex.fraction_agreement and (numerator != "1" or self.lex.fraction_one_ending_is_singular) \
+                    and not glued and end < len(self.tokens):
+                # "сто двадцать вторых" is 120/2 before it is 100/22: the longer count ends at the part word
+                for part in self._plural_ordinal_parts(i, end, numerator):
+                    (later if part.end - 1 in plain_ends and self._readings(part.end - 1, "denominator")
+                     and not (end - i > 1 and numerator.endswith("00")) else found).append(part)
             # "one twenty-first", "un onzième": where an article marks the ordinal, a count of one before
             # an ordinal above ten with no denominator word names one part, as in "one hundredth", when
             # the words end there. Before a noun or "of" the ordinal stays ("a twenty-first birthday",
@@ -1460,7 +1505,7 @@ class Grammar:
                 if end < len(self.tokens) and self.tokens[end].glued:
                     continue  # "tremila|cento": the count ends with its word
                 found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
-        return found
+        return found + later
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
         """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph
@@ -1473,7 +1518,7 @@ class Grammar:
                       ambiguous=round_count or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
                       and not self._is_word(p.end, self.lex.fraction_of_words))
                 for p in self.ordinals(end)
-                if p.value.is_whole() and not p.ambiguous and self._plural_ordinal(p.end - 1)
+                if p.value.is_whole() and not p.ambiguous and self._part_ordinal(p.end - 1, numerator)
                 and _above_ten(_whole(p.value))]
 
     def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
@@ -2006,7 +2051,10 @@ class Grammar:
         if self.lex.fraction_agreement:
             # "tres cent-unens": a plural ordinal after a count names parts, so the fraction of the same words wins
             ends = {f.end for f in fractions}
-            ordinals = [o for o in ordinals if not (o.end in ends and self._plural_ordinal(o.end - 1))]
+            by_place = self.lex.ordinal_composes_by_place
+            ordinals = [o for o in ordinals if not (
+                o.end in ends and (self._plural_part(o.end - 1) if by_place else self._plural_ordinal(o.end - 1))
+                and not (by_place and self._composes(o, i)))]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):

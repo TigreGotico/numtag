@@ -3186,13 +3186,42 @@ class TestRussian(unittest.TestCase):
         self.assertEqual(all_of("5/2"), ["пять вторых", "два с половиной"])
         self.assertEqual(all_of("41/2"), ["сорок одна вторая", "двадцать с половиной"])
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
-                       reason="#851: a denominator from 21 to 29, or a numerator that ends in a tens word, reads back as an ordinal")
     def test_a_fraction_with_a_compound_denominator_or_a_tens_numerator_reads_back(self):
-        for value in ("3/21", "10/2"):
+        """CLDR RBNF ru, %%fractions-feminine: \"$(cardinal,one{десятая}other{десятых})$\"; the part word agrees with
+        the last word of the count. The ordinal 13 is «тринадцатый», so «десять третьих» and «сто десять вторых»
+        are no ordinals."""
+        for text, value in (("двадцать одна вторая", "21/2"), ("сто двадцать одна вторая", "121/2"),
+                            ("десять третьих", "10/3"), ("десять вторых", "10/2"),
+                            ("сто десять вторых", "110/2"), ("три двадцать первых", "3/21"),
+                            ("одна двадцать первая", "1/21"), ("четыреста пятьдесят одна двадцать первая", "451/21"),
+                            ("три двадцать вторых", "3/22"), ("пять десятых", "5/10"), ("три тысячных", "3/1000"),
+                            ("две тысячных", "2/1000")):
+            mention, = tag_numbers(text, "ru")
+            self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(text))), text)
+        for value in ("3/21", "10/2", "21/2", "451/21", "110/2"):
             for spelling in spell(value, "ru"):
                 mention, = tag_numbers(spelling.text, "ru")
                 self.assertEqual(Fraction(mention.value), Fraction(value), spelling.text)
+
+    def test_plural_ordinals_that_the_count_composes_stay_ordinals(self):
+        for text, value in (("в тысяча девятьсот девяностых", "1990"), ("в девяностых годах", "90"),
+                            ("в девяностых.", "90"), ("девяностых", "90"), ("в двухтысячных", "2000"),
+                            ("в конце тысяча восьмисотых", "1800"), ("о двадцать пятых", "25"),
+                            ("двадцать вторых.", "22"), ("двадцать вторых", "22"), ("двадцать третьих выборов", "23"),
+                            ("сто двадцать вторых", "122"), ("сто третьих", "103"), ("двадцать третьего мая", "23")):
+            mention, = tag_numbers(text, "ru")
+            self.assertEqual((mention.kind, mention.value), (Kind.ORDINAL, value), text)
+        for text, values in (("с девяностых по двухтысячные", ["90", "2000"]),
+                             ("среди первых двадцати пятых", ["1", "25"])):
+            self.assertEqual([(m.kind, m.value) for m in tag_numbers(text, "ru")], [(Kind.ORDINAL, v) for v in values])
+
+    def test_elliptic_plural_ordinals_read_back(self):
+        for number in range(1, 2101):
+            for case in ("genitive", "prepositional"):
+                for spelling in spell(str(number), "ru", form=SpokenForm.ORDINAL, gender="plural", case=case):
+                    for text in (spelling.text, f"{spelling.text} годах"):
+                        mention, = tag_numbers(text, "ru")
+                        self.assertEqual((mention.kind, mention.value), (Kind.ORDINAL, str(number)), text)
 
     def test_every_idiomatic_fraction_reads_back(self):
         for value in ("1/2", "1/3", "1/4", "2/3", "3/2", "5/2", "9/2"):
