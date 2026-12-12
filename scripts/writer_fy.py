@@ -140,6 +140,14 @@ INDEX = search_set(FILES.values())
 INDEX_OTHER = search_set(GLOSS)
 INDEX_PAGE = {kind: search_set([file]) for kind, file in FILES.items()}
 
+def silver(*phrases: str) -> str:
+    """The phrases in «», after the check that no saved Taalportaal, Wiktionary or Wikivoyage text prints them."""
+    for index in (INDEX, INDEX_OTHER):
+        if index is not None:
+            assert not any(printed(phrase, index) for phrase in phrases), phrases
+    return ", ".join(f"«{p}»" for p in phrases)
+
+
 UNITS = ("nul", "ien", "twa", "trije", "fjouwer", "fiif", "seis", "sân", "acht", "njoggen")
 TEENS = ("tsien", "alve", "tolve", "trettjin", "fjirtjin", "fyftjin", "sechstjin", "santjin", "achttjin", "njoggentjin")
 TENS = {20: "tweintich", 30: "tritich", 40: "fjirtich", 50: "fyftich", 60: "sechstich", 70: "santich", 80: "tachtich",
@@ -386,7 +394,9 @@ def ordinal_rules(inner=False):
         source = where(word + "ste", pattern, "ordinal")
         count = "SILVER: no saved text prints a count of 2 or more before «" + word + "ste»; " + ORD_LAST
         if inner:  # after a larger scale word the count of 1 stays: «ien miljard ien miljoenste»; without it «ien miljard miljoenste» reads 10^15
-            rules.append(R(10 ** exponent, f"←%cardinal← {word}→%ordinal-scale→", count))
+            rules.append(R(10 ** exponent, f"←%cardinal← {word}→%ordinal-scale→",
+                           "SILVER: no saved text prints a count before «" + word + "ste» after a larger scale word (" + silver("ien miljard ien miljoenste")
+                           + "); the count of 1 stays because «ien miljard miljoenste» reads 10^15 (the writer's own rule)"))
         else:
             rules += [R(10 ** exponent, f"[ien ]{word}→%ordinal-scale→", source),
                       R(2 * 10 ** exponent, f"←%cardinal← {word}→%ordinal-scale→", count)]
@@ -427,7 +437,7 @@ rulesets["no-part"] = {"source": "A rule set with no rule: a denominator that ha
 
 block = {
     "source": NO_CLDR + ". " + TABLE + ". West Frisian counts in the long scale of this lexicon: miljard is 10^9 and biljoen "
-              "10^12 (" + BILJOEN + "). The writer ends below 10^18: «biljard» is 10^15 and is no printed word (" + WIKI_PRINTED["biljard"] + ").",
+              "10^12 (" + BILJOEN + "). The writer ends below 10^18: «biljard» is 10^15 and is printed on the wiki tier only (fy.wikipedia); no Taalportaal or WFT text prints it (" + WIKI_PRINTED["biljard"] + ").",
     "rulesets": rulesets,
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"}], "maximum": "9" * 18},
