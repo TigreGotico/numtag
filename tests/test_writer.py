@@ -4811,9 +4811,48 @@ class TestPersian(unittest.TestCase):
         # Persian Wikipedia «نماد علمی»: «آ ضربدر ۱۰ به توان ب»; 1.5 x 10^6
         self.assertEqual(self.say(1500000, scientific=True)[0], "یک ممیز پنج ضربدر ده به توان شش")
 
-    def test_a_count_of_thousands_before_the_scale_word_is_out_of_range(self):
-        with self.assertRaises(writer_module.OutOfRangeError):
-            spell(str(10 ** 15), "fa")
+    def test_the_quadrillion_names_ten_to_the_fifteenth(self):
+        # Persian Wikipedia «پتا»: «۱۰^۱۵ که این عدد کادریلیون نام دارد»; the count follows «یک میلیون», «دو میلیون»
+        self.assertEqual(self.say(10 ** 15), ["یک کادریلیون"])
+        self.assertEqual(self.say(2 * 10 ** 15 + 5), ["دو کادریلیون و پنج"])
+        self.assertEqual(self.say(999 * 10 ** 15), ["نهصد و نود و نه کادریلیون"])
+        self.assertEqual(self.say(10 ** 15 + 10 ** 12), ["یک کادریلیون و یک هزار میلیارد", "یک کادریلیون و یک تریلیون"])
+        self.assertEqual(self.read("یک کادریلیون"), [("یک کادریلیون", "1000000000000000")])
+        self.assertEqual(self.read("دو کادریلیون و پنج"), [("دو کادریلیون و پنج", "2000000000000005")])
+
+    def test_the_cardinal_to_ten_to_the_eighteenth_minus_one(self):
+        # 999 quadrillion, 999 thousand milliards, 999 milliards, 999 million, 999 thousand and 999
+        words = ["نهصد و نود و نه کادریلیون", "نهصد و نود و نه {} ", "نهصد و نود و نه میلیارد", "نهصد و نود و نه میلیون",
+                 "نهصد و نود و نه هزار", "نهصد و نود و نه"]
+        first = " و ".join(w.format("هزار میلیارد").strip() for w in words)
+        second = " و ".join(w.format("تریلیون").strip() for w in words)
+        self.assertEqual(self.say(10 ** 18 - 1), [first, second])
+        self.assertEqual(self.read(first), [(first, "999999999999999999")])
+
+    def test_the_ordinal_to_ten_to_the_eighteenth_minus_one(self):
+        # «میلیونم» (en.wiktionary «میلیونم»), and the ending after the last part
+        self.assertEqual(self.ordinal(10 ** 15), ["کادریلیونم", "کادریلیونمین"])
+        self.assertEqual(self.ordinal(3 * 10 ** 15), ["سه کادریلیونم", "سه کادریلیونمین"])
+        self.assertEqual(self.ordinal(10 ** 15 + 7), ["یک کادریلیون و هفتم", "یک کادریلیون و هفتمین"])
+        self.assertEqual(self.ordinal(10 ** 15 + 10 ** 12), ["یک کادریلیون و یک هزار میلیاردم", "یک کادریلیون و یک هزار میلیاردمین"])
+        self.assertEqual(self.read("کادریلیونم"), [("کادریلیونم", "1000000000000000")])
+        self.assertEqual(self.read("دو کادریلیونمین"), [("دو کادریلیونمین", "2000000000000000")])
+        self.assertEqual(tag_numbers("کادریلیونم", "fa")[0].kind, Kind.ORDINAL)
+
+    def test_no_words_name_ten_to_the_eighteenth(self):
+        # CLDR RBNF fa has the rule «1000000000000000000: =#,##0=;» and no word rule from there
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(writer_module.OutOfRangeError):
+                spell(str(10 ** 18), "fa", form=form)
+
+    def test_the_trilliard_is_no_spelling_of_ten_to_the_fifteenth(self):
+        # Persian Wikipedia «تریلیارد»: «یک میلیون بیلیارد یعنی ۱۰ به توان ۲۱»
+        self.assertNotIn("تریلیارد", " ".join(self.say(10 ** 15) + self.ordinal(10 ** 15)))
+        self.assertEqual(self.read("تریلیارد"), [])
+
+    def test_the_quadrillion_in_the_long_scale_is_ten_to_the_twenty_fourth(self):
+        # the table of Persian Wikipedia «نام اعداد بزرگ»: the row of 10^24 names «کادریلیون» in the long scale
+        self.assertEqual([m.value for m in tag_numbers("یک کادریلیون", "fa", scale="long")], ["1" + "0" * 24])
 
     def test_the_parts_are_joined_with_va(self):
         # Academy p. 65: «بیست و یک، نود و پنج، … هزار و دویست و شصت و سه»; Mace p. 171: hezar o devist o si o panj
@@ -4867,15 +4906,18 @@ class TestPersian(unittest.TestCase):
         self.assertEqual(self.read("روز سی‌ام"), [("سی‌ام", "30")])
 
     def test_every_spelling_reads_back(self):
-        values = list(range(0, 1301)) + [2000, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 10 ** 9, 10 ** 12, 10 ** 15 - 1]
+        values = list(range(0, 1301)) + [2000, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 10 ** 9, 10 ** 12, 10 ** 15 - 1,
+                                         10 ** 15, 10 ** 15 + 1, 2 * 10 ** 15, 10 ** 17, 999 * 10 ** 15, 10 ** 18 - 1]
         values += random.Random(7).sample(range(10 ** 3, 10 ** 12), 300)
         values += random.Random(8).sample(range(10 ** 12, 10 ** 15), 100)
+        values += random.Random(9).sample(range(10 ** 15, 10 ** 18), 200)
         failures = []
         for value in values:
             for text in self.say(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.CARDINAL)]:
                     failures.append(("cardinal", value, text))
-        for value in [*range(0, 2000), 2000, 5000, 12000, 10 ** 5, 10 ** 6, 2 * 10 ** 6, 10 ** 9, 10 ** 12, 3 * 10 ** 12, 10 ** 15 - 1]:
+        for value in [*range(0, 2000), 2000, 5000, 12000, 10 ** 5, 10 ** 6, 2 * 10 ** 6, 10 ** 9, 10 ** 12, 3 * 10 ** 12, 10 ** 15 - 1,
+                      10 ** 15, 10 ** 15 + 1, 3 * 10 ** 15, 999 * 10 ** 15, 10 ** 18 - 1, *random.Random(10).sample(range(10 ** 15, 10 ** 18), 100)]:
             for text in self.ordinal(value):
                 if [(m.text, m.value, m.kind) for m in tag_numbers(text, "fa")] != [(text, str(value), Kind.ORDINAL)]:
                     failures.append(("ordinal", value, text))
