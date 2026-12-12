@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.2a1](https://github.com/TigreGotico/numtag/tree/4.19.2a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.1a1...4.19.2a1)
+
+**Merged pull requests:**
+
+- fix\(he\): write the plural of a ninth and mixed numbers over thirds to tenths [\#834](https://github.com/TigreGotico/numtag/pull/834) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.1a1](https://github.com/TigreGotico/numtag/tree/4.19.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.0a1...4.19.1a1)
@@ -707,7 +715,6 @@
 - feat: script-written writer agreement summary [\#577](https://github.com/TigreGotico/numtag/pull/577) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat\(ar\): oblique case and joined hundreds [\#575](https://github.com/TigreGotico/numtag/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs: remove the single CLDR version from the license paragraph [\#574](https://github.com/TigreGotico/numtag/pull/574) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(an\): cardinal writer [\#572](https://github.com/TigreGotico/numtag/pull/572) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
