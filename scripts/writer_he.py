@@ -367,7 +367,7 @@ sets = [cardinal("f", False), cardinal("f", True), cardinal("m", False), cardina
         ordinal("ordinal-m-bare", ORD_M, ORD_SRC + ". " + ORD_CAP, "=%cardinal-m="),
         ordinal("ordinal-f-bare", ORD_FEM, ORD_SRC + ". " + ORD_F + ". " + ORD_CAP, "=%cardinal-f="),
         part_set("part-one", PART_ONE, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE),
-        part_set("part-many", PART_MANY, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE), ("no-rule", [])]
+        part_set("part-many", PART_MANY | {3: "שלישים", 4: "רבעים"}, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE), ("no-rule", [])]
 
 
 def variants(*names, source=None):
@@ -405,7 +405,7 @@ block = {
     "decimal": {"word": "נקודה", "places": 3, "read": "digits", "source": fill(DECIMAL)},
     "fraction": {"mixed": False, "limit": 10, "single": "{denominator}", "named": {}, "words": fraction_words(),
                  "mixed_words": mixed_words(), "mixed_words_not_after_round": [k for k in mixed_words() if k != "1/2" and not k.startswith("1/")],
-                 "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f",
+                 "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f", "numerator_by_denominator": {"3": "cardinal-m", "4": "cardinal-m"},
                  "denominator": "{cardinal}",
                  "by_count": [{"count": "0", "ruleset": "no-rule"}, {"count": "1", "ruleset": "part-one"}, {"count": r"\d+", "ruleset": "part-many"}],
                  "source": fill(FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE)},

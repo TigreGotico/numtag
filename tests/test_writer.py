@@ -2750,7 +2750,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 27, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 28, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2764,13 +2764,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 27, "extends": "id"})
+        variants.write("variant", {"format_version": 28, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 27, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 28, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -5057,15 +5057,42 @@ class TestHebrew(unittest.TestCase):
         self.assertEqual(self.say("6/3"), ["שישה שלישים"])
         self.assertEqual(self.read("שלוש ושני שלישים"), [("שלוש ושני שלישים", "11/3")])
 
-    def test_a_rest_of_two_parts_or_more_after_a_round_whole_is_not_a_mixed_number(self):
-        # «עשרים ושני שלישים» reads 22/3, so 62/3 = 20 + 2/3 has no words over thirds; over fifths the count form reads back
+    def test_a_rest_of_two_parts_or_more_after_a_round_whole_is_the_count_of_parts(self):
+        # «עשרים ושני שלישים» reads 22/3, so 62/3 = 20 + 2/3 is written as the count of 62 parts
         self.assertEqual(self.read("עשרים ושני שלישים"), [("עשרים ושני שלישים", "22/3")])
-        for value in ("62/3", "83/4"):
-            with self.assertRaises(writer_module.UnsupportedFormError):
-                spell(value, "he")
+        self.assertEqual(self.say("62/3"), ["שישים ושניים שלישים"])
+        self.assertEqual(self.say("83/4"), ["שמונים ושלושה רבעים"])
         self.assertEqual(self.say("102/5"), ["מאה ושתיים חמישיות"])
         self.assertEqual(self.say("41/2"), ["עשרים וחצי"])
         self.assertEqual(self.say("61/3"), ["עשרים ושליש"])
+
+    def test_a_rest_blocked_after_a_round_whole_reads_as_the_count_of_parts(self):
+        # 32/3 = 10 + 2/3: «עשר ושני שלישים» is no spelling that reads back, so the count of 32 parts is written; thirds and quarters are masculine
+        for value, text in (("32/3", "שלושים ושניים שלישים"), ("62/3", "שישים ושניים שלישים"), ("42/4", "ארבעים ושניים רבעים"),
+                            ("43/4", "ארבעים ושלושה רבעים"), ("332/3", "שלוש מאות שלושים ושניים שלישים"),
+                            ("442/4", "ארבע מאות ארבעים ושניים רבעים"), ("443/4", "ארבע מאות ארבעים ושלושה רבעים")):
+            for gender in ("feminine", "masculine"):
+                self.assertEqual(self.say(value, gender=gender), [text])
+            self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers(text, "he")], [(text, Fraction(*map(int, value.split("/"))))])
+
+    def test_the_count_of_parts_over_thirds_and_quarters_is_masculine(self):
+        self.assertEqual(self.say("7/4"), ["אחת ושלושה רבעים", "שבעה רבעים"])
+        self.assertEqual(self.say("11/3", gender="masculine"), ["שלושה ושני שלישים"])
+
+    def test_every_fraction_to_600_over_2_to_30_reads_back_or_is_refused_for_no_part_word(self):
+        refused = []
+        for gender in ("feminine", "masculine"):
+            for bottom in range(2, 31):
+                for top in range(1, 601):
+                    try:
+                        texts = self.say(f"{top}/{bottom}", gender=gender)
+                    except ValueError:
+                        refused.append((gender, top, bottom))
+                        continue
+                    self.assertTrue(any([(m.text, Fraction(m.value)) for m in tag_numbers(t, "he")] == [(t, Fraction(top, bottom))] for t in texts),
+                                    (gender, top, bottom, texts))
+        # a whole number of halves has no part word; every other value is written
+        self.assertEqual({(top, bottom) for _, top, bottom in refused}, {(top, 2) for top in range(2, 601, 2)})
 
     def test_a_half_with_a_whole_of_a_thousand_or_more_is_refused(self):
         # 10001/2 = 5000.5: the reader reads «חמשת אלפים וחצי» as 5500, so the writer has no words for it

@@ -835,7 +835,7 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
         number = digits.add(whole, "1") if "{next}" in form else whole
         if digits.compare(number, spec.get("mixed_words_below", "100")) < 0:  # hi: below a hundred, "सवा सौ" is 125
             return form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))
-    count = writer.render(spec.get("numerator", ruleset), top)
+    count = writer.render(spec.get("numerator_by_denominator", {}).get(bottom) or spec.get("numerator", ruleset), top)
     single = spec.get("single", "")
     if bottom not in spec["named"] and "by_count" in spec:  # the case of the part follows the numerator (pl, cs)
         name = next(rule["ruleset"] for rule in spec["by_count"] if re.fullmatch(rule["count"], top))

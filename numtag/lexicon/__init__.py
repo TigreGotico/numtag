@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 27
+FORMAT_VERSION = 28
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -745,6 +745,7 @@ FRACTION_KEYS = frozenset((
     "words",
     "mixed_words",
     "mixed_words_below",
+    "numerator_by_denominator",
     "mixed_words_not_after_round",
     "mixed_named",
     "denominator",
@@ -896,6 +897,9 @@ def _check_writer(lang: str, writer: dict) -> None:
     for rule in [*fraction.get("by_count", []), *(r for rules in fraction.get("variant_by_count", []) for r in rules)]:
         if rule["ruleset"] not in writer["rulesets"]:
             raise ValueError(f"{lang}: the fraction names the unknown rule set {rule['ruleset']!r}")
+    for name in fraction.get("numerator_by_denominator", {}).values():
+        if name not in writer["rulesets"]:
+            raise ValueError(f"{lang}: the fraction names the unknown rule set {name!r}")
 
 
 def _read(lang: str) -> dict:
