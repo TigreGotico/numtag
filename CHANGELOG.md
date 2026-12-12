@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.4a1](https://github.com/TigreGotico/numtag/tree/4.19.4a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.3a1...4.19.4a1)
+
+**Merged pull requests:**
+
+- fix\(fy\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#846](https://github.com/TigreGotico/numtag/pull/846) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.3a1](https://github.com/TigreGotico/numtag/tree/4.19.3a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.2a1...4.19.3a1)
@@ -721,7 +729,6 @@
 
 - feat\(ar\): ordinals [\#580](https://github.com/TigreGotico/numtag/pull/580) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat: script-written writer agreement summary [\#577](https://github.com/TigreGotico/numtag/pull/577) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(ar\): oblique case and joined hundreds [\#575](https://github.com/TigreGotico/numtag/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
