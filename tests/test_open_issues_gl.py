@@ -1,5 +1,7 @@
 """Strict xfails for open issues that have no test yet. Each expected value is typed by hand from the issue."""
 
+import pytest
+
 from numtag import tag_numbers, spell
 from numtag.writer import SpokenForm
 
@@ -13,3 +15,10 @@ def test_two_word_denominator_reads_as_one_fraction():
     """#573: gl: read the two-word denominator «dez milésimas» (0.0183)."""
     # one hundred eighty-three ten-thousandths = 0.0183
     assert values("cento oitenta e tres dez milésimas", "gl") == ["0.0183"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#852: gl: 10^-7 and 10^-8 read «unha millonésima», 10^-6")
+def test_a_decimal_of_ten_to_the_minus_seven_reads_back_to_its_value():
+    for value, places in (("0.0000001", 7), ("0.00000001", 8)):
+        for spelling in spell(value, "gl", places=places, decimals="fraction"):
+            assert values(spelling.text, "gl") == [value.rstrip("0")], spelling.text
