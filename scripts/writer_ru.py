@@ -76,6 +76,12 @@ FRACTION_SOURCE = (
     "reads the fraction 1/2, 1/3 or 1/4 as \"половина\", \"треть\" or \"четверть\", and none prints \"два с половиной\", "
     "\"три с половиной\" or any whole number with \"с половиной\" above \"один с половиной\"; they read back to their "
     "fractions")
+MIXED_SOURCE = (ROSENTAL + ", п. 3: \"три целых и шесть седьмых\"; Русская грамматика (1980), Гр-80 §§ 1366–1383: \"три целых и "
+                "двадцать пять сотых\" and § 1383: \"по три (и по три) с половиной\"; Gramota.ru, question 320681: "
+                "\"четыре целых и двадцать пять сотых\". An improper fraction whose count and ordinal make one ordinal "
+                "(\"двадцать третьих\" is also the 23rd) reads as the whole part with \"целых и\" and the rest "
+                "(\"шесть целых и две трети\"), as \"с половиной\" for a rest of one half, and as the whole number with "
+                "no rest. SILVER: no saved text says that the mixed form replaces the plain one for these fractions")
 FRACTION_WORDS = {"2/3": "две трети", "3/2": "полтора"}
 WHOLE_WORDS = ("один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять", "одиннадцать",
                "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать",
@@ -329,10 +335,11 @@ def main():
         "fraction": {"mixed": False, "limit": 10, "single": "одна {denominator}", "plural": {"ья": "ьих", "ая": "ых"},
                      "named": {}, "denominator": "{cardinal}", "ruleset": "ordinal-f-nominative",
                      "numerator": "cardinal-f", "words": FRACTION_WORDS, "variant_words": variant_fractions(),
+                     "mixed_for_ordinals": {"whole": {"one": "целая", "other": "целых"}, "joiner": "и", "half": "с половиной"},
                      "source": ROSENTAL + ", п. 3: \"Д р о б н ы е числительные пишутся раздельно, например: две "
                                "пятых ( 2/ 5)\": the numerator in the feminine, the denominator an ordinal, in the "
                                "nominative singular after one (" + PLURAL + ") and in the genitive plural after any "
-                               "other count. " + FRACTION_SOURCE},
+                               "other count. " + FRACTION_SOURCE + ". " + MIXED_SOURCE},
     }
     splice(LEXICON, block, check=check)
 
