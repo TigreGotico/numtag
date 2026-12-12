@@ -4824,10 +4824,10 @@ class TestPersian(unittest.TestCase):
         self.assertEqual(self.say("0.000002", places=6), ["صفر ممیز صفر صفر صفر صفر صفر دو"])
         with self.assertRaises(writer_module.UnsupportedFormError):
             spell("20.5", "fa", decimals="fraction")
-        # «صد هزارم» is the ordinal 100000th, and «میلیون و نیم» is 1.5 million
-        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج"])
+        # `places` pads no decimals, so 0.5 reads as written; «میلیون و نیم» is 1.5 million
+        self.assertEqual(self.say("0.5", places=3), ["صفر ممیز پنج", "پنج دهم"])
         self.assertEqual(self.say("0.100"), ["صفر ممیز یک صفر صفر"])
-        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک"])
+        self.assertEqual(self.say("1000000.1", places=3), ["یک میلیون ممیز یک", "یک میلیون و یک دهم"])
         self.assertEqual(self.say("1000000.5")[-1], "یک میلیون و پنج دهم")
         self.assertEqual(self.say("0.011", places=1), ["صفر ممیز صفر یک", "یک صدم"])
 
