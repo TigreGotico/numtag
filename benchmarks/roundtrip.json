@@ -1091,8 +1091,8 @@
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 62,
-   "spellings": 20
+   "not_written": 1,
+   "spellings": 81
   },
   "negative": {
    "examples": [],
@@ -1101,10 +1101,32 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [],
-   "failures": 0,
-   "not_written": 25,
-   "spellings": 9
+   "examples": [
+    {
+     "read": [
+      "cardinal 11"
+     ],
+     "text": "האחד עשר",
+     "value": "11"
+    },
+    {
+     "read": [
+      "cardinal 11"
+     ],
+     "text": "אחד עשר",
+     "value": "11"
+    },
+    {
+     "read": [
+      "cardinal 12"
+     ],
+     "text": "השנים עשר",
+     "value": "12"
+    }
+   ],
+   "failures": 48,
+   "not_written": 1,
+   "spellings": 57
   }
  },
  "hi": {
