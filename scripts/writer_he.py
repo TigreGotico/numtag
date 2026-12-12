@@ -227,7 +227,9 @@ SILVER_OVER = ("SILVER: no saved text prints a denominator of 11 to 15 or of 17 
                                                                                                           "אחת חלקי עשרים", "שבע חלקי אלף"))
 SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «שני שלישים», «שני רבעים», «שלושה רבעים» and «שלוש חמישיות»: the "
                    "counts of 2 to 10 over 3 and 4 and of 1 to 10 over 5 to 8, 9, 10, 100 and 1000 follow the printed pattern, and the count «אחת» "
-                   "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
+                   "before a part word («אחת חמישית») is no printed spelling; the counts of 11 and more over 3 and 4, a masculine cardinal before the part word, "
+                   "follow the same pattern and no saved text prints one: " + silver("שלושים ושניים שלישים", "ארבעים ושלושה רבעים")
+                   + "; no saved text prints "
                    + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
              "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. Hebrew Wikipedia prints the plural spelling «תשיעיות» in the digit sense only (the 9s of a decimal expansion): "
