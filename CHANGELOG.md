@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.7a1](https://github.com/TigreGotico/numtag/tree/4.19.7a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.6a2...4.19.7a1)
+
+**Merged pull requests:**
+
+- fix\(ru\): read fractions with a compound numerator or denominator [\#856](https://github.com/TigreGotico/numtag/pull/856) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.6a2](https://github.com/TigreGotico/numtag/tree/4.19.6a2) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.6a1...4.19.6a2)
@@ -740,10 +748,6 @@
 ## [0.60.0a1](https://github.com/TigreGotico/numtag/tree/0.60.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.59.1a2...0.60.0a1)
-
-**Merged pull requests:**
-
-- feat\(ar\): ordinals [\#580](https://github.com/TigreGotico/numtag/pull/580) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
