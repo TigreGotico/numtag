@@ -1091,8 +1091,8 @@
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 1,
-   "spellings": 81
+   "not_written": 0,
+   "spellings": 82
   },
   "negative": {
    "examples": [],

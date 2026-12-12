@@ -1,5 +1,5 @@
 {
-  "format_version": 26,
+  "format_version": 27,
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
     "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml, spellout-numbering: \"1000000000000000000: =#,##0=;\": a comma groups the digits."},

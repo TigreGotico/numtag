@@ -2750,7 +2750,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 26, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 27, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2764,13 +2764,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 26, "extends": "id"})
+        variants.write("variant", {"format_version": 27, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 26, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 27, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -4980,7 +4980,6 @@ class TestHebrew(unittest.TestCase):
         # CLDR RBNF he: «2: שני;»
         self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("שני", "he")], [("שני", "2", Kind.ORDINAL)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#783: «שלוש תשיעיות» reads as the count only")
     def test_the_plural_of_a_ninth_reads_back(self):
         # Hebrew Wikipedia: «כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות»; the entry «תשיעית» is a part word
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שלוש תשיעיות", "he")], [("שלוש תשיעיות", Fraction(1, 3))])
@@ -5037,6 +5036,44 @@ class TestHebrew(unittest.TestCase):
         self.assertEqual(self.say(10 ** 15 - 1)[0], "תשע מאות תשעים ותשעה טריליון תשע מאות תשעים ותשעה מיליארד "
                          "תשע מאות תשעים ותשעה מיליון תשע מאות תשעים ותשעה אלף תשע מאות תשעים ותשע")
         self.assertEqual([(m.text, m.value) for m in tag_numbers("שני קוודריליון", "he")], [("שני קוודריליון", "2000000000000000")])
+
+    def test_the_plural_of_a_ninth(self):
+        # Hebrew Wikipedia «שבר עשרוני»: «אינסוף תשיעיות»; «שלוש חמישיות» for the count of a fraction over 5 or more
+        self.assertEqual(self.say("2/9"), ["שתי תשיעיות"])
+        self.assertEqual(self.say("3/9"), ["שלוש תשיעיות"])
+        self.assertEqual(self.say("8/9"), ["שמונה תשיעיות"])
+        self.assertEqual(self.say("2/6"), ["שתי שישיות"])
+        self.assertEqual(self.say("3/7"), ["שלוש שביעיות"])
+
+    def test_a_number_over_one_with_a_rest_is_a_mixed_number(self):
+        # 11/3 = 3 + 2/3; 10/9 = 1 + 1/9; 11/4 = 2 + 3/4; 7/5 = 1 + 2/5; 4/3 = 1 + 1/3; the whole is feminine, masculine for gender="masculine"
+        self.assertEqual(self.say("11/3"), ["שלוש ושני שלישים"])
+        self.assertEqual(self.say("11/3", gender="masculine"), ["שלושה ושני שלישים"])
+        self.assertEqual(self.say("10/9"), ["אחת ותשיעית"])
+        self.assertEqual(self.say("11/4"), ["שתיים ושלושה רבעים"])
+        self.assertEqual(self.say("7/5"), ["אחת ושתי חמישיות"])
+        self.assertEqual(self.say("4/3"), ["אחת ושליש", "ארבעה שלישים"])
+        self.assertEqual(self.say("5/4"), ["אחת ורבע", "חמישה רבעים"])
+        self.assertEqual(self.say("6/3"), ["שישה שלישים"])
+        self.assertEqual(self.read("שלוש ושני שלישים"), [("שלוש ושני שלישים", "11/3")])
+
+    def test_a_rest_of_two_parts_or_more_after_a_round_whole_is_not_a_mixed_number(self):
+        # «עשרים ושני שלישים» reads 22/3, so 62/3 = 20 + 2/3 has no words over thirds; over fifths the count form reads back
+        self.assertEqual(self.read("עשרים ושני שלישים"), [("עשרים ושני שלישים", "22/3")])
+        for value in ("62/3", "83/4"):
+            with self.assertRaises(writer_module.UnsupportedFormError):
+                spell(value, "he")
+        self.assertEqual(self.say("102/5"), ["מאה ושתיים חמישיות"])
+        self.assertEqual(self.say("41/2"), ["עשרים וחצי"])
+        self.assertEqual(self.say("61/3"), ["עשרים ושליש"])
+
+    def test_a_half_with_a_whole_of_a_thousand_or_more_is_refused(self):
+        # 10001/2 = 5000.5: the reader reads «חמשת אלפים וחצי» as 5500, so the writer has no words for it
+        self.assertEqual(self.read("חמשת אלפים וחצי"), [("חמשת אלפים וחצי", "5500")])
+        for value in ("2001/2", "10001/2", "2000000000001/2"):
+            for gender in ("feminine", "masculine"):
+                with self.assertRaises(writer_module.UnsupportedFormError):
+                    spell(value, "he", gender=gender)
 
     def test_every_half_follows_the_call_gender(self):
         # the count with no noun is feminine («שלוש וחצי»); gender="masculine" gives «שלושה וחצי», the form of «שלושה חדרים וחצי»
@@ -5113,7 +5150,7 @@ class TestHebrew(unittest.TestCase):
                           "אחת חמישית", "שבע עשיריות", "שלוש מאיות"])
 
     def test_a_fraction_with_no_part_word_is_refused(self):
-        for fraction in ("2/9", "0/5", "4/2", "11/3", "1/1", "2001/2"):
+        for fraction in ("0/5", "4/2", "1/1", "2001/2", "10001/2"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "he")
 
@@ -5148,15 +5185,24 @@ class TestHebrew(unittest.TestCase):
                 for text in self.ordinal(value, gender=gender):
                     if [(m.text, m.value, m.kind) for m in tag_numbers(text, "he")] != [(text, str(value), kind)]:
                         failures.append(("ordinal", gender, value, text))
-        for top in range(1, 61):
-            for bottom in (*range(2, 31), 100, 1000, 1001):
+        for gender in ("feminine", "masculine"):
+            for top in range(1, 91):
+                for bottom in (*range(2, 31), 100, 1000, 1001):
+                    try:
+                        texts = self.say(f"{top}/{bottom}", gender=gender)
+                    except ValueError:
+                        continue
+                    for text in texts:
+                        if [str(Fraction(m.value)) for m in tag_numbers(text, "he")] != [str(Fraction(top, bottom))]:
+                            failures.append(("fraction", gender, f"{top}/{bottom}", text))
+            for top in [*range(1, 4002, 2), *(2 * 10 ** k + 1 for k in range(4, 13)), *random.Random(3).sample(range(1, 2 * 10 ** 12, 2), 300)]:
                 try:
-                    texts = self.say(f"{top}/{bottom}")
+                    texts = self.say(f"{top}/2", gender=gender)
                 except ValueError:
                     continue
                 for text in texts:
-                    if [str(Fraction(m.value)) for m in tag_numbers(text, "he")] != [str(Fraction(top, bottom))]:
-                        failures.append(("fraction", f"{top}/{bottom}", text))
+                    if [(m.text, str(Fraction(m.value))) for m in tag_numbers(text, "he")] != [(text, str(Fraction(top, 2)))]:
+                        failures.append(("half", gender, f"{top}/2", text))
         for value in ("0.5", "3.05", "-2.25", "12.345"):
             for text in self.say(value):
                 if self.read(text) != [(text, value)]:
