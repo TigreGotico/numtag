@@ -32,11 +32,11 @@ uv pip install --prerelease=allow numtag
 
 `img/plot_benchmark_floors.py` makes this figure from `tests/hf_benchmark_floor.json`. The public dataset [TigreGotico/numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) holds sentences with their numbers, at the revision that the file pins. A gold row cites a source. An LLM wrote and checked each silver row. The benchmark has 1611 gold rows and 3252 silver rows for reading. Each bar is the row-weighted mean of the floors of its kinds. A floor is the lowest share of rows of one kind that CI accepts, so the true score is equal to the floor or higher. The label of each language gives its count of gold rows: a gold bar of 100 % on a few rows is weak evidence. The rules were tuned on these rows too, so the floors are in-sample and not held-out.
 
-Of 18578 spellings that `spell` writes in 53 languages, 18044 (97.1 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language and the known causes of each failure.
+Of 18585 spellings that `spell` writes in 53 languages, 18051 (97.1 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language and the known causes of each failure.
 
 These limits apply:
 
-- 2308 source fields in 31 of the 59 lexicons are SILVER: no saved source gives the word or rule. A further 1734 source fields in 49 lexicons cite a source and mark one part SILVER.
+- 2308 source fields in 31 of the 59 lexicons are SILVER: no saved source gives the word or rule. A further 1735 source fields in 49 lexicons cite a source and mark one part SILVER.
 - 6 lexicons have no writer: el, eo, lt, mt, sq, sr. `spell` raises `NoWriterError` for them, and `capabilities` tells it first ([errors.md](errors.md)).
 
 ## Scope

@@ -3124,14 +3124,15 @@ class TestRussian(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "ru", **kw)[0].text
 
-    def test_a_fraction_of_decimals_keeps_the_zeros_and_follows_places(self):
+    def test_a_fraction_of_decimals_keeps_the_zeros_as_written_and_places_adds_none(self):
         fraction = {"decimals": "fraction"}
         for value, places, words in (
                 ("2.50", 2, "две целых пятьдесят сотых"), ("3.10", 2, "три целых десять сотых"),
-                ("1.500", 3, "одна целая пятьсот тысячных"), ("2.5", 2, "две целых пятьдесят сотых"),
+                ("1.500", 3, "одна целая пятьсот тысячных"), ("2.5", 2, "две целых пять десятых"),
                 ("2.50", None, "две целых пятьдесят сотых"), ("2.5", None, "две целых пять десятых"),
                 ("1.500", None, "одна целая пятьсот тысячных"), ("2.504", 2, "две целых пятьдесят сотых"),
-                ("2.5", 3, "две целых пятьсот тысячных")):
+                ("2.5", 3, "две целых пять десятых"), ("0.5", 3, "ноль целых пять десятых"),
+                ("1.5", 5, "одна целая пять десятых")):
             self.assertEqual(self.say(value, places=places, **fraction), words, (value, places))
 
     def test_a_fraction_of_decimals_with_trailing_zeros_in_every_case(self):
@@ -3142,6 +3143,27 @@ class TestRussian(unittest.TestCase):
             self.assertEqual(self.say("2.50", decimals="fraction", places=2, case=case, gender="masculine"), words, case)
         self.assertEqual(self.say("1.500", decimals="fraction", places=3, case="instrumental", gender="masculine"),
                          "одной целой пятьюстами тысячными")
+
+    def test_idiomatic_fractions_follow_the_printed_forms(self):
+        """Gramota.ru, questions 237066 and 229776: «две трети», «две третьих»; Русская грамматика (1980), § 1373:
+        «полтора (один с половиной)»."""
+        def all_of(value):
+            return [s.text for s in spell(value, "ru")]
+        self.assertEqual(all_of("2/3"), ["две трети", "две третьих"])
+        self.assertEqual(all_of("3/4"), ["три четвёртых"])
+        self.assertEqual(all_of("1/2"), ["одна вторая", "половина"])
+        self.assertEqual(all_of("1/3"), ["одна третья", "треть"])
+        self.assertEqual(all_of("1/4"), ["одна четвёртая", "четверть"])
+        self.assertEqual(all_of("3/2"), ["полтора", "один с половиной", "полторы", "три вторых"])
+        self.assertEqual(all_of("5/2"), ["пять вторых", "два с половиной"])
+        self.assertEqual(all_of("41/2"), ["сорок одна вторая", "двадцать с половиной"])
+
+    def test_every_idiomatic_fraction_reads_back(self):
+        for value in ("1/2", "1/3", "1/4", "2/3", "3/2", "5/2", "9/2"):
+            for spelling in spell(value, "ru"):
+                mention, = tag_numbers(spelling.text, "ru")
+                self.assertEqual((Fraction(mention.value), mention.char_span), (Fraction(value), (0, len(spelling.text))),
+                                 spelling.text)
 
     def test_cardinals_agree_with_the_scale_noun(self):
         self.assertEqual([self.say(n) for n in ("21", "2000", "5000", "21000", "2000000", "5000000")],

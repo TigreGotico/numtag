@@ -2014,7 +2014,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 8
+   "spellings": 9
   },
   "fraction": {
    "examples": [
@@ -2045,7 +2045,7 @@
    ],
    "failures": 37,
    "not_written": 0,
-   "spellings": 82
+   "spellings": 88
   },
   "negative": {
    "examples": [],

@@ -643,7 +643,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
     if "/" in value:
         return _fraction(writer, ruleset, value, maximum)
     negative, whole, fraction = _split(value)
-    pad = places if decimals == "fraction" else None
+    pad = places if decimals == "fraction" and places is not None and len(fraction) > places else None
     places = writer.decimal["places"] if places is None else places
     if form is SpokenForm.ORDINAL:
         return _ordinal(writer, ruleset, negative, whole, fraction, spec)
