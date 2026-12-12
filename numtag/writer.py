@@ -509,11 +509,19 @@ def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
     total = digits.add(digits.multiply(whole, denominator), numerator)
     if (word := spec.get("words", {}).get(f"{total}/{denominator}")) is not None:
         return [word]  # a named word replaces the mixed form: hi "डेढ़ (साढ़े एक नहीं)"
-    form = spec.get("mixed_words", {}).get(f"{numerator}/{denominator}")
+    form = _mixed_form(spec, whole, numerator, denominator)
     number = digits.add(whole, "1") if form and "{next}" in form else whole
     if form and number != "0" and digits.compare(number, spec.get("mixed_words_below", "100")) < 0:
         return [form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))]
     return []
+
+
+def _mixed_form(spec: dict, whole: str, rest: str, bottom: str) -> str | None:
+    """The ``mixed_words`` text of the rest, unless the lexicon leaves it out after a whole part that ends in 0."""
+    key = f"{rest}/{bottom}"
+    if key in spec.get("mixed_words_not_after_round", ()) and whole.endswith("0"):
+        return None
+    return spec.get("mixed_words", {}).get(key)
 
 
 @cache
@@ -823,7 +831,7 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
     if (word := spec.get("words", {}).get(f"{top}/{bottom}")) is not None:  # bn "আধা" is 1/2
         return word
     whole, rest = digits.divide_whole(top, bottom)
-    if whole != "0" and (form := spec.get("mixed_words", {}).get(f"{rest}/{bottom}")):  # hi "सवा दो" is 9/4
+    if whole != "0" and (form := _mixed_form(spec, whole, rest, bottom)):  # hi "सवा दो" is 9/4
         number = digits.add(whole, "1") if "{next}" in form else whole
         if digits.compare(number, spec.get("mixed_words_below", "100")) < 0:  # hi: below a hundred, "सवा सौ" is 125
             return form.replace("{whole}", writer.render(ruleset, whole)).replace("{next}", writer.render(ruleset, number))

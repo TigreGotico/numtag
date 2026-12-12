@@ -126,7 +126,7 @@ MAXIMUM = "9" * 18
 ORD_M = ("ראשון", None, "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני", "תשיעי", "עשירי")
 ORD_FEM = ("ראשונה", "שנייה", "שלישית", "רביעית", "חמישית", "שישית", "שביעית", "שמינית", "תשיעית", "עשירית")
 PART_ONE = {5: "חמישית", 6: "שישית", 7: "שביעית", 8: "שמינית", 9: "תשיעית", 10: "עשירית", 100: "מאית", 1000: "אלפית"}
-PART_MANY = {5: "חמישיות", 6: "שישיות", 7: "שביעיות", 8: "שמיניות", 10: "עשיריות", 100: "מאיות"}
+PART_MANY = {5: "חמישיות", 6: "שישיות", 7: "שביעיות", 8: "שמיניות", 9: "תשיעיות", 10: "עשיריות", 100: "מאיות"}
 
 COUNT = (hewiki("והצורה הבסיסית שלהם כאשר סופרים היא בנקבה") + "; "
          + meir("native speakers of Hebrew tend to use the (shorter) feminine forms of the numerals, irrespective of the gender of the head noun")
@@ -230,8 +230,13 @@ SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «ש�
                    "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
                    + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
-             "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. The reader reads no plural of «תשיעית» ({NINTH}), "
-             "so the writer has no rule for it and raises UnsupportedFormError; «שבע חלקי אלף» stands for the plural of «אלפית». "
+             "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. The plural of «תשיעית» is «תשיעיות»: "
+             + wiki("hewiki-שבר_עשרוני.txt", "Hebrew Wikipedia, «שבר עשרוני»", "אינסוף תשיעיות בסופו") + "; the reader reads it. The reader reads no plural of "
+             "«אלפית» ({THOUSANDTH}); «שבע חלקי אלף» stands for it. A number over 1 with a rest below its denominator is the whole count, «ו» and the rest "
+             "(«שלוש ושני שלישים» is 11/3, «אחת ותשיעית» is 10/9), as «שלושה וחצי» is the printed mixed number; the whole takes the gender of the call. After a whole that ends in 0 a count of the rest joins the whole («עשרים ושני שלישים» reads 22/3), so "
+             "the rests of two parts or more are left out there and the fraction reads as the part words, or raises UnsupportedFormError over 3 or 4. "
+             "SILVER: no saved text prints " + silver("שלוש ושני שלישים", "אחת ותשיעית", "אחת ושליש", "שתיים ורבע", "אחת ושתי חמישיות", "שתיים ושלוש תשיעיות")
+             + ". A whole of 1000 or more before a half is refused: the reader reads «חמשת אלפים וחצי» as 5500, so 10001/2 has no unambiguous words. "
              + SILVER_HALF + ". " + SILVER_OVER + ". The bare «חמישית» of Hebrew Wikipedia reads as the ordinal 5 ({FIFTH}), so 1/5 is «אחת חמישית». «אפס חמישיות» reads as the cardinal 0 only ({ZERO}), so the writer writes no fraction with the count 0")
 
 SILVER_FRACTION_CHECK = [f"{U_F[n]} {PART_MANY[d]}" for d in PART_MANY for n in range(3, 11)] + [f"שתי {w}" for w in PART_MANY.values()] + [f"אחת {w}" for w in PART_ONE.values()]
@@ -326,9 +331,31 @@ def fraction_words():
     words = {"1/2": "חצי", "1/3": "שליש", "1/4": "רבע", "2/3": "שני שלישים", "2/4": "שני רבעים"}
     for d, name in ((3, "שלישים"), (4, "רבעים")):
         for n in range(3, 11):
-            words[f"{n}/{d}"] = f"{U_M[n]} {name}"
+            if n < d or n % d == 0:  # a proper fraction or a whole number of parts; any other count over 3 or 4 is a mixed number
+                words[f"{n}/{d}"] = f"{U_M[n]} {name}"
     words |= {f"2/{d}": f"שתי {w}" for d, w in PART_MANY.items()}
     return words
+
+
+def part_text(rest: int, d: int) -> str:
+    """The fraction word of a rest of ``rest`` parts of 1/d, after the «ו» of a mixed number."""
+    if rest == 1:
+        return {3: "שליש", 4: "רבע"}.get(d) or PART_ONE[d]
+    if d in (3, 4):
+        return {2: "שני"}.get(rest, U_M[rest]) + " " + {3: "שלישים", 4: "רבעים"}[d]
+    return ("שתי" if rest == 2 else U_F[rest]) + " " + PART_MANY[d]
+
+
+def mixed_words():
+    """A number over 1 with a rest of 1 to d - 1 parts: the whole count, «ו» and the rest («שלוש ושני שלישים» is 11/3)."""
+    words = {"1/2": "{whole} וחצי"}
+    words |= {f"{r}/{d}": "{whole} ו" + part_text(r, d) for d in range(3, 11) for r in range(1, d)}
+    return words
+
+
+def variant_words():
+    """The count over 3 or 4 of the earlier writer, after the mixed number: «ארבעה שלישים» is 4/3."""
+    return {f"{n}/{d}": [f"{U_M[n]} {name}"] for d, name in ((3, "שלישים"), (4, "רבעים")) for n in range(4, 11) if n > d and n % d}
 
 
 sets = [cardinal("f", False), cardinal("f", True), cardinal("m", False), cardinal("m", True),
@@ -376,7 +403,8 @@ block = {
     },
     "decimal": {"word": "נקודה", "places": 3, "read": "digits", "source": fill(DECIMAL)},
     "fraction": {"mixed": False, "limit": 10, "single": "{denominator}", "named": {}, "words": fraction_words(),
-                 "mixed_words": {"1/2": "{whole} וחצי"}, "mixed_words_below": "1000", "numerator": "cardinal-f",
+                 "mixed_words": mixed_words(), "mixed_words_not_after_round": [k for k in mixed_words() if k != "1/2" and not k.startswith("1/")],
+                 "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f",
                  "denominator": "{cardinal}",
                  "by_count": [{"count": "0", "ruleset": "no-rule"}, {"count": "1", "ruleset": "part-one"}, {"count": r"\d+", "ruleset": "part-many"}],
                  "source": fill(FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE)},
