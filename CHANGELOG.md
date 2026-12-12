@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.8a1](https://github.com/TigreGotico/numtag/tree/4.19.8a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.7a1...4.19.8a1)
+
+**Merged pull requests:**
+
+- fix\(ru\): write a fraction that reads as an ordinal as a mixed number [\#859](https://github.com/TigreGotico/numtag/pull/859) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.7a1](https://github.com/TigreGotico/numtag/tree/4.19.7a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.6a2...4.19.7a1)
@@ -732,10 +740,6 @@
 ## [0.60.0a4](https://github.com/TigreGotico/numtag/tree/0.60.0a4) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.0a3...0.60.0a4)
-
-**Merged pull requests:**
-
-- feat\(oc\): cardinal writer [\#581](https://github.com/TigreGotico/numtag/pull/581) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.0a3](https://github.com/TigreGotico/numtag/tree/0.60.0a3) (2026-12-03)
 
