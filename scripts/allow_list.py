@@ -1626,15 +1626,17 @@ def category_hu(row, got):
 FI_K = "Kotus, Kielitoimiston ohjepankki (Papers/Languages/Uralic/Finnish/), «Luvut ja numerot: "
 FI_WP = "English Wikipedia, «Finnish numerals» (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikipedia-Finnish_numerals.rendered.txt), line 461"
 SRC.update({
- "fi_thousands_space": FI_K + "pitkät luvut ääneen luettaessa», Koko ohje: \"kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen\", \"kolmetuhatta neljäsataakuudessakymmenessä\": a space follows the thousands when the number goes on; ovos-number-parser writes the thousands and the rest as one word.",
- "fi_scale_one": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-cardinal \"1000000: << miljoona[ >>];\", \"1000000000: << miljardi[ >>];\", \"1000000000000: << biljoona[ >>];\": a scale word after 1 has its count, «yksi miljoona»; ovos-number-parser writes the scale word alone.",
+ "fi_thousands_space": FI_K + "pitkät luvut ääneen luettaessa», Koko ohje: \"kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolmeen\", \"kolmetuhatta neljäsataakuudessakymmenessä\", \"3 760. [kolmastuhannes seitsemässadaskuudeskymmenes ~ kolmetuhatta seitsemänsataakuudeskymmenes]\": a space follows the thousands part when the rest has several parts, and numtag writes it so. The sources conflict for a rest of one word. The same Kotus page prints \"3 006:ta [kolmeatuhattakuutta]\" solid, and \"(epäselvempi: kolmetuhattakuutta)\". English Wiktionary, entries «tuhat» (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-fi-tuhat.wikitext) and «yksi» (Papers/Languages/Uralic/Finnish/wiktionary_fi_yksi.md), lists the compound \"tuhatyksi\". The only source for a spaced «tuhat yksi» is Wiktionary Module:number list/data/fi (Papers/Languages/Uralic/Finnish/wiktionary_module_number_list_data_fi.lua), make_first_decade, line 401: 'local separator = base >= 1000 and \" \" or \"\"'. English Wikipedia, «Finnish numerals» (line 243) prints \"3721 is kolme-tuhatta-seitsemän-sataa-kaksi-kymmentä-yksi (actually written as one long word with no dashes in between)\". numtag keeps the space first, as before, and writes the one word as its variant; ovos-number-parser writes only the one word, for every number with a part after the thousands.",
  "fi_ordinal_space": FI_WP + ": \"kolmas-kymmenes-kahdes miljoonas viides-sadas-kolmas-kymmenes-neljäs-tuhannes seitsemäs-sadas-viides-kymmenes-kuudes\"; " + FI_K + "pitkät luvut ääneen luettaessa»: \"3 400. [kolmastuhannes neljässadas]\": a space separates a scale ordinal from its count and from the rest, and a space follows «tuhannes» when the number goes on; ovos-number-parser writes one word.",
- "fi_ordinal_count": FI_WP + ": \"kolmas-kymmenes-kahdes miljoonas\"; " + FI_K + "järjestysluvut», Ensimmäinen ja yhdes, toinen ja kahdes: \"Järjestyslukumuotoja yhdes ja kahdes käytetään varsinkin luvuissa yhdestoista ja kahdestoista, kahdeskymmenes, kahdessadas jne.\": the count of «tuhannes» or of a scale ordinal ends in «yhdes» or «kahdes»; ovos-number-parser writes «ensimmäinen» and «toinen» there.",
+ "fi_ordinal_count": FI_WP + ": \"kolmas-kymmenes-kahdes miljoonas\"; " + FI_K + "järjestysluvut», Ensimmäinen ja yhdes, toinen ja kahdes: \"Järjestyslukumuotoja yhdes ja kahdes käytetään varsinkin luvuissa yhdestoista ja kahdestoista, kahdeskymmenes, kahdessadas jne.\": the count of «tuhannes» or of a scale ordinal ends in «yhdes» or «kahdes»; ovos-number-parser writes «ensimmäinen» and «toinen» there, and numtag writes that spelling as its variant.",
  "fi_ordinal_negative": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-ordinal \"-x: miinus >>;\": numtag writes the minus word and the ordinal; ovos-number-parser returns the digits.",
- "fi_fraction_part": FI_K + "murtoluvut», Ohje lyhyesti: \"Muiden murtolukujen lopussa on -nnes, tai ne ilmaistaan osa-loppuisina yhdyssanoina:\", \"kolme neljännestä ~ kolme neljäsosaa\": the part word ends in -osa, in the partitive -osaa after a count other than 1; ovos-number-parser writes the bare ordinal, which is no fraction word.",
+ "fi_fraction_part": FI_K + "murtoluvut», Ohje lyhyesti: \"Muiden murtolukujen lopussa on -nnes, tai ne ilmaistaan osa-loppuisina yhdyssanoina:\", \"kolme neljännestä ~ kolme neljäsosaa\": the part word ends in -osa, in the partitive -osaa after a count other than 1; English Wiktionary, entries «yhdestoistaosa», «kahdestoistaosa», «kolmastoistaosa», «viidestoistaosa», «kuudestoistaosa», «tuhannesosa», «miljoonasosa» and «miljardisosa» (Papers/Languages/Uralic/Finnish/wiktionary_fi_part_words.md): \"# [[eleventh]] {{gloss|one of eleven equal parts of a whole}}\", the same gloss for twelve, thirteen, fifteen and sixteen parts, \"# One [[thousandth]].\", \"# [[millionth]]\". SILVER: no saved text prints a part word from 20 to 99 or «neljästoistaosa», «seitsemästoistaosa», «kahdeksastoistaosa» and «yhdeksästoistaosa»; they follow the ordinal and «osa». ovos-number-parser writes the bare ordinal of the denominator, which is no fraction word, from 20 up.",
  "fi_fraction_single": FI_K + "murtoluvut»: the count stands before the part word, \"kolme neljäsosaa\"; numtag writes the count 1 too, «yksi yhdeksäsosa», and ovos-number-parser writes the part word alone.",
  "fi_fraction_improper": "numtag/lexicon/fi.json, the writer fraction object has \"mixed\": false: a fraction above one reads as the count and the part word, «neljä kolmasosaa», which reads back to its value; ovos-number-parser writes a whole part and «ja».",
- "fi_fraction_refused": "numtag/lexicon/fi.json, the writer rule sets part-one and part-other: a part word exists for the denominators 3 to 10, 100 and 1000, and «puoli» for 1/2 only; any other fraction raises UnsupportedFormError, a ValueError, as a compound part word does not read back (\"yksi yhdestoistaosa\" reads as the cardinal 1).",
+ "fi_fraction_refused": "numtag/lexicon/fi.json, the writer rule sets part-one and part-other: a part word exists for the denominators 3 to 20, 23 to 30, 33 to 40 and so on up to 93 to 99, 100, 1000, 10^6 and 10^9, and «puoli» for 1/2 with the odd halves above it; any other fraction raises UnsupportedFormError, a ValueError. No saved text prints a part word for a denominator above 20 that ends in 1 or 2, for 101 to 999, or for 10^4, 10^5 and 10^12 and above: the limit is the writer's, not a fact about Finnish. ovos-number-parser writes the count and the ordinal of the denominator.",
+ "fi_fraction_unread": "numtag/lexicon/fi.json, the writer rule sets part-one and part-other write the count and the part word after Kotus, «Luvut ja numerot: murtoluvut»; the reader takes a count below 1000 before a part word, so a count of 1000 or more reads as the count alone (numtag issue 820). ovos-number-parser writes the count and the ordinal of the denominator.",
+ "fi_fraction_even_half": "numtag/lexicon/fi.json, the writer rule sets part-one and part-other have no rule for the denominator 2: no saved text prints an even n/2 as a whole number or as a count of halves, so spell raises UnsupportedFormError, a ValueError. The odd halves are «puolitoista» and the whole part with «ja puoli» (Kotus, «Luvut ja numerot: numeroina vai kirjoitettuina sanoina?»: \"kaksi ja puoli senttimetriä\"); ovos-number-parser writes the numerator as a cardinal, then «toinen».",
+ "fi_fraction_puolitoista": "English Wiktionary, entry «puolitoista» (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-fi-puolitoista.wikitext): \"# [[one and a half]]\"; " + FI_K + "peruslukujen taivuttaminen», Tiesitkö? Viisikolmatta: \"Merkintätapa näkyy myös nykykielen ilmauksessa puolitoista.\": 3/2 is «puolitoista»; numtag writes «yksi ja puoli» as its variant (the pattern of «kaksi ja puoli senttimetriä» in Kotus, «numeroina vai kirjoitettuina sanoina?»), ovos-number-parser writes only that.",
  "fi_above_maximum": "numtag/lexicon/fi.json, the writer forms have the maximum 10^18 - 1, as CLDR RBNF fi (scripts/cldr/fi.xml) has no rule from 10^18 on; spell raises ValueError above it. ovos-number-parser returns the digits or raises NotImplementedError.",
  "fi_onp_digits": "CLDR RBNF fi (scripts/cldr/fi.xml), %spellout-cardinal \"1000000000000: << biljoona[ >>];\", %spellout-ordinal \"1000000000000: biljoonas[ >>];\": 10^15 reads «tuhat biljoonaa», the ordinal «tuhannes biljoonas»; ovos-number-parser returns the digits or raises NotImplementedError.",
  "fi_digits_number": "ovos-number-parser numbers_fi.py reads each decimal digit whatever `digits` says; numtag.spell(decimals=\"number\") reads the decimals as one number, as the call asks.",
@@ -1648,6 +1650,9 @@ def fi_reads(row, text):
         top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
         return Fraction(mentions[0].value) == top / bottom
     return Fraction(mentions[0].value) == Fraction(str(row["arg"]))
+def fi_part_word(bottom):
+    """Whether the fi writer has a part word for the denominator."""
+    return bottom in (*range(3, 21), 100, 1000, 10 ** 6, 10 ** 9) or 20 < bottom < 100 and bottom % 10 not in (1, 2)
 def category_fi(row, got):
     kw = row.get("kw", {})
     out, mine = row.get("out"), got.get("out")
@@ -1656,15 +1661,21 @@ def category_fi(row, got):
         top, bottom = (int(x) for x in row["arg"].split("/"))
         if bottom == 0: return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"}:
-            written = abs(bottom) in (*range(3, 11), 100, 1000) or (top, bottom) == (1, 2)
-            return "fi_fraction_refused" if not written and out is not None else None
+            if abs(bottom) == 2: return "fi_fraction_even_half" if top % 2 == 0 and out is not None else None
+            return "fi_fraction_refused" if not fi_part_word(abs(bottom)) and out is not None else None
         if out is None or mine is None: return None
         if top == 0: return "fi_fraction_part" if out == "nolla " + mine.split()[-1].removesuffix("osaa") else None
-        if not fi_reads(row, mine): return None
+        reads = fi_reads(row, mine)
+        if not reads and abs(top) < 1000: return None
+        if (abs(top), abs(bottom)) == (3, 2): return "fi_fraction_puolitoista" if out.endswith("yksi ja puoli") and mine.endswith("puolitoista") else None
         if abs(top) > abs(bottom) and " ja " in out: return "fi_fraction_improper"
-        if top == 1 and mine == "yksi " + out: return "fi_fraction_single"
-        if out.split()[:-1] == mine.split()[:-1] and mine.split()[-1] in (out.split()[-1] + "osa", out.split()[-1] + "osaa"): return "fi_fraction_part"
-        return None
+        spaced = re.sub(r"(tuhatta|tuhat)(?=\S)", r"\1 ", out)
+        reasons = ["fi_thousands_space"] * (spaced != out) + ["fi_fraction_unread"] * (not reads)
+        out = spaced
+        if top == 1 and mine == "yksi " + out: reasons.append("fi_fraction_single")
+        elif out.split()[:-1] == mine.split()[:-1] and mine.split()[-1] in (out.split()[-1] + "osa", out.split()[-1] + "osaa"): reasons.append("fi_fraction_part")
+        else: return None
+        return hr_key(reasons)
     if row["fn"] == "ordinal":
         if row.get("err") == "NotImplementedError":
             if got == {"err": "ValueError"}: return "fi_above_maximum" if int(row["arg"]) >= 10 ** 18 else None
@@ -1696,10 +1707,8 @@ def category_fi(row, got):
             reasons.append("fi_digits_number")
         spaced = re.sub(r"(tuhatta|tuhat)(?=\S)", r"\1 ", whole)
         if spaced != whole: reasons.append("fi_thousands_space")
-        counted = re.sub(r"(?<!\S)(?<!yksi )(miljoona|miljardi|biljoona)\b", r"yksi \1", spaced)
-        if counted != spaced: reasons.append("fi_scale_one")
-        if counted != mine_whole or not reasons: return None
-        if counted != whole and [m.value for m in tag_numbers(whole, "fi")] != [m.value for m in tag_numbers(mine_whole, "fi")]: return None
+        if spaced != mine_whole or not reasons: return None
+        if spaced != whole and [m.value for m in tag_numbers(whole, "fi")] != [m.value for m in tag_numbers(mine_whole, "fi")]: return None
         return hr_key(reasons)
     return None
 ET_R = "Rehemaa, Arvukirjutus (EKI, 2020; Papers/Languages/Uralic/Estonian/eki_rehemaa2020_arvukirjutus.pdf), p. 45: \"Nt üks kolmandik, kaks viiendikku, viis kaheteistkümnendikku.\""

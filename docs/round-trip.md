@@ -75,7 +75,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | et | 312/312 | 34/34 | 49/49 (36 not written) | 6/6 | 6/6 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fa | 309/309 | 69/69 | 22/22 (60 not written) | 6/6 | 6/6 |
-| fi | 208/208 | 39/39 | 21/21 (61 not written) | 5/5 | 5/5 |
+| fi | 211/211 | 39/39 | 75/75 (8 not written) | 6/6 | 5/5 |
 | fr-BE | 207/207 | 35/35 | 81/82 | 6/6 | 5/5 |
 | fr-CH | 227/227 | 35/35 | 81/82 | 6/6 | 5/5 |
 | fy | 207/207 | 34/34 | 17/17 (65 not written) | 5/5 | 5/5 |

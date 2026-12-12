@@ -4366,6 +4366,9 @@ class TestFinnish(unittest.TestCase):
         self.assertEqual(self.say(29153)[0], "kaksikymmentäyhdeksäntuhatta sataviisikymmentäkolme")
         self.assertEqual(self.say(3400)[0], "kolmetuhatta neljäsataa")
         self.assertEqual(self.say(3006), ["kolmetuhatta kuusi", "kolmetuhattakuusi"])
+        # the sources conflict for a rest of one word: Kotus prints 3006 solid, the spaced «tuhat yksi» rests on the
+        # Wiktionary module alone (make_first_decade); the space stays first, as on dev
+        self.assertEqual(self.say(1001), ["tuhat yksi", "tuhatyksi"])
 
     def test_millions_are_separate_words(self):
         # Wikipedia, «Finnish numerals»: «kolme-kymmentä-kaksi miljoonaa viisi-sataa-kolme-kymmentä-neljä-tuhatta
@@ -4400,9 +4403,65 @@ class TestFinnish(unittest.TestCase):
         self.assertEqual([self.say(f)[0] for f in ("1/2", "3/4")], ["puoli", "kolme neljäsosaa"])
 
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/11", "1/20", "1/200", "2/2", "3/2"):
+        # no saved text prints a part word for these; an even n/2 is a whole number
+        for fraction in ("1/21", "1/22", "1/31", "1/92", "1/101", "1/200", "1/10000", "1/1000000000000", "2/2", "4/2"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "fi")
+
+    def test_the_odd_halves(self):
+        # Kotus, numeroina vai kirjoitettuina sanoina: «kaksi ja puoli senttimetriä»; Kotus, peruslukujen taivuttaminen:
+        # «puolitoista»; the whole part of n/2 is (n - 1) / 2
+        self.assertEqual(self.say("3/2"), ["puolitoista", "yksi ja puoli"])
+        self.assertEqual([self.say(f) for f in ("5/2", "7/2", "-5/2", "41/2", "2001/2")],
+                         [["kaksi ja puoli"], ["kolme ja puoli"], ["miinus kaksi ja puoli"], ["kaksikymmentä ja puoli"],
+                          ["tuhat ja puoli"]])
+        self.assertEqual(self.say("-3/2"), ["miinus puolitoista"])
+
+    def test_part_words_of_eleven_to_nineteen(self):
+        # Wiktionary: «yhdestoistaosa» ("one of eleven equal parts"), «kahdestoistaosa», «kuudestoistaosa»; a count above 1
+        # takes the partitive: Kotus, murtoluvut, «kolme neljäsosaa»
+        self.assertEqual([self.say(f)[0] for f in ("1/11", "2/11", "1/12", "7/12", "1/13", "4/15", "5/16", "9/19")],
+                         ["yksi yhdestoistaosa", "kaksi yhdestoistaosaa", "yksi kahdestoistaosa",
+                          "seitsemän kahdestoistaosaa", "yksi kolmastoistaosa", "neljä viidestoistaosaa",
+                          "viisi kuudestoistaosaa", "yhdeksän yhdeksästoistaosaa"])
+
+    def test_part_words_from_twenty_on_are_the_ordinal_and_osa(self):
+        # Kotus, järjestysluvut: «46. [neljäskymmeneskuudes]»; the part word is the ordinal and «osa» (Kotus, murtoluvut)
+        self.assertEqual([self.say(f)[0] for f in ("1/20", "1/23", "3/24", "1/25", "7/30", "1/99", "1/1000000",
+                                                   "3/1000000000")],
+                         ["yksi kahdeskymmenesosa", "yksi kahdeskymmeneskolmasosa", "kolme kahdeskymmenesneljäsosaa",
+                          "yksi kahdeskymmenesviidesosa", "seitsemän kolmaskymmenesosaa",
+                          "yksi yhdeksäskymmenesyhdeksäsosa", "yksi miljoonasosa", "kolme miljardisosaa"])
+
+    def test_the_scale_word_of_one_stands_alone_first(self):
+        # Kotus, numeroina vai kirjoitettuina sanoina: «Toimeentulotukea saavia on jo yli miljoona.»; CLDR RBNF fi writes
+        # «yksi miljoona», the variant
+        self.assertEqual(self.say(1000000), ["miljoona", "yksi miljoona"])
+        self.assertEqual(self.say(1000000000), ["miljardi", "yksi miljardi"])
+        self.assertEqual(self.say(1001000), ["miljoona tuhat", "yksi miljoona tuhat"])
+        self.assertEqual(self.say(3000000), ["kolme miljoonaa"])
+
+    def test_the_count_of_a_scale_ordinal(self):
+        # Wikipedia, «Finnish numerals»: «kolmas-kymmenes-kahdes miljoonas»; Wiktionary, Module:number list/data/fi: the
+        # multiplier 2 is «kahdes» and 21 has «ensimmäinen» first (Kotus, järjestysluvut: «tavallisempia ovat kuitenkin
+        # vaihtoehdot kahdeskymmenesensimmäinen, kolmaskymmenestoinen»), the variant of the count
+        self.assertEqual(self.ordinal(2000), ["kahdestuhannes"])
+        self.assertEqual(self.ordinal(12000), ["kahdestoistatuhannes"])
+        self.assertEqual(self.ordinal(21000), ["kahdeskymmenesyhdestuhannes", "kahdeskymmenesensimmäinentuhannes"])
+        self.assertEqual(self.ordinal(22000000), ["kahdeskymmeneskahdes miljoonas", "kahdeskymmenestoinen miljoonas"])
+        self.assertEqual(self.ordinal(101000)[0], "sadasyhdestuhannes")
+
+    def test_a_decimal_has_no_ordinal(self):
+        # 1e-10 is no digit string; its digit string 0.0000000001 is no whole number, so the writer refuses it
+        with self.assertRaises(writer_module.UnsupportedFormError):
+            spell("0.0000000001", "fi", form=SpokenForm.ORDINAL)
+        with self.assertRaises(numtag.InvalidNumberError):
+            spell("1e-10", "fi", form=SpokenForm.ORDINAL)
+        self.assertEqual(self.ordinal(0), ["nollas"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#820: «tuhat yksi kolmasosaa» reads as the count only")
+    def test_a_fraction_with_a_count_of_a_thousand_reads_back(self):
+        self.assertEqual(self.read(self.say("1001/3")[0]), [("tuhat yksi kolmasosaa", "1001/3")])
 
     def test_the_decimal(self):
         # Kotus, desimaaliluvut: «18,4:ään. [kahdeksaantoista pilkku neljään]», in the nominative
@@ -4440,8 +4499,9 @@ class TestFinnish(unittest.TestCase):
                 if self.read(text) != [(text, str(value))]:
                     failures.append(("cardinal", value, text))
         for top in range(1, 30):
-            for bottom in (2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000):
-                if (top, bottom) == (1, 2) or bottom != 2:
+            for bottom in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 25, 30, 99, 100, 1000,
+                           10 ** 6, 10 ** 9):
+                if bottom != 2 or top % 2:
                     text = self.say(f"{top}/{bottom}")[0]
                     if [str(Fraction(m.value)) for m in tag_numbers(text, "fi")] != [str(Fraction(top, bottom))]:
                         failures.append(("fraction", f"{top}/{bottom}", text))
