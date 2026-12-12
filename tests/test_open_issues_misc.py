@@ -19,3 +19,8 @@ def values(text, lang):
 ])
 def test_spoken_digit_sequence_reads_as_one_number(text, lang, expected):
     assert values(text, lang) == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#853: uk: «триста тисячних» reads 300000")
+def test_uk_three_hundred_thousandths_is_a_fraction():
+    assert values("триста тисячних", "uk") == ["0.3"]
