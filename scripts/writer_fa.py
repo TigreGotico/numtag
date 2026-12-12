@@ -250,7 +250,7 @@ block = {
                     "minimum": "0", "maximum": "9" * 15},
     },
     "decimal": {"word": "ممیز", "places": 3, "read": "fraction", "variant_read": ["digits"],
-                "by_case": {"nominative": {"numerator": "cardinal", "other": "decimal-part", "whole": {"zero": "", "other": "و"}}},
+                "by_case": {"nominative": {"numerator": "cardinal", "one": "decimal-part", "other": "decimal-part", "whole": {"zero": "", "one": "و", "other": "و"}}},
                 "source": fill(DECIMAL)},
     "scientific": {"times": "ضربدر ده به توان", "source": fill(SCIENTIFIC)},
     "fraction": {"mixed": False, "limit": 10, "single": "یک {denominator}", "named": {}, "words": {"1/2": "نیم"},
