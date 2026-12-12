@@ -1091,8 +1091,8 @@
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 62,
-   "spellings": 20
+   "not_written": 1,
+   "spellings": 81
   },
   "negative": {
    "examples": [],
@@ -1103,8 +1103,8 @@
   "ordinal": {
    "examples": [],
    "failures": 0,
-   "not_written": 25,
-   "spellings": 9
+   "not_written": 1,
+   "spellings": 57
   }
  },
  "hi": {

@@ -22,6 +22,8 @@ WIKI = Path.home() / "AgentWorkspaces" / SOURCES
 CLDR_FILE = ROOT / "scripts/cldr/he.xml"
 CLDR = "CLDR RBNF he (common/rbnf/he.xml, unicode-org/cldr c0b65ae; scripts/cldr/he.xml)"
 ISSUES = {"ORD2": "782", "NINTH": "783", "THOUSANDTH": "784", "CHELEK": "785", "FIFTH": "786", "ZERO": "787", "DECNUM": "788"}
+ACADEMY_F = "hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt"
+HEWIKT_TRILLION_F = "hewikt-טריליון-extract.txt"
 HEWIKI_F = "hewiki-שם_המספר-rev44323581.txt"
 MEIR_F = "meir-2013-ehll-numerals-modern-hebrew.txt"
 ENWIKI_F = "enwiki-Hebrew_numerals-rev1380905763.txt"
@@ -81,7 +83,7 @@ def normal(text: str) -> str:
 def saved_texts() -> list[str]:
     """The normal text of every saved Hebrew file of this script, and of the CLDR file with its rule marks taken out."""
     texts = [normal(re.sub(r"[<>\[\];:=%/#,.]|\d", " ", CLDR_FILE.read_text(encoding="utf-8")))]
-    names = [VAULT / HEWIKI_F, VAULT / MEIR_F, VAULT / ENWIKI_F, *sorted(WIKI.glob("*.txt"))]
+    names = [VAULT / HEWIKI_F, VAULT / MEIR_F, VAULT / ENWIKI_F, VAULT / ACADEMY_F, VAULT / HEWIKT_TRILLION_F, *sorted(WIKI.glob("*.txt"))]
     return texts + [normal(path.read_text(encoding="utf-8")) for path in names if path.exists()]
 
 
@@ -119,8 +121,8 @@ TENS = ("עשרים", "שלושים", "ארבעים", "חמישים", "שישי�
 HUNDREDS = ("מאה", "מאתיים", *(f"{U_F[i]} מאות" for i in range(3, 10)))
 THOUSANDS = ("אלף", "אלפיים", "שלושת אלפים", "ארבעת אלפים", "חמשת אלפים", "ששת אלפים", "שבעת אלפים", "שמונת אלפים",
              "תשעת אלפים", "עשרת אלפים")
-SCALES = [(6, "מיליון"), (9, "מיליארד"), (12, "ביליון")]
-MAXIMUM = "9" * 15
+SCALES = [(6, "מיליון"), (9, "מיליארד"), (12, "טריליון"), (15, "קוודריליון")]
+MAXIMUM = "9" * 18
 ORD_M = ("ראשון", None, "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני", "תשיעי", "עשירי")
 ORD_FEM = ("ראשונה", "שנייה", "שלישית", "רביעית", "חמישית", "שישית", "שביעית", "שמינית", "תשיעית", "עשירית")
 PART_ONE = {5: "חמישית", 6: "שישית", 7: "שביעית", 8: "שמינית", 9: "תשיעית", 10: "עשירית", 100: "מאית", 1000: "אלפית"}
@@ -170,14 +172,23 @@ SILVER_THOUSAND = ("SILVER: of the counts from 11 to 999 before «אלף», a sa
 SCALE_SRC = (cldr("1000000: מיליון[ >%%and-feminine>];", "2000000: שני מיליון[ >%%and-feminine>];",
                   "3000000: <%%spellout-numbering-m< מיליון[ >%%and-feminine>];", "1000000000: מיליארד[ >%%and-feminine>];",
                   "1000000000000: ביליון[ >%%and-feminine>];", "1000000000000000: טריליון[ >%%and-feminine>];") + "; "
-             + wiki("hewiki-ביליון.txt", "Hebrew Wikipedia, «ביליון»", "מיליארד (1,000,000,000) הוא מספר טבעי השווה לאלף מיליונים") + "; "
-             + wiki("hewiki-טריליון.txt", "Hebrew Wikipedia, «טריליון»", "טריליון (1,000,000,000,000) הוא מספר טבעי השווה לאלף מיליארדים")
-             + ". CLDR gives «ביליון» as 10^12 and «טריליון» as 10^15; Hebrew Wikipedia gives «טריליון» as 10^12. The writer writes «ביליון» for 10^12, "
-             "as CLDR and the lexicon setting scale do, and writes no «טריליון». The cardinal form stops at 10^15 - 1: this limit is the writer's own, "
-             "set for that disagreement, and it is no fact about Hebrew")
+             + hewiki("בישראל ובעברית נהוגה כיום שיטה המבוססת על השיטה האמריקאית בהבדל אחד", "עד פברואר 2013 הייתה נהוגה פורמלית השיטה האירופית",
+                      "לכן הוחלט לא להשתמש יותר במונח", "ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)",
+                      "יש 15 אפסים לפי השיטה האמריקנית") + "; "
+             + "Hebrew Wikipedia talk page «שיחה:שמות מספרים», 11 February 2013, a quote of the Academy announcement (" + PAPERS
+             + "hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt): "
+             + quote(VAULT / "hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt", "ההחלטה אושרה במליאת האקדמיה", "לפיכך אלו הם המספרים הגדולים הרשמיים",
+                     "טְרִילְיוֹן (1012), קְוַדְרִילְיוֹן (1015), קְוִינְטִילְיוֹן (1018)") + "; "
+             + wiki("hewiki-טריליון.txt", "Hebrew Wikipedia, «טריליון»", "טריליון (1,000,000,000,000) הוא מספר טבעי השווה לאלף מיליארדים") + "; "
+             + wiki("hewiki-ביליון.txt", "Hebrew Wikipedia, «ביליון»", "מיליארד (1,000,000,000) הוא מספר טבעי השווה לאלף מיליונים")
+             + ". Hebrew counts in the American scale with one change, «מיליארד» for 10^9: 10^12 is «טריליון», 10^15 is «קוודריליון» and 10^18 is "
+             "«קווינטיליון». CLDR gives «ביליון» as 10^12 and «טריליון» as 10^15; that is the European scale that the Academy of the Hebrew Language "
+             "left in February 2013, so the writer writes «טריליון» and «קוודריליון» and writes no «ביליון» (the reader still reads it as 10^12). "
+             "The cardinal form stops at 10^18 - 1: this limit is the writer's own, and it is no fact about Hebrew")
 SILVER_SCALE = ("SILVER: of the counts from 3 to 999 before «מיליון», a saved text prints «עשרה», «מאה» and «מאה וחמישים» only, and no saved text "
-                "prints a count before «מיליארד» or «ביליון»; CLDR prints «שני מיליון», «שני מיליארד» and «שני ביליון» as rules; every other count "
-                "follows the rule «3000000: <%%spellout-numbering-m< מיליון»")
+                "prints a count before «מיליארד», «טריליון» or «קוודריליון» in words; CLDR prints «שני מיליון», «שני מיליארד» and «שני ביליון» as "
+                "rules; every other count follows the rule «3000000: <%%spellout-numbering-m< מיליון». No saved text prints "
+                + silver("שני קוודריליון", "שלושה טריליון", "שלושה קוודריליון", "אלף טריליון") + "; CLDR prints «שני טריליון» for 2 x 10^15, where its «טריליון» is 10^15, so the printed pattern is the count form of the scale word, with no saved text for 10^12 or 10^15 in this writer's words")
 NEGATIVE = cldr("-x: מינוס >>;") + ". Only CLDR gives the negative word; no saved text prints a negative number in words"
 DECIMAL = (cldr("x.x: << נקודה >>;") + ". Only CLDR gives the decimal word and the reading by digits; no saved text prints a decimal number in words. "
            "CLDR reads the whole part and each digit after the word with the count form of the gender: «שלוש נקודה אפס חמש». The call decimals=\"number\" "
@@ -190,22 +201,38 @@ ORD_SRC = (cldr("1: ראשון;", "3: שלישי;", "5: חמישי;", "10: עש�
 ORD_F = ("«שנייה» is printed without niqqud in hewiki and in English Wiktionary «שני» and «שנייה»; «שניה» is printed with niqqud "
          "(«שְׁנִיָּה» in English Wikipedia and English Wiktionary «שני») and without niqqud once, as the title of English Wiktionary «שניה»; " + cldr("2: שניה;")
          + ". CLDR gives the short spelling «שניה»: the standard feminine 2 is «שנייה» and the variant is «שניה»")
-ORD_CAP = ("The ordinal form stops at 10. The writer's own limit: the saved texts say that above 10 the cardinal serves as the ordinal, and the reader "
-           "reads that spelling as a cardinal, so the writer writes no ordinal of 11 or more and raises ValueError there; use the cardinal")
+ORD_CAP = (hewiki("כאשר משתמשים במספר סודר מ־11 ומעלה, חוזרים להשתמש במספר היסודי ביידוע", "שם המספר בזכר ומיודע = החמישה עשר") + "; "
+           + enwiki("Note: For ordinal numbers greater than 10, cardinal numbers are used instead.")
+           + ". An ordinal of 11 or more is the cardinal of the gender, with the article «ה» before its first word («העשרים ואחד», «המאה», "
+           "«החמישה עשר»); the variant is the bare cardinal. The reader reads both as the cardinal, as the sources say that the cardinal serves as the "
+           "ordinal there. The ordinal form goes to 10^18 - 1, the cardinal form of this writer. SILVER: no saved text prints the article before "
+           "a number of two or more words other than «החמישה עשר»; its place before the first word only follows the printed «החמישה עשר». No saved text prints "
+           + silver("האחד עשר") + "")
 ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The reader reads «שני» and «השני» as the cardinal 2 ({ORD2}), so the writer raises "
         "UnsupportedFormError for the masculine ordinal 2 (the writer's own limit); the feminine «שנייה» reads back")
 FRACTION_SRC = (hewiki("כאשר המכנה מעל 2 וקטן מ־5, יבואו המונה והמכנה בזכר כגון רבע, שני רבעים, שלושה רבעים, שני שלישים וכו'.",
                        "כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות.",
-                       "שלושה חדרים וחצי או שלושה וחצי חדרים") + "; " + enwiki("shney (m.) and shtey (f.) when followed by the noun they count")
+                       "שלושה חדרים וחצי או שלושה וחצי חדרים",
+                       "כאשר המכנה מעל 10, יבואו המונה והמכנה בנקבה כמו במספר הסתמי. למשל: \"שְתֵּים עֶשְׂרֵה חלקי שֵׁשׁ עֶשְׂרֵה\"") + "; " + enwiki("shney (m.) and shtey (f.) when followed by the noun they count")
                 + ". The count of a fraction over 3 or 4 is masculine, and the count of a fraction over 5 to 10, 100 and 1000 is feminine. 1/2 is «חצי», "
-                "1/3 is «שליש» and 1/4 is «רבע»; a fraction of 1 to 10 halves above 1 is the masculine count and «וחצי»")
+                "1/3 is «שליש» and 1/4 is «רבע»; A fraction over a denominator above 10 is the feminine "
+                "numerator, «חלקי» and the feminine denominator («אחת חלקי אחת עשרה»); the writer keeps the part words «מאית» and «אלפית» for 1/100 "
+                "and 1/1000, which hewikt prints. A half after a whole part is the whole count and «וחצי»: the whole part takes the count form of the "
+                "gender of the call, feminine by default («שלוש וחצי», «אחת עשרה וחצי»), and masculine for gender=\"masculine\" («שלושה וחצי»). The "
+                "masculine count of «שלושה חדרים וחצי» comes from its masculine noun «חדרים»")
+SILVER_HALF = ("SILVER: no saved text prints a whole part above 10 before «וחצי»: " + silver("אחת עשרה וחצי", "אחד עשר וחצי", "עשרים ושלוש וחצי",
+                                                                                   "עשרים ואחת וחצי", "מאה וחצי", "אחת וחצי", "שתיים וחצי", "ארבע וחצי", "עשר וחצי", "עשרה וחצי") + "; the whole of 1000 or more is left out, "
+               "as «אלף וחצי» reads 1500")
+SILVER_OVER = ("SILVER: no saved text prints a denominator of 11 to 15 or of 17 to 99 after «חלקי»: " + silver("אחת חלקי אחת עשרה", "שלוש חלקי אחת עשרה",
+                                                                                                          "אחת חלקי עשרים", "שבע חלקי אלף"))
 SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «שני שלישים», «שני רבעים», «שלושה רבעים» and «שלוש חמישיות»: the "
                    "counts of 2 to 10 over 3 and 4 and of 1 to 10 over 5 to 8, 9, 10, 100 and 1000 follow the printed pattern, and the count «אחת» "
                    "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
-                   + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other halves of 3/2 to 21/2 (7/2 is «שלושה וחצי»)")
+                   + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
-             "({CHELEK}); the reader does not read it, and no plural of «תשיעית» ({NINTH}) or of «אלפית» ({THOUSANDTH}), so the writer has no rule "
-             "for those and raises UnsupportedFormError. The bare «חמישית» of Hebrew Wikipedia reads as the ordinal 5 ({FIFTH}), so 1/5 is «אחת חמישית». «אפס חמישיות» reads as the cardinal 0 only ({ZERO}), so the writer writes no fraction with the count 0")
+             "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. The reader reads no plural of «תשיעית» ({NINTH}), "
+             "so the writer has no rule for it and raises UnsupportedFormError; «שבע חלקי אלף» stands for the plural of «אלפית». "
+             + SILVER_HALF + ". " + SILVER_OVER + ". The bare «חמישית» of Hebrew Wikipedia reads as the ordinal 5 ({FIFTH}), so 1/5 is «אחת חמישית». «אפס חמישיות» reads as the cardinal 0 only ({ZERO}), so the writer writes no fraction with the count 0")
 
 SILVER_FRACTION_CHECK = [f"{U_F[n]} {PART_MANY[d]}" for d in PART_MANY for n in range(3, 11)] + [f"שתי {w}" for w in PART_MANY.values()] + [f"אחת {w}" for w in PART_ONE.values()]
 # The loose search also finds other words that differ in «י» or «ו» only («מאות» for «מאיות», «עשרית» for «עשיריות»); each hit below was read in its text.
@@ -277,20 +304,21 @@ def unit(gender):
     return f"unit-{gender}", [R(i, w) for i, w in enumerate(units[:10])]
 
 
-def ordinal(name, words, first_source):
+def ordinal(name, words, first_source, above):
+    """Ordinals 1 to 10 have words; 11 and up is the cardinal ``above`` with the article «ה» or none."""
     rules = [R(i + 1, w if w else "=%no-rule=", first_source if i == 0 else (ORD2 if w is None else None)) for i, w in enumerate(words)]
-    return name, rules
+    return name, rules + [R(11, above)]
 
 
 def part_set(name, ok, source):
+    """The part word of each denominator in ``ok``; every other denominator above 10 reads «חלקי» and its feminine cardinal."""
     rules = [R(0, "=%no-rule=", source)]
     last = None
-    for d in range(1, 1001):
-        want = ok.get(d)
+    for d in [*range(1, 1001), 1001]:
+        want = ok.get(d) or ("חלקי =%cardinal-f=" if d > 10 else "=%no-rule=")
         if want != last:
-            rules.append(R(d, want if want else "=%no-rule="))
+            rules.append(R(d, want))
             last = want
-    rules.append(R(1001, "=%no-rule="))
     return name, rules
 
 
@@ -300,14 +328,16 @@ def fraction_words():
         for n in range(3, 11):
             words[f"{n}/{d}"] = f"{U_M[n]} {name}"
     words |= {f"2/{d}": f"שתי {w}" for d, w in PART_MANY.items()}
-    words |= {f"{2 * n + 1}/2": f"{U_M[n]} וחצי" for n in range(1, 11)}
     return words
 
 
 sets = [cardinal("f", False), cardinal("f", True), cardinal("m", False), cardinal("m", True),
         joined("f", False), joined("f", True), joined("m", False), joined("m", True), unit("f"), unit("m"),
-        ordinal("ordinal-m", ORD_M, ORD_SRC + ". " + ORD_CAP), ordinal("ordinal-f", ORD_FEM, ORD_SRC + ". " + ORD_F + ". " + ORD_CAP),
-        ordinal("ordinal-f-cldr", ORD_FEM[:1] + ("שניה",) + ORD_FEM[2:], ORD_SRC + ". " + ORD_F + ". " + ORD_CAP),
+        ordinal("ordinal-m", ORD_M, ORD_SRC + ". " + ORD_CAP, "ה=%cardinal-m="),
+        ordinal("ordinal-f", ORD_FEM, ORD_SRC + ". " + ORD_F + ". " + ORD_CAP, "ה=%cardinal-f="),
+        ordinal("ordinal-f-cldr", ORD_FEM[:1] + ("שניה",) + ORD_FEM[2:], ORD_SRC + ". " + ORD_F + ". " + ORD_CAP, "ה=%cardinal-f="),
+        ordinal("ordinal-m-bare", ORD_M, ORD_SRC + ". " + ORD_CAP, "=%cardinal-m="),
+        ordinal("ordinal-f-bare", ORD_FEM, ORD_SRC + ". " + ORD_F + ". " + ORD_CAP, "=%cardinal-f="),
         part_set("part-one", PART_ONE, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE),
         part_set("part-many", PART_MANY, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE), ("no-rule", [])]
 
@@ -339,12 +369,14 @@ block = {
                      "gender": {"feminine": variants("cardinal-f", "cardinal-f-cldr", source=JOIN),
                                 "masculine": variants("cardinal-m", "cardinal-m-cldr", source=JOIN)},
                      "maximum": MAXIMUM},
-        "ordinal": {"variants": variants("ordinal-m"),
-                    "gender": {"masculine": variants("ordinal-m"), "feminine": variants("ordinal-f", "ordinal-f-cldr", source=ORD_F)},
-                    "minimum": "1", "maximum": "10"},
+        "ordinal": {"variants": variants("ordinal-m", "ordinal-m-bare", source=ORD_CAP),
+                    "gender": {"masculine": variants("ordinal-m", "ordinal-m-bare", source=ORD_CAP),
+                               "feminine": variants("ordinal-f", "ordinal-f-cldr", "ordinal-f-bare", source=ORD_F + ". " + ORD_CAP)},
+                    "minimum": "1", "maximum": MAXIMUM},
     },
     "decimal": {"word": "נקודה", "places": 3, "read": "digits", "source": fill(DECIMAL)},
     "fraction": {"mixed": False, "limit": 10, "single": "{denominator}", "named": {}, "words": fraction_words(),
+                 "mixed_words": {"1/2": "{whole} וחצי"}, "mixed_words_below": "1000", "numerator": "cardinal-f",
                  "denominator": "{cardinal}",
                  "by_count": [{"count": "0", "ruleset": "no-rule"}, {"count": "1", "ruleset": "part-one"}, {"count": r"\d+", "ruleset": "part-many"}],
                  "source": fill(FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE)},

@@ -163,5 +163,32 @@ In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و i
 
 > CLDR RBNF, common/rbnf/he.xml: "1: ו=%spellout-numbering=;", "2: ושתיים;": ו is written joined to the next word. en.wiktionary "و", usage notes: "Arabic conjunctions and prepositions that have only one letter, such as وَ ( wa ) , are written as a prefix."
 
+## Hebrew scale words, ordinals above ten and fractions over ten
+
+Hebrew counts large numbers in the American scale with one change: 10^9 is "מיליארד". So 10^12 is "טריליון", 10^15 is "קוודריליון" and 10^18 is "קווינטיליון". The Academy of the Hebrew Language gave up "ביליון" in 2013, so `spell` never writes it, and the reader still reads it as 10^12. The writer goes up to 10^18 - 1.
+
+An ordinal of 11 or more is the cardinal with the article "ה" before its first word. The bare cardinal is the second spelling. The reader reads both as the cardinal.
+
+A fraction with a denominator above ten reads the numerator, "חלקי" and the denominator, both feminine. The writer keeps "מאית" and "אלפית" for 1/100 and 1/1000. A half after a whole part reads the whole part and "וחצי".
+
+```python
+>>> spell('1000000000000', 'he')[0].text
+'טריליון'
+>>> spell('3000000000000000', 'he', gender='masculine')[0].text
+'שלושה קוודריליון'
+>>> [s.text for s in spell('11', 'he', form='ordinal')]
+['האחד עשר', 'אחד עשר']
+>>> spell('1/11', 'he')[0].text
+'אחת חלקי אחת עשרה'
+>>> spell('23/2', 'he')[0].text
+'אחת עשרה וחצי'
+>>> read('שלוש עשרה חלקי עשרים', 'he')
+[('שלוש עשרה חלקי עשרים', '0.65')]
+>>> read('שלושה קוודריליון', 'he')
+[('שלושה קוודריליון', '3000000000000000')]
+```
+
+> he.wikipedia "שמות מספרים" (revision 44323581): "ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)"; "יש 15 אפסים לפי השיטה האמריקנית"; "בישראל ובעברית נהוגה כיום שיטה המבוססת על השיטה האמריקאית בהבדל אחד": the quadrillion is 10^15.
+
 ---
 [← Germanic languages](germanic.md) · [Home](../index.md) · [Hindi →](hi.md)

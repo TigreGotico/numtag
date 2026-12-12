@@ -33,6 +33,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Spanish "punto" | [languages/ibero.md](languages/ibero.md#spanish-punto) |
 | Kabyle: "n" between a count and a scale noun, and the decimal marker | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-n-between-a-count-and-a-scale-noun-and-the-decimal-marker) |
 | A joiner prefix before a number | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#a-joiner-prefix-before-a-number) |
+| Hebrew scale words, ordinals above ten and fractions over ten | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#hebrew-scale-words-ordinals-above-ten-and-fractions-over-ten) |
 | Croatian "jedna stotina" | [languages/slavic.md](languages/slavic.md#croatian-jedna-stotina) |
 | Decimal digits before a part word | [languages/slavic.md](languages/slavic.md#decimal-digits-before-a-part-word) |
 | Plural part words that are also ordinals | [languages/slavic.md](languages/slavic.md#plural-part-words-that-are-also-ordinals) |

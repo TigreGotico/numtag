@@ -799,6 +799,8 @@ class TestRoundTrip(unittest.TestCase):
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
                 kind = Kind.CARDINAL if lang == "ar" and number >= 20 and number % 10 == 0 else Kind.ORDINAL
+                if lang == "he" and number > 10:
+                    kind = Kind.CARDINAL  # Hebrew Wikipedia: from 11 on the ordinal is the cardinal with the article
                 if found != [(words, str(number), kind)] and not _skipped(ORDINAL_SKIPS, lang, words):
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
@@ -4987,7 +4989,6 @@ class TestHebrew(unittest.TestCase):
     def test_the_plural_of_a_thousandth_reads_back(self):
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שלוש אלפיות", "he")], [("שלוש אלפיות", Fraction(3, 1000))])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#785: «חלקי» reads as two numbers")
     def test_a_fraction_with_chelek_reads_back(self):
         # Hebrew Wikipedia: «שְתֵּים עֶשְׂרֵה חלקי שֵׁשׁ עֶשְׂרֵה»
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שתים עשרה חלקי שש עשרה", "he")],
@@ -5011,14 +5012,60 @@ class TestHebrew(unittest.TestCase):
         with self.assertRaises(writer_module.UnsupportedFormError):
             spell("2", "he", form=SpokenForm.ORDINAL)
 
-    def test_an_ordinal_above_ten_is_out_of_range(self):
-        # Hebrew Wikipedia: «מ־11 ומעלה, חוזרים להשתמש במספר היסודי»; English Wikipedia: «For ordinal numbers greater than ten, the cardinal is used»
-        with self.assertRaises(writer_module.OutOfRangeError):
-            spell("11", "he", form=SpokenForm.ORDINAL)
+    def test_an_ordinal_above_ten_is_the_cardinal_with_the_article(self):
+        # Hebrew Wikipedia: «מ־11 ומעלה, חוזרים להשתמש במספר היסודי ביידוע», «שם המספר בזכר ומיודע = החמישה עשר»,
+        # «הַמֵּאָה הָעֶשְׂרִים וְאַחַת»; English Wikipedia: «For ordinal numbers greater than 10, cardinal numbers are used instead»
+        self.assertEqual(self.ordinal(15), ["החמישה עשר", "חמישה עשר"])
+        self.assertEqual(self.ordinal(11), ["האחד עשר", "אחד עשר"])
+        self.assertEqual(self.ordinal(21, gender="feminine"), ["העשרים ואחת", "עשרים ואחת"])
+        self.assertEqual(self.ordinal(100), ["המאה", "מאה"])
+        self.assertEqual(self.ordinal(10 ** 18 - 1)[0], "התשע מאות תשעים ותשעה קוודריליון " + " ".join(
+            ["תשע מאות תשעים ותשעה טריליון", "תשע מאות תשעים ותשעה מיליארד", "תשע מאות תשעים ותשעה מיליון",
+             "תשע מאות תשעים ותשעה אלף", "תשע מאות תשעים ותשעה"]))
 
-    def test_a_cardinal_above_the_maximum_is_out_of_range(self):
-        with self.assertRaises(writer_module.OutOfRangeError):
-            spell(str(10 ** 15), "he")
+    def test_a_number_above_the_maximum_is_out_of_range(self):
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(writer_module.OutOfRangeError):
+                spell(str(10 ** 18), "he", form=form)
+
+    def test_the_quadrillion_and_the_trillion(self):
+        # Hebrew Wikipedia «שמות מספרים»: the Israeli system has «מיליארד» for 10^9, «טריליון» 10^12, «קוודריליון» 10^15; since February 2013
+        # the Academy does not use «ביליון». 10^15 - 1 is 999 999 999 999 999
+        self.assertEqual(self.say(10 ** 12), ["טריליון"])
+        self.assertEqual(self.say(10 ** 15), ["קוודריליון"])
+        self.assertEqual(self.say(3 * 10 ** 15 + 1, gender="masculine"), ["שלושה קוודריליון ואחד"])
+        self.assertEqual(self.say(10 ** 15 - 1)[0], "תשע מאות תשעים ותשעה טריליון תשע מאות תשעים ותשעה מיליארד "
+                         "תשע מאות תשעים ותשעה מיליון תשע מאות תשעים ותשעה אלף תשע מאות תשעים ותשע")
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("שני קוודריליון", "he")], [("שני קוודריליון", "2000000000000000")])
+
+    def test_every_half_follows_the_call_gender(self):
+        # the count with no noun is feminine («שלוש וחצי»); gender="masculine" gives «שלושה וחצי», the form of «שלושה חדרים וחצי»
+        self.assertEqual(self.say("7/2"), ["שלוש וחצי"])
+        self.assertEqual(self.say("7/2", gender="masculine"), ["שלושה וחצי"])
+        self.assertEqual(self.say("21/2"), ["עשר וחצי"])
+        self.assertEqual(self.say("21/2", gender="masculine"), ["עשרה וחצי"])
+        self.assertEqual(self.say("3/2", gender="masculine"), ["אחד וחצי"])
+
+    def test_a_fraction_over_two_reads_as_the_quotient(self):
+        # 1 000 000 / 2 = 500 000
+        self.assertEqual(self.read("מיליון חלקי שניים"), [("מיליון חלקי שניים", "500000")])
+
+    def test_an_odd_half_above_twenty_one_is_the_whole_and_a_half(self):
+        # Hebrew Wikipedia: «שלושה חדרים וחצי»; 23/2 = 11 + 1/2, 201/2 = 100 + 1/2
+        self.assertEqual(self.say("23/2"), ["אחת עשרה וחצי"])
+        self.assertEqual(self.say("23/2", gender="masculine"), ["אחד עשר וחצי"])
+        self.assertEqual(self.say("201/2"), ["מאה וחצי"])
+        self.assertEqual(self.say("-23/2"), ["מינוס אחת עשרה וחצי"])
+        with self.assertRaises(writer_module.UnsupportedFormError):
+            spell("2001/2", "he")  # «אלף וחצי» is 1500
+
+    def test_a_fraction_over_ten_is_the_numerator_chelek_the_denominator(self):
+        # Hebrew Wikipedia: «כאשר המכנה מעל 10, יבואו המונה והמכנה בנקבה»: «שתים עשרה חלקי שש עשרה»
+        self.assertEqual(self.say("1/11"), ["אחת חלקי אחת עשרה"])
+        self.assertEqual(self.say("5/11"), ["חמש חלקי אחת עשרה"])
+        self.assertEqual(self.say("13/20"), ["שלוש עשרה חלקי עשרים"])
+        self.assertEqual(self.say("7/1000"), ["שבע חלקי אלף"])
+        self.assertEqual(self.say("1/1000"), ["אחת אלפית"])
 
     def test_the_count_with_no_noun_is_feminine(self):
         # Hebrew Wikipedia: «אחת, שתיים, שלוש, ארבע»; CLDR: «שלושה» is the masculine count
@@ -5048,9 +5095,9 @@ class TestHebrew(unittest.TestCase):
         self.assertEqual(self.say(1100), ["אלף ומאה", "אלף מאה"])
 
     def test_the_scale_words(self):
-        # CLDR: «2000000: שני מיליון», «1000000000: מיליארד», «1000000000000: ביליון»
+        # CLDR: «2000000: שני מיליון», «1000000000: מיליארד»; Hebrew Wikipedia: the Israeli 10^12 is «טריליון»
         self.assertEqual([self.say(n)[0] for n in (10 ** 6, 2 * 10 ** 6, 10 ** 9, 10 ** 12, 10 ** 6 + 1)],
-                         ["מיליון", "שני מיליון", "מיליארד", "ביליון", "מיליון ואחת"])
+                         ["מיליון", "שני מיליון", "מיליארד", "טריליון", "מיליון ואחת"])
 
     def test_the_ordinals(self):
         # CLDR: «1: ראשון; 3: שלישי; 10: עשירי; 1: ראשונה; 3: שלישית; 2: שניה;»; English Wikipedia: the feminine 2 is «שנייה»
@@ -5062,11 +5109,11 @@ class TestHebrew(unittest.TestCase):
     def test_the_fractions(self):
         # Hebrew Wikipedia: «רבע, שני רבעים, שלושה רבעים, שני שלישים», «שלוש חמישיות», «שלושה וחצי»
         self.assertEqual([self.say(f)[0] for f in ("1/2", "1/3", "1/4", "2/3", "3/4", "3/5", "7/2", "3/2", "2/5", "1/5", "7/10", "3/100")],
-                         ["חצי", "שליש", "רבע", "שני שלישים", "שלושה רבעים", "שלוש חמישיות", "שלושה וחצי", "אחד וחצי", "שתי חמישיות",
+                         ["חצי", "שליש", "רבע", "שני שלישים", "שלושה רבעים", "שלוש חמישיות", "שלוש וחצי", "אחת וחצי", "שתי חמישיות",
                           "אחת חמישית", "שבע עשיריות", "שלוש מאיות"])
 
     def test_a_fraction_with_no_part_word_is_refused(self):
-        for fraction in ("1/11", "2/9", "3/1000", "0/5", "4/2", "11/3", "1/1"):
+        for fraction in ("2/9", "0/5", "4/2", "11/3", "1/1", "2001/2"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "he")
 
@@ -5082,9 +5129,10 @@ class TestHebrew(unittest.TestCase):
         self.assertEqual(self.read("מקום שלישי"), [("שלישי", "3")])
 
     def test_every_spelling_reads_back(self):
-        values = list(range(0, 1301)) + [2000, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 10 ** 9, 10 ** 12, 10 ** 15 - 1]
+        values = list(range(0, 1301)) + [2000, 3006, 10 ** 5, 123456, 10 ** 6, 1001500, 10 ** 9, 10 ** 12, 10 ** 15, 10 ** 18 - 1]
         values += random.Random(7).sample(range(10 ** 3, 10 ** 12), 300)
         values += random.Random(8).sample(range(10 ** 12, 10 ** 15), 100)
+        values += random.Random(9).sample(range(10 ** 15, 10 ** 18), 2000)
         failures = []
         for gender in ("feminine", "masculine"):
             for value in values:
@@ -5092,14 +5140,16 @@ class TestHebrew(unittest.TestCase):
                     if [(m.text, m.value, m.kind) for m in tag_numbers(text, "he")] != [(text, str(value), Kind.CARDINAL)]:
                         failures.append(("cardinal", gender, value, text))
         for gender in ("feminine", "masculine"):
-            for value in range(1, 11):
+            for value in [*range(1, 1001), *random.Random(10).sample(range(10 ** 3, 10 ** 18), 300)]:
                 if gender == "masculine" and value == 2:
                     continue
+                # Hebrew Wikipedia: from 11 on the ordinal is the cardinal, so the reader reads a cardinal
+                kind = Kind.ORDINAL if value <= 10 else Kind.CARDINAL
                 for text in self.ordinal(value, gender=gender):
-                    if [(m.text, m.value, m.kind) for m in tag_numbers(text, "he")] != [(text, str(value), Kind.ORDINAL)]:
+                    if [(m.text, m.value, m.kind) for m in tag_numbers(text, "he")] != [(text, str(value), kind)]:
                         failures.append(("ordinal", gender, value, text))
-        for top in range(1, 30):
-            for bottom in (2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 1000):
+        for top in range(1, 61):
+            for bottom in (*range(2, 31), 100, 1000, 1001):
                 try:
                     texts = self.say(f"{top}/{bottom}")
                 except ValueError:
