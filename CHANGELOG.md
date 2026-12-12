@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.6a1](https://github.com/TigreGotico/numtag/tree/4.19.6a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.5a1...4.19.6a1)
+
+**Merged pull requests:**
+
+- fix\(ru\): read decimals as written, and say «две трети» and «полтора» [\#850](https://github.com/TigreGotico/numtag/pull/850) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.5a1](https://github.com/TigreGotico/numtag/tree/4.19.5a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.4a1...4.19.5a1)
@@ -732,7 +740,6 @@
 **Merged pull requests:**
 
 - feat\(ar\): ordinals [\#580](https://github.com/TigreGotico/numtag/pull/580) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: script-written writer agreement summary [\#577](https://github.com/TigreGotico/numtag/pull/577) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
