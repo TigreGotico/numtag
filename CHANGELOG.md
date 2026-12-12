@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.18.0a1](https://github.com/TigreGotico/numtag/tree/4.18.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.17.0a1...4.18.0a1)
+
+**Merged pull requests:**
+
+- feat\(fi\): odd halves, part words to 10^9, the scale word of 1 alone [\#821](https://github.com/TigreGotico/numtag/pull/821) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.17.0a1](https://github.com/TigreGotico/numtag/tree/4.17.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.16.0a1...4.17.0a1)
@@ -709,10 +717,6 @@
 ## [0.58.0a6](https://github.com/TigreGotico/numtag/tree/0.58.0a6) (2026-12-02)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.58.0a5...0.58.0a6)
-
-**Merged pull requests:**
-
-- test: strict xfail hygiene and full-value assertions [\#563](https://github.com/TigreGotico/numtag/pull/563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.58.0a5](https://github.com/TigreGotico/numtag/tree/0.58.0a5) (2026-12-02)
 
