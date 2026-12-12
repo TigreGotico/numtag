@@ -3203,6 +3203,21 @@ class TestRussian(unittest.TestCase):
                 mention, = tag_numbers(spelling.text, "ru")
                 self.assertEqual(Fraction(mention.value), Fraction(value), spelling.text)
 
+    def test_an_improper_fraction_that_reads_as_an_ordinal_is_written_as_a_mixed_number(self):
+        """Д. Э. Розенталь (1985), § 45, п. 3: \"три целых и шесть седьмых\"; Гр-80 § 1383: \"по три (и по три) с половиной\".
+        \"двадцать третьих\" is the 23rd, so 20/3 is six and two thirds."""
+        for value, text in (("20/3", "шесть целых и две трети"), ("250/3", "восемьдесят три целых и одна третья"),
+                            ("100/22", "четыре целых и двенадцать двадцать вторых"),
+                            ("130/6", "двадцать одна целая и четыре шестых"), ("30/4", "семь с половиной"),
+                            ("20/2", "десять"), ("120/2", "шестьдесят")):
+            self.assertEqual([s.text for s in spell(value, "ru")], [text], value)
+        self.assertEqual(self.say("7/3"), "семь третьих")
+        self.assertEqual(self.say("10/2"), "десять вторых")
+        self.assertEqual(self.say("5/10"), "пять десятых")
+        for value in ("20/3", "100/22", "20/2", "250/3", "120/2", "30/4"):
+            mention, = tag_numbers(self.say(value), "ru")
+            self.assertEqual(Fraction(mention.value), Fraction(value), value)
+
     def test_plural_ordinals_that_the_count_composes_stay_ordinals(self):
         for text, value in (("в тысяча девятьсот девяностых", "1990"), ("в девяностых годах", "90"),
                             ("в девяностых.", "90"), ("девяностых", "90"), ("в двухтысячных", "2000"),

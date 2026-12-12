@@ -818,11 +818,32 @@ def _fraction(writer: Writer, ruleset: str, value: str, maximum: str | None) -> 
         if bottom == "1":
             raise UnsupportedFormError(f"{writer.name}: a fraction over 1 has no counted reading: {value}", "form")
         text = _counted(writer, ruleset, spec, top, bottom)
+        if "mixed_for_ordinals" in spec and _reads_as_ordinal(top, bottom):
+            text = _mixed_for_ordinals(writer, ruleset, spec, whole, rest, bottom)
     elif spec and rest != "0" and digits.compare("2", bottom) <= 0 and digits.compare(bottom, str(spec["limit"])) <= 0:
         text = _mixed(writer, ruleset, spec, whole, rest, bottom)
     if text is None:
         text = f"{writer.render(ruleset, top)} {_ordinal_of(writer, bottom)}"
     return f"{writer.minus(ruleset)} {text}" if negative else text
+
+
+def _reads_as_ordinal(top: str, bottom: str) -> bool:
+    """The count and the ordinal of the denominator are one compound ordinal: the count ends above the
+    place of the ordinal ("сто двадцать вторых" is the 122nd), and a ten before a unit makes none (13 is one word)."""
+    return top != "0" and top.endswith("0" * len(bottom)) and not (len(bottom) == 1 and top[-2:-1] == "1")
+
+
+def _mixed_for_ordinals(writer: Writer, ruleset: str, spec: dict, whole: str, rest: str, bottom: str) -> str:
+    """The whole part and the rest of an improper fraction whose plain spelling is also an ordinal:
+    "шесть целых и две трети", "десять с половиной", or the whole number when there is no rest."""
+    words = spec["mixed_for_ordinals"]
+    if rest == "0":
+        return writer.render(ruleset, whole)
+    if digits.multiply(rest, "2") == bottom:
+        return f"{writer.render(ruleset, whole)} {words['half']}"
+    count = writer.render(spec["numerator"], whole)
+    noun = words["whole"]["one" if writer.plural_category(whole) == "one" else "other"]
+    return f"{count} {noun} {words['joiner']} {_counted(writer, ruleset, spec, rest, bottom)}"
 
 
 def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) -> str:

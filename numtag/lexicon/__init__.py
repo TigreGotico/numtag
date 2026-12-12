@@ -768,6 +768,7 @@ FRACTION_KEYS = frozenset((
     "ruleset",
     "by_count",
     "variant_by_count",
+    "mixed_for_ordinals",
     "numerator",
     "variant_words",
     "scale_words",

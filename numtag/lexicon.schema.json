@@ -258,6 +258,7 @@
             "scale_words": {"type": "object", "properties": {"words": {"$ref": "#/$defs/fractions"}, "mixed_words": {"$ref": "#/$defs/fractions"}, "places": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 2}}}, "additionalProperties": false},
             "by_count": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {"count": {"type": "string"}, "ruleset": {"type": "string"}}, "required": ["count", "ruleset"], "additionalProperties": false}},
             "variant_by_count": {"type": "array", "items": {"type": "array", "minItems": 1, "items": {"type": "object", "properties": {"count": {"type": "string"}, "ruleset": {"type": "string"}}, "required": ["count", "ruleset"], "additionalProperties": false}}},
+            "mixed_for_ordinals": {"type": "object", "properties": {"whole": {"type": "object", "properties": {"one": {"type": "string"}, "other": {"type": "string"}}, "required": ["one", "other"], "additionalProperties": false}, "joiner": {"type": "string"}, "half": {"type": "string"}}, "required": ["whole", "joiner", "half"], "additionalProperties": false},
             "numerator": {"type": "string"},
             "plural": {"oneOf": [{"type": "string"}, {"type": "object", "additionalProperties": {"type": "string"}}]},
             "source": {"type": "string"}
