@@ -2750,7 +2750,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 28, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 29, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -2764,13 +2764,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 28, "extends": "id"})
+        variants.write("variant", {"format_version": 29, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 28, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 29, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -5265,12 +5265,10 @@ class TestFrisian(unittest.TestCase):
         # Taalportaal «Ordinal numbers»: "fiifde fifth (also fyfte and fyfste )"
         self.assertEqual(self.read("fiifde"), [("fiifde", "5", "ORDINAL")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#792: «ien alfde» reads as two numbers")
     def test_a_fraction_above_a_tenth_reads_back(self):
         # Taalportaal «Fractions»: a definite cardinal and a definite ordinal, "ien sânde one seventh 1/7"
         self.assertEqual(self.read("ien alfde"), [("ien alfde", "1/11", "FRACTION")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#793: «miljoenste» reads no number")
     def test_the_ordinal_of_a_million_reads_back(self):
         # Taalportaal «Ordinal numbers», Table 1: "1.000.000 miljoen-ste"
         self.assertEqual(self.read("miljoenste"), [("miljoenste", "1000000", "ORDINAL")])
@@ -5326,10 +5324,56 @@ class TestFrisian(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in (10 ** 6, 4 * 10 ** 6, 34 * 10 ** 6, 10 ** 9, 10 ** 12)],
                          ["ien miljoen", "fjouwer miljoen", "fjouwerentritich miljoen", "ien miljard", "ien biljoen"])
 
-    def test_the_cardinal_ends_below_a_quadrillion(self):
-        self.assertEqual(self.say("999999999999999")[0].split()[-1], "njoggenhûndertnjoggenennjoggentich")
+    def test_a_biljard_is_a_quadrillion_and_the_cardinal_ends_below_a_trillion_of_the_long_scale(self):
+        # fy.wikipedia «SI-foarheaksel»: "biljard 1 000 000 000 000 000", "triljoen 1 000 000 000 000 000 000"
+        self.assertEqual(self.say(10 ** 15), ["ien biljard"])
+        self.assertEqual(self.say(2 * 10 ** 15 + 1), ["twa biljard ien"])
+        self.assertEqual(self.say("999999999999999999")[0].split()[:2], ["njoggenhûndertnjoggenennjoggentich", "biljard"])
         with pytest.raises(ValueError):
-            self.say(10 ** 15)
+            self.say(10 ** 18)
+
+    def test_the_ordinals_of_the_scale_words(self):
+        # Taalportaal «Ordinal numbers», Table 1: "1.000.000 miljoen-ste", "1.000.000.000 miljard-ste"; fy.wikipedia «SI-foarheaksel»: «biljoenste», «biljardste»
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 6, 10 ** 9, 10 ** 12, 10 ** 15)], ["miljoenste", "miljardste", "biljoenste", "biljardste"])
+        self.assertEqual([self.ordinal(n)[0] for n in (2 * 10 ** 6, 10 ** 6 + 1, 5 * 10 ** 15 + 3)], ["twa miljoenste", "ien miljoen earste", "fiif biljard tredde"])
+        self.assertEqual(self.read("twa miljoenste"), [("twa miljoenste", "2000000", "ORDINAL")])
+        # the count of 1 stays before a smaller scale word: «ien miljard miljoenste» reads 10^15
+        self.assertEqual(self.ordinal(1001000000), ["ien miljard ien miljoenste"])
+        self.assertEqual(self.read("ien miljard ien miljoenste"), [("ien miljard ien miljoenste", "1001000000", "ORDINAL")])
+        with pytest.raises(ValueError):
+            self.ordinal(10 ** 18)
+
+    def test_the_ordinal_of_zero_is_nulde(self):
+        # Taalportaal «Ordinal numbers», Table 1: "0 nul-de"
+        self.assertEqual(self.ordinal(0), ["nulde"])
+        self.assertEqual(self.read("nulde"), [("nulde", "0", "ORDINAL")])
+
+    def test_an_odd_half_is_the_whole_en_in_heal_and_one_and_a_half_is_oardel(self):
+        # Taalportaal «Fractions»: "twa en in heal two and a half", "fiif en in heal"; "oardel/oardeheal otherhalf one and a half"
+        self.assertEqual(self.say("5/2"), ["twa en in heal"])
+        self.assertEqual(self.say("11/2"), ["fiif en in heal"])
+        self.assertEqual(self.say("101/2"), ["fyftich en in heal"])
+        self.assertEqual(self.say("3/2"), ["oardel", "oardeheal", "ien en in heal"])
+        self.assertEqual(self.read("oardel"), [("oardel", "1.5", "FRACTION")])
+        self.assertEqual(self.read("twa en in heal"), [("twa en in heal", "2.5", "FRACTION")])
+
+    def test_a_half_after_a_whole_that_ends_in_six_zeros_is_refused(self):
+        # the reader reads «ien miljoen en in heal» as 1500000
+        self.assertEqual(self.read("ien miljoen en in heal"), [("ien miljoen en in heal", "1500000", "CARDINAL")])
+        for value in ("2000001/2", "10000000001/2"):
+            with pytest.raises(writer_module.UnsupportedFormError):
+                self.say(value)
+        self.assertEqual(self.say("2001/2"), ["tûzen en in heal"])
+        self.assertEqual(self.say("3000001/2"), ["ien miljoen fiifhûnderttûzen en in heal"])
+
+    def test_a_part_word_is_the_ordinal_of_a_denominator_from_3_to_99(self):
+        # Taalportaal «Fractions»: a definite cardinal and a definite ordinal; fy.wikipedia «Arrival (film)»: "ien tolfde part"
+        self.assertEqual([self.say(v)[0] for v in ("1/11", "7/12", "3/20", "1/21", "5/22", "19/99", "1/100", "1/1000")],
+                         ["ien alfde", "sân tolfde", "trije tweintichste", "ien ienentweintichste", "fiif twaentweintichste",
+                          "njoggentjin njoggenennjoggentichste", "ien hûndertste", "ien tûzenste"])
+        for value in ("2/100", "1/101", "2/1000"):
+            with pytest.raises(writer_module.UnsupportedFormError):
+                self.say(value)
 
     def test_the_ordinals_below_20(self):
         # Table 1 and the text
@@ -5368,13 +5412,14 @@ class TestFrisian(unittest.TestCase):
         self.assertEqual(self.say("-5"), ["min fiif"])
 
     def test_what_the_reader_does_not_read_is_refused(self):
-        for call in (lambda: self.say("1/11"), lambda: self.say("3/2"), lambda: self.say("1/100"), lambda: self.say("20/3"), lambda: self.say("0/5"), lambda: self.ordinal(0),
-                     lambda: self.ordinal(10 ** 6), lambda: self.ordinal(-1)):
+        for call in (lambda: self.say("4/2"), lambda: self.say("2/100"), lambda: self.say("1/101"), lambda: self.say("20/3"), lambda: self.say("0/5"),
+                     lambda: self.ordinal(-1), lambda: self.say(10 ** 18), lambda: self.ordinal(10 ** 18)):
             with pytest.raises(ValueError):
                 call()
 
     def test_every_spelling_reads_back(self):
         failures = []
+        rng = random.Random(5)
         for number in [*range(1000), *range(1000, 100000, 997), 10 ** 6, 4 * 10 ** 6, 10 ** 9, 10 ** 12, 10 ** 15 - 1]:
             text = self.say(number)[0]
             if self.read(text) != [(text, str(number), "CARDINAL")]:
@@ -5383,17 +5428,32 @@ class TestFrisian(unittest.TestCase):
                 negative = self.say(-number)[0]
                 if self.read(negative) != [(negative, str(-number), "CARDINAL")]:
                     failures.append(("negative", number, negative))
-        for number in [*range(1, 1000), *range(1000, 999999, 991), 999999]:
-            text = self.ordinal(number)[0]
-            if self.read(text) != [(text, str(number), "ORDINAL")]:
-                failures.append(("ordinal", number, text))
+        scales = [a * 10 ** k for k in range(3, 18) for a in (1, 2, 5, 11, 100, 999)]
+        random_numbers = [rng.randrange(1, 10 ** rng.randrange(3, 19)) for _ in range(1500)]
+        for number in [*range(0, 1000), *range(1000, 999999, 991), 999999, *scales, *random_numbers, *(n + 1 for n in scales)]:
+            if number >= 10 ** 18:
+                continue
+            for form, kind in ((SpokenForm.CARDINAL, "CARDINAL"), (SpokenForm.ORDINAL, "ORDINAL")):
+                for text in self.say(number, form):
+                    if self.read(text) != [(text, str(number), kind)]:
+                        failures.append((kind, number, text))
         for top in range(1, 20):
-            for bottom in range(3, 11):
+            for bottom in range(3, 100):
                 value = Fraction(top, bottom)
-                text = self.say(f"{top}/{bottom}")[0]
+                texts = self.say(f"{top}/{bottom}")
+                for text in texts:
+                    found = tag_numbers(text, "fy")
+                    if len(found) != 1 or found[0].text != text or Fraction(found[0].value) != value:
+                        failures.append(("fraction", f"{top}/{bottom}", text))
+        for top in [*range(1, 4000, 2), *(2 * a * 10 ** k + 1 for k in range(3, 17) for a in (1, 5, 11)), *(2 * n + 1 for n in random_numbers if n < 10 ** 17)]:
+            try:
+                texts = self.say(f"{top}/2")
+            except ValueError:
+                continue
+            for text in texts:
                 found = tag_numbers(text, "fy")
-                if len(found) != 1 or found[0].text != text or Fraction(found[0].value) != value:
-                    failures.append(("fraction", f"{top}/{bottom}", text))
+                if [(m.text, Fraction(m.value)) for m in found] != [(text, Fraction(top, 2))]:
+                    failures.append(("half", f"{top}/2", text))
         for value in ("0.5", "3.14", "2.05", "1.5", "0.007", "34.181", "-3.5"):
             text = self.say(value)[0]
             found = tag_numbers(text, "fy")

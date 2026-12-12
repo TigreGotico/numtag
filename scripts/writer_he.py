@@ -406,7 +406,7 @@ block = {
     },
     "decimal": {"word": "נקודה", "places": 3, "read": "digits", "source": fill(DECIMAL)},
     "fraction": {"mixed": False, "limit": 10, "single": "{denominator}", "named": {}, "words": fraction_words(),
-                 "mixed_words": mixed_words(), "mixed_words_not_after_round": [k for k in mixed_words() if k != "1/2" and not k.startswith("1/")],
+                 "mixed_words": mixed_words(), "mixed_words_not_after": {k: ".*0" for k in mixed_words() if k != "1/2" and not k.startswith("1/")},
                  "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f", "numerator_by_denominator": {"3": "cardinal-m", "4": "cardinal-m"},
                  "denominator": "{cardinal}",
                  "by_count": [{"count": "0", "ruleset": "no-rule"}, {"count": "1", "ruleset": "part-one"}, {"count": r"\d+", "ruleset": "part-many"}],
