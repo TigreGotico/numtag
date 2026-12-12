@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.19.1a1](https://github.com/TigreGotico/numtag/tree/4.19.1a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.0a1...4.19.1a1)
+
+**Merged pull requests:**
+
+- fix\(he\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#833](https://github.com/TigreGotico/numtag/pull/833) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.1a1...4.19.0a1)
@@ -700,7 +708,6 @@
 - feat\(ar\): oblique case and joined hundreds [\#575](https://github.com/TigreGotico/numtag/pull/575) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs: remove the single CLDR version from the license paragraph [\#574](https://github.com/TigreGotico/numtag/pull/574) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - feat\(an\): cardinal writer [\#572](https://github.com/TigreGotico/numtag/pull/572) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(gl\): write decimals the Xunta way [\#569](https://github.com/TigreGotico/numtag/pull/569) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.59.1a2](https://github.com/TigreGotico/numtag/tree/0.59.1a2) (2026-12-02)
 
