@@ -101,10 +101,16 @@ def table_row(power: str, long: str, short: str = "") -> str:
     return f"row of 10^{power}: {shorts}long scale «{long}»"
 
 
+NAMES_BOOK = SCALE_NAMES / "fa-wp-nam-adad-bozorg.wikitext"
+AMBIGUOUS = ("Persian Wikipedia, «نام اعداد بزرگ» (" + NAMES_PATH + "fa-wp-nam-adad-bozorg.wikitext): "
+             + quote(NAMES_BOOK, "برای بیان اعداد بزرگ از مقیاس بزرگ استفاده می‌شود") + "; "
+             + quote(NAMES_BOOK, "۶۰۰ سپتیلیون (کوادریلیون)") + ". Persian usage names large numbers in the long scale, and the page prints "
+             "«کادریلیون» for the long-scale 10^24 as well, so the word is ambiguous between the scales. The short-scale reading, 10^15, "
+             "is the choice of the writer and follows the scale setting of the lexicon")
 QUADRILLION = ("Persian Wikipedia, «پتا» (" + NAMES_PATH + "fa-wp-peta.wikitext): " + quote(PETA, "۱۰<sup>۱۵</sup> که این عدد [[کادریلیون]] نام دارد")
                + "; Persian Wikipedia, «الگو:نام اعداد بزرگ» (" + NAMES_PATH + "fa-wp-template-nam-adad-bozorg.wikitext), "
                + table_row("۱۵", "بیلیارد", "کادریلیون") + "; " + table_row("۲۴", "کادریلیون")
-               + ". «کادریلیون» names 10^15 in the short scale, the scale of the lexicon, and 10^24 in the long scale")
+               + ". «کادریلیون» names 10^15 in the short scale, the scale of the lexicon, and 10^24 in the long scale. " + AMBIGUOUS)
 TRILYARD_SRC = ("Persian Wikipedia, «تریلیارد» (" + NAMES_PATH + "fa-wp-trilyard.wikitext): "
                 + quote(TRILYARD, "برابر با یک [[میلیون]] [[بیلیارد (عدد)|بیلیارد]] یعنی ۱۰ به توان ۲۱ است") + "; "
                 + "Persian Wikipedia, «الگو:نام اعداد بزرگ», " + table_row("۲۱", "تریلیارد")
@@ -138,7 +144,7 @@ TRILLION = ("Persian Wikipedia, «تریلیون» (knowledge/wiki/audits/numtag
             + "; fa.wiktionary «تریلیون» cites Moin for 10^18, the long-scale sense, which the lexicon reads with scale=long")
 SILVER_CARD = ("SILVER: no saved text prints «هزار میلیارد» or «یک هزار»; the CLDR rules give them. No saved text prints a count before "
                "«کادریلیون» («یک کادریلیون», «دو کادریلیون»); the count follows the printed «میلیون» and «تریلیون» with a count, and the "
-               "word is printed as the name of 10^15 only")
+               "word is printed as the name of 10^15 only; " + AMBIGUOUS)
 SILVER_ORD = ("SILVER: no saved text prints the hundreds «دویستم», «سیصدم», «پانصدم», «ششصدم», «هفتصدم», «هشتصدم», «نهصدم», "
               "«هزارمین», or the -مین form of «چهارم», «هفتم», «هشتم», «یازدهم», «دوازدهم», «سیزدهم», «پانزدهم», «شانزدهم», «هفدهم», "
               "«هجدهم», «نوزدهم», «بیستم», «چهلم», «هشتادم», «چهارصدم»; each follows the printed pattern. «پنجاه‌ام» with a "
