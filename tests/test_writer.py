@@ -1274,6 +1274,11 @@ class TestNorwegianNynorsk(unittest.TestCase):
         self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
         self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nn")], [("0", Kind.ORDINAL)])
 
+    @pytest.mark.xfail(strict=True, raises=writer_module.UnsupportedFormError, reason="https://github.com/TigreGotico/numtag/issues/865")
+    def test_a_fraction_over_one_has_a_spelling(self):
+        self.assertEqual([s.text for s in spell("1/1", "nn")][:1], ["ein"])
+        self.assertTrue(spell("2/1", "nn"))
+
 
 class TestBengali(unittest.TestCase):
     """en.wiktionary «Appendix:Bengali numerals» (oldid 95460450) and Thompson, Bengali (2012), Appendix II."""
@@ -1541,6 +1546,11 @@ class TestNorwegianBokmal(unittest.TestCase):
         self.assertEqual([s.text for s in spell("5/2", "nb")], ["to og en halv"])
         self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
         self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nb")], [("0", Kind.ORDINAL)])
+
+    @pytest.mark.xfail(strict=True, raises=writer_module.UnsupportedFormError, reason="https://github.com/TigreGotico/numtag/issues/865")
+    def test_a_fraction_over_one_has_a_spelling(self):
+        self.assertEqual([s.text for s in spell("1/1", "nb")][:1], ["en"])
+        self.assertTrue(spell("2/1", "nb"))
 
 
 class TestPolish(unittest.TestCase):
@@ -5673,4 +5683,139 @@ class TestFrisian(unittest.TestCase):
             found = tag_numbers(text, "fy")
             if len(found) != 1 or found[0].text != text or Fraction(found[0].value) != Fraction(value):
                 failures.append(("decimal", value, text))
+        self.assertEqual(failures[:5], [])
+
+
+class TestGreek(unittest.TestCase):
+    """Greek (el). The values are typed by hand from Triantafyllidis, Λεξικό της κοινής νεοελληνικής (ενενήντα, χιλιάδα,
+    εκατό and εκατόν, ένας μία ένα, τρεις, τέσσερις, δεκατρείς, χίλιοι, διακοσιοστός το ένα διακοσιοστό, εννιακοσιοστός),
+    from English Wiktionary Appendix:Greek numerals (χίλια ένα, δύο χιλιάδες, εκατό χιλιάδες, εκατόν ένα, εικοστός
+    πρώτος, δισχιλιοστός, τρισεκατομμύριο) and from CLDR RBNF el (the ordinals, μείον, κόμμα)."""
+
+    def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
+        return [s.text for s in spell(str(value), "el", form=form, **options)]
+
+    def ordinal(self, value, **options) -> list[str]:
+        return self.say(value, SpokenForm.ORDINAL, **options)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#860: a count before a compound part word does not read as a fraction")
+    def test_a_count_before_a_compound_part_word_reads_back(self):
+        self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("δύο δέκατα τρίτα", "el")],
+                         [("δύο δέκατα τρίτα", Fraction(2, 13))])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#860: «μηδέν πέμπτα» reads as the cardinal 0 only")
+    def test_a_fraction_with_the_count_zero_reads_back(self):
+        self.assertEqual([m.text for m in tag_numbers(self.say("0/5")[0], "el")], ["μηδέν πέμπτα"])
+
+    def test_0_to_20(self):
+        self.assertEqual([self.say(n)[0] for n in range(21)],
+                         ["μηδέν", "ένα", "δύο", "τρία", "τέσσερα", "πέντε", "έξι", "επτά", "οκτώ", "εννέα", "δέκα",
+                          "έντεκα", "δώδεκα", "δεκατρία", "δεκατέσσερα", "δεκαπέντε", "δεκαέξι", "δεκαεπτά", "δεκαοκτώ",
+                          "δεκαεννέα", "είκοσι"])
+
+    def test_the_tens_and_hundreds(self):
+        # Triantafyllidis: «ενενήντα»; «εκατόν δέκα / εκατόν ένα» for 101 to 199, «εκατό» alone
+        self.assertEqual([self.say(n)[0] for n in (21, 90, 100, 101, 110, 200, 900, 999)],
+                         ["είκοσι ένα", "ενενήντα", "εκατό", "εκατόν ένα", "εκατόν δέκα", "διακόσια", "εννιακόσια",
+                          "εννιακόσια ενενήντα εννέα"])
+
+    def test_the_thousands(self):
+        # Wiktionary: «χίλια», «χίλια ένα», «δύο χιλιάδες», «εκατό χιλιάδες»; Triantafyllidis: «τρεις χιλιάδες»
+        self.assertEqual([self.say(n)[0] for n in (1000, 1001, 2000, 3000, 21000, 100000, 200000)],
+                         ["χίλια", "χίλια ένα", "δύο χιλιάδες", "τρεις χιλιάδες", "είκοσι μία χιλιάδες", "εκατό χιλιάδες",
+                          "διακόσιες χιλιάδες"])
+
+    def test_the_scale_words(self):
+        # Wiktionary: «εκατομμύριο», «δισεκατομμύριο», «τρισεκατομμύριο»
+        self.assertEqual([self.say(n)[0] for n in (10 ** 6, 3 * 10 ** 6, 10 ** 9, 10 ** 12, 5 * 10 ** 12, 10 ** 15)],
+                         ["ένα εκατομμύριο", "τρία εκατομμύρια", "ένα δισεκατομμύριο", "ένα τρισεκατομμύριο",
+                          "πέντε τρισεκατομμύρια", "χίλια τρισεκατομμύρια"])
+
+    def test_the_genders(self):
+        # Triantafyllidis: «ένας μία ένα», «τρεις», «τέσσερις», «δεκατρείς», «χίλιοι -ες -α»
+        self.assertEqual([self.say(1, gender=g)[0] for g in ("masculine", "feminine", "neuter")], ["ένας", "μία", "ένα"])
+        self.assertEqual([self.say(3, gender=g)[0] for g in ("masculine", "feminine", "neuter")], ["τρεις", "τρεις", "τρία"])
+        self.assertEqual([self.say(4, gender=g)[0] for g in ("masculine", "feminine")], ["τέσσερις", "τέσσερις"])
+        self.assertEqual([self.say(13, gender=g)[0] for g in ("masculine", "neuter")], ["δεκατρείς", "δεκατρία"])
+        self.assertEqual([self.say(1000, gender=g)[0] for g in ("masculine", "feminine", "neuter")], ["χίλιοι", "χίλιες", "χίλια"])
+        self.assertEqual([self.say(200, gender=g)[0] for g in ("masculine", "feminine", "neuter")],
+                         ["διακόσιοι", "διακόσιες", "διακόσια"])
+
+    def test_the_negative_and_the_decimal(self):
+        # CLDR: "-x: μείον →→", "x.x: ←← κόμμα →→"
+        self.assertEqual(self.say("-5")[0], "μείον πέντε")
+        self.assertEqual(self.say("1.25")[0], "ένα κόμμα δύο πέντε")
+
+    def test_the_scientific_form(self):
+        self.assertEqual(self.say("1500000000", scientific=True)[0], "ένα κόμμα πέντε επί δέκα στη δύναμη του εννέα")
+
+    def test_the_ordinals(self):
+        # CLDR and Triantafyllidis: «πρώτος … δωδέκατος», «δέκατος τρίτος»; Wiktionary: «εικοστός πρώτος»
+        self.assertEqual([self.ordinal(n)[0] for n in (0, 1, 2, 3, 8, 10, 11, 12, 13, 21, 90)],
+                         ["μηδενικός", "πρώτος", "δεύτερος", "τρίτος", "όγδοος", "δέκατος", "ενδέκατος", "δωδέκατος",
+                          "δέκατος τρίτος", "εικοστός πρώτος", "ενενηκοστός"])
+        self.assertEqual([self.ordinal(n)[0] for n in (100, 200, 900, 1000, 2000, 2024)],
+                         ["εκατοστός", "διακοσιοστός", "εννιακοσιοστός", "χιλιοστός", "δισχιλιοστός",
+                          "δισχιλιοστός εικοστός τέταρτος"])
+
+    def test_the_scale_ordinals(self):
+        # Wiktionary: «εκατομμυριοστός», «δισεκατομμυριοστός», «τρισεκατομμυριοστός»
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 6, 10 ** 9, 10 ** 12)],
+                         ["εκατομμυριοστός", "δισεκατομμυριοστός", "τρισεκατομμυριοστός"])
+        self.assertEqual([self.ordinal(10 ** 6, gender=g)[0] for g in ("feminine", "neuter")],
+                         ["εκατομμυριοστή", "εκατομμυριοστό"])
+
+    def test_a_counted_scale_ordinal(self):
+        # SILVER: the count stands before the scale word, as in CLDR («←%spellout-cardinal-neuter← εκατομμυριοστός»)
+        self.assertEqual([self.ordinal(n)[0] for n in (2 * 10 ** 6, 10 ** 6 + 1, 11000)],
+                         ["δύο εκατομμυριοστός", "εκατομμυριοστός πρώτος", "έντεκα χιλιοστός"])
+        self.assertEqual(self.ordinal(8672641)[0],
+                         "οκτώ εκατομμυριοστός εξακόσια εβδομήντα δύο χιλιοστός εξακοσιοστός τεσσαρακοστός πρώτος")
+
+    def test_the_ordinal_genders(self):
+        self.assertEqual([self.ordinal(n, gender="feminine")[0] for n in (0, 1, 8, 21)],
+                         ["μηδενική", "πρώτη", "όγδοη", "εικοστή πρώτη"])
+        self.assertEqual([self.ordinal(n, gender="neuter")[0] for n in (0, 1, 8, 600, 400)],
+                         ["μηδενικό", "πρώτο", "όγδοο", "εξακοσιοστό", "τετρακοσιοστό"])
+
+    def test_the_fractions(self):
+        # Triantafyllidis: «το ένα διακοσιοστό», «τα ογδόντα χιλιοστά»
+        self.assertEqual([self.say(v)[0] for v in ("1/2", "3/2", "1/3", "2/3", "3/20", "1/200", "80/1000")],
+                         ["μισό", "τρία μισά", "ένα τρίτο", "δύο τρίτα", "τρία εικοστά", "ένα διακοσιοστό",
+                          "ογδόντα χιλιοστά"])
+
+    def test_a_number_up_to_999999999999999999_reads_back(self):
+        failures = []
+        for number in [*range(0, 1200), 99999, 100000, 1000000, 999999999999999999, *(10 ** k + d for k in range(3, 18) for d in (0, 1))]:
+            for gender in ("masculine", "feminine", "neuter"):
+                text = self.say(number, gender=gender)[0]
+                found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "el")]
+                if found != [(text, str(number), Kind.CARDINAL)]:
+                    failures.append((gender, number, text))
+        self.assertEqual(failures[:5], [])
+
+    def test_an_ordinal_up_to_999999999999999999_reads_back(self):
+        failures = []
+        random.seed(7)
+        numbers = [*range(0, 10000), 10 ** 18 - 1, *(10 ** k + d for k in range(4, 18) for d in (-1, 0, 1)),
+                   *(x * 10 ** k for k in range(3, 18) for x in (1, 2, 11, 100, 999, 1000, 2003)),
+                   *(random.randrange(10 ** (k - 1), 10 ** k) for k in range(5, 19) for _ in range(150))]
+        for number in numbers:
+            if number >= 10 ** 18:
+                continue
+            for gender in ("masculine", "feminine", "neuter"):
+                text = self.ordinal(number, gender=gender)[0]
+                found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "el")]
+                if found != [(text, str(number), Kind.ORDINAL)]:
+                    failures.append((gender, number, text))
+        self.assertEqual(failures[:5], [])
+
+    def test_a_fraction_with_a_one_word_part_reads_back(self):
+        failures = []
+        for bottom in (*range(2, 13), 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 1000):
+            for top in (1, 2, 3, 7, 13, 99, 600):
+                text = self.say(f"{top}/{bottom}")[0]
+                found = [(m.text, Fraction(m.value)) for m in tag_numbers(text, "el")]
+                if found != [(text, Fraction(top, bottom))]:
+                    failures.append((f"{top}/{bottom}", text, found))
         self.assertEqual(failures[:5], [])

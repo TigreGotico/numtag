@@ -593,6 +593,63 @@
    "spellings": 34
   }
  },
+ "el": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "fraction 0.1",
+      "ordinal 3"
+     ],
+     "text": "ένα δέκατο τρίτο",
+     "value": "1/13"
+    },
+    {
+     "read": [
+      "fraction 0.1",
+      "ordinal 4"
+     ],
+     "text": "ένα δέκατο τέταρτο",
+     "value": "1/14"
+    },
+    {
+     "read": [
+      "fraction 0.1",
+      "ordinal 5"
+     ],
+     "text": "ένα δέκατο πέμπτο",
+     "value": "1/15"
+    }
+   ],
+   "failures": 50,
+   "not_written": 0,
+   "spellings": 82
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "en": {
   "cardinal": {
    "examples": [],

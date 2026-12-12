@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.20.0a1](https://github.com/TigreGotico/numtag/tree/4.20.0a1) (2026-12-12)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.8a1...4.20.0a1)
+
+**Merged pull requests:**
+
+- feat: write Greek numbers \(el\) [\#861](https://github.com/TigreGotico/numtag/pull/861) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.19.8a1](https://github.com/TigreGotico/numtag/tree/4.19.8a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.7a1...4.19.8a1)
@@ -715,10 +723,6 @@
 ## [1.0.0a1](https://github.com/TigreGotico/numtag/tree/1.0.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.1a1...1.0.0a1)
-
-**Breaking changes:**
-
-- fix!: refuse whole numbers above the scale words instead of dropping digits [\#583](https://github.com/TigreGotico/numtag/pull/583) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 **Merged pull requests:**
 

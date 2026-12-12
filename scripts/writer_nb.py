@@ -42,7 +42,7 @@ FRACTION = (SR + ": \"Hovedregelen er at vi bruker grunntall i nevneren i brøke
 SILVER_FRACTION = ("SILVER: \"en halv\", \"tre halve\" (" + SR + ": \"to og en halv side\"); a denominator from 100 is one "
                    "word with \"og\", as the years of " + SR + " (\"nittenhundreogåttifire\"): \"hundreogendeler\"")
 
-PART_ORDINAL = ("Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" (ordbokene.no articles "
+PART_ORDINAL = ("Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles "
                 "«tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); "
                 + SR + ": \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"")
 MIXED = (SR + ": \"to og en halv side\"; Bokmålsordboka, «halv»: \"to og en $ (halv)\"")
