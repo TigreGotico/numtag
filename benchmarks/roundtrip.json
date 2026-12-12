@@ -1014,13 +1014,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 65,
-   "spellings": 17
+   "not_written": 2,
+   "spellings": 82
   },
   "negative": {
    "examples": [],

@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 28
+FORMAT_VERSION = 29
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -746,7 +746,7 @@ FRACTION_KEYS = frozenset((
     "mixed_words",
     "mixed_words_below",
     "numerator_by_denominator",
-    "mixed_words_not_after_round",
+    "mixed_words_not_after",
     "mixed_named",
     "denominator",
     "single",

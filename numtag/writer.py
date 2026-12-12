@@ -519,7 +519,8 @@ def _fraction_words(writer: Writer, ruleset: str, value: str) -> list[str]:
 def _mixed_form(spec: dict, whole: str, rest: str, bottom: str) -> str | None:
     """The ``mixed_words`` text of the rest, unless the lexicon leaves it out after a whole part that ends in 0."""
     key = f"{rest}/{bottom}"
-    if key in spec.get("mixed_words_not_after_round", ()) and whole.endswith("0"):
+    blocked = spec.get("mixed_words_not_after", {}).get(key)
+    if blocked and re.fullmatch(blocked, whole):
         return None
     return spec.get("mixed_words", {}).get(key)
 
