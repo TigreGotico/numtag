@@ -227,7 +227,9 @@ SILVER_OVER = ("SILVER: no saved text prints a denominator of 11 to 15 or of 17 
                                                                                                           "אחת חלקי עשרים", "שבע חלקי אלף"))
 SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «שני שלישים», «שני רבעים», «שלושה רבעים» and «שלוש חמישיות»: the "
                    "counts of 2 to 10 over 3 and 4 and of 1 to 10 over 5 to 8, 9, 10, 100 and 1000 follow the printed pattern, and the count «אחת» "
-                   "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
+                   "before a part word («אחת חמישית») is no printed spelling; the counts of 11 and more over 3 and 4, a masculine cardinal before the part word, "
+                   "follow the same pattern and no saved text prints one: " + silver("שלושים ושניים שלישים", "ארבעים ושלושה רבעים")
+                   + "; no saved text prints "
                    + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
              "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. Hebrew Wikipedia prints the plural spelling «תשיעיות» in the digit sense only (the 9s of a decimal expansion): "
@@ -367,7 +369,7 @@ sets = [cardinal("f", False), cardinal("f", True), cardinal("m", False), cardina
         ordinal("ordinal-m-bare", ORD_M, ORD_SRC + ". " + ORD_CAP, "=%cardinal-m="),
         ordinal("ordinal-f-bare", ORD_FEM, ORD_SRC + ". " + ORD_F + ". " + ORD_CAP, "=%cardinal-f="),
         part_set("part-one", PART_ONE, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE),
-        part_set("part-many", PART_MANY, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE), ("no-rule", [])]
+        part_set("part-many", PART_MANY | {3: "שלישים", 4: "רבעים"}, FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE), ("no-rule", [])]
 
 
 def variants(*names, source=None):
@@ -405,7 +407,7 @@ block = {
     "decimal": {"word": "נקודה", "places": 3, "read": "digits", "source": fill(DECIMAL)},
     "fraction": {"mixed": False, "limit": 10, "single": "{denominator}", "named": {}, "words": fraction_words(),
                  "mixed_words": mixed_words(), "mixed_words_not_after_round": [k for k in mixed_words() if k != "1/2" and not k.startswith("1/")],
-                 "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f",
+                 "variant_words": variant_words(), "mixed_words_below": "1000", "numerator": "cardinal-f", "numerator_by_denominator": {"3": "cardinal-m", "4": "cardinal-m"},
                  "denominator": "{cardinal}",
                  "by_count": [{"count": "0", "ruleset": "no-rule"}, {"count": "1", "ruleset": "part-one"}, {"count": r"\d+", "ruleset": "part-many"}],
                  "source": fill(FRACTION_SRC + ". " + SILVER_FRACTION + ". " + PART_NOTE)},
