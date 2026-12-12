@@ -742,8 +742,17 @@ class Grammar:
                     t.glued for t in self.tokens[i + 1:end + 1]):
                 continue
             found += [(end + 1, digits.multiply(count, e.value), e.ambiguous) for e in self._readings(end, "denominator")
-                      if (plural or not e.plural) and len(e.value) > 2 and e.value == digits.shift("1", len(e.value) - 1)]
+                      if (plural or not e.plural) and len(e.value) > 2 and e.value == digits.shift("1", len(e.value) - 1)
+                      and not (spaced and count != "10" and e.plural)]
         return found
+
+    def _plain_beats_compound(self, stop: int) -> bool:
+        """A plural part noun ("milésimas", "tisícin") or any part word after a count of ten takes the whole plain
+        numerator: "trescentas dez milésimas" is 310/1000. A singular ordinal form ("tisící") takes the count as its
+        multiplier: "tři sto tisící" is 3/100000."""
+        return self.lex.spaced_denominator_counts and (
+            any(e.plural for e in self._readings(stop - 1, "denominator"))
+            or any(e.value == "10" for e in self._entries(stop - 2)))
 
     def _lone_glued_denominator(self, i: int) -> list[Parse]:
         """"tízezred" with no number before it is one part of the product,
@@ -801,11 +810,14 @@ class Grammar:
 
     def _compound_first(self, found: list[tuple[int, str]], compound: list[tuple[int, str]]) -> list[tuple[int, str]]:
         """With a count that stands apart, "tři sto tisící" is 3 over a hundred thousand and not 300 over a
-        thousand: the compound reading replaces a plain one that ends at the same word."""
-        if self.lex.spaced_denominator_counts:
-            stops = {stop for stop, _ in compound}
-            found = [item for item in found if item[0] not in stops]
-        return found + compound
+        thousand: the compound reading replaces a plain one that ends at the same word, unless that word
+        is a plural noun."""
+        if not self.lex.spaced_denominator_counts:
+            return found + compound
+        stops = {stop for stop, _ in found}
+        compound = [item for item in compound if item[0] not in stops or not self._plain_beats_compound(item[0])]
+        kept = {stop for stop, _ in compound}
+        return [item for item in found if item[0] not in kept] + compound
 
     def _decimal_fractions(self, i: int) -> list[tuple[int, str]]:
         """"két tized" after "egész" is .2: a numerator below a denominator
@@ -1398,8 +1410,11 @@ class Grammar:
                 and end + 1 < len(self.tokens) \
                 and not self._is_word(end + 1, self.lex.partitives | self.lex.joiners)
             # "egy tízezred": the count before a glued denominator
+            # a plain numerator that ends at the same part word keeps its place: "trescentas dez milésimas"
+            plain_stops = {e for e, _ in numerators if e > end and self._readings(e, "denominator")}
             found += [Parse(stop, Rational(numerator, value), ambiguous=ambiguous, parts=count + below(end, stop, value))
-                      for stop, value, ambiguous in self._glued_denominators(end, plural=True)]
+                      for stop, value, ambiguous in self._glued_denominators(end, plural=True)
+                      if not (stop - 1 in plain_stops and self._plain_beats_compound(stop))]
             glued = self._inside_glued_denominator(end)
             for entry in () if glued else self._readings(end, "denominator"):
                 # "um terço", "dois terços"; "dois milésimo" is the ordinal 2000.º

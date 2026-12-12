@@ -1080,6 +1080,11 @@ class TestGalician(unittest.TestCase):
         self.assertEqual(self.say("0.0183", places=4), "cento oitenta e tres dez milésimas")
         self.assertEqual(self.say("1.00001", places=5), "unha unidade e unha cenmilésima")
 
+    def test_a_plain_count_before_a_plural_part_word_is_the_numerator(self):
+        self.assertEqual([m.value for m in tag_numbers("trescentas milésimas", "gl")], ["0.3"])
+        self.assertEqual([m.value for m in tag_numbers("trescentas dez milésimas", "gl")], ["0.31"])
+        self.assertEqual([m.value for m in tag_numbers("cento oitenta e tres dez milésimas", "gl")], ["0.0183"])
+
     def test_the_hundred_thousandth_reads_back(self):
         # Xunta unidade 8, exercise 2: "unha unidade e unha cenmilésima" is 1,00001
         self.assertEqual([[(m.text, m.value) for m in tag_numbers(t, "gl")] for t in
@@ -1524,6 +1529,11 @@ class TestCzech(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "cs", **kw)[0].text
+
+    def test_a_plain_count_of_hundreds_before_a_plural_part_word_is_the_numerator(self):
+        for text, value in (("tři sta tisícin", "0.3"), ("nula celá tři sta tisícin", "0.3"),
+                            ("čtyři sta tisícin", "0.4")):
+            self.assertEqual([m.value for m in tag_numbers(text, "cs")], [value], text)
 
     def test_decimals_over_ten_thousandths_read_back(self):
         for value, places in (("0.0001", 4), ("0.00001", 5), ("0.00003", 5), ("0.0123", 4), ("0.0000001", 7)):
