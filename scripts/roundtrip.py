@@ -31,6 +31,10 @@ VALUES = {
 }
 
 
+# Hebrew Wikipedia «שמות מספרים»: from 11 on the ordinal is the cardinal with the article, so the reader reads a cardinal there.
+CARDINAL_ORDINALS_ABOVE = {"he": 10}
+
+
 def written(lang: str, category: str) -> bool:
     """Whether the lexicon has a writer for the category at all."""
     caps = capabilities(lang)
@@ -55,7 +59,8 @@ def measure(lang: str, category: str) -> dict:
             mentions = tag_numbers(spelling.text, lang)
             if (len(mentions) == 1 and mentions[0].char_span == (0, len(spelling.text))
                     and Fraction(mentions[0].value) == Fraction(value)
-                    and (category != "ordinal" or mentions[0].kind == Kind.ORDINAL)):
+                    and (category != "ordinal" or mentions[0].kind == (
+                        Kind.CARDINAL if int(value) > CARDINAL_ORDINALS_ABOVE.get(lang, 10 ** 30) else Kind.ORDINAL))):
                 continue
             cell["failures"] += 1
             if len(cell["examples"]) < 3:

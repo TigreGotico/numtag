@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 22 of 53 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 23 of 53 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -80,7 +80,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | fr-CH | 227/227 | 35/35 | 81/82 | 6/6 | 5/5 |
 | fy | 207/207 | 34/34 | 17/17 (65 not written) | 5/5 | 5/5 |
 | gl | 207/207 | 34/34 | 81/82 | 8/8 | 6/6 |
-| he | 215/215 | 9/57 (1 not written) | 81/81 (1 not written) | 6/6 | 5/5 |
+| he | 215/215 | 57/57 (1 not written) | 81/81 (1 not written) | 6/6 | 5/5 |
 | hr | 352/352 | 34/34 | 22/22 (60 not written) | 4/4 | 6/6 |
 | hu | 207/207 | 34/34 | 82/82 | 10/10 | 6/6 |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
@@ -118,7 +118,6 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
 | ar | "العشرون" as an ordinal | a cardinal | #263 |
-| he | an ordinal of 11 or more: "האחד עשר" | a cardinal | a ruling in the writer tests |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.

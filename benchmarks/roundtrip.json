@@ -1101,30 +1101,8 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 11"
-     ],
-     "text": "האחד עשר",
-     "value": "11"
-    },
-    {
-     "read": [
-      "cardinal 11"
-     ],
-     "text": "אחד עשר",
-     "value": "11"
-    },
-    {
-     "read": [
-      "cardinal 12"
-     ],
-     "text": "השנים עשר",
-     "value": "12"
-    }
-   ],
-   "failures": 48,
+   "examples": [],
+   "failures": 0,
    "not_written": 1,
    "spellings": 57
   }

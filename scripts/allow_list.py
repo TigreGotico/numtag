@@ -1908,7 +1908,7 @@ SRC.update({
  "he_masculine": "CLDR RBNF he (scripts/cldr/he.xml), %spellout-cardinal-masculine \"3: שלושה;\", \"13: >> עשר;\" and %%and-masculine \"1: ו=%%spellout-numbering-m=;\": the masculine count is «שלושה», «ארבעה עשר»; " + HE_ONP + " writes the feminine count («שלוש», «ארבע עשרה») for gender=\"masculine\".",
  "he_decimal_number": "CLDR RBNF he (scripts/cldr/he.xml), %spellout-numbering \"x.x: << נקודה >>;\": the decimal word and the decimals; the call asks for digits=\"number\", so numtag reads the decimals as one number, «עשרים וחמש»; " + HE_ONP + " reads each decimal digit as one word, to 3 places, whatever `digits` says. Some of these spellings do not read back (numtag issue 788).",
  "he_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError.",
- "he_half_refused": HE_JSON + " writes 1/2 as «חצי», 3/2 to 21/2 as the masculine count and «וחצי» and 23/2 to 1999/2 as the feminine whole part and «וחצי» (" + HE_HEWIKI + ": \"שלושה וחצי\"); a whole part of 1000 or more is left out, as «אלף וחצי» reads 1500, so a half with such a numerator raises UnsupportedFormError, a ValueError; " + HE_ONP + " writes the count and the ordinal «שני» («ארבע שני» for 4/2).",
+ "he_half_refused": HE_JSON + " writes 1/2 as «חצי» and each odd half up to 1999/2 as the whole part and «וחצי», in the gender of the call (" + HE_HEWIKI + ": \"שלושה וחצי\"); a whole part of 1000 or more is left out, as «אלף וחצי» reads 1500, so a half with such a numerator raises UnsupportedFormError, a ValueError; " + HE_ONP + " writes the count and the ordinal «שני» («ארבע שני» for 4/2).",
  "he_fraction_chelek": HE_HEWIKI + ": \"כאשר המכנה מעל 10, יבואו המונה והמכנה בנקבה כמו במספר הסתמי. למשל: \\\"שְתֵּים עֶשְׂרֵה חלקי שֵׁשׁ עֶשְׂרֵה\\\"\"; " + HE_JSON + " writes the feminine numerator, «חלקי» and the feminine denominator for a denominator above 10 (not 100 with a count of 1, and not 1000 with a count of 1); " + HE_ONP + " writes «חלק אחד מתוך» or «חלקים מתוך» and the cardinal («חלק אחד מתוך אחד עשר»), or the cardinal with the article «ה».",
  "he_part_ninth": HE_JSON + " has no rule for the part word «תשיעיות» after a count other than 1: the reader does not read the plural (numtag issue 783), so spell raises UnsupportedFormError, a ValueError; " + HE_ONP + " writes, for 2/9, «שתי תשיעיות».",
 
@@ -1918,7 +1918,7 @@ SRC.update({
  "he_fraction_definite": "Hebrew Wiktionary, entries «מאית» and «אלפית» (knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/he/hewikt-מאית.txt, hewikt-אלפית.txt): «מאית» is the part word 1/100 and «אלפית» is 1/1000; " + HE_ONP + " writes the count and the cardinal with the article «ה» («אחת המאה»).",
  "he_fraction_improper": HE_HEWIKI + ": the count and the part word give a fraction («שלוש חמישיות»), and «שלושה וחצי» is the one mixed form that the page prints; " + HE_JSON + " writes a fraction above 1 as the count and the part word, which reads back to its value; " + HE_ONP + " writes a whole number, «ו» and a rest («אחת ושליש»).",
  "he_fraction_plural": HE_HEWIKI + ": \"שלוש חמישיות\", \"שני שלישים\": the part word is plural after a count above 1; " + HE_ONP + " writes the singular ordinal after the count («שלוש שלישי»).",
- "he_fraction_masculine": HE_HEWIKI + ": \"רבע, שני רבעים, שלושה רבעים\": the count of a part is masculine for the denominators 3 and 4, and «חצי» is masculine («שלושה וחצי»); " + HE_JSON + " writes the masculine count before «וחצי»; " + HE_ONP + " writes the feminine count («אחת וחצי»).",
+ "he_fraction_masculine": HE_HEWIKI + ": \"רבע, שני רבעים, שלושה רבעים\": the count of a part is masculine for the denominators 3 and 4; " + HE_JSON + " writes the masculine count before «שלישים» and «רבעים»; " + HE_ONP + " writes the feminine count with the singular ordinal.",
 })
 HE_ORD_M = ("ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני", "תשיעי", "עשירי")  # CLDR %spellout-ordinal-masculine
 def he_reads(row, text):
@@ -1955,7 +1955,6 @@ def category_he(row, got):
         if " חלקי " in mine and bottom > 10: return "he_fraction_chelek"
         if top == 1 and bottom in (5, 6, 7, 8, 9, 10) and words[1:] == onp and words[0] == "אחת": return "he_fraction_one"
         if bottom in (100, 1000) and ("המאה" in onp or "האלף" in onp): return "he_fraction_definite"
-        if bottom == 2 and top > 2 and onp[-1] == "וחצי" and words[-1] == "וחצי" and " ".join(onp[:-1]) == he_say(top // 2, "feminine"): return "he_fraction_masculine"
         if top > bottom and " ו" in " ".join(onp) and " ו" not in " ".join(words): return "he_fraction_improper"
         singular = {"שלישים": "שלישי", "רבעים": "רביעי"}.get(words[-1])
         if bottom in (3, 4) and top >= bottom and singular and " ".join(onp) == he_say(top, "feminine") + " " + singular:

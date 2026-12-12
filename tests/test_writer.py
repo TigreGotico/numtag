@@ -5038,6 +5038,18 @@ class TestHebrew(unittest.TestCase):
                          "תשע מאות תשעים ותשעה מיליון תשע מאות תשעים ותשעה אלף תשע מאות תשעים ותשע")
         self.assertEqual([(m.text, m.value) for m in tag_numbers("שני קוודריליון", "he")], [("שני קוודריליון", "2000000000000000")])
 
+    def test_every_half_follows_the_call_gender(self):
+        # the count with no noun is feminine («שלוש וחצי»); gender="masculine" gives «שלושה וחצי», the form of «שלושה חדרים וחצי»
+        self.assertEqual(self.say("7/2"), ["שלוש וחצי"])
+        self.assertEqual(self.say("7/2", gender="masculine"), ["שלושה וחצי"])
+        self.assertEqual(self.say("21/2"), ["עשר וחצי"])
+        self.assertEqual(self.say("21/2", gender="masculine"), ["עשרה וחצי"])
+        self.assertEqual(self.say("3/2", gender="masculine"), ["אחד וחצי"])
+
+    def test_a_fraction_over_two_reads_as_the_quotient(self):
+        # 1 000 000 / 2 = 500 000
+        self.assertEqual(self.read("מיליון חלקי שניים"), [("מיליון חלקי שניים", "500000")])
+
     def test_an_odd_half_above_twenty_one_is_the_whole_and_a_half(self):
         # Hebrew Wikipedia: «שלושה חדרים וחצי»; 23/2 = 11 + 1/2, 201/2 = 100 + 1/2
         self.assertEqual(self.say("23/2"), ["אחת עשרה וחצי"])
@@ -5097,7 +5109,7 @@ class TestHebrew(unittest.TestCase):
     def test_the_fractions(self):
         # Hebrew Wikipedia: «רבע, שני רבעים, שלושה רבעים, שני שלישים», «שלוש חמישיות», «שלושה וחצי»
         self.assertEqual([self.say(f)[0] for f in ("1/2", "1/3", "1/4", "2/3", "3/4", "3/5", "7/2", "3/2", "2/5", "1/5", "7/10", "3/100")],
-                         ["חצי", "שליש", "רבע", "שני שלישים", "שלושה רבעים", "שלוש חמישיות", "שלושה וחצי", "אחד וחצי", "שתי חמישיות",
+                         ["חצי", "שליש", "רבע", "שני שלישים", "שלושה רבעים", "שלוש חמישיות", "שלוש וחצי", "אחת וחצי", "שתי חמישיות",
                           "אחת חמישית", "שבע עשיריות", "שלוש מאיות"])
 
     def test_a_fraction_with_no_part_word_is_refused(self):

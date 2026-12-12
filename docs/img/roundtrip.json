@@ -19,12 +19,6 @@
    "share": 86.4
   },
   {
-   "lang": "he",
-   "spellings": 364,
-   "failures": 48,
-   "share": 86.8
-  },
-  {
    "lang": "ms",
    "spellings": 341,
    "failures": 45,
@@ -237,6 +231,12 @@
   {
    "lang": "fy",
    "spellings": 268,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "he",
+   "spellings": 364,
    "failures": 0,
    "share": 100.0
   },

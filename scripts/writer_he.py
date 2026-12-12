@@ -22,6 +22,8 @@ WIKI = Path.home() / "AgentWorkspaces" / SOURCES
 CLDR_FILE = ROOT / "scripts/cldr/he.xml"
 CLDR = "CLDR RBNF he (common/rbnf/he.xml, unicode-org/cldr c0b65ae; scripts/cldr/he.xml)"
 ISSUES = {"ORD2": "782", "NINTH": "783", "THOUSANDTH": "784", "CHELEK": "785", "FIFTH": "786", "ZERO": "787", "DECNUM": "788"}
+ACADEMY_F = "hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt"
+HEWIKT_TRILLION_F = "hewikt-טריליון-extract.txt"
 HEWIKI_F = "hewiki-שם_המספר-rev44323581.txt"
 MEIR_F = "meir-2013-ehll-numerals-modern-hebrew.txt"
 ENWIKI_F = "enwiki-Hebrew_numerals-rev1380905763.txt"
@@ -81,7 +83,7 @@ def normal(text: str) -> str:
 def saved_texts() -> list[str]:
     """The normal text of every saved Hebrew file of this script, and of the CLDR file with its rule marks taken out."""
     texts = [normal(re.sub(r"[<>\[\];:=%/#,.]|\d", " ", CLDR_FILE.read_text(encoding="utf-8")))]
-    names = [VAULT / HEWIKI_F, VAULT / MEIR_F, VAULT / ENWIKI_F, *sorted(WIKI.glob("*.txt"))]
+    names = [VAULT / HEWIKI_F, VAULT / MEIR_F, VAULT / ENWIKI_F, VAULT / ACADEMY_F, VAULT / HEWIKT_TRILLION_F, *sorted(WIKI.glob("*.txt"))]
     return texts + [normal(path.read_text(encoding="utf-8")) for path in names if path.exists()]
 
 
@@ -201,10 +203,11 @@ ORD_F = ("«שנייה» is printed without niqqud in hewiki and in English Wikt
          + ". CLDR gives the short spelling «שניה»: the standard feminine 2 is «שנייה» and the variant is «שניה»")
 ORD_CAP = (hewiki("כאשר משתמשים במספר סודר מ־11 ומעלה, חוזרים להשתמש במספר היסודי ביידוע", "שם המספר בזכר ומיודע = החמישה עשר") + "; "
            + enwiki("Note: For ordinal numbers greater than 10, cardinal numbers are used instead.")
-           + ". An ordinal of 11 or more is the cardinal of the gender, with the article «ה» before its first word («האחד עשר», «העשרים ואחד», "
-           "«המאה»); the variant is the bare cardinal. The reader reads both as the cardinal, as the sources say that the cardinal serves as the "
+           + ". An ordinal of 11 or more is the cardinal of the gender, with the article «ה» before its first word («העשרים ואחד», «המאה», "
+           "«החמישה עשר»); the variant is the bare cardinal. The reader reads both as the cardinal, as the sources say that the cardinal serves as the "
            "ordinal there. The ordinal form goes to 10^18 - 1, the cardinal form of this writer. SILVER: no saved text prints the article before "
-           "a number of two or more words other than «החמישה עשר» and «האחד עשר»; its place before the first word only follows the printed «החמישה עשר»")
+           "a number of two or more words other than «החמישה עשר»; its place before the first word only follows the printed «החמישה עשר». No saved text prints "
+           + silver("האחד עשר") + "")
 ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The reader reads «שני» and «השני» as the cardinal 2 ({ORD2}), so the writer raises "
         "UnsupportedFormError for the masculine ordinal 2 (the writer's own limit); the feminine «שנייה» reads back")
 FRACTION_SRC = (hewiki("כאשר המכנה מעל 2 וקטן מ־5, יבואו המונה והמכנה בזכר כגון רבע, שני רבעים, שלושה רבעים, שני שלישים וכו'.",
@@ -212,19 +215,20 @@ FRACTION_SRC = (hewiki("כאשר המכנה מעל 2 וקטן מ־5, יבואו 
                        "שלושה חדרים וחצי או שלושה וחצי חדרים",
                        "כאשר המכנה מעל 10, יבואו המונה והמכנה בנקבה כמו במספר הסתמי. למשל: \"שְתֵּים עֶשְׂרֵה חלקי שֵׁשׁ עֶשְׂרֵה\"") + "; " + enwiki("shney (m.) and shtey (f.) when followed by the noun they count")
                 + ". The count of a fraction over 3 or 4 is masculine, and the count of a fraction over 5 to 10, 100 and 1000 is feminine. 1/2 is «חצי», "
-                "1/3 is «שליש» and 1/4 is «רבע»; a fraction of 1 to 10 halves above 1 is the masculine count and «וחצי». A fraction over a denominator above 10 is the feminine "
+                "1/3 is «שליש» and 1/4 is «רבע»; A fraction over a denominator above 10 is the feminine "
                 "numerator, «חלקי» and the feminine denominator («אחת חלקי אחת עשרה»); the writer keeps the part words «מאית» and «אלפית» for 1/100 "
                 "and 1/1000, which hewikt prints. A half after a whole part is the whole count and «וחצי»: the whole part takes the count form of the "
-                "gender of the call, feminine by default («אחת עשרה וחצי»); the halves 3/2 to 21/2 are the masculine words above")
+                "gender of the call, feminine by default («שלוש וחצי», «אחת עשרה וחצי»), and masculine for gender=\"masculine\" («שלושה וחצי»). The "
+                "masculine count of «שלושה חדרים וחצי» comes from its masculine noun «חדרים»")
 SILVER_HALF = ("SILVER: no saved text prints a whole part above 10 before «וחצי»: " + silver("אחת עשרה וחצי", "אחד עשר וחצי", "עשרים ושלוש וחצי",
-                                                                                   "עשרים ואחת וחצי", "מאה וחצי") + "; the whole of 1000 or more is left out, "
+                                                                                   "עשרים ואחת וחצי", "מאה וחצי", "אחת וחצי", "שתיים וחצי", "ארבע וחצי", "עשר וחצי", "עשרה וחצי") + "; the whole of 1000 or more is left out, "
                "as «אלף וחצי» reads 1500")
 SILVER_OVER = ("SILVER: no saved text prints a denominator of 11 to 15 or of 17 to 99 after «חלקי»: " + silver("אחת חלקי אחת עשרה", "שלוש חלקי אחת עשרה",
                                                                                                           "אחת חלקי עשרים", "שבע חלקי אלף"))
 SILVER_FRACTION = ("SILVER: no saved text prints a counted part other than «שני שלישים», «שני רבעים», «שלושה רבעים» and «שלוש חמישיות»: the "
                    "counts of 2 to 10 over 3 and 4 and of 1 to 10 over 5 to 8, 9, 10, 100 and 1000 follow the printed pattern, and the count «אחת» "
                    "before a part word («אחת חמישית») is no printed spelling; no saved text prints "
-                   + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other halves of 3/2 to 21/2 (7/2 is «שלושה וחצי»)")
+                   + silver(*[f"{U_M[n]} וחצי" for n in (1, 2, 4, 5, 6, 7, 8, 9, 10)]) + ", the other masculine halves (7/2 is «שלושה וחצי»)")
 PART_NOTE = ("The part word is written for the denominators that the reader reads as a part. Hebrew Wikipedia prints «חלקי» for a denominator above 10 "
              "({CHELEK}); the reader reads «חלקי» between two cardinals as the sign of a fraction. The reader reads no plural of «תשיעית» ({NINTH}), "
              "so the writer has no rule for it and raises UnsupportedFormError; «שבע חלקי אלף» stands for the plural of «אלפית». "
@@ -324,7 +328,6 @@ def fraction_words():
         for n in range(3, 11):
             words[f"{n}/{d}"] = f"{U_M[n]} {name}"
     words |= {f"2/{d}": f"שתי {w}" for d, w in PART_MANY.items()}
-    words |= {f"{2 * n + 1}/2": f"{U_M[n]} וחצי" for n in range(1, 11)}
     return words
 
 
