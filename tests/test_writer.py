@@ -5696,6 +5696,20 @@ class TestGreek(unittest.TestCase):
                          ["εκατοστός", "διακοσιοστός", "εννιακοσιοστός", "χιλιοστός", "δισχιλιοστός",
                           "δισχιλιοστός εικοστός τέταρτος"])
 
+    def test_the_scale_ordinals(self):
+        # Wiktionary: «εκατομμυριοστός», «δισεκατομμυριοστός», «τρισεκατομμυριοστός»
+        self.assertEqual([self.ordinal(n)[0] for n in (10 ** 6, 10 ** 9, 10 ** 12)],
+                         ["εκατομμυριοστός", "δισεκατομμυριοστός", "τρισεκατομμυριοστός"])
+        self.assertEqual([self.ordinal(10 ** 6, gender=g)[0] for g in ("feminine", "neuter")],
+                         ["εκατομμυριοστή", "εκατομμυριοστό"])
+
+    def test_a_counted_scale_ordinal(self):
+        # SILVER: the count stands before the scale word, as in CLDR («←%spellout-cardinal-neuter← εκατομμυριοστός»)
+        self.assertEqual([self.ordinal(n)[0] for n in (2 * 10 ** 6, 10 ** 6 + 1, 11000)],
+                         ["δύο εκατομμυριοστός", "εκατομμυριοστός πρώτος", "έντεκα χιλιοστός"])
+        self.assertEqual(self.ordinal(8672641)[0],
+                         "οκτώ εκατομμυριοστός εξακόσια εβδομήντα δύο χιλιοστός εξακοσιοστός τεσσαρακοστός πρώτος")
+
     def test_the_ordinal_genders(self):
         self.assertEqual([self.ordinal(n, gender="feminine")[0] for n in (0, 1, 8, 21)],
                          ["μηδενική", "πρώτη", "όγδοη", "εικοστή πρώτη"])
@@ -5718,9 +5732,15 @@ class TestGreek(unittest.TestCase):
                     failures.append((gender, number, text))
         self.assertEqual(failures[:5], [])
 
-    def test_an_ordinal_up_to_9999_reads_back(self):
+    def test_an_ordinal_up_to_999999999999999999_reads_back(self):
         failures = []
-        for number in range(0, 10000):
+        random.seed(7)
+        numbers = [*range(0, 10000), 10 ** 18 - 1, *(10 ** k + d for k in range(4, 18) for d in (-1, 0, 1)),
+                   *(x * 10 ** k for k in range(3, 18) for x in (1, 2, 11, 100, 999, 1000, 2003)),
+                   *(random.randrange(10 ** (k - 1), 10 ** k) for k in range(5, 19) for _ in range(150))]
+        for number in numbers:
+            if number >= 10 ** 18:
+                continue
             for gender in ("masculine", "feminine", "neuter"):
                 text = self.ordinal(number, gender=gender)[0]
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "el")]

@@ -44,6 +44,16 @@ FRACTION = (TRI.format("διακοσιοστός") + ": \"το διακοσιο�
             "(«εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», "
             "«πέντε εικοστά πέμπτα») follow the same pattern; " + ONP + " nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». "
             "A denominator from 10000 has no word")
+SCALE_ORDINAL = (CLDR + ", %spellout-ordinal-masculine \"1000000: ←%spellout-cardinal-neuter← εκατομμυριοστός [ →→];\", "
+                 "\"1000000000: ... δισεκατομμυριοστός[ →→];\", \"1000000000000: ... τρισεκατομμυριοστός[ →→];\"; " + WIKT
+                 + ": «εκατομμυριοστός», «δισεκατομμυριοστός», «τρισεκατομμυριοστός»; " + ONP + " writes 10^6 «εκατομμυριοστός». "
+                 "The ordinal of one scale word has no count. SILVER: a count stands before the scale word as in CLDR («δύο "
+                 "εκατομμυριοστός»), the count is the neuter cardinal, and a scale word that a remainder follows is the "
+                 "cardinal («ένα εκατομμύριο πρώτος»), as the ordinals of 20 to 99 keep the tens and units apart")
+COUNTED = (CLDR + ", %spellout-ordinal-masculine \"11000: ←%spellout-cardinal-neuter← χιλιοστός[ →→];\" (radix 1000). SILVER: "
+           "a number from 10000 spells the thousands as the cardinal («είκοσι μία χιλιάδες πρώτος») and the ordinal of "
+           "a round count of thousands is «είκοσι χιλιοστός»; the ordinal of 10000 uses the cardinal «δέκα χιλιοστός» in place of the multiplier «δεκάκις χιλιοστός» of CLDR, "
+           "which the reader does not read; no saved source prints a counted ordinal")
 MIN_ZERO = CLDR + ", %spellout-ordinal-masculine \"0: μηδενικός;\", -feminine «μηδενική», -neuter «μηδενικό»"
 
 # gender: m, f, n
@@ -69,13 +79,16 @@ ORD_HUNDREDS = {100: "εκατοστ", 200: "διακοσιοστ", 300: "τρι
                 600: "εξακοσιοστ", 700: "επτακοσιοστ", 800: "οκτακοσιοστ", 900: "εννιακοσιοστ"}
 ORD_THOUSANDS = {1000: "χιλιοστ", 2000: "δισχιλιοστ", 3000: "τρισχιλιοστ", 4000: "τετρακισχιλιοστ", 5000: "πεντακισχιλιοστ",
                  6000: "εξακισχιλιοστ", 7000: "επτακισχιλιοστ", 8000: "οκτακισχιλιοστ", 9000: "εννεακισχιλιοστ"}
+ORD_SCALES = [(6, "εκατομμυριοστ"), (9, "δισεκατομμυριοστ"), (12, "τρισεκατομμυριοστ")]
 # the end of an ordinal stem: masculine, feminine, neuter, neuter plural
 ORD_END = {"m": "ός", "f": "ή", "n": "ό", "p": "ά"}
 ORD_PLAIN = {"m": "ος", "f": "η", "n": "ο", "p": "α"}
 
 
-def R(value, text, source=None):
+def R(value, text, source=None, radix=None):
     rule = {"value": str(value), "text": text + ";"}
+    if radix:
+        rule["radix"] = radix
     if source:
         rule["source"] = source
     return rule
@@ -112,6 +125,11 @@ def ordinal(g, plural=False, part=False):
     rules += [R(v, f"{w}{end}{rest}") for v, w in {**ORD_TENS, **ORD_HUNDREDS, **ORD_THOUSANDS}.items()]
     if part:
         rules.append(R(10000, "=%no-part="))
+    else:
+        rules.append(R(10000, f"←%cardinal-n← χιλιοστ{end}[ →→]", COUNTED, radix=1000))
+        for e, stem in ORD_SCALES:
+            rules += [R(10 ** e, f"{stem}{end}[ →→]", SCALE_ORDINAL if e == 6 else None),
+                      R(2 * 10 ** e, f"←%cardinal-n← {stem}{end}[ →→]")]
     return rules
 
 
@@ -149,7 +167,7 @@ block = {
                                 "neuter": variants("cardinal-n")}, "maximum": "9" * 18},
         "ordinal": {"variants": variants("ordinal-m"),
                     "gender": {"masculine": variants("ordinal-m"), "feminine": variants("ordinal-f"),
-                               "neuter": variants("ordinal-n")}, "minimum": "0", "maximum": "9999"},
+                               "neuter": variants("ordinal-n")}, "minimum": "0", "maximum": "9" * 18},
     },
     "decimal": {"word": "κόμμα", "places": 3, "read": "digits", "source": DECIMAL},
     "scientific": {"times": "επί δέκα στη δύναμη του", "source": SCIENTIFIC},
