@@ -44,10 +44,17 @@ ORDINALS = (GRAMMAR + ": p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \
             "\"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", "
             "\"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", "
             "\"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", "
-            "\"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops "
-            "at 199")
-SILVER_ORDINAL = ("SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu "
-                  "primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints "
+            "\"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 "
+            "tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu "
+            "-a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu "
+            "-a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\"")
+SILVER_ORDINAL = ("SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to "
+                  "\"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", "
+                  "\"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), "
+                  "no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. "
+                  "Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu "
+                  "primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal "
+                  "is the masculine cardinal. It prints "
                   "\"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the "
                   "other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also "
                   "name a group of that count, so the writer gives only the first word there")
@@ -74,8 +81,11 @@ SCALES = {e["rank"]: e["word"] for e in lex["entries"] if e.get("role") == "scal
 TOP = next(k for k in range(1, 100) if k + 1 not in SCALES)
 
 
-def R(value, text):
-    return {"value": str(value), "text": text + ";"}
+def R(value, text, radix=None):
+    rule = {"value": str(value), "text": text + ";"}
+    if radix:
+        rule["radix"] = radix
+    return rule
 
 
 def cardinal(name, feminine, alt=None, bare_una=False, tail=None):
@@ -114,15 +124,34 @@ ORD_ALT = {9: "nonu", 10: "decenu", 11: "oncenu", 12: "docenu", 13: "trecenu", 1
 
 
 def ordinal(name, ending, alt=None):
-    """The ordinals to 199 with the gender `ending`; with `alt`, the second word of 9 to 15, 20, 30 and 100,
+    """The ordinals with the gender `ending`; with `alt`, the second word of 9 to 15, 20, 30 and 100,
     and the rest of a compound reads the rule set `alt` ("ventenu primeru"). The feminine has no second word
-    for 10 to 15: "decena", "docena" and "quincena" name a group."""
+    for 10 to 15: "decena", "docena" and "quincena" name a group.
+    From 200 each part of the number is an ordinal: "doscientésimu primeru", "milésimu doscientésimu", and a count
+    of thousands or of a scale noun stands before the scale ordinal as a cardinal ("cuatro milésimu")."""
     words = {i + 1: w for i, w in enumerate(ORD_UNITS)} | {20 + 10 * i: w for i, w in enumerate(ORD_TENS)}
     words[100] = "centésimu"
+    words |= {200 + 100 * i: w[:-2] + "ésimu" for i, w in enumerate(HUNDREDS)}
     if alt:
         words |= {n: w for n, w in ORD_ALT.items() if ending != "a" or not 10 <= n <= 15}
     rest = f"→%{alt}→" if alt else "→→"
-    rules = [R(n, w[:-1] + ending + (f"[ {rest}]" if n >= 20 else "")) for n, w in sorted(words.items())]
+    rules = [R("-x", "menos →→")]
+    rules += [R(n, w[:-1] + ending + (f"[ {rest}]" if n >= 20 else "")) for n, w in sorted(words.items())]
+    scale = f"[ →%{alt or name}→]"
+    count = f"←%cardinal-m← milésim{ending}{scale}"
+    rules += [R(1000, f"milésim{ending}{scale}"), R(2000, f"dosmilésim{ending}{scale}"),
+              R(3000, f"tresmilésim{ending}{scale}"), R(4000, count),
+              R(10000, f"diezmilésim{ending}{scale}", radix=1000), R(11000, count, radix=1000),
+              R(20000, f"ventimilésim{ending}{scale}", radix=1000), R(21000, count, radix=1000),
+              R(100000, f"cienmilésim{ending}{scale}", radix=1000), R(101000, count, radix=1000)]
+    for rank in range(1, TOP + 1):
+        base = plain(SCALES[rank]) + "ésim"
+        rules.append(R(10 ** (6 * rank), f"{base}{ending}{scale}"))
+        if rank == 1:
+            rules += [R(2 * 10 ** 6, f"dos{base}{ending}{scale}"), R(3 * 10 ** 6, f"tres{base}{ending}{scale}"),
+                      R(4 * 10 ** 6, f"←%cardinal-m← {base}{ending}{scale}")]
+        else:
+            rules.append(R(2 * 10 ** (6 * rank), f"←%cardinal-m← {base}{ending}{scale}"))
     return name, rules
 
 
@@ -185,7 +214,7 @@ ORDINAL = {g: [{"ruleset": f"ordinal-{g[0]}", "reason": "standard"},
 forms = {"cardinal": {"variants": MASCULINE,
                       "gender": {"masculine": MASCULINE, "feminine": FEMININE},
                       "maximum": maximum},
-         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "199"}}
+         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": maximum}}
 NAMED = dict(zip(map(str, range(2, 11)), "mediu terciu cuartu quintu sestu séptimu octavu novenu décimu".split()))
 NAMED["100"] = "centavu"
 block = {

@@ -2497,12 +2497,49 @@ class TestAsturian(unittest.TestCase):
                         self.assertEqual([(m.value, m.kind, m.text) for m in tag_numbers(text, "ast")],
                                          [(str(n), Kind.ORDINAL, text)])
 
-    def test_no_ordinal_past_199(self):
-        # The Gramática prints no ordinal of a hundred from 200 to 900 ("………" after 100).
-        with self.assertRaises(ValueError):
-            self.ordinals("200")
+    def test_the_power_ordinals_that_the_gramatica_prints(self):
+        # Gramática pp. 130-131: "1.000 milésimu -a -o", "2.000 dosmilésimu -a -o", "3.000 tresmilésimu -a -o",
+        # "10.000 diezmilésimu -a -o", "20.000 ventimilésimu -a -o", "100.000 cienmilésimu -a -o",
+        # "1.000.000 millonésimu -a -o", "2.000.000 dosmillonésimu -a -o", "3.000.000 tresmillonésimu -a -o"
+        for n, stem in (("1000", "milésim"), ("2000", "dosmilésim"), ("3000", "tresmilésim"), ("10000", "diezmilésim"),
+                        ("20000", "ventimilésim"), ("100000", "cienmilésim"), ("1000000", "millonésim"),
+                        ("2000000", "dosmillonésim"), ("3000000", "tresmillonésim")):
+            self.assertEqual([self.ordinals(n, gender=g) for g in ("masculine", "feminine", "neuter")],
+                             [[stem + "u"], [stem + "a"], [stem + "o"]])
+
+    def test_an_ordinal_from_200_adds_one_ordinal_for_each_part(self):
+        # SILVER: the Gramática prints no ordinal of 200 or more except the powers; each part is an ordinal, as in
+        # "21 ventésimu primeru"
+        self.assertEqual([self.ordinals(n)[0] for n in ("200", "300", "500", "900", "201", "220")],
+                         ["doscientésimu", "trescientésimu", "quinientésimu", "novecientésimu", "doscientésimu primeru",
+                          "doscientésimu ventésimu"])
+        self.assertEqual(self.ordinals("1234")[0], "milésimu doscientésimu trentésimu cuartu")
+        self.assertEqual(self.ordinals("1234", gender="feminine")[0], "milésima doscientésima trentésima cuarta")
+        self.assertEqual(self.ordinals("2001")[0], "dosmilésimu primeru")
+        self.assertEqual(self.ordinals("4000")[0], "cuatro milésimu")
+        self.assertEqual(self.ordinals("21000")[0], "ventiún milésimu")
+        self.assertEqual(self.ordinals("1005000000")[0], "mil cinco millonésimu")
+        self.assertEqual(self.ordinals("1000000000000")[0], "billonésimu")
+        self.assertEqual(self.ordinals("1234567")[0],
+                         "millonésimu doscientos trenta y cuatro milésimu quinientésimu sesentenu séptimu")
+
+    def test_a_negative_ordinal_is_menos_and_the_ordinal(self):
+        # SILVER: no saved source prints a negative ordinal
+        self.assertEqual([self.ordinals(n)[0] for n in ("-1", "-21", "-1234")],
+                         ["menos primeru", "menos ventésimu primeru", "menos milésimu doscientésimu trentésimu cuartu"])
+        self.assertEqual(self.ordinals("-3", gender="feminine"), ["menos tercera"])
+
+    def test_the_ordinal_of_0_has_no_form(self):
         with self.assertRaises(ValueError):
             self.ordinals("0")
+
+    def test_a_composed_ordinal_reads_back(self):
+        for n in ("200", "999", "1234", "2500", "4001", "10001", "21000", "101000", "1234567", "26226814743", "-5", "-1234"):
+            for gender in ("masculine", "feminine", "neuter"):
+                for text in self.ordinals(n, gender=gender):
+                    with self.subTest(n=n, text=text):
+                        self.assertEqual([(m.value, m.kind, m.char_span) for m in tag_numbers(text, "ast")],
+                                         [(n, Kind.ORDINAL, (0, len(text)))])
 
     def test_the_fractions_that_the_gramatica_prints(self):
         # Gramática p. 135, the table of 5.2: "mediu o metá ~ metada 2", "terciu o tercera parte 3" … "décimu o décima
