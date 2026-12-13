@@ -4,7 +4,7 @@ writer differs from ovos-number-parser gets the output of numtag and the source 
 usage: python scripts/allow_list.py LANG [--check]
 A row with no category stops the script, so every entry has a source.
 """
-import sys, json, collections, os, re, difflib
+import unicodedata, sys, json, collections, os, re, difflib
 from fractions import Fraction
 from pathlib import Path
 os.chdir(Path(__file__).parents[1])
@@ -982,7 +982,7 @@ SRC.update({
  "ast_decimal": ALLA_GRAM + ", p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" ovos-number-parser writes \"punto\" (and the lexicon lead \"coma\"); each decimal digit is read on its own (SILVER).",
  "ast_short": "numtag/lexicon/ast.json, the setting scale: Asturian counts in the long scale only (en.wiktionary, Asturian \"billón\": \"trillion; 10^12\"), so a call for the short scale reads the long one.",
  "ast_range": "numtag/lexicon/ast.json, the ast writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trillón\"); past it spell raises ValueError.",
- "ast_no_ordinal": ALLA_GRAM + ", pp. 130-131, prints no ordinal of a hundred from 200 to 900 (\"………\" after \"100 centésimu -a -o, centenu -a -o\"), and no ordinal of 0 or of a negative number, so the ordinal form covers 1 to 199 and spell raises ValueError outside it.",
+ "ast_no_ordinal": ALLA_GRAM + ", pp. 130-131, prints no ordinal of 0, so spell raises ValueError outside it.",
  "ast_ordinal": ALLA_GRAM + ", p. 130, 3.2: \"11 decimoprimeru -a -o, oncenu -a -o\" … \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\"; p. 131 \"100 centésimu -a -o, centenu -a -o\": the first printed word is the first spelling and the word after the comma is the second; 11 to 19 are one word; \"-a -o\" give the feminine and the neuter of each word. ovos-number-parser writes \"décimu primeru\", \"ventenu\" first, and the masculine for the neuter. SILVER: 101 to 199 and the feminine and neuter of a compound.",
  "ast_fraction": ALLA_GRAM + ", p. 135, 5.2: \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\" … \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"ventiavu\", \"ventidosavu\", \"trentavu\", \"cuarentavu\", \"centavu\", \"milavu\", \"millonavu\"; p. 136 \"un terciu, un cuartu, un doceavu\", \"dos quintos\", \"tres doceavos\": a denominator past ten is one word in \"-avu\", plural \"-avos\". ovos-number-parser writes the cardinal (\"un venti\") or \"avos\" as a second word (\"dos trece avos\"). SILVER: the -avu words that the Gramática does not print.",
 })
@@ -1012,6 +1012,48 @@ AST_ORDINAL_STEMS = {w[:-1] for w in (
     "primeru segundu terceru cuartu quintu sestu séptimu octavu novenu décimu decimoprimeru decimosegundu decimoterceru "
     "decimocuartu decimoquintu decimosestu decimoséptimu decimoctavu decimonovenu ventésimu trentésimu cuarentenu "
     "cincuentenu sesentenu setentenu ochentenu noventenu centésimu").split()}
+AST_SECOND_STEMS = {w[:-1] for w in "nonu decenu oncenu docenu trecenu catorcenu quincenu ventenu trentenu centenu".split()}
+AST_POWER_COUNTS = {"dos", "tres", "diez", "venti", "cien"}
+SRC.update({
+ "ast_ordinal_accent": ALLA_GRAM + ", p. 130, 3.2: \"20 ventésimu\", \"30 trentésimu\", p. 131 \"100 centésimu\" write the accent of the stressed syllable of \"-ésimu\". SILVER: \"doscientésimu\" to \"novecientésimu\" follow it; ovos-number-parser writes \"doscientesimu\".",
+ "ast_ordinal_power": ALLA_GRAM + ", pp. 130-131, 3.2: \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\" are one word; ovos-number-parser writes the count and the scale ordinal apart.",
+ "ast_ordinal_negative": "numtag/lexicon/ast.json, the ast writer: \"menos\" and the ordinal. SILVER: no saved source prints a negative ordinal; ovos-number-parser also writes \"menos\" and its own ordinal.",
+})
+def ast_ordinal_reasons(onp, ours, gender):
+    """The reasons that turn the ovos-number-parser ordinal tokens into ours, or None when a token has no reason.
+    The trailing ordinal words of the printed table are the tail; the tail is "ast_ordinal" when the words differ."""
+    reasons = []
+    if onp[:1] == ["menos"] and ours[:1] == ["menos"]:
+        onp, ours = onp[1:], ours[1:]
+        reasons.append("ast_ordinal_negative")
+    def split(tokens):
+        n = len(tokens)
+        while n and tokens[n - 1][:-1] in AST_ORDINAL_STEMS | AST_SECOND_STEMS: n -= 1
+        return tokens[:n], tokens[n:]
+    (head_onp, tail_onp), (head_ours, tail_ours) = split(onp), split(ours)
+    if tail_onp != tail_ours: reasons.append("ast_ordinal")
+    merged = []
+    for i, t in enumerate(head_onp):
+        if i and merged[-1] in AST_POWER_COUNTS and unicodedata.normalize("NFD", t).startswith("mil") and any(ast_swapped(o, merged[-1] + t) or o == merged[-1] + t for o in head_ours):
+            merged[-1] += t
+            if "ast_ordinal_power" not in reasons: reasons.append("ast_ordinal_power")
+        else:
+            merged.append(t)
+    head_onp = merged
+    kept = [t for i, t in enumerate(head_onp) if not (t == "y" and i and head_onp[i - 1] not in AST_TENS)]
+    if len(kept) != len(head_ours): return None
+    for t, m in zip(kept, head_ours):
+        if t == m: continue
+        if t == "ciento" and m == "cientu": r = "ast_cientu"
+        else:
+            bare = lambda w: "".join(c for c in unicodedata.normalize("NFD", w) if unicodedata.category(c) != "Mn")
+            if bare(t) == t and bare(m) != m: reasons.append("ast_ordinal_accent")
+            if bare(m) == bare(t): continue
+            if gender == "neutral" and ast_swapped(bare(m), bare(t)): r = "ast_neuter"
+            elif gender == "feminine" and ast_swapped(bare(m), bare(t)): r = "ast_feminine"
+            else: return None
+        reasons.append(r)
+    return reasons
 AST_FRACTION = r"(medi|terci|cuart|quint|sest|séptim|octav|noven|décim|\w+av)(u|os)"
 def category_ast(row, got):
     kw = row.get("kw", {})
@@ -1023,7 +1065,13 @@ def category_ast(row, got):
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "ast_no_ordinal"
         return "ast_range"
     if row["fn"] == "ordinal" or kw.get("ordinals"):
-        return "ast_ordinal" if all(w[:-1] in AST_ORDINAL_STEMS for w in mine.split()) else None
+        if all(w[:-1] in AST_ORDINAL_STEMS for w in mine.split()): return "ast_ordinal"
+        found = ast_ordinal_reasons(out.split(), mine.split(), kw.get("gender"))
+        if found is None:
+            return "ast_short" if kw.get("scale") == "short" else None
+        key = "+".join(sorted(set(found)))
+        SRC[key] = " ".join(SRC[r] for r in sorted(set(found)))
+        return key
     if row["fn"] == "fraction":
         return "ast_fraction" if re.fullmatch(AST_FRACTION, mine.split()[-1]) else None
     head_onp, _, tail_onp = out.partition(" punto ")

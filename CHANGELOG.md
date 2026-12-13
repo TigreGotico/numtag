@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.23.0a1](https://github.com/TigreGotico/numtag/tree/4.23.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.22.0a1...4.23.0a1)
+
+**Merged pull requests:**
+
+- feat\(ast\): write the ordinals past 199 and the negative ordinals [\#882](https://github.com/TigreGotico/numtag/pull/882) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.22.0a1](https://github.com/TigreGotico/numtag/tree/4.22.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.21.0a1...4.22.0a1)
@@ -730,10 +738,6 @@
 ## [1.1.1a1](https://github.com/TigreGotico/numtag/tree/1.1.1a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.0a1...1.1.1a1)
-
-**Merged pull requests:**
-
-- fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.0a1](https://github.com/TigreGotico/numtag/tree/1.1.0a1) (2026-12-03)
 
