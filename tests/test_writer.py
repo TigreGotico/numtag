@@ -798,8 +798,9 @@ class TestRoundTrip(unittest.TestCase):
                         raise
                     continue  # he: the masculine ordinal 2 reads as a cardinal (#782)
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
-                # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal
-                kind = Kind.CARDINAL if lang == "ar" and number >= 20 and number % 10 == 0 else Kind.ORDINAL
+                # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal,
+                # and so does a round hundred or thousand (Academy fatwa 2091: "ألفاظ العقود وما فوقها ... تبقى على هيئتها")
+                kind = Kind.CARDINAL if lang == "ar" and (number % 100 == 0 or number % 100 >= 20 and number % 10 == 0) else Kind.ORDINAL
                 if lang == "he" and number > 10:
                     kind = Kind.CARDINAL  # Hebrew Wikipedia: from 11 on the ordinal is the cardinal with the article
                 if found != [(words, str(number), kind)] and not _skipped(ORDINAL_SKIPS, lang, words):
@@ -2819,7 +2820,7 @@ class TestArabic(unittest.TestCase):
         # docs/api.md: capabilities lists the name, a number with no such spelling gives the spellings of the call
         # with no variant, and a returned spelling keeps its rank in the full list
         from numtag import capabilities
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["names"], ("alif", "fuel", "joined"))
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["names"], ("alif", "fuel", "joined", "yaa"))
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["names"], ())
         self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel")], [("خمس", 1)])
         self.assertEqual([s.text for s in spell("3/5", "ar", variant="fuel")], ["ثلاثة أخماس"])
@@ -3864,7 +3865,7 @@ def test_variant_unknown_name_raises():
     with pytest.raises(numtag.UnsupportedFormError) as caught:
         spell("5", "ar", variant="spaced")
     assert caught.value.missing == "form"
-    assert "['alif', 'joined']" in str(caught.value)
+    assert "['alif', 'joined', 'yaa']" in str(caught.value)
 
 
 class TestLevantine(unittest.TestCase):
