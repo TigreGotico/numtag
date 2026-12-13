@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.22.0a1](https://github.com/TigreGotico/numtag/tree/4.22.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.21.0a1...4.22.0a1)
+
+**Merged pull requests:**
+
+- feat\(fr\): offer the hyphen spelling of every cardinal as the variant traitdunion [\#881](https://github.com/TigreGotico/numtag/pull/881) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.21.0a1](https://github.com/TigreGotico/numtag/tree/4.21.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.4a1...4.21.0a1)
@@ -726,7 +734,6 @@
 **Merged pull requests:**
 
 - fix\(nn\): tusende and nulte [\#606](https://github.com/TigreGotico/numtag/pull/606) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(ast\): one form for 21, 31, 101 and «con» for decimals \(ALLA grammar\) [\#600](https://github.com/TigreGotico/numtag/pull/600) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.0a1](https://github.com/TigreGotico/numtag/tree/1.1.0a1) (2026-12-03)
 
