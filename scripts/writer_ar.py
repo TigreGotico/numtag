@@ -209,10 +209,17 @@ WRIGHT_FRACTION = (WRIGHT + ", §336 pp. 263-264: \"The fractions, from a third 
                    "ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"")
 SILVER_FRACTION_DUAL = ("SILVER: the dual of 4 to 10 (ربعان, خمسان, ... عشران) and of a half (نصفان) and the dual \"جزءان\" follow the "
                         "dual ending -āni of Wright §308 (2) pp. 234-235 and the dual \"ثَلْثَانِ\" of Thatcher p. 228; no saved source prints them")
-SILVER_FRACTION_PART = ("SILVER: a part over 10 reads \"جزء من\" and the denominator in the genitive, \"ثلاثة أجزاء من عشرين\", after Wright's "
-                        "\"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" without the closing \"جزءا\"; the plural \"أجزاء\" after 3 to 10 and the "
-                        "singular after 11 and more follow the rule of Wright §319 and §326 that a counted noun is plural after 3 to 10 and singular "
-                        "after 11")
+SILVER_FRACTION_PART = ("SILVER, five points. (1) A part over 10 reads \"جزء من\" and the denominator in the genitive, \"ثلاثة أجزاء من عشرين\", after "
+                        "Wright's \"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" without the closing \"جزءا\". (2) The same phrase also writes a part "
+                        "of 5, 7, 8, 9 and 10 (\"جزء من خمسة\"), which no saved source does: Wright §336 pp. 263-264 uses the فُعْل words up to a "
+                        "tenth and keeps the circumlocution for fractions above a tenth. The phrase is first because, unvocalised, \"خمس\", "
+                        "\"سبع\", \"تسع\" and \"عشر\" are the cardinals 5, 7, 9 and 10 and \"ثمن\" is also \"price\", so the reader does not "
+                        "read the bare word as the fraction; the bare word is the later spelling named fuel. (3) The plural \"أجزاء\" and the plural "
+                        "part words after a count of 3 to 10, and the singular after 11 and more, follow the rule of Wright §319 and §326 that a "
+                        "counted noun is plural after 3 to 10 and singular after 11; no saved source prints a counted part word above 10. "
+                        "(4) The plural after a count that ends in 3 to 10 above a hundred (\"مئة وثلاثة أخماس\") extends that rule. (5) A half "
+                        "after a count of 11 or more reads as the phrase (\"أحد عشر جزء من اثنين\"), because the reader takes \"نصف\" after a "
+                        "count as a mixed number")
 
 
 def fraction_rulesets():
@@ -310,11 +317,14 @@ def forms(rs):
             "ordinal": ordinal_form()}
 
 
+# The فُعْل words of the parts that the phrase writes first; the variant name is the pattern.
+FUEL_FORMS = {"1/5": ["خمس"], "1/7": ["سبع"], "1/8": ["ثمن"], "1/9": ["تسع"], "1/10": ["عشر"]}
 FRACTION_PLURAL_COUNT = r"[3-9]|10|\d*(?:0[3-9]|10)"
 
 
 def fraction_block():
     return {"mixed": False, "limit": 10, "named": {}, "denominator": "{cardinal}", "single": "{denominator}",
+            "variant_named": {"fuel": FUEL_FORMS},
             "by_count": [{"count": "1", "ruleset": "fraction-one", "bare": True},
                          {"count": "2", "ruleset": "fraction-dual", "bare": True},
                          {"count": FRACTION_PLURAL_COUNT, "ruleset": "fraction-plural"},

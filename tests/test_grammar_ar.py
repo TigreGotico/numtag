@@ -124,6 +124,11 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("جزء من خمسة"), [("جزء من خمسة", "0.2", F)])
         self.assertEqual(ar("خمس"), [("خمس", "5", C)])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#890: the reader folds the vowel marks of «خُمْس»")
+    def test_a_vowelled_part_word_is_a_fraction(self):
+        # خُمْس (Thatcher p. 228, ⅕) is 1/5; خَمْس is the numeral 5
+        self.assertEqual(ar("خُمْس"), [("خُمْس", "0.2", F)])
+
     def test_a_count_of_11_or_more_before_the_singular(self):
         # 11/4 = 2.75
         self.assertEqual(ar("أحد عشر ربع"), [("أحد عشر ربع", "2.75", F)])

@@ -442,6 +442,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []
     variants = writer.variants(form, gender, case, scale)
+    if variant is not None and (hit := [text for name, text in _named_fraction_forms(writer, value) if name == variant]):
+        return Spelling(hit[0], SpellingReason.VARIANT_SPELLING, 0, frozenset({variant})),
     if variant is not None:
         named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
         if not named:
@@ -489,6 +491,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for text in _fraction_variants(writer, ruleset, value):
             add(text, "variant_spelling")
     if form is SpokenForm.CARDINAL:
+        for name, text in _named_fraction_forms(writer, value):
+            add(text, "variant_spelling", (name,))
         for spelling in list(spellings):
             if short := _abbreviated(writer.name, value, spelling.text):
                 add(short, "variant_spelling")
@@ -774,6 +778,16 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
     power = writer.render(ruleset, str(abs(exponent)))
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""
     return f"{sign}{mantissa} {spec['times']} {sign_power}{power}"
+
+
+def _named_fraction_forms(writer: Writer, value: str) -> list[tuple[str, str]]:
+    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the bare part word."""
+    named = (writer.block.get("fraction") or {}).get("variant_named", {})
+    top, _, bottom = value.partition("/")
+    if not (named and _is_digits(top) and _is_digits(bottom)):
+        return []
+    key = f"{digits.normalise(top)}/{digits.normalise(bottom)}"
+    return [(name, text) for name, forms in named.items() for text in forms.get(key, [])]
 
 
 def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:

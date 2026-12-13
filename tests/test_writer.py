@@ -2786,6 +2786,22 @@ class TestArabic(unittest.TestCase):
         self.assertEqual([self.frac(f)[0] for f in ("1/5", "1/7", "1/8", "1/9", "1/10")],
                          ["جزء من خمسة", "جزء من سبعة", "جزء من ثمانية", "جزء من تسعة", "جزء من عشرة"])
 
+    def test_the_bare_part_word_of_5_to_10_is_the_later_spelling_named_fuel(self):
+        # Wright §336 p. 263 and Thatcher p. 228 print «خمس», «سبع», «ثمن», «تسع», «عشر»; the first three part words
+        # are first already and have no second spelling
+        self.assertEqual([(s.text, sorted(s.names), s.reason.value) for s in spell("1/5", "ar")],
+                         [("جزء من خمسة", [], "standard"), ("خمس", ["fuel"], "variant_spelling")])
+        self.assertEqual([spell(f, "ar", variant="fuel")[0].text for f in ("1/7", "1/8", "1/9", "1/10")],
+                         ["سبع", "ثمن", "تسع", "عشر"])
+        self.assertEqual([len(spell(f, "ar")) for f in ("1/3", "1/4", "1/6", "2/5")], [1, 1, 1, 1])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#890: the reader takes the bare «خمس» for the cardinal 5")
+    def test_the_fuel_spelling_reads_back(self):
+        self.assertEqual([[(m.value, m.kind.value) for m in tag_numbers(spell(f, "ar", variant="fuel")[0].text, "ar")]
+                          for f in ("1/5", "1/7", "1/8", "1/9", "1/10")],
+                         [[("0.2", "fraction")], [("1/7", "fraction")], [("0.125", "fraction")], [("1/9", "fraction")],
+                          [("0.1", "fraction")]])
+
     def test_a_part_over_ten_is_parts_of_the_denominator(self):
         # Wright §336 p. 264: «ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا» three parts out of twenty; the denominator
         # is in the genitive (§323 Rem. b: «عشرين»)

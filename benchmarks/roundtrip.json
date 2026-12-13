@@ -77,10 +77,30 @@
    "spellings": 4
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
    "not_written": 0,
-   "spellings": 82
+   "spellings": 87
   },
   "negative": {
    "examples": [],

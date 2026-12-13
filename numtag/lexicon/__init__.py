@@ -784,6 +784,7 @@ FRACTION_KEYS = frozenset((
     "mixed_for_ordinals",
     "numerator",
     "variant_words",
+    "variant_named",
     "scale_words",
     "source",
 ))

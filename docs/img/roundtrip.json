@@ -73,6 +73,12 @@
    "share": 94.3
   },
   {
+   "lang": "ar",
+   "spellings": 464,
+   "failures": 7,
+   "share": 98.5
+  },
+  {
    "lang": "bn",
    "spellings": 374,
    "failures": 5,
@@ -119,12 +125,6 @@
    "spellings": 333,
    "failures": 2,
    "share": 99.4
-  },
-  {
-   "lang": "ar",
-   "spellings": 459,
-   "failures": 2,
-   "share": 99.6
   },
   {
    "lang": "de",
