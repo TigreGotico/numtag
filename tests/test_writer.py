@@ -1026,6 +1026,18 @@ class TestFrench(unittest.TestCase):
                           "millionième", "un million unième"])
         self.assertEqual(self.say("1", form=SpokenForm.ORDINAL, gender="feminine"), "première")
 
+    def test_issue_866_cent_unieme_has_no_et_and_the_rectified_spelling_is_a_variant(self):
+        """TLFi «unième»: "vingt et unième, quatre vingt-unième, cent unième, etc."; OQLF BDL 23163: the compound
+        ordinals are hyphenated. TLFi prints "La Mille et unième Nuit", so mille keeps its et."""
+        for lang in ("fr-FR", "fr-BE", "fr-CH"):
+            got = lambda n, g="masculine": [s.text for s in spell(n, lang, form=SpokenForm.ORDINAL, gender=g)]
+            self.assertEqual(got("101"), ["cent unième", "cent-unième"])
+            self.assertEqual(got("201"), ["deux cent unième", "deux-cent-unième"])
+            self.assertEqual(got("1001"), ["mille et unième", "mille-et-unième"])
+            self.assertEqual(got("121", "feminine"), ["cent vingt et unième", "cent-vingt-et-unième"])
+            self.assertEqual(got("0"), ["zéroième"])
+        self.assertEqual([m.value for m in tag_numbers("vingt-et-unième", "fr-FR")], ["21"])
+
     def test_vingt_and_cent_before_a_scale_ordinal_take_no_s(self):
         """OQLF BDL 21532: invariable "lorsqu'ils ont une valeur ordinale"; the noun before a rest keeps the s."""
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("80000000", "200000000", "80000001", "100000000")],
@@ -3547,7 +3559,8 @@ class CitedVariants(unittest.TestCase):
         self.assertEqual(self._spelled("2", "fr", SpokenForm.ORDINAL, "feminine"),
                          [("deuxième", "standard"), ("seconde", "variant_spelling")])
         self.assertEqual(self._spelled("22", "fr", SpokenForm.ORDINAL), [("vingt-deuxième", "standard")])
-        self.assertEqual(self._spelled("102", "fr", SpokenForm.ORDINAL), [("cent deuxième", "standard")])
+        self.assertEqual(self._spelled("102", "fr", SpokenForm.ORDINAL),
+                         [("cent deuxième", "standard"), ("cent-deuxième", "variant_spelling")])
 
     def test_hindi_sanskrit_ordinals_are_variants_of_seven_values(self):
         # Guru 1927 §180 (ई): प्रथम (पहला), द्वितीय (दूसरा), तृतीय (तीसरा), चतुर्थ (चौथा), पंचम (पाँचवाँ), षष्ठ (छठा), दशम (दसवाँ)

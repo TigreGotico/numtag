@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.20.2a1](https://github.com/TigreGotico/numtag/tree/4.20.2a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.1a1...4.20.2a1)
+
+**Merged pull requests:**
+
+- fix\(fr\): «cent unième» with no «et», sourced «zéroième», hyphen spelling of ordinals [\#871](https://github.com/TigreGotico/numtag/pull/871) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.20.1a1](https://github.com/TigreGotico/numtag/tree/4.20.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.0a1...4.20.1a1)
@@ -739,7 +747,6 @@
 - docs\(lexicon\): cite the sources for da, nb, sv, es and it forms [\#607](https://github.com/TigreGotico/numtag/pull/607) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for the failing cited it, fr and de benchmark rows [\#599](https://github.com/TigreGotico/numtag/pull/599) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - ci: run the tests on a push to dev [\#587](https://github.com/TigreGotico/numtag/pull/587) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: pin numtag-benchmark b0144786 \(ar, and cited it, fr, de rows\) [\#586](https://github.com/TigreGotico/numtag/pull/586) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
