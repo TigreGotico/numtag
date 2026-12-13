@@ -607,7 +607,7 @@ To pick a named variant, filter on `names`, and not on the text. Arabic names th
 Swiss French writes "huitante" first, the word of Vaud, Fribourg and Valais, and names the spelling of Geneva, Neuchâtel and Jura `quatrevingts`. A number with no 80 in it has no such spelling:
 
 ```python
->>> [(s.text, sorted(s.names)) for s in spell("1980", "fr-CH")]
+>>> [(s.text, sorted(s.names)) for s in spell("1980", "fr-CH") if "traitdunion" not in s.names]
 [('mille neuf cent huitante', []), ('mille neuf cent quatre-vingts', ['quatrevingts'])]
 >>> [s.text for s in spell("1970", "fr-CH") if "quatrevingts" in s.names]
 []

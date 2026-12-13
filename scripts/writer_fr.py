@@ -169,7 +169,7 @@ SECOND = ("TLFi, SECOND (Papers/Languages/Romance/French/tlfi_second.html): \"Se
 for name, word in (("ordinal-m", "second"), ("ordinal-f", "seconde")):
     rulesets[f"{name}-second"] = {"source": SECOND, "rules": [R("-x", "moins →→"), R(0, f"=%{name}="), R(2, word),
                                                                R(3, f"=%{name}=")]}
-FAMILY = ("ordinal-m", "ordinal-f", "cardinal-m", "cardinal-f", "count")
+FAMILY = ("ordinal-m", "ordinal-f", "cardinal-m", "cardinal-f", "count", "numbering")
 members = [n for n in rulesets if any(n == f or n.startswith(f + "-") for f in FAMILY) and not n.endswith("-second")]
 for n in members:
     def hyphenate(text):
@@ -194,25 +194,29 @@ if variety == "fr-CH":  # the cardinals again with "quatre-vingts", as fr-BE cou
             rulesets[part] = {"source": SOURCE_QUATRE_VINGTS, "rules": rules}
         EIGHTY[name] = [{"ruleset": name + "-quatrevingts", "reason": "variant_spelling", "names": ["quatrevingts"]}]
 maximum = "9" * 24
-gender = {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}] + EIGHTY.get("cardinal-m", []),
-          "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}] + EIGHTY.get("cardinal-f", [])}
+def hyphen(ruleset):
+    return {"ruleset": ruleset + "-hyphen", "reason": "variant_spelling", "names": ["traitdunion"]}
+
+
+gender = {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}] + EIGHTY.get("cardinal-m", []) + [hyphen("cardinal-m")],
+          "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}] + EIGHTY.get("cardinal-f", []) + [hyphen("cardinal-f")]}
 block = {
     "source": CLDR + ". French counts in the long scale: \"milliard\" for 10^9 and \"billion\" for 10^12. " + ACADEMIE,
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}] + EIGHTY.get("numbering", []),
+        "cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}] + EIGHTY.get("numbering", []) + [hyphen("numbering")],
                      "gender": gender, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
                                  {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
-                                 {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"},
+                                 hyphen("ordinal-m"),
                                  {"ruleset": "ordinal-m-et", "reason": "variant_spelling", "names": ["etunieme"]}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
                                              {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
-                                             {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"},
+                                             hyphen("ordinal-m"),
                                              {"ruleset": "ordinal-m-et", "reason": "variant_spelling", "names": ["etunieme"]}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"},
                                             {"ruleset": "ordinal-f-second", "reason": "variant_spelling"},
-                                            {"ruleset": "ordinal-f-hyphen", "reason": "variant_spelling"},
+                                            hyphen("ordinal-f"),
                                             {"ruleset": "ordinal-f-et", "reason": "variant_spelling", "names": ["etunieme"]}]},
                     "minimum": "0", "maximum": maximum},
     },

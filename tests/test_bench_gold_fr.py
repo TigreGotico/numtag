@@ -81,11 +81,7 @@ HYPHEN = [
 ]
 
 
-# The writer offers the hyphen spelling of an ordinal (OQLF BDL 23163), not yet that of a cardinal.
-XFAIL_603 = pytest.mark.xfail(strict=True, raises=AssertionError,
-                              reason="#603: all-hyphen cardinals (rectifications of 1990) are not offered by the writer")
-@pytest.mark.parametrize("row", [pytest.param(r, marks=[] if r[2] == "ordinal" else XFAIL_603) for r in HYPHEN],
-                         ids=[f"{r[0]}-{i}" for i, r in enumerate(HYPHEN)])
+@pytest.mark.parametrize("row", HYPHEN, ids=[f"{r[0]}-{i}" for i, r in enumerate(HYPHEN)])
 def test_hyphen(row):
     check(row)
 
