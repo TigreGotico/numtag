@@ -4349,6 +4349,12 @@ class TestCroatian(unittest.TestCase):
         self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in tag_numbers(text, "hr")],
                          [(text, Kind.FRACTION, Fraction(5000, 9))])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#888: the variant «šesto» of 600 reads as the neuter ordinal 6")
+    def test_issue_888_the_bare_variant_sesto_reads_as_600(self):
+        mentions = tag_numbers("šesto", "hr")
+        self.assertEqual([(m.value, m.kind) for m in mentions], [("600", Kind.CARDINAL)])
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers("tisuću šesto", "hr")], [("1600", Kind.CARDINAL)])
+
     def test_600_is_seststo_first_and_the_variant_sesto_follows(self):
         # HJP «šesto: v. šeststo»; ŠR «šȇsto glav. br. … sin. šeststo»
         got = lambda n, **kw: [(s.text, sorted(s.names)) for s in spell(str(n), "hr", **kw)]
@@ -4376,8 +4382,8 @@ class TestCroatian(unittest.TestCase):
             for gender in (None, "masculine", "feminine", "neuter"):
                 for value in values:
                     for text in self.say(value, form, gender=gender):
-                        if text.endswith("šesto"):
-                            continue  # the variant «šesto» is also the neuter ordinal of 6
+                        if value == 600 and text == "šesto" and form is SpokenForm.CARDINAL:
+                            continue  # #888: the bare variant «šesto» reads as the neuter ordinal 6
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "hr")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
