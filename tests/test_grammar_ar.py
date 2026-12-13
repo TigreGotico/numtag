@@ -107,6 +107,32 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("ثلث"), [("ثلث", "1/3", F)])
         self.assertEqual(ar("ثلاثة أرباع"), [("ثلاثة أرباع", "0.75", F)])
 
+    def test_the_part_words_of_a_half_to_a_tenth(self):
+        # 2/5 = 0.4; 3/5 = 0.6; 3/2 = 1.5; 7/8 = 0.875; 3/10 = 0.3
+        self.assertEqual(ar("خمسان"), [("خمسان", "0.4", F)])
+        self.assertEqual(ar("ثلاثة أخماس"), [("ثلاثة أخماس", "0.6", F)])
+        self.assertEqual(ar("ثلاثة أنصاف"), [("ثلاثة أنصاف", "1.5", F)])
+        self.assertEqual(ar("سبعة أثمان"), [("سبعة أثمان", "0.875", F)])
+        self.assertEqual(ar("ثلاثة أعشار"), [("ثلاثة أعشار", "0.3", F)])
+
+    def test_a_part_over_ten_names_the_parts_of_the_denominator(self):
+        # 1/11; 2/11; 3/11; 11/20 = 0.55; 1/5; the singular «خمس» alone is the numeral 5
+        self.assertEqual(ar("جزء من أحد عشر"), [("جزء من أحد عشر", "1/11", F)])
+        self.assertEqual(ar("جزءان من أحد عشر"), [("جزءان من أحد عشر", "2/11", F)])
+        self.assertEqual(ar("ثلاثة أجزاء من أحد عشر"), [("ثلاثة أجزاء من أحد عشر", "3/11", F)])
+        self.assertEqual(ar("أحد عشر جزء من عشرين"), [("أحد عشر جزء من عشرين", "0.55", F)])
+        self.assertEqual(ar("جزء من خمسة"), [("جزء من خمسة", "0.2", F)])
+        self.assertEqual(ar("خمس"), [("خمس", "5", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#890: the reader folds the vowel marks of «خُمْس»")
+    def test_a_vowelled_part_word_is_a_fraction(self):
+        # خُمْس (Thatcher p. 228, ⅕) is 1/5; خَمْس is the numeral 5
+        self.assertEqual(ar("خُمْس"), [("خُمْس", "0.2", F)])
+
+    def test_a_count_of_11_or_more_before_the_singular(self):
+        # 11/4 = 2.75
+        self.assertEqual(ar("أحد عشر ربع"), [("أحد عشر ربع", "2.75", F)])
+
     def test_arabic_indic_digits(self):
         # ١٢٬٣٤٥٫٦ = 12345.6
         self.assertEqual(ar("١٢٬٣٤٥٫٦ دينار"), [("١٢٬٣٤٥٫٦", "12345.6", D)])

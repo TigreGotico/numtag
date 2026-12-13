@@ -75,7 +75,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `of` | The word after which a plural noun multiplies a scale noun | "de" | empty |
 | `fraction_of` | The word between a fraction and a collective | "de" | "of" |
 | `denominator_particle` | A particle after a denominator | "avos" | empty |
-| `fraction_over` | A word between two cardinals that reads "a/b" aloud (eu "zati") | empty | empty |
+| `fraction_over`, `fraction_over_one`, `fraction_over_two` | A word or phrase between two cardinals that reads "a/b" aloud (eu "zati", ar "أجزاء من"); a phrase that stands for a numerator of 1 or 2 (ar "جزء من") | empty | empty |
 | `fraction_parts_of`, `fraction_part`, `fraction_per_hundred` | The words of a fraction that names the denominator first (bn "তিন ভাগের দুই ভাগ", "শতকরা দশ ভাগ") | empty | empty |
 | `class_noun` | A singular noun that names a class after a collective | "milhar" | empty |
 | `half_unit` | Units of measure that a half before them halves | "quilo", "hora" | empty |

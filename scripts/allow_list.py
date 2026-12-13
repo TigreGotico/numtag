@@ -731,6 +731,8 @@ def category_sv(row, got):
     if common != mine and sv_flat(out) in (sv_flat(common), sv_flat(sv_neuter(common))): return "sv_scale_one"
     return None
 
+THATCHER_AR = "Harder/Thatcher, Arabic Grammar of the Written Language, 3rd ed. (1911; Papers/Languages/Semitic/Arabic/thatcher1911_p228_s4_fractions_200dpi.png), printed p. 228, Lesson 33 §4"
+WRIGHT_AR = "Wright, A Grammar of the Arabic Language, vol. 1 (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_p264_s336_fractions_200dpi.png), §336 p. 264"
 AR_CLDR = "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml)"
 SRC.update({
  "ar_joined_hundred": "Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»: the writer gives \"ثلاث مئة\" first and the joined \"ثلاثمئة\", which ovos-number-parser writes, as a later variant.",
@@ -739,7 +741,12 @@ SRC.update({
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
  "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999, below ترليون, which the lexicon reads as 10^12 in the short scale and 10^18 in the long scale; outside it spell raises ValueError.",
  "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the ordinal form covers 1 to 99, so spell raises ValueError for an ordinal outside it.",
- "ar_no_fraction": "numtag/lexicon/ar.json, the ar writer: the writer block sets fraction to null, since the ordinal form would otherwise read a fraction as a cardinal and an ordinal (\"تسعة الثاني عشر\"); spell raises ValueError for every fraction, also over 0.",
+ "ar_fraction_improper": THATCHER_AR + ": the table of the part words, then \"4⁵/₆ = أربعة وخمسة أسداس\" for a whole and a fraction; numtag/lexicon/ar.json, the ar writer: a fraction above 1 reads the numerator and the plural part (\"ثلاثة أنصاف\", Wright §336 p. 264: \"A half is نِصْف ... pl. أَنْصَاف\"), the same number as the mixed number that ovos-number-parser writes (\"واحد ونصف\").",
+ "ar_fraction_whole": THATCHER_AR + ": \"³/₄ ثَلَاثَةُ أَرْبَاعٍ\" and the plurals \"أثلاث\" to \"أعشار\"; numtag/lexicon/ar.json, the ar writer: a count that the denominator divides, and a count of 0, read as the count and the plural part (\"أربعة أنصاف\", \"ثمانية أثمان\"), and a count of 2 over 2 as the dual \"نصفان\"; ovos-number-parser writes the count and the ordinal with the article (\"أربعة الثاني\", \"اثنان الثاني\"), which is no part word.",
+ "ar_fraction_homograph": THATCHER_AR + " prints the singular part words \"خمس\", \"سبع\", \"ثمن\", \"تسع\" and \"عشر\"; numtag/lexicon/ar.json, the ar writer: unvocalised, \"خمس\", \"سبع\", \"تسع\" and \"عشر\" are the cardinals 5, 7, 9 and 10 and \"ثمن\" is also \"price\", so the singular of these parts reads \"جزء من خمسة\" (and the reader keeps \"خمس\" the number 5); ovos-number-parser writes the bare word.",
+ "ar_fraction_dual": "numtag/lexicon/ar.json, the ar writer: a numerator of 2 over a part above 10 reads \"جزءان من\", the dual of \"جزء\" (SILVER: the dual ending -āni of Wright §308 (2) pp. 234-235; no saved source prints it) with the denominator in the genitive (\"مِنْ عِشْرِينَ\", " + WRIGHT_AR + "); ovos-number-parser writes the count \"اثنان\" before the plural \"أجزاء\" and the denominator in the nominative.",
+ "ar_fraction_genitive": WRIGHT_AR + ": \"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" has the denominator after \"مِنْ\" in the genitive (-īna, §323 Rem. b; \"اثني عشر\", §322 Rem. c); numtag/lexicon/ar.json, the ar writer, writes the genitive; ovos-number-parser writes the nominative (\"عشرون\", \"اثنا عشر\").",
+ "ar_fraction_circumlocution": WRIGHT_AR + ": \"The fractions above a tenth are expressed by a circumlocution; e.g. ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"; numtag/lexicon/ar.json, the ar writer, writes \"جزء من\" and the denominator, with the plural \"أجزاء\" after a count of 3 to 10 (SILVER: no closing \"جزءا\"); ovos-number-parser writes the count and the denominator as a cardinal with the article (\"ثلاثة الخمسون\", \"واحد الحادي والعشرون\"), which names no part.",
 })
 def category_ar(row, got):
     kw = row.get("kw", {})
@@ -748,12 +755,12 @@ def category_ar(row, got):
     if kw.get("scientific"): return "scientific"
     if kw.get("digits") == "number": return "digits_number"
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
-        return "zero_denominator" if got == {"err": "ValueError"} else "ar_no_fraction" if got == {"err": "ValueError"} else None
+        return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal": return "ar_no_ordinal"
-        if row["fn"] == "fraction": return "ar_no_fraction"
         return "ar_range"
     if kw.get("gender") == "neutral" and out == "ValueError": return "ar_neutral"
+    if row["fn"] == "fraction" and "out" in row and "out" in got: return ar_fraction(row["arg"], out, mine)
     if row["fn"] != "number" or "out" not in row: return None
     flat = lambda t: re.sub(r"(\S) مئة", r"\1مئة", t).replace("ثمانيمئة", "ثمانمئة").replace("سالب", "ناقص").replace("فاصلة", "فاصل")
     if flat(out) != flat(mine): return None
@@ -761,6 +768,25 @@ def category_ar(row, got):
     if "سالب" in out: return "ar_minus"
     if "فاصلة" in out: return "ar_decimal"
     return None
+
+def ar_fraction(arg, out, mine):
+    """The category of a fraction that differs from ovos-number-parser: the sign, then the part word."""
+    strip = lambda s: re.sub(r"^(سالب|ناقص) ", "", s)
+    top, bottom = (abs(int(x)) for x in arg.split("/"))
+    out, mine = strip(out), strip(mine)
+    if out == mine: return "ar_minus"
+    if out in ("خمس", "سبع", "ثمن", "تسع", "عشر"): return "ar_fraction_homograph"
+    tokens = out.split()
+    if bottom <= 10:
+        if top % bottom == 0: return "ar_fraction_whole"
+        if top > bottom and re.match(r"\S+ و", out): return "ar_fraction_improper"
+        return None
+    if "من" not in tokens and any(t.startswith("ال") for t in tokens): return "ar_fraction_circumlocution"
+    if "من" not in tokens: return None
+    if tokens[0] == "اثنان" and tokens[1] == "أجزاء": return "ar_fraction_dual"
+    genitive = lambda s: re.sub(r"(ين|ني)\b", lambda m: "ون" if m.group() == "ين" else "نا", s)
+    return "ar_fraction_genitive" if genitive(mine) == out else None
+
 AAL_AN = "Academia Aragonesa de la Lengua, Ortografía de l'aragonés (Papers/Languages/Iberian/Aragonese/ortografia_aragones.pdf)"
 SRC.update({
  "an_forms": AAL_AN + ": \"cuaranta y cuatro trallos\" (7.4) and \"Lo capítol siete\" (p. 52), so 4 is \"cuatro\" and 7 is \"siete\", 14 is \"catorce\" (AAL 7.4 \"catorcecientos\"), and the 4 of 400 is the same word as in \"cincocientos\" (SILVER: no saved source writes 400); ovos-number-parser writes \"catorze\", \"cuatre\", \"siet\" and \"cuatrecientos\".",

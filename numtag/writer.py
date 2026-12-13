@@ -498,6 +498,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for text in _fraction_variants(writer, ruleset, value):
             add(text, "variant_spelling")
     if form is SpokenForm.CARDINAL:
+        for name, text in _named_fraction_forms(writer, value):
+            add(text, "variant_spelling", (name,))
         for spelling in list(spellings):
             if short := _abbreviated(writer.name, value, spelling.text):
                 add(short, "variant_spelling")
@@ -764,11 +766,6 @@ def _ordinal(writer: Writer, ruleset: str, negative: bool, whole: str, fraction:
     return writer.render(ruleset, whole)
 
 
-def _late_names(writer: Writer) -> frozenset[str]:
-    """The variant names of the spellings that ``spell`` adds after the rule-set variants: hr "kratko"."""
-    return frozenset(name for alt in (writer.block.get("scientific") or {}).get("variants", []) for name in alt["names"])
-
-
 def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, places: int,
               decimals: str, word: str | None, alt: dict | None = None) -> str | None:
     """The scientific reading, or None when the exponent is 0 or the lexicon has no such form.
@@ -795,6 +792,24 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""
     after = f" {spec['after']}" if spec.get("after") else ""
     return f"{sign}{mantissa} {spec['times']} {sign_power}{power}{after}"
+
+
+def _late_names(writer: Writer) -> frozenset[str]:
+    """The variant names of the spellings that ``spell`` adds after the rule-set variants: ar "fuel" (a bare part
+    word), hr "kratko" (the cardinal exponent)."""
+    scientific = writer.block.get("scientific") or {}
+    return frozenset((writer.block.get("fraction") or {}).get("variant_named", {})) \
+        | {name for alt in scientific.get("variants", []) for name in alt["names"]}
+
+
+def _named_fraction_forms(writer: Writer, value: str) -> list[tuple[str, str]]:
+    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the bare part word."""
+    named = (writer.block.get("fraction") or {}).get("variant_named", {})
+    top, _, bottom = value.partition("/")
+    if not (named and _is_digits(top) and _is_digits(bottom)):
+        return []
+    key = f"{digits.normalise(top)}/{digits.normalise(bottom)}"
+    return [(name, text) for name, forms in named.items() for text in forms.get(key, [])]
 
 
 def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:
@@ -881,8 +896,9 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
     count = writer.render(spec.get("numerator_by_denominator", {}).get(bottom) or spec.get("numerator", ruleset), top)
     single = spec.get("single", "")
     if bottom not in spec["named"] and "by_count" in spec:  # the case of the part follows the numerator (pl, cs)
-        name = next(rule["ruleset"] for rule in spec["by_count"] if re.fullmatch(rule["count"], top))
-        return f"{count} {_capital(spec, writer.render(name, bottom))}"
+        rule = next(rule for rule in spec["by_count"] if re.fullmatch(rule["count"], top))
+        word = _capital(spec, writer.render(rule["ruleset"], bottom))
+        return word if rule.get("bare") else f"{count} {word}"  # ar "ثلثان": the dual holds the count
     if bottom not in spec["named"] and "ruleset" in spec:
         word = writer.render(spec["ruleset"], bottom)
         if "{denominator}" in spec.get("denominator", ""):  # tr "üçte iki": the part in the locative, then the count
