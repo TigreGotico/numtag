@@ -1028,11 +1028,16 @@ class TestFrench(unittest.TestCase):
 
     def test_issue_866_cent_unieme_has_no_et_and_the_rectified_spelling_is_a_variant(self):
         """TLFi «unième»: "vingt et unième, quatre vingt-unième, cent unième, etc."; OQLF BDL 23163: the compound
-        ordinals are hyphenated. TLFi prints "La Mille et unième Nuit", so mille keeps its et."""
+        ordinals are hyphenated. TLFi prints "La Mille et unième Nuit", so mille keeps its et. The Académie, 9e éd., «unième»: "Ne s'emploie
+        qu'avec les nombres vingt, trente, ... cent et mille, souvent précédé de et": «cent et unième» is the second
+        spelling."""
         for lang in ("fr-FR", "fr-BE", "fr-CH"):
             got = lambda n, g="masculine": [s.text for s in spell(n, lang, form=SpokenForm.ORDINAL, gender=g)]
-            self.assertEqual(got("101"), ["cent unième", "cent-unième"])
-            self.assertEqual(got("201"), ["deux cent unième", "deux-cent-unième"])
+            self.assertEqual(got("101"), ["cent unième", "cent-unième", "cent et unième"])
+            self.assertEqual(got("201"), ["deux cent unième", "deux-cent-unième", "deux cent et unième"])
+            self.assertEqual(got("201", "feminine"), ["deux cent unième", "deux-cent-unième", "deux cent et unième"])
+            self.assertEqual([s.text for s in spell("101", lang, form=SpokenForm.ORDINAL, variant="etunieme")],
+                             ["cent et unième"])
             self.assertEqual(got("1001"), ["mille et unième", "mille-et-unième"])
             self.assertEqual(got("121", "feminine"), ["cent vingt et unième", "cent-vingt-et-unième"])
             self.assertEqual(got("0"), ["zéroième"])

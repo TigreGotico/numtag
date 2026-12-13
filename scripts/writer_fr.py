@@ -30,6 +30,7 @@ UNIEME_CENT = ("TLFi, «unième» (Papers/Languages/Romance/French/cnrtl_tlfi_un
                "vingt-unième, cent unième, etc.\"; Académie française, «Étonnants numéraux ordinaux» "
                "(Papers/Languages/Romance/French/academie_francaise_etonnants-numeraux-ordinaux.html): \"Unième, sans "
                "existence autonome, ne se rencontre qu’en composition : vingt et unième, cent unième, etc.\"")
+UNIEME_ET = (ACADEMIE_UNIEME.split("; the writer")[0] + "; the second spelling keeps the \"et\" after \"cent\"")
 UNIEME_MILLE = (ACADEMIE_UNIEME.split("; the writer")[0] + "; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved "
                 "source prints \"mille unième\"")
 ZEROIEME = ("TLFi, «zéro» (Papers/Languages/Romance/French/tlfi_zero.html): \"Ou enfin le zéroième anniversaire "
@@ -176,6 +177,14 @@ for n in members:
         return text.replace("moins →→", "\0").replace(" ", "-").replace("\0", "moins →→")
     rulesets[n + "-hyphen"] = {"source": HYPHEN,
                                "rules": [{**r, "text": hyphenate(r["text"])} for r in rulesets[n]["rules"]]}
+ET = [n for n in rulesets if any(n == f or n.startswith(f + "-") for f in ("ordinal-m", "ordinal-f"))
+      and not n.endswith(("-second", "-hyphen"))]
+for n in ET:
+    rules = [{**r, "text": re.sub(r"%([a-z-]+)(?=[←→=])", lambda m: "%" + m.group(1) + ("-et" if m.group(1) in ET else ""), r["text"])}
+             for r in rulesets[n]["rules"]]
+    if n.endswith("-rest"):
+        rules = [{**r, "text": " et unième;", "source": UNIEME_ET} if r["value"] == "1" else r for r in rules]
+    rulesets[n + "-et"] = {"source": UNIEME_ET, "rules": rules}
 EIGHTY = {}
 if variety == "fr-CH":  # the cardinals again with "quatre-vingts", as fr-BE counts
     del TENS[80]
@@ -195,13 +204,16 @@ block = {
                      "gender": gender, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"},
                                  {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
-                                 {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"}],
+                                 {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"},
+                                 {"ruleset": "ordinal-m-et", "reason": "variant_spelling", "names": ["etunieme"]}],
                     "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
                                              {"ruleset": "ordinal-m-second", "reason": "variant_spelling"},
-                                             {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"}],
+                                             {"ruleset": "ordinal-m-hyphen", "reason": "variant_spelling"},
+                                             {"ruleset": "ordinal-m-et", "reason": "variant_spelling", "names": ["etunieme"]}],
                                "feminine": [{"ruleset": "ordinal-f", "reason": "standard"},
                                             {"ruleset": "ordinal-f-second", "reason": "variant_spelling"},
-                                            {"ruleset": "ordinal-f-hyphen", "reason": "variant_spelling"}]},
+                                            {"ruleset": "ordinal-f-hyphen", "reason": "variant_spelling"},
+                                            {"ruleset": "ordinal-f-et", "reason": "variant_spelling", "names": ["etunieme"]}]},
                     "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "virgule", "places": 3, "variant_read": ["number"],
