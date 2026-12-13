@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.26.0a1](https://github.com/TigreGotico/numtag/tree/4.26.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.25.0a1...4.26.0a1)
+
+**Merged pull requests:**
+
+- feat: write Croatian scientific notation, and «dvadeset jedna tisuća» for 21000 [\#891](https://github.com/TigreGotico/numtag/pull/891) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.25.0a1](https://github.com/TigreGotico/numtag/tree/4.25.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.24.0a1...4.25.0a1)
@@ -737,7 +745,6 @@
 **Merged pull requests:**
 
 - fix: one error contract for spell [\#611](https://github.com/TigreGotico/numtag/pull/611) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- refactor: the reader skips non-number text and builds the grammar once [\#609](https://github.com/TigreGotico/numtag/pull/609) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
 
