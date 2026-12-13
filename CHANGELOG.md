@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.25.0a1](https://github.com/TigreGotico/numtag/tree/4.25.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.24.0a1...4.25.0a1)
+
+**Merged pull requests:**
+
+- feat\(hr\): write the fraction denominators 11 to 20, the tens and 10^6, and the variant sesto [\#887](https://github.com/TigreGotico/numtag/pull/887) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.24.0a1](https://github.com/TigreGotico/numtag/tree/4.24.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.23.0a1...4.24.0a1)
@@ -782,7 +790,6 @@
 **Merged pull requests:**
 
 - fix\(bn\): hundreds as one word, sources from the Bangla Academy dictionary [\#610](https://github.com/TigreGotico/numtag/pull/610) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: strict xfails for open issues with no test \(batch 2\) [\#608](https://github.com/TigreGotico/numtag/pull/608) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
