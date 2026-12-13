@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.21.0a1](https://github.com/TigreGotico/numtag/tree/4.21.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.4a1...4.21.0a1)
+
+**Merged pull requests:**
+
+- feat\(fr\): «cent et unième» as a later spelling of the ordinal [\#876](https://github.com/TigreGotico/numtag/pull/876) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.20.4a1](https://github.com/TigreGotico/numtag/tree/4.20.4a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.3a1...4.20.4a1)
@@ -757,7 +765,6 @@
 - fix\(bn\): hundreds as one word, sources from the Bangla Academy dictionary [\#610](https://github.com/TigreGotico/numtag/pull/610) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for open issues with no test \(batch 2\) [\#608](https://github.com/TigreGotico/numtag/pull/608) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs\(lexicon\): cite the sources for da, nb, sv, es and it forms [\#607](https://github.com/TigreGotico/numtag/pull/607) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: strict xfails for the failing cited it, fr and de benchmark rows [\#599](https://github.com/TigreGotico/numtag/pull/599) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
