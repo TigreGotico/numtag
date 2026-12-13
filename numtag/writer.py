@@ -860,8 +860,9 @@ def _counted(writer: Writer, ruleset: str, spec: dict, top: str, bottom: str) ->
     count = writer.render(spec.get("numerator_by_denominator", {}).get(bottom) or spec.get("numerator", ruleset), top)
     single = spec.get("single", "")
     if bottom not in spec["named"] and "by_count" in spec:  # the case of the part follows the numerator (pl, cs)
-        name = next(rule["ruleset"] for rule in spec["by_count"] if re.fullmatch(rule["count"], top))
-        return f"{count} {_capital(spec, writer.render(name, bottom))}"
+        rule = next(rule for rule in spec["by_count"] if re.fullmatch(rule["count"], top))
+        word = _capital(spec, writer.render(rule["ruleset"], bottom))
+        return word if rule.get("bare") else f"{count} {word}"  # ar "ثلثان": the dual holds the count
     if bottom not in spec["named"] and "ruleset" in spec:
         word = writer.render(spec["ruleset"], bottom)
         if "{denominator}" in spec.get("denominator", ""):  # tr "üçte iki": the part in the locative, then the count

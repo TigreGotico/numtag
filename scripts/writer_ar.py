@@ -53,6 +53,12 @@ ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
 ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
 ORD_TENS_O = {n: word[:-2] + "ين" for n, word in ORD_TENS.items()}
 ORD_MAXIMUM = "99"
+# The part words of 1/2 to 1/10: singular, dual, plural (Harder/Thatcher p. 228 prints the singular and the plural; the
+# duals of 3 to 10 take the ending -ān).
+FRACTION_NOUNS = {2: ("نصف", "نصفان", "أنصاف"), 3: ("ثلث", "ثلثان", "أثلاث"), 4: ("ربع", "ربعان", "أرباع"),
+                  5: ("خمس", "خمسان", "أخماس"), 6: ("سدس", "سدسان", "أسداس"), 7: ("سبع", "سبعان", "أسباع"),
+                  8: ("ثمن", "ثمنان", "أثمان"), 9: ("تسع", "تسعان", "أتساع"), 10: ("عشر", "عشران", "أعشار")}
+HOMOGRAPH_PARTS = (5, 7, 8, 9, 10)
 # 10^exponent, singular, dual, plural.
 SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات")]
 
@@ -194,8 +200,40 @@ def ordinal_rulesets():
     return rs
 
 
+THATCHER = (f"Harder/Thatcher, Arabic Grammar of the Written Language, 3rd ed. (1911; {AR}thatcher1911_p228_s4_fractions_200dpi.png), "
+            "printed p. 228, Lesson 33 §4: the table prints ½ \"نصف\", ⅓ \"ثلث\" pl. \"أثلاث\", ¼ \"ربع\" pl. \"أرباع\", ⅕ \"خمس\" pl. "
+            "\"أخماس\", ⅙ \"سدس\" pl. \"أسداس\", ⅐ \"سبع\" pl. \"أسباع\", ⅛ \"ثمن\" pl. \"أثمان\", ⅑ \"تسع\" pl. \"أتساع\", "
+            "1/10 \"عشر\" pl. \"أعشار\", and the examples \"²/₃ ثَلْثَانِ; ³/₄ ثَلَاثَةُ أَرْبَاعٍ\"")
+WRIGHT_FRACTION = (WRIGHT + ", §336 pp. 263-264: \"The fractions, from a third up to a tenth, are expressed by words of the forms فُعْل، فُعُل\", "
+                   "pl. أَفْعَال; \"A half is نِصْف ... pl. أَنْصَاف. The fractions above a tenth are expressed by a circumlocution; e.g. "
+                   "ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"")
+SILVER_FRACTION_DUAL = ("SILVER: the dual of 4 to 10 (ربعان, خمسان, ... عشران) and of a half (نصفان) and the dual \"جزءان\" follow the "
+                        "dual ending -āni of Wright §308 (2) pp. 234-235 and the dual \"ثَلْثَانِ\" of Thatcher p. 228; no saved source prints them")
+SILVER_FRACTION_PART = ("SILVER: a part over 10 reads \"جزء من\" and the denominator in the genitive, \"ثلاثة أجزاء من عشرين\", after Wright's "
+                        "\"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" without the closing \"جزءا\"; the plural \"أجزاء\" after 3 to 10 and the "
+                        "singular after 11 and more follow the rule of Wright §319 and §326 that a counted noun is plural after 3 to 10 and singular "
+                        "after 11")
+
+
+def fraction_rulesets():
+    """fraction-one (a count of 1), -dual (2), -plural (3 to 10) and -many (11 and more, the singular of 1)."""
+    rs = {}
+    for label, k, source in (("one", 0, "the singular"), ("dual", 1, "the dual"), ("plural", 2, "the plural"), ("many", 0, "the singular")):
+        part = ("جزء", "جزءان", "أجزاء")[k]
+        phrase = f"{part} من =%cardinal-m-o="
+        # Unvocalised, the singular of 5, 7, 9 and 10 is the cardinal (خمس) and that of 8 is the noun "price" (ثمن): the phrase.
+        # A half is no noun that a count of 11 or more can stand before: the reader takes "نصف" after a count as a mixed number.
+        phrased = {*(HOMOGRAPH_PARTS if k == 0 else ()), *((2,) if label == "many" else ())}
+        rules = [R(n, phrase if n in phrased else words[k]) for n, words in FRACTION_NOUNS.items()] + [R(11, phrase)]
+        rs[f"fraction-{label}"] = {"source": THATCHER + ". " + WRIGHT_FRACTION + ". This rule set holds " + source
+                                   + " of the part word of each denominator from 2 to 10 and, from 11, \"" + part + " من\" and the denominator "
+                                   "in the genitive (\"مِنْ عِشْرِينَ\", Wright §323 Rem. b: the tens end in -īna there). "
+                                   + SILVER_FRACTION_PART + (". " + SILVER_FRACTION_DUAL if k == 1 else ""), "rules": rules}
+    return rs
+
+
 def build():
-    rs = ordinal_rulesets()
+    rs = {**ordinal_rulesets(), **fraction_rulesets()}
     for obl in (False, True):
         o = "-o" if obl else ""
         for g in "mf":
@@ -231,7 +269,7 @@ def build():
             + ("" if g == "m" else "A feminine noun takes the feminine form of the last group only. " + ("The unit before a ten stands in the masculine form, as CLDR has it. " if cu else ""))
             + ("The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". " + SILVER_OBLIQUE + ". CLDR has no oblique form, so no CLDR variant is written for it. " if obl else "")
             + SILVER_CHOICE), "rules": cardinal(g, ug, maia, cs, joined, obl)}
-    used = {n for n in rs if n.startswith(("cardinal-", "ordinal-"))}
+    used = {n for n in rs if n.startswith(("cardinal-", "ordinal-", "fraction-"))}
     while True:
         more = used | {ref for n in used for rule in rs[n]["rules"] for ref in re.findall(r"%([a-z0-9-]+)", rule["text"])}
         if more == used:
@@ -272,12 +310,26 @@ def forms(rs):
             "ordinal": ordinal_form()}
 
 
+FRACTION_PLURAL_COUNT = r"[3-9]|10|\d*(?:0[3-9]|10)"
+
+
+def fraction_block():
+    return {"mixed": False, "limit": 10, "named": {}, "denominator": "{cardinal}", "single": "{denominator}",
+            "by_count": [{"count": "1", "ruleset": "fraction-one", "bare": True},
+                         {"count": "2", "ruleset": "fraction-dual", "bare": True},
+                         {"count": FRACTION_PLURAL_COUNT, "ruleset": "fraction-plural"},
+                         {"count": ".*", "ruleset": "fraction-many"}],
+            "source": THATCHER + ". " + WRIGHT_FRACTION + ". A count of 1 or 2 is in the part word (\"ثلث\", \"ثلثان\"), a count of 3 to 10 "
+                      "(and a count that ends in 3 to 10 after a hundred) stands before the plural (\"ثلاثة أرباع\"), and any other count before "
+                      "the singular (\"أحد عشر ربع\"). " + SILVER_FRACTION_PART + ". " + SILVER_FRACTION_DUAL}
+
+
 rulesets = build()
 block = {
     "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
     "rulesets": rulesets,
     "forms": forms(rulesets),
-    "fraction": None,
+    "fraction": fraction_block(),
     "decimal": {"word": "فاصل", "places": 3, "read": "digits",
                 "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; the lexicon lists the word \"فاصلة\" with en.wiktionary \"فاصلة\": \"comma\", \"decimal point\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals"},
 }

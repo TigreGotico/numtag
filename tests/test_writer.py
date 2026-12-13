@@ -713,7 +713,8 @@ class TestRoundTrip(unittest.TestCase):
     def test_every_literal_word_of_a_rule_is_a_form_of_the_reader(self):
         for lang in WRITERS:
             lexicon = load(lang)
-            known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners | lexicon.fraction_over
+            known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
+                | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
             block = _file(lang)["writer"]
             parsed = {name: [writer_module._parse(rule["text"], lang) for rule in spec["rules"]]
                       for name, spec in block["rulesets"].items()}
@@ -2766,6 +2767,36 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("-5"), "ناقص خمسة")
         with self.assertRaises(ValueError):
             spell("1000000000000", "ar")
+
+    def frac(self, value: str) -> list[str]:
+        return [s.text for s in spell(value, "ar")]
+
+    def test_a_fraction_from_a_half_to_a_tenth_is_the_part_word(self):
+        # Thatcher (1911) p. 228 §4: «نصف» ½, «ثلث» ⅓, «ربع» ¼, «سدس» ⅙, «ثمن» ⅛; «ثَلْثَانِ» ⅔, «ثَلَاثَةُ أَرْبَاعٍ» ¾,
+        # «خمسة أسداس» in «4⁵/₆ = أربعة وخمسة أسداس»; Wright §336 p. 264: «نِصْف», pl. «أَنْصَاف»
+        self.assertEqual([self.frac(f)[0] for f in ("1/2", "1/3", "1/4", "1/6", "2/3", "3/4", "5/6", "4/2")],
+                         ["نصف", "ثلث", "ربع", "سدس", "ثلثان", "ثلاثة أرباع", "خمسة أسداس", "أربعة أنصاف"])
+        # Thatcher's plurals of 5 to 10: «أخماس», «أسباع», «أتساع», «أعشار»
+        self.assertEqual([self.frac(f)[0] for f in ("2/5", "3/5", "3/7", "7/9", "3/10")],
+                         ["خمسان", "ثلاثة أخماس", "ثلاثة أسباع", "سبعة أتساع", "ثلاثة أعشار"])
+
+    def test_the_singular_of_5_7_8_9_and_10_is_a_phrase_because_unvocalised_it_is_a_cardinal_or_a_noun(self):
+        # Thatcher p. 228 prints «خمس», «سبع», «تسع», «عشر», which unvocalised are the numerals 5, 7, 9 and 10, and
+        # «ثمن», which is also the noun "price" (the reader keeps «ثمن السيارة» a word)
+        self.assertEqual([self.frac(f)[0] for f in ("1/5", "1/7", "1/8", "1/9", "1/10")],
+                         ["جزء من خمسة", "جزء من سبعة", "جزء من ثمانية", "جزء من تسعة", "جزء من عشرة"])
+
+    def test_a_part_over_ten_is_parts_of_the_denominator(self):
+        # Wright §336 p. 264: «ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا» three parts out of twenty; the denominator
+        # is in the genitive (§323 Rem. b: «عشرين»)
+        self.assertEqual([self.frac(f)[0] for f in ("1/11", "2/11", "3/20", "7/30", "11/20", "1/1000000")],
+                         ["جزء من أحد عشر", "جزءان من أحد عشر", "ثلاثة أجزاء من عشرين", "سبعة أجزاء من ثلاثين",
+                          "أحد عشر جزء من عشرين", "جزء من مليون"])
+
+    def test_a_count_of_11_or_more_stands_before_the_singular(self):
+        # Wright §319: 3 to 10 take the plural noun; the singular after 11 is SILVER; a half takes the phrase
+        self.assertEqual([self.frac(f)[0] for f in ("11/4", "13/6", "103/5", "11/2", "-1/2")],
+                         ["أحد عشر ربع", "ثلاثة عشر سدس", "مئة وثلاثة أخماس", "أحد عشر جزء من اثنين", "ناقص نصف"])
 
     def test_the_joined_hundreds_come_after_the_apart_forms(self):
         # Cairo Academy fatwa 23 «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; SILVER for the joined مئة: the text2spoken

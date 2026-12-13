@@ -152,7 +152,7 @@ numtag.writer.NoWriterError: no writer for language 'mt'
 (True, False)
 >>> table = numtag.capabilities("ar")
 >>> sorted(table["forms"]), table["fraction"], table["decimals"]
-(['cardinal', 'ordinal'], False, ('digits', 'number'))
+(['cardinal', 'ordinal'], True, ('digits', 'number'))
 >>> cardinal = table["forms"]["cardinal"]
 >>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
 (['accusative', 'genitive', 'nominative'], ('alif', 'joined'), 12)

@@ -1582,19 +1582,28 @@ class Grammar:
     def _over_fractions(self, i: int) -> list[Parse]:
         """A cardinal, a word that reads "a/b" aloud, and a second cardinal:
         the first is the numerator and the second the denominator. The word
-        belongs to the denominator part."""
-        if not self.lex.fraction_over:
-            return []
+        belongs to the denominator part. A phrase of ``fraction_over_one`` or
+        ``fraction_over_two`` has no numerator before it: it stands for one or two."""
         found = []
-        for top in self.cardinals(i):
-            if top[-1].decimal or not _sum(top).is_whole() or not self._is_word(top[-1].end, self.lex.fraction_over):
+        for count, phrases in (("1", self.lex.fraction_over_one), ("2", self.lex.fraction_over_two)):
+            for phrase in phrases:
+                if self._is_phrase(i, phrase):
+                    found += self._over_denominators(i, i + len(phrase), count, ())
+        for top in self.cardinals(i) if self.lex.fraction_over else ():
+            if top[-1].decimal or not _sum(top).is_whole():
                 continue
-            count = _piece(Role.COUNT, i, top[-1].end, _sum(top))
-            found += [Parse(run[-1].end, Rational(_whole(_sum(top)), _whole(_sum(run))),
-                            parts=count + _piece(Role.DENOMINATOR, top[-1].end, run[-1].end, _sum(run)))
-                      for run in self.cardinals(top[-1].end + 1)
-                      if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
+            end = top[-1].end
+            for phrase in self.lex.fraction_over:
+                if self._is_phrase(end, phrase):
+                    found += self._over_denominators(end, end + len(phrase), _whole(_sum(top)), _piece(Role.COUNT, i, end, _sum(top)))
         return found
+
+    def _over_denominators(self, start: int, at: int, numerator: str, count: Pieces) -> list[Parse]:
+        """The parses of ``numerator`` over each cardinal that starts at ``at``; the phrase from ``start`` joins the denominator."""
+        return [Parse(run[-1].end, Rational(numerator, _whole(_sum(run))),
+                      parts=count + _piece(Role.DENOMINATOR, start, run[-1].end, _sum(run)))
+                for run in self.cardinals(at)
+                if not run[-1].decimal and _sum(run).is_whole() and _whole(_sum(run)) != "0"]
 
     def _parts_of_fractions(self, i: int) -> list[Parse]:
         """The denominator first: "তিন ভাগের দুই ভাগ" is 2/3, a cardinal, a
