@@ -915,7 +915,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 207
+   "spellings": 319
   },
   "decimal": {
    "examples": [],
@@ -941,7 +941,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "ordinal": {
    "examples": [],
@@ -955,7 +955,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 227
+   "spellings": 340
   },
   "decimal": {
    "examples": [],
@@ -981,7 +981,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "ordinal": {
    "examples": [],
@@ -995,7 +995,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 207
+   "spellings": 318
   },
   "decimal": {
    "examples": [],
@@ -1021,7 +1021,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 5
+   "spellings": 6
   },
   "ordinal": {
    "examples": [],

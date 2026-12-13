@@ -957,7 +957,8 @@ class TestFrench(unittest.TestCase):
         # Académie de Lille 2019: «zéro virgule onze», «zéro virgule cent trois», «un virgule quatre-vingt-dix-neuf»
         said = lambda value, lang: [s.text for s in spell(value, lang)]
         self.assertEqual(said("0.11", "fr-FR"), ["zéro virgule un un", "zéro virgule onze"])
-        self.assertEqual(said("0.103", "fr-FR"), ["zéro virgule un zéro trois", "zéro virgule cent trois"])
+        self.assertEqual(said("0.103", "fr-FR"), ["zéro virgule un zéro trois", "zéro virgule cent trois",
+                                                   "zéro virgule cent-trois"])
         self.assertEqual(said("1.99", "fr-FR"), ["un virgule neuf neuf", "un virgule quatre-vingt-dix-neuf"])
         self.assertEqual(said("0.75", "fr-BE"), ["zéro virgule sept cinq", "zéro virgule septante-cinq"])
         self.assertEqual(said("0.5", "fr-FR"), ["zéro virgule cinq"])
@@ -986,7 +987,8 @@ class TestFrench(unittest.TestCase):
         second = ("variant_spelling", ["quatrevingts"])
         self.assertEqual(spelled("80"), [("huitante", "standard", []), ("quatre-vingts", *second)])
         self.assertEqual(spelled("1981"), [("mille neuf cent huitante et un", "standard", []),
-                                           ("mille neuf cent quatre-vingt-un", *second)])
+                                           ("mille neuf cent quatre-vingt-un", *second),
+                                           ("mille-neuf-cent-huitante-et-un", "variant_spelling", ["traitdunion"])])
         self.assertEqual(spelled("80000")[1], ("quatre-vingt mille", *second))
         self.assertEqual(spelled("80000000")[1], ("quatre-vingts millions", *second))
         self.assertEqual(spelled("81", gender="feminine")[1], ("quatre-vingt-une", *second))
@@ -1042,6 +1044,29 @@ class TestFrench(unittest.TestCase):
             self.assertEqual(got("121", "feminine"), ["cent vingt et unième", "cent-vingt-et-unième"])
             self.assertEqual(got("0"), ["zéroième"])
         self.assertEqual([m.value for m in tag_numbers("vingt-et-unième", "fr-FR")], ["21"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#880: a decimal read as one number with a hundreds group reads back as two numbers")
+    def test_issue_880_decimals_as_one_number_with_hundreds_read_back(self):
+        for lang in ("fr-FR", "fr-BE", "fr-CH"):
+            mentions = tag_numbers("trente et un virgule huit cent vingt-deux", lang)
+            self.assertEqual([(m.value, m.char_span) for m in mentions], [("31.822", (0, 41))])
+
+    def test_the_hyphen_spelling_of_a_cardinal_is_the_variant_traitdunion(self):
+        """OQLF BDL 23163: \"Les nombres composés ... sont systématiquement reliés par des traits d'union, y compris
+        ceux formés avec les noms million, milliard\": trente-et-un-mille-huit-cent-vingt-deux, deux-millions-sept-cent-mille,
+        deux-cents."""
+        for lang in ("fr-FR", "fr-BE", "fr-CH"):
+            got = lambda n, **kw: [(s.text, sorted(s.names)) for s in spell(n, lang, **kw)]
+            self.assertEqual(got("31822"), [("trente et un mille huit cent vingt-deux", []),
+                                            ("trente-et-un-mille-huit-cent-vingt-deux", ["traitdunion"])])
+            self.assertEqual(got("2700000")[1], ("deux-millions-sept-cent-mille", ["traitdunion"]))
+            self.assertEqual(got("200")[1], ("deux-cents", ["traitdunion"]))
+            self.assertEqual(got("1240")[1], ("mille-deux-cent-quarante", ["traitdunion"]))
+            self.assertEqual(got("21", gender="feminine")[1], ("vingt-et-une", ["traitdunion"]))
+            self.assertEqual(got("-21")[1], ("moins vingt-et-un", ["traitdunion"]))
+            self.assertEqual(got("21.5")[1], ("vingt-et-un virgule cinq", ["traitdunion"]))
+            self.assertEqual(got("101", form=SpokenForm.ORDINAL)[1], ("cent-unième", ["traitdunion"]))
+            self.assertEqual([m.value for m in tag_numbers("deux-millions-sept-cent-mille", lang)], ["2700000"])
 
     def test_vingt_and_cent_before_a_scale_ordinal_take_no_s(self):
         """OQLF BDL 21532: invariable "lorsqu'ils ont une valeur ordinale"; the noun before a rest keeps the s."""

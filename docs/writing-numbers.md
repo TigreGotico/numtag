@@ -72,7 +72,7 @@ To pick a named variant, filter on `names`, and not on the text. Arabic names th
 Swiss French writes "huitante" first, the word of Vaud, Fribourg and Valais, and names the spelling of Geneva, Neuchâtel and Jura `quatrevingts`. A number with no 80 in it has no such spelling:
 
 ```python
->>> [(s.text, sorted(s.names)) for s in spell("1980", "fr-CH")]
+>>> [(s.text, sorted(s.names)) for s in spell("1980", "fr-CH") if "traitdunion" not in s.names]
 [('mille neuf cent huitante', []), ('mille neuf cent quatre-vingts', ['quatrevingts'])]
 >>> [s.text for s in spell("1970", "fr-CH") if "quatrevingts" in s.names]
 []
@@ -83,6 +83,17 @@ French writes the ordinal of a hundred plus one with no "et" first. The spelling
 ```python
 >>> [(s.text, sorted(s.names)) for s in spell("301", "fr-FR", form="ordinal") if "etunieme" in s.names]
 [('trois cent et unième', ['etunieme'])]
+```
+
+The 1990 rectifications join every part of a French number with a hyphen, the nouns "million" and "milliard" included (OQLF BDL 23163). Each number and each ordinal has this spelling after the traditional one, under the name `traitdunion`. A negative sign and the word of a decimal stay apart:
+
+```python
+>>> [(s.text, sorted(s.names)) for s in spell("31822", "fr-FR")]
+[('trente et un mille huit cent vingt-deux', []), ('trente-et-un-mille-huit-cent-vingt-deux', ['traitdunion'])]
+>>> [s.text for s in spell("-2700000", "fr-FR") if "traitdunion" in s.names]
+['moins deux-millions-sept-cent-mille']
+>>> [s.text for s in spell("21.5", "fr-FR") if "traitdunion" in s.names]
+['vingt-et-un virgule cinq']
 ```
 
 German has year rules. A year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
