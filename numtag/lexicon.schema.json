@@ -238,7 +238,12 @@
         },
         "scientific": {
           "type": "object",
-          "properties": {"times": {"type": "string"}, "source": {"type": "string"}},
+          "properties": {"times": {"type": "string"}, "source": {"type": "string"}, "mantissa": {"enum": ["digits", "number"]},
+                         "exponent": {"type": "string"}, "after": {"type": "string"},
+                         "variants": {"type": "array", "minItems": 1, "items": {"type": "object",
+                           "properties": {"names": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                                          "exponent": {"type": "string"}, "after": {"type": "string"}, "source": {"type": "string"}},
+                           "required": ["names", "source"], "additionalProperties": false}}},
           "required": ["times", "source"],
           "additionalProperties": false
         },

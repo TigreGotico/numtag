@@ -761,7 +761,8 @@ VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
                           "fraction_limit", "source"))
-SCIENTIFIC_KEYS = frozenset(("times", "source"))
+SCIENTIFIC_KEYS = frozenset(("times", "source", "mantissa", "exponent", "after", "variants"))
+SCIENTIFIC_VARIANT_KEYS = frozenset(("names", "exponent", "after", "source"))
 FRACTION_KEYS = frozenset((
     "limit",
     "named",
@@ -915,7 +916,13 @@ def _check_writer(lang: str, writer: dict) -> None:
             for key in spec.keys() - {"whole"}:
                 if spec[key] not in writer["rulesets"]:
                     raise ValueError(f"{lang}: decimal case {case!r} names the unknown rule set {spec[key]!r}")
-    _refuse(lang, "scientific", writer.get("scientific", {}), SCIENTIFIC_KEYS)
+    scientific = writer.get("scientific", {})
+    _refuse(lang, "scientific", scientific, SCIENTIFIC_KEYS)
+    for alt in scientific.get("variants", []):
+        _refuse(lang, "a scientific variant", alt, SCIENTIFIC_VARIANT_KEYS)
+    for name in [scientific.get("exponent"), *(alt.get("exponent") for alt in scientific.get("variants", []))]:
+        if name is not None and name not in writer["rulesets"]:
+            raise ValueError(f"{lang}: the scientific block names the unknown rule set {name!r}")
     fraction = writer.get("fraction") or {}
     _refuse(lang, "fraction", fraction, FRACTION_KEYS)
     for key in ("ruleset", "numerator"):

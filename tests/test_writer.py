@@ -13,7 +13,7 @@ from unittest import mock
 import pytest
 
 import numtag
-from numtag import Kind, OutOfRangeError, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
+from numtag import Kind, OutOfRangeError, capabilities, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
 from numtag.lexicon import load
 from numtag import lexicon as lexicon_module
 from numtag import tagger as tagger_module
@@ -4320,6 +4320,35 @@ class TestCroatian(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#748: «nula petina» reads as two mentions")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hr")], [("nula petina", "0")])
+
+    def test_a_count_that_ends_in_one_takes_the_noun_tisuca(self):
+        # Matas Ivanković (2020) p. 860: «imenica tisuća (u dvije tisuće), broj tisuću (u tisuću kuna)»: «tisuću» is the
+        # bare numeral for 1000 only, so the count's «jedna» agrees with the noun «tisuća» (SILVER: no source prints 21000)
+        self.assertEqual([self.say(n)[0] for n in (1000, 21000, 31000, 101000, 2000, 21001)],
+                         ["tisuću", "dvadeset jedna tisuća", "trideset jedna tisuća", "sto jedna tisuća", "dvije tisuće",
+                          "dvadeset jedna tisuća jedan"])
+        self.assertEqual(self.say(21000)[1], "dvadeset i jedna tisuća")
+        self.assertEqual([m.value for m in tag_numbers("dvadeset jedna tisuća", "hr")], ["21000"])
+
+    def test_a_scientific_number_has_the_exponent_as_an_ordinal_before_potencija(self):
+        # HJP «milijun»: «broj 10 na šestu potenciju»; «milijarda»: «broj 10 na devetu potenciju». SILVER: «puta», «minus»
+        self.assertEqual([self.say(n, scientific=True)[0] for n in (40, 1000000, 1500000000, "0.00012", -2500000)],
+                         ["četiri puta deset na prvu potenciju", "jedan puta deset na šestu potenciju",
+                          "jedan zarez pet puta deset na devetu potenciju",
+                          "jedan zarez dva puta deset na minus četvrtu potenciju",
+                          "minus dva zarez pet puta deset na šestu potenciju"])
+        self.assertEqual([self.say(10 ** n, scientific=True)[0] for n in (15, 17)],
+                         ["jedan puta deset na petnaestu potenciju", "jedan puta deset na sedamnaestu potenciju"])
+
+    def test_the_variant_kratko_is_the_cardinal_exponent(self):
+        # SILVER: no saved text prints it; ovos-number-parser numbers_hr.py writes it
+        self.assertEqual([(s.text, s.rank, sorted(s.names)) for s in spell("40", "hr", scientific=True)],
+                         [("četiri puta deset na prvu potenciju", 0, []), ("četiri puta deset na jedan", 1, ["kratko"])])
+        self.assertEqual([self.say(n, scientific=True, variant="kratko")[0] for n in ("0.00012", 1000000000000000)],
+                         ["jedan zarez dva puta deset na minus četiri", "jedan puta deset na petnaest"])
+        # the contract: listed by capabilities, and a call with no such spelling gives the spellings with no variant
+        self.assertEqual(capabilities("hr")["forms"]["cardinal"]["names"], ("kratko", "sesto"))
+        self.assertEqual(self.say(40, variant="kratko"), ["četrdeset"])
 
     def test_the_unit_follows_the_ten_with_no_joiner(self):
         # ŠR, «dvadeset»: «za jedan manji od broja dvadeset jedan»; «dvjesto»: «dvjesto jedan»
