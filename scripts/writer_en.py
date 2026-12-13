@@ -24,6 +24,8 @@ SCALE = (OALD + ", «billion»: \"1 000 000 000; one thousand million\"; \"You s
          "without a final ‘s’ on ‘billion’\"")
 ORDINAL = CLDR + ", %spellout-ordinal and %spellout-ordinal-verbose: \"twenty-first\" (" + GPO + ", 6.36), \"hundredth\" (" \
           + OALD + ")"
+BARE = (OALD + ", «hundredth»: \"hundredth ordinal number\", with no count; \"one hundredth\" is the fraction 1/100. "
+        "SILVER: the same bare form for 1000 and each scale word")
 SILVER_ORD = "SILVER: \"one hundred and first\", the ordinal of the British cardinal; no saved example"
 FRACTION = (OALD + ", «three quarters»: \"( US English also three fourths )\"; the denominator is the ordinal with -s "
             "(\"two thirds\", \"three quarters\"). SILVER: \"one half\" for 1/2; no saved source chooses between \"a half\" "
@@ -42,8 +44,10 @@ LONG_SOURCE = (OALD + ", «billion»: \"(British English, old-fashioned) 1 000 0
                "writes 10^9 as \"one thousand million\" in the long scale")
 
 
-def R(value, text, source=None):
+def R(value, text, source=None, radix=None):
     rule = {"value": str(value), "text": text + ";"}
+    if radix:
+        rule["radix"] = radix
     if source:
         rule["source"] = source
     return rule
@@ -69,17 +73,21 @@ def cardinal_us(name="cardinal-us", scales=SCALES):
 
 
 def ordinal(name, count, british, scales=SCALES):
+    """The set ``name`` writes a bare power ("hundredth"); its remainders use ``name``-inner, which counts it."""
     rules = [R("-x", "minus →→")] + [R(i, w) for i, w in enumerate(FIRST)] + [R(13, "=%cardinal-us=th")]
     rules += [R(t, f"{w[:-1]}→%{name}-tieth→") for t, w in TENS.items()]
     tail = f"{name}-and" if british else f"{name}-th"
-    rules += [R(100, f"←%{count}← hundred→%{tail}→"), R(1000, f"←%{count}← thousand→%{name}-group→")]
-    rules += [R(10 ** e, f"←%{count}← {w}→%{name}-group→") for e, w in scales]
-    sets = [(name, rules), (f"{name}-tieth", [R(0, "ieth"), R(1, f"y-=%{name}=")])]
+    inner = f"{name}-inner"
+    big = [(100, "hundred", tail, "hundredth"), (1000, "thousand", f"{name}-group", "thousandth")]
+    big += [(10 ** e, w, f"{name}-group", f"{w}th") for e, w in scales]
+    counted = [R(v, f"←%{count}← {w}→%{after}→") for v, w, after, _ in big]
+    bare = [r for v, w, after, word in big for r in (R(v, word, BARE), R(v + 1, f"←%{count}← {w}→%{after}→", None, v))]
+    sets = [(name, rules + bare), (inner, rules + counted), (f"{name}-tieth", [R(0, "ieth"), R(1, f"y-=%{name}=")])]
     if british:
-        sets += [(f"{name}-and", [R(0, "th"), R(1, f" and =%{name}=", SILVER_ORD), R(100, f" =%{name}=")]),
-                 (f"{name}-group", [R(0, "th"), R(1, f" and =%{name}="), R(100, f" =%{name}=")])]
+        sets += [(f"{name}-and", [R(0, "th"), R(1, f" and =%{inner}=", SILVER_ORD), R(100, f" =%{inner}=")]),
+                 (f"{name}-group", [R(0, "th"), R(1, f" and =%{inner}="), R(100, f" =%{inner}=")])]
     else:
-        sets += [(f"{name}-th", [R(0, "th"), R(1, f" =%{name}=")]), (f"{name}-group", [R(0, "th"), R(1, f" =%{name}=")])]
+        sets += [(f"{name}-th", [R(0, "th"), R(1, f" =%{inner}=")]), (f"{name}-group", [R(0, "th"), R(1, f" =%{inner}=")])]
     return sets
 
 
