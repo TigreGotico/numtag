@@ -30,7 +30,7 @@ UNIEME_CENT = ("TLFi, «unième» (Papers/Languages/Romance/French/cnrtl_tlfi_un
                "vingt-unième, cent unième, etc.\"; Académie française, «Étonnants numéraux ordinaux» "
                "(Papers/Languages/Romance/French/academie_francaise_etonnants-numeraux-ordinaux.html): \"Unième, sans "
                "existence autonome, ne se rencontre qu’en composition : vingt et unième, cent unième, etc.\"")
-UNIEME_ET = (ACADEMIE_UNIEME.split("; the writer")[0] + "; the second spelling keeps the \"et\" after \"cent\"")
+UNIEME_ET = (ACADEMIE_UNIEME.split("; the writer")[0] + "; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)")
 UNIEME_MILLE = (ACADEMIE_UNIEME.split("; the writer")[0] + "; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved "
                 "source prints \"mille unième\"")
 ZEROIEME = ("TLFi, «zéro» (Papers/Languages/Romance/French/tlfi_zero.html): \"Ou enfin le zéroième anniversaire "

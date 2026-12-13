@@ -1144,7 +1144,7 @@ class TestEnglish(unittest.TestCase):
 
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("0", "12", "21", "40", "101", "1000000")],
-                         ["zeroth", "twelfth", "twenty-first", "fortieth", "one hundred and first", "one millionth"])
+                         ["zeroth", "twelfth", "twenty-first", "fortieth", "one hundred and first", "millionth"])
 
     def test_the_long_scale_billion_is_a_million_million(self):
         self.assertEqual([self.say(n, scale="long") for n in ("1000000000", "1000000000000")],
@@ -1161,6 +1161,22 @@ class TestEnglish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("1/2", "3/2", "2/3", "3/4", "1/100", "7/1000000")],
                          ["one half", "three halves", "two thirds", "three quarters", "one hundredth", "seven millionths"])
 
+    def test_a_round_power_is_a_bare_ordinal(self):
+        """OALD «hundredth»: \"hundredth ordinal number\"; \"one hundredth\" is the fraction 1/100."""
+        for lang in ("en", "en-US"):
+            got = lambda v: [s.text for s in spell(v, lang, form=SpokenForm.ORDINAL)]
+            self.assertEqual([got(v) for v in ("100", "1000", "1000000", "1000000000", "-100")],
+                             [["hundredth"], ["thousandth"], ["millionth"], ["billionth"], ["minus hundredth"]])
+            self.assertEqual([got(v)[0] for v in ("200", "1100", "1000100", "2000000")],
+                             ["two hundredth", "one thousand one hundredth", "one million one hundredth", "two millionth"])
+            for v in ("100", "1000", "1000000", "1000000000", "1000000000000", "-1000"):
+                self.assertEqual([(m.value, m.kind) for m in tag_numbers(got(v)[0], lang)], [(v, Kind.ORDINAL)])
+        self.assertEqual([s.text for s in spell("1/100", "en")], ["one hundredth"])
+
+    @pytest.mark.xfail(strict=True, raises=IndexError, reason="https://github.com/TigreGotico/numtag/issues/873")
+    def test_a_long_scale_ordinal_at_the_end_reads(self):
+        text = spell("1999999999999", "en", form=SpokenForm.ORDINAL, scale="long")[0].text
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "en")], [("1999999999999", Kind.ORDINAL)])
 
 
 class TestBasque(unittest.TestCase):
@@ -1231,15 +1247,27 @@ class TestNorwegianNynorsk(unittest.TestCase):
 
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("1", "21", "101", "1001", "1000000", "2000000")],
-                         ["éin", "tjueein", "hundre og ein", "tusen og ein", "éin million", "to millionar"])
-        self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["éin", "éi", "eitt"])
+                         ["ein", "tjueein", "hundre og ein", "tusen og ein", "ein million", "to millionar"])
+        self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["ein", "ei", "eitt"])
 
-    def test_the_lone_one_has_a_spelling_with_no_accent(self):
-        # Språkrådet «Aksentteikn»: "Aksentteikna kan sløyfast i alle ord så nær som i namn."
+    def test_the_one_has_no_accent_in_the_first_spelling(self):
+        # Språkrådet «Aksentteikn»: "Aksentteikna kan sløyfast i alle ord så nær som i namn."; "Det var éi jente der."
         for kw in ({}, {"gender": "masculine"}):
-            self.assertEqual([s.text for s in spell("1", "nn", **kw)], ["éin", "ein"])
+            self.assertEqual([s.text for s in spell("1", "nn", **kw)], ["ein", "éin"])
             self.assertEqual([s.text for s in spell("21", "nn", **kw)], ["tjueein"])
+        self.assertEqual([s.text for s in spell("1", "nn", gender="feminine")], ["ei", "éi"])
         self.assertEqual([s.text for s in spell("1", "nn", gender="neuter")], ["eitt"])
+        self.assertEqual([s.text for s in spell("1000000000000", "nn")], ["ein billion", "éin billion"])
+        self.assertEqual([s.text for s in spell("1001000000", "nn")], ["ein milliard ein million", "éin milliard éin million"])
+        self.assertEqual([s.text for s in spell("1000001", "nn", form=SpokenForm.ORDINAL)],
+                         ["ein million første", "éin million første"])
+        for text in ("ein billion", "éin billion", "ein million første"):
+            self.assertEqual(len(tag_numbers(text, "nn")), 1)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/875")
+    def test_the_ordinal_of_1100_reads_back(self):
+        text = spell("1100", "nn", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "nn")], [("1100", Kind.ORDINAL)])
 
     def test_the_article_ein_stays_an_article_for_the_reader(self):
         [mention] = tag_numbers("ein bil", "nn")
@@ -1498,10 +1526,11 @@ class TestNorwegianBokmal(unittest.TestCase):
     def test_issue_652_the_numeral_one_with_and_with_no_accent(self):
         # Språkrådet, «Aksentteikn»: the accent tells the numeral "én" from the article "en", and it can be left out
         self.assertEqual([s.text for s in spell("1", "nb")], ["en", "én"])
-        self.assertEqual([s.text for s in spell("1000000", "nb")], ["én million", "en million"])
+        self.assertEqual([s.text for s in spell("1000000", "nb")], ["en million", "én million"])
+        self.assertEqual([s.text for s in spell("1000000", "nb", form=SpokenForm.ORDINAL)], ["en millionte", "én millionte"])
         self.assertEqual([s.text for s in spell("1", "nb", gender="neuter")], ["ett"])
         self.assertEqual([s.text for s in spell("2000000", "nb")], ["to millioner"])
-        for text in ("én", "en million"):
+        for text in ("én", "en million", "én million", "en millionte"):
             self.assertEqual(len(tag_numbers(text, "nb")), 1)
 
     def test_cardinals(self):
@@ -1511,7 +1540,7 @@ class TestNorwegianBokmal(unittest.TestCase):
         self.assertEqual([self.say("1", gender=g) for g in ("masculine", "feminine", "neuter")], ["en", "ei", "ett"])
         self.assertEqual([[self.say(n, gender=g) for n in ("21", "101", "1001")] for g in ("feminine", "neuter")],
                          [["tjueen", "hundre og ei", "tusen og ei"], ["tjueen", "hundre og ett", "tusen og ett"]])
-        self.assertEqual(self.say("1000000"), "én million")
+        self.assertEqual(self.say("1000000"), "en million")
 
     def test_a_ten_and_one_has_no_gender(self):
         # grammatikk.no: "Altså heter 21 tjueen (ikke tjueett), 31 blir trettien (ikke trettiett)"

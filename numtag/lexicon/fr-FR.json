@@ -2879,7 +2879,7 @@
         {"value": "1", "text": "e-et-unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved source prints \"mille unième\""},
         {"value": "2", "text": "e-=%ordinal-f-unit-hyphen=;"}
       ]},
-      "ordinal-m-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-m-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "-x", "text": "moins →→;"},
         {"value": "0", "text": "zéroième;", "source": "TLFi, «zéro» (Papers/Languages/Romance/French/tlfi_zero.html): \"Ou enfin le zéroième anniversaire (Péguy, Clio, 1914, p. 114)\"; Wiktionnaire «zéroième»: \"(Rare) Adjectif numéral ordinal correspondant au nombre 0\". SILVER: no dictionary of the Académie or the OQLF lists it"},
         {"value": "1", "text": "premier;"},
@@ -3136,7 +3136,7 @@
         {"value": "980000000000000000000", "text": "←%count← trillionième;", "radix": 1000000000000000000, "source": "Académie française, «vingt et cent»: \"Ils restent également invariables lorsqu’ils sont employés comme adjectifs numéraux ordinaux\", so the count before an ordinal in -ième has no s: \"quatre-vingt millionième\", \"deux cent millionième\""},
         {"value": "980000000000000000001", "text": "←%cardinal-m← trillion→%ordinal-m-scale-et→;", "radix": 1000000000000000000}
       ]},
-      "ordinal-m-unit-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-m-unit-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "1", "text": "unième;"},
         {"value": "2", "text": "deuxième;"},
         {"value": "3", "text": "troisième;"},
@@ -3391,21 +3391,21 @@
         {"value": "980000000000000000000", "text": "←%count← trillionième;", "radix": 1000000000000000000, "source": "Académie française, «vingt et cent»: \"Ils restent également invariables lorsqu’ils sont employés comme adjectifs numéraux ordinaux\", so the count before an ordinal in -ième has no s: \"quatre-vingt millionième\", \"deux cent millionième\""},
         {"value": "980000000000000000001", "text": "←%cardinal-m← trillion→%ordinal-m-scale-et→;", "radix": 1000000000000000000}
       ]},
-      "ordinal-m-rest-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-m-rest-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
-        {"value": "1", "text": " et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\""},
+        {"value": "1", "text": " et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)"},
         {"value": "2", "text": " =%ordinal-m-unit-et=;"}
       ]},
-      "ordinal-m-scale-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-m-scale-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
         {"value": "1", "text": "s =%ordinal-m-unit-et=;"}
       ]},
-      "ordinal-m-mille-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-m-mille-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
         {"value": "1", "text": "e et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved source prints \"mille unième\""},
         {"value": "2", "text": "e =%ordinal-m-unit-et=;"}
       ]},
-      "ordinal-f-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-f-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "-x", "text": "moins →→;"},
         {"value": "0", "text": "zéroième;", "source": "TLFi, «zéro» (Papers/Languages/Romance/French/tlfi_zero.html): \"Ou enfin le zéroième anniversaire (Péguy, Clio, 1914, p. 114)\"; Wiktionnaire «zéroième»: \"(Rare) Adjectif numéral ordinal correspondant au nombre 0\". SILVER: no dictionary of the Académie or the OQLF lists it"},
         {"value": "1", "text": "première;"},
@@ -3662,7 +3662,7 @@
         {"value": "980000000000000000000", "text": "←%count← trillionième;", "radix": 1000000000000000000, "source": "Académie française, «vingt et cent»: \"Ils restent également invariables lorsqu’ils sont employés comme adjectifs numéraux ordinaux\", so the count before an ordinal in -ième has no s: \"quatre-vingt millionième\", \"deux cent millionième\""},
         {"value": "980000000000000000001", "text": "←%cardinal-m← trillion→%ordinal-f-scale-et→;", "radix": 1000000000000000000}
       ]},
-      "ordinal-f-unit-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-f-unit-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "1", "text": "unième;"},
         {"value": "2", "text": "deuxième;"},
         {"value": "3", "text": "troisième;"},
@@ -3917,16 +3917,16 @@
         {"value": "980000000000000000000", "text": "←%count← trillionième;", "radix": 1000000000000000000, "source": "Académie française, «vingt et cent»: \"Ils restent également invariables lorsqu’ils sont employés comme adjectifs numéraux ordinaux\", so the count before an ordinal in -ième has no s: \"quatre-vingt millionième\", \"deux cent millionième\""},
         {"value": "980000000000000000001", "text": "←%cardinal-m← trillion→%ordinal-f-scale-et→;", "radix": 1000000000000000000}
       ]},
-      "ordinal-f-rest-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-f-rest-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
-        {"value": "1", "text": " et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\""},
+        {"value": "1", "text": " et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)"},
         {"value": "2", "text": " =%ordinal-f-unit-et=;"}
       ]},
-      "ordinal-f-scale-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-f-scale-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
         {"value": "1", "text": "s =%ordinal-f-unit-et=;"}
       ]},
-      "ordinal-f-mille-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"", "rules": [
+      "ordinal-f-mille-et": {"source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; the second spelling keeps the \"et\" after \"cent\"; SILVER: no saved source prints a multiplied hundred with \"et\" («deux cent et unième»)", "rules": [
         {"value": "0", "text": "ième;"},
         {"value": "1", "text": "e et unième;", "source": "Dictionnaire de l’Académie française, 9e éd., «unième»: \"Ne s’emploie qu’avec les nombres vingt, trente, quarante, cinquante, soixante, quatre-vingts, cent et mille, souvent précédé de et\", with the example \"la mille et unième nuit\"; TLFi, «unième»: \"La Mille et unième Nuit\"; no saved source prints \"mille unième\""},
         {"value": "2", "text": "e =%ordinal-f-unit-et=;"}
