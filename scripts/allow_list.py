@@ -1398,7 +1398,6 @@ HR_SR = "Školski rječnik hrvatskoga jezika (IHJJ, rjecnik.hr), «{}» (" + HR_
 HR_HJP = "Hrvatski jezični portal, «{}» (" + HR_PAPERS + "hjp_croatian_numeral_entries.txt)"
 SRC.update({
  "hr_sesto": HR_HJP.format("šeststo") + ": \"šȇststo br. (glavni)\"; " + HR_CLDR + ", %%cardinal-prefix-hundreds \"3: =%spellout-cardinal-masculine=;\": numtag writes \"šeststo\" for 600; ovos-number-parser writes \"šesto\", the headword of " + HR_SR.format("šesto") + " (\"šȇsto glav. br.\"), which is also the neuter ordinal of 6, so numtag does not write it.",
- "hr_tisucu_one": HR_CLDR + ", %spellout-cardinal-masculine \"2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];\": after a count in the category one (21, 31, 101 …) numtag writes \"tisuću\"; ovos-number-parser writes \"tisuća\". SILVER: no saved text prints either form after such a count.",
  "hr_gender": HR_HJP.format("dvije") + ": \"dvȉje ž br.\"; " + HR_CLDR + ", %spellout-cardinal-feminine \"1: jedna;\", \"2: dvije;\", %spellout-cardinal-neuter \"1: jedno;\": numtag writes the feminine or neuter form of 1 or 2 for a call with gender=\"feminine\" or \"neutral\"; ovos-number-parser writes the masculine form.",
  "hr_ordinal_gender": HR_SR.format("nulti") + ": \"ž. n ȕ ltā , s. n ȕ ltō\"; " + HR_HJP.format("drugi") + ": \"( drȕgā ž , drȕgo sr )\": the ordinal ends in -a and -o (-e for «treći») for the feminine and the neuter; ovos-number-parser writes the masculine ordinal for gender=\"feminine\" and \"neutral\". SILVER: the neuter «treće»; no saved table gives it.",
  "hr_ordinal_written": "numtag/lexicon/hr.json, the writer block: numtag writes this ordinal (" + HR_SR.format("tisućiti") + ": \"tȉsućitī prid.\"; " + HR_HJP.format("milijunti") + ": \"milìjūntī br. (redni)\"; SILVER: «milijarditi», «bilijunti» and «bilijarditi» follow «milijunti», and a count before a round scale ordinal is a separate word, \"pet milijunti\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises NotImplementedError.",
@@ -1413,7 +1412,7 @@ SRC.update({
  "hr_fraction_big_numerator": "numtag/lexicon/hr.json, the fraction block: numtag writes the count as a feminine cardinal before the part (\"tisuću jedna tridesetina\"); the reader reads a numerator of 1000 or more as a cardinal and a fraction (issue #885, a strict xfail in tests/test_writer.py). ovos-number-parser writes the numerator with the ordinal as the denominator (\"tisuću jedan trideseti\").",
  "hr_fraction_denominator": "numtag/lexicon/hr.json, the fraction block: a denominator has a word from 2 to 20, for 30 to 90, for 100, for 1000 and for 1000000 (the stem of the ordinal and \"-ina\", Matas Ivanković 2020 pp. 863-864), the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError; ovos-number-parser writes a word for it (\"dvadesetina\", \"pedeseti\") or raises NotImplementedError.",
  "hr_fraction_zero": "numtag/lexicon/hr.json, the fraction block: numtag writes the count \"nula\" and the part noun in the genitive plural (\"nula petina\"), and the reader reads it as two mentions (numtag issue 748); ovos-number-parser writes \"nula\" and the masculine ordinal (\"nula peti\").",
- "hr_scientific": "numtag/lexicon/hr.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"jedan puta deset na šest\").",
+ "hr_scientific": "numtag/lexicon/hr.json, the scientific block: the first spelling reads the exponent as the accusative of the feminine ordinal and ends with «potenciju» (HJP «milijun»: \"broj 10 na šestu potenciju\"); the second spelling, the variant kratko, is the cardinal exponent with no «potenciju» (SILVER: no saved text prints it), which is the form that ovos-number-parser writes (\"jedan puta deset na šest\").",
  "hr_above_maximum": "numtag/lexicon/hr.json, the writer block: the last scale word is «bilijarda» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes such a number with a scale word that the lexicon does not list (\"trilijun\") or as a power of ten, or raises NotImplementedError.",
 })
 HR_ORD_END = re.compile(r"(\w*?)(i)$")
@@ -1436,7 +1435,7 @@ def hr_ord_gender(a, b):
 def category_hr(row, got):
     kw = row.get("kw", {})
     out, mine = row.get("out"), got.get("out")
-    if kw.get("scientific"): return "hr_scientific" if got == {"err": "ValueError"} and " puta deset na " in (out or "") else None
+    if kw.get("scientific"): return "hr_scientific" if out in gw.spellings(row)[1:] else None
     if row["fn"] == "ordinal" and row.get("err") == "ValueError" and mine is not None:
         if row["arg"] == 0: return "hr_ordinal_zero" if mine in ("nulti", "nulta", "nulto") else None
         return "hr_ordinal_negative" if int(row["arg"]) < 0 and hr_reads(row, mine, "ORDINAL") else None
@@ -1475,7 +1474,6 @@ def category_hr(row, got):
     for i, (a, b) in enumerate(zip(A, B)):
         if a == b: continue
         if (a, b) == ("šesto", "šeststo"): reasons.append("hr_sesto")
-        elif (a, b) == ("tisuća", "tisuću") and i and B[i - 1] in ("jedna", "jedan"): reasons.append("hr_tisucu_one")
         elif (a, b) == ("tisuća", "tisuću") and (i == 0 or B[i - 1] == "minus"): reasons.append("hr_tisucu")
         elif ordinal and i == len(A) - 1 and (a, b) == ("tisući", "tisućiti"): reasons.append("hr_tisuci")
         elif ordinal and i == len(A) - 1 and kw.get("gender") in ("feminine", "neutral") and a == "tisući" and hr_ord_gender("tisućiti", b):

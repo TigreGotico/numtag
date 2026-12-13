@@ -363,7 +363,8 @@ def capabilities(lang: str) -> dict:
                                                          if isinstance(by_gender, dict) else ())
         variants = [v for variants in _variant_lists(spec) for v in variants]
         forms[form] = {"genders": tuple(sorted(spec.get("gender", {}))), "cases": cases, "maximum": spec["maximum"],
-                       "names": tuple(sorted({n for v in variants for n in v.get("names", ())}))}
+                       "names": tuple(sorted({n for v in variants for n in v.get("names", ())}
+                                             | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
     decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
     return {"lang": name, "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
@@ -442,7 +443,15 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []
     variants = writer.variants(form, gender, case, scale)
-    if variant is not None:
+    alts = writer.block["scientific"].get("variants", []) if scientific and form is SpokenForm.CARDINAL else []
+    reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
+    words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
+
+    def alternative(alt: dict) -> str:  # hr "četiri puta deset na jedan": a second reading of the exponent
+        return _speak(writer, variants[0]["ruleset"], value, form, places, scientific, reads[0], spec, words[0], case,
+                      maximum, alt)
+    late = form is SpokenForm.CARDINAL and variant in _late_names(writer)  # a name of a spelling that comes after the rule sets
+    if variant is not None and not late:
         named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
         if not named:
             names = sorted({n for v in variants for n in v.get("names", ())})
@@ -455,8 +464,6 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         if all(text != seen.text for seen in spellings):
             spellings.append(Spelling(text, SpellingReason(reason), len(spellings), frozenset(names)))
 
-    reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
-    words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for each in variants:
             try:
@@ -473,7 +480,9 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
                 return tuple(spellings)
             if first and variant in spellings[-1].names:
                 return spellings[-1],
-    if variant is not None:  # the spellings below carry no variant names
+    for alt in alts:
+        add(alternative(alt), "variant_spelling", alt["names"])
+    if variant is not None and not late:  # the spellings below carry no variant names
         kept = tuple(s for s in spellings if variant in s.names)
         if first and not kept:
             return spellings[0],
@@ -492,6 +501,9 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for spelling in list(spellings):
             if short := _abbreviated(writer.name, value, spelling.text):
                 add(short, "variant_spelling")
+    if late:
+        kept = tuple(s for s in spellings if variant in s.names)
+        return kept[:1] if first and kept else tuple(spellings[:1]) if first else kept or tuple(spellings)
     return tuple(spellings)
 
 
@@ -639,7 +651,8 @@ def _no_rule_error(writer: Writer, ruleset: str, case: str | None, value: str, e
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,
-           decimals: str, spec: dict, word: str | None, case: str | None, maximum: str | None) -> str:
+           decimals: str, spec: dict, word: str | None, case: str | None, maximum: str | None,
+           alt: dict | None = None) -> str:
     if "/" in value:
         return _fraction(writer, ruleset, value, maximum)
     negative, whole, fraction = _split(value)
@@ -649,7 +662,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
         return _ordinal(writer, ruleset, negative, whole, fraction, spec)
     if form is SpokenForm.DIGITS:
         return _each_digit(writer, ruleset, negative, whole, fraction, word)
-    if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word)):
+    if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word, alt)):
         return text
     _check_maximum(writer, whole, spec.get("maximum"))
     if fraction and places <= 0 and digits.compare(whole, "1") < 0 and fraction[0] < "5":
@@ -751,13 +764,20 @@ def _ordinal(writer: Writer, ruleset: str, negative: bool, whole: str, fraction:
     return writer.render(ruleset, whole)
 
 
+def _late_names(writer: Writer) -> frozenset[str]:
+    """The variant names of the spellings that ``spell`` adds after the rule-set variants: hr "kratko"."""
+    return frozenset(name for alt in (writer.block.get("scientific") or {}).get("variants", []) for name in alt["names"])
+
+
 def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: str, places: int,
-              decimals: str, word: str | None) -> str | None:
-    """The scientific reading, or None when the exponent is 0 or the lexicon has no such form."""
-    spec = writer.block.get("scientific")
+              decimals: str, word: str | None, alt: dict | None = None) -> str | None:
+    """The scientific reading, or None when the exponent is 0 or the lexicon has no such form.
+    ``alt`` is one of the ``variants`` of the block: its keys replace those of the block."""
+    block = writer.block.get("scientific")
     figures = (whole + fraction).lstrip("0")
-    if spec is None or not figures:
+    if block is None or not figures:
         return None
+    spec = {**block, **(alt or {})}
     exponent = len(whole) - 1 if whole != "0" else -(len(fraction) - len(fraction.lstrip("0")) + 1)
     figures = figures.rstrip("0") or "0"
     if len(figures) - 1 > places:
@@ -769,11 +789,12 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
         figures = kept.rstrip("0") or "0"
     if exponent == 0:
         return None
-    mantissa = _plain(writer, ruleset, False, figures[0], figures[1:], places, decimals, word)
+    mantissa = _plain(writer, ruleset, False, figures[0], figures[1:], places, spec.get("mantissa", decimals), word)
     sign = writer.minus(ruleset) + " " if negative else ""
-    power = writer.render(ruleset, str(abs(exponent)))
+    power = writer.render(spec.get("exponent", ruleset), str(abs(exponent)))
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""
-    return f"{sign}{mantissa} {spec['times']} {sign_power}{power}"
+    after = f" {spec['after']}" if spec.get("after") else ""
+    return f"{sign}{mantissa} {spec['times']} {sign_power}{power}{after}"
 
 
 def _fraction_variants(writer: Writer, ruleset: str, value: str) -> list[str]:
