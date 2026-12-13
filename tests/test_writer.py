@@ -1127,7 +1127,7 @@ class TestEnglish(unittest.TestCase):
 
     def test_ordinals(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("0", "12", "21", "40", "101", "1000000")],
-                         ["zeroth", "twelfth", "twenty-first", "fortieth", "one hundred and first", "one millionth"])
+                         ["zeroth", "twelfth", "twenty-first", "fortieth", "one hundred and first", "millionth"])
 
     def test_the_long_scale_billion_is_a_million_million(self):
         self.assertEqual([self.say(n, scale="long") for n in ("1000000000", "1000000000000")],
@@ -1144,6 +1144,22 @@ class TestEnglish(unittest.TestCase):
         self.assertEqual([self.say(f) for f in ("1/2", "3/2", "2/3", "3/4", "1/100", "7/1000000")],
                          ["one half", "three halves", "two thirds", "three quarters", "one hundredth", "seven millionths"])
 
+    def test_a_round_power_is_a_bare_ordinal(self):
+        """OALD «hundredth»: \"hundredth ordinal number\"; \"one hundredth\" is the fraction 1/100."""
+        for lang in ("en", "en-US"):
+            got = lambda v: [s.text for s in spell(v, lang, form=SpokenForm.ORDINAL)]
+            self.assertEqual([got(v) for v in ("100", "1000", "1000000", "1000000000", "-100")],
+                             [["hundredth"], ["thousandth"], ["millionth"], ["billionth"], ["minus hundredth"]])
+            self.assertEqual([got(v)[0] for v in ("200", "1100", "1000100", "2000000")],
+                             ["two hundredth", "one thousand one hundredth", "one million one hundredth", "two millionth"])
+            for v in ("100", "1000", "1000000", "1000000000", "1000000000000", "-1000"):
+                self.assertEqual([(m.value, m.kind) for m in tag_numbers(got(v)[0], lang)], [(v, Kind.ORDINAL)])
+        self.assertEqual([s.text for s in spell("1/100", "en")], ["one hundredth"])
+
+    @pytest.mark.xfail(strict=True, raises=IndexError, reason="https://github.com/TigreGotico/numtag/issues/873")
+    def test_a_long_scale_ordinal_at_the_end_reads(self):
+        text = spell("1999999999999", "en", form=SpokenForm.ORDINAL, scale="long")[0].text
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "en")], [("1999999999999", Kind.ORDINAL)])
 
 
 class TestBasque(unittest.TestCase):

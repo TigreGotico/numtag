@@ -398,6 +398,7 @@ SRC.update({
  "en_long_ordinal": "numtag/lexicon/en.json, the en writer: an ordinal counts in the scale of the call, as the cardinal (Oxford Advanced Learner's Dictionary, «billion»: \"(British English, old-fashioned) 1 000 000 000 000; one million million\"); ovos-number-parser reads an ordinal in the short scale only.",
  "en_no_comma": "numtag/lexicon/en.json, the en writer writes the spoken form: a comma is no word, so the groups are joined by a space (OALD «and» prints \"two thousand, two hundred and sixty-four\"; the comma is print punctuation); ovos-number-parser writes the comma.",
  "en_range": "numtag/lexicon/en.json, the en writer: a number goes up to 10^33 - 1, the last scale word of this lexicon (nonillion), and outside it raises ValueError; ovos-number-parser raises NotImplementedError for an ordinal from 10^18 or writes scale words this lexicon does not list.",
+ "en_round_ordinal": "Oxford Advanced Learner's Dictionary (Papers/Languages/Germanic/English/oald_hundredth.txt), «hundredth»: \"hundredth ordinal number\", with no count; numtag reads \"one hundredth\" as the fraction 1/100, so the ordinal of a bare power is written with no count; ovos-number-parser's ordinal() writes \"one hundredth\".",
  "en_one_hundredth": "CLDR RBNF en (common/rbnf/en.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal: \"100: ←%spellout-numbering← hundred→%%th→;\", so 100th reads \"one hundredth\"; ovos-number-parser writes \"hundredth\".",
  "en_fraction_scale": "SILVER: a denominator 10^n drops its count (\"seven millionths\"; CLDR RBNF en %spellout-ordinal: \"1000000: ←%spellout-numbering← million→%%th→;\" gives the ordinal \"one millionth\"); no saved example; ovos-number-parser writes \"seven one millionths\".",
 })
@@ -415,6 +416,7 @@ def category_en(row, got, out=None):
         return "zero_denominator" if got == {"err": "ValueError"} else None
     if out == "NotImplementedError" or "times ten to the power of" in mine or got == {"err": "ValueError"}: return "en_range"
     if row["fn"] == "number" and kw.get("ordinals") and mine == "one " + out: return "en_one_hundredth"
+    if row["fn"] == "ordinal" and re.sub(r"\bone (?=(hundred|thousand|\w+illion|\w+illiard)th$)", "", out) == mine: return "en_round_ordinal"
     flat = mine.replace("-", " ")
     if flat == out.replace("-", " ") and "-" in mine: return "en_hyphen"
     theirs = out.replace("-", " ")
