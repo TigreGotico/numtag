@@ -119,6 +119,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
 | ar | "العشرون" as an ordinal | a cardinal | #263 |
+| ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
