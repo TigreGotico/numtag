@@ -8,6 +8,7 @@ gender call gives jedan/jedna/jedno and dva/dvije/dva. 1000 is "tisuću"; a coun
 word takes the plural category of its count: dvije tisuće, pet tisuća. An ordinal changes only its last word:
 dvadeset prvi.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -49,8 +50,9 @@ THOUSAND = (SR.format("tisuću") + ": \"tȉsuću glav. br. broj koji se obiljež
             "\"1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];\"")
 SIX_HUNDRED = (HJP.format("šeststo") + ": \"šȇststo br. (glavni)\", \"broj šest stotina koji se obilježava brojkom 600\"; "
                + CLDR + ", %%cardinal-prefix-hundreds \"3: =%spellout-cardinal-masculine=;\": \"šeststo\". "
-               + SR.format("šesto") + " has the headword \"šȇsto glav. br.\" with \"sin. šeststo\"; the writer does not write "
-               "«šesto», because it is also the neuter ordinal of 6 and reads back as that ordinal")
+               + SR.format("šesto") + " has the headword \"šȇsto glav. br.\" with \"sin. šeststo\"; " + HJP.format("šesto")
+               + " has \"v. šeststo\". «šeststo» is first and «šesto» is the variant `sesto`. The variant reads back as the "
+               "neuter ordinal of 6 when it ends the number («šesto», «tisuću šesto»), because that is the same word")
 SCALE = (SR.format("milijun") + ": \"milìjūn glav. br. broj koji se obilježava s 1 000 000, za jedan veći od broja "
          "devetsto devedeset devet tisuća devetsto devedeset devet i za jedan manji od broja milijun jedan\": the scale "
          "word of 1 has no count, as «tisuću». SILVER: «milijarda», «bilijun» and «bilijarda» follow «milijun»; " + CLDR
@@ -65,6 +67,9 @@ ORDINAL = (HRWIKI + ": \"U složenim rednim brojevima samo je posljednji član r
            + CLDR + ", %spellout-ordinal-masculine \"11: =%spellout-cardinal-masculine=i;\", \"20: <%%cardinal-prefix-tens"
            "<deset[ >>|i];\". The ending is -i, -a, -o, and -i, -a, -e for «treći». SILVER: the neuter «treće»; no saved "
            "table gives it")
+ORD_2000 = ("SILVER: the ordinal of 2000 («dvije tisućiti»): " + PAPERS + "ihjj_skolski_rjecnik_dvijetisućiti.html has no result "
+            "for «dvijetisućiti» and Matas Ivanković (2020) prints no ordinal with a count before «tisućiti»; the writer "
+            "keeps the count as a separate word")
 ORD_ROUND = (SR.format("šeststoti") + ": \"šȅststotī red. br.\"; " + HJP.format("stoti") + ": \"stȏtī prid. br. (redni)\"; " + HJP.format("dvjestoti") + ": \"dvjȅstōtī prid. br. "
              "(redni)\"; " + SR.format("tisućiti") + ": \"tȉsućitī prid. 〈 G t ȉ sućitōg(a) ; ž. t ȉ sućitā , s. t ȉ "
              "sućitō 〉 koji je iza devetsto devedeset devetoga, a prije tisuću prvoga\"; " + HJP.format("milijunti")
@@ -83,8 +88,16 @@ FRACTION = (HJP.format("polovina") + ", «trećina», «četvrtina»: \"jednina 
             "The count is a feminine cardinal; the part is the nominative singular after a count in the category one, the "
             "nominative plural after few and the genitive plural after other (" + PLURAL_RULES + "). SILVER: no saved text "
             "prints a fraction with a count, such as \"dvije trećine\" or \"pet osmina\"; the declension tables give the forms")
-PART_NOTE = ("A denominator has a word from 2 to 10, for 100 («stotinka») and for 1000 («tisućina»): the words the reader "
-             "reads as a part. The writer has no rule for any other denominator and raises UnsupportedFormError")
+MATAS = ("Matas Ivanković, «Tvorba brojevnih riječi» (Rasprave 46/2, 2020; " + PAPERS + "matas_ivankovic2020_tvorba_brojevnih_"
+         "rijeci_rasprave46_2.pdf), pp. 863-864: «Nazivnici razlomaka tvore se od osnova rednih brojeva i sufiksa -ina "
+         "(četvrtina, petina, dvadesetina, tisućina)»; " + HJP.format("jedanaestina") + " (" + PAPERS + "hjp_jedanaestina.html): "
+         "«jedanaesti dio jednog cijelog»")
+SILVER_PART = ("SILVER: «milijuntina» (10^-6) follows the same rule; the Hrvatski jezični portal has only «milijuntinka» ("
+               + PAPERS + "hjp_milijuntinka.html: «milijuniti dio sekunde») and the Školski rječnik has no result for "
+               "«milijuntina» (" + PAPERS + "ihjj_skolski_rjecnik_milijuntina.html)")
+PART_NOTE = ("A denominator has a word from 2 to 20 and for 30 to 90 (the stem of the ordinal and «-ina»: " + MATAS + "), for 100 («stotinka»), "
+             "1000 («tisućina») and 1000000 («milijuntina», " + SILVER_PART + "): the words the reader reads as a part. "
+             "The writer has no rule for any other denominator and raises UnsupportedFormError")
 
 UNITS = ("nula", None, None, "tri", "četiri", "pet", "šest", "sedam", "osam", "devet")
 ONE_TWO = {"m": ("jedan", "dva"), "f": ("jedna", "dvije"), "n": ("jedno", "dva")}
@@ -150,14 +163,18 @@ def ordinal(g):
 
 
 PARTS = {2: "polovin", 3: "trećin", 4: "četvrtin", 5: "petin", 6: "šestin", 7: "sedmin", 8: "osmin", 9: "devetin",
-         10: "desetin", 1000: "tisućin"}
+         10: "desetin", 11: "jedanaestin", 12: "dvanaestin", 13: "trinaestin", 14: "četrnaestin", 15: "petnaestin",
+         16: "šesnaestin", 17: "sedamnaestin", 18: "osamnaestin", 19: "devetnaestin", 20: "dvadesetin", 30: "tridesetin",
+         40: "četrdesetin", 50: "pedesetin", 60: "šezdesetin", 70: "sedamdesetin", 80: "osamdesetin", 90: "devedesetin",
+         1000: "tisućin", 1000000: "milijuntin"}
 
 
 def part(category):
     end = {"one": "a", "few": "e", "other": "a"}[category]
     rules = [R(v, stem + end) for v, stem in PARTS.items()]
     rules.append(R(100, {"one": "stotinka", "few": "stotinke", "other": "stotinaka"}[category]))
-    rules += [R(b, "=%no-part=") for b in (11, 101, 1001)]
+    values = {int(rule["value"]) for rule in rules}
+    rules += [R(v + 1, "=%no-part=") for v in sorted(values) if v + 1 not in values]
     return f"part-{category}", sorted(rules, key=lambda rule: int(rule["value"]))
 
 
@@ -168,19 +185,39 @@ sets += [ordinal(g) for g in ("m", "f", "n")]
 sets += [part(c) for c in ("one", "few", "other")] + [("no-part", [])]
 
 
+def sesto(name, rules):
+    """The copy of a cardinal rule set that writes 600 «šesto»; its references read the copies."""
+    own = {n for n, _ in sets if n.startswith("cardinal-")}
+    copy = []
+    for rule in rules:
+        text = re.sub(r"%(cardinal-[a-z-]+)(?=[←→=])", lambda m: "%" + m.group(1) + "-sesto" if m.group(1) in own else m.group(0),
+                      rule["text"])
+        if rule["value"] == "600":
+            text = "šesto[ →→];"
+        copy.append({**rule, "text": text})
+    return name + "-sesto", copy
+
+
+sets += [sesto(n, r) for n, r in sets if n.startswith("cardinal-")]
+
+
 def ruleset_source(name):
     if name == "no-part":
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
     if name.startswith("part"):
         return FRACTION + ". " + PART_NOTE
     if name.startswith("ordinal"):
-        return ORDINAL + ". " + ORD_ROUND
+        return ORDINAL + ". " + ORD_ROUND + ". " + ORD_2000
+    if name.endswith("-sesto"):
+        return SIX_HUNDRED + ". The rest of the rule set is " + name.removesuffix("-sesto")
     return ((WITH_I if name.endswith("-i") else COUNTING) + ". " + GENDER + ". " + HUNDRED + ". " + THOUSAND + ". "
             + SCALE)
 
 
 def standard(name):
-    return [{"ruleset": name, "reason": "standard"}, {"ruleset": name + "-i", "reason": "variant_spelling", "source": WITH_I}]
+    return [{"ruleset": name, "reason": "standard"}, {"ruleset": name + "-i", "reason": "variant_spelling", "source": WITH_I},
+            {"ruleset": name + "-sesto", "reason": "variant_spelling", "names": ["sesto"], "source": SIX_HUNDRED},
+            {"ruleset": name + "-i-sesto", "reason": "variant_spelling", "names": ["sesto"], "source": SIX_HUNDRED}]
 
 
 def ordinals(g):
