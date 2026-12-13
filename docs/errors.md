@@ -155,7 +155,7 @@ numtag.writer.NoWriterError: no writer for language 'mt'
 (['cardinal', 'ordinal'], True, ('digits', 'number'))
 >>> cardinal = table["forms"]["cardinal"]
 >>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
-(['accusative', 'genitive', 'nominative'], ('alif', 'joined'), 12)
+(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined'), 12)
 >>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
 ('feminine', 'masculine', 'neuter')
 

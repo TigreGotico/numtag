@@ -363,7 +363,8 @@ def capabilities(lang: str) -> dict:
                                                          if isinstance(by_gender, dict) else ())
         variants = [v for variants in _variant_lists(spec) for v in variants]
         forms[form] = {"genders": tuple(sorted(spec.get("gender", {}))), "cases": cases, "maximum": spec["maximum"],
-                       "names": tuple(sorted({n for v in variants for n in v.get("names", ())}))}
+                       "names": tuple(sorted({n for v in variants for n in v.get("names", ())}
+                                             | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
     decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
     return {"lang": name, "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
@@ -442,9 +443,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []
     variants = writer.variants(form, gender, case, scale)
-    if variant is not None and (hit := [text for name, text in _named_fraction_forms(writer, value) if name == variant]):
-        return Spelling(hit[0], SpellingReason.VARIANT_SPELLING, 0, frozenset({variant})),
-    if variant is not None:
+    late = form is SpokenForm.CARDINAL and variant in _late_names(writer)  # a name of a spelling that comes after the rule sets
+    if variant is not None and not late:
         named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
         if not named:
             names = sorted({n for v in variants for n in v.get("names", ())})
@@ -475,7 +475,7 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
                 return tuple(spellings)
             if first and variant in spellings[-1].names:
                 return spellings[-1],
-    if variant is not None:  # the spellings below carry no variant names
+    if variant is not None and not late:  # the spellings below carry no variant names
         kept = tuple(s for s in spellings if variant in s.names)
         if first and not kept:
             return spellings[0],
@@ -496,6 +496,9 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
         for spelling in list(spellings):
             if short := _abbreviated(writer.name, value, spelling.text):
                 add(short, "variant_spelling")
+    if late:
+        kept = tuple(s for s in spellings if variant in s.names)
+        return kept[:1] if first and kept else tuple(spellings[:1]) if first else kept or tuple(spellings)
     return tuple(spellings)
 
 
@@ -778,6 +781,11 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
     power = writer.render(ruleset, str(abs(exponent)))
     sign_power = writer.minus(ruleset) + " " if exponent < 0 else ""
     return f"{sign}{mantissa} {spec['times']} {sign_power}{power}"
+
+
+def _late_names(writer: Writer) -> frozenset[str]:
+    """The variant names of the spellings that ``spell`` adds after the rule-set variants: ar "fuel"."""
+    return frozenset((writer.block.get("fraction") or {}).get("variant_named", {}))
 
 
 def _named_fraction_forms(writer: Writer, value: str) -> list[tuple[str, str]]:

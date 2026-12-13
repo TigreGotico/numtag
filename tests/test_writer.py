@@ -2795,6 +2795,17 @@ class TestArabic(unittest.TestCase):
                          ["سبع", "ثمن", "تسع", "عشر"])
         self.assertEqual([len(spell(f, "ar")) for f in ("1/3", "1/4", "1/6", "2/5")], [1, 1, 1, 1])
 
+    def test_fuel_follows_the_variant_contract(self):
+        # docs/api.md: capabilities lists the name, a number with no such spelling gives the spellings of the call
+        # with no variant, and a returned spelling keeps its rank in the full list
+        from numtag import capabilities
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["names"], ("alif", "fuel", "joined"))
+        self.assertEqual(capabilities("ar")["forms"]["ordinal"]["names"], ())
+        self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel")], [("خمس", 1)])
+        self.assertEqual([s.text for s in spell("3/5", "ar", variant="fuel")], ["ثلاثة أخماس"])
+        self.assertEqual([s.text for s in spell("5", "ar", variant="fuel")], ["خمسة"])
+        self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel", first=True)], [("خمس", 1)])
+
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#890: the reader takes the bare «خمس» for the cardinal 5")
     def test_the_fuel_spelling_reads_back(self):
         self.assertEqual([[(m.value, m.kind.value) for m in tag_numbers(spell(f, "ar", variant="fuel")[0].text, "ar")]
