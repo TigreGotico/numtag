@@ -5,6 +5,10 @@
    "value": "long",
    "source": "en.wiktionary, Asturian \"millón\": \"million; 1,000,000\", \"un millón llobos\", \"dos millones vaques\"; \"billón\": \"trillion; 10^12\""
   },
+  "scale_ordinal_after_count": {
+   "value": true,
+   "source": "The writer block of this lexicon, rule sets «ordinal-m», «ordinal-f» and «ordinal-n»: a count stands before a scale ordinal with no joiner (\"cuatro milésimu\", \"cuatro millonésimu\"). SILVER: the Gramática (3.ª edición, 2001, pp. 130-131) prints \"dosmilésimu\", \"tresmilésimu\", \"diezmilésimu\", \"ventimilésimu\", \"cienmilésimu\", \"dosmillonésimu\" and \"tresmillonésimu\" as one word and no other count."
+  },
   "group_mark": {
    "value": ".",
    "source": "CLDR 48 numbers, ast (latn): decimal \",\", group \".\""
@@ -2629,6 +2633,640 @@
    "gender": "masculine",
    "plural": true,
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 135, 5.2: \"mediu o metá ~ metada 2\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu o treceava parte 13\", \"cartorceavu o catorceava parte 14\", \"quinceavu o quinceava parte 15\", \"dieciseisavu o dieciseisava parte 16\", \"diecisieteavu o diecisieteava parte 17\", \"dieciochoavu o dieciochoava parte 18\", \"diecinueveavu o diecinueveava parte 19\", \"ventiavu o ventiava parte 20\", \"ventiunavu o ventiunava parte 21\", \"ventidosavu o ventidosava parte 22\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"dos quintos del premiu\", \"un sestu de la xente\", \"un doceavu de les esportaciones\" (SILVER: the Gramática does not print this word; it follows the printed \"ventidosavu\", \"trentavu\", \"cuarentavu\": the cardinal with no accent, a final \"a\" dropped, and \"avu\")"
+  },
+  {
+   "word": "doscientésimu",
+   "role": "ordinal",
+   "value": "200",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "doscientésima",
+   "role": "ordinal",
+   "value": "200",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "doscientésimo",
+   "role": "ordinal",
+   "value": "200",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "doscientésimos",
+   "role": "ordinal",
+   "value": "200",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "doscientésimes",
+   "role": "ordinal",
+   "value": "200",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "trescientésimu",
+   "role": "ordinal",
+   "value": "300",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "trescientésima",
+   "role": "ordinal",
+   "value": "300",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "trescientésimo",
+   "role": "ordinal",
+   "value": "300",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "trescientésimos",
+   "role": "ordinal",
+   "value": "300",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "trescientésimes",
+   "role": "ordinal",
+   "value": "300",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "cuatrocientésimu",
+   "role": "ordinal",
+   "value": "400",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "cuatrocientésima",
+   "role": "ordinal",
+   "value": "400",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "cuatrocientésimo",
+   "role": "ordinal",
+   "value": "400",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "cuatrocientésimos",
+   "role": "ordinal",
+   "value": "400",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "cuatrocientésimes",
+   "role": "ordinal",
+   "value": "400",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "quinientésimu",
+   "role": "ordinal",
+   "value": "500",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "quinientésima",
+   "role": "ordinal",
+   "value": "500",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "quinientésimo",
+   "role": "ordinal",
+   "value": "500",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "quinientésimos",
+   "role": "ordinal",
+   "value": "500",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "quinientésimes",
+   "role": "ordinal",
+   "value": "500",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "seiscientésimu",
+   "role": "ordinal",
+   "value": "600",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "seiscientésima",
+   "role": "ordinal",
+   "value": "600",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "seiscientésimo",
+   "role": "ordinal",
+   "value": "600",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "seiscientésimos",
+   "role": "ordinal",
+   "value": "600",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "seiscientésimes",
+   "role": "ordinal",
+   "value": "600",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "setecientésimu",
+   "role": "ordinal",
+   "value": "700",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "setecientésima",
+   "role": "ordinal",
+   "value": "700",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "setecientésimo",
+   "role": "ordinal",
+   "value": "700",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "setecientésimos",
+   "role": "ordinal",
+   "value": "700",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "setecientésimes",
+   "role": "ordinal",
+   "value": "700",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "ochocientésimu",
+   "role": "ordinal",
+   "value": "800",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "ochocientésima",
+   "role": "ordinal",
+   "value": "800",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "ochocientésimo",
+   "role": "ordinal",
+   "value": "800",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "ochocientésimos",
+   "role": "ordinal",
+   "value": "800",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "ochocientésimes",
+   "role": "ordinal",
+   "value": "800",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "novecientésimu",
+   "role": "ordinal",
+   "value": "900",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "novecientésima",
+   "role": "ordinal",
+   "value": "900",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "novecientésimo",
+   "role": "ordinal",
+   "value": "900",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "novecientésimos",
+   "role": "ordinal",
+   "value": "900",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "novecientésimes",
+   "role": "ordinal",
+   "value": "900",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"100 centésimu -a -o\" and no ordinal from 200 to 900. SILVER: \"doscientésimu\" to \"novecientésimu\" follow \"centésimu\" and the cardinal \"doscientos\" to \"novecientos\" (Normes ortográfiques, 8.ª edición, 2.7.1.1)"
+  },
+  {
+   "word": "dosmilésimu",
+   "role": "ordinal",
+   "value": "2000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmilésima",
+   "role": "ordinal",
+   "value": "2000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmilésimo",
+   "role": "ordinal",
+   "value": "2000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmilésimos",
+   "role": "ordinal",
+   "value": "2000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmilésimes",
+   "role": "ordinal",
+   "value": "2000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmilésimu",
+   "role": "ordinal",
+   "value": "3000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmilésima",
+   "role": "ordinal",
+   "value": "3000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmilésimo",
+   "role": "ordinal",
+   "value": "3000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmilésimos",
+   "role": "ordinal",
+   "value": "3000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmilésimes",
+   "role": "ordinal",
+   "value": "3000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "diezmilésimu",
+   "role": "ordinal",
+   "value": "10000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "diezmilésima",
+   "role": "ordinal",
+   "value": "10000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "diezmilésimo",
+   "role": "ordinal",
+   "value": "10000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "diezmilésimos",
+   "role": "ordinal",
+   "value": "10000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "diezmilésimes",
+   "role": "ordinal",
+   "value": "10000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "ventimilésimu",
+   "role": "ordinal",
+   "value": "20000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "ventimilésima",
+   "role": "ordinal",
+   "value": "20000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "ventimilésimo",
+   "role": "ordinal",
+   "value": "20000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "ventimilésimos",
+   "role": "ordinal",
+   "value": "20000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "ventimilésimes",
+   "role": "ordinal",
+   "value": "20000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "cienmilésimu",
+   "role": "ordinal",
+   "value": "100000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "cienmilésima",
+   "role": "ordinal",
+   "value": "100000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "cienmilésimo",
+   "role": "ordinal",
+   "value": "100000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "cienmilésimos",
+   "role": "ordinal",
+   "value": "100000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "cienmilésimes",
+   "role": "ordinal",
+   "value": "100000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmillonésimu",
+   "role": "ordinal",
+   "value": "2000000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmillonésima",
+   "role": "ordinal",
+   "value": "2000000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmillonésimo",
+   "role": "ordinal",
+   "value": "2000000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmillonésimos",
+   "role": "ordinal",
+   "value": "2000000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "dosmillonésimes",
+   "role": "ordinal",
+   "value": "2000000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmillonésimu",
+   "role": "ordinal",
+   "value": "3000000",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmillonésima",
+   "role": "ordinal",
+   "value": "3000000",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmillonésimo",
+   "role": "ordinal",
+   "value": "3000000",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmillonésimos",
+   "role": "ordinal",
+   "value": "3000000",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "tresmillonésimes",
+   "role": "ordinal",
+   "value": "3000000",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "milésimo",
+   "role": "ordinal_scale",
+   "value": "mil",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "milésimos",
+   "role": "ordinal_scale",
+   "value": "mil",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "milésimes",
+   "role": "ordinal_scale",
+   "value": "mil",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "millonésimu",
+   "role": "ordinal_scale",
+   "value": "millón",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "millonésima",
+   "role": "ordinal_scale",
+   "value": "millón",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "millonésimo",
+   "role": "ordinal_scale",
+   "value": "millón",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "millonésimos",
+   "role": "ordinal_scale",
+   "value": "millón",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "millonésimes",
+   "role": "ordinal_scale",
+   "value": "millón",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\""
+  },
+  {
+   "word": "billonésimu",
+   "role": "ordinal_scale",
+   "value": "billón",
+   "gender": "masculine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\". SILVER: the word of a higher scale noun (\"billonésimu\") follows \"millonésimu\""
+  },
+  {
+   "word": "billonésima",
+   "role": "ordinal_scale",
+   "value": "billón",
+   "gender": "feminine",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\". SILVER: the word of a higher scale noun (\"billonésimu\") follows \"millonésimu\""
+  },
+  {
+   "word": "billonésimo",
+   "role": "ordinal_scale",
+   "value": "billón",
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\". SILVER: the word of a higher scale noun (\"billonésimu\") follows \"millonésimu\""
+  },
+  {
+   "word": "billonésimos",
+   "role": "ordinal_scale",
+   "value": "billón",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\". SILVER: the word of a higher scale noun (\"billonésimu\") follows \"millonésimu\""
+  },
+  {
+   "word": "billonésimes",
+   "role": "ordinal_scale",
+   "value": "billón",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 130-131, XII.3.2: \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\". SILVER: the word of a higher scale noun (\"billonésimu\") follows \"millonésimu\""
   }
  ],
   "writer": {
@@ -2858,7 +3496,8 @@
         {"value": "1000000000000", "text": "un billón[ →%cardinal-m→];"},
         {"value": "2000000000000", "text": "←%cardinal-m← billones[ →%cardinal-m→];"}
       ]},
-      "ordinal-m": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-m": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\". SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primeru;"},
         {"value": "2", "text": "segundu;"},
         {"value": "3", "text": "terceru;"},
@@ -2886,9 +3525,34 @@
         {"value": "70", "text": "setentenu[ →→];"},
         {"value": "80", "text": "ochentenu[ →→];"},
         {"value": "90", "text": "noventenu[ →→];"},
-        {"value": "100", "text": "centésimu[ →→];"}
+        {"value": "100", "text": "centésimu[ →→];"},
+        {"value": "200", "text": "doscientésimu[ →→];"},
+        {"value": "300", "text": "trescientésimu[ →→];"},
+        {"value": "400", "text": "cuatrocientésimu[ →→];"},
+        {"value": "500", "text": "quinientésimu[ →→];"},
+        {"value": "600", "text": "seiscientésimu[ →→];"},
+        {"value": "700", "text": "setecientésimu[ →→];"},
+        {"value": "800", "text": "ochocientésimu[ →→];"},
+        {"value": "900", "text": "novecientésimu[ →→];"},
+        {"value": "1000", "text": "milésimu[ →%ordinal-m→];"},
+        {"value": "2000", "text": "dosmilésimu[ →%ordinal-m→];"},
+        {"value": "3000", "text": "tresmilésimu[ →%ordinal-m→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];"},
+        {"value": "10000", "text": "diezmilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésimu[ →%ordinal-m→];"},
+        {"value": "2000000", "text": "dosmillonésimu[ →%ordinal-m→];"},
+        {"value": "3000000", "text": "tresmillonésimu[ →%ordinal-m→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésimu[ →%ordinal-m→];"},
+        {"value": "1000000000000", "text": "billonésimu[ →%ordinal-m→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésimu[ →%ordinal-m→];"}
       ]},
-      "ordinal-f": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-f": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\". SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primera;"},
         {"value": "2", "text": "segunda;"},
         {"value": "3", "text": "tercera;"},
@@ -2916,9 +3580,34 @@
         {"value": "70", "text": "setentena[ →→];"},
         {"value": "80", "text": "ochentena[ →→];"},
         {"value": "90", "text": "noventena[ →→];"},
-        {"value": "100", "text": "centésima[ →→];"}
+        {"value": "100", "text": "centésima[ →→];"},
+        {"value": "200", "text": "doscientésima[ →→];"},
+        {"value": "300", "text": "trescientésima[ →→];"},
+        {"value": "400", "text": "cuatrocientésima[ →→];"},
+        {"value": "500", "text": "quinientésima[ →→];"},
+        {"value": "600", "text": "seiscientésima[ →→];"},
+        {"value": "700", "text": "setecientésima[ →→];"},
+        {"value": "800", "text": "ochocientésima[ →→];"},
+        {"value": "900", "text": "novecientésima[ →→];"},
+        {"value": "1000", "text": "milésima[ →%ordinal-f→];"},
+        {"value": "2000", "text": "dosmilésima[ →%ordinal-f→];"},
+        {"value": "3000", "text": "tresmilésima[ →%ordinal-f→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];"},
+        {"value": "10000", "text": "diezmilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésima[ →%ordinal-f→];"},
+        {"value": "2000000", "text": "dosmillonésima[ →%ordinal-f→];"},
+        {"value": "3000000", "text": "tresmillonésima[ →%ordinal-f→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésima[ →%ordinal-f→];"},
+        {"value": "1000000000000", "text": "billonésima[ →%ordinal-f→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésima[ →%ordinal-f→];"}
       ]},
-      "ordinal-n": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-n": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\". SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primero;"},
         {"value": "2", "text": "segundo;"},
         {"value": "3", "text": "tercero;"},
@@ -2946,9 +3635,34 @@
         {"value": "70", "text": "setenteno[ →→];"},
         {"value": "80", "text": "ochenteno[ →→];"},
         {"value": "90", "text": "noventeno[ →→];"},
-        {"value": "100", "text": "centésimo[ →→];"}
+        {"value": "100", "text": "centésimo[ →→];"},
+        {"value": "200", "text": "doscientésimo[ →→];"},
+        {"value": "300", "text": "trescientésimo[ →→];"},
+        {"value": "400", "text": "cuatrocientésimo[ →→];"},
+        {"value": "500", "text": "quinientésimo[ →→];"},
+        {"value": "600", "text": "seiscientésimo[ →→];"},
+        {"value": "700", "text": "setecientésimo[ →→];"},
+        {"value": "800", "text": "ochocientésimo[ →→];"},
+        {"value": "900", "text": "novecientésimo[ →→];"},
+        {"value": "1000", "text": "milésimo[ →%ordinal-n→];"},
+        {"value": "2000", "text": "dosmilésimo[ →%ordinal-n→];"},
+        {"value": "3000", "text": "tresmilésimo[ →%ordinal-n→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];"},
+        {"value": "10000", "text": "diezmilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésimo[ →%ordinal-n→];"},
+        {"value": "2000000", "text": "dosmillonésimo[ →%ordinal-n→];"},
+        {"value": "3000000", "text": "tresmillonésimo[ →%ordinal-n→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésimo[ →%ordinal-n→];"},
+        {"value": "1000000000000", "text": "billonésimo[ →%ordinal-n→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésimo[ →%ordinal-n→];"}
       ]},
-      "ordinal-m-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-m-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\": the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primeru;"},
         {"value": "2", "text": "segundu;"},
         {"value": "3", "text": "terceru;"},
@@ -2976,9 +3690,34 @@
         {"value": "70", "text": "setentenu[ →%ordinal-m→];"},
         {"value": "80", "text": "ochentenu[ →%ordinal-m→];"},
         {"value": "90", "text": "noventenu[ →%ordinal-m→];"},
-        {"value": "100", "text": "centenu[ →%ordinal-m→];"}
+        {"value": "100", "text": "centenu[ →%ordinal-m→];"},
+        {"value": "200", "text": "doscientésimu[ →%ordinal-m→];"},
+        {"value": "300", "text": "trescientésimu[ →%ordinal-m→];"},
+        {"value": "400", "text": "cuatrocientésimu[ →%ordinal-m→];"},
+        {"value": "500", "text": "quinientésimu[ →%ordinal-m→];"},
+        {"value": "600", "text": "seiscientésimu[ →%ordinal-m→];"},
+        {"value": "700", "text": "setecientésimu[ →%ordinal-m→];"},
+        {"value": "800", "text": "ochocientésimu[ →%ordinal-m→];"},
+        {"value": "900", "text": "novecientésimu[ →%ordinal-m→];"},
+        {"value": "1000", "text": "milésimu[ →%ordinal-m→];"},
+        {"value": "2000", "text": "dosmilésimu[ →%ordinal-m→];"},
+        {"value": "3000", "text": "tresmilésimu[ →%ordinal-m→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];"},
+        {"value": "10000", "text": "diezmilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésimu[ →%ordinal-m→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésimu[ →%ordinal-m→];"},
+        {"value": "2000000", "text": "dosmillonésimu[ →%ordinal-m→];"},
+        {"value": "3000000", "text": "tresmillonésimu[ →%ordinal-m→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésimu[ →%ordinal-m→];"},
+        {"value": "1000000000000", "text": "billonésimu[ →%ordinal-m→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésimu[ →%ordinal-m→];"}
       ]},
-      "ordinal-f-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-f-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\": the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primera;"},
         {"value": "2", "text": "segunda;"},
         {"value": "3", "text": "tercera;"},
@@ -3006,9 +3745,34 @@
         {"value": "70", "text": "setentena[ →%ordinal-f→];"},
         {"value": "80", "text": "ochentena[ →%ordinal-f→];"},
         {"value": "90", "text": "noventena[ →%ordinal-f→];"},
-        {"value": "100", "text": "centena[ →%ordinal-f→];"}
+        {"value": "100", "text": "centena[ →%ordinal-f→];"},
+        {"value": "200", "text": "doscientésima[ →%ordinal-f→];"},
+        {"value": "300", "text": "trescientésima[ →%ordinal-f→];"},
+        {"value": "400", "text": "cuatrocientésima[ →%ordinal-f→];"},
+        {"value": "500", "text": "quinientésima[ →%ordinal-f→];"},
+        {"value": "600", "text": "seiscientésima[ →%ordinal-f→];"},
+        {"value": "700", "text": "setecientésima[ →%ordinal-f→];"},
+        {"value": "800", "text": "ochocientésima[ →%ordinal-f→];"},
+        {"value": "900", "text": "novecientésima[ →%ordinal-f→];"},
+        {"value": "1000", "text": "milésima[ →%ordinal-f→];"},
+        {"value": "2000", "text": "dosmilésima[ →%ordinal-f→];"},
+        {"value": "3000", "text": "tresmilésima[ →%ordinal-f→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];"},
+        {"value": "10000", "text": "diezmilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésima[ →%ordinal-f→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésima[ →%ordinal-f→];"},
+        {"value": "2000000", "text": "dosmillonésima[ →%ordinal-f→];"},
+        {"value": "3000000", "text": "tresmillonésima[ →%ordinal-f→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésima[ →%ordinal-f→];"},
+        {"value": "1000000000000", "text": "billonésima[ →%ordinal-f→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésima[ →%ordinal-f→];"}
       ]},
-      "ordinal-n-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\". The Gramática prints no ordinal of a hundred from 200 to 900, so the form stops at 199: the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal from 101 to 199 and no feminine or neuter compound; \"centésimu primeru\" follows \"ventésimu primeru\", and each word of a compound takes the gender. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+      "ordinal-n-alt": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 130, 3.2 \"1 primeru -a -o\", \"2 segundu -a -o\", \"3 terceru -a -o\", \"4 cuartu -a -o\", \"5 quintu -a -o\", \"6 sestu -a -o\", \"7 séptimu -a -o\", \"8 octavu -a -o\", \"9 novenu -a -o, nonu -a -o\", \"10 décimu -a -o, decenu -a -o\", \"11 decimoprimeru -a -o, oncenu -a -o\", \"12 decimosegundu -a -o, docenu -a -o\", \"13 decimoterceru -a -o, trecenu -a -o\", \"14 decimocuartu -a -o, catorcenu -a -o\", \"15 decimoquintu -a -o, quincenu -a -o\", \"16 decimosestu -a -o\", \"17 decimoséptimu -a -o\", \"18 decimoctavu -a -o\", \"19 decimonovenu -a -o\", \"20 ventésimu -a -o, ventenu\", \"21 ventésimu primeru, ventenu primeru\", \"30 trentésimu, trentenu\", \"40 cuarentenu -a -o\", \"50 cincuentenu -a -o\", \"60 sesentenu -a -o\", \"70 setentenu -a -o\", \"80 ochentenu -a -o\", \"90 noventenu -a -o\"; p. 131 \"100 centésimu -a -o, centenu -a -o\", \"minutu cuarentenu quintu\"; p. 130-131 \"1.000 milésimu -a -o\", \"2.000 dosmilésimu -a -o\", \"3.000 tresmilésimu -a -o\", \"10.000 diezmilésimu -a -o\", \"20.000 ventimilésimu -a -o\", \"100.000 cienmilésimu -a -o\", \"1.000.000 millonésimu -a -o\", \"2.000.000 dosmillonésimu -a -o\", \"3.000.000 tresmillonésimu -a -o\"; p. 131 \"Cuando l'orde numbéricu trespasa'l 10 emplégase, davezu, el correspondiente cardinal\": the second word of 9 to 15, 20, 30 and 100. SILVER: the Gramática prints no ordinal of a hundred from 200 to 900 (\"doscientésimu\" to \"novecientésimu\" follow the cardinal), no other count before a scale ordinal (\"cuatro milésimu\", \"cuatro millonésimu\", \"billonésimu\" and the ordinals after it follow the printed \"millonésimu\"), no negative ordinal (\"menos\" and the ordinal) and no ordinal that adds parts of 100 or more. Each part of a number is an ordinal, as in the printed \"ventésimu primeru\"; \"centésimu primeru\" follows it, and each word of a compound takes the gender. The count before a scale ordinal is the masculine cardinal. It prints \"ventenu\", \"trentésimu\" and \"trentenu\" with no \"-a -o\", so their feminine and neuter follow the other words. The feminine has no second word for 10 to 15: \"decena\", \"docena\" and \"quincena\" also name a group of that count, so the writer gives only the first word there", "rules": [
+        {"value": "-x", "text": "menos →→;"},
         {"value": "1", "text": "primero;"},
         {"value": "2", "text": "segundo;"},
         {"value": "3", "text": "tercero;"},
@@ -3036,7 +3800,31 @@
         {"value": "70", "text": "setenteno[ →%ordinal-n→];"},
         {"value": "80", "text": "ochenteno[ →%ordinal-n→];"},
         {"value": "90", "text": "noventeno[ →%ordinal-n→];"},
-        {"value": "100", "text": "centeno[ →%ordinal-n→];"}
+        {"value": "100", "text": "centeno[ →%ordinal-n→];"},
+        {"value": "200", "text": "doscientésimo[ →%ordinal-n→];"},
+        {"value": "300", "text": "trescientésimo[ →%ordinal-n→];"},
+        {"value": "400", "text": "cuatrocientésimo[ →%ordinal-n→];"},
+        {"value": "500", "text": "quinientésimo[ →%ordinal-n→];"},
+        {"value": "600", "text": "seiscientésimo[ →%ordinal-n→];"},
+        {"value": "700", "text": "setecientésimo[ →%ordinal-n→];"},
+        {"value": "800", "text": "ochocientésimo[ →%ordinal-n→];"},
+        {"value": "900", "text": "novecientésimo[ →%ordinal-n→];"},
+        {"value": "1000", "text": "milésimo[ →%ordinal-n→];"},
+        {"value": "2000", "text": "dosmilésimo[ →%ordinal-n→];"},
+        {"value": "3000", "text": "tresmilésimo[ →%ordinal-n→];"},
+        {"value": "4000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];"},
+        {"value": "10000", "text": "diezmilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "11000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "20000", "text": "ventimilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "21000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "100000", "text": "cienmilésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "101000", "text": "←%cardinal-m← milésimo[ →%ordinal-n→];", "radix": 1000},
+        {"value": "1000000", "text": "millonésimo[ →%ordinal-n→];"},
+        {"value": "2000000", "text": "dosmillonésimo[ →%ordinal-n→];"},
+        {"value": "3000000", "text": "tresmillonésimo[ →%ordinal-n→];"},
+        {"value": "4000000", "text": "←%cardinal-m← millonésimo[ →%ordinal-n→];"},
+        {"value": "1000000000000", "text": "billonésimo[ →%ordinal-n→];"},
+        {"value": "2000000000000", "text": "←%cardinal-m← billonésimo[ →%ordinal-n→];"}
       ]},
       "fused": {"source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\": the count inside an -avu word has no accent and no space (\"dieciseisavu\", \"ventidosavu\")", "rules": [
         {"value": "0", "text": "cero;"},
@@ -3163,7 +3951,7 @@
         {"value": "1", "text": "=%avu=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-alt", "reason": "variant_spelling"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}, {"ruleset": "ordinal-n-alt", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "199"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}, {"ruleset": "ordinal-f-alt", "reason": "variant_spelling"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}, {"ruleset": "ordinal-n-alt", "reason": "variant_spelling"}]}, "minimum": "1", "maximum": "999999999999999999"}},
     "decimal": {"word": "con", "places": 3, "read": "digits", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf), p. 241, 4.5.2 a): \"Úsase na espresión de númberos decimales: dos con siete, cuatro con cinco.\" SILVER: each decimal digit is read on its own"},
     "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": {"u": "os"}, "named": {"2": "mediu", "3": "terciu", "4": "cuartu", "5": "quintu", "6": "sestu", "7": "séptimu", "8": "octavu", "9": "novenu", "10": "décimu", "100": "centavu"}, "words": {"1/2": "mediu"}, "denominator": "{cardinal}avos", "ruleset": "avu", "numerator": "cardinal-m", "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001 (Papers/Languages/Iberian/Asturian/alla_gramatica_llingua_asturiana_3ed_2001.pdf): p. 135, 5.2 \"mediu o metá ~ metada 2\", \"terciu o tercera parte 3\", \"cuartu o cuarta parte 4\", \"quintu o quinta parte 5\", \"sestu o sesta parte 6\", \"séptimu o séptima parte 7\", \"octavu u octava parte 8\", \"novenu o novena parte 9\", \"décimu o décima parte 10\", \"onceavu u onceava parte 11\", \"doceavu o doceava parte 12\", \"treceavu\", \"catorceava parte\", \"quinceavu\", \"dieciseisavu\", \"diecisieteavu\", \"dieciochoavu\", \"diecinueveavu\", \"ventiavu\", \"ventiunavu\", \"ventidosavu\", \"trentavu o trentava parte 30\", \"cuarentavu o cuarentava parte 40\", \"centavu o centava parte\", \"milavu o milava parte\", \"millonavu o millonava parte\"; p. 136 \"Los fraccionarios de 3 n'adelantre úsense davezu precedíos del numberal un: un terciu, un cuartu, un doceavu\", \"dos quintos del premiu\". SILVER: the Gramática prints no -avu word from 23 to 29, for a ten with a unit, or past 40; they follow the printed words: the cardinal with no accent and no space, a final \"a\" dropped, and \"avu\". The table prints \"cartorceavu\" next to \"catorceava parte\"; the writer gives \"catorceavu\""}
   }
