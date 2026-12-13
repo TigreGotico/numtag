@@ -1410,7 +1410,8 @@ SRC.update({
  "hr_fraction_one": HR_SR.format("polovina") + ", HJP «trećina»: the part is a feminine noun; numtag writes the count before it, \"jedna trećina\", as before any other count; ovos-number-parser writes the bare noun \"trećina\". The reader reads both.",
  "hr_fraction_part": HR_HJP.format("trećina") + ": \"jednina N trećina G trećine\", \"množina N trećine G trećina\"; " + HR_HJP.format("stotinka") + ": \"množina N stotinke G stotinaka / stotinka / stotinki\"; " + HR_HJP.format("tisućinka") + ": \"tisućiti dio čega; tisùćina\": the part is a feminine noun («trećina», «stotinka», «tisućina»); numtag writes it after the count (\"devet trećina\"); ovos-number-parser writes the masculine ordinal (\"devet treći\"). SILVER: no saved text prints a fraction with a count other than 1.",
  "hr_fraction_improper": "numtag/lexicon/hr.json, the fraction block: numtag reads a fraction over 1 as a count of its parts (\"sedam četvrtina\"), as a fraction below 1; ovos-number-parser writes a whole part, \"i\" and the rest (\"jedan i tri četvrtine\"). SILVER: no saved text prints either form.",
- "hr_fraction_denominator": "numtag/lexicon/hr.json, the fraction block: a denominator has a word from 2 to 10, for 100 and for 1000, the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError; ovos-number-parser writes a word for it (\"dvadesetina\", \"pedeseti\") or raises NotImplementedError.",
+ "hr_fraction_big_numerator": "numtag/lexicon/hr.json, the fraction block: numtag writes the count as a feminine cardinal before the part (\"tisuću jedna tridesetina\"); the reader reads a numerator of 1000 or more as a cardinal and a fraction (issue #885, a strict xfail in tests/test_writer.py). ovos-number-parser writes the numerator with the ordinal as the denominator (\"tisuću jedan trideseti\").",
+ "hr_fraction_denominator": "numtag/lexicon/hr.json, the fraction block: a denominator has a word from 2 to 20, for 30 to 90, for 100, for 1000 and for 1000000 (the stem of the ordinal and \"-ina\", Matas Ivanković 2020 pp. 863-864), the parts that the reader reads. The writer has no rule for any other denominator and raises UnsupportedFormError, a ValueError; ovos-number-parser writes a word for it (\"dvadesetina\", \"pedeseti\") or raises NotImplementedError.",
  "hr_fraction_zero": "numtag/lexicon/hr.json, the fraction block: numtag writes the count \"nula\" and the part noun in the genitive plural (\"nula petina\"), and the reader reads it as two mentions (numtag issue 748); ovos-number-parser writes \"nula\" and the masculine ordinal (\"nula peti\").",
  "hr_scientific": "numtag/lexicon/hr.json has no scientific block, so spell raises UnsupportedFormError, a ValueError, for scientific=True; ovos-number-parser reads the number as a mantissa and a power of ten (\"jedan puta deset na šest\").",
  "hr_above_maximum": "numtag/lexicon/hr.json, the writer block: the last scale word is «bilijarda» (10^15), so spell raises ValueError for a whole number above 999999999999999999; ovos-number-parser writes such a number with a scale word that the lexicon does not list (\"trilijun\") or as a power of ten, or raises NotImplementedError.",
@@ -1445,10 +1446,12 @@ def category_hr(row, got):
         top, bottom = (part.lstrip("-") for part in row["arg"].split("/"))
         if bottom == "0": return "zero_denominator" if got == {"err": "ValueError"} else None
         if got == {"err": "ValueError"}:
-            return None if int(bottom) in (*range(2, 11), 100, 1000) else "hr_fraction_denominator"
+            return None if int(bottom) in (*range(2, 21), *range(30, 100, 10), 100, 1000, 10 ** 6) else "hr_fraction_denominator"
         if top == "0" and out is not None and mine is not None:
             return "hr_fraction_zero" if out.startswith("nula ") and mine.startswith("nula ") else None
-        if out is None or mine is None or not hr_reads(row, mine, "FRACTION"): return None
+        if out is None or mine is None: return None
+        if not hr_reads(row, mine, "FRACTION"):
+            return "hr_fraction_big_numerator" if int(top) >= 1000 else None
         if top == "1" and mine.replace("jedna ", "") == out: return "hr_fraction_one"
         if int(top) > int(bottom) and " i " in out: return "hr_fraction_improper"
         A, B = out.split(), mine.split()

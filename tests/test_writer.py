@@ -4310,9 +4310,59 @@ class TestCroatian(unittest.TestCase):
                          ["jedna polovina", "jedna trećina", "jedna stotinka"])
 
     def test_a_denominator_with_no_word_is_refused(self):
-        for fraction in ("1/11", "1/20", "1/200"):
+        for fraction in ("1/21", "1/31", "1/101", "1/200", "1/1001", "1/1000001"):
             with self.assertRaises(writer_module.UnsupportedFormError):
                 spell(fraction, "hr")
+
+    def test_the_denominators_from_11_to_20_and_the_tens_end_in_ina(self):
+        # Matas Ivanković (2020) pp. 863-864: «Nazivnici razlomaka tvore se od osnova rednih brojeva i sufiksa -ina
+        # (četvrtina, petina, dvadesetina, tisućina)»; HJP «jedanaestina»: «jedanaesti dio jednog cijelog»
+        self.assertEqual([self.say(f"1/{d}")[0] for d in (11, 12, 13, 14, 15, 16, 17, 18, 19, 20)],
+                         ["jedna jedanaestina", "jedna dvanaestina", "jedna trinaestina", "jedna četrnaestina",
+                          "jedna petnaestina", "jedna šesnaestina", "jedna sedamnaestina", "jedna osamnaestina",
+                          "jedna devetnaestina", "jedna dvadesetina"])
+        self.assertEqual([self.say(f"1/{d}")[0] for d in (30, 40, 50, 60, 70, 80, 90)],
+                         ["jedna tridesetina", "jedna četrdesetina", "jedna pedesetina", "jedna šezdesetina",
+                          "jedna sedamdesetina", "jedna osamdesetina", "jedna devedesetina"])
+        self.assertEqual([self.say(f)[0] for f in ("2/11", "5/12", "3/20")],
+                         ["dvije jedanaestine", "pet dvanaestina", "tri dvadesetine"])
+
+    def test_the_millionth_part_is_milijuntina(self):
+        # SILVER: HJP has only «milijuntinka» («milijuniti dio sekunde»); «milijuntina» follows the -ina rule
+        self.assertEqual([self.say(f)[0] for f in ("1/1000000", "2/1000000", "5/1000000")],
+                         ["jedna milijuntina", "dvije milijuntine", "pet milijuntina"])
+
+    def test_every_part_word_reads_back(self):
+        for d in (*range(2, 21), *range(30, 100, 10), 100, 1000, 10 ** 6):
+            for top in (1, 2, 3, 5, 11, 21, 99, 999):
+                if top >= d:
+                    continue
+                for text in self.say(f"{top}/{d}"):
+                    with self.subTest(text=text):
+                        mentions = tag_numbers(text, "hr")
+                        self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in mentions],
+                                         [(text, Kind.FRACTION, Fraction(top, d))])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#885: a numerator of 1000 or more reads as a cardinal and a fraction")
+    def test_issue_885_a_numerator_of_1000_or_more_reads_back(self):
+        text = self.say("5000/9")[0]
+        self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in tag_numbers(text, "hr")],
+                         [(text, Kind.FRACTION, Fraction(5000, 9))])
+
+    def test_600_is_seststo_first_and_the_variant_sesto_follows(self):
+        # HJP «šesto: v. šeststo»; ŠR «šȇsto glav. br. … sin. šeststo»
+        got = lambda n, **kw: [(s.text, sorted(s.names)) for s in spell(str(n), "hr", **kw)]
+        self.assertEqual(got(600), [("šeststo", []), ("šesto", ["sesto"])])
+        self.assertEqual(got(1600)[0], ("tisuću šeststo", []))
+        self.assertEqual(got(1600)[1], ("tisuću šesto", ["sesto"]))
+        self.assertEqual(got(612, gender="feminine")[1], ("šesto dvanaest", ["sesto"]))
+        self.assertEqual([s.text for s in spell("600", "hr", variant="sesto")], ["šesto"])
+        self.assertEqual([m.value for m in tag_numbers("šesto jedan", "hr")], ["601"])
+
+    def test_1000_stays_tisucu_and_the_ordinal_of_2000_is_written(self):
+        # ŠR «tȉsuću glav. br.»; SILVER: neither ŠR nor Matas Ivanković has an entry for the ordinal of 2000
+        self.assertEqual(self.say(1000), ["tisuću"])
+        self.assertEqual(self.ordinal(2000), ["dvije tisućiti"])
 
     def test_the_minus_word(self):
         # ŠR, «minus»: «Izmjereno je ~ pet Celzijevih stupnjeva.»
@@ -4326,6 +4376,8 @@ class TestCroatian(unittest.TestCase):
             for gender in (None, "masculine", "feminine", "neuter"):
                 for value in values:
                     for text in self.say(value, form, gender=gender):
+                        if text.endswith("šesto"):
+                            continue  # the variant «šesto» is also the neuter ordinal of 6
                         if [(m.text, m.value, m.kind) for m in tag_numbers(text, "hr")] != [(text, str(value), kind)]:
                             failures.append((form.value, gender, value, text))
         self.assertEqual(failures[:5], [])
