@@ -54,13 +54,18 @@ ORDINALS = (PRINCIPIS + ", [36], p. 37: \"primièr\", \"segond | dosen\", \"tèr
             "\"vinten, vint-e-unen, vint-e-dosen, etc.\", \"trenten, trenta unen, trenta dosen, etc.\", \"quaranten\", "
             "\"cinquanten\", \"seissanten\", \"oitanten\", \"nonanten\", \"centen, cent-unen, etc.\", \"dos centen, etc.\", "
             "\"milen, dos milen, etc.\", \"milionen\"; \"lo sufixe ordinal de l'anciana lenga encara viu en catalan: -en, "
-            "-ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, "
+            "-ena\"; \"nos pareis preferible de recomandar lo sufixe ordinal de l'anciana lenga ... -en, -ena\"; [37] \"Los collectius son identics al femenin dels ordinals en -ena: cinquena, seisena, … setantena, "
             "… centena\"")
-SILVER_ORDINAL = ("SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the "
+CARRERA_ORD = (CARRERA + ", p. 12: \"Els ordinals es formen, amb l'excepció de primièr i de segond, amb el sufix -en: tresen, "
+               "seten, centen...\"")
+SILVER_ORDINAL = (CARRERA_ORD + ", so \"segond\" is the first spelling of 2 and the \"-en\" word is the first spelling of 3 to 5 "
+                  "(\"tresen\", \"quatren\", \"cinquen\"); the printed \"tèrç\", \"quart\" and \"quint\" and \"dosen\" are the second spelling. "
+                  "SILVER: the list has no 70th (\"setanten\" follows the printed collective \"setantena\"); the "
                   "compounds past \"trenta dosen\", \"cent-unen\" and \"dos milen\" follow those printed ones, with the "
                   "cardinal of this writer before the last word (\"ochanta unen\"); no feminine of \"primièr\" or "
-                  "\"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the ordinal stops "
-                  "below \"miliard\", which has no printed ordinal")
+                  "\"segond\" is printed (\"primièra\", \"segonda\" are the entries of the lexicon); the list stops at "
+                  "\"milionen\", so \"miliarden\" and \"bilionen\" put \"-en\" on the scale noun as \"milionen\" does, and a "
+                  "negative ordinal is \"mens\" and the ordinal")
 FRACTIONS = (PRINCIPIS + ", [39], p. 38: \"Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, "
              "seten, etc., per expremir 1,1/2, 1/3, 1/4, 1/5, 1/6, 1/7, etc.\" SILVER: no plural of a fraction is "
              "printed; the plurals are the entries of the lexicon (\"tèrces\", \"quarts\", \"cinquens\"), \"mièges\" "
@@ -116,15 +121,19 @@ def ordinal(gender):
               R(1000, "milen" + a), R(1001, f"mila {rest}"), R(2000, f"←%cardinal-m← mil→%{en}-mil→"),
               R(10 ** 6, "milionen" + a), R(10 ** 6 + 1, f"un milion {rest}"),
               R(2 * 10 ** 6, f"←%cardinal-m← milion→%{en}-milion→")]
-    first = ["primièr", "segond", "tèrç", "quart", "quint"] if gender == "m" else ["primièra", "segonda"]
-    second = ["primièr", "dosen", "tresen", "quatren", "cinquen"] if gender == "m" else ["primièra"]
+    for exponent, singular, plural in SCALES[1:]:
+        rules += [R(10 ** exponent, singular + "en" + a), R(10 ** exponent + 1, f"un {singular} {rest}"),
+                  R(2 * 10 ** exponent, f"←%cardinal-m← {singular}→%{en}-{singular}→")]
+    first = ["primièr", "segond", "tresen", "quatren", "cinquen"] if gender == "m" else ["primièra", "segonda"]
+    second = ["primièr", "dosen", "tèrç", "quart", "quint"] if gender == "m" else ["primièra"]
+    scales = [(f"{en}-{singular}", [R(0, "en" + a), R(1, f"s =%{en}=")]) for _, singular, _ in SCALES]
     return [(en, rules),
-            (f"ordinal-{gender}", [R(i + 1, w) for i, w in enumerate(first)] + [R(len(first) + 1, f"=%{en}=")]),
-            (f"ordinal-{gender}-alt", [R(i + 1, w) for i, w in enumerate(second)] + [R(len(second) + 1, f"=%{en}=")]
-             + [R(8, "ochen" + a), R(9, f"=%{en}=")]),
+            (f"ordinal-{gender}", [R("-x", "mens →→")] + [R(i + 1, w) for i, w in enumerate(first)]
+             + [R(len(first) + 1, f"=%{en}=")]),
+            (f"ordinal-{gender}-alt", [R("-x", "mens →→")] + [R(i + 1, w) for i, w in enumerate(second)]
+             + [R(len(second) + 1, f"=%{en}=")] + [R(8, "ochen" + a), R(9, f"=%{en}=")]),
             (f"{en}-cent", [R(0, "en" + a), R(1, f"-=%{en}=")]),
-            (f"{en}-mil", [R(0, "en" + a), R(1, f"a =%{en}=")]),
-            (f"{en}-milion", [R(0, "en" + a), R(1, f"s =%{en}=")])]
+            (f"{en}-mil", [R(0, "en" + a), R(1, f"a =%{en}=")]), *scales]
 
 
 FLAGS = {"": {}, "-mil": {"mil": True}, "-spaced17": {"spaced17": True}, "-hyphen21": {"hyphen21": True}}
@@ -165,7 +174,7 @@ ORDINAL = {g: [{"ruleset": f"ordinal-{g[0]}", "reason": "standard"},
 forms = {"cardinal": {"variants": variants("m"),
                       "gender": {"masculine": variants("m"), "feminine": variants("f")},
                       "maximum": maximum},
-         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "9" * 9}}
+         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": maximum}}
 block = {
     "source": CARRERA + ". " + OMNI + ". The block spells the cardinals in the long scale of this lexicon (milion, "
               "miliard, bilion) with a count up to 999999 before \"bilion\", so the maximum is 999999999999999999.",

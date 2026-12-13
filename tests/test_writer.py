@@ -2097,8 +2097,11 @@ class TestOccitan(unittest.TestCase):
         # Institut d'Estudis Aranesi, «Principis gramaticals de l'occitan» (2019), [36], p. 37: "primièr", "segond | dosen",
         # "tèrç | tresen", "quart | quatren", "quint | cinquen", "seisen", "seten", "oiten | ochen", "noven", "desen",
         # "onzen", "dotzen", "tretzen", "catorzen", "quinzen", "setzen", "dètz-e-seten", "dètz-e-oiten", "dètz-e-noven"
+        # Carrera p. 12: "Els ordinals es formen, amb l'excepció de primièr i de segond, amb el sufix -en: tresen,
+        # seten, centen"; [36] "nos pareis preferible de recomandar lo sufixe ordinal ... -en, -ena": so "segond" is first
+        # for 2, the -en word is first for 3 to 5, and the printed other word is second
         self.assertEqual([self.ordinals(str(n)) for n in range(1, 20)],
-                         [["primièr"], ["segond", "dosen"], ["tèrç", "tresen"], ["quart", "quatren"], ["quint", "cinquen"],
+                         [["primièr"], ["segond", "dosen"], ["tresen", "tèrç"], ["quatren", "quart"], ["cinquen", "quint"],
                           ["seisen"], ["seten"], ["oiten", "ochen"], ["noven"], ["desen"], ["onzen"], ["dotzen"],
                           ["tretzen"], ["catorzen"], ["quinzen"], ["setzen"], ["dètz-e-seten"], ["dètz-e-oiten"],
                           ["dètz-e-noven"]])
@@ -2130,10 +2133,32 @@ class TestOccitan(unittest.TestCase):
                                          [(str(n), Kind.ORDINAL, text)])
 
     def test_the_ordinal_range(self):
-        self.assertEqual(self.ordinals("999999999")[0][-5:], "noven")
-        for value in ("0", "1000000000"):
+        self.assertEqual(self.ordinals("999999999999999999")[0][-5:], "noven")
+        for value in ("0", "1000000000000000000"):
             with self.assertRaises(ValueError):
                 self.ordinals(value)
+
+    def test_the_ordinals_past_the_list_put_en_on_the_scale_noun(self):
+        # SILVER: the list stops at "milionen"; "miliarden" and "bilionen" follow it
+        self.assertEqual([self.ordinals(n)[0] for n in ("1000000000", "1000000001", "2000000000", "2000000005", "1000000000000",
+                                                       "5000000000000")],
+                         ["miliarden", "un miliard unen", "dos miliarden", "dos miliards cinquen", "bilionen",
+                          "cinc bilionen"])
+        self.assertEqual(self.ordinals("2000000000", gender="feminine"), ["dos miliardena"])
+
+    def test_a_negative_ordinal_is_mens_and_the_ordinal(self):
+        # SILVER: no saved source prints a negative ordinal
+        self.assertEqual(self.ordinals("-3"), ["mens tresen", "mens tèrç"])
+        self.assertEqual(self.ordinals("-1000", gender="feminine"), ["mens milena"])
+
+    def test_a_scale_ordinal_reads_back(self):
+        for n in ("1100", "2100", "725100", "1000000000", "1000000001", "2000000005", "2123456789", "1000000000000",
+                  "5000000000000", "-3", "-1000000000"):
+            for gender in ("masculine", "feminine"):
+                for text in self.ordinals(n, gender=gender):
+                    with self.subTest(n=n, text=text):
+                        self.assertEqual([(m.value, m.kind, m.char_span) for m in tag_numbers(text, "oc")],
+                                         [(n, Kind.ORDINAL, (0, len(text)))])
 
     def test_the_fractions_that_the_principis_print(self):
         # [39], p. 38: "Conven de restablir los ordinals nòstres: mitat, tèrç, quart, cinquen, seisen, seten, etc., per
@@ -2178,7 +2203,6 @@ class TestOccitan(unittest.TestCase):
             self.assertEqual(found[1], ("quart", "4", Kind.ORDINAL, 0.4, True), text)
             self.assertEqual(found[0][1:4], ("6", Kind.CARDINAL, 1.0), text)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/647")
     def test_issue_647_the_ordinal_1100_reads_back(self):
         text = spell("1100", "oc", form=SpokenForm.ORDINAL)[0].text
         self.assertEqual(text, "mila centen")
