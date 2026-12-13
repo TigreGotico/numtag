@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.27.0a1](https://github.com/TigreGotico/numtag/tree/4.27.0a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.26.0a1...4.27.0a1)
+
+**Merged pull requests:**
+
+- feat: write Arabic fractions, and read the parts of a fraction over ten [\#889](https://github.com/TigreGotico/numtag/pull/889) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.26.0a1](https://github.com/TigreGotico/numtag/tree/4.26.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.25.0a1...4.26.0a1)
@@ -793,10 +801,6 @@
 ## [1.0.0a1](https://github.com/TigreGotico/numtag/tree/1.0.0a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/0.60.1a1...1.0.0a1)
-
-**Merged pull requests:**
-
-- fix\(bn\): hundreds as one word, sources from the Bangla Academy dictionary [\#610](https://github.com/TigreGotico/numtag/pull/610) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 
