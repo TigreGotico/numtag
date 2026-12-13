@@ -88,7 +88,7 @@ class Script:
     # A prefix glued to a number word that is no part of the number: an
     # article or a preposition ("ال" in "الثالث", "ב" in "בשלושה").
     clitic_prefixes: tuple[str, ...] = ()
-    # The fewest letters a word keeps after a clitic prefix comes off.
+    # The fewest letters a word keeps after a one-letter clitic prefix comes off.
     clitic_min_rest: int = 1
 
     def fold(self, word: str) -> str:
@@ -528,7 +528,7 @@ def _strip_clitic(key: str, number_words: frozenset[str], script: Script) -> str
     """The number word left when a clitic prefix comes off ``key``."""
     for prefix in sorted(script.clitic_prefixes, key=len, reverse=True):
         rest = key[len(prefix):]
-        if key.startswith(prefix) and len(rest) >= script.clitic_min_rest and rest in number_words:
+        if key.startswith(prefix) and (len(prefix) > 1 or len(rest) >= script.clitic_min_rest) and rest in number_words:
             return rest
     return None
 

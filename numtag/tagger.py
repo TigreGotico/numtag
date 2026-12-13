@@ -223,11 +223,17 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     runs: list[list[Token]] = []
     for token in tokens:
         if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+                     or _minus_before_clitic(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
+
+
+def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A minus word before a number word with a clitic prefix: ar "ناقص الألف" is -1000."""
+    return token.clitic and previous.norm in lexicon.minus_words and token.gap.isspace()
 
 
 def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:

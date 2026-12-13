@@ -1865,6 +1865,11 @@ class Grammar:
                 # a unit ordinal joins no "ten": "ten third" is 10 and 3rd
                 found.append(Parse(end, prefix + Rational(value), Kind.ORDINAL,
                                    parts=_add_count(before, j, end, Rational(value))))
+            elif self.lex.ordinal_style == "first_word" and _whole(prefix).endswith("00"):
+                # ar "المئة والثالث والعشرون": group words of a cardinal, then the ordinal of the last two digits
+                found += [replace(rest, value=prefix + rest.value, parts=before + rest.parts)
+                          for rest in self._ordinal_rest(end, Rational(value), entry.ambiguous,
+                                                         _piece(Role.COUNT, j, end, Rational(value)))]
             elif self.lex.ordinal_style == "tail_words" and _room_for(prefix, value):
                 found += self._ordinal_rest(end, prefix + Rational(value), False,
                                             _add_count(before, j, end, Rational(value)))

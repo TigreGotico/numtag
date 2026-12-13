@@ -2762,11 +2762,31 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.all("3000000"), ["ثلاثة ملايين", "ثلاثة مليون"])
         self.assertEqual(self.say("3000000000"), "ثلاثة مليارات")
 
-    def test_negative_and_the_limit(self):
+    def test_negative(self):
         # CLDR RBNF ar: "-x: ناقص >>;"
         self.assertEqual(self.say("-5"), "ناقص خمسة")
-        with self.assertRaises(ValueError):
-            spell("1000000000000", "ar")
+
+    def test_trillions_and_quadrillions(self):
+        # CLDR RBNF ar: "1000000000000: ترليون[ و>>];", "1000000000000000: كوادرليون[ و>>];"
+        self.assertEqual([self.say(n) for n in ("1000000000000", "1000000000000000", "1000000000001")],
+                         ["ترليون", "كوادرليون", "ترليون وواحد"])
+        # SILVER: the dual and plural follow ملياران and مليارات; CLDR keeps the singular after a count
+        self.assertEqual(self.all("2000000000000000"), ["كوادرليونان", "اثنان كوادرليون"])
+        self.assertEqual(self.say("5000000000000000"), "خمسة كوادرليونات")
+        self.assertEqual(self.say("12000000000000"), "اثنا عشر ترليون")
+        self.assertEqual(self.say("2000000000000", "feminine"), "ترليونان")
+        self.assertEqual(self.say("2000000000000000", "feminine"), "كوادرليونان")
+        self.assertEqual([s.text for s in spell("2000000000000000", "ar", case="genitive")][0], "كوادرليونين")
+
+    def test_the_limit_is_below_a_quintillion(self):
+        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18, so the words stop at 10^18 - 1
+        nines = "تسع مئة وتسعة وتسعون"
+        self.assertEqual(self.say("999999999999999999"), " و".join(
+            f"{nines} {group}" for group in ("كوادرليون", "ترليون", "مليار", "مليون", "ألف")) + " و" + nines)
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000000", "ar")
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
+        self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
     def frac(self, value: str) -> list[str]:
         return [s.text for s in spell(value, "ar")]
@@ -2976,8 +2996,9 @@ class TestArabic(unittest.TestCase):
                     with self.subTest(case=case, gender=gender, value=value):
                         self.assertEqual([s.text for s in spell(value, "ar", form=SpokenForm.ORDINAL, gender=gender, case=case)], words)
         self.assertEqual(self.ordinals("21"), ["الحادي والعشرون", "حاد وعشرون"])
-        with self.assertRaisesRegex(ValueError, "above 99"):
-            spell("100", "ar", form=SpokenForm.ORDINAL, case="genitive")
+        self.assertEqual(self.ordinals("100"), ["المئة", "مئة"])
+        self.assertEqual([s.text for s in spell("200", "ar", form=SpokenForm.ORDINAL, case="genitive")][0], "المئتين")
+        self.assertEqual([s.text for s in spell("2000", "ar", form=SpokenForm.ORDINAL, case="genitive")][0], "الألفين")
 
     def test_every_oblique_ordinal_reads_back_as_one_ordinal_mention(self):
         for case in ("genitive", "accusative"):
@@ -2989,10 +3010,29 @@ class TestArabic(unittest.TestCase):
                         kind = Kind.CARDINAL if n >= 20 and n % 10 == 0 else Kind.ORDINAL
                         self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), kind)], (case, gender, n))
 
+    def test_ordinals_above_99_keep_the_group_words_and_end_in_the_ordinal(self):
+        # Academy fatwa 2091: "الصفحة المئة والثالثة والعشرون" (feminine noun), the hundred and the thousand keep the
+        # cardinal form with the article; the commentator's alternative "الثالثة والعشرون بعد المئة" is not written
+        self.assertEqual(spell("123", "ar", form=SpokenForm.ORDINAL, gender="feminine")[0].text, "المئة والثالثة والعشرون")
+        self.assertEqual(self.ordinals("123"), ["المئة والثالث والعشرون", "مئة وثالث وعشرون"])
+        self.assertEqual([self.ordinals(n)[0] for n in ("101", "111", "1000", "1001", "2000", "1000000")],
+                         ["المئة والأول", "المئة والحادي عشر", "الألف", "الألف والأول", "الألفان", "المليون"])
+        # Wright §330: both parts of a defined compound take the article
+        self.assertEqual(self.ordinals("1123")[0], "الألف والمئة والثالث والعشرون")
+        self.assertEqual([s.text for s in spell("1000000000000000", "ar", form=SpokenForm.ORDINAL)][0], "الكوادرليون")
+        self.assertEqual([s.text for s in spell("123", "ar", form=SpokenForm.ORDINAL, case="accusative")][0], "المئة والثالث والعشرين")
+
+    def test_every_ordinal_above_99_that_ends_in_an_ordinal_reads_back_as_one_ordinal_mention(self):
+        for gender in ("masculine", "feminine"):
+            for case in ("nominative", "genitive"):
+                for n in (101, 102, 111, 119, 121, 123, 199, 301, 1001, 1011, 1101, 1123, 5021, 100099, 1000005, 2000000000000023):
+                    for s in spell(str(n), "ar", form=SpokenForm.ORDINAL, gender=gender, case=case):
+                        mentions = tag_numbers(s.text, "ar")
+                        self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), Kind.ORDINAL)], (case, gender, n))
+
     def test_ordinal_limits(self):
-        # the writer covers 1 to 99; the Academy's 100 and above ("المئة والثالثة والعشرون") is no one-ordinal reading
-        with self.assertRaisesRegex(ValueError, "above 99"):
-            spell("100", "ar", form=SpokenForm.ORDINAL)
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000000", "ar", form=SpokenForm.ORDINAL)
         for value in ("0", "-5", "2.5"):
             with self.assertRaises(ValueError, msg=value):
                 spell(value, "ar", form=SpokenForm.ORDINAL)

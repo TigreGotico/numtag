@@ -52,15 +52,20 @@ ORD_UNIT_F = "أولى ثانية ثالثة رابعة خامسة سادسة س
 ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
 ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
 ORD_TENS_O = {n: word[:-2] + "ين" for n, word in ORD_TENS.items()}
-ORD_MAXIMUM = "99"
+MAXIMUM = "9" * 18
 # The part words of 1/2 to 1/10: singular, dual, plural (Harder/Thatcher p. 228 prints the singular and the plural; the
 # duals of 3 to 10 take the ending -ān).
 FRACTION_NOUNS = {2: ("نصف", "نصفان", "أنصاف"), 3: ("ثلث", "ثلثان", "أثلاث"), 4: ("ربع", "ربعان", "أرباع"),
                   5: ("خمس", "خمسان", "أخماس"), 6: ("سدس", "سدسان", "أسداس"), 7: ("سبع", "سبعان", "أسباع"),
                   8: ("ثمن", "ثمنان", "أثمان"), 9: ("تسع", "تسعان", "أتساع"), 10: ("عشر", "عشران", "أعشار")}
 HOMOGRAPH_PARTS = (5, 7, 8, 9, 10)
+YAA = ("The spelling \"تريليون\" with ي is the one of ar.wikipedia \"مليار\" (\"بلغت قيمتها 2 تريليون دولار أمريكي\") and \"سندات الخزينة "
+       "الأميركية\" (\"نحو 8 تريليونات دولار\"); CLDR and ar.wikipedia \"ترليون\" write \"ترليون\", which comes first. The dual and the plural "
+       "of تريليون are SILVER, as those of ترليون")
 # 10^exponent, singular, dual, plural.
-SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات")]
+SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات"),
+          (12, "ترليون", "ترليونان", "ترليونات"), (15, "كوادرليون", "كوادرليونان", "كوادرليونات")]
+YAA_SCALES = [(e, *(w.replace("ترليون", "تريليون") for w in words)) for e, *words in SCALES]
 
 
 WRIGHT_ORD = WRIGHT + ", §328 p. 260"
@@ -104,8 +109,7 @@ def ordinal_source(g, bare, kind):
                 + ". " + ORD_DEFINED + ". " + ORD_ARTICLE_FIRST)
     return (WRIGHT + ", §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by "
             "\"و\" (\"حاد وعشرون\" one and twentieth). " + ORD_DEFINED + ". " + ORD_ARTICLE_FIRST + ". " + SILVER_ORD_TENS
-            + ". " + SILVER_ORD_FEM + ". The writer stops at 99: Cairo Academy fatwa 2091 (" + AR + "majma_m-a-arabia_fatwa2091_ordinal_hundreds.html) "
-            "gives \"المئة والثالثة والعشرون\" for the hundreds, and the reader does not read such a compound as one ordinal")
+            + ". " + SILVER_ORD_FEM + ". The ordinals above 99 are in the rule sets ordinal-big")
 
 
 def R(value, text, **extra):
@@ -149,7 +153,7 @@ def below_1000(g, ug, maia, count, joined, obl):
     return rules + [R(100 * n, f"{unit}{gap}{hundred}{rest}") for n, unit in units.items()]
 
 
-def cardinal(g, ug, maia, cldr_scale, joined, obl):
+def cardinal(g, ug, maia, cldr_scale, joined, obl, scales=SCALES):
     s = ("-maia" if maia else "") + ("-joined" if joined else "")
     o = "-o" if obl else ""
     below = f"=%below-1000-{g}{ug}{s}{o}="
@@ -157,7 +161,7 @@ def cardinal(g, ug, maia, cldr_scale, joined, obl):
     rules = [R("-x", "ناقص →→"), R(0, "صفر"), R(1, below),
              R(1000, "ألف[ و→→]"), R(2000, ("ألفين" if obl else "ألفان") + "[ و→→]"),
              R(3000, "←%unit-m← آلاف[ و→→]"), R(11000, f"←{count}← ألف[ و→→]", radix=1000)]
-    for exponent, one, two, many in SCALES:
+    for exponent, one, two, many in scales:
         base = 10 ** exponent
         rules.append(R(base, f"{one}[ و→→]"))
         if cldr_scale:
@@ -197,6 +201,35 @@ def ordinal_rulesets():
                 rs[f"ordinal-{g}{sfx}" + ("-o" if obl else "")] = {
                     "source": ordinal_source(g, bare, "all") + (". " + ORD_OBLIQUE if obl else ""),
                     "rules": [R(1, f"=%ordinal-unit-{g}{sfx}="), R(11, f"=%ordinal-teen-{g}{sfx}=")] + tens}
+    return rs
+
+
+ORD_BIG = (WRIGHT + ", §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\". Cairo Academy fatwa 2091 (" + AR
+           + "majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): the ordinal \"يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على "
+           "هيئتها\", so \"الصفحة المئة والثالثة والعشرون\": the hundred, the thousand and the scale words keep the form of the cardinal, with the article, "
+           "and the last two digits take the ordinal form. The ordinal before the ten joins with و as below 100. SILVER: the fatwa prints one "
+           "group before the ordinal; a number of several groups (ألف والمئة والثالث والعشرون) puts the article on each group by the rule of "
+           "§330, the group counts (الثلاث مئة, الخمسة آلاف) take the article on the first word, and the duals (المئتان, الألفان) and the scale "
+           "words (المليون, الترليون, الكوادرليون) follow the same rule; no saved source prints them. The oblique has المئتين and الألفين by the "
+           "rule of the cardinal oblique, and the feminine ordinal has the same hundreds and thousands as the masculine (the fatwa prints "
+           "\"المئة\" before a feminine \"الثالثة\")")
+
+
+def ordinal_big_rulesets():
+    """The ordinals above 99: the group words of the cardinal with the article, then the ordinal of the last two digits."""
+    rs = {}
+    for g, bare, obl in product("mf", (False, True), (False, True)):
+        al, sfx, o = ("" if bare else "ال"), ("-bare" if bare else ""), ("-o" if obl else "")
+        count = "%count" + o
+        rules = [R(1, f"=%ordinal-{g}{sfx}{o}="), R(100, al + "مئة[ و→→]"), R(200, al + ("مئتين" if obl else "مئتان") + "[ و→→]")]
+        rules += [R(100 * n, f"{al}{unit} مئة[ و→→]") for n, unit in HUNDRED_UNITS.items()]
+        rules += [R(1000, al + "ألف[ و→→]"), R(2000, al + ("ألفين" if obl else "ألفان") + "[ و→→]"),
+                  R(3000, al + "←%unit-m← آلاف[ و→→]"), R(11000, f"{al}←{count}← ألف[ و→→]", radix=1000)]
+        for exponent, one, two, many in SCALES:
+            base = 10 ** exponent
+            rules += [R(base, f"{al}{one}[ و→→]"), R(2 * base, al + (two[:-2] + "ين" if obl else two) + "[ و→→]"),
+                      R(3 * base, f"{al}←%unit-m← {many}[ و→→]"), R(11 * base, f"{al}←{count}← {one}[ و→→]", radix=base)]
+        rs[f"ordinal-big-{g}{sfx}{o}"] = {"source": ORD_BIG + (". " + ORD_OBLIQUE if obl else "") + ". " + ORD_ARTICLE_FIRST, "rules": rules}
     return rs
 
 
@@ -240,7 +273,7 @@ def fraction_rulesets():
 
 
 def build():
-    rs = {**ordinal_rulesets(), **fraction_rulesets()}
+    rs = {**ordinal_rulesets(), **ordinal_big_rulesets(), **fraction_rulesets()}
     for obl in (False, True):
         o = "-o" if obl else ""
         for g in "mf":
@@ -269,13 +302,17 @@ def build():
         ug = "m" if cu else g
         n = name(g, ug, maia, cs, joined, obl)
         rs[n] = {"source": (
-            CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و ("
+            CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\", \"0: صفر;\", \"1000: ألف[ و>%%spellout-numbering-m>];\", \"1000000: مليون[ و>%%spellout-numbering-m>];\", \"1000000000: مليار[ و>%%spellout-numbering-m>];\", \"1000000000000: ترليون[ و>%%spellout-numbering-m>];\", \"1000000000000000: كوادرليون[ و>%%spellout-numbering-m>];\", \"11000/1000: <%%spellout-numbering-m< ألف[ و>%%spellout-numbering-m>];\"; the groups run from large to small and join with و ("
             + CAIRO_ORDER + ": «هو الأكثر شيوعًا في عصرنا الحاضر»). 2000 is \"ألفان\" and 3000 to 10000 \"آلاف\" (" + WRIGHT + ", §326: \"ألفان\", \"ثلاثة آلاف\", \"آلاف with all numerals from 3 to 10\", \"أحد عشر ألفًا\"; the tanwin is not written). "
-            + ("CLDR writes the count before مليون and مليار as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". " if cs else
-               "SILVER: the dual \"مليونان\" and \"ملياران\" and the plurals \"ملايين\" and \"مليارات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. ")
+            + ("CLDR writes the count before مليون, مليار, ترليون and كوادرليون as a number and the noun in the singular (\"2000000: <%%spellout-numbering-m< مليون\"), so \"ثلاثة مليون\". " if cs else
+               "SILVER: the duals \"مليونان\", \"ملياران\", \"ترليونان\" and \"كوادرليونان\" and the plurals \"ملايين\", \"مليارات\", \"ترليونات\" and \"كوادرليونات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. ")
             + ("" if g == "m" else "A feminine noun takes the feminine form of the last group only. " + ("The unit before a ten stands in the masculine form, as CLDR has it. " if cu else ""))
             + ("The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". " + SILVER_OBLIQUE + ". CLDR has no oblique form, so no CLDR variant is written for it. " if obl else "")
             + SILVER_CHOICE), "rules": cardinal(g, ug, maia, cs, joined, obl)}
+    for obl, g in product((False, True), "mf"):
+        n = name(g, g, False, False, False, obl)
+        rs[n.replace("cardinal-" + g, "cardinal-" + g + "-yaa")] = {
+            "source": rs[n]["source"] + ". " + YAA, "rules": cardinal(g, g, False, False, False, obl, YAA_SCALES)}
     used = {n for n in rs if n.startswith(("cardinal-", "ordinal-", "fraction-"))}
     while True:
         more = used | {ref for n in used for rule in rs[n]["rules"] for ref in re.findall(r"%([a-z0-9-]+)", rule["text"])}
@@ -288,32 +325,32 @@ def build():
 def ordinal_form():
     def variants(g, obl=False):
         o = "-o" if obl else ""
-        return [{"ruleset": f"ordinal-{g}{o}", "reason": "standard"}, {"ruleset": f"ordinal-{g}-bare{o}", "reason": "variant_spelling"}]
+        return [{"ruleset": f"ordinal-big-{g}{o}", "reason": "standard"}, {"ruleset": f"ordinal-big-{g}-bare{o}", "reason": "variant_spelling"}]
 
     def by_gender(obl):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
     return {"variants": variants("m"), "gender": {"masculine": variants("m"), "feminine": variants("f")},
             "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
-            "minimum": "1", "maximum": ORD_MAXIMUM}
+            "minimum": "1", "maximum": MAXIMUM}
 
 
 def variant_names(ruleset):
     """The names of a cardinal variant: "joined" for the one-word hundreds, "alif" for مائة in place of مئة."""
-    names = [word for flag, word in (("-joined", "joined"), ("-maia", "alif")) if flag in ruleset]
+    names = [word for flag, word in (("-joined", "joined"), ("-maia", "alif"), ("-yaa", "yaa")) if flag in ruleset]
     return {"names": names} if names else {}
 
 
 def forms(rs):
     def variants(g, obl):
         names = [n for n in rs if n.startswith(f"cardinal-{g}") and n.endswith("-o") == obl]
-        names.sort(key=lambda n: (("-cldr-units" in n) + ("-cldr-scale" in n) * 2 + ("-maia" in n) * 4 + ("-joined" in n) * 8, n))
+        names.sort(key=lambda n: (("-cldr-units" in n) + ("-cldr-scale" in n) * 2 + ("-maia" in n) * 4 + ("-joined" in n) * 8 + ("-yaa" in n) * 16, n))
         return [{"ruleset": n, "reason": "standard" if i == 0 else "variant_spelling", **variant_names(n)} for i, n in enumerate(names)]
 
     def by_gender(obl):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
     return {"cardinal": {"variants": variants("m", False), "gender": {"masculine": variants("m", False), "feminine": variants("f", False)},
                          "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
-                         "maximum": "9" * 12},
+                         "maximum": MAXIMUM},
             "ordinal": ordinal_form()}
 
 
@@ -336,7 +373,7 @@ def fraction_block():
 
 rulesets = build()
 block = {
-    "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999: the lexicon reads ترليون as 10^12 in the short scale and 10^18 in the long scale, and CLDR has no rule past it that the block copies.",
+    "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999999999, below 10^18: CLDR spells the groups up to كوادرليون (10^15) and writes the digits from 10^18 (\"1000000000000000000: =#,##0=;\"). The dual and the plural of ترليون and كوادرليون (ترليونان, ترليونات, كوادرليونان, كوادرليونات) are SILVER: they follow ملياران and مليارات, and no saved source prints them.",
     "rulesets": rulesets,
     "forms": forms(rulesets),
     "fraction": fraction_block(),

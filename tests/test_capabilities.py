@@ -35,7 +35,7 @@ def test_hand_typed_rows():
     assert it["decimals"] == ("digits", "number")
     ar = capabilities("ar")
     assert set(ar["forms"]["cardinal"]["cases"]) == {"nominative", "genitive", "accusative"}
-    assert ar["forms"]["cardinal"]["names"] == ("alif", "fuel", "joined")
+    assert ar["forms"]["cardinal"]["names"] == ("alif", "fuel", "joined", "yaa")
     assert ar["fraction"] is True
     eu = capabilities("eu")["forms"]["cardinal"]["cases"]
     assert "inessive-plural" in eu and eu["inessive-plural"] == (None,)

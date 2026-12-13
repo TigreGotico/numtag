@@ -20,6 +20,32 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("خمسة وعشرون"), [("خمسة وعشرون", "25", C)])
         self.assertEqual(ar("ألف وتسعمائة وخمسة وثمانون"), [("ألف وتسعمائة وخمسة وثمانون", "1985", C)])
 
+    def test_group_words_then_an_ordinal_is_one_ordinal(self):
+        # Academy fatwa 2091: "الصفحة المئة والثالثة والعشرون"; 100 + 23, 1000 + 100 + 12, 1000000 + 1
+        self.assertEqual(ar("المئة والثالثة والعشرون"), [("المئة والثالثة والعشرون", "123", O)])
+        self.assertEqual(ar("الألف والمئة والثاني عشر"), [("الألف والمئة والثاني عشر", "1112", O)])
+        self.assertEqual(ar("المليون والأول"), [("المليون والأول", "1000001", O)])
+        # a ten before an ordinal stays two numbers: 20 and the first
+        self.assertEqual(ar("عشرون والأول"), [("عشرون", "20", C), ("الأول", "1", O)])
+
+    def test_the_article_comes_off_before_a_two_letter_number_word(self):
+        # الست مئة is "the six hundred", 6 x 100; the one-letter prepositions keep لست ("I am not") a word
+        self.assertEqual(ar("الست مئة"), [("الست مئة", "600", C)])
+        self.assertEqual(ar("لست عالما"), [])
+
+    def test_quadrillion(self):
+        # CLDR RBNF ar: "1000000000000000: كوادرليون"; a thousand trillions is the same number
+        self.assertEqual(ar("ثلاثة كوادرليونات"), [("ثلاثة كوادرليونات", "3000000000000000", C)])
+        self.assertEqual(ar("ألف ترليون"), [("ألف ترليون", "1000000000000000", C)])
+
+    def test_minus_before_an_article_word(self):
+        # the sign word ناقص (-) stands before the word with the article ال, a separate run
+        self.assertEqual(ar("ناقص الألف"), [("ناقص الألف", "-1000", C)])
+        self.assertEqual(ar("ناقص المليون"), [("ناقص المليون", "-1000000", C)])
+        self.assertEqual(ar("ناقص الأول"), [("ناقص الأول", "-1", O)])
+        self.assertEqual(ar("ناقص الثلاثون"), [("ناقص الثلاثون", "-30", C)])
+        self.assertEqual(ar("الألف"), [("الألف", "1000", C)])
+
     def test_teens_and_bound_units(self):
         # 3 + 10 = 13; أحد and اثنا stand only in compounds
         self.assertEqual(ar("ثلاثة عشر"), [("ثلاثة عشر", "13", C)])

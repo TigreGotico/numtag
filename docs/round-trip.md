@@ -61,7 +61,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | apc | 247/247 (2 not written) | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
-| ar | 307/307 (1 not written) | 58/60 (3 not written) | 82/87 | 4/4 | 6/6 |
+| ar | 309/309 | 60/66 | 82/87 | 4/4 | 6/6 |
 | ast | 208/208 | 54/54 | 82/82 | 7/7 | 5/5 |
 | az | 207/207 | 34/34 | 81/83 | 5/5 | 5/5 |
 | bg | 305/305 | 34/34 | 69/69 (37 not written) | 5/5 | 6/6 |
@@ -118,7 +118,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | "o jumătate" | 1 and 0.5 | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar | "العشرون" as an ordinal | a cardinal | #263 |
+| ar | "العشرون", "المئة" and "الألف" as an ordinal, with and without the article: an ordinal of a round number has the form of the cardinal | a cardinal | #263 |
 | ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
