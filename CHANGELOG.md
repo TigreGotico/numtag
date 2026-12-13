@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.20.3a1](https://github.com/TigreGotico/numtag/tree/4.20.3a1) (2026-12-13)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.2a1...4.20.3a1)
+
+**Merged pull requests:**
+
+- fix\(en\): the ordinal of a round power has no count and reads back [\#874](https://github.com/TigreGotico/numtag/pull/874) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.20.2a1](https://github.com/TigreGotico/numtag/tree/4.20.2a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.1a1...4.20.2a1)
@@ -746,7 +754,6 @@
 - test: strict xfails for open issues with no test \(batch 2\) [\#608](https://github.com/TigreGotico/numtag/pull/608) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - docs\(lexicon\): cite the sources for da, nb, sv, es and it forms [\#607](https://github.com/TigreGotico/numtag/pull/607) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - test: strict xfails for the failing cited it, fr and de benchmark rows [\#599](https://github.com/TigreGotico/numtag/pull/599) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- ci: run the tests on a push to dev [\#587](https://github.com/TigreGotico/numtag/pull/587) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [0.60.1a1](https://github.com/TigreGotico/numtag/tree/0.60.1a1) (2026-12-03)
 

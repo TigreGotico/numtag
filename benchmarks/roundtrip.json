@@ -676,23 +676,8 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [
-      "fraction 0.01"
-     ],
-     "text": "one hundredth",
-     "value": "100"
-    },
-    {
-     "read": [
-      "fraction 0.001"
-     ],
-     "text": "one thousandth",
-     "value": "1000"
-    }
-   ],
-   "failures": 2,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 35
   }
@@ -723,23 +708,8 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [
-      "fraction 0.01"
-     ],
-     "text": "one hundredth",
-     "value": "100"
-    },
-    {
-     "read": [
-      "fraction 0.001"
-     ],
-     "text": "one thousandth",
-     "value": "1000"
-    }
-   ],
-   "failures": 2,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 35
   }
