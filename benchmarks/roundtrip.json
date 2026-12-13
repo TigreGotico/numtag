@@ -1626,13 +1626,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 6
+   "spellings": 7
   },
   "fraction": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 82
+   "spellings": 103
   },
   "negative": {
    "examples": [],
@@ -1747,13 +1747,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 6
+   "spellings": 7
   },
   "fraction": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 82
+   "spellings": 103
   },
   "negative": {
    "examples": [],

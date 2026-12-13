@@ -42,9 +42,15 @@ FRACTION = (SR + ": \"Hovedregelen er at vi bruker grunntall i nevneren i brøke
 SILVER_FRACTION = ("SILVER: \"en halv\", \"tre halve\" (" + SR + ": \"to og en halv side\"); a denominator from 100 is one "
                    "word with \"og\", as the years of " + SR + " (\"nittenhundreogåttifire\"): \"hundreogendeler\"")
 
+PART_ORDINAL = ("Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles "
+                "«tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); "
+                + SR + ": \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"")
+MIXED = (SR + ": \"to og en halv side\"; Bokmålsordboka, «halv»: \"to og en $ (halv)\"")
+PART_ORDINALS = {'tredjedel': 3, 'fjerdedel': 4, 'femtedel': 5, 'sjettedel': 6, 'sjuendedel': 7, 'åttendedel': 8, 'niendedel': 9, 'tiendedel': 10, 'ellevtedel': 11, 'tolvtedel': 12}
+
 UNITS = "null en to tre fire fem seks sju åtte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split()
 TENS = {20: "tjue", 30: "tretti", 40: "førti", 50: "femti", 60: "seksti", 70: "sytti", 80: "åtti", 90: "nitti"}
-FIRST = "nullte første andre tredje fjerde femte sjette sjuende åttende niende tiende ellevte tolvte".split()
+FIRST = "nulte første andre tredje fjerde femte sjette sjuende åttende niende tiende ellevte tolvte".split()
 # 10^exponent, singular, plural: the scale_noun entries of nb.json (long scale).
 SCALES = [(6, "million", "millioner"), (9, "milliard", "milliarder"), (12, "billion", "billioner"),
           (15, "billiard", "billiarder"), (18, "trillion", "trillioner")]
@@ -122,12 +128,19 @@ def denominator_count():
     return "denominator-count", rules + [R(100, "hundre[og→→]"), R(200, "←←hundre[og→→]")]
 
 
+def part_ordinal(name, ending):
+    """The ordinal-based part word of 3 to 12 and of a millionth: "tredjedel", "tolvtedel", "milliontedel"."""
+    rules = [R(0, "=%no-part=")] + [R(v, w[:-3] + ending, PART_ORDINAL if v == 3 else None)
+                                    for w, v in PART_ORDINALS.items()]
+    return name, rules + [R(13, "=%no-part="), R(1000000, "milliontedel"[:-3] + ending), R(1000001, "=%no-part=")]
+
+
 sets = [cardinal("cardinal-m", "en"), cardinal("cardinal-f", "ei"), cardinal("cardinal-n", "ett"), other_accent(), tusen_count(),
         ("count", [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"{w}[→→]") for t, w in TENS.items()]
          + [R(100, "hundre[ og →→]"), R(200, "←← hundre[ og →→]"), R(1000, "tusen[ →%and→]"), R(2000, "←← tusen[ →%and→]")]),
         ("and", [R(0, "og =%count="), R(100, "=%count=")])]
 sets += [(f"and-{name}", [R(0, f"og =%{name}="), R(100, f"=%{name}=")]) for name in ("cardinal-m", "cardinal-f", "cardinal-n")]
-sets += ordinal() + [denominator(), denominator_count()]
+sets += ordinal() + [denominator(), denominator_count(), part_ordinal("part-ordinal-one", "del"), part_ordinal("part-ordinal-other", "deler"), ("no-part", [])]
 SOURCES = {
     "cardinal-m": CLDR + ", %spellout-cardinal-masculine, with the scale words of this lexicon. " + AND + ". " + TJUEEN,
     "cardinal-f": CLDR + ", %spellout-cardinal-feminine: \"1: ei;\", \"100: hundre[ og →→];\", \"1000: tusen[ "
@@ -141,6 +154,9 @@ SOURCES = {
     "ordinal": ORDINAL + ". " + SILVER_ORD,
     "denominator": FRACTION + ". " + SILVER_FRACTION,
     "denominator-count": SILVER_FRACTION,
+    "part-ordinal-one": PART_ORDINAL,
+    "part-ordinal-other": PART_ORDINAL,
+    "no-part": "A rule set with no rule: a denominator that has no ordinal part word raises. " + PART_ORDINAL,
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
@@ -163,6 +179,9 @@ block = {
     "scientific": {"times": "ganger ti opphøyd i", "source": "Not checked against a grammar."},
     "fraction": {"mixed": False, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "deler"},
                  "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator",
-                 "numerator": "cardinal-m", "source": FRACTION + ". " + SILVER_FRACTION + "."},
+                 "mixed_words": {"1/2": "{whole} og en halv"}, "mixed_words_below": "1000000000000000000",
+                 "variant_by_count": [[{"count": "1", "ruleset": "part-ordinal-one"}, {"count": r"\d+", "ruleset": "part-ordinal-other"}]],
+                 "mixed_words": {"1/2": "{whole} og en halv"}, "mixed_words_below": "1000000000000000000",
+                 "numerator": "cardinal-m", "source": FRACTION + ". " + SILVER_FRACTION + ". " + MIXED + ". " + PART_ORDINAL + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
