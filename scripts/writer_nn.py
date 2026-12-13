@@ -28,7 +28,8 @@ THOUSAND_COUNT = (CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardi
                   "lone \"hundre\" as for the cardinal")
 NO_ACCENT = ("Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): "
              "\"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"; the lone 1 is \"ein\" with no accent, "
-             "\"éin\" stays first as the lemma of Nynorskordboka (article 14065)")
+             "the plain form is the first spelling and the accented \"éin\", \"éi\" the second")
+ACCENTED = {"ein": "éin", "ei": "éi", "eitt": "eitt"}
 SEVEN = CLDR + ", %spellout-cardinal-reale: \"7: sju;\". " + NO + ", «sju» (article 66341), lemma \"sju\", suggest [\"sju\"]"
 SCALE = (NO + ", «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural "
          "\"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\"")
@@ -66,48 +67,52 @@ def R(value, text, source=None):
     return rule
 
 
-def cardinal(name, one):
-    """``one`` is the lone 1: "éin", "éi" or "eitt"; in a compound 1 is "ein" ("tjueein", "hundre og ein")."""
-    rules = [R("-x", "minus →→"), R(0, "null"), R(1, one, GENDER if one != "éin" else ACCENT)]
+def cardinal(name, one, accent=False):
+    """``one`` is the lone 1: "ein", "ei" or "eitt", with the accent when ``accent``; in a compound 1 is "ein"
+    ("tjueein", "hundre og ein")."""
+    sfx = "-accent" if accent else ""
+    lone = ACCENTED[one] if accent else one
+    scale_one = ACCENTED["ein"] if accent else "ein"
+    rules = [R("-x", "minus →→"), R(0, "null"), R(1, lone, GENDER if one != "ein" else NO_ACCENT)]
     rules += [R(i, w, SEVEN if i == 7 else None) for i, w in enumerate(UNITS) if i > 1]
-    rules += [R(t, f"{w}[→%count→]") for t, w in TENS.items()]
-    rules += [R(100, "hundre[ og →%count→]", CARDINAL), R(200, "←%count← hundre[ og →%count→]"),
-              R(1000, "tusen[ og →%count→]"), R(2000, "←%count← tusen[ og →%count→]", THOUSAND_COUNT)]
+    rules += [R(t, f"{w}[→%count{sfx}→]") for t, w in TENS.items()]
+    rules += [R(100, f"hundre[ og →%count{sfx}→]", CARDINAL), R(200, f"←%count{sfx}← hundre[ og →%count{sfx}→]"),
+              R(1000, f"tusen[ og →%count{sfx}→]"), R(2000, f"←%count{sfx}← tusen[ og →%count{sfx}→]", THOUSAND_COUNT)]
     for exponent, singular, plural in SCALES:
-        rules += [R(10 ** exponent, f"éin {singular}[ →%count→]", SCALE if exponent == 6 else None),
-                  R(2 * 10 ** exponent, f"←%count← {plural}[ →%count→]")]
-    return name, rules
+        rules += [R(10 ** exponent, f"{scale_one} {singular}[ →%count{sfx}→]", SCALE if exponent == 6 else None),
+                  R(2 * 10 ** exponent, f"←%count{sfx}← {plural}[ →%count{sfx}→]")]
+    return name + sfx, rules
 
 
-def unaccented():
-    """The lone 1 with no accent; every other number reads as the masculine cardinal."""
-    return "cardinal-m-plain", [R("-x", "minus →→"), R(0, "=%cardinal-m="), R(1, "ein", NO_ACCENT), R(2, "=%cardinal-m=")]
-
-
-def count():
-    """A cardinal with "ein" for 1, the count inside a number."""
+def count(accent=False):
+    """A cardinal with "ein" for 1, the count inside a number; the accent only marks the 1 of a scale word."""
+    sfx = "-accent" if accent else ""
+    scale_one = ACCENTED["ein"] if accent else "ein"
     rules = [R(i, w) for i, w in enumerate(UNITS)] + [R(t, f"{w}[→→]") for t, w in TENS.items()]
     rules += [R(100, "hundre[ og →→]"), R(200, "←← hundre[ og →→]"), R(1000, "tusen[ og →→]"), R(2000, "←← tusen[ og →→]")]
     for exponent, singular, plural in SCALES:
-        rules += [R(10 ** exponent, f"éin {singular}[ →→]"), R(2 * 10 ** exponent, f"←← {plural}[ →→]")]
-    return "count", rules
+        rules += [R(10 ** exponent, f"{scale_one} {singular}[ →→]"), R(2 * 10 ** exponent, f"←← {plural}[ →→]")]
+    return "count" + sfx, rules
 
 
-def ordinal():
+def ordinal(accent=False):
+    sfx = "-accent" if accent else ""
+    scale_one = ACCENTED["ein"] if accent else "ein"
     rules = [R("-x", "minus →→")] + [R(i, w) for i, w in enumerate(FIRST)]
-    rules += [R(20, "tjuande", ORDINAL), R(21, "tjue→%ordinal→")]
-    rules += [R(t, f"{w}→%ordinal-ande→") for t, w in TENS.items() if t > 20]
-    rules += [R(100, "hundre→%ordinal-de→", SILVER_ORD), R(200, "←%count← hundre→%ordinal-de→"),
-              R(1000, "tus→%ordinal-thousand→"), R(2000, "←%count← tus→%ordinal-thousand→")]
+    rules += [R(20, "tjuande", ORDINAL), R(21, f"tjue→%ordinal{sfx}→")]
+    rules += [R(t, f"{w}→%ordinal{sfx}-ande→") for t, w in TENS.items() if t > 20]
+    rules += [R(100, f"hundre→%ordinal{sfx}-de→", SILVER_ORD), R(200, f"←%count{sfx}← hundre→%ordinal{sfx}-de→"),
+              R(1000, f"tus→%ordinal{sfx}-thousand→"), R(2000, f"←%count{sfx}← tus→%ordinal{sfx}-thousand→")]
     for exponent, singular, plural in SCALES:
-        rules += [R(10 ** exponent, f"[éin ]{singular}→%ordinal-scale→"),
-                  R(2 * 10 ** exponent, f"←%count← {singular}→%ordinal-scales→")]
-    return [("ordinal", rules),
-            ("ordinal-ande", [R(0, "ande"), R(1, "=%ordinal=")]),
-            ("ordinal-de", [R(0, "de"), R(1, " og =%ordinal=")]),
-            ("ordinal-thousand", [R(0, "ende"), R(1, "en og =%ordinal=")]),
-            ("ordinal-scale", [R(0, "te"), R(1, " =%ordinal=")]),
-            ("ordinal-scales", [R(0, "te"), R(1, "ar =%ordinal=")])]
+        rules += [R(10 ** exponent, f"[{scale_one} ]{singular}→%ordinal{sfx}-scale→"),
+                  R(2 * 10 ** exponent, f"←%count{sfx}← {singular}→%ordinal{sfx}-scales→")]
+    o = "ordinal" + sfx
+    return [(o, rules),
+            (o + "-ande", [R(0, "ande"), R(1, f"=%{o}=")]),
+            (o + "-de", [R(0, "de"), R(1, f" og =%{o}=")]),
+            (o + "-thousand", [R(0, "ende"), R(1, f"en og =%{o}=")]),
+            (o + "-scale", [R(0, "te"), R(1, f" =%{o}=")]),
+            (o + "-scales", [R(0, "te"), R(1, f"ar =%{o}=")])]
 
 
 def denominator():
@@ -134,15 +139,18 @@ def part_ordinal(name, ending):
     return name, rules + [R(13, "=%no-part="), R(1000000, "milliontedel"[:-3] + ending), R(1000001, "=%no-part=")]
 
 
-sets = [cardinal("cardinal-m", "éin"), cardinal("cardinal-f", "éi"), cardinal("cardinal-n", "eitt"), unaccented(), count()]
-sets += ordinal() + [denominator(), denominator_count(), part_ordinal("part-ordinal-one", "del"), part_ordinal("part-ordinal-other", "delar"), ("no-part", [])]
+sets = [cardinal(name, one, accent) for accent in (False, True)
+        for name, one in (("cardinal-m", "ein"), ("cardinal-f", "ei"), ("cardinal-n", "eitt"))]
+sets += [count(), count(True)] + ordinal() + ordinal(True) + [denominator(), denominator_count(), part_ordinal("part-ordinal-one", "del"), part_ordinal("part-ordinal-other", "delar"), ("no-part", [])]
 SOURCES = {
     "cardinal-m": CARDINAL + ". " + ACCENT,
     "cardinal-f": GENDER,
     "cardinal-n": GENDER,
-    "cardinal-m-plain": NO_ACCENT,
+    **{f"cardinal-{g}-accent": ACCENT for g in "mfn"},
+    "count-accent": CARDINAL,
     "count": CARDINAL,
     "ordinal": ORDINAL + ". " + SILVER_ORD,
+    "ordinal-accent": ACCENT,
     "denominator": FRACTION + ". " + SILVER_FRACTION,
     "denominator-count": SILVER_FRACTION,
     "part-ordinal-one": PART_ORDINAL,
@@ -152,19 +160,22 @@ SOURCES = {
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
 maximum = "9" * 21
+
+
+def pair(name):
+    return [{"ruleset": name, "reason": "standard"}, {"ruleset": name + "-accent", "reason": "variant_spelling"}]
+
+
 block = {
     "source": CLDR + ". Nynorsk counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. "
               + SCALE + ".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                  {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}],
-                     "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"},
-                                              {"ruleset": "cardinal-m-plain", "reason": "variant_spelling"}],
-                                "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}],
-                                "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]},
+        "cardinal": {"variants": pair("cardinal-m"),
+                     "gender": {"masculine": pair("cardinal-m"), "feminine": pair("cardinal-f"),
+                                "neuter": pair("cardinal-n")},
                      "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "0", "maximum": maximum},
+        "ordinal": {"variants": pair("ordinal"), "minimum": "0", "maximum": maximum},
     },
     "decimal": {"word": "komma", "places": 3, "source": CLDR + ", %spellout-cardinal-reale x.x: \"←← komma →→\"."},
     "scientific": {"times": "gonger ti opphøgd i", "source": "Not checked against a grammar."},
