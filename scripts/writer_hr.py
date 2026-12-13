@@ -44,8 +44,10 @@ THOUSAND = (SR.format("tisuću") + ": \"tȉsuću glav. br. broj koji se obiljež
             "pet tisuća uzvanika ]\"; " + SR.format("milijun") + ": \"[ dva milijuna kuna ; pet milijuna uzvanika ]\"; "
             + SR.format("milijarda") + ": \"[ dvije milijarde kuna ]\", \"G milìjārdā/milìjārdī\". The count of «tisuća» and "
             "«milijarda» is feminine, of «milijun» masculine, and the word takes the plural category of its count ("
-            + PLURAL_RULES + "). SILVER: the form after a count that ends in 1 (\"dvadeset jedna tisuću\", \"dvadeset jedan "
-            "milijun\") and the words «bilijun» (10^12) and «bilijarda» (10^15) follow " + CLDR + ", %spellout-cardinal-"
+            + PLURAL_RULES + "). SILVER: the form after a count that ends in 1 (\"dvadeset jedna tisuća\": «tisuću» is the bare numeral for 1000, "
+            "after a count «tisuća» is the noun and «jedna» agrees with it; Matas Ivanković (2020) p. 860: «imenica tisuća (u dvije tisuće), "
+            "broj tisuću (u tisuću kuna)»; no saved source prints 21000) and \"dvadeset jedan "
+            "milijun\" and the words «bilijun» (10^12) and «bilijarda» (10^15) follow " + CLDR + ", %spellout-cardinal-"
             "masculine \"2000: <%spellout-cardinal-feminine< $(cardinal,one{tisuću}few{tisuće}other{tisuća})$[ >>];\", "
             "\"1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijun}few{milijuna}other{milijuna})$[ >>];\"")
 SIX_HUNDRED = (HJP.format("šeststo") + ": \"šȇststo br. (glavni)\", \"broj šest stotina koji se obilježava brojkom 600\"; "
@@ -126,6 +128,11 @@ def gform(word, g):
     return word[:-1] + ("a" if g == "f" else "e" if word.endswith("ći") else "o")
 
 
+def accusative(word, g):
+    """The accusative singular of the feminine ordinal: prvu, treću."""
+    return gform(word, "f")[:-1] + "u"
+
+
 def plural(one, few, other):
     return f"$(cardinal,one{{{one}}}few{{{few}}}other{{{other}}})$"
 
@@ -141,25 +148,26 @@ def cardinal(g, joiner):
               for v, w in TENS.items()]
     rules += [R(v, f"{w}[ →→]", HUNDRED if v == 100 else SIX_HUNDRED if v == 600 else None) for v, w in HUNDREDS.items()]
     rules += [R(1000, "tisuću[ →→]", THOUSAND),
-              R(2000, f"←%cardinal-f{suffix}← {plural('tisuću', 'tisuće', 'tisuća')}[ →→]")]
+              R(2000, f"←%cardinal-f{suffix}← {plural('tisuća', 'tisuće', 'tisuća')}[ →→]")]
     for e, one, few, other, _, count in SCALES:
         rules += [R(10 ** e, f"{one}[ →→]", SCALE if e == 6 else None),
                   R(2 * 10 ** e, f"←%cardinal-{count}{suffix}← {plural(one, few, other)}[ →→]")]
     return name, rules
 
 
-def ordinal(g):
+def ordinal(g, acc=False):
+    gform = accusative if acc else globals()["gform"]
     rules = [R("-x", "minus →→", NEGATIVE)]
     rules += [R(i, gform(w, g), ORDINAL if i == 0 else None) for i, w in enumerate(ORD_FIRST)]
     rules += [R(10 + i, gform(w + "i" if i else "deseti", g)) for i, w in enumerate(TEENS)]
     rules += [R(v, f"[{w} →→|{gform(w + 'i', g)}]") for v, w in TENS.items()]
     rules += [R(v, f"[{w} →→|{gform(w + 'ti', g)}]", ORD_ROUND if v == 100 else None) for v, w in HUNDREDS.items()]
     rules += [R(1000, f"[tisuću →→|{gform('tisućiti', g)}]"),
-              R(2000, f"[←%cardinal-f← {plural('tisuću', 'tisuće', 'tisuća')} →→|←%cardinal-f← {gform('tisućiti', g)}]")]
+              R(2000, f"[←%cardinal-f← {plural('tisuća', 'tisuće', 'tisuća')} →→|←%cardinal-f← {gform('tisućiti', g)}]")]
     for e, one, few, other, word, count in SCALES:
         rules += [R(10 ** e, f"[{one} →→|{gform(word, g)}]"),
                   R(2 * 10 ** e, f"[←%cardinal-{count}← {plural(one, few, other)} →→|←%cardinal-{count}← {gform(word, g)}]")]
-    return f"ordinal-{g}", rules
+    return f"ordinal-{g}-acc" if acc else f"ordinal-{g}", rules
 
 
 PARTS = {2: "polovin", 3: "trećin", 4: "četvrtin", 5: "petin", 6: "šestin", 7: "sedmin", 8: "osmin", 9: "devetin",
@@ -181,7 +189,7 @@ def part(category):
 sets = []
 for g in ("m", "f", "n"):
     sets += [cardinal(g, False), cardinal(g, True)]
-sets += [ordinal(g) for g in ("m", "f", "n")]
+sets += [ordinal(g) for g in ("m", "f", "n")] + [ordinal("f", acc=True)]
 sets += [part(c) for c in ("one", "few", "other")] + [("no-part", [])]
 
 
@@ -206,6 +214,8 @@ def ruleset_source(name):
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
     if name.startswith("part"):
         return FRACTION + ". " + PART_NOTE
+    if name == "ordinal-f-acc":
+        return SCIENTIFIC + ". The rule set is the feminine ordinal in the accusative"
     if name.startswith("ordinal"):
         return ORDINAL + ". " + ORD_ROUND + ". " + ORD_2000
     if name.endswith("-sesto"):
@@ -224,6 +234,13 @@ def ordinals(g):
     return [{"ruleset": f"ordinal-{g}", "reason": "standard"}]
 
 
+SCIENTIFIC = (HJP.format("milijun") + ": \"broj 10 na šestu potenciju, 10 6\"; " + HJP.format("milijarda") + ": \"broj 10 na devetu potenciju\" "
+              "(the exponent is the accusative of the feminine ordinal after «na», before «potenciju»). SILVER: the other exponents "
+              "(the accusative -u of every feminine ordinal), «puta» between the mantissa and «deset», and «minus» before a negative "
+              "exponent (\"na minus četvrtu potenciju\") and before a negative number follow " + CLDR + " «minus» and no saved text prints them. "
+              "The mantissa reads its decimals digit by digit after «zarez»")
+SCIENTIFIC_SHORT = ("SILVER: ovos-number-parser numbers_hr.py writes the exponent as the cardinal with no «potenciju» "
+                    "(\"četiri puta deset na jedan\", \"jedan puta deset na minus četiri\"); no saved text prints this form")
 maximum = "9" * 18
 block = {
     "source": CLDR + "; " + SR.format("tisuću") + "; " + HJP.format("dvije") + "; " + HRWIKI + ". Croatian counts in the "
@@ -239,6 +256,9 @@ block = {
     },
     "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": PLURAL_RULES},
                {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": PLURAL_RULES}],
+    "scientific": {"times": "puta deset na", "mantissa": "digits", "exponent": "ordinal-f-acc", "after": "potenciju",
+                   "source": SCIENTIFIC,
+                   "variants": [{"names": ["kratko"], "exponent": "cardinal-m", "after": "", "source": SCIENTIFIC_SHORT}]},
     "decimal": {"word": "zarez", "places": 3, "read": "number", "source": DECIMAL},
     "fraction": {"mixed": False, "limit": 10, "single": "jedna {denominator}", "named": {},
                  "denominator": "{cardinal}", "numerator": "cardinal-f",
