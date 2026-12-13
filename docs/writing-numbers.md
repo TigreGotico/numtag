@@ -78,6 +78,13 @@ Swiss French writes "huitante" first, the word of Vaud, Fribourg and Valais, and
 []
 ```
 
+French writes the ordinal of a hundred plus one with no "et" first. The spelling with "et", which the Académie 9e allows («souvent précédé de et»), is named `etunieme`:
+
+```python
+>>> [(s.text, sorted(s.names)) for s in spell("301", "fr-FR", form="ordinal") if "etunieme" in s.names]
+[('trois cent et unième', ['etunieme'])]
+```
+
 German has year rules. A year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
 
 ```python
