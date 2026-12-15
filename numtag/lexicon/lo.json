@@ -1,0 +1,43 @@
+{
+  "format_version": 32,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-cardinal: the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value."},
+    "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/lo.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
+    "group_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/lo.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>.</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF lo.xml (CLDR version 44) (scripts/cldr/lo.xml). CLDR lo.xml writes the zero, the minus word, the decimal word, the words of 100 to 10^6 and the ordinal prefix in the Thai script (ศูนย์, ลบ, จุด, ร้อย, พัน, หมื่น, แสน, ล้าน, ที่). The writer replaces each with the Lao word; the source of each replacement is in the rule set source.",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback. «ศูนย์» is «ສູນ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ສູນ», Etymology 3, Numeral: \"# [[zero]].\"; en.wiktionary, Module:number list/data/lo (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json): 'numbers[0] = { cardinal = \"ສູນ\", }'; «ลบ» is «ລົບ»: lo.wikipedia, «ຈຳນວນຖ້ວນ» (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json): \"[[ຈຳນວນທຳມະຊາດ]]ລົບ ([[−1]], −2, −3, ...)\": the negative numbers are the natural numbers with «ລົບ»; «จุด» is «ຈຸດ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ຈຸດ»: \"# [[point]] (location, position)\", the derived term \"ຈຸດທົດສະນິຍົມ<t:[[decimal point]]>\"; «ร้อย» is «ຮ້ອຍ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ຮ້ອຍ», Numeral: \"# [[hundred]]\"; en.wiktionary, Module:number list/data/lo (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json): 'numbers[100] = { cardinal = { \"ຮ້ອຍ\", \"ຮ້ອຽ\" } }'; «พัน» is «ພັນ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ພັນ», Numeral: \"# [[thousand]]\"; en.wiktionary, Module:number list/data/lo (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json): 'numbers[1000] = { cardinal = { \"ພັນ\" } }'; «หมื่น» is «ໝື່ນ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ໝື່ນ», Numeral: \"# {{cln|lo|cardinal numbers}} [[ten thousand]]\"; «แสน» is «ແສນ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ແສນ», Numeral: \"# {{cln|lo|cardinal numbers}} [[hundred thousand]]\"; «ล้าน» is «ລ້ານ»: en.wiktionary (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json), «ລ້ານ», Etymology 1, Number: \"# [[million]]\"", "rules": [
+        {"value": "-x", "text": "ລົບ​→→;"},
+        {"value": "0", "text": "ສູນ;"},
+        {"value": "1", "text": "ໜຶ່ງ;"},
+        {"value": "2", "text": "ສອງ;"},
+        {"value": "3", "text": "ສາມ;"},
+        {"value": "4", "text": "ສີ່;"},
+        {"value": "5", "text": "ຫ້າ;"},
+        {"value": "6", "text": "ຫົກ;"},
+        {"value": "7", "text": "ເຈັດ;"},
+        {"value": "8", "text": "ແປດ;"},
+        {"value": "9", "text": "ເກົ້າ;"},
+        {"value": "10", "text": "ສິບ[​→%alt-ones→];"},
+        {"value": "20", "text": "ຊາວ[​→%alt-ones→];"},
+        {"value": "30", "text": "←←​ສິບ[​→%alt-ones→];"},
+        {"value": "100", "text": "←←​ຮ້ອຍ[​→→];"},
+        {"value": "1000", "text": "←←​ພັນ[​→→];"},
+        {"value": "10000", "text": "←←​ໝື່ນ[​→→];"},
+        {"value": "100000", "text": "←←​ແສນ[​→→];"},
+        {"value": "1000000", "text": "←←​ລ້ານ[​→→];"}
+      ]},
+      "alt-ones": {"source": "CLDR RBNF lo.xml (CLDR version 44), %alt-ones, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "ເອັດ;"},
+        {"value": "2", "text": "=%spellout-cardinal=;"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback. «ที่» is «ທີ່»: en.wiktionary, Module:number list/data/lo (Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json): 'num.ordinal = { \"ທີ່\" .. (num.cardinal[1] or num.cardinal) }'", "rules": [
+        {"value": "0", "text": "ທີ່​=%spellout-cardinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "ຈຸດ", "places": 3, "read": "digits", "source": "CLDR RBNF lo.xml (CLDR version 44), %spellout-cardinal \"x.x: ←←​จุด​→→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with U+200B."}
+  }
+}
