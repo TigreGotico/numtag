@@ -411,5 +411,64 @@
    "plural": true,
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000000000000: <%spellout-cardinal-feminine< biliarë[ e >>];\""
   }
- ]
+ ],
+  "writer": {
+    "source": "CLDR RBNF sq.xml (CLDR version 44) (scripts/cldr/sq.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal-masculine": {"source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-masculine, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "minus →→;"},
+        {"value": "0", "text": "zero;"},
+        {"value": "1", "text": "një;"},
+        {"value": "2", "text": "dy;"},
+        {"value": "3", "text": "tre;"},
+        {"value": "4", "text": "katër;"},
+        {"value": "5", "text": "pesë;"},
+        {"value": "6", "text": "gjashtë;"},
+        {"value": "7", "text": "shtatë;"},
+        {"value": "8", "text": "tetë;"},
+        {"value": "9", "text": "nëntë;"},
+        {"value": "10", "text": "dhjetë;"},
+        {"value": "11", "text": "→%spellout-cardinal-masculine→mbëdhjetë;"},
+        {"value": "20", "text": "njëzet[ e →→];"},
+        {"value": "30", "text": "tridhjetë[ e →→];"},
+        {"value": "40", "text": "dyzet[ e →→];"},
+        {"value": "50", "text": "←%spellout-cardinal-feminine←dhjetë[ e →→];"},
+        {"value": "100", "text": "←%spellout-cardinal-masculine←qind[ e →→];"},
+        {"value": "1000", "text": "←%spellout-cardinal-masculine← mijë[ e →→];"},
+        {"value": "1000000", "text": "një milion[ e →→];"},
+        {"value": "2000000", "text": "←%spellout-cardinal-feminine← milionë[ e →→];"},
+        {"value": "1000000000", "text": "një miliar[ e →→];"},
+        {"value": "2000000000", "text": "←%spellout-cardinal-feminine← miliarë[ e →→];"},
+        {"value": "1000000000000", "text": "një bilion[ e →→];"},
+        {"value": "2000000000000", "text": "←%spellout-cardinal-feminine← bilionë[ e →→];"},
+        {"value": "1000000000000000", "text": "një biliar[ e →→];"},
+        {"value": "2000000000000000", "text": "←%spellout-cardinal-feminine← biliarë[ e →→];"}
+      ]},
+      "spellout-cardinal-feminine": {"source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-feminine, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "minus →→;"},
+        {"value": "0", "text": "zero;"},
+        {"value": "1", "text": "një;"},
+        {"value": "2", "text": "dy;"},
+        {"value": "3", "text": "tri;"},
+        {"value": "4", "text": "=%spellout-cardinal-masculine=;"},
+        {"value": "20", "text": "njëzet[ e →→];"},
+        {"value": "30", "text": "tridhjetë[ e →→];"},
+        {"value": "40", "text": "dyzet[ e →→];"},
+        {"value": "50", "text": "←%spellout-cardinal-feminine←dhjetë[ e →→];"},
+        {"value": "100", "text": "←%spellout-cardinal-masculine←qind[ e →→];"},
+        {"value": "1000", "text": "←%spellout-cardinal-masculine← mijë[ e →→];"},
+        {"value": "1000000", "text": "një milion[ e →→];"},
+        {"value": "2000000", "text": "←%spellout-cardinal-feminine← milionë[ e →→];"},
+        {"value": "1000000000", "text": "një miliar[ e →→];"},
+        {"value": "2000000000", "text": "←%spellout-cardinal-feminine← miliarë[ e →→];"},
+        {"value": "1000000000000", "text": "një bilion[ e →→];"},
+        {"value": "2000000000000", "text": "←%spellout-cardinal-feminine← bilionë[ e →→];"},
+        {"value": "1000000000000000", "text": "një biliar[ e →→];"},
+        {"value": "2000000000000000", "text": "←%spellout-cardinal-feminine← biliarë[ e →→];"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal-masculine", "reason": "standard", "source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-masculine"}], "gender": {"masculine": [{"ruleset": "spellout-cardinal-masculine", "reason": "standard", "source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-masculine"}], "feminine": [{"ruleset": "spellout-cardinal-feminine", "reason": "standard", "source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-feminine"}]}, "maximum": "999999999999999999"}},
+    "decimal": {"word": "presje", "places": 3, "read": "digits", "source": "CLDR RBNF sq.xml (CLDR version 44), %spellout-cardinal-masculine \"x.x: ←← presje →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
 }

@@ -1271,5 +1271,43 @@
    "role": "ordinal_suffix",
    "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Vicordaj nombrovortoj ricevas J-finaĵon kaj N-finaĵon same kiel ordinaraj A-vortoj\"; PMEG 23.1.2 Nombraj vortetoj – uzado (bertilow.com/pmeg/gramatiko/nombroj/vortetoj/uzado.html): \"Sed multe pli ofte oni uzas la skribon 1-a de Majo.\""
   }
- ]
+ ],
+  "writer": {
+    "source": "CLDR RBNF eo.xml (CLDR version 44) (scripts/cldr/eo.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF eo.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "minus →→;"},
+        {"value": "0", "text": "nulo;"},
+        {"value": "1", "text": "unu;"},
+        {"value": "2", "text": "du;"},
+        {"value": "3", "text": "tri;"},
+        {"value": "4", "text": "kvar;"},
+        {"value": "5", "text": "kvin;"},
+        {"value": "6", "text": "ses;"},
+        {"value": "7", "text": "sep;"},
+        {"value": "8", "text": "ok;"},
+        {"value": "9", "text": "naŭ;"},
+        {"value": "10", "text": "dek[ →→];"},
+        {"value": "20", "text": "←←dek[ →→];"},
+        {"value": "100", "text": "cent[ →→];"},
+        {"value": "200", "text": "←←cent[ →→];"},
+        {"value": "1000", "text": "mil[ →→];"},
+        {"value": "2000", "text": "←← mil[ →→];"},
+        {"value": "1000000", "text": "miliono[ →→];"},
+        {"value": "2000000", "text": "←← milionoj[ →→];"},
+        {"value": "1000000000", "text": "miliardo[ →→];"},
+        {"value": "2000000000", "text": "←← miliardoj[ →→];"},
+        {"value": "1000000000000", "text": "biliono[ →→];"},
+        {"value": "2000000000000", "text": "←← bilionoj[ →→];"},
+        {"value": "1000000000000000", "text": "biliardo[ →→];"},
+        {"value": "2000000000000000", "text": "←← biliardoj[ →→];"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF eo.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "=%spellout-cardinal=a;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF eo.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF eo.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "komo", "places": 3, "read": "digits", "source": "CLDR RBNF eo.xml (CLDR version 44), %spellout-cardinal \"x.x: ←← komo →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
 }

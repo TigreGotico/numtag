@@ -2335,9 +2335,14 @@ if lang in writer_rbnf.TABLE:
                             f"above the maximum {_block['forms']['cardinal']['maximum']}, so from there the rules write digits, not words. "
                             "numtag raises OutOfRangeError, a ValueError; ovos-number-parser writes the digits, or raises "
                             "NotImplementedError for an ordinal that holds digits.")
+    for _kind, (_top, _reason) in writer_rbnf.TABLE[lang].get("maximum", {}).items():
+        SRC[f"rbnf_maximum_{_kind}"] = (f"{writer_rbnf.cldr_name(lang)}, %{writer_rbnf.TABLE[lang][_kind]}: {_reason}. numtag raises "
+                                        "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
 def category_rbnf(row, got):
     if "out" in got and row.get("out") == rbnf_unrolled(row): return "rbnf_rollback"
     maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
+    if (got == {"err": "ValueError"} and row["arg"] > int(maximum) and "out" in row
+            and rbnf_form(row) in writer_rbnf.TABLE[lang].get("maximum", {})): return f"rbnf_maximum_{rbnf_form(row)}"
     if got == {"err": "ValueError"} and row["arg"] > int(maximum) and (
             row.get("err") == "NotImplementedError" or any(char.isdigit() for char in str(row.get("out")))): return "rbnf_fallback"
     return None
