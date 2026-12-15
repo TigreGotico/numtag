@@ -1,0 +1,125 @@
+"""The adapter rules that consumers of numtag need: the ``number`` of a mention, ``numbers_to_digits``,
+``spell`` of a Python number, Eastern digits and underscores. Each expected value is typed by hand
+from the tests of ovos-number-parser (test_numtag_readers.py, test_numtag_writers.py)."""
+import sys
+import unittest
+from decimal import Decimal
+
+import numtag
+from numtag.pynumber import digit_string
+from numtag import InvalidNumberError, UnsupportedLanguageError, numbers_to_digits, spell, tag_numbers
+
+
+def number(text: str, lang: str = "en"):
+    return tag_numbers(text, lang)[0].number
+
+
+class TestNumber(unittest.TestCase):
+    def test_types(self):
+        self.assertIs(type(number("two hundred and five")), int)
+        self.assertEqual(number("two point five"), 2.5)
+        self.assertEqual(number("one third"), 1 / 3)
+
+    def test_a_float_that_drops_the_point_rounds_half_up(self):
+        # 12000000000000000345.5 has no float with the .5, so the value is the whole number rounded half up
+        self.assertEqual(number("12000000000000000345.5"), 12000000000000000346)
+        self.assertEqual(number("-12000000000000000345.25"), -12000000000000000345)
+
+    def test_a_value_past_float_range_rounds_half_up_and_never_raises(self):
+        # 400 nines and one half is 10**400 - 1/2, which rounds half up to 10**400
+        nines = "9" * 400
+        self.assertEqual(number(nines + ".5"), 10 ** 400)
+        self.assertEqual(number("-" + nines + ".5"), -(10 ** 400))
+        self.assertEqual(len(numbers_to_digits(nines + " y medio", "es")), 401)
+
+    def test_a_digit_run_str_cannot_write_is_none(self):
+        for text in ("0." + "9" * 5000, "0," + "9" * 5000):
+            self.assertIsNone(number(text, "pt"))
+        self.assertIsNone(number("9" * (sys.get_int_max_str_digits() + 1)))
+
+    def test_it_is_no_field(self):
+        mention = tag_numbers("five", "en")[0]
+        self.assertEqual(mention, tag_numbers("five", "en")[0])
+        self.assertNotIn("number", mention.__dataclass_fields__)
+
+
+class TestNumbersToDigits(unittest.TestCase):
+    def test_digits_and_ordinals_stay_as_written(self):
+        self.assertEqual(numbers_to_digits("Version 2.0 is the third of five", "en"), "Version 2.0 is the third of 5")
+
+    def test_ordinals_become_digits_when_asked(self):
+        text = "the twenty-first of march"
+        self.assertEqual(numbers_to_digits(text, "en", ordinals=True), "the 21 of march")
+        self.assertEqual(numbers_to_digits(text, "en"), text)
+
+    def test_a_sign_word_gives_the_signed_value(self):
+        self.assertEqual(numbers_to_digits("minus five degrees", "en"), "-5 degrees")
+
+    def test_eastern_digits_become_western_digits(self):
+        self.assertEqual(numbers_to_digits("٠٠٧ and ١٢٫٥", "en"), "007 and 12.5")
+
+    def test_portuguese_keeps_the_words_of_a_fraction(self):
+        self.assertEqual(numbers_to_digits("dois e meio", "pt"), "2 e meio")
+        self.assertEqual(numbers_to_digits("doze vinte e cinco avos", "pt"), "12 25 avos")
+        self.assertEqual(numbers_to_digits("dois milhões e meio de euros", "pt"), "2500000 de euros")
+        self.assertEqual(numbers_to_digits("dois milhões e um quarto", "pt-BR"), "2000000 e 1 quarto")
+
+    def test_other_languages_write_a_fraction_as_its_decimal(self):
+        self.assertEqual(numbers_to_digits("one third of the cake", "en"), f"{1 / 3} of the cake")
+
+    def test_a_german_time_with_a_point_takes_a_colon(self):
+        self.assertEqual(numbers_to_digits("um 13.30 Uhr", "de"), "um 13:30 Uhr")
+        self.assertEqual(numbers_to_digits("um 5.3 Uhr", "de"), "um 5:30 Uhr")
+        self.assertEqual(numbers_to_digits("um 13.30 PM", "de"), "um 13:30 PM")
+        self.assertEqual(numbers_to_digits("um 13.30 Uhrzeit", "de"), "um 13.30 Uhrzeit")
+        self.assertEqual(numbers_to_digits("um 13.30 Uhr", "en"), "um 13.30 Uhr")
+
+    def test_a_language_with_no_lexicon_raises(self):
+        with self.assertRaises(UnsupportedLanguageError):
+            numbers_to_digits("둘", "ko")
+
+
+class TestNativeDigitsAndUnderscore(unittest.TestCase):
+    def test_eastern_digits_read_when_asked_and_keep_their_offsets(self):
+        text = "twenty_one and ٣"
+        self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "en", native_digits=True)],
+                         [("twenty_one", "21"), ("٣", "3")])
+        self.assertEqual([m.value for m in tag_numbers(text, "en")], ["21"])
+        for m in tag_numbers(text, "en", native_digits=True):
+            self.assertEqual(text[slice(*m.char_span)], m.text)
+            self.assertTrue(all(text[slice(*p.char_span)] == p.text for p in m.parts))
+
+    def test_a_language_that_reads_its_own_digits_is_the_same_with_the_option(self):
+        self.assertEqual(tag_numbers("١٢٬٣٤٥٫٦ دينار", "ar"), tag_numbers("١٢٬٣٤٥٫٦ دينار", "ar", native_digits=True))
+
+    def test_an_underscore_between_words_is_a_space_and_next_to_a_digit_is_none(self):
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("one_hundred_and_five", "en")],
+                         [("one_hundred_and_five", "105")])
+        self.assertEqual([m.value for m in tag_numbers("item_5 and x_1", "en")], ["5", "1"])
+
+
+class TestSpellOfAPythonNumber(unittest.TestCase):
+    def say(self, value, lang="id"):
+        return spell(value, lang)[0].text
+
+    def test_an_int_a_float_and_a_decimal_are_their_digit_strings(self):
+        self.assertEqual(self.say(0), "nol")
+        self.assertEqual(self.say(-12), "minus dua belas")
+        self.assertEqual(self.say(2.0, "en"), "two")
+        self.assertEqual(self.say(Decimal("2.25"), "en"), "two point two five")
+        self.assertEqual(self.say(Decimal("2.50"), "en"), "two point five")
+
+    def test_a_float_with_an_exponent_has_no_exponent(self):
+        self.assertEqual(self.say(1e-05, "en"), "zero point zero zero zero zero one")
+        self.assertEqual(digit_string(1e-05), "0.00001")
+        self.assertEqual(digit_string(-0.0), "0")
+        self.assertEqual(digit_string(Decimal("1E+3")), "1000")
+
+    def test_a_float_that_is_not_finite_raises(self):
+        for value in (float("inf"), float("nan")):
+            with self.assertRaises(InvalidNumberError):
+                spell(value, "en")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -15,6 +15,7 @@ from functools import cache
 
 from numtag import digits
 from numtag.mention import Scale
+from numtag.pynumber import digit_string
 from numtag.lexicon import UnsupportedLanguageError, load, writer_block
 from numtag.tagger import lexicon_name, place_of, writer_languages
 from numtag.tokenize import SOFT_HYPHEN
@@ -407,13 +408,16 @@ def _round(whole: str, fraction: str, places: int) -> tuple[str, str]:
     return digits.normalise(kept[:len(kept) - places]), kept[len(kept) - places:].rstrip("0") if places else ""
 
 
-def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None,
+def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None,
           case: str | None = None, scale=None, places: int | None = None,
           scientific: bool = False, decimals: str | None = None, first: bool = False,
           variant: str | None = None) -> tuple[Spelling, ...]:
     """Every accepted spelling of ``value`` in the language, best first.
 
     ``value`` is a canonical digit string ("21", "-2.5") or a fraction "n/m".
+    An ``int``, a ``float`` or a ``Decimal`` is the digit string of its decimal value, with no
+    exponent and no trailing zeros: 1e-05 is "0.00001", 2.0 is "2", and a ``float`` that is not
+    finite raises ``InvalidNumberError``.
     ``gender`` and ``scale`` select a reading only where the lexicon lists one,
     and any other lexicon ignores them; a ``scale`` other than short or long
     raises ``ValueError``. With no ``scale`` the form reads at
@@ -428,6 +432,8 @@ def spell(value: str, lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gend
     spellings whose ``names`` hold it, or the spellings of the call without
     ``variant`` when no spelling of the number holds it.
     """
+    if not isinstance(value, str):
+        value = digit_string(value)
     writer = _writer(lexicon_name(lang))
     form = SpokenForm(form)
     if gender is not None and gender not in GENDERS:

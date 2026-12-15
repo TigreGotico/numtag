@@ -55,6 +55,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `cardinal_count_top` | integer | `3` | The largest scale exponent whose cardinal counts a larger scale word. With `3`, "mil e quinhentos milhões" is 1500 × 10^6. With `5`, a cardinal up to the 10^5 scale word also counts a larger one: hi "एक लाख खरब" is 10^5 × 10^11. | hi: `5` |
 | `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a prefix of `clitic_prefix` comes off. | ar: `3` |
 | `clock_half` | boolean | `false` | A half right before a number names the half hour before that hour ("halb drei" is 2:30), so the half is no number of its own. | de: `true` |
+| `fraction_words_kept` | boolean | `false` | `numbers_to_digits` writes the counts of a fraction in digits and keeps its fraction words ("dois e meio" is "2 e meio"). With `false` it writes the value ("one third" is "0.3333333333333333"). | pt-PT: `true` |
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
 | `compound_shared_letter` | boolean | `false` | Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen"). | sv: `true` |
@@ -143,6 +144,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `class_noun` | yes | A singular noun that names a class after a collective ("milhar"). | pt-PT: `["milhar"]` |
 | `clitic_prefix` | no | A prefix glued to a number word that is no part of the number: an article or a preposition (ar "ال" in "الثالث"). | ar: `["ال", "بال", "لل"]` |
 | `clock_abbreviation` | no | A clock word that is an abbreviation, so its period joins it to the digits after it ("kl. 14.30"). It is also a `clock_before` word. | fi: `["klo"]` |
+| `clock_colon_after` | no | A word after an hour and minutes written with a point that `numbers_to_digits` rewrites with a colon ("13.30 Uhr" is "13:30 Uhr"). A word of letters needs a space before it and no letter after it. | de: `["Uhr", "pm"]` |
 | `clock_after` | no | A word after an hour and minutes written with a point, with the same effect ("14.30 Uhr"). | pt-PT: `["h"]` |
 | `clock_before` | no | A word before an hour and minutes written with a point, which then read as a time and no number ("um 14.30"). | pt-PT: `["às", "à"]` |
 | `count_of` | no | A word between a count and its scale word ("de" in "douăzeci de mii"). | ro: `["de"]` |
