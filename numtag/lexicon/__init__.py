@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 30
+FORMAT_VERSION = 31
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -381,6 +381,10 @@ class Lexicon:
     # A half right before a number names the half hour before that hour:
     # German "halb drei" is 2:30, so the half is no number of its own.
     clock_half: bool = False
+    # "dois e meio": numbers_to_digits writes the counts of a fraction in digits and keeps its fraction words.
+    fraction_words_kept: bool = False
+    # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
+    clock_colon_after: tuple[str, ...] = ()
     script: Script = Script()
     # "petindvajset", "pětadvacet": a unit, then the joiner as this policy
     # says, then a round ten, all parts of one compound word.
@@ -675,6 +679,7 @@ DEFAULT_SETTINGS = {
     "point_decimal": False,
     "half_of_scale": False,
     "clock_half": False,
+    "fraction_words_kept": False,
     "compound_parts_by_role": False,
     "denominator_suffix_joiner": "",
     "bare_noun_counts_one": False,
@@ -726,6 +731,7 @@ DEFAULT_WORDS = {
     "clock_before": [],
     "clock_abbreviation": [],
     "clock_after": [],
+    "clock_colon_after": [],
     "ordinal_particle": [],
     "fraction_over": [],
     "fraction_over_one": [],
@@ -1228,6 +1234,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                                        if e.role == "ordinal" and e.bound),
         half_of_scale=settings["half_of_scale"],
         clock_half=settings["clock_half"],
+        fraction_words_kept=settings["fraction_words_kept"],
+        clock_colon_after=tuple(words["clock_colon_after"]),
         script=script,
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
         compound_parts_by_role=settings["compound_parts_by_role"],

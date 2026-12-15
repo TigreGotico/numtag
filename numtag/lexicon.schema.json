@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 30",
+  "title": "numtag lexicon, format version 31",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 30
+      "const": 31
     },
     "extends": {
       "type": "string"
@@ -19,6 +19,7 @@
         "bidi_controls": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "clitic_min_rest": {"properties": {"value": {"type": "integer", "minimum": 0, "default": 1}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "clock_half": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "fraction_words_kept": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "comma_between_classes": {"properties": {"value": {"type": "boolean"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_parts_by_role": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "denominator_suffix_joiner": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
@@ -106,6 +107,7 @@
         "clitic_prefix": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "clock_abbreviation": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "clock_after": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "clock_colon_after": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "clock_before": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "count_of": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "date_month": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

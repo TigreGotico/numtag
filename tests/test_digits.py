@@ -160,13 +160,16 @@ class TestRational(unittest.TestCase):
 
 
 class TestNoNumberTypesInThePackage(unittest.TestCase):
-    """A value never passes through float, Decimal or Fraction, and through int only in divide_whole."""
+    """A value never passes through float, Decimal or Fraction, and through int only in divide_whole, except in
+    pynumber.py, the boundary to Python numbers."""
 
     def test_package_source_uses_none_of_them(self):
         """Code tokens only: comments and docstrings may name the types, and
         ``int`` may annotate an exponent; it may never convert."""
         hits, files = [], sorted(PACKAGE.rglob("*.py"))
         for path in files:
+            if path.name == "pynumber.py":  # the boundary where a value becomes a Python number
+                continue
             with path.open("rb") as source:
                 hits += [f"{path.name}:{line}" for line in _forbidden_uses(source.readline)]
         # divide_whole divides exact Python ints and converts the result back to digits

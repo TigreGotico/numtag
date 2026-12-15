@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `30`. Required. |
+| `format_version` | The integer `31`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 30. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 31. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -70,6 +70,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
+| `fraction_words_kept` | boolean | `false` | `numbers_to_digits` writes the counts of a fraction in digits and keeps its fraction words ("dois e meio" is "2 e meio"). With `false` it writes the value ("one third" is "0.3333333333333333"). | pt-PT: `true` |
 | `ordinal_composes_by_place` | boolean | `false` | A plural ordinal that the count and the ordinal word compose is the ordinal, not a fraction: the count must end above the place of the ordinal word, and a ten word before a unit composes none ("двадцать третьих" is the 23rd, "десять третьих" is 10/3, "пять десятых" is 5/10). | ru: `true` |
 | `fraction_of_scale` | boolean | `false` | A fraction before "de" and a scale noun takes that part of it ("um quarto de milhão" is 250000). | pt-PT: `true` |
 | `glued_denominator_alone` | boolean | `false` | With `glued_denominators`: the glued part word with no number before it is one part of the product ("háromszázad" is 1/300). `false` where it names no number. | de: `true` |
@@ -145,6 +146,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `clock_abbreviation` | no | A clock word that is an abbreviation, so its period joins it to the digits after it ("kl. 14.30"). It is also a `clock_before` word. | fi: `["klo"]` |
 | `clock_after` | no | A word after an hour and minutes written with a point, with the same effect ("14.30 Uhr"). | pt-PT: `["h"]` |
 | `clock_before` | no | A word before an hour and minutes written with a point, which then read as a time and no number ("um 14.30"). | pt-PT: `["às", "à"]` |
+| `clock_colon_after` | no | A word after an hour and minutes written with a point that `numbers_to_digits` rewrites with a colon ("13.30 Uhr" is "13:30 Uhr"). A word of letters needs a space before it and no letter after it. | de: `["Uhr", "pm", "a.m.", "p.m."]` |
 | `count_of` | no | A word between a count and its scale word ("de" in "douăzeci de mii"). | ro: `["de"]` |
 | `date_month` | no | Month names before which the period after digits ends the year of a date ("2008. február"). | hu: `["január", "február", "március"]` |
 | `decimal_marker` | yes | The words that start the fraction part ("vírgula", "point"). | pt-PT: `["vírgula", "virgula"]` |
