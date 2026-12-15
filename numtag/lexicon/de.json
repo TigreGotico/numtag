@@ -1,5 +1,5 @@
 {
-  "format_version": 29,
+  "format_version": 30,
  "settings": {
   "part_glued_to_whole": {
    "value": true,
@@ -136,6 +136,15 @@
     "h"
    ],
    "source": "Duden, \"Uhr\", Beispiele: \"es geschah gegen drei Uhr\", \"der Zug fährt [um] elf Uhr sieben/11:07 Uhr\", Zeichen \"h\". de.wikipedia \"Uhrzeit\": \"Ziffern und Punkte werden aber generell ohne Leerzeichen geschrieben. Beispiele: 9 Uhr, 17:30 Uhr, 0.12 Uhr\". An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
+  },
+  "clock_colon_after": {
+   "value": [
+    "Uhr",
+    "pm",
+    "a.m.",
+    "p.m."
+   ],
+   "source": "de.wikipedia \"Uhrzeit\": \"Ziffern und Punkte werden aber generell ohne Leerzeichen geschrieben. Beispiele: 9 Uhr, 17:30 Uhr, 0.12 Uhr\": a time of day with a point, as speech to text writes it (\"13.30 Uhr\"), is also written with a colon (\"17:30 Uhr\"). SILVER: the 12-hour words \"pm\", \"a.m.\" and \"p.m.\" after the point follow the same rule; no saved source prints them."
   },
   "period_ordinal_before": {
    "value": [

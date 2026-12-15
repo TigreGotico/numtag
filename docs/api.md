@@ -8,18 +8,18 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-nine names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports thirty names: `tag_numbers`, `numbers_to_digits`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
 >>> sorted(numtag.__all__)
-['DigitRun', 'Form', 'InvalidNumberError', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'OutOfRangeError', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
+['DigitRun', 'Form', 'InvalidNumberError', 'Kind', 'MixedMeasure', 'NoWriterError', 'NumberMention', 'OutOfRangeError', 'Part', 'Reason', 'Role', 'Scale', 'Spelling', 'SpellingReason', 'SpokenForm', 'UnsupportedFormError', 'UnsupportedLanguageError', 'VagueKind', 'VagueQuantity', 'capabilities', 'is_canonical_value', 'languages', 'numbers_to_digits', 'revision', 'spell', 'tag_digit_runs', 'tag_mixed_measures', 'tag_numbers', 'tag_vague_quantities', 'writer_languages']
 ```
 
 ## tag_numbers
 
 ```text
-tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]
+tag_numbers(text: str, lang: str, *, scale: Scale | None = None, native_digits: bool = False) -> list[NumberMention]
 ```
 
 `tag_numbers` returns every number in `text` as a list of `NumberMention` objects. The list is in reading order, and no two mentions overlap.
@@ -29,6 +29,7 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberM
 | `text` | The text to read. numtag never changes it. |
 | `lang` | A language tag. `pt-BR` reads Brazilian Portuguese and every other `pt` tag reads European Portuguese. `fr-BE`, `fr-CH`, `en-US` and `ca-ES-valencia` read their own lexicons. Every other `fr` tag reads `fr-FR`, and `no` reads Norwegian Bokmål. Every other tag reads the lexicon of its primary subtag: `de-AT` reads `de`. The README lists the lexicons. The tag may use `-` or `_`, in any case. |
 | `scale` | Optional, keyword only. `Scale.LONG`, `Scale.SHORT`, `"long"` or `"short"`. It replaces the default scale of the language. Read [number-scale.md](number-scale.md). |
+| `native_digits` | Optional, keyword only, default `False`. With `True`, the Arabic-Indic and Extended Arabic-Indic digits read as the digits that they write in every language, and the Arabic decimal separator "٫" as the decimal mark of the language. Without it, a language reads only the digits of its own script (ar, fa, bn, hi, mwr and ne read their own). The `text` of a mention is the text as written. |
 
 `tag_numbers` raises `UnsupportedLanguageError` for a language with no lexicon. It is a subclass of `ValueError`, so a caller can catch it alone and skip the text, or catch `ValueError` for every bad argument. A `scale` that is not a scale raises a plain `ValueError`. An empty value reads the default scale.
 
@@ -45,6 +46,20 @@ Traceback (most recent call last):
 ValueError: 'medium' is not a valid Scale
 >>> tag_numbers("one billion", "en", scale="")[0].number_scale
 <Scale.SHORT: 'short'>
+```
+
+```python
+>>> [(m.text, m.value) for m in tag_numbers("١٢٫٥ and ٣", "en")]
+[]
+>>> [(m.text, m.value) for m in tag_numbers("١٢٫٥ and ٣", "en", native_digits=True)]
+[('١٢٫٥', '12.5'), ('٣', '3')]
+```
+
+An underscore between two letters, or after a combining mark, reads as a space: "twenty_one" is one number, and its span and its text hold the underscore. An underscore next to a digit is no space.
+
+```python
+>>> [(m.text, m.value, m.char_span) for m in tag_numbers("twenty_one", "en")]
+[('twenty_one', '21', (0, 10))]
 ```
 
 At each position, numtag takes the longest number that its grammar can read, from left to right. A number never crosses punctuation other than a hyphen ("twenty-one"). In Portuguese and English, one exception holds: a comma after a scale word can join two classes of one number. Read [rulings.md](rulings.md).
@@ -99,6 +114,43 @@ Two mentions are equal when all their fields are equal, except `confidence`, `re
 >>> b = NumberMention((0, 3), "two", "2", Kind.CARDINAL, Form.WORDS, confidence=0.3)
 >>> a == b
 True
+```
+
+### NumberMention.number
+
+`mention.number` is the value as an `int` or a `float`, for a caller that does arithmetic. It is a property and no field, so equality ignores it. A whole value is an `int`. A fraction mention whose `float` is a whole number of 1 or more is an `int` too. Any other value is the nearest `float`. Where a `float` cannot hold the value (it is infinite, or it has no fraction as a `float`), a decimal rounds half up to an `int`. The property is `None` for a number with more digits than `sys.get_int_max_str_digits()` lets `str` write.
+
+```python
+>>> [m.number for m in tag_numbers("two hundred and five, two point five, one third", "en")]
+[205, 2.5, 0.3333333333333333]
+>>> tag_numbers("12000000000000000345.5", "en")[0].number
+12000000000000000346
+>>> tag_numbers("0." + "9" * 5000, "en")[0].number is None
+True
+```
+
+## numbers_to_digits
+
+```text
+numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str
+```
+
+`numbers_to_digits` returns `text` with each number that is written in words put in digits. Digits stay as written ("Version 2.0", "007"), and the Eastern digits become Western digits. The Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5". A sign word gives the signed value. An ordinal stays, unless `ordinals` is true. A fraction is its decimal value. A number that `NumberMention.number` cannot give stays as written. `lang` and `scale` are as in `tag_numbers`; `lang` raises `UnsupportedLanguageError` for a language with no lexicon.
+
+Two language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
+
+```python
+>>> from numtag import numbers_to_digits
+>>> numbers_to_digits("Version 2.0 is the third of five, minus five and ٠٠٧", "en")
+'Version 2.0 is the third of 5, -5 and 007'
+>>> numbers_to_digits("the twenty-first of march", "en", ordinals=True)
+'the 21 of march'
+>>> numbers_to_digits("one third of the cake", "en")
+'0.3333333333333333 of the cake'
+>>> numbers_to_digits("dois e meio, doze vinte e cinco avos", "pt")
+'2 e meio, 12 25 avos'
+>>> numbers_to_digits("um 13.30 Uhr", "de")
+'um 13:30 Uhr'
 ```
 
 ## Part
@@ -472,10 +524,21 @@ ValueError: an amount takes no scale and no lower bound
 ## spell
 
 ```text
-spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None) -> tuple[Spelling, ...]
+spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None) -> tuple[Spelling, ...]
 ```
 
-`spell` writes a number as words. It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language with a lexicon and no `writer` block raises `NoWriterError`. A language with a writer and no rules for the requested form raises `UnsupportedFormError`. Both are subclasses of `UnsupportedLanguageError`, so a caller that falls back on that class keeps working. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
+`spell` writes a number as words. An `int`, a `float` or a `Decimal` is the digit string of its decimal value, with no exponent and no trailing zeros: 1e-05 is "0.00001", and 2.50 is "2.5". A `float` that is not finite raises `InvalidNumberError`.
+
+```python
+>>> from decimal import Decimal
+>>> from numtag import spell
+>>> spell(21, "en")[0].text, spell(2.5, "en")[0].text, spell(Decimal("2.50"), "en")[0].text
+('twenty-one', 'two point five', 'two point five')
+>>> spell(1e-05, "en", first=True)[0].text
+'zero point zero zero zero zero one'
+```
+
+It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language with a lexicon and no `writer` block raises `NoWriterError`. A language with a writer and no rules for the requested form raises `UnsupportedFormError`. Both are subclasses of `UnsupportedLanguageError`, so a caller that falls back on that class keeps working. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
 
 | Argument | Meaning |
 |---|---|

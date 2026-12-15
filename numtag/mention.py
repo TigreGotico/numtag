@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Union
 
 from numtag.digits import compare
 
@@ -132,6 +132,16 @@ class NumberMention:
     reasons: frozenset[Reason] = field(default=frozenset(), compare=False, kw_only=True)
     parts: Tuple[Part, ...] = field(default=(), compare=False, kw_only=True)
     lang: Optional[str] = field(default=None, compare=False, repr=False, kw_only=True)
+
+    @property
+    def number(self) -> Optional[Union[int, float]]:
+        """The value as an ``int`` or a ``float``, for a caller that does arithmetic; it is no field, so equality
+        ignores it. A whole value is an ``int``. A fraction mention whose ``float`` is a whole number of 1 or more is
+        an ``int`` too. Any other value is the nearest ``float``. Where a ``float`` cannot hold the value (it is
+        infinite, or it has no fraction as a ``float``) a decimal rounds half up to an ``int``. It is None for a
+        number with more digits than ``sys.get_int_max_str_digits()`` allows ``str`` to write."""
+        from numtag.pynumber import to_number
+        return to_number(self.value, self.kind is Kind.FRACTION)
 
     def spoken(self, lang: Optional[str] = None, *, form=None, gender: Optional[str] = None,
                case: Optional[str] = None, scale=None, places: Optional[int] = None) -> tuple:

@@ -1,4 +1,6 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
+import re
+import unicodedata
 from functools import cache, lru_cache
 
 from linguatag import closest_lang, default_region, standardize_lang
@@ -12,6 +14,10 @@ from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
 from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokenize
+
+# The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
+EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
+EASTERN_DECIMAL_MARK = "٫"
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -76,9 +82,23 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset())
 
 
-def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:
-    """Every non-overlapping number in ``text``, in reading order."""
+def _eastern_table(lexicon: Lexicon) -> dict[int, str]:
+    """The Eastern digits as ASCII digits, and the Arabic decimal separator as the decimal mark of the language."""
+    table = {ord(char): str(n) for run in EASTERN_DIGITS for n, char in enumerate(run)}
+    return {**table, ord(EASTERN_DECIMAL_MARK): lexicon.decimal_mark}
+
+
+def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
+                native_digits: bool = False) -> list[NumberMention]:
+    """Every non-overlapping number in ``text``, in reading order. With ``native_digits``, the Arabic-Indic and
+    Extended Arabic-Indic digits read as the digits they write in every language ("١٢" is 12), and
+    the Arabic decimal separator as the decimal mark of the language. An underscore between two letters
+    reads as a space ("twenty_one" is 21)."""
     lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
+    original = text
+    if native_digits:
+        text = text.translate(_eastern_table(lexicon))
+    text = underscores_as_spaces(text)
     tokens = _tokenize(text, lexicon)
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
@@ -104,6 +124,9 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     mentions.sort(key=lambda m: m.char_span)
     for mention in mentions:
         object.__setattr__(mention, "lang", lexicon.lang)  # a frozen mention takes its language here, once
+        if text != original:
+            for part in (mention, *mention.parts):  # the text of a mention is the text as written
+                object.__setattr__(part, "text", original[part.char_span[0]:part.char_span[1]])
     return mentions
 
 
@@ -212,6 +235,19 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
         fractions.append(NumberMention(span, text[first:bottom.end], value.canonical(), Kind.FRACTION, form, gender,
                                        number_scale=scale, parts=parts))
     return [m for m in mentions if m.char_span not in consumed] + fractions
+
+
+def underscores_as_spaces(text: str) -> str:
+    """``text`` with a space for each underscore between two letters, one character for one, so every offset
+    stays the same. A combining mark counts as a letter: hi "दो_सौ" is "दो सौ"."""
+    if "_" not in text:
+        return text
+    chars = list(text)
+    for k in range(1, len(chars) - 1):
+        if chars[k] == "_" and unicodedata.category(chars[k - 1])[0] in "LM" \
+                and unicodedata.category(chars[k + 1])[0] == "L":
+            chars[k] = " "
+    return "".join(chars)
 
 
 def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
