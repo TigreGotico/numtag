@@ -295,8 +295,8 @@ def substitute(name: str, rules: list[dict], words: dict[int, str], feminine: di
         elif feminine and FEMININE_UNITS.match(name) and value < 20:
             if value in feminine["words"]:
                 new = feminine["words"][value] + ";"
-            elif value >= feminine["same_from"] and value in words:
-                new = words[value] + ";"
+            elif value >= feminine["same_from"]:
+                new = feminine["masculine"][name.replace("-f", "-m", 1)][value]
         elif TENS.match(name) and 20 <= value < 100 and value in words:
             new = text[:text.index("]") + 1] + words[value] + ";"
         elif HUNDREDS.match(name) and 100 <= value < 1000 and value in words:
@@ -322,8 +322,11 @@ def build(lect: str) -> dict:
     ar = json.loads((LEXICONS / "ar.json").read_text(encoding="utf-8"))["writer"]
     base = {name: rs["rules"] for name, rs in ar["rulesets"].items() if not name.startswith(("ordinal-", "fraction-"))}
     rules, used = {}, {}
-    for name, rs in base.items():
+    for name, rs in sorted(base.items(), key=lambda item: bool(FEMININE_UNITS.match(item[0]))):
         rules[name], used[name] = substitute(name, rs, words, spec.get("feminine"))
+        if spec.get("feminine") and UNITS.match(name):
+            spec["feminine"].setdefault("masculine", {})[name] = {int(r["value"]): r["text"] for r in rules[name]}
+    rules = {name: rules[name] for name in base}
     # The count before آلاف and ألف: a value of 3000 to 10000 gives the unit before آلاف, and a value of 11000 to
     # 19000 the teen before ألف, in the attributive form that the table writes.
     unit = {v // 1000: w.split()[0] for v, w in words.items() if 3000 <= v <= 10000 and v % 1000 == 0}
@@ -354,9 +357,10 @@ def build(lect: str) -> dict:
     for name in [n for n in rules if n in changed]:
         text = f"{spec['name']} ({lect}): the rule set {name.removesuffix('-thousands')} of ar"
         if used[name]:
-            text += ", with the words of the table: " + "; ".join(cite[v] for v in used[name])
+            text += ", with the words of the table: " + "; ".join(cite[v] for v in used[name] if v in cite)
             if spec.get("feminine") and FEMININE_UNITS.match(name):
-                text += ". " + spec["feminine"]["source"]
+                text += (". From " + str(spec["feminine"]["same_from"]) + " the feminine is the masculine of "
+                         + name.replace("-f", "-m", 1) + ". " + spec["feminine"]["source"])
         if called := sorted(names[c] for c in calls(rules[name]) if c in names):
             text += ". It calls " + ", ".join(called)
         rulesets[names[name]] = {"source": text, "rules": renamed(rules[name], names)}

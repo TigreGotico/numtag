@@ -48,19 +48,19 @@
         {"value": "18", "text": "تمنتعش;"},
         {"value": "19", "text": "تسعتعش;"}
       ]},
-      "unit-f-lect": {"source": "Levantine Arabic (apc): the rule set unit-f of ar, with the words of the table: 2 «تنين» (W \"تنين tnēn\"; B \"تنين tnēn\"; T تنين apc and ajp {{apc-numeral|g=m|tr=tnēn|f=تنتين}}); 3 «تلاتة» (W \"تلاتة talāte (South), تلاتة tlēte (North)\"; B \"تلاتة tlāte (N) talāte (S)\"); 8 «تمانية» (W \"تمانية tamānye (South), تمانة tmēne (North)\"; B \"تمانية / تمانة\"; T تمانية ajp tamanye. The South spelling ships). English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
+      "unit-f-lect": {"source": "Levantine Arabic (apc): the rule set unit-f of ar, with the words of the table: 2 «تنين» (W \"تنين tnēn\"; B \"تنين tnēn\"; T تنين apc and ajp {{apc-numeral|g=m|tr=tnēn|f=تنتين}}); 3 «تلاتة» (W \"تلاتة talāte (South), تلاتة tlēte (North)\"; B \"تلاتة tlāte (N) talāte (S)\"); 8 «تمانية» (W \"تمانية tamānye (South), تمانة tmēne (North)\"; B \"تمانية / تمانة\"; T تمانية ajp tamanye. The South spelling ships). From 3 the feminine is the masculine of unit-m. English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
         {"value": "1", "text": "واحدة;"},
         {"value": "2", "text": "تنتين;"},
         {"value": "3", "text": "تلاتة;"},
-        {"value": "4", "text": "أربع;"},
-        {"value": "5", "text": "خمس;"},
-        {"value": "6", "text": "ست;"},
-        {"value": "7", "text": "سبع;"},
+        {"value": "4", "text": "أربعة;"},
+        {"value": "5", "text": "خمسة;"},
+        {"value": "6", "text": "ستة;"},
+        {"value": "7", "text": "سبعة;"},
         {"value": "8", "text": "تمانية;"},
-        {"value": "9", "text": "تسع;"},
-        {"value": "10", "text": "عشر;"}
+        {"value": "9", "text": "تسعة;"},
+        {"value": "10", "text": "عشرة;"}
       ]},
-      "teen-f-lect": {"source": "Levantine Arabic (apc): the rule set teen-f of ar, with the words of the table: 11 «حدعش» (W \"احدعش (i)ḥdaʕš\"; B \"حدعش ḥdaʕš\"; T حدعش ajp, احدعش \"alternative spelling of حدعش\"); 12 «تنعش» (W \"تنعش tnaʕš\"; B \"تنعش tnaʕš\"; T تنعش ajp {{ajp-IPA|tnaš}}); 13 «تلتعش» (B \"تلتّعش t(a)lattaʕš\"; T تلتعش ajp {{ajp-numeral}} number box 13, \"ثَلَاثَةَ عَشَرَ\"); 14 «أربعتعش» (B \"أربعتش 'arbaʕtaʕš\" (its Arabic cell drops the ع that its romanisation has); T أربعتعش ajp 14); 15 «خمستعش» (B \"خمستعش ḫamᵉstaʕš\"; T خمستعش ajp 15); 16 «ستعش» (B \"ستّعش sittaʕš\"; T ستعش ajp 16); 17 «سبعتعش» (B \"سبعتعش sabᵉʕtaʕš\"; T سبعتعش ajp 17); 18 «تمنتعش» (B \"تمنتعش t(a)mantaʕš\"; T تمنتعش ajp 18); 19 «تسعتعش» (B \"تسعتعش tisᵉʕtaʕš\"; T تسعتعش ajp 19). English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
+      "teen-f-lect": {"source": "Levantine Arabic (apc): the rule set teen-f of ar, with the words of the table: 11 «حدعش» (W \"احدعش (i)ḥdaʕš\"; B \"حدعش ḥdaʕš\"; T حدعش ajp, احدعش \"alternative spelling of حدعش\"); 12 «تنعش» (W \"تنعش tnaʕš\"; B \"تنعش tnaʕš\"; T تنعش ajp {{ajp-IPA|tnaš}}); 13 «تلتعش» (B \"تلتّعش t(a)lattaʕš\"; T تلتعش ajp {{ajp-numeral}} number box 13, \"ثَلَاثَةَ عَشَرَ\"); 14 «أربعتعش» (B \"أربعتش 'arbaʕtaʕš\" (its Arabic cell drops the ع that its romanisation has); T أربعتعش ajp 14); 15 «خمستعش» (B \"خمستعش ḫamᵉstaʕš\"; T خمستعش ajp 15); 16 «ستعش» (B \"ستّعش sittaʕš\"; T ستعش ajp 16); 17 «سبعتعش» (B \"سبعتعش sabᵉʕtaʕš\"; T سبعتعش ajp 17); 18 «تمنتعش» (B \"تمنتعش t(a)mantaʕš\"; T تمنتعش ajp 18); 19 «تسعتعش» (B \"تسعتعش tisᵉʕtaʕš\"; T تسعتعش ajp 19). From 3 the feminine is the masculine of teen-m. English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
         {"value": "11", "text": "حدعش;"},
         {"value": "12", "text": "تنعش;"},
         {"value": "13", "text": "تلتعش;"},
@@ -298,19 +298,19 @@
         {"value": "18", "text": "تمنتعش;"},
         {"value": "19", "text": "تسعتعش;"}
       ]},
-      "unit-f-o-lect": {"source": "Levantine Arabic (apc): the rule set unit-f-o of ar, with the words of the table: 2 «تنين» (W \"تنين tnēn\"; B \"تنين tnēn\"; T تنين apc and ajp {{apc-numeral|g=m|tr=tnēn|f=تنتين}}); 3 «تلاتة» (W \"تلاتة talāte (South), تلاتة tlēte (North)\"; B \"تلاتة tlāte (N) talāte (S)\"); 8 «تمانية» (W \"تمانية tamānye (South), تمانة tmēne (North)\"; B \"تمانية / تمانة\"; T تمانية ajp tamanye. The South spelling ships). English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
+      "unit-f-o-lect": {"source": "Levantine Arabic (apc): the rule set unit-f-o of ar, with the words of the table: 2 «تنين» (W \"تنين tnēn\"; B \"تنين tnēn\"; T تنين apc and ajp {{apc-numeral|g=m|tr=tnēn|f=تنتين}}); 3 «تلاتة» (W \"تلاتة talāte (South), تلاتة tlēte (North)\"; B \"تلاتة tlāte (N) talāte (S)\"); 8 «تمانية» (W \"تمانية tamānye (South), تمانة tmēne (North)\"; B \"تمانية / تمانة\"; T تمانية ajp tamanye. The South spelling ships). From 3 the feminine is the masculine of unit-m-o. English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
         {"value": "1", "text": "واحدة;"},
         {"value": "2", "text": "تنتين;"},
         {"value": "3", "text": "تلاتة;"},
-        {"value": "4", "text": "أربع;"},
-        {"value": "5", "text": "خمس;"},
-        {"value": "6", "text": "ست;"},
-        {"value": "7", "text": "سبع;"},
+        {"value": "4", "text": "أربعة;"},
+        {"value": "5", "text": "خمسة;"},
+        {"value": "6", "text": "ستة;"},
+        {"value": "7", "text": "سبعة;"},
         {"value": "8", "text": "تمانية;"},
-        {"value": "9", "text": "تسع;"},
-        {"value": "10", "text": "عشر;"}
+        {"value": "9", "text": "تسعة;"},
+        {"value": "10", "text": "عشرة;"}
       ]},
-      "teen-f-o-lect": {"source": "Levantine Arabic (apc): the rule set teen-f-o of ar, with the words of the table: 11 «حدعش» (W \"احدعش (i)ḥdaʕš\"; B \"حدعش ḥdaʕš\"; T حدعش ajp, احدعش \"alternative spelling of حدعش\"); 12 «تنعش» (W \"تنعش tnaʕš\"; B \"تنعش tnaʕš\"; T تنعش ajp {{ajp-IPA|tnaš}}); 13 «تلتعش» (B \"تلتّعش t(a)lattaʕš\"; T تلتعش ajp {{ajp-numeral}} number box 13, \"ثَلَاثَةَ عَشَرَ\"); 14 «أربعتعش» (B \"أربعتش 'arbaʕtaʕš\" (its Arabic cell drops the ع that its romanisation has); T أربعتعش ajp 14); 15 «خمستعش» (B \"خمستعش ḫamᵉstaʕš\"; T خمستعش ajp 15); 16 «ستعش» (B \"ستّعش sittaʕš\"; T ستعش ajp 16); 17 «سبعتعش» (B \"سبعتعش sabᵉʕtaʕš\"; T سبعتعش ajp 17); 18 «تمنتعش» (B \"تمنتعش t(a)mantaʕš\"; T تمنتعش ajp 18); 19 «تسعتعش» (B \"تسعتعش tisᵉʕtaʕš\"; T تسعتعش ajp 19). English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
+      "teen-f-o-lect": {"source": "Levantine Arabic (apc): the rule set teen-f-o of ar, with the words of the table: 11 «حدعش» (W \"احدعش (i)ḥdaʕš\"; B \"حدعش ḥdaʕš\"; T حدعش ajp, احدعش \"alternative spelling of حدعش\"); 12 «تنعش» (W \"تنعش tnaʕš\"; B \"تنعش tnaʕš\"; T تنعش ajp {{ajp-IPA|tnaš}}); 13 «تلتعش» (B \"تلتّعش t(a)lattaʕš\"; T تلتعش ajp {{ajp-numeral}} number box 13, \"ثَلَاثَةَ عَشَرَ\"); 14 «أربعتعش» (B \"أربعتش 'arbaʕtaʕš\" (its Arabic cell drops the ع that its romanisation has); T أربعتعش ajp 14); 15 «خمستعش» (B \"خمستعش ḫamᵉstaʕš\"; T خمستعش ajp 15); 16 «ستعش» (B \"ستّعش sittaʕš\"; T ستعش ajp 16); 17 «سبعتعش» (B \"سبعتعش sabᵉʕtaʕš\"; T سبعتعش ajp 17); 18 «تمنتعش» (B \"تمنتعش t(a)mantaʕš\"; T تمنتعش ajp 18); 19 «تسعتعش» (B \"تسعتعش tisᵉʕtaʕš\"; T تسعتعش ajp 19). From 3 the feminine is the masculine of teen-m-o. English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" | 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar", "rules": [
         {"value": "11", "text": "حدعش;"},
         {"value": "12", "text": "تنعش;"},
         {"value": "13", "text": "تلتعش;"},

@@ -28,8 +28,7 @@ FRACTION_WRITERS = [name for name in WRITERS
                     if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction") is not None]
 # The writers that a reader reads back: a writer-only lexicon reads nothing.
 READ_BACK = [name for name in WRITERS if lexicon_module.is_reader(name)]
-READ_BACK_ORDINALS = [name for name in READ_BACK
-                      if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
+READ_BACK_ORDINALS = [name for name in READ_BACK if "ordinal" in writer_module._writer(name).forms]
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -636,7 +635,7 @@ class TestRoundTrip(unittest.TestCase):
         rng = random.Random(7)
         round_numbers = {d * 10 ** k for k in range(1, 13) for d in range(1, 10)} | {10 ** k + 1 for k in range(3, 13)}
         numbers = list(range(0, 1001)) + sorted(round_numbers) + [rng.randint(1001, 10 ** 9) for _ in range(500)]
-        maximum = int(_file(lang)["writer"]["forms"][form].get("maximum") or 10 ** 13)
+        maximum = int(writer_module._writer(lang).forms[form].get("maximum") or 10 ** 13)
         return [number for number in numbers if number <= maximum]
 
     def test_the_reader_reads_every_cardinal_back(self):
@@ -3942,49 +3941,41 @@ def test_variant_unknown_name_raises():
 
 
 class TestLevantine(unittest.TestCase):
-    """Levantine Arabic (apc), the Syrian and Palestinian words. The values are typed by hand from Haddad & Albright,
-    Spoken Arabic of Palestine (1927), pp. 18-21, and the DLI Syrian Course, module 2, p. 7."""
+    """Levantine Arabic (apc). The values are typed by hand from English Wikipedia, Levantine Arabic grammar
+    (revision 1368977674), the numerals table, and from the table of ovos-number-parser AR_LECT_FORMS that quotes it.
+    A number that neither table gives takes the oblique word of ar."""
 
     def say(self, value, lang="apc", **kw) -> list[str]:
         return [s.text for s in spell(str(value), lang, **kw)]
 
     def test_0_to_20(self):
-        words = ("صفر واحد تنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة حدعش تنعش ثلاتعش أربعتعش خمستعش ستعش سبعتعش "
+        # 9 follows the transliteration tisʕa of the cell; the Arabic of the cell is تسع
+        words = ("صفر واحد تنين تلاتة أربعة خمسة ستة سبعة تمانية تسعة عشرة حدعش تنعش تلتعش أربعتعش خمستعش ستعش سبعتعش "
                  "تمنتعش تسعتعش عشرين").split()
         self.assertEqual([self.say(n)[0] for n in range(21)], words)
 
     def test_the_tens(self):
-        tens = "عشرين ثلاثين أربعين خمسين ستين سبعين ثمانين تسعين".split()
+        tens = "عشرين تلاتين أربعين خمسين ستين سبعين تمانين تسعين".split()
         self.assertEqual([self.say(n)[0] for n in range(20, 100, 10)], tens)
 
     def test_hundreds_and_thousands(self):
         self.assertEqual(
-            {n: self.say(n)[0] for n in (100, 200, 300, 400, 900, 1000, 2000, 3000, 4000, 100000, 2000000)},
-            {100: "مية", 200: "ميتين", 300: "ثلاثمية", 400: "أربعمية", 900: "تسعمية", 1000: "ألف", 2000: "ألفين",
-             3000: "ثلاث آلاف", 4000: "أربع آلاف", 100000: "مية ألف", 2000000: "مليونين"})
+            {n: self.say(n)[0] for n in (100, 200, 300, 400, 900, 1000, 2000, 3000, 10000, 100000)},
+            {100: "مية", 200: "ميتين", 300: "تلتمية", 400: "أربعمية", 900: "تسعمية", 1000: "ألف", 2000: "ألفين",
+             3000: "تلتة آلاف", 10000: "عشرة آلاف", 100000: "مية ألف"})
 
     def test_the_unit_comes_before_the_ten_and_the_hundred_before_the_rest(self):
-        self.assertEqual([self.say(n)[0] for n in (21, 86, 101, 250, 1930)],
-                         ["واحد وعشرين", "ستة وثمانين", "مية وواحد", "ميتين وخمسين", "ألف وتسعمية وثلاثين"])
-        self.assertEqual(self.say(2341)[2], "ألفين وثلاث مية وواحد وأربعين")
-
-    def test_80_and_86_keep_the_letter_of_30_and_tamanin_is_the_phonetic_variant(self):
-        # Haddad & Albright (1927) p. 19: 30 ثلاثين, 80 ثمانين, 86 ستة وثمانين.
-        self.assertEqual([(s.text, s.names) for s in spell("80", "apc")],
-                         [("ثمانين", frozenset()), ("تمانين", frozenset({"phonetic"}))])
-        self.assertEqual([s.text for s in spell("86", "apc")], ["ستة وثمانين", "ستة وتمانين"])
-
-    def test_the_variants_carry_their_names(self):
-        spellings = spell("13", "apc")
-        self.assertEqual([(s.text, s.names) for s in spellings], [("ثلاتعش", frozenset()), ("تلتعش", frozenset({"phonetic"}))])
-        self.assertEqual(self.say(1930)[1:], ["ألف وتسعمية وتلاتين", "ألف وتسع مية وثلاثين"])
+        self.assertEqual([self.say(n)[0] for n in (21, 101, 102, 103, 86, 1930)],
+                         ["واحد وعشرين", "مية وواحد", "مية وتنين", "مية وتلاتة", "ستة وتمانين", "ألف وتسعمية وتلاتين"])
 
     def test_the_count_before_a_thousand_takes_the_ending_of_the_teens(self):
-        self.assertEqual([self.say(n)[0] for n in (11000, 13000000)], ["حدعشر ألف", "ثلاتعشر مليون"])
+        self.assertEqual([self.say(n)[0] for n in (11000, 13000)], ["حدعشر ألف", "تلتعشر ألف"])
 
     def test_a_negative_number_and_a_gender_read(self):
         self.assertEqual(self.say(-5)[0], "ناقص خمسة")
+        # "Numbers larger than 3 do not have gender"
         self.assertEqual(self.say(5, gender="feminine")[0], "خمسة")
+        self.assertEqual(self.say(2, gender="feminine")[0], "تنتين")
 
     def test_the_tags_that_read_this_lexicon(self):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
@@ -3994,7 +3985,7 @@ class TestLevantine(unittest.TestCase):
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 11000000, 999999999]:
-            for text in self.say(value):
+            for text in self.say(value) + self.say(value, gender="feminine") + self.say(value, case="nominative"):
                 with self.subTest(text=text):
                     mentions = tag_numbers(text, "apc")
                     self.assertEqual([(m.text, m.value) for m in mentions], [(text, str(value))])

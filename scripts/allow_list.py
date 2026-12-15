@@ -2323,7 +2323,7 @@ def rbnf_unrolled(row):
     for spec in block["rulesets"].values():
         for rule in spec["rules"]: rule.pop("round", None)
     ruleset = block["forms"][rbnf_form(row)]["variants"][0]["ruleset"]
-    return writer_module.Writer(lang, block, "short", False).render(ruleset, str(row["arg"]))
+    return writer_module.Writer(lang, block, "short", False, {}).render(ruleset, str(row["arg"]))
 if lang in writer_rbnf.TABLE:
     _block = writer_block(lang)
     _rolled = "; ".join(f"%{name} \"{rule['value']}: {rule['text']}\", the rule before it \"{rule['round']}\"" for name, spec in _block["rulesets"].items()

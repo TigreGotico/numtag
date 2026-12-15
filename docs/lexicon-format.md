@@ -26,7 +26,7 @@ A file is a JSON object with these keys.
 | `entries` | A list of word entries. |
 | `writer` | An object that tells how to write a number as words. Optional. Read [The writer block](#the-writer-block). |
 
-A file with no `extends` holds `settings`, `words` and `entries`. It holds every setting and word list that this page marks as required. A file with `extends` holds only what differs from its base. It gets the `writer` block of its base, merged key by key with its own. A `writer` of `null` drops the writer of the base, for a lexicon that its base writer does not speak.
+A file with no `extends` holds `settings`, `words` and `entries`. It holds every setting and word list that this page marks as required. A file with `extends` holds only what differs from its base. It gets the `writer` block of its base, merged key by key with its own. Its `rulesets` merge by name: a rule set of the file replaces the rule set of the base with the same name, and the other rule sets of the base stay. The loader checks the merged block as one writer block. A `writer` of `null` drops the writer of the base, for a lexicon that its base writer does not speak.
 
 ### Version and refusal
 
@@ -65,6 +65,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
 | `compound_shared_letter` | boolean | `false` | Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen"). | sv: `true` |
 | `compound_words` | boolean | `false` | Number words are written together as one word ("zweihundert", "kaksikymmentäviisi"). The tokenizer splits such a word into the chain of number words it is made of. | de: `true` |
+| `default_case` | object | `{}` | The case that `spell` writes for each form when the call names no case: a key is a form (`cardinal`, `ordinal`, `year`), and a value is a case of that form in the writer block. A year or a digit string with no form of its own takes the case of the cardinal. A `case` argument replaces it. The reader does not read it. | arz: `{"cardinal": "genitive"}` |
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
 | `decimal_fractions` | boolean | `false` | After a decimal marker, a fraction whose denominator is a power of ten gives the decimals ("две целых пять десятых"). A word that is no decimal sign, such as fr "unités", can be a marker: "deux unités et quinze centièmes" is 2.15. | ru, fr-FR, gl: `true` |
 | `decimal_mark` | string | required | The mark before the decimals of a digit string. | pt-PT: `","` |

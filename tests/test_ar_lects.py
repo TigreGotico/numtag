@@ -1,0 +1,124 @@
+"""The Arabic lects that extend ar. Each word is typed by hand from the table of ovos-number-parser AR_LECT_FORMS
+(origin/dev f3f56a0), which cites the grammar of each lect: arz Dirr 1904, acw Omar 1975, afb Qafisheh 1970, ars
+Ingham 1994 and Van Wagoner 1977, ary Wiktionary, aeb Wikipedia, arq Ben Sedira 1882, apc English Wikipedia
+"Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers"."""
+import pytest
+
+from numtag import capabilities, spell, tag_numbers
+from numtag.tagger import lexicon_name
+
+TABLES = {
+    "arz": {2: "اتنين", 3: "تلاتة", 8: "تمانية", 11: "حداشر", 12: "اتناشر", 13: "تلتاشر", 14: "اربعتاشر",
+            15: "خمستاشر", 16: "ستاشر", 17: "سبعتاشر", 18: "تمنتاشر", 19: "تسعتاشر", 30: "تلاتين", 80: "تمانين",
+            100: "مية", 200: "ميتين", 300: "تلتمية", 400: "ربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية",
+            800: "تمنمية", 900: "تسعمية"},
+    "acw": {2: "اتنين", 3: "تلاتة", 8: "تمنية", 11: "إحدعش", 12: "اتنعش", 13: "تلاطعش", 14: "اربعطعش",
+            15: "خمسطعش", 16: "سطعش", 17: "سبعطعش", 18: "تمنطعش", 19: "تسعطعش", 30: "تلاتين", 80: "تمانين",
+            100: "مية", 200: "ميتين", 300: "تلتمية", 400: "اربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية",
+            800: "تمنمية", 900: "تسعمية"},
+    "afb": {11: "حدعش", 12: "ثنعش", 13: "ثلاطعش", 14: "اربعطعش", 15: "خمسطعش", 16: "سطعش", 17: "سبعطعش",
+            18: "ثمنطعش", 19: "تسعطعش", 100: "مية", 200: "ميتين", 300: "ثلاثمية", 400: "اربعمية", 500: "خمسمية",
+            600: "ستمية", 700: "سبعمية", 800: "ثمنمية", 900: "تسعمية"},
+    "ars": {11: "احدعش", 12: "ثنعش", 13: "ثلاثطعش", 14: "اربعطعش", 15: "خمسطعش", 16: "ستطعش", 17: "سبعطعش",
+            18: "ثمانطعش", 19: "تسعطعش", 100: "مية", 200: "ميتين", 300: "ثلاث مية", 400: "اربع مية",
+            500: "خمس مية", 600: "ست مية", 700: "سبع مية", 800: "ثمان مية", 900: "تسع مية"},
+    "ary": {2: "تنين", 3: "تلاتة", 4: "ربعة", 8: "تمنية", 11: "حداش", 12: "تناش", 13: "تلتاش", 14: "ربعتاش",
+            15: "خمستاش", 16: "ستاش", 17: "سبعتاش", 18: "تمنتاش", 19: "تسعتاش", 30: "تلاتين", 40: "ربعين",
+            80: "تمانين", 100: "مية", 200: "ميتين", 300: "تلتمية", 400: "ربعمية", 500: "خمسمية", 600: "ستمية",
+            700: "سبعمية", 800: "تمنمية", 900: "تسعمية", 10000: "عشر آلاف", 100000: "مية ألف"},
+    "aeb": {11: "احداش", 12: "اثناش", 13: "ثلطاش", 14: "أربعطاش", 15: "خمسطاش", 16: "سطاش", 17: "سبعطاش",
+            18: "ثمنطاش", 19: "تسعطاش", 100: "مية", 200: "ميتين", 300: "ثلاثة مية", 400: "أربعة مية",
+            700: "سبعة مية", 900: "تسعة مية"},
+    "arq": {11: "احداش", 12: "اثناش", 13: "ثلثاش", 14: "اربعتاش", 15: "خمستاش", 16: "ستاش", 17: "سبعتاش",
+            18: "ثمنتاش", 19: "تسعتاش", 100: "مية", 200: "ميتين", 300: "ثلثمية", 400: "اربعمية"},
+    "apc": {2: "تنين", 3: "تلاتة", 8: "تمانية", 11: "حدعش", 12: "تنعش", 13: "تلتعش", 14: "أربعتعش", 15: "خمستعش",
+            16: "ستعش", 17: "سبعتعش", 18: "تمنتعش", 19: "تسعتعش", 30: "تلاتين", 80: "تمانين", 100: "مية",
+            200: "ميتين", 300: "تلتمية", 400: "أربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية", 800: "تمنمية",
+            900: "تسعمية", 3000: "تلتة آلاف", 11000: "حدعشر ألف", 12000: "تنعشر ألف", 13000: "تلتعشر ألف",
+            14000: "أربعتعشر ألف", 15000: "خمستعشر ألف", 16000: "ستعشر ألف", 17000: "سبعتعشر ألف",
+            18000: "تمنتعشر ألف", 19000: "تسعتعشر ألف"},
+}
+ROWS = [(lect, value, word) for lect, table in TABLES.items() for value, word in table.items()]
+
+
+@pytest.mark.parametrize(("lect", "value", "word"), ROWS)
+def test_a_lect_writes_the_word_of_its_table(lect, value, word):
+    assert spell(str(value), lect)[0].text == word
+
+
+@pytest.mark.parametrize(("lect", "value", "word"), ROWS)
+def test_a_lect_reads_the_word_of_its_table(lect, value, word):
+    assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", lect)] == [(word, str(value))]
+
+
+def test_egyptian_writes_the_row_of_text2spoken_ar_014():
+    # Dirr 1904, pp. 24 and 26: etnén, mítén, telátín.
+    assert [spell(value, "arz-EG")[0].text for value in ("7", "42", "1234")] == [
+        "سبعة", "اتنين وأربعين", "ألف وميتين وأربعة وتلاتين"]
+
+
+@pytest.mark.parametrize(("lect", "value", "oblique", "nominative"), [
+    ("afb", "2", "اثنين", "اثنان"),
+    ("afb", "20", "عشرين", "عشرون"),
+    ("ars", "2002", "ألفين واثنين", "ألفان واثنان"),
+    ("aeb", "90", "تسعين", "تسعون"),
+    ("arq", "40", "أربعين", "أربعون"),
+    ("arz", "42", "اتنين وأربعين", "اتنين وأربعون"),
+])
+def test_a_lect_writes_the_oblique_case_unless_the_call_names_a_case(lect, value, oblique, nominative):
+    assert spell(value, lect)[0].text == oblique
+    assert spell(value, lect, case="genitive")[0].text == oblique
+    assert spell(value, lect, case="nominative")[0].text == nominative
+
+
+def test_literary_arabic_keeps_the_nominative():
+    assert spell("20", "ar")[0].text == "عشرون"
+    assert capabilities("ar")["forms"]["cardinal"]["default_case"] is None
+    assert capabilities("arz")["forms"]["cardinal"]["default_case"] == "genitive"
+
+
+@pytest.mark.parametrize(("lect", "text", "value"), [
+    ("arz", "خمسة وعشرون", "25"), ("ary", "ثلاثمائة", "300"), ("afb", "اثنان", "2"), ("aeb", "ألفين", "2000"),
+    ("arq", "ثلاثة عشر", "13"), ("acw", "مليونان", "2000000"), ("ars", "تسعمائة", "900"), ("apc", "عشرون", "20"),
+])
+def test_a_lect_reads_the_literary_words_of_ar(lect, text, value):
+    assert [m.value for m in tag_numbers(text, lect)] == [value]
+
+
+def test_moroccan_reads_its_forty_and_literary_arabic_its_two_quarters():
+    assert [m.value for m in tag_numbers("ربعين", "ary")] == ["40"]
+    assert [m.value for m in tag_numbers("ربعين", "ar")] == ["0.5"]
+
+
+def test_a_lect_writes_the_literary_ordinal():
+    for lect in TABLES:
+        assert spell("3", lect, form="ordinal")[0].text == spell("3", "ar", form="ordinal")[0].text, lect
+
+
+def test_levantine_two_has_a_feminine_and_the_numbers_above_two_have_none():
+    # English Wikipedia, Levantine Arabic grammar: 2 m تنين, f تنتين; "Numbers larger than 3 do not have gender".
+    assert [spell(value, "apc", gender="feminine")[0].text for value in ("2", "3", "5", "12", "13", "102")] == [
+        "تنتين", "تلاتة", "خمسة", "تنعش", "تلتعش", "مية وتنتين"]
+    assert [m.value for m in tag_numbers("تنتين", "apc")] == ["2"]
+
+
+def test_levantine_writes_the_cells_of_its_table():
+    # English Wikipedia, Levantine Arabic grammar, the numerals table.
+    assert [spell(value, "apc")[0].text for value in ("102", "200", "300", "3000", "10000", "11000", "100000")] == [
+        "مية وتنين", "ميتين", "تلتمية", "تلتة آلاف", "عشرة آلاف", "حدعشر ألف", "مية ألف"]
+
+
+@pytest.mark.parametrize(("lexicon", "tags"), [
+    ("arz", ["arz", "arz-EG", "arz-Arab", "arz-Arab-EG"]),
+    ("acw", ["acw", "acw-SA", "acw-Arab"]),
+    ("afb", ["afb", "afb-AE", "afb-BH", "afb-KW", "afb-OM", "afb-QA", "afb-SA", "afb-IQ"]),
+    ("ars", ["ars", "ars-SA"]),
+    ("ary", ["ary", "ary-MA"]),
+    ("aeb", ["aeb", "aeb-TN"]),
+    ("arq", ["arq", "arq-DZ"]),
+    ("apc", ["apc", "apc-SY", "apc-LB", "apc-PS", "ajp"]),
+    ("ar", ["ar", "arb", "ar-EG", "ar-SA", "ar-MA", "ar-TN", "ar-DZ", "aao", "abh", "acm", "ayl", "aec", "avl",
+            "acx", "adf", "shu", "apd", "acq", "ayn", "ayh", "abv", "auz", "ayp", "ssh"]),
+])
+def test_the_tags_that_each_lexicon_answers_to(lexicon, tags):
+    assert {tag: lexicon_name(tag) for tag in tags} == dict.fromkeys(tags, lexicon)

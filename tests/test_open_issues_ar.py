@@ -10,10 +10,11 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#266: ar: the variety codes (arz, apc, ary, aeb, arq, ars, acw) have no lexicon of their own: colloquial units and teens read no number")
-@pytest.mark.parametrize("word, value", [("تلاتة", "3"), ("اتنين", "2"), ("ربعة", "4"), ("احداش", "11"), ("ثنعش", "12")])
-def test_colloquial_numbers_read_in_their_variant(word, value):
-    assert values(word, "arz") == [value]
+# #266: the words of the tables of ovos-number-parser AR_LECT_FORMS
+@pytest.mark.parametrize("word, lang, value", [("تلاتة", "arz", "3"), ("اتنين", "arz", "2"), ("ربعة", "ary", "4"),
+                                               ("احداش", "aeb", "11"), ("ثنعش", "afb", "12")])
+def test_colloquial_numbers_read_in_their_variant(word, lang, value):
+    assert values(word, lang) == [value]
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#413: ar: يوم التلات (Tuesday) is read as the number 3")
