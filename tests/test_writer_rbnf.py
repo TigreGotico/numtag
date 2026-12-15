@@ -176,6 +176,38 @@ class TestReaderLanguages(unittest.TestCase):
             spell("1000", "sr", form=SpokenForm.ORDINAL)
 
 
+class TestSerbianLatin(unittest.TestCase):
+    """sr-Latn writes the words of sr in Latin letters: љ lj, њ nj, џ dž, and one letter for each other letter."""
+
+    def test_the_words(self):
+        self.assertEqual(texts("sr-Latn", ["0", "1", "4", "6", "11", "21", "200", "500", "1000", "2000", "5000", "1000000"]),
+                         ["nula", "jedan", "četiri", "šest", "jedanaest", "dvadeset i jedan", "dvesta", "petsto", "hiljadu",
+                          "dve hiljade", "pet hiljada", "milion"])
+        self.assertEqual(texts("sr-Latn", ["1", "2"], gender="feminine"), ["jedna", "dve"])
+        self.assertEqual(first("-5", "sr-Latn"), "minus pet")
+        self.assertEqual(first("2.5", "sr-Latn"), "dva koma pet")
+
+    def test_the_ordinals(self):
+        self.assertEqual(texts("sr-Latn", ["3", "21", "200", "201", "300", "500"], form=SpokenForm.ORDINAL),
+                         ["treći", "dvadeset i prvi", "dvestoti", "dvesta prvi", "tristoti", "petstoti"])
+
+    def test_a_tag_gets_its_script(self):
+        for tag, words in (("sr-Latn", "dvesta"), ("sr-Latn-RS", "dvesta"), ("sr_latn_rs", "dvesta"), ("sr", "двеста"),
+                           ("sr-RS", "двеста"), ("sr-Cyrl", "двеста"), ("sr-Cyrl-RS", "двеста"), ("sr-BA", "двеста")):
+            with self.subTest(tag=tag):
+                self.assertEqual(first("200", tag), words)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/905")
+    def test_a_latin_tag_of_another_region_writes_latin(self):
+        self.assertEqual([first("200", tag) for tag in ("sr-Latn-BA", "sr-Latn-ME", "sr-Latn-XK")], ["dvesta"] * 3)
+
+    def test_both_tags_read_both_scripts(self):
+        for tag in ("sr", "sr-Latn", "sr-Latn-BA"):
+            for text, value in (("dvesta", "200"), ("petstoti", "500"), ("dvestoti", "200"), ("двестоти", "200")):
+                with self.subTest(tag=tag, text=text):
+                    self.assertEqual([(m.text, m.value) for m in tag_numbers(text, tag)], [(text, value)])
+
+
 def reads_back(lang: str, value: str, **options) -> bool:
     text = spell(value, lang, **options)[0].text
     found = tag_numbers(text, lang)
@@ -190,13 +222,13 @@ class TestReadBack(unittest.TestCase):
     """The first spelling of each value reads back to the value with tag_numbers."""
 
     def test_every_cardinal_and_gender_from_0_to_1000_reads_back(self):
-        for lang in ("eo", "lt", "mt", "sq", "sr"):
+        for lang in ("eo", "lt", "mt", "sq", "sr", "sr-Latn"):
             for gender in (None, *capabilities(lang)["forms"]["cardinal"]["genders"]):
                 with self.subTest(lang=lang, gender=gender):
                     self.assertEqual([v for v in READ_BACK if not reads_back(lang, v, gender=gender)], [])
 
     def test_every_ordinal_from_1_to_999_reads_back(self):
-        for lang, top in (("eo", 1000), ("sr", 999)):
+        for lang, top in (("eo", 1000), ("sr", 999), ("sr-Latn", 999)):
             with self.subTest(lang=lang):
                 values = [str(n) for n in range(1, top + 1)]
                 self.assertEqual([v for v in values if not reads_back(lang, v, form=SpokenForm.ORDINAL)], [])

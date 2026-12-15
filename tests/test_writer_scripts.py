@@ -13,13 +13,13 @@ LEXICONS = ROOT / "numtag" / "lexicon"
 WRITERS = sorted(path.stem for path in LEXICONS.glob("*.json")
                  if json.loads(path.read_text(encoding="utf-8")).get("writer"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from writer_rbnf import TABLE  # noqa: E402
+from writer_rbnf import SCRIPTS as RBNF_SCRIPTS, TABLE  # noqa: E402
 
 # scripts/writer_<lang>.py writes the lexicon <lang> or each variety <lang>-*; scripts/writer_rbnf.py writes each
 # language of its table.
 SCRIPTS = [(path.name, name) for path in sorted((ROOT / "scripts").glob("writer_*.py"))
            for name in WRITERS if name.split("-")[0] == path.stem.removeprefix("writer_")] + [
-    ("writer_rbnf.py", lang) for lang in sorted(TABLE)]
+    ("writer_rbnf.py", lang) for lang in sorted([*TABLE, *RBNF_SCRIPTS])]
 
 
 def check(script: str, lang: str) -> None:

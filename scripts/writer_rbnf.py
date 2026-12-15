@@ -16,6 +16,7 @@ fallback (a rule with "#"). The conversion follows ICU4J RuleBasedNumberFormat:
 - The maximum of a form is one less than the base value of the first digit fallback that its rule sets reach.
 - A rule that writes digits ("=0=", "=#,##0=") is no number rule, and nor is a rule whose text is "ERROR", which CLDR puts
   where no call reaches. A radix such as "1,000" reads as 1000, as ICU reads it.
+A lexicon of SCRIPTS extends a language of TABLE and holds the block of that language in another script.
 The block has no fraction reading: CLDR RBNF has no fraction rules. Each entry of TABLE names the rule set of each form, the scale with its reason, and the choices that the XML does
 not give, each with its source.
 """
@@ -162,6 +163,15 @@ TABLE = {
                     "\"0: =%spellout-cardinal-masculine=;\".")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
 }
+
+SR_LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
+                    "a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š".split(), strict=True))
+SR_LATIN_SOURCE = ("Wikipedia (en), \"Serbian Cyrillic alphabet\", oldid 1380570209 "
+                   "(Papers/Languages/Slavic/Serbo-Croatian/wikipedia_en_serbian_cyrillic_alphabet.wikitext): \"Serbian "
+                   "Cyrillic and Gaj’s Latin alphabet have a one-to-one correspondence. The Latin digraphs Lj, Nj, and Dž "
+                   "are treated as single letters\", with the Latin letter of each Cyrillic letter in its table")
+# A lexicon that extends a language of TABLE and writes its block in another script: (language, letters, source).
+SCRIPTS = {"sr-Latn": ("sr", SR_LATIN, SR_LATIN_SOURCE)}
 
 
 def cldr_name(lang: str) -> str:
@@ -345,6 +355,19 @@ def block(lang: str) -> dict:
     return out | {"decimal": decimal_block(lang, xml, entry["cardinal"]), "fraction": None}
 
 
+def script_block(lang: str) -> dict:
+    """The block of the base language with each letter of its words in the script of ``lang``. A source keeps the letters
+    of the XML that it quotes."""
+    base, letters, source = SCRIPTS[lang]
+    table, out = str.maketrans(letters), block(base)
+    for spec in out["rulesets"].values():
+        for rule in spec["rules"]:
+            rule.update({key: rule[key].translate(table) for key in ("text", "round") if key in rule})
+    out["decimal"]["word"] = out["decimal"]["word"].translate(table)
+    out["source"] = f"The writer block of numtag/lexicon/{base}.json with each letter in the script of {lang}. {source}. " + out["source"]
+    return out
+
+
 def settings(lang: str) -> dict:
     entry, xml = TABLE[lang], read_xml(lang)
     value, reason = entry["scale"]
@@ -364,24 +387,25 @@ def settings(lang: str) -> dict:
 
 def write(lang: str, check: bool) -> None:
     path = LEXICONS / f"{lang}.json"
-    data = block(lang)
+    data = script_block(lang) if lang in SCRIPTS else block(lang)
     if path.exists() and "words" in json.loads(path.read_text(encoding="utf-8")):
         splice(path, data, check=check)
         return
-    head = json.dumps({"format_version": FORMAT_VERSION, "settings": settings(lang)}, ensure_ascii=False, indent=2)
+    top = {"extends": SCRIPTS[lang][0]} if lang in SCRIPTS else {"settings": settings(lang)}
+    head = json.dumps({"format_version": FORMAT_VERSION, **top}, ensure_ascii=False, indent=2)
     head = head.replace('{\n      "value"', '{"value"').replace('",\n      "source"', '", "source"').replace('"\n    }', '"}')
     text = render(head + "\n", data)
     assert json.loads(text)["writer"] == data
     if check:
         if not path.exists() or path.read_text(encoding="utf-8") != text:
-            sys.exit(f"{path}: the writer-only lexicon differs from the generator")
+            sys.exit(f"{path}: the lexicon differs from the generator")
         return
     path.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
     check = "--check" in sys.argv
-    langs = [arg for arg in sys.argv[1:] if not arg.startswith("--")] or sorted(TABLE)
+    langs = [arg for arg in sys.argv[1:] if not arg.startswith("--")] or sorted([*TABLE, *SCRIPTS])
     for lang in langs:
         write(lang, check)
     print(f"{len(langs)} languages in, {len(langs)} lexicons {'checked' if check else 'written'}")
