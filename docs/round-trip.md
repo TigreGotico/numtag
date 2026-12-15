@@ -97,7 +97,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | lo | no reader | | | | |
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
-| mt | 318/372 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
+| mt | 238/244 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
 | mwl | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | my | no reader | | | | |
 | nb | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |
@@ -139,7 +139,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 | eo | a singular scale noun with no count: "miliono", "biliono" | no number | #898 |
-| mt | a unit that ends in U+02BC, alone or before "u" or a scale word: "erbaʼ", "sebaʼ u sittin" | the unit only, and the span stops before the apostrophe | #899 |
+| mt | a unit that ends in U+02BC, alone or before a scale word: "erbaʼ", "erbaʼ miljuni" | the unit only, and the span stops before the apostrophe | #899 |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
 

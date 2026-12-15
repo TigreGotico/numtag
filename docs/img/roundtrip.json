@@ -19,12 +19,6 @@
    "share": 85.1
   },
   {
-   "lang": "mt",
-   "spellings": 388,
-   "failures": 55,
-   "share": 85.8
-  },
-  {
    "lang": "id",
    "spellings": 332,
    "failures": 45,
@@ -77,6 +71,12 @@
    "spellings": 367,
    "failures": 21,
    "share": 94.3
+  },
+  {
+   "lang": "mt",
+   "spellings": 260,
+   "failures": 7,
+   "share": 97.3
   },
   {
    "lang": "ar",
