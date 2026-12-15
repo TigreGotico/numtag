@@ -10,7 +10,7 @@
   "cardinals": 59,
   "ordinals": 58,
   "fractions": 56,
-  "writer": 64
+  "writer": 69
  },
  "rows": [
   {
@@ -151,7 +151,7 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "es",
@@ -326,7 +326,7 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "ms",
@@ -340,7 +340,7 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "mwl",
@@ -452,14 +452,14 @@
    "cardinals": true,
    "ordinals": false,
    "fractions": false,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "sr",
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
-   "writer": false
+   "writer": true
   },
   {
    "lang": "sv",

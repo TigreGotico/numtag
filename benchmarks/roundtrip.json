@@ -741,6 +741,54 @@
    "spellings": 35
   }
  },
+ "eo": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "miliono",
+     "value": "1000000"
+    },
+    {
+     "read": [],
+     "text": "miliardo",
+     "value": "1000000000"
+    },
+    {
+     "read": [],
+     "text": "biliono",
+     "value": "1000000000000"
+    }
+   ],
+   "failures": 3,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "es": {
   "cardinal": {
    "examples": [],
@@ -1491,6 +1539,38 @@
    "spellings": 34
   }
  },
+ "lt": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
  "ms": {
   "cardinal": {
    "examples": [],
@@ -1546,6 +1626,68 @@
    "failures": 0,
    "not_written": 0,
    "spellings": 34
+  }
+ },
+ "mt": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 4"
+     ],
+     "text": "erbaʼ",
+     "value": "4"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "sebaʼ",
+     "value": "7"
+    },
+    {
+     "read": [
+      "cardinal 9"
+     ],
+     "text": "disaʼ",
+     "value": "9"
+    }
+   ],
+   "failures": 54,
+   "not_written": 0,
+   "spellings": 372
+  },
+  "decimal": {
+   "examples": [
+    {
+     "read": [
+      "decimal 3.14"
+     ],
+     "text": "tliet punt wieħed erbaʼ",
+     "value": "3.14"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 8
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 8
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
   }
  },
  "mwl": {
@@ -2151,6 +2293,70 @@
    "failures": 0,
    "not_written": 0,
    "spellings": 34
+  }
+ },
+ "sq": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
+ "sr": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 2,
+   "spellings": 32
   }
  },
  "sv": {

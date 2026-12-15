@@ -212,13 +212,14 @@ A rule of the block comes from CLDR (`common/rbnf/<lang>.xml`, Unicode License v
 
 ### A writer from CLDR RBNF alone
 
-A language that numtag writes and does not read gets a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `scripts/writer_rbnf.py` makes it from the CLDR RBNF file of the language.
+A language that numtag writes and does not read gets a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `scripts/writer_rbnf.py` makes it from the CLDR RBNF file of the language. For a language that has a reader lexicon, the script puts the `writer` block at the end of that lexicon and changes no other part of it.
 
 1. Put the CLDR RBNF file in `scripts/cldr/<lang>.xml`, with its licence header as the file has it. Only the scripts read these files.
-2. Add the language to `TABLE` in `scripts/writer_rbnf.py`: the CLDR version of the file, the rule set of the cardinal and of the ordinal, the scale with its reason, and each choice that the XML does not give, with its source. Add the decimal and group marks of `common/main/<lang>.xml` to `MARKS`.
+2. Add the language to `TABLE` in `scripts/writer_rbnf.py`: the CLDR version of the file, the rule set of the cardinal and of the ordinal, and each choice that the XML does not give, with its source. A gender of the cardinal names its rule sets, and the cardinal with no gender is the gender whose first rule set is the cardinal rule set. A writer-only lexicon also needs the scale with its reason, and the decimal and group marks of `common/main/<lang>.xml` in `MARKS`.
 3. Run `python scripts/writer_rbnf.py <lang>`. It writes `numtag/lexicon/<lang>.json`.
 4. In a venv with ovos-number-parser, run `python scripts/onp_rbnf_rows.py <lang>` with the repository first on `PYTHONPATH`. It stores what ovos-number-parser says for 0 to 1000 and for 300 seeded numbers up to 10^12, as cardinals and as ordinals, in `tests/golden/onp-writers.jsonl.gz`.
 5. Run `python scripts/allow_list.py <lang>`. Each row where numtag and ovos-number-parser differ needs a category with a source in `category_rbnf`.
+6. For a language with a reader, read each spelling back with `tag_numbers`, as `TestReadBack` in `tests/test_writer_rbnf.py` does. Add a reader word that the writer uses and the reader lacks, with its source. A larger reader change gets an issue and a strict `xfail` test that names it.
 
 ## Generated files
 
