@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 30",
+  "title": "numtag lexicon, format version 31",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 30
+      "const": 31
     },
     "extends": {
       "type": "string"
@@ -127,6 +127,7 @@
         "half_unit": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_prefix": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "article_prefix": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "lone_decimal_mark": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "minus": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "minus_idioms": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

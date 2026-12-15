@@ -67,8 +67,8 @@
   "cardinal": {
    "examples": [],
    "failures": 0,
-   "not_written": 1,
-   "spellings": 307
+   "not_written": 0,
+   "spellings": 309
   },
   "decimal": {
    "examples": [],
@@ -123,11 +123,18 @@
      ],
      "text": "الثلاثون",
      "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
     }
    ],
-   "failures": 2,
-   "not_written": 3,
-   "spellings": 60
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
   }
  },
  "ast": {

@@ -123,5 +123,12 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual([m.text for m in tag_numbers("Nhar l-Erbgħa immur l-iskola.", "mt") if m.confidence >= 1.0], [])
 
 
+class TestMinusBeforeAPrefix(unittest.TestCase):
+    def test_a_preposition_or_an_article_after_the_minus_word_gives_a_positive_number(self):
+        # "minus fil-ħamsa" is "minus, in the five": a prefixed word stays positive
+        self.assertEqual(mt("minus fil-ħamsa"), [("fil-ħamsa", "5", C)])
+        self.assertEqual(mt("minus il-ħamsa"), [("il-ħamsa", "5", C)])
+
+
 if __name__ == "__main__":
     unittest.main()

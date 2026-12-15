@@ -1,6 +1,6 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
-import re
 import unicodedata
+from dataclasses import replace
 from functools import cache, lru_cache
 
 from linguatag import closest_lang, default_region, standardize_lang
@@ -100,9 +100,22 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
         text = text.translate(_eastern_table(lexicon))
     text = underscores_as_spaces(text)
     tokens = _tokenize(text, lexicon)
-    mentions: list[NumberMention] = []
-    for run in _runs(tokens, lexicon):
-        mentions += _tag_run(text, lexicon, run)
+    short = [k for k, t in enumerate(tokens) if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest]
+    alone = _short_words_alone(tokens, lexicon, short)
+    while True:
+        # such a word keeps its article and is a word of its own, which ends a number like any other word
+        words = [replace(t, key=None, clitic=False, prefix="", attached=False) if k in alone else t
+                 for k, t in enumerate(tokens)]
+        mentions: list[NumberMention] = []
+        for run in _runs(words, lexicon):
+            mentions += _tag_run(text, lexicon, run)
+        # a short word that ends its mention joined no word after it ("ناقص الست", "مئة والست"): it is a word
+        unjoined = {k for k in short if k not in alone and not any(
+            m.char_span[0] <= tokens[k].start and tokens[k].end < m.char_span[1] for m in mentions)}
+        if not unjoined:
+            break
+        alone |= unjoined
+    tokens = words
     # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
     suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
     mentions = [m for m in mentions if m.char_span[1] not in suffixes]
@@ -237,6 +250,23 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
     return [m for m in mentions if m.char_span not in consumed] + fractions
 
 
+def _short_words_alone(tokens: list[Token], lexicon: Lexicon, short: list[int]) -> set[int]:
+    """The positions of the words whose article came off before a short rest and that no bare hundred, scale
+    or teen word follows, and no joined word with the article: ar "الست" is "the lady", but "الست مئة" is
+    600, "الست عشرة" is 16 and "الست والعشرون" is 26. Before a joined word without the article it is no
+    number: "الست وعشرون" is the lady and 20."""
+    alone = set()
+    for k in short:
+        after = tokens[k + 1:k + 3]
+        if after and not after[0].prefix and (after[0].gap.isspace() or after[0].gap == "-") and any(
+                entry.role in ("hundred", "scale_numeral", "teen") for entry in lexicon.readings.get(after[0].norm, ())):
+            continue
+        if len(after) == 2 and after[0].norm in lexicon.joiners and lexicon.definite(after[1]):
+            continue
+        alone.add(k)
+    return alone
+
+
 def underscores_as_spaces(text: str) -> str:
     """``text`` with a space for each underscore between two letters, one character for one, so every offset
     stays the same. A combining mark counts as a letter: hi "दो_सौ" is "दो सौ"."""
@@ -259,11 +289,17 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     runs: list[list[Token]] = []
     for token in tokens:
         if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+                     or _minus_before_clitic(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
+
+
+def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A minus word before a number word with an article prefix: ar "ناقص الألف" is -1000."""
+    return previous.norm in lexicon.minus_words and token.gap.isspace() and lexicon.definite(token)
 
 
 def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:

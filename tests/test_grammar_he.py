@@ -127,3 +127,10 @@ class TestDigitDecimalTakesAMultiplier(unittest.TestCase):
         # 2.5 x 100 = 250, as "שתיים נקודה חמש מאות" is
         self.assertEqual(read("שתיים נקודה חמש מאות", "he"), [("שתיים נקודה חמש מאות", "250", C)])
         self.assertEqual(read("2 נקודה 5 מאות", "he"), [("2 נקודה 5 מאות", "250", C)])
+
+
+class TestMinusBeforeAPrefix(unittest.TestCase):
+    def test_a_preposition_or_an_article_after_the_minus_word_gives_a_positive_number(self):
+        # "מינוס בשלושה ימים" is "minus, in three days"; the article ה after the minus word stays positive too
+        self.assertEqual(he("מינוס בשלושה ימים"), [("בשלושה", "3", C)])
+        self.assertEqual(he("מינוס השלושה"), [("השלושה", "3", C)])

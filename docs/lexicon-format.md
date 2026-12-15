@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `30`. Required. |
+| `format_version` | The integer `31`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 30. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 31. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -53,7 +53,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `bare_noun_counts_one` | boolean | `false` | A singular collective or fraction noun alone counts one ("дюжина яиц"). | tr: `true` |
 | `bidi_controls` | boolean | `false` | Directional marks and embedding controls read as spaces. | ar: `true` |
 | `cardinal_count_top` | integer | `3` | The largest scale exponent whose cardinal counts a larger scale word. With `3`, "mil e quinhentos milhões" is 1500 × 10^6. With `5`, a cardinal up to the 10^5 scale word also counts a larger one: hi "एक लाख खरब" is 10^5 × 10^11. | hi: `5` |
-| `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a prefix of `clitic_prefix` comes off. | ar: `3` |
+| `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a one-letter prefix of `clitic_prefix` comes off. A longer prefix, as the article, leaves any number word, but a word that keeps fewer letters than this reads only inside a longer number (ar "الست" alone is no six). | ar: `3` |
 | `clock_half` | boolean | `false` | A half right before a number names the half hour before that hour ("halb drei" is 2:30), so the half is no number of its own. | de: `true` |
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
@@ -164,6 +164,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `joiner_prefix` | no | A prefix glued to a number word that is the joiner (ar "و" in "وعشرون"). | ar: `["و"]` |
 | `lone_decimal_mark` | yes | Marks that make the digits after them decimals at the start of a number (".5"). | pt-PT: `[",", "."]` |
 | `minus` | yes | The words that make a number negative. | pt-PT: `["menos"]` |
+| `article_prefix` | no | A clitic prefix that is the definite article. A minus word before it still makes the number negative (ar "ناقص الألف"), and the group words and the ordinal word of one number agree in it ("المئة والثالثة"). | ar: `["ال"]` |
 | `minus_idioms` | yes | Phrases where a minus word is no sign ("pelo menos"). | pt-PT: `["pelo menos", "ao menos", "mais ou menos"]` |
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |
@@ -353,7 +354,7 @@ The soft hyphen U+00AD is dropped from the words, runs of spaces become one spac
 
 ### Forms
 
-A form has `variants`, a list of `{"ruleset": ..., "reason": ..., "source": ...}`. The list is in rank order: the first is the default reading. A `reason` is one of `standard`, `no_conjunction`, `variant_spelling` or `strong`. A variant can hold `names`, a non-empty list of lower-case ASCII words that say what the variant is. The `Spelling` of the variant carries them in its `names`: ar names the one-word hundreds `joined` and the spelling مائة with an alif `alif`. A variant with no `names` gives a spelling with no names. Two variants with the same words count once, and the spelling keeps the names of the first. A difference of region or standard is no variant: it is another lexicon.
+A form has `variants`, a list of `{"ruleset": ..., "reason": ..., "source": ...}`. The list is in rank order: the first is the default reading. A `reason` is one of `standard`, `no_conjunction`, `variant_spelling` or `strong`. A variant can hold `names`, a non-empty list of lower-case ASCII words that say what the variant is. The `Spelling` of the variant carries them in its `names`: ar names the one-word hundreds `joined`, the spelling مائة with an alif `alif` and the spelling تريليون with ي `yaa`. A variant with no `names` gives a spelling with no names. Two variants with the same words count once, and the spelling keeps the names of the first. A difference of region or standard is no variant: it is another lexicon.
 
 A form can also hold `gender`, an object from `masculine`, `feminine`, `neuter` or `plural` to a list of variants (`plural` is the plural of a form that has no gender in the plural, such as the Russian ordinal), and `case`, an object from a case name to a list of variants or to a `gender` object. A case with a `gender` object needs a gender: a call with no gender, or with a gender that the case does not list, raises `ValueError`, unless the object holds `variants`: a call with no gender or with an unlisted gender reads that list. ar uses it, so `spell("2", "ar", case="genitive")` reads the masculine oblique. A call that names a gender that the form does not list reads the `variants`. A call that names a case that the form does not list raises `ValueError`, and the message names the cases that the form has. A case takes the place of the gender. A form can hold `scale`, an object from `short` or `long` to a form with the same keys apart from `scale`. A call reads the form of the scale it names, or of the lexicon's `scale` setting when it names none. A form with no entry for that scale reads as itself. The `ordinal` form can hold `minimum`, a digit string: a call for a number below it, for a negative number or for a number with decimals raises `ValueError`. A form or a form of a scale can hold `maximum`, a digit string, for a lexicon with no scale word past that number. A whole number above it raises `ValueError`, and the message names the language and the maximum: a reading never drops digits. A caller that passes `scientific=True` gets the `scientific` form instead. The `year` form is optional: a lexicon with no `year` reads the cardinal. The form `digits` of `numtag.spell` uses the cardinal rule set for each digit.
 

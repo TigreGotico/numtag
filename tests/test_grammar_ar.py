@@ -20,6 +20,104 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("خمسة وعشرون"), [("خمسة وعشرون", "25", C)])
         self.assertEqual(ar("ألف وتسعمائة وخمسة وثمانون"), [("ألف وتسعمائة وخمسة وثمانون", "1985", C)])
 
+    def test_group_words_then_an_ordinal_is_one_ordinal(self):
+        # Makkah Academy fatwa 2091: "الصفحة المئة والثالثة والعشرون"; 100 + 23, 1000 + 100 + 12, 1000000 + 1
+        self.assertEqual(ar("المئة والثالثة والعشرون"), [("المئة والثالثة والعشرون", "123", O)])
+        self.assertEqual(ar("الألف والمئة والثاني عشر"), [("الألف والمئة والثاني عشر", "1112", O)])
+        self.assertEqual(ar("المليون والأول"), [("المليون والأول", "1000001", O)])
+        # a ten before an ordinal stays two numbers: 20 and the first
+        self.assertEqual(ar("عشرون والأول"), [("عشرون", "20", C), ("الأول", "1", O)])
+
+    def test_group_words_and_the_ordinal_agree_in_the_article(self):
+        # Wright section 330: a defined compound takes the article on both parts; "مئة" is indefinite,
+        # "الثاني" is definite, so they are two numbers: 1st, 100, 2nd, 90
+        self.assertEqual(ar("حصل الأول على مئة والثاني على تسعين"),
+                         [("الأول", "1", O), ("مئة", "100", C), ("الثاني", "2", O), ("تسعين", "90", C)])
+        self.assertEqual(ar("الصفحة المئة والثالثة والعشرون"), [("المئة والثالثة والعشرون", "123", O)])
+        self.assertEqual(ar("حصل المئة والثاني"), [("المئة والثاني", "102", O)])
+        self.assertEqual(ar("حصل على المئة والثاني"), [("المئة والثاني", "102", O)])
+        self.assertEqual(ar("حصل الأول على المئة والثاني"), [("الأول", "1", O), ("المئة والثاني", "102", O)])
+        self.assertEqual(ar("الطالب الأول نال مئة والثالث نال ثمانين"),
+                         [("الأول", "1", O), ("مئة", "100", C), ("الثالث", "3", O), ("ثمانين", "80", C)])
+        self.assertEqual(ar("الفائز بالمركز الأول نال مئتين والثاني مئة"),
+                         [("الأول", "1", O), ("مئتين", "200", C), ("الثاني", "2", O), ("مئة", "100", C)])
+        self.assertEqual(ar("دفعت مئة والثانية دفعت خمسين"), [("مئة", "100", C), ("الثانية", "2", O), ("خمسين", "50", C)])
+
+    def test_a_lone_definite_six_reads_nothing(self):
+        # "الست" is "the lady"; the definite numeral is "الستة". It reads as 6 only inside a number that reads without it
+        self.assertEqual(ar("جاءت الست إلى البيت"), [])
+        self.assertEqual(ar("قالت الست لابنتها اشتري خمسة أرغفة"), [("خمسة", "5", C)])
+        self.assertEqual(ar("الستة"), [("الستة", "6", C)])
+        self.assertEqual(ar("الست مئة"), [("الست مئة", "600", C)])
+        for text in ("قالت الست لابنتها", "سلمت على الست", "والست جاءت", "للست هدية", "بالست", "كالست"):
+            self.assertEqual(ar(text), [], text)
+
+    def test_a_definite_six_joins_only_a_multiplier_or_a_definite_ten(self):
+        # SILVER, by the rule of Wright section 330 for the ordinal compounds: a defined compound takes the article
+        # on both parts, so "الست وعشرون" is "the lady and twenty" (20) and "الست والعشرون" is 26; a minus word
+        # before "الست" is no sign
+        self.assertEqual(ar("جاءت الست وعشرون طالبة"), [("عشرون", "20", C)])
+        self.assertEqual(ar("زارتنا الست وأربعون امرأة"), [("أربعون", "40", C)])
+        self.assertEqual(ar("جاءت الست ونصف العائلة"), [("نصف", "0.5", F)])
+        self.assertEqual(ar("الست والعشرون"), [("الست والعشرون", "26", C)])
+        self.assertEqual(ar("الست آلاف"), [("الست آلاف", "6000", C)])
+        for text in ("الحفل ناقص الست", "البيت ناقص الست", "سالب الست"):
+            self.assertEqual(ar(text), [], text)
+        self.assertEqual(read("ناقص الست", "apc"), [])
+
+    def test_a_definite_six_that_joins_nothing_ends_the_number(self):
+        # "الست" stays a word: it neither joins its neighbours nor reads alone
+        self.assertEqual(ar("مئة الست وعشرون"), [("مئة", "100", C), ("عشرون", "20", C)])
+        self.assertEqual(ar("ألف الست وخمسمئة"), [("ألف", "1000", C), ("خمسمئة", "500", C)])
+        self.assertEqual(ar("أعطت الست المئة دينار لابنها"), [("المئة", "100", C)])
+        self.assertEqual(ar("الست والثاني"), [("الثاني", "2", O)])
+        self.assertEqual([m.text for m in tag_numbers("مئة الست وعشرون", "ar")], ["مئة", "عشرون"])
+
+    def test_a_definite_six_that_ends_a_mention_is_a_word(self):
+        # a minus word or a number with a joiner before "الست" does not make it a number
+        self.assertEqual(ar("العشاء ناقص الست والاثنين اللي معها"), [("الاثنين", "2", C)])
+        self.assertEqual(ar("الفريق ناقص الست والثاني غائب"), [("الثاني", "2", O)])
+        self.assertEqual(ar("ناقص الست مئتين"), [("مئتين", "200", C)])
+        self.assertEqual(ar("للأب مئة والست مئتان"), [("مئة", "100", C), ("مئتان", "200", C)])
+        self.assertEqual(ar("ألف والست والثاني"), [("ألف", "1000", C), ("الثاني", "2", O)])
+        self.assertEqual(ar("ناقص الست مئة"), [("ناقص الست مئة", "-600", C)])
+
+    def test_a_definite_six_before_a_teen_word(self):
+        # Wright section 322 Rem. c: the compounds 11 to 19 "are usually indeclinable, even when they take the article"
+        self.assertEqual(ar("خلال السنوات الست عشرة الماضية"), [("الست عشرة", "16", C)])
+        self.assertEqual(ar("الست-مئة"), [("الست-مئة", "600", C)])
+
+    def test_a_definite_group_and_one_ordinal_word_is_a_homograph(self):
+        # "المئة والثاني" is the 102nd or "the hundred, and the second"; the ordinal with its ten is one number
+        def confidences(text):
+            return [(m.value, m.confidence) for m in tag_numbers(text, "ar")]
+        self.assertEqual(confidences("حصل الأول على المئة والثاني على التسعين"), [("1", 1.0), ("102", 0.4), ("90", 1.0)])
+        self.assertEqual(confidences("أخذ أحمد الألف والثاني أخذ الباقي"), [("1002", 0.4)])
+        self.assertEqual(confidences("الصفحة المئة والثالثة والعشرون"), [("123", 1.0)])
+
+    def test_a_minus_word_before_a_preposition_is_no_sign(self):
+        # "ناقص بثلاثة" is "less, by three": the weight is 3
+        self.assertEqual(ar("الوزن ناقص بثلاثة كيلوغرامات"), [("بثلاثة", "3", C)])
+        self.assertEqual(ar("الوزن ناقص لثلاثة كيلوغرامات"), [("لثلاثة", "3", C)])
+
+    def test_the_article_comes_off_before_a_two_letter_number_word(self):
+        # الست مئة is "the six hundred", 6 x 100; the one-letter prepositions keep لست ("I am not") a word
+        self.assertEqual(ar("الست مئة"), [("الست مئة", "600", C)])
+        self.assertEqual(ar("لست عالما"), [])
+
+    def test_quadrillion(self):
+        # CLDR RBNF ar: "1000000000000000: كوادرليون"; a thousand trillions is the same number
+        self.assertEqual(ar("ثلاثة كوادرليونات"), [("ثلاثة كوادرليونات", "3000000000000000", C)])
+        self.assertEqual(ar("ألف ترليون"), [("ألف ترليون", "1000000000000000", C)])
+
+    def test_minus_before_an_article_word(self):
+        # the sign word ناقص (-) stands before the word with the article ال, a separate run
+        self.assertEqual(ar("ناقص الألف"), [("ناقص الألف", "-1000", C)])
+        self.assertEqual(ar("ناقص المليون"), [("ناقص المليون", "-1000000", C)])
+        self.assertEqual(ar("ناقص الأول"), [("ناقص الأول", "-1", O)])
+        self.assertEqual(ar("ناقص الثلاثون"), [("ناقص الثلاثون", "-30", C)])
+        self.assertEqual(ar("الألف"), [("الألف", "1000", C)])
+
     def test_teens_and_bound_units(self):
         # 3 + 10 = 13; أحد and اثنا stand only in compounds
         self.assertEqual(ar("ثلاثة عشر"), [("ثلاثة عشر", "13", C)])

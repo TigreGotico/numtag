@@ -88,7 +88,7 @@ class Script:
     # A prefix glued to a number word that is no part of the number: an
     # article or a preposition ("ال" in "الثالث", "ב" in "בשלושה").
     clitic_prefixes: tuple[str, ...] = ()
-    # The fewest letters a word keeps after a clitic prefix comes off.
+    # The fewest letters a word keeps after a one-letter clitic prefix comes off.
     clitic_min_rest: int = 1
 
     def fold(self, word: str) -> str:
@@ -183,6 +183,8 @@ class Token:
     # Read without a clitic prefix: a preposition or an article opens a
     # number and never stands inside one ("خمسة بالمائة" is two numbers).
     clitic: bool = False
+    # The clitic prefix that was read off, in lookup form, also after a joiner prefix.
+    prefix: str = ""
     # A part of a compound word after its first part, with no space before
     # it ("kymmentä" in "kaksikymmentä", "zwanzig" in "einundzwanzig").
     glued: bool = False
@@ -528,9 +530,13 @@ def _strip_clitic(key: str, number_words: frozenset[str], script: Script) -> str
     """The number word left when a clitic prefix comes off ``key``."""
     for prefix in sorted(script.clitic_prefixes, key=len, reverse=True):
         rest = key[len(prefix):]
-        if key.startswith(prefix) and len(rest) >= script.clitic_min_rest and rest in number_words:
+        if key.startswith(prefix) and (len(prefix) > 1 or len(rest) >= script.clitic_min_rest) and rest in number_words:
             return rest
     return None
+
+
+def _prefix_of(word: str, stripped: str | None) -> str:
+    return "" if stripped is None or stripped == word else word[:len(word) - len(stripped)]
 
 
 def _split_prefixes(tokens: list[Token], number_words: frozenset[str], script: Script) -> list[Token]:
@@ -547,10 +553,11 @@ def _split_prefixes(tokens: list[Token], number_words: frozenset[str], script: S
         if split:
             joiner, rest = split
             stripped = rest.norm if rest.norm in number_words else _strip_clitic(rest.norm, number_words, script)
-            found += [joiner, replace(rest, key=stripped)]
+            found += [joiner, replace(rest, key=stripped, prefix=_prefix_of(rest.norm, stripped))]
             continue
         stripped = _strip_clitic(token.norm, number_words, script)
-        found.append(token if stripped is None else replace(token, key=stripped, clitic=True))
+        found.append(token if stripped is None else replace(token, key=stripped, clitic=True,
+                                                            prefix=_prefix_of(token.norm, stripped)))
     return found
 
 
