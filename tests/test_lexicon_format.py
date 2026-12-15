@@ -144,12 +144,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 28, 0, "29", None):
+        for version in (25, 29, 0, "30", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 29"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 30"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):

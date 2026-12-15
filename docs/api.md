@@ -8,7 +8,7 @@ verify: sed '/^\x60\x60\x60/d' docs/api.md | python -m doctest -o NORMALIZE_WHIT
 see: getting-started.md, values.md
 -->
 
-The package `numtag` exports twenty-nine names: `tag_numbers`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
+The package `numtag` exports thirty names: `tag_numbers`, `numbers_to_digits`, `languages`, `writer_languages`, `capabilities`, `tag_digit_runs`, `DigitRun`, `tag_mixed_measures`, `MixedMeasure`, `NumberMention`, `Part`, `Role`, `Kind`, `Form`, `Reason`, `Scale`, `is_canonical_value`, `UnsupportedLanguageError`, `NoWriterError`, `UnsupportedFormError`, `InvalidNumberError`, `OutOfRangeError`, `tag_vague_quantities`, `VagueQuantity`, `VagueKind`, `revision`, `spell`, `Spelling`, `SpellingReason` and `SpokenForm`. This page describes each of them. Every other module is internal.
 
 ```python
 >>> import numtag
@@ -55,7 +55,7 @@ ValueError: 'medium' is not a valid Scale
 [('١٢٫٥', '12.5'), ('٣', '3')]
 ```
 
-An underscore between two words is a space: "twenty_one" is one number, and its span holds the underscore. An underscore next to a digit is no space.
+An underscore between two letters reads as a space: "twenty_one" is one number, and its span and its text hold the underscore. An underscore next to a digit is no space.
 
 ```python
 >>> [(m.text, m.value, m.char_span) for m in tag_numbers("twenty_one", "en")]

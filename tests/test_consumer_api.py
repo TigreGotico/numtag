@@ -1,13 +1,22 @@
 """The adapter rules that consumers of numtag need: the ``number`` of a mention, ``numbers_to_digits``,
 ``spell`` of a Python number, Eastern digits and underscores. Each expected value is typed by hand
 from the tests of ovos-number-parser (test_numtag_readers.py, test_numtag_writers.py)."""
+import json
+import re
 import sys
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
 import numtag
 from numtag.pynumber import digit_string
 from numtag import InvalidNumberError, UnsupportedLanguageError, numbers_to_digits, spell, tag_numbers
+
+
+def _reading(mention) -> tuple:
+    """A mention without its text, which holds an underscore where the other holds a space."""
+    return (mention.char_span, mention.value, mention.kind, mention.form, mention.confidence, mention.reasons,
+            [(part.role, part.char_span, part.value) for part in mention.parts])
 
 
 def number(text: str, lang: str = "en"):
@@ -74,6 +83,21 @@ class TestNumbersToDigits(unittest.TestCase):
         self.assertEqual(numbers_to_digits("um 13.30 Uhrzeit", "de"), "um 13.30 Uhrzeit")
         self.assertEqual(numbers_to_digits("um 13.30 Uhr", "en"), "um 13.30 Uhr")
 
+    def test_an_eastern_decimal_mark_is_written_as_the_decimal_mark_of_the_language(self):
+        self.assertEqual(numbers_to_digits("١٢٫٣٤٥ Grad", "de"), "12,345 Grad")
+        self.assertEqual(numbers_to_digits("١٢٫٥ graus", "pt"), "12,5 graus")
+        self.assertEqual(numbers_to_digits("١٢٫٥ degrees", "en"), "12.5 degrees")
+
+    def test_the_words_of_a_fraction_split_at_the_joiner_of_the_language(self):
+        from test_writer import Variants  # Spanish and French lexicons that keep the words of a fraction
+        variants = Variants(self)
+        for name in ("es", "fr-FR"):
+            data = json.loads((Path(numtag.__file__).parent / "lexicon" / f"{name}.json").read_text(encoding="utf-8"))
+            data["settings"]["fraction_words_kept"] = {"value": True, "source": "test"}
+            variants.write(name, data)
+        self.assertEqual(numbers_to_digits("veinte y un cuarto", "es"), "20 y 1 cuarto")
+        self.assertEqual(numbers_to_digits("deux millions et un quart", "fr-FR"), "2000000 et 1 quart")
+
     def test_a_language_with_no_lexicon_raises(self):
         with self.assertRaises(UnsupportedLanguageError):
             numbers_to_digits("둘", "ko")
@@ -96,6 +120,21 @@ class TestNativeDigitsAndUnderscore(unittest.TestCase):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("one_hundred_and_five", "en")],
                          [("one_hundred_and_five", "105")])
         self.assertEqual([m.value for m in tag_numbers("item_5 and x_1", "en")], ["5", "1"])
+
+    def test_an_underscore_between_letters_reads_as_a_space_in_every_gold_row(self):
+        between_letters = re.compile(r"(?<=[^\W\d_]) (?=[^\W\d_])")
+        differ = []
+        for path in sorted((Path(__file__).parent / "gold").glob("*.jsonl")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                text = json.loads(line)["text"] if line.strip() else ""
+                joined = between_letters.sub("_", text)
+                if joined == text:
+                    continue
+                spaced, underscored = tag_numbers(text, path.stem), tag_numbers(joined, path.stem)
+                if [_reading(m) for m in spaced] != [_reading(m) for m in underscored] or any(
+                        joined[slice(*m.char_span)] != m.text for m in underscored):
+                    differ.append((path.stem, joined))
+        self.assertEqual(differ, [])
 
 
 class TestSpellOfAPythonNumber(unittest.TestCase):

@@ -3,16 +3,14 @@ import re
 
 from numtag.lexicon import load
 from numtag.mention import Form, Kind, Scale
-from numtag.tagger import lexicon_name, tag_numbers
-
-# The Eastern digits and the Arabic decimal separator, as written in the output.
-_WRITTEN_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫", "0123456789" * 2 + ".")
+from numtag.tagger import EASTERN_DECIMAL_MARK, EASTERN_DIGITS, lexicon_name, tag_numbers
 
 
 def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str:
     """``text`` with each number written in words put in digits.
 
-    Digits stay as written ("Version 2.0", "007"), in Western digits ("٠٠٧" is "007"). A sign
+    Digits stay as written ("Version 2.0", "007"), in Western digits ("٠٠٧" is "007"), and the Arabic decimal
+    separator becomes the decimal mark of the language (de "١٢٫٥" is "12,5"). A sign
     word gives the signed value ("minus 5" is "-5"). An ordinal stays, unless ``ordinals`` is true.
     A fraction is its decimal value ("one third" is "0.3333333333333333"), and where the lexicon sets
     ``fraction_words_kept`` the counts go in digits and the fraction words stay ("dois e meio" is "2 e meio").
@@ -20,6 +18,9 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     ("um 13.30 Uhr" is "um 13:30 Uhr"). ``lang`` and ``scale`` are as in ``tag_numbers``. A number that
     ``str`` cannot write (``NumberMention.number`` is None) stays as written.
     """
+    lexicon = _lexicon(lang, scale)
+    written_digits = str.maketrans("".join(EASTERN_DIGITS) + EASTERN_DECIMAL_MARK,
+                                   "0123456789" * len(EASTERN_DIGITS) + lexicon.decimal_mark)
     out, at = [], 0
     for mention in tag_numbers(text, lang, scale=scale, native_digits=True):
         value = mention.number
@@ -28,10 +29,10 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
         start, end = mention.char_span
         words = text[start:end]
         if mention.form is Form.DIGITS and not any(char.isalpha() for char in words):
-            written = words.translate(_WRITTEN_DIGITS)
+            written = words.translate(written_digits)
         elif mention.kind is Kind.ORDINAL and not ordinals:
             continue
-        elif mention.kind is Kind.FRACTION and _lexicon(lang, scale).fraction_words_kept \
+        elif mention.kind is Kind.FRACTION and lexicon.fraction_words_kept \
                 and not mention.value.lstrip("-").isdigit():
             written = _fraction_words(words, lang, scale)
         else:
@@ -40,7 +41,7 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
         at = end
     out.append(text[at:])
     text = "".join(out)
-    colon = _lexicon(lang, scale).clock_colon_after
+    colon = lexicon.clock_colon_after
     if colon:
         text = _clock(colon).sub(lambda m: f"{m[1]}:{m[2].ljust(2, '0')}", text)
     return text
@@ -64,9 +65,12 @@ def _one(text: str, lang: str, scale, kind: Kind):
 def _fraction_words(text: str, lang: str, scale) -> str:
     """The words of a fraction with each count in digits and each fraction word kept: "dois milhões e um
     quarto" is "2000000 e 1 quarto", "doze vinte e cinco avos" is "12 25 avos"."""
-    head, joiner, tail = text.rpartition(" e ")
-    if joiner and _one(tail, lang, scale, Kind.FRACTION):
-        return numbers_to_digits(head, lang, scale=scale) + joiner + _fraction_words(tail, lang, scale)
+    joiners = "|".join(re.escape(word) for word in sorted(_lexicon(lang, scale).joiners, key=len, reverse=True))
+    found = list(re.finditer(rf" (?:{joiners}) ", text)) if joiners else []
+    last = found[-1] if found else None
+    if last and _one(text[last.end():], lang, scale, Kind.FRACTION):
+        return (numbers_to_digits(text[:last.start()], lang, scale=scale) + last[0]
+                + _fraction_words(text[last.end():], lang, scale))
     words, out, at = text.split(" "), [], 0
     while at < len(words):
         for end in range(len(words), at, -1):

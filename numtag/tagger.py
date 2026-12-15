@@ -1,4 +1,5 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
+import re
 from functools import cache, lru_cache
 
 from linguatag import closest_lang, default_region, standardize_lang
@@ -16,6 +17,7 @@ from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokeniz
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
 EASTERN_DECIMAL_MARK = "٫"
+_UNDERSCORE_BETWEEN_LETTERS = re.compile(r"(?<=[^\W\d_])_(?=[^\W\d_])")
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -90,11 +92,13 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
                 native_digits: bool = False) -> list[NumberMention]:
     """Every non-overlapping number in ``text``, in reading order. With ``native_digits``, the Arabic-Indic and
     Extended Arabic-Indic digits read as the digits they write in every language ("١٢" is 12), and
-    the Arabic decimal separator as the decimal mark of the language."""
+    the Arabic decimal separator as the decimal mark of the language. An underscore between two letters
+    reads as a space ("twenty_one" is 21)."""
     lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
     original = text
-    if native_digits:  # one character for one, so every offset stays the same
+    if native_digits:
         text = text.translate(_eastern_table(lexicon))
+    text = _UNDERSCORE_BETWEEN_LETTERS.sub(" ", text)  # one character for one, so every offset stays the same
     tokens = _tokenize(text, lexicon)
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
@@ -120,7 +124,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
     mentions.sort(key=lambda m: m.char_span)
     for mention in mentions:
         object.__setattr__(mention, "lang", lexicon.lang)  # a frozen mention takes its language here, once
-        if native_digits:
+        if text != original:
             for part in (mention, *mention.parts):  # the text of a mention is the text as written
                 object.__setattr__(part, "text", original[part.char_span[0]:part.char_span[1]])
     return mentions
@@ -241,18 +245,12 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     duzentos e trinta e seis mil" is one number."""
     runs: list[list[Token]] = []
     for token in tokens:
-        if runs and (token.links_to_previous() or _underscore_between_words(runs[-1][-1], token)
-                     or _comma_between_classes(lexicon, runs[-1][-1], token)
+        if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
-
-
-def _underscore_between_words(previous: Token, token: Token) -> bool:
-    """An underscore between two words spells a space: "twenty_one"."""
-    return token.gap == "_" and not previous.is_digits and not token.is_digits
 
 
 def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:
