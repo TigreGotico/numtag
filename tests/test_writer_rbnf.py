@@ -197,7 +197,6 @@ class TestSerbianLatin(unittest.TestCase):
             with self.subTest(tag=tag):
                 self.assertEqual(first("200", tag), words)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/905")
     def test_a_latin_tag_of_another_region_writes_latin(self):
         self.assertEqual([first("200", tag) for tag in ("sr-Latn-BA", "sr-Latn-ME", "sr-Latn-XK")], ["dvesta"] * 3)
 

@@ -558,7 +558,9 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(lexicon_name(tag), "pt-BR")
 
     def test_a_region_without_a_lexicon_reads_the_language(self):
-        for tag, name in [("de-AT", "de"), ("fr-CA", "fr-FR"), ("pt-AO", "pt-PT"), ("en-AU", "en"), ("ar-EG", "ar")]:
+        for tag, name in [("de-AT", "de"), ("fr-CA", "fr-FR"), ("pt-AO", "pt-PT"), ("en-AU", "en"), ("ar-EG", "ar"),
+                          ("sr-Latn-BA", "sr-Latn"), ("sr-Latn-ME", "sr-Latn"), ("sr-Latn-XK", "sr-Latn"),
+                          ("sr-BA", "sr"), ("sr-ME", "sr"), ("sr-Cyrl-BA", "sr"), ("zh-Hant-TW", "zh"), ("az-Arab-IR", "az")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)
 
