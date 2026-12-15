@@ -182,7 +182,7 @@ A minus word before a number word with the article "ال" makes the number negat
 
 ## Arabic: the article before a two-letter number word
 
-The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only inside a phrase that reads without it.
+The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only before a hundred or a scale word ("الست مئة", "الست آلاف"), or before a joined word that also has the article ("الست والعشرون" is 26). Before a joined word without the article it is no number: "الست وعشرون" is "the lady and twenty", because a defined compound takes the article on both parts. A minus word before it gives no number either.
 
 ```python
 >>> read("الست مئة", "ar")
@@ -191,13 +191,17 @@ The article comes off before a number word of two letters: "الست مئة" is 
 []
 >>> read("قالت الست لابنتها اشتري خمسة أرغفة", "ar")
 [('خمسة', '5')]
+>>> read("جاءت الست وعشرون طالبة", "ar")
+[('عشرون', '20')]
+>>> read("الست والعشرون", "ar")
+[('الست والعشرون', '26')]
 ```
 
 > SILVER: no saved source gives this reading. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
 
 ## Arabic: group words and an ordinal
 
-The group words of a round number and the ordinal of the last two digits are one ordinal when both have the article or both have none: "المئة والثالثة والعشرون" is the 123rd. A group word without the article before a definite ordinal gives two numbers: in "مئة والثاني" the 100 and the 2nd are separate.
+The group words of a round number and the ordinal of the last two digits are one ordinal when both have the article or both have none: "المئة والثالثة والعشرون" is the 123rd. A group word without the article before a definite ordinal gives two numbers: in "مئة والثاني" the 100 and the 2nd are separate. A definite group word and one ordinal word has two readings: "المئة والثاني" is the 102nd, or the hundred and then the second of a list ("حصل الأول على المئة والثاني على التسعين"). The reader gives the 102nd as a homograph, with the low confidence of a homograph. An ordinal with its ten ("المئة والثالثة والعشرون") is one number at full confidence.
 
 ```python
 >>> read("الصفحة المئة والثالثة والعشرون", "ar")

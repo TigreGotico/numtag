@@ -1872,7 +1872,11 @@ class Grammar:
                     and self._definite(before[0][1]) == self._definite(j):
                 # ar "المئة والثالث والعشرون": group words of a cardinal, then the ordinal of the last two digits,
                 # both with the article or both without it
-                found += [replace(rest, value=prefix + rest.value, parts=before + rest.parts)
+                # a definite group and one ordinal word is also a list ("المئة والثاني": the hundred, and the
+                # second), so that reading is a homograph; an ordinal with its ten is one number
+                single = self._definite(j)
+                found += [replace(rest, value=prefix + rest.value, parts=before + rest.parts,
+                                  ambiguous=rest.ambiguous or single and rest.end == end)
                           for rest in self._ordinal_rest(end, Rational(value), entry.ambiguous,
                                                          _piece(Role.COUNT, j, end, Rational(value)))]
             elif self.lex.ordinal_style == "tail_words" and _room_for(prefix, value):

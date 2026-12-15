@@ -80,12 +80,14 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     """Every non-overlapping number in ``text``, in reading order."""
     lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
     tokens = _tokenize(text, lexicon)
+    alone = _short_words_alone(tokens, lexicon)
+    if alone:  # spaces of the same length, so every offset stays the same
+        for start, end in alone:
+            text = text[:start] + " " * (end - start) + text[end:]
+        tokens = _tokenize(text, lexicon)
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
         mentions += _tag_run(text, lexicon, run)
-    # a word whose article came off before a short rest reads only inside a longer number: ar "الست" is no six
-    short = {(t.start, t.end) for t in tokens if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest}
-    mentions = [m for m in mentions if m.char_span not in short]
     # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
     suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
     mentions = [m for m in mentions if m.char_span[1] not in suffixes]
@@ -215,6 +217,25 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
         fractions.append(NumberMention(span, text[first:bottom.end], value.canonical(), Kind.FRACTION, form, gender,
                                        number_scale=scale, parts=parts))
     return [m for m in mentions if m.char_span not in consumed] + fractions
+
+
+def _short_words_alone(tokens: list[Token], lexicon: Lexicon) -> list[tuple[int, int]]:
+    """The spans of the words whose article came off before a short rest, where no hundred or scale word
+    follows and no joined word with the article: ar "الست" is "the lady", "الست مئة" is 600 and
+    "الست والعشرون" is 26, but "الست وعشرون" is the lady and 20 (Wright §330: a defined compound takes
+    the article on both parts)."""
+    spans = []
+    for k, token in enumerate(tokens):
+        if not token.prefix or len(token.norm) >= lexicon.script.clitic_min_rest:
+            continue
+        after = tokens[k + 1:k + 3]
+        if after and after[0].gap.isspace() and any(
+                entry.role in ("hundred", "scale_numeral") for entry in lexicon.readings.get(after[0].key, ())):
+            continue
+        if len(after) == 2 and after[0].norm in lexicon.joiners and lexicon.definite(after[1]):
+            continue
+        spans.append((token.start, token.end))
+    return spans
 
 
 def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:

@@ -52,6 +52,26 @@ class TestArabic(unittest.TestCase):
         for text in ("قالت الست لابنتها", "سلمت على الست", "والست جاءت", "للست هدية", "بالست", "كالست"):
             self.assertEqual(ar(text), [], text)
 
+    def test_a_definite_six_joins_only_a_multiplier_or_a_definite_ten(self):
+        # Wright section 330: a defined compound takes the article on both parts, so "الست وعشرون" is
+        # "the lady and twenty" (20), while "الست والعشرون" is 26; a minus word before "الست" is no sign
+        self.assertEqual(ar("جاءت الست وعشرون طالبة"), [("عشرون", "20", C)])
+        self.assertEqual(ar("زارتنا الست وأربعون امرأة"), [("أربعون", "40", C)])
+        self.assertEqual(ar("جاءت الست ونصف العائلة"), [("نصف", "0.5", F)])
+        self.assertEqual(ar("الست والعشرون"), [("الست والعشرون", "26", C)])
+        self.assertEqual(ar("الست آلاف"), [("الست آلاف", "6000", C)])
+        for text in ("الحفل ناقص الست", "البيت ناقص الست", "سالب الست"):
+            self.assertEqual(ar(text), [], text)
+        self.assertEqual(read("ناقص الست", "apc"), [])
+
+    def test_a_definite_group_and_one_ordinal_word_is_a_homograph(self):
+        # "المئة والثاني" is the 102nd or "the hundred, and the second"; the ordinal with its ten is one number
+        def confidences(text):
+            return [(m.value, m.confidence) for m in tag_numbers(text, "ar")]
+        self.assertEqual(confidences("حصل الأول على المئة والثاني على التسعين"), [("1", 1.0), ("102", 0.4), ("90", 1.0)])
+        self.assertEqual(confidences("أخذ أحمد الألف والثاني أخذ الباقي"), [("1002", 0.4)])
+        self.assertEqual(confidences("الصفحة المئة والثالثة والعشرون"), [("123", 1.0)])
+
     def test_a_minus_word_before_a_preposition_is_no_sign(self):
         # "ناقص بثلاثة" is "less, by three": the weight is 3
         self.assertEqual(ar("الوزن ناقص بثلاثة كيلوغرامات"), [("بثلاثة", "3", C)])
