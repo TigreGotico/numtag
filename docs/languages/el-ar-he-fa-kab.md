@@ -182,7 +182,7 @@ A minus word before a number word with the article "ال" makes the number negat
 
 ## Arabic: the article before a two-letter number word
 
-The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only before a hundred or a scale word ("الست مئة", "الست آلاف"), or before a joined word that also has the article ("الست والعشرون" is 26). Before a joined word without the article it is no number: "الست وعشرون" is "the lady and twenty", because a defined compound takes the article on both parts. A minus word before it gives no number either.
+The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only before a hundred, a scale or a teen word without the article ("الست مئة", "الست آلاف", "الست عشرة" is 16), or before a joined word that also has the article ("الست والعشرون" is 26). In every other place it is a word, which ends the number before it: "الست وعشرون" is "the lady and twenty", "مئة الست وعشرون" is 100 and 20, and a minus word before it gives no number.
 
 ```python
 >>> read("الست مئة", "ar")
@@ -197,7 +197,7 @@ The article comes off before a number word of two letters: "الست مئة" is 
 [('الست والعشرون', '26')]
 ```
 
-> SILVER: no saved source gives this reading. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
+> SILVER: no saved source gives this reading. Wright, A Grammar of the Arabic Language, vol. 1, §323 Rem. c, states that the compounds 11 to 19 stay indeclinable when they take the article. The rule for a joined ten with the article extends Wright §330, which states it for the ordinal compounds. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
 
 ## Arabic: group words and an ordinal
 

@@ -53,8 +53,9 @@ class TestArabic(unittest.TestCase):
             self.assertEqual(ar(text), [], text)
 
     def test_a_definite_six_joins_only_a_multiplier_or_a_definite_ten(self):
-        # Wright section 330: a defined compound takes the article on both parts, so "الست وعشرون" is
-        # "the lady and twenty" (20), while "الست والعشرون" is 26; a minus word before "الست" is no sign
+        # SILVER, by the rule of Wright section 330 for the ordinal compounds: a defined compound takes the article
+        # on both parts, so "الست وعشرون" is "the lady and twenty" (20) and "الست والعشرون" is 26; a minus word
+        # before "الست" is no sign
         self.assertEqual(ar("جاءت الست وعشرون طالبة"), [("عشرون", "20", C)])
         self.assertEqual(ar("زارتنا الست وأربعون امرأة"), [("أربعون", "40", C)])
         self.assertEqual(ar("جاءت الست ونصف العائلة"), [("نصف", "0.5", F)])
@@ -63,6 +64,19 @@ class TestArabic(unittest.TestCase):
         for text in ("الحفل ناقص الست", "البيت ناقص الست", "سالب الست"):
             self.assertEqual(ar(text), [], text)
         self.assertEqual(read("ناقص الست", "apc"), [])
+
+    def test_a_definite_six_that_joins_nothing_ends_the_number(self):
+        # "الست" stays a word: it neither joins its neighbours nor reads alone
+        self.assertEqual(ar("مئة الست وعشرون"), [("مئة", "100", C), ("عشرون", "20", C)])
+        self.assertEqual(ar("ألف الست وخمسمئة"), [("ألف", "1000", C), ("خمسمئة", "500", C)])
+        self.assertEqual(ar("أعطت الست المئة دينار لابنها"), [("المئة", "100", C)])
+        self.assertEqual(ar("الست والثاني"), [("الثاني", "2", O)])
+        self.assertEqual([m.text for m in tag_numbers("مئة الست وعشرون", "ar")], ["مئة", "عشرون"])
+
+    def test_a_definite_six_before_a_teen_word(self):
+        # Wright section 323 Rem. c: the compounds 11 to 19 take the article on the first part only
+        self.assertEqual(ar("خلال السنوات الست عشرة الماضية"), [("الست عشرة", "16", C)])
+        self.assertEqual(ar("الست-مئة"), [("الست-مئة", "600", C)])
 
     def test_a_definite_group_and_one_ordinal_word_is_a_homograph(self):
         # "المئة والثاني" is the 102nd or "the hundred, and the second"; the ordinal with its ten is one number
