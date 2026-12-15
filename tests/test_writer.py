@@ -29,6 +29,8 @@ FRACTION_WRITERS = [name for name in WRITERS
 # The writers that a reader reads back: a writer-only lexicon reads nothing.
 READ_BACK = [name for name in WRITERS if lexicon_module.is_reader(name)]
 READ_BACK_ORDINALS = [name for name in READ_BACK if "ordinal" in writer_module._writer(name).forms]
+# ar and the lects that extend it
+ARABIC = {"ar", *(name for name in WRITERS if json.loads((LEXICONS / f"{name}.json").read_text("utf-8")).get("extends") == "ar")}
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -142,7 +144,7 @@ def _issue_339(lang: str, text: str) -> bool:
 def _ar_bound(lang: str, text: str) -> bool:
     """The lexicon marks أحد, إحدى and the ordinals الحادي and حادية as bound: they read only before عشر, عشرة or a ten,
     so the bare word is no number. The definite six الست is "the lady" alone and reads only inside a number."""
-    return lang == "ar" and text in ("إحدى", "الحادي", "الحادية", "حادية", "الست")
+    return lang in ARABIC and text in ("إحدى", "الحادي", "الحادية", "حادية", "الست")
 
 
 def _mwl_bint(lang: str, text: str) -> bool:
@@ -160,7 +162,7 @@ def _ast_fused_part(lang: str, text: str) -> bool:
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 UNREAD_WORD_SKIPS = {
-    "ar": (_ar_bound,),
+    **dict.fromkeys(ARABIC, (_ar_bound,)),
     "ast": (_ast_fused_part,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),
@@ -722,7 +724,7 @@ class TestRoundTrip(unittest.TestCase):
             lexicon = load(lang)
             known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
                 | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
-            block = _file(lang)["writer"]
+            block = writer_module._writer(lang).block
             parsed = {name: [writer_module._parse(rule["text"], lang) for rule in spec["rules"]]
                       for name, spec in block["rulesets"].items()}
             glued = self.glued(parsed) - self.form_rulesets(block)
@@ -807,7 +809,7 @@ class TestRoundTrip(unittest.TestCase):
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal,
                 # and so does a round hundred or thousand (Makkah Academy fatwa 2091: "ألفاظ العقود وما فوقها ... تبقى على هيئتها")
-                kind = Kind.CARDINAL if lang == "ar" and (number % 100 == 0 or number % 100 >= 20 and number % 10 == 0) else Kind.ORDINAL
+                kind = Kind.CARDINAL if lang in ARABIC and (number % 100 == 0 or number % 100 >= 20 and number % 10 == 0) else Kind.ORDINAL
                 if lang == "he" and number > 10:
                     kind = Kind.CARDINAL  # Hebrew Wikipedia: from 11 on the ordinal is the cardinal with the article
                 if found != [(words, str(number), kind)] and not _skipped(ORDINAL_SKIPS, lang, words):
