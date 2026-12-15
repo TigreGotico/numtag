@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 import numtag.lexicon
-from numtag.lexicon import load
+from numtag.lexicon import is_reader, load
 import pytest
 from helpers import read
 
@@ -36,7 +36,8 @@ NO_BREAK_SPACE_LANGS = ("et", "fi", "hu", "lt", "nb", "nn", "sv")
 NO_CLDR_DATA = ("an", "apc", "mwl")
 #: A plain space, a no-break space and a narrow no-break space.
 SPACES = (" ", "\u00a0", "\u202f")
-LEXICONS = sorted(path.stem for path in Path(numtag.lexicon.__file__).parent.glob("*.json"))
+#: The readers. scripts/writer_rbnf.py gives the marks of a writer-only lexicon from CLDR common/main, and no reader uses them.
+LEXICONS = sorted(path.stem for path in Path(numtag.lexicon.__file__).parent.glob("*.json") if is_reader(path.stem))
 SPACE_GROUP_LANGS = [lang for lang in LEXICONS if load(lang).space_groups]
 
 
