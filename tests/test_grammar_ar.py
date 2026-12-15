@@ -73,8 +73,17 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("الست والثاني"), [("الثاني", "2", O)])
         self.assertEqual([m.text for m in tag_numbers("مئة الست وعشرون", "ar")], ["مئة", "عشرون"])
 
+    def test_a_definite_six_that_ends_a_mention_is_a_word(self):
+        # a minus word or a number with a joiner before "الست" does not make it a number
+        self.assertEqual(ar("العشاء ناقص الست والاثنين اللي معها"), [("الاثنين", "2", C)])
+        self.assertEqual(ar("الفريق ناقص الست والثاني غائب"), [("الثاني", "2", O)])
+        self.assertEqual(ar("ناقص الست مئتين"), [("مئتين", "200", C)])
+        self.assertEqual(ar("للأب مئة والست مئتان"), [("مئة", "100", C), ("مئتان", "200", C)])
+        self.assertEqual(ar("ألف والست والثاني"), [("ألف", "1000", C), ("الثاني", "2", O)])
+        self.assertEqual(ar("ناقص الست مئة"), [("ناقص الست مئة", "-600", C)])
+
     def test_a_definite_six_before_a_teen_word(self):
-        # Wright section 323 Rem. c: the compounds 11 to 19 take the article on the first part only
+        # Wright section 322 Rem. c: the compounds 11 to 19 "are usually indeclinable, even when they take the article"
         self.assertEqual(ar("خلال السنوات الست عشرة الماضية"), [("الست عشرة", "16", C)])
         self.assertEqual(ar("الست-مئة"), [("الست-مئة", "600", C)])
 

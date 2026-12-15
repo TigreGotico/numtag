@@ -81,15 +81,22 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     """Every non-overlapping number in ``text``, in reading order."""
     lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
     tokens = _tokenize(text, lexicon)
-    alone = _short_words_alone(tokens, lexicon)
-    # such a word keeps its article and is a word of its own, which ends a number like any other word
-    tokens = [replace(t, key=None, clitic=False, prefix="") if k in alone else t for k, t in enumerate(tokens)]
-    short = {(t.start, t.end) for t in tokens if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest}
-    mentions: list[NumberMention] = []
-    for run in _runs(tokens, lexicon):
-        mentions += _tag_run(text, lexicon, run)
-    # the grammar may still leave the short word alone ("الست المئة"): alone it is no number
-    mentions = [m for m in mentions if m.char_span not in short]
+    short = [k for k, t in enumerate(tokens) if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest]
+    alone = _short_words_alone(tokens, lexicon, short)
+    while True:
+        # such a word keeps its article and is a word of its own, which ends a number like any other word
+        words = [replace(t, key=None, clitic=False, prefix="", attached=False) if k in alone else t
+                 for k, t in enumerate(tokens)]
+        mentions: list[NumberMention] = []
+        for run in _runs(words, lexicon):
+            mentions += _tag_run(text, lexicon, run)
+        # a short word that ends its mention joined no word after it ("ناقص الست", "مئة والست"): it is a word
+        unjoined = {k for k in short if k not in alone and not any(
+            m.char_span[0] <= tokens[k].start and tokens[k].end < m.char_span[1] for m in mentions)}
+        if not unjoined:
+            break
+        alone |= unjoined
+    tokens = words
     # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
     suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
     mentions = [m for m in mentions if m.char_span[1] not in suffixes]
@@ -221,15 +228,13 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
     return [m for m in mentions if m.char_span not in consumed] + fractions
 
 
-def _short_words_alone(tokens: list[Token], lexicon: Lexicon) -> set[int]:
+def _short_words_alone(tokens: list[Token], lexicon: Lexicon, short: list[int]) -> set[int]:
     """The positions of the words whose article came off before a short rest and that no bare hundred, scale
     or teen word follows, and no joined word with the article: ar "الست" is "the lady", but "الست مئة" is
     600, "الست عشرة" is 16 and "الست والعشرون" is 26. Before a joined word without the article it is no
     number: "الست وعشرون" is the lady and 20."""
     alone = set()
-    for k, token in enumerate(tokens):
-        if not token.prefix or len(token.norm) >= lexicon.script.clitic_min_rest:
-            continue
+    for k in short:
         after = tokens[k + 1:k + 3]
         if after and not after[0].prefix and (after[0].gap.isspace() or after[0].gap == "-") and any(
                 entry.role in ("hundred", "scale_numeral", "teen") for entry in lexicon.readings.get(after[0].norm, ())):

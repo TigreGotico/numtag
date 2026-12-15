@@ -197,7 +197,7 @@ The article comes off before a number word of two letters: "الست مئة" is 
 [('الست والعشرون', '26')]
 ```
 
-> SILVER: no saved source gives this reading. Wright, A Grammar of the Arabic Language, vol. 1, §323 Rem. c, states that the compounds 11 to 19 stay indeclinable when they take the article. The rule for a joined ten with the article extends Wright §330, which states it for the ordinal compounds. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
+> SILVER: no saved source gives this reading. Wright, A Grammar of the Arabic Language, vol. 1, §322 Rem. c, states that the compounds 11 to 19 stay indeclinable when they take the article. The rule for a joined ten with the article extends Wright §330, which states it for the ordinal compounds. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
 
 ## Arabic: group words and an ordinal
 
