@@ -2,10 +2,10 @@ name: Consumer suites
 
 # Each consumer takes the latest numtag alpha, so a numtag change reaches
 # its users at once. This job runs each consumer's own suite against
-# numtag dev, each day and on a pull request that changes the reader, the
-# writer or a lexicon. The daily run fails when a suite fails. On a pull request a
-# failed suite is a warning on the run, because a consumer can be red for
-# a reason that the pull request does not hold.
+# numtag dev, each day and on a pull request that changes the numtag
+# package or a lexicon. The daily run fails when a suite fails. On a pull
+# request a failed suite is a warning on the run, because a consumer can
+# be red for a reason that the pull request does not hold.
 
 on:
   schedule:
@@ -16,12 +16,7 @@ on:
     paths:
       - '.github/workflows/consumers.yml'
       - 'numtag/lexicon/**'
-      - 'numtag/grammar.py'
-      - 'numtag/tagger.py'
-      - 'numtag/tokenize.py'
-      - 'numtag/writer.py'
-      - 'numtag/convert.py'
-      - 'numtag/pynumber.py'
+      - 'numtag/*.py'
 
 jobs:
   consumer:
