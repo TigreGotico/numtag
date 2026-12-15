@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.28.0a1](https://github.com/TigreGotico/numtag/tree/4.28.0a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.27.0a1...4.28.0a1)
+
+**Merged pull requests:**
+
+- feat: NumberMention.number, numbers\_to\_digits and Python numbers in spell [\#895](https://github.com/TigreGotico/numtag/pull/895) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.27.0a1](https://github.com/TigreGotico/numtag/tree/4.27.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.26.0a1...4.27.0a1)
@@ -749,10 +757,6 @@
 ## [1.1.2a3](https://github.com/TigreGotico/numtag/tree/1.1.2a3) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a2...1.1.2a3)
-
-**Merged pull requests:**
-
-- fix: one error contract for spell [\#611](https://github.com/TigreGotico/numtag/pull/611) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
 
