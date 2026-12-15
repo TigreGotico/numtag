@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.29.0a1](https://github.com/TigreGotico/numtag/tree/4.29.0a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.28.0a1...4.29.0a1)
+
+**Merged pull requests:**
+
+- feat: write Arabic ordinals and cardinals up to 10^18, read a minus before the article [\#893](https://github.com/TigreGotico/numtag/pull/893) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.28.0a1](https://github.com/TigreGotico/numtag/tree/4.28.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.27.0a1...4.28.0a1)
@@ -761,10 +769,6 @@
 ## [1.1.2a2](https://github.com/TigreGotico/numtag/tree/1.1.2a2) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a1...1.1.2a2)
-
-**Merged pull requests:**
-
-- test: pin numtag-benchmark 0ccaa5ba \(three ambiguous ar tens move to silver\) [\#614](https://github.com/TigreGotico/numtag/pull/614) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.2a1](https://github.com/TigreGotico/numtag/tree/1.1.2a1) (2026-12-03)
 
