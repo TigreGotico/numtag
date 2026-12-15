@@ -60,13 +60,18 @@ PLURALS = "CLDR plural rules {lang} (Papers/Reference/Standards/cldr44_plurals.x
 SR_PLURAL = PLURALS.format(lang="sr", locales="bs hr sh sr", rules=(
     "\"one\": \"v = 0 and i % 10 = 1 and i % 100 != 11\", \"few\": \"v = 0 and i % 10 = 2..4 and i % 100 != 12..14\", "
     "other for the rest"))
+SR_HUNDREDTH = ("The rule \"{rule}→%%ordti→;\" writes «{rule}ти» for the round hundred. Wiktionary (en), \"trista\" "
+                "(knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"tristoti (“three hundredth”)\": the "
+                "ordinal of a round hundred adds -ти to the form in -сто, as the rule 400 does, so the round text is «{word}». "
+                "The sr reader reads «{word}» with this source")
 MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
                   "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
                   "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
-# {CLDR word: (word, source)}, the plural categories of a "$(cardinal,...)$" rule, and notes on the conversion.
+# {CLDR word: (word, source)}, a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
+# of a "$(cardinal,...)$" rule, and notes on the conversion.
 TABLE = {
     "af": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
@@ -75,8 +80,8 @@ TABLE = {
     "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "maximum": {
                "cardinal": ("999999999999999", "The rule 1000000000000000 writes «biliardo», a word that the eo reader does "
-                            "not read: PMEG 23.2 does not list it (tests/test_grammar_eo.py, "
-                            "test_biliardo_is_no_esperanto_number). The cardinal stops at 10^15 - 1"),
+                            "not read (tests/test_grammar_eo.py, test_biliardo_is_no_esperanto_number, after PMEG 23.2). "
+                            "The cardinal stops at 10^15 - 1"),
                "ordinal": ("999999999999999", "The ordinal reads %spellout-cardinal, so it stops at 10^15 - 1 as the "
                            "cardinal does")}},
     "fil": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
@@ -148,6 +153,9 @@ TABLE = {
            "maximum": {"ordinal": ("999", "the rule set has no rule from 1000: its last rule, "
                                           "\"400: ←%spellout-cardinal-feminine←сто→%%ordti→;\", reads 1000 as «десетстоти», "
                                           "a quotient of 10 before «сто». The ordinal stops at 999")},
+           "round": {(name, value): (f"{word};", SR_HUNDREDTH.format(rule=rule, word=word))
+                     for name, value, rule, word in (("spellout-ordinal", "200", "двеста", "двестоти"),
+                                                      ("spellout-ordinal", "300", "триста", "тристоти"))},
            "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": SR_PLURAL},
                       {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": SR_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
@@ -227,8 +235,9 @@ def rolls_back(numbers: list[dict], k: int) -> bool:
     return k + 1 == len(numbers) or first < int(numbers[k + 1]["value"])
 
 
-def convert_rules(lang: str, rules: list[dict]) -> list[dict]:
-    """The number rules and the -x rule, converted; a rule that rolls back gets the text of the rule before it as "round"."""
+def convert_rules(lang: str, name: str, rules: list[dict]) -> list[dict]:
+    """The number rules and the -x rule, converted; a rule that rolls back gets the text of the rule before it as "round",
+    and a rule of the "round" table gets the text of the table."""
     kept = [rule for rule in rules if rule["value"] == "-x" or is_number_rule(rule)]
     numbers = [rule for rule in kept if rule["value"] != "-x"]
     out = []
@@ -245,6 +254,9 @@ def convert_rules(lang: str, rules: list[dict]) -> list[dict]:
                 sys.exit(f"{lang}: the rule {rule['value']} rolls back to a rule with another divisor")
             new["round"] = convert_text(lang, before["text"])
             sources.append(ROLLBACK)
+        if (name, rule["value"]) in TABLE[lang].get("round", {}):
+            new["round"], why = TABLE[lang]["round"][name, rule["value"]]
+            sources.append(why + ".")
         if sources:
             new["source"] = " ".join(sources)
         out.append(new)
@@ -321,7 +333,7 @@ def block(lang: str) -> dict:
                  if any(old in rule["text"] for rule in xml[name])]
         if words:
             source += ". " + "; ".join(f"«{old}» is «{new}»: {why}" for old, new, why in words)
-        rulesets[name] = {"source": source, "rules": convert_rules(lang, xml[name])}
+        rulesets[name] = {"source": source, "rules": convert_rules(lang, name, xml[name])}
     forms = {"cardinal": form(lang, xml, "cardinal", entry.get("gender"))}
     if entry["ordinal"]:
         forms["ordinal"] = form(lang, xml, "ordinal")

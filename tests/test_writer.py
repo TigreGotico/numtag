@@ -170,11 +170,6 @@ def _issue_899(lang: str, text: str) -> bool:
     return lang == "mt" and "ʼ" in text
 
 
-def _issue_900(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/900: sr.xml writes the ordinals 200 and 300 "двестати", "тристати"."""
-    return lang == "sr" and text in ("двестати", "тристати")
-
-
 def _issue_901(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/901: the eo ordinal of a round scale number ("du milionoja")."""
     return lang == "eo" and bool(re.search(r"(?:ilion|iliard)oj?a$", text))
@@ -212,7 +207,6 @@ ORDINAL_SKIPS = {
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
-    "sr": (_issue_900,),
 }
 
 

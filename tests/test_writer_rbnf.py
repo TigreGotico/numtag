@@ -162,6 +162,12 @@ class TestReaderLanguages(unittest.TestCase):
                          ["први", "други", "једанаести", "двадесети", "двадесет и први", "стоти", "сто први",
                           "деветсто деведесет и девети"])
 
+    def test_sr_round_hundred_ordinals_add_ti_to_the_form_in_sto(self):
+        # sr.xml "200: двеста→%%ordti→;" writes «двестати»; Wiktionary "trista": "tristoti (“three hundredth”)",
+        # as "400: ←%spellout-cardinal-feminine←сто→%%ordti→;" writes «четиристоти»
+        self.assertEqual(texts("sr", ["200", "201", "300", "301", "400"], form=SpokenForm.ORDINAL),
+                         ["двестоти", "двеста први", "тристоти", "триста први", "четиристоти"])
+
     def test_sr_ordinal_stops_below_1000(self):
         # %spellout-ordinal has no rule from 1000: its last rule "400: ←%spellout-cardinal-feminine←сто→%%ordti→;"
         # reads 1000 as «десетстоти»
@@ -178,7 +184,6 @@ def reads_back(lang: str, value: str, **options) -> bool:
 
 
 READ_BACK = [str(n) for n in [*range(1001), -1, -5, -21, 2000, 21000, 10 ** 6 * 2, 10 ** 9 * 22]]
-SR_ROUND_HUNDREDS = ["200", "300"]
 
 
 class TestReadBack(unittest.TestCase):
@@ -193,7 +198,7 @@ class TestReadBack(unittest.TestCase):
     def test_every_ordinal_from_1_to_999_reads_back(self):
         for lang, top in (("eo", 1000), ("sr", 999)):
             with self.subTest(lang=lang):
-                values = [str(n) for n in range(1, top + 1) if str(n) not in SR_ROUND_HUNDREDS or lang != "sr"]
+                values = [str(n) for n in range(1, top + 1)]
                 self.assertEqual([v for v in values if not reads_back(lang, v, form=SpokenForm.ORDINAL)], [])
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/898")
@@ -210,11 +215,6 @@ class TestReadBack(unittest.TestCase):
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
         # «sebaʼ u għoxrin elf u mitejn u tletin», «erbaʼ miljuni u ħames mija u tliet u tmenin elf»
         self.assertTrue(reads_back("mt", "27230") and reads_back("mt", "4583000"))
-
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/900")
-    def test_sr_round_hundred_ordinals_read_back(self):
-        # sr.xml "200: двеста→%%ordti→;" gives «двестати»; the reader reads «двестоти»
-        self.assertTrue(all(reads_back("sr", v, form=SpokenForm.ORDINAL) for v in SR_ROUND_HUNDREDS))
 
 
 if __name__ == "__main__":

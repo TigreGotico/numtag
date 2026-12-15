@@ -2350,8 +2350,8 @@
         {"value": "80", "text": "осамдесет→%ordi→;"},
         {"value": "90", "text": "деведесет→%ordi→;"},
         {"value": "100", "text": "сто→%ordti→;"},
-        {"value": "200", "text": "двеста→%ordti→;"},
-        {"value": "300", "text": "триста→%ordti→;"},
+        {"value": "200", "text": "двеста→%ordti→;", "round": "двестоти;", "source": "The rule \"двеста→%%ordti→;\" writes «двестати» for the round hundred. Wiktionary (en), \"trista\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"tristoti (“three hundredth”)\": the ordinal of a round hundred adds -ти to the form in -сто, as the rule 400 does, so the round text is «двестоти». The sr reader reads «двестоти» with this source."},
+        {"value": "300", "text": "триста→%ordti→;", "round": "тристоти;", "source": "The rule \"триста→%%ordti→;\" writes «тристати» for the round hundred. Wiktionary (en), \"trista\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"tristoti (“three hundredth”)\": the ordinal of a round hundred adds -ти to the form in -сто, as the rule 400 does, so the round text is «тристоти». The sr reader reads «тристоти» with this source."},
         {"value": "400", "text": "←%spellout-cardinal-feminine←сто→%ordti→;"}
       ]}
     },
