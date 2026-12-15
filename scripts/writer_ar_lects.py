@@ -376,7 +376,8 @@ def build(lect: str) -> dict:
     names = {name: name if name in roots else name + "-lect" for name in changed}
     rulesets = {}
     for name in [n for n in rules if n in changed]:
-        text = f"{spec['name']} ({lect}): the rule set {re.sub("-(thousands|nouns|attributive)$", "", name)} of ar"
+        base_name = re.sub("-(thousands|nouns|attributive)$", "", name)
+        text = f"{spec['name']} ({lect}): the rule set {base_name} of ar"
         if used[name]:
             text += ", with the words of the table: " + "; ".join(cite[v] for v in used[name] if v in cite)
             if spec.get("feminine") and FEMININE_UNITS.match(name):
