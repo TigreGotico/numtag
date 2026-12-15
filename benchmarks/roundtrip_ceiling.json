@@ -1,4 +1,25 @@
 {
+ "acw": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "aeb": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "afb": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
  "an": {
   "cardinal": 0,
   "decimal": 0,
@@ -9,11 +30,39 @@
  "apc": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 0,
+  "fraction": 5,
   "negative": 0,
-  "ordinal": 0
+  "ordinal": 6
  },
  "ar": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "arq": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "ars": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "ary": {
+  "cardinal": 0,
+  "decimal": 0,
+  "fraction": 5,
+  "negative": 0,
+  "ordinal": 6
+ },
+ "arz": {
   "cardinal": 0,
   "decimal": 0,
   "fraction": 5,

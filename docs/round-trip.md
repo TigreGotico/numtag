@@ -120,7 +120,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 
-`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change.
+`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change. A ceiling above zero is a count of open failures, not a target: the issues in [Known causes](#known-causes) are the work that remains.
 
 ## Known causes
 
@@ -135,9 +135,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | "o jumătate" | 1 and 0.5 | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
-| ar | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
-| ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
