@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 31",
+  "title": "numtag lexicon, format version 32",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 31
+      "const": 32
     },
     "extends": {
       "type": "string"
@@ -343,17 +343,32 @@
     ]
   },
   "else": {
-    "required": [
-      "settings",
-      "words",
-      "entries"
-    ],
-    "properties": {
-      "settings": {
-        "required": ["comma_between_classes", "decimal_mark", "group_mark", "joiner_after_hundred", "joiner_before_last_group", "joiner_before_round_hundred", "joiner_between_groups", "joiner_tens_units", "ordinal_style", "plural_scale_needs_count", "scale", "scale_noun_agrees", "space_groups"]
-      },
-      "words": {
-        "required": ["abbreviation", "article_one", "class_noun", "decimal_marker", "denominator_particle", "fraction_of", "half_unit", "joiner", "lone_decimal_mark", "minus", "minus_idioms", "of", "range_cue"]
+    "if": {
+      "required": [
+        "words"
+      ]
+    },
+    "then": {
+      "required": [
+        "settings",
+        "words",
+        "entries"
+      ],
+      "properties": {
+        "settings": {
+          "required": ["comma_between_classes", "decimal_mark", "group_mark", "joiner_after_hundred", "joiner_before_last_group", "joiner_before_round_hundred", "joiner_between_groups", "joiner_tens_units", "ordinal_style", "plural_scale_needs_count", "scale", "scale_noun_agrees", "space_groups"]
+        },
+        "words": {
+          "required": ["abbreviation", "article_one", "class_noun", "decimal_marker", "denominator_particle", "fraction_of", "half_unit", "joiner", "lone_decimal_mark", "minus", "minus_idioms", "of", "range_cue"]
+        }
+      }
+    },
+    "else": {
+      "required": ["settings", "writer"],
+      "propertyNames": {"enum": ["format_version", "settings", "writer"]},
+      "properties": {
+        "settings": {"required": ["decimal_mark", "group_mark", "scale"], "propertyNames": {"enum": ["decimal_mark", "group_mark", "scale"]}},
+        "writer": {"type": "object"}
       }
     }
   }

@@ -3081,7 +3081,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 32, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3095,14 +3095,69 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id"})
+        variants.write("variant", {"format_version": 32, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 32, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
+
+
+def _writer_only(**changes) -> dict:
+    """A writer-only lexicon with the writer block and the scale and digit marks of id."""
+    data = {"format_version": lexicon_module.FORMAT_VERSION,
+            "settings": {key: _file("id")["settings"][key] for key in ("scale", "decimal_mark", "group_mark")},
+            "writer": _file("id")["writer"]}
+    return {**data, **changes}
+
+
+class TestWriterOnly(unittest.TestCase):
+    """A lexicon with no words list writes numbers and reads none."""
+
+    def test_a_writer_only_lexicon_spells_as_its_writer_block_says(self):
+        Variants(self).write("variant", _writer_only())
+        self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
+        self.assertEqual(spell("-3", "variant")[0].text, "minus tiga")
+
+    def test_it_reads_nothing_and_says_so(self):
+        Variants(self).write("variant", _writer_only())
+        for call in (lambda: tag_numbers("dua puluh satu", "variant"), lambda: numtag.numbers_to_digits("dua", "variant"),
+                     lambda: numtag.tag_vague_quantities("dua", "variant"), lambda: load("variant")):
+            with self.assertRaisesRegex(UnsupportedLanguageError, "no reader for language 'variant'"):
+                call()
+
+    def test_its_capabilities_say_that_it_writes_and_does_not_read(self):
+        Variants(self).write("variant", _writer_only())
+        table = capabilities("variant")
+        self.assertEqual((table["reader"], table["writer"]), (False, True))
+        self.assertEqual((capabilities("id")["reader"], capabilities("id")["writer"]), (True, True))
+        self.assertEqual(table["forms"], capabilities("id")["forms"])
+
+    def test_another_key_or_setting_is_refused_by_name(self):
+        space = _file("id")["settings"]["space_groups"]
+        for data, message in (
+                (_writer_only(entries=[]), r"variant: unknown key 'entries' in a writer-only lexicon"),
+                (_writer_only(inflection={}), r"variant: unknown key 'inflection' in a writer-only lexicon"),
+                (_writer_only(settings={**_writer_only()["settings"], "space_groups": space}),
+                 r"variant: unknown key 'space_groups' in the settings of a writer-only lexicon"),
+                (_writer_only(settings={"scale": _file("id")["settings"]["scale"]}),
+                 r"variant: a writer-only lexicon needs the settings 'decimal_mark', 'group_mark'"),
+                ({key: value for key, value in _writer_only().items() if key != "writer"},
+                 r"variant: a lexicon with no 'words' is a writer-only lexicon and needs a writer block"),
+                (_writer_only(writer=None), r"variant: a lexicon with no 'words' is a writer-only lexicon and needs a writer block")):
+            variants = Variants(self)
+            variants.write("variant", data)
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                spell("2", "variant")
+
+    def test_a_lexicon_does_not_extend_a_writer_only_lexicon(self):
+        variants = Variants(self)
+        variants.write("base", _writer_only())
+        variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "base"})
+        with self.assertRaisesRegex(ValueError, "variant: the base 'base' is a writer-only lexicon"):
+            spell("2", "variant")
 
 
 class TestLoader(unittest.TestCase):

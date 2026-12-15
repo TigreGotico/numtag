@@ -8,7 +8,7 @@ from linguatag import closest_lang, default_region, standardize_lang
 from numtag import digits
 from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
-from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, load,
+from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, is_reader, load,
                             writer_block)
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
@@ -42,9 +42,11 @@ def lexicon_name(lang: str) -> str:
     return name
 
 
+@cache
 def languages() -> tuple[str, ...]:
-    """The name of each lexicon: the languages that ``tag_numbers`` reads."""
-    return LEXICONS
+    """The name of each lexicon that reads numbers: the languages that ``tag_numbers`` reads. A writer-only
+    lexicon is in ``writer_languages`` only."""
+    return tuple(name for name in LEXICONS if is_reader(name))
 
 
 @cache

@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 31
+FORMAT_VERSION = 32
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -765,6 +765,8 @@ REQUIRED_WORDS = frozenset((
     "joiner", "decimal_marker", "minus", "minus_idioms", "article_one", "of", "denominator_particle",
     "fraction_of", "class_noun", "half_unit", "abbreviation", "lone_decimal_mark", "range_cue"))
 SETTINGS = REQUIRED_SETTINGS | frozenset(DEFAULT_SETTINGS)
+# The settings of a writer-only lexicon: a file with no "extends" and no "words" holds these and a writer block.
+WRITER_ONLY_SETTINGS = frozenset(("scale", "decimal_mark", "group_mark"))
 WORDS = REQUIRED_WORDS | frozenset(DEFAULT_WORDS)
 
 TOP_KEYS = frozenset(("format_version", "extends", "settings", "words", "inflection", "entries", "writer"))
@@ -845,6 +847,8 @@ def _check(lang: str, data: dict) -> None:
     if (version := data.get("format_version")) != FORMAT_VERSION:
         raise ValueError(f"{lang}: format_version {version!r} is unknown; this loader reads version {FORMAT_VERSION}")
     _refuse(lang, "the lexicon", data, TOP_KEYS)
+    if "extends" not in data and "words" not in data:
+        _check_writer_only(lang, data)
     if "writer" in data:
         if data["writer"] is not None:
             _check_writer(lang, data["writer"])
@@ -871,6 +875,28 @@ def _check(lang: str, data: dict) -> None:
             _refuse(lang, f"entry {spec['word']!r} of role {role!r}", spec, allowed)
         for cue in spec.get("context", ()):
             _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
+
+
+def _check_writer_only(lang: str, data: dict) -> None:
+    """A file with no "extends" and no "words" is a writer-only lexicon: settings, a writer block and nothing else."""
+    _refuse(lang, "a writer-only lexicon", data, {"format_version", "settings", "writer"})
+    if not data.get("writer"):
+        raise ValueError(f"{lang}: a lexicon with no 'words' is a writer-only lexicon and needs a writer block")
+    settings = data.get("settings", {})
+    _refuse(lang, "the settings of a writer-only lexicon", settings, WRITER_ONLY_SETTINGS)
+    if missing := sorted(WRITER_ONLY_SETTINGS - set(settings)):
+        raise ValueError(f"{lang}: a writer-only lexicon needs the settings {', '.join(map(repr, missing))}")
+
+
+def is_reader(lang: str) -> bool:
+    """Whether the lexicon ``lang`` names reads numbers: False for a writer-only lexicon."""
+    return "words" in _read(lang)
+
+
+def setting(lang: str, key: str):
+    """The value of a setting of the lexicon ``lang`` names, or its default. A writer-only lexicon reads too."""
+    item = _read(lang)["settings"].get(key)
+    return DEFAULT_SETTINGS[key] if item is None else item["value"]
 
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
@@ -960,6 +986,8 @@ def _read(lang: str) -> dict:
     if "extends" not in data:
         return data
     base = _read(data["extends"])
+    if "words" not in base:
+        raise ValueError(f"{lang}: the base {data['extends']!r} is a writer-only lexicon, and a lexicon extends a reader only")
     # the singular and the plural of a part word are two entries: "ein Drittel", "zwei Drittel"
     def key(e: dict) -> tuple:
         return e["word"], e["role"], e.get("plural", False)
@@ -1019,6 +1047,8 @@ LEXICONS = tuple(sorted(path.stem for path in _HERE.glob("*.json")))
 @cache
 def load(lang: str, scale: Scale | None = None) -> Lexicon:
     data = _read(lang)
+    if "words" not in data:
+        raise UnsupportedLanguageError(f"no reader for language {lang!r}: its lexicon holds a writer only")
     settings = {**DEFAULT_SETTINGS, **{key: item["value"] for key, item in data["settings"].items()}}
     raw_words = {**DEFAULT_WORDS, **{key: item["value"] for key, item in data["words"].items()}}
     script = _script(settings, raw_words)

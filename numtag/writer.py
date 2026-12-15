@@ -16,7 +16,7 @@ from functools import cache
 from numtag import digits
 from numtag.mention import Scale
 from numtag.pynumber import digit_string
-from numtag.lexicon import UnsupportedLanguageError, load, writer_block
+from numtag.lexicon import UnsupportedLanguageError, is_reader, load, setting, writer_block
 from numtag.tagger import lexicon_name, place_of, writer_languages
 from numtag.tokenize import SOFT_HYPHEN
 
@@ -318,7 +318,7 @@ def _writer(name: str) -> Writer:
     block = writer_block(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, load(name).scale.value)
+    return Writer(name, block, setting(name, "scale"))
 
 
 @cache
@@ -342,18 +342,19 @@ def capabilities(lang: str) -> dict:
     ``gender`` it takes, None for a call with no gender), ``maximum`` and the
     ``names`` of their spelling variants, each for the default scale of the
     language. ``decimals`` is empty when the language has no decimal word.
-    ``negative`` says whether the cardinal reads a minus sign. A language with
-    no writer has ``writer`` False, ``negative`` False and no other key but
-    ``lang``. A language with no lexicon has every key, each one empty.
+    ``negative`` says whether the cardinal reads a minus sign. ``reader`` says
+    whether ``tag_numbers`` reads the language: False for a writer-only lexicon. A language with
+    no writer has ``writer`` False, ``reader`` True, ``negative`` False and no other key but
+    ``lang``. A language with no lexicon has every key, each one empty or False.
     """
     try:
         name = lexicon_name(lang)
     except UnsupportedLanguageError:
-        return {"lang": lang, "writer": False, "forms": {}, "fraction": False, "scientific": False, "scales": (),
-                "decimals": (), "negative": False}
+        return {"lang": lang, "reader": False, "writer": False, "forms": {}, "fraction": False, "scientific": False,
+                "scales": (), "decimals": (), "negative": False}
     block = writer_block(name)
     if block is None:
-        return {"lang": name, "writer": False, "negative": False}
+        return {"lang": name, "reader": True, "writer": False, "negative": False}
     writer, forms = _writer(name), {}
     for form in block["forms"]:
         spec = writer.spec(SpokenForm(form))
@@ -368,7 +369,7 @@ def capabilities(lang: str) -> dict:
                                              | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
     decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
-    return {"lang": name, "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
+    return {"lang": name, "reader": is_reader(name), "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
             "scientific": "scientific" in block, "scales": scales,
             "decimals": decimals if block["decimal"]["word"] else (),
             "negative": all(writer.rulesets[v["ruleset"]].negative is not None
@@ -623,9 +624,9 @@ def _abbreviated(name: str, value: str, text: str) -> str | None:
     """``text`` without its last place word, where the lexicon setting
     last_place_abbreviated reads a last digit after a place word as the next
     lower place: zh "一百五十" gives "一百五", and "两千两百" gives "两千二"."""
-    lexicon = load(name)
-    if not lexicon.last_place_abbreviated or not _is_digits(value):
+    if not setting(name, "last_place_abbreviated") or not _is_digits(value):
         return None
+    lexicon = load(name)
     whole = digits.normalise(value)
     place = len(whole) - len(whole.rstrip("0"))
     if place < 1 or len(whole) < place + 2 or whole[-place - 2] == "0":
