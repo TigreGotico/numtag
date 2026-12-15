@@ -2,8 +2,8 @@ name: Consumer suites
 
 # Each consumer takes the latest numtag alpha, so a numtag change reaches
 # its users at once. This job runs each consumer's own suite against
-# numtag dev, each day and on a pull request that changes the reader or a
-# lexicon. The daily run fails when a suite fails. On a pull request a
+# numtag dev, each day and on a pull request that changes the reader, the
+# writer or a lexicon. The daily run fails when a suite fails. On a pull request a
 # failed suite is a warning on the run, because a consumer can be red for
 # a reason that the pull request does not hold.
 
@@ -19,6 +19,9 @@ on:
       - 'numtag/grammar.py'
       - 'numtag/tagger.py'
       - 'numtag/tokenize.py'
+      - 'numtag/writer.py'
+      - 'numtag/convert.py'
+      - 'numtag/pynumber.py'
 
 jobs:
   consumer:
@@ -53,6 +56,10 @@ jobs:
           # the benchmark floors: a new reader word can change a clock or date reading
           - repo: TigreGotico/chronologia
             test_path: test/benchmark -m benchmark -n 2
+            system_deps: ''
+          # the spoken forms: a writer change can change a row that text2spoken pins
+          - repo: TigreGotico/text2spoken
+            test_path: tests/test_rows.py tests/test_ar.py tests/test_french.py tests/test_say_as_dates.py
             system_deps: ''
     steps:
       - uses: actions/checkout@v7
