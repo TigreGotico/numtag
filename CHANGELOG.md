@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.30.0a1](https://github.com/TigreGotico/numtag/tree/4.30.0a1) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a2...4.30.0a1)
+
+**Merged pull requests:**
+
+- feat: writer-only lexicons from CLDR RBNF, and writers for af am fil hy ka kk km lo my th [\#897](https://github.com/TigreGotico/numtag/pull/897) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.29.0a2](https://github.com/TigreGotico/numtag/tree/4.29.0a2) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a1...4.29.0a2)
@@ -711,10 +719,6 @@
 ## [1.5.0a1](https://github.com/TigreGotico/numtag/tree/1.5.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.2a1...1.5.0a1)
-
-**Merged pull requests:**
-
-- feat\(de-CH\): Swiss German writes ss for ß [\#620](https://github.com/TigreGotico/numtag/pull/620) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.2a1](https://github.com/TigreGotico/numtag/tree/1.4.2a1) (2026-12-04)
 
