@@ -1,5 +1,6 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
 import re
+import unicodedata
 from functools import cache, lru_cache
 
 from linguatag import closest_lang, default_region, standardize_lang
@@ -17,7 +18,6 @@ from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokeniz
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
 EASTERN_DECIMAL_MARK = "٫"
-_UNDERSCORE_BETWEEN_LETTERS = re.compile(r"(?<=[^\W\d_])_(?=[^\W\d_])")
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -98,7 +98,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
     original = text
     if native_digits:
         text = text.translate(_eastern_table(lexicon))
-    text = _UNDERSCORE_BETWEEN_LETTERS.sub(" ", text)  # one character for one, so every offset stays the same
+    text = underscores_as_spaces(text)
     tokens = _tokenize(text, lexicon)
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
@@ -235,6 +235,19 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
         fractions.append(NumberMention(span, text[first:bottom.end], value.canonical(), Kind.FRACTION, form, gender,
                                        number_scale=scale, parts=parts))
     return [m for m in mentions if m.char_span not in consumed] + fractions
+
+
+def underscores_as_spaces(text: str) -> str:
+    """``text`` with a space for each underscore between two letters, one character for one, so every offset
+    stays the same. A combining mark counts as a letter: hi "दो_सौ" is "दो सौ"."""
+    if "_" not in text:
+        return text
+    chars = list(text)
+    for k in range(1, len(chars) - 1):
+        if chars[k] == "_" and unicodedata.category(chars[k - 1])[0] in "LM" \
+                and unicodedata.category(chars[k + 1])[0] == "L":
+            chars[k] = " "
+    return "".join(chars)
 
 
 def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:

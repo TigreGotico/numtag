@@ -3,7 +3,7 @@ import re
 
 from numtag.lexicon import load
 from numtag.mention import Form, Kind, Scale
-from numtag.tagger import EASTERN_DECIMAL_MARK, EASTERN_DIGITS, lexicon_name, tag_numbers
+from numtag.tagger import EASTERN_DECIMAL_MARK, EASTERN_DIGITS, lexicon_name, tag_numbers, underscores_as_spaces
 
 
 def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str:
@@ -34,7 +34,7 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
             continue
         elif mention.kind is Kind.FRACTION and lexicon.fraction_words_kept \
                 and not mention.value.lstrip("-").isdigit():
-            written = _fraction_words(words, lang, scale)
+            written = _fraction_words(underscores_as_spaces(words), lang, scale)
         else:
             written = str(value)
         out += [text[at:start], written]

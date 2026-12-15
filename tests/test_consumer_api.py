@@ -4,6 +4,7 @@ from the tests of ovos-number-parser (test_numtag_readers.py, test_numtag_writer
 import json
 import re
 import sys
+import unicodedata
 import unittest
 from decimal import Decimal
 from pathlib import Path
@@ -122,19 +123,32 @@ class TestNativeDigitsAndUnderscore(unittest.TestCase):
         self.assertEqual([m.value for m in tag_numbers("item_5 and x_1", "en")], ["5", "1"])
 
     def test_an_underscore_between_letters_reads_as_a_space_in_every_gold_row(self):
-        between_letters = re.compile(r"(?<=[^\W\d_]) (?=[^\W\d_])")
+        def joined(text):  # a space between two letters, or after a combining mark, becomes an underscore
+            return "".join("_" if c == " " and 0 < k < len(text) - 1
+                           and unicodedata.category(text[k - 1])[0] in "LM" and unicodedata.category(text[k + 1])[0] == "L"
+                           else c for k, c in enumerate(text))
         differ = []
         for path in sorted((Path(__file__).parent / "gold").glob("*.jsonl")):
             for line in path.read_text(encoding="utf-8").splitlines():
                 text = json.loads(line)["text"] if line.strip() else ""
-                joined = between_letters.sub("_", text)
-                if joined == text:
+                joined_text = joined(text)
+                if joined_text == text:
                     continue
-                spaced, underscored = tag_numbers(text, path.stem), tag_numbers(joined, path.stem)
+                spaced, underscored = tag_numbers(text, path.stem), tag_numbers(joined_text, path.stem)
                 if [_reading(m) for m in spaced] != [_reading(m) for m in underscored] or any(
-                        joined[slice(*m.char_span)] != m.text for m in underscored):
-                    differ.append((path.stem, joined))
+                        joined_text[slice(*m.char_span)] != m.text for m in underscored):
+                    differ.append((path.stem, joined_text))
         self.assertEqual(differ, [])
+
+
+    def test_an_underscore_after_a_combining_mark_is_a_space(self):
+        # a vowel sign or a haraka ends the word before the underscore
+        self.assertEqual([m.value for m in tag_numbers("दो_सौ", "hi")], ["200"])
+        self.assertEqual([m.value for m in tag_numbers("পনেরো_হাজার", "bn")], ["15000"])
+        self.assertEqual([m.value for m in tag_numbers("خَمْسَةٌ_وَعِشْرُونَ", "ar")], ["25"])
+
+    def test_the_words_of_an_underscored_fraction(self):
+        self.assertEqual(numbers_to_digits("dois_e_meio", "pt"), "2 e meio")
 
 
 class TestSpellOfAPythonNumber(unittest.TestCase):

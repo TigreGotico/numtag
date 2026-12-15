@@ -55,7 +55,7 @@ ValueError: 'medium' is not a valid Scale
 [('١٢٫٥', '12.5'), ('٣', '3')]
 ```
 
-An underscore between two letters reads as a space: "twenty_one" is one number, and its span and its text hold the underscore. An underscore next to a digit is no space.
+An underscore between two letters, or after a combining mark, reads as a space: "twenty_one" is one number, and its span and its text hold the underscore. An underscore next to a digit is no space.
 
 ```python
 >>> [(m.text, m.value, m.char_span) for m in tag_numbers("twenty_one", "en")]
@@ -135,7 +135,7 @@ True
 numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str
 ```
 
-`numbers_to_digits` returns `text` with each number that is written in words put in digits. Digits stay as written ("Version 2.0", "007"), and the Eastern digits become Western digits. A sign word gives the signed value. An ordinal stays, unless `ordinals` is true. A fraction is its decimal value. A number that `NumberMention.number` cannot give stays as written. `lang` and `scale` are as in `tag_numbers`; `lang` raises `UnsupportedLanguageError` for a language with no lexicon.
+`numbers_to_digits` returns `text` with each number that is written in words put in digits. Digits stay as written ("Version 2.0", "007"), and the Eastern digits become Western digits. The Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5". A sign word gives the signed value. An ordinal stays, unless `ordinals` is true. A fraction is its decimal value. A number that `NumberMention.number` cannot give stays as written. `lang` and `scale` are as in `tag_numbers`; `lang` raises `UnsupportedLanguageError` for a language with no lexicon.
 
 Two language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
 
