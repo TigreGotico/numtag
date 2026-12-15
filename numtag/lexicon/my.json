@@ -6,7 +6,7 @@
     "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/my.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group draft=\"contributed\">↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
   },
   "writer": {
-    "source": "CLDR RBNF my.xml (CLDR version 44) (scripts/cldr/my.xml)",
+    "source": "CLDR RBNF my.xml (CLDR version 44) (scripts/cldr/my.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {
       "spellout-cardinal": {"source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
         {"value": "-x", "text": "အနုတ်→→;"},
@@ -50,6 +50,7 @@
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
-    "decimal": {"word": "ဒသမ", "places": 3, "read": "digits", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal \"x.x: ←←ဒသမ→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with no space."}
+    "decimal": {"word": "ဒသမ", "places": 3, "read": "digits", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal \"x.x: ←←ဒသမ→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with no space."},
+    "fraction": null
   }
 }

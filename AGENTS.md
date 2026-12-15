@@ -23,11 +23,12 @@ numtag finds every number in a text and returns one mention per number. A mentio
 | `numtag/vague.py` | `tag_vague_quantities` |
 | `numtag/lexicon/*.json` | One lexicon per language. This is the language data |
 | `numtag/writer.py` | `spell`, `Spelling`, `SpokenForm` and the interpreter of the `writer` block. It names no language |
+| `scripts/writer_rbnf.py`, `scripts/cldr/` | The generator of the writer-only lexicons and the CLDR RBNF files that it reads. Only the scripts read the XML |
 | `numtag/lexicon.schema.json` | The JSON Schema of a lexicon. [docs/lexicon-format.md](docs/lexicon-format.md) specifies the format |
 | `tests/gold/<lang>.jsonl` | Gold rows of real sentences, one file per lexicon |
 | `tests/gold_floor.json` | The lowest accepted gold score of each language |
 | `tests/golden/readings.jsonl.gz` | Every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes it |
-| `tests/golden/onp-writers.jsonl.gz` | What the ovos-number-parser writers said, row by row: 488,631 calls over 43 tags. `tests/golden_writers.py` runs the rows of each lexicon with a `writer` block through `numtag.spell`. `tests/golden/onp-writers-allow/<lang>.json` lists the rows where the stored words are a known defect, each with a source |
+| `tests/golden/onp-writers.jsonl.gz` | What the ovos-number-parser writers said, row by row: 512,049 calls over 53 tags. `tests/golden_writers.py` runs the rows of each lexicon with a `writer` block through `numtag.spell`. `tests/golden/onp-writers-allow/<lang>.json` lists the rows where the stored words are a known defect, each with a source |
 | `tests/golden/revisions/<lang>.txt` | The revision of a lexicon that has no `writer` block. Only a change of its data or of `format_version` changes it |
 | `tests/consumers/` | The readings that each consumer of numtag depends on |
 | `benchmarks/bench.py` | The accuracy, memory and time script |

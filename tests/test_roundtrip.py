@@ -14,7 +14,8 @@ CEILING = json.loads((ROOT / "benchmarks" / "roundtrip_ceiling.json").read_text(
 
 class TestRoundTrip(unittest.TestCase):
     def test_committed_result_matches_a_fresh_run(self):
-        self.assertEqual(sorted(RESULT), sorted(roundtrip.writer_languages()))
+        self.assertEqual(sorted(RESULT), sorted(roundtrip.read_back()))
+        self.assertTrue({"af", "th"} <= set(roundtrip.writer_languages()) - set(RESULT))
         for lang in RESULT:
             for category in roundtrip.CATEGORIES:
                 with self.subTest(lang=lang, category=category):

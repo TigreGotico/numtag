@@ -14,7 +14,7 @@ fallback (a rule with "#"). The conversion follows ICU4J RuleBasedNumberFormat:
   even multiple of the divisor reads with the rule before it. That rule text is the "round" text of the rule, so the
   rule before it has no substitution or the same divisor.
 - The maximum of a form is one less than the base value of the first digit fallback that its rule sets reach.
-Each entry of TABLE names the rule set of each form, the scale with its reason, and the choices that the XML does
+The block has no fraction reading: CLDR RBNF has no fraction rules. Each entry of TABLE names the rule set of each form, the scale with its reason, and the choices that the XML does
 not give, each with its source.
 """
 import json
@@ -206,6 +206,8 @@ def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
     word = convert_text(lang, match.group(2))
     source = (f"{where} \"x.x: {rule['text']}\": the whole part, the word, then each decimal digit. The writer "
               "puts a space between the parts")
+    if word != match.group(2):
+        source += f"; «{match.group(2)}» is «{word}»: {TABLE[lang]['replace'][match.group(2)][1]}"
     if " " not in match.group(1) + match.group(3):
         source += "; the rule joins them with " + ("U+200B" if "\u200b" in rule["text"] else "no space")
     return {"word": word, "places": 3, "read": "digits", "source": source + "."}
@@ -231,9 +233,10 @@ def block(lang: str) -> dict:
     forms = {"cardinal": form(lang, xml, entry["cardinal"])}
     if entry["ordinal"]:
         forms["ordinal"] = form(lang, xml, entry["ordinal"])
-    note = f". {entry['note']}" if "note" in entry else ""
-    return {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}", "rulesets": rulesets, "forms": forms,
-            "decimal": decimal_block(lang, xml, entry["cardinal"])}
+    note = f". {entry['note'].rstrip('.')}" if "note" in entry else ""
+    return {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}. CLDR RBNF has no fraction rules, so the "
+                      "block has no fraction reading", "rulesets": rulesets, "forms": forms,
+            "decimal": decimal_block(lang, xml, entry["cardinal"]), "fraction": None}
 
 
 def settings(lang: str) -> dict:

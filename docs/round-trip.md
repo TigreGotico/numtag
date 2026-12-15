@@ -42,7 +42,7 @@ The script takes every spelling that `spell` gives for a value, not only the fir
 
 ## Table
 
-A cell is "spellings that read back / all spellings". The leader languages come first.
+A cell is "spellings that read back / all spellings". The leader languages come first. A writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)) has no reader, so no spelling of it reads back: its row says "no reader".
 
 <!-- roundtrip-table -->
 | Language | Cardinal | Ordinal | Fraction | Decimal | Negative |

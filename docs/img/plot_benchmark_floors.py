@@ -65,8 +65,9 @@ def data() -> dict:
     return {
         "repo": config["repo"], "revision": config["revision"], "rows": rows,
         "read_rows": {tier: sum(counts[g] for g in read if g.endswith(f" {tier}")) for tier in ("gold", "silver")},
-        **silver_sources(), "lexicons": len(numtag.languages()),
+        **silver_sources(), "lexicons": len(list((ROOT / "numtag" / "lexicon").glob("*.json"))),
         "no_writer": sorted(set(numtag.languages()) - set(numtag.writer_languages())),
+        "no_reader": sorted(set(numtag.writer_languages()) - set(numtag.languages())),
     }
 
 
@@ -87,6 +88,7 @@ def facts(data) -> list[str]:
         f"A further {data['part_silver']} source fields in {data['part_silver_lexicons']} lexicons cite a source "
         "and mark one part SILVER.",
         f"{len(data['no_writer'])} lexicons have no writer: " + ", ".join(data["no_writer"]) + ".",
+        f"{len(data['no_reader'])} lexicons have no reader: " + ", ".join(data["no_reader"]) + ".",
     ]
 
 

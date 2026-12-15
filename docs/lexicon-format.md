@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `31`. Required. |
+| `format_version` | The integer `32`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 31. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 32. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -38,13 +38,19 @@ A change to this format adds a key, a role or a value, or changes what a key doe
 
 The loader reads the base first, then the file. A setting or a word list of the file replaces the one of the base. An inflection class of the file replaces the class with the same name. An entry replaces the entry of the base with the same `word` and `role`, and an entry with no match goes at the end of the list. The base can have a base of its own. The loader checks the version and the keys of each file on its own.
 
+### Writer-only lexicons
+
+A file with no `extends` and no `words` is a writer-only lexicon. It holds `format_version`, `settings` and a `writer` block, and no other key. Its settings are `scale`, `decimal_mark` and `group_mark`. Each of the three is required, and no other setting is permitted. `spell` reads `scale`. The two marks tell how the language writes digits. The loader refuses each other key and each other setting by name, a missing setting, and a missing or `null` writer block.
+
+A writer-only lexicon writes numbers and reads none. `tag_numbers`, `numbers_to_digits` and `tag_vague_quantities` raise `UnsupportedLanguageError` for it, and the message says that the lexicon holds a writer only. `languages()` does not list it, `writer_languages()` lists it, and `capabilities(lang)` gives `reader` False. No lexicon extends a writer-only lexicon. `python scripts/writer_rbnf.py` writes each writer-only lexicon from the CLDR RBNF file `scripts/cldr/<lang>.xml` ([The writer block](#the-writer-block)).
+
 ### Revision
 
 `numtag.revision(lang)` returns the revision of the lexicon that a language tag reads: the sha256, as 64 lower-case hex digits, of the document that the loader reads. The document is the file, or, for a file with `extends`, the merged document with the keys `format_version`, `settings`, `words`, `inflection`, `entries` and, when a file of the chain has one, `writer`. It is written as canonical JSON: sorted keys, `,` and `:` with no spaces, non-ASCII characters as UTF-8. The revision changes when any word, setting or source changes, and when the base of the lexicon changes. A consumer that records which rules it ran with adds the revision to its own.
 
 ## Settings
 
-A setting holds a `value` and a `source`. A setting with no default is required in a file with no `extends`. A setting with a default may be left out, and the engine then uses the default.
+A setting holds a `value` and a `source`. A setting with no default is required in a file with no `extends` and with `words`. A setting with a default may be left out, and the engine then uses the default.
 
 | Setting | Type | Default | What the engine does | Example |
 |---|---|---|---|---|
@@ -321,6 +327,8 @@ The older keys read as cues, after the cues of `context`: `number_after: [w]` is
 A `writer` block makes the lexicon write numbers as words. `numtag.spell` runs it. The block holds rule sets that follow the text syntax of rule-based number formatting in ICU, the form of the CLDR files `common/rbnf/<lang>.xml`, and it says which rule set speaks each form. The rules of a lexicon come from CLDR where CLDR has them and carry a `source`. The CLDR data is under the Unicode License v3 (`LICENSE-CLDR`).
 
 A script writes the writer block of a language, and a test checks that the file holds what the script writes. Do not edit a written block by hand. Change the script and run it: `python scripts/writer_pt.py pt-PT` writes the block into `numtag/lexicon/pt-PT.json`. `python scripts/allow_list.py pt-PT` writes the allow-list entries of the language in `tests/golden/onp-writers-allow/pt-PT.json`. `--check` compares and changes nothing.
+
+`python scripts/writer_rbnf.py` writes the writer block of each language of its table from the CLDR RBNF file `scripts/cldr/<lang>.xml`. It keeps the number rules and the `-x` rule of the rule sets that the forms reach, and drops the decimal rule `x.x`, the other special rules and the digit fallback (a rule with `#`). The table names the rule set of each form and each choice that the XML does not give. The script follows the rules of ICU for three parts of the syntax. A rule text that starts with an apostrophe keeps the text after it. The private rule set `%%name` is the rule set `name`. A rule with a quotient and a remainder whose base value is not an even multiple of its divisor rolls back: ICU reads an even multiple of the divisor with the rule before it, so the script puts the text of that rule in `round`. The `maximum` of a form is one less than the base value of the first digit fallback that its rule sets reach. CLDR RBNF has no fraction rules, so `fraction` is `null`.
 
 | Key | Content |
 |---|---|

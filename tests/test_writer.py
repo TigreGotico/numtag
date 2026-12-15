@@ -26,7 +26,10 @@ WRITER_KEY = sorted(path.stem for path in LEXICONS.glob("*.json") if "writer" in
 WRITERS = sorted(name for name in WRITER_KEY if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"])
 FRACTION_WRITERS = [name for name in WRITERS
                     if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction") is not None]
-ORDINAL_WRITERS = [name for name in WRITERS if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
+# The writers that a reader reads back: a writer-only lexicon reads nothing.
+READ_BACK = [name for name in WRITERS if lexicon_module.is_reader(name)]
+READ_BACK_ORDINALS = [name for name in READ_BACK
+                      if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -585,12 +588,17 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        self.assertEqual(len(rows), 11349 * len(langs) + 624 * ("ar" in langs))
+        # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # 1301 ordinals where ovos-number-parser has an ordinal.
+        counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
+        rbnf = {"af": 2602, "am": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "lo": 2602,
+                "my": 2602, "th": 2602}
+        self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -632,7 +640,7 @@ class TestRoundTrip(unittest.TestCase):
         return [number for number in numbers if number <= maximum]
 
     def test_the_reader_reads_every_cardinal_back(self):
-        for lang in WRITERS:
+        for lang in READ_BACK:
             failures = []
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
@@ -711,7 +719,7 @@ class TestRoundTrip(unittest.TestCase):
         self.assertEqual(failures, [])
 
     def test_every_literal_word_of_a_rule_is_a_form_of_the_reader(self):
-        for lang in WRITERS:
+        for lang in READ_BACK:
             lexicon = load(lang)
             known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
                 | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
@@ -786,7 +794,7 @@ class TestRoundTrip(unittest.TestCase):
                 yield from cls.literals(value, glued and not k)
 
     def test_the_reader_reads_every_ordinal_back(self):
-        for lang in ORDINAL_WRITERS:
+        for lang in READ_BACK_ORDINALS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
                 if number == 0:
