@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 32",
+  "title": "numtag lexicon, format version 33",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 32
+      "const": 33
     },
     "extends": {
       "type": "string"
@@ -92,6 +92,7 @@
         "word_chars": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "joiner_marks_gap": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "last_place_abbreviated": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "default_case": {"properties": {"value": {"type": "object", "propertyNames": {"enum": ["cardinal", "ordinal", "year"]}, "additionalProperties": {"type": "string"}, "default": {}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_spaces": {"properties": {"value": {"type": "boolean", "default": true}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false}
       },
       "additionalProperties": false
@@ -278,7 +279,6 @@
           "additionalProperties": false
         }
       },
-      "required": ["source", "rulesets", "forms", "decimal"],
       "additionalProperties": false
     },
     "entries": {
@@ -360,7 +360,8 @@
         },
         "words": {
           "required": ["abbreviation", "article_one", "class_noun", "decimal_marker", "denominator_particle", "fraction_of", "half_unit", "joiner", "lone_decimal_mark", "minus", "minus_idioms", "of", "range_cue"]
-        }
+        },
+        "writer": {"required": ["source", "rulesets", "forms", "decimal"]}
       }
     },
     "else": {
@@ -368,7 +369,7 @@
       "propertyNames": {"enum": ["format_version", "settings", "writer"]},
       "properties": {
         "settings": {"required": ["decimal_mark", "group_mark", "scale"], "propertyNames": {"enum": ["decimal_mark", "group_mark", "scale"]}},
-        "writer": {"type": "object"}
+        "writer": {"type": "object", "required": ["source", "rulesets", "forms", "decimal"]}
       }
     }
   }
