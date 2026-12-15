@@ -5,14 +5,28 @@
   "fractions",
   "writer"
  ],
- "lexicons": 59,
+ "lexicons": 69,
  "totals": {
   "cardinals": 59,
   "ordinals": 58,
   "fractions": 56,
-  "writer": 54
+  "writer": 64
  },
  "rows": [
+  {
+   "lang": "af",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
+   "lang": "am",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
   {
    "lang": "an",
    "cardinals": true,
@@ -175,6 +189,13 @@
    "writer": true
   },
   {
+   "lang": "fil",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
    "lang": "fr-BE",
    "cardinals": true,
    "ordinals": true,
@@ -238,6 +259,13 @@
    "writer": true
   },
   {
+   "lang": "hy",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
    "lang": "id",
    "cardinals": true,
    "ordinals": true,
@@ -259,10 +287,38 @@
    "writer": true
   },
   {
+   "lang": "ka",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
    "lang": "kab",
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "kk",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
+   "lang": "km",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
+   "writer": true
+  },
+  {
+   "lang": "lo",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
    "writer": true
   },
   {
@@ -298,6 +354,13 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "my",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
    "writer": true
   },
   {
@@ -403,6 +466,13 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "th",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
    "writer": true
   },
   {

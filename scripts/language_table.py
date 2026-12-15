@@ -29,7 +29,7 @@ verify: python scripts/language_table.py --check
 see: ../adding-a-language.md, ../benchmarks.md
 -->
 
-Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
+Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. A writer-only lexicon has no reader: its row says "no reader", and no spelling of its writer reads back ([round-trip.md](../round-trip.md)). "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
 ![{coverage_alt}](../img/coverage.png)
 
@@ -79,6 +79,7 @@ def measure() -> dict:
 
 def render(results: dict) -> str:
     from numtag import UnsupportedLanguageError
+    from numtag.lexicon import is_reader
     from numtag.tagger import lexicon_name
     langs = sorted(path.stem for path in LEXICONS.glob("*.json"))
     leaders = []
@@ -106,7 +107,8 @@ def render(results: dict) -> str:
                 share += f"[^{lang}]"
         else:
             rows = right = share = "-"
-        lines.append(f"| {name} | {yes('unit' in found)} | {yes(found & ORDINAL_ROLES)} | "
+        cardinals = yes("unit" in found) if is_reader(lang) else "no reader"
+        lines.append(f"| {name} | {cardinals} | {yes(found & ORDINAL_ROLES)} | "
                      f"{yes(found & FRACTION_ROLES)} | {yes(writer)} | {rows} | {right} | {share} | {page_for(lang)} |")
     footer = "\n\n" + "\n\n".join(notes) if notes else ""
     sys.path.insert(0, str(ROOT / "docs" / "img"))

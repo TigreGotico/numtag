@@ -1,0 +1,56 @@
+{
+  "format_version": 32,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal: the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/my.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal draft=\"contributed\">↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
+    "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/my.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group draft=\"contributed\">↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF my.xml (CLDR version 44) (scripts/cldr/my.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "အနုတ်→→;"},
+        {"value": "0", "text": "သုည;"},
+        {"value": "1", "text": "တစ်;"},
+        {"value": "2", "text": "နှစ်;"},
+        {"value": "3", "text": "သုံး;"},
+        {"value": "4", "text": "လေး;"},
+        {"value": "5", "text": "ငါး;"},
+        {"value": "6", "text": "ခြောက်;"},
+        {"value": "7", "text": "ခုနှစ်;"},
+        {"value": "8", "text": "ရှစ်;"},
+        {"value": "9", "text": "ကိုး;"},
+        {"value": "10", "text": "ဆယ်;"},
+        {"value": "11", "text": "ဆယ့်[→→];"},
+        {"value": "20", "text": "←←ဆယ်[→→];"},
+        {"value": "100", "text": "←←ရာ;"},
+        {"value": "101", "text": "←←ရာ့[→→];", "round": "←←ရာ;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If that rule has two substitutions, its base value is not an even multiple of its divisor, and the number is an even multiple of the rule's divisor, use the rule that precedes it in the rule list.\""},
+        {"value": "1000", "text": "←←ထောင်;"},
+        {"value": "1001", "text": "←←ထောင့်[→→];", "round": "←←ထောင်;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If that rule has two substitutions, its base value is not an even multiple of its divisor, and the number is an even multiple of the rule's divisor, use the rule that precedes it in the rule list.\""},
+        {"value": "10000", "text": "←←သောင်း[→→];"},
+        {"value": "100000", "text": "←←သိန်း[→→];"},
+        {"value": "1000000", "text": "←←သန်း[→→];"},
+        {"value": "10000000", "text": "←←ကုဋေ[→→];"},
+        {"value": "100000000000000", "text": "←←ကောဋိ[→→];"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF my.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "အနုတ်→→;"},
+        {"value": "0", "text": "=%spellout-cardinal=;"},
+        {"value": "1", "text": "ပထမ;"},
+        {"value": "2", "text": "ဒုတိယ;"},
+        {"value": "3", "text": "တတိယ;"},
+        {"value": "4", "text": "စတုတ္ထ;"},
+        {"value": "5", "text": "ပဉ္စမ;"},
+        {"value": "6", "text": "ဆဋ္ဌမ;"},
+        {"value": "7", "text": "သတ္တမ;"},
+        {"value": "8", "text": "အဋ္ဌမ;"},
+        {"value": "9", "text": "နဝမ;"},
+        {"value": "10", "text": "ဒသမ;"},
+        {"value": "11", "text": "=%spellout-cardinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "ဒသမ", "places": 3, "read": "digits", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal \"x.x: ←←ဒသမ→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with no space."},
+    "fraction": null
+  }
+}

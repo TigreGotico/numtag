@@ -16,7 +16,7 @@ from functools import cache
 from numtag import digits
 from numtag.mention import Scale
 from numtag.pynumber import digit_string
-from numtag.lexicon import UnsupportedLanguageError, load, writer_block
+from numtag.lexicon import UnsupportedLanguageError, is_reader, load, setting, writer_block
 from numtag.tagger import lexicon_name, place_of, writer_languages
 from numtag.tokenize import SOFT_HYPHEN
 
@@ -213,9 +213,10 @@ def _tidy(text: str) -> str:
 class Writer:
     """The writer of one lexicon."""
 
-    def __init__(self, name: str, block: dict, scale: str):
+    def __init__(self, name: str, block: dict, scale: str, last_place_abbreviated: bool):
         self.name = name
         self.block = block
+        self.last_place_abbreviated = last_place_abbreviated
         self.rulesets = {key: _Ruleset(key, spec["rules"]) for key, spec in block["rulesets"].items()}
         for ruleset in self.rulesets.values():
             for rule in ruleset.rules:
@@ -318,7 +319,7 @@ def _writer(name: str) -> Writer:
     block = writer_block(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, load(name).scale.value)
+    return Writer(name, block, setting(name, "scale"), setting(name, "last_place_abbreviated"))
 
 
 @cache
@@ -342,18 +343,19 @@ def capabilities(lang: str) -> dict:
     ``gender`` it takes, None for a call with no gender), ``maximum`` and the
     ``names`` of their spelling variants, each for the default scale of the
     language. ``decimals`` is empty when the language has no decimal word.
-    ``negative`` says whether the cardinal reads a minus sign. A language with
-    no writer has ``writer`` False, ``negative`` False and no other key but
-    ``lang``. A language with no lexicon has every key, each one empty.
+    ``negative`` says whether the cardinal reads a minus sign. ``reader`` says
+    whether ``tag_numbers`` reads the language: False for a writer-only lexicon. A language with
+    no writer has ``writer`` False, ``reader`` True, ``negative`` False and no other key but
+    ``lang``. A language with no lexicon has every key, each one empty or False.
     """
     try:
         name = lexicon_name(lang)
     except UnsupportedLanguageError:
-        return {"lang": lang, "writer": False, "forms": {}, "fraction": False, "scientific": False, "scales": (),
-                "decimals": (), "negative": False}
+        return {"lang": lang, "reader": False, "writer": False, "forms": {}, "fraction": False, "scientific": False,
+                "scales": (), "decimals": (), "negative": False}
     block = writer_block(name)
     if block is None:
-        return {"lang": name, "writer": False, "negative": False}
+        return {"lang": name, "reader": True, "writer": False, "negative": False}
     writer, forms = _writer(name), {}
     for form in block["forms"]:
         spec = writer.spec(SpokenForm(form))
@@ -368,7 +370,7 @@ def capabilities(lang: str) -> dict:
                                              | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
     decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
-    return {"lang": name, "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
+    return {"lang": name, "reader": is_reader(name), "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
             "scientific": "scientific" in block, "scales": scales,
             "decimals": decimals if block["decimal"]["word"] else (),
             "negative": all(writer.rulesets[v["ruleset"]].negative is not None
@@ -507,7 +509,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         for name, text in _named_fraction_forms(writer, value):
             add(text, "variant_spelling", (name,))
         for spelling in list(spellings):
-            if short := _abbreviated(writer.name, value, spelling.text):
+            if short := _abbreviated(writer, value, spelling.text):
                 add(short, "variant_spelling")
     if late:
         kept = tuple(s for s in spellings if variant in s.names)
@@ -619,13 +621,13 @@ def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
     return found
 
 
-def _abbreviated(name: str, value: str, text: str) -> str | None:
+def _abbreviated(writer: Writer, value: str, text: str) -> str | None:
     """``text`` without its last place word, where the lexicon setting
     last_place_abbreviated reads a last digit after a place word as the next
     lower place: zh "一百五十" gives "一百五", and "两千两百" gives "两千二"."""
-    lexicon = load(name)
-    if not lexicon.last_place_abbreviated or not _is_digits(value):
+    if not writer.last_place_abbreviated or not _is_digits(value):
         return None
+    lexicon = load(writer.name)
     whole = digits.normalise(value)
     place = len(whole) - len(whole.rstrip("0"))
     if place < 1 or len(whole) < place + 2 or whole[-place - 2] == "0":
@@ -642,7 +644,7 @@ def _abbreviated(name: str, value: str, text: str) -> str | None:
             if place_of(lexicon, short[:start][-1:]) != place + 1:
                 return None
             # zh "两千两" ends on the alternate digit, heard as the unit 两 (tael): keep the standard digit word
-            return short[:start] + spell(digit[0].value, name)[0].text
+            return short[:start] + spell(digit[0].value, writer.name)[0].text
     return None
 
 

@@ -1,0 +1,50 @@
+{
+  "format_version": 32,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF km.xml (CLDR version 44), %spellout-numbering \"1000000000000: =#,##0=;\": the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/km.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
+    "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/km.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF km.xml (CLDR version 44) (scripts/cldr/km.xml). The cardinal form reads %spellout-numbering: %spellout-cardinal is \"0: =%spellout-numbering=;\" alone, with no -x rule and no x.x rule. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-numbering": {"source": "CLDR RBNF km.xml (CLDR version 44), %spellout-numbering, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "ដក​→→;"},
+        {"value": "0", "text": "សូន្យ;"},
+        {"value": "1", "text": "មួយ;"},
+        {"value": "2", "text": "ពីរ;"},
+        {"value": "3", "text": "បី;"},
+        {"value": "4", "text": "បួន;"},
+        {"value": "5", "text": "ប្រាំ;"},
+        {"value": "6", "text": "ប្រាំមួយ;"},
+        {"value": "7", "text": "ប្រាំពីរ;"},
+        {"value": "8", "text": "ប្រាំបី;"},
+        {"value": "9", "text": "ប្រាំបួន;"},
+        {"value": "10", "text": "ដប់[​→→];"},
+        {"value": "20", "text": "ម្ភៃ[​→→];"},
+        {"value": "30", "text": "សាមសិប[​→→];"},
+        {"value": "40", "text": "សែសិប[​→→];"},
+        {"value": "50", "text": "ហាសិប[​→→];"},
+        {"value": "60", "text": "ហុកសិប[​→→];"},
+        {"value": "70", "text": "ចិតសិប[​→→];"},
+        {"value": "80", "text": "ប៉ែតសិប[​→→];"},
+        {"value": "90", "text": "កៅសិប[​→→];"},
+        {"value": "100", "text": "←←​រយ[​→→];"},
+        {"value": "1000", "text": "←←​ពាន់[​→→];"},
+        {"value": "10000", "text": "←←​ម៉ឺន[​→→];"},
+        {"value": "100000", "text": "←←​សែន[​→→];"},
+        {"value": "1000000", "text": "←←​លាន[​→→];"},
+        {"value": "10000000000", "text": "←←​ពាន់​កោដិ[​→→];"}
+      ]},
+      "spellout-cardinal": {"source": "CLDR RBNF km.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "=%spellout-numbering=;"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF km.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "ទី=%spellout-cardinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-numbering", "reason": "standard", "source": "CLDR RBNF km.xml (CLDR version 44), %spellout-numbering"}], "maximum": "999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF km.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999"}},
+    "decimal": {"word": "ចុច", "places": 3, "read": "digits", "source": "CLDR RBNF km.xml (CLDR version 44), %spellout-numbering \"x.x: ←←​ចុច​→→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with U+200B."},
+    "fraction": null
+  }
+}

@@ -15,6 +15,8 @@ SLAVIC = ("ru", "uk", "bg", "pl", "cs", "sk", "sl", "hr")
 
 ROOT = Path(__file__).parent.parent
 LEXICONS = sorted((ROOT / "numtag" / "lexicon").glob("*.json"))
+# The lexicons that read numbers, without the writer-only lexicons.
+READERS = [path for path in LEXICONS if lexicon_module.is_reader(path.stem)]
 #: each language's word for a million (hi has none, and lists lākh, 10^5)
 MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "de-CH": "million", "de-LI": "million", "nl": "miljoen",
            "fy": "miljoen", "da": "million", "sv": "miljon", "nb": "million", "nn": "million",
@@ -29,7 +31,7 @@ MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "milli
 
 class TestLexiconFiles(unittest.TestCase):
     def test_every_language_is_there(self):
-        self.assertEqual(sorted(p.stem for p in LEXICONS), sorted(MILLION))  # "en-US.json" sorts before "en.json"
+        self.assertEqual(sorted(p.stem for p in READERS), sorted(MILLION))  # "en-US.json" sorts before "en.json"
 
     def test_package_data_ships_every_lexicon(self):
         pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -65,7 +67,7 @@ class TestLexiconFiles(unittest.TestCase):
         self.assertEqual(unquoted, [])
 
     def test_every_lexicon_loads_in_both_scales(self):
-        for path in LEXICONS:
+        for path in READERS:
             for scale in ("short", "long"):
                 with self.subTest(file=path.name, scale=scale):
                     lexicon = load(path.stem, scale)

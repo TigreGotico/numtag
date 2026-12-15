@@ -47,11 +47,11 @@ twenty-one
 
 ## The error classes
 
-Every error of `spell` is a `ValueError`. Each class below is a subclass of `ValueError`, so `except ValueError` catches all of them. `tag_numbers`, `tag_vague_quantities` and `revision` raise `UnsupportedLanguageError` for a language with no lexicon.
+Every error of `spell` is a `ValueError`. Each class below is a subclass of `ValueError`, so `except ValueError` catches all of them. `tag_numbers`, `tag_vague_quantities` and `revision` raise `UnsupportedLanguageError` for a language with no lexicon. `tag_numbers`, `numbers_to_digits` and `tag_vague_quantities` also raise it for a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)).
 
 | Class | When | Attributes | What a caller does |
 |---|---|---|---|
-| `UnsupportedLanguageError` | No lexicon reads the language | none | Use a different language, or skip the text |
+| `UnsupportedLanguageError` | No lexicon reads the language, or its lexicon holds a writer only | none | Use a different language, or skip the text |
 | `NoWriterError` | The lexicon has no writer. It is a subclass of `UnsupportedLanguageError` | none | Use a different language, or show the digits |
 | `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals or scientific reading that the call asks for, or the call asks for an ordinal below the first ordinal of the language, 0 or 1 (`missing` is `"form"`), or an ordinal that is not a whole number (`missing` is `"decimal"`). It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
 | `InvalidNumberError` | The value is not a number that `spell` reads: "+5", ".5", "abc", "1 1/2", "1/0" | none | Correct the value. This is an error of the caller |
@@ -138,16 +138,16 @@ numtag.writer.NoWriterError: no writer for language 'mt'
 
 ## Ask first: capabilities
 
-`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error. `capabilities` does not raise. A tag with no lexicon gives `writer` False and an empty value for each other key.
+`languages()` gives the name of each lexicon that reads numbers: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, and `reader` says whether `tag_numbers` reads it, so a caller selects a route when it starts and does not wait for an error. `capabilities` does not raise. A tag with no lexicon gives `reader` and `writer` False and an empty value for each other key.
 
 ```python
 >>> import numtag
 >>> "it" in numtag.languages(), "mt" in numtag.languages(), "mt" in numtag.writer_languages()
 (True, True, False)
 >>> numtag.capabilities("mt")
-{'lang': 'mt', 'writer': False, 'negative': False}
+{'lang': 'mt', 'reader': True, 'writer': False, 'negative': False}
 >>> numtag.capabilities("xx")
-{'lang': 'xx', 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
+{'lang': 'xx', 'reader': False, 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
 >>> numtag.capabilities("en")["negative"], numtag.capabilities("kab")["negative"]
 (True, False)
 >>> table = numtag.capabilities("ar")

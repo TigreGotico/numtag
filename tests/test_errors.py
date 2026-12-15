@@ -5,9 +5,11 @@ import pytest
 
 import numtag
 from numtag import UnsupportedLanguageError, writer, tag_numbers
-from numtag.lexicon import load
+from numtag.lexicon import is_reader, load
 
 LEXICONS = Path(numtag.__file__).parent / "lexicon"
+# The lexicons that read numbers, without the writer-only lexicons.
+READERS = sorted(path.stem for path in LEXICONS.glob("*.json") if is_reader(path.stem))
 # Chinese 〇 and 零 are also the digit 0, so after a number each reads as its own 0.
 CHINESE_ZERO_WORDS = {"〇", "零"}
 
@@ -40,7 +42,7 @@ def _three(lexicon):
     return min(words, key=len) if words else "3"
 
 
-@pytest.mark.parametrize("lang", sorted(path.stem for path in LEXICONS.glob("*.json")))
+@pytest.mark.parametrize("lang", READERS)
 def test_a_joiner_or_a_marker_word_at_the_edge_of_the_text(lang):
     # nothing follows the joiner or the marker: the number before it stays
     # a number of its own ("Ich habe drei und")
@@ -77,7 +79,7 @@ def test_scientific_notation_stays_available_on_request():
 def test_every_writer_maximum_reads_back_as_one_mention():
     checked = 0
     for path in sorted(LEXICONS.glob("*.json")):
-        if not json.loads(path.read_text()).get("writer"):
+        if not json.loads(path.read_text()).get("writer") or path.stem not in READERS:
             continue
         maximum = writer._writer(path.stem).spec(numtag.SpokenForm.CARDINAL, None)["maximum"]
         text = numtag.spell(maximum, path.stem)[0].text

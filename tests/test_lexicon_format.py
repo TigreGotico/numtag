@@ -14,7 +14,7 @@ import numtag
 from numtag import lexicon as lexicon_module
 from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, FORMAT_VERSION, INFLECTION_KEYS,
                             REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORDS,
-                            UnsupportedLanguageError, load)
+                            WRITER_ONLY_SETTINGS, UnsupportedLanguageError, load)
 from numtag import tagger as tagger_module
 from numtag.tagger import lexicon_name
 
@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 59)
+        self.assertEqual(len(NAMES), 69)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -76,8 +76,11 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(set(top["settings"]["properties"]), SETTINGS)
         self.assertEqual(set(top["words"]["properties"]), WORDS)
         self.assertEqual(set(top["inflection"]["additionalProperties"]["properties"]), INFLECTION_KEYS)
-        self.assertEqual(set(SCHEMA["else"]["properties"]["settings"]["required"]), REQUIRED_SETTINGS)
-        self.assertEqual(set(SCHEMA["else"]["properties"]["words"]["required"]), REQUIRED_WORDS)
+        self.assertEqual(set(SCHEMA["else"]["then"]["properties"]["settings"]["required"]), REQUIRED_SETTINGS)
+        self.assertEqual(set(SCHEMA["else"]["then"]["properties"]["words"]["required"]), REQUIRED_WORDS)
+        writer_only = SCHEMA["else"]["else"]["properties"]["settings"]
+        self.assertEqual(set(writer_only["required"]), WRITER_ONLY_SETTINGS)
+        self.assertEqual(set(writer_only["propertyNames"]["enum"]), WRITER_ONLY_SETTINGS)
         self.assertEqual(top["format_version"], {"const": FORMAT_VERSION})
 
     def test_the_schema_gives_the_default_that_the_loader_uses(self):
@@ -121,6 +124,17 @@ class TestSchema(unittest.TestCase):
         del bad["settings"]["scale"]
         self.assertTrue(list(validator.iter_errors(bad)))
 
+    def test_the_schema_reads_a_writer_only_lexicon_and_refuses_more(self):
+        validator = jsonschema.Draft202012Validator(SCHEMA)
+        good = {"format_version": FORMAT_VERSION, "settings": {key: _file("id")["settings"][key] for key in WRITER_ONLY_SETTINGS},
+                "writer": _file("id")["writer"]}
+        self.assertEqual([e.message for e in validator.iter_errors(good)], [])
+        for bad in ({**good, "entries": []}, {**good, "settings": {**good["settings"], "space_groups": _file("id")["settings"]["space_groups"]}},
+                    {key: value for key, value in good.items() if key != "writer"},
+                    {**good, "settings": {key: value for key, value in good["settings"].items() if key != "scale"}}):
+            with self.subTest(keys=sorted(bad), settings=sorted(bad["settings"])):
+                self.assertTrue(list(validator.iter_errors(bad)))
+
 
 class TestSpecPage(unittest.TestCase):
     def test_the_spec_page_names_every_key_and_every_role(self):
@@ -144,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 30, 0, "31", None):
+        for version in (25, 31, 0, "32", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 31"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 32"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):

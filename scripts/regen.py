@@ -29,12 +29,14 @@ def has_matplotlib() -> bool:
 
 
 def writer_commands(check: bool = False) -> list[list[str]]:
-    """One command for each lexicon with a writer block, run by the script writer_<tag prefix>.py."""
+    """One command for each lexicon with a writer block, run by the script writer_<tag prefix>.py, and one command
+    of scripts/writer_rbnf.py, which writes every language of its table and makes the writer-only lexicons."""
     names = [p.stem for p in sorted((ROOT / "numtag" / "lexicon").glob("*.json"))
              if json.loads(p.read_text(encoding="utf-8")).get("writer")]
     scripts = sorted(p.stem.removeprefix("writer_") for p in (ROOT / "scripts").glob("writer_*.py"))
-    return [[PY, f"scripts/writer_{prefix}.py", name, *(["--check"] if check else [])]
-            for prefix in scripts for name in names if name.split("-")[0] == prefix]
+    flag = ["--check"] if check else []
+    return [[PY, f"scripts/writer_{prefix}.py", name, *flag]
+            for prefix in scripts for name in names if name.split("-")[0] == prefix] + [[PY, "scripts/writer_rbnf.py", *flag]]
 
 
 def allow_commands(check: bool = False) -> list[list[str]]:

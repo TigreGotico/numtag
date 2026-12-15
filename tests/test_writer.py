@@ -26,7 +26,10 @@ WRITER_KEY = sorted(path.stem for path in LEXICONS.glob("*.json") if "writer" in
 WRITERS = sorted(name for name in WRITER_KEY if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"])
 FRACTION_WRITERS = [name for name in WRITERS
                     if json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"].get("fraction") is not None]
-ORDINAL_WRITERS = [name for name in WRITERS if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
+# The writers that a reader reads back: a writer-only lexicon reads nothing.
+READ_BACK = [name for name in WRITERS if lexicon_module.is_reader(name)]
+READ_BACK_ORDINALS = [name for name in READ_BACK
+                      if "ordinal" in json.loads((LEXICONS / f"{name}.json").read_text("utf-8"))["writer"]["forms"]]
 
 
 # https://github.com/TigreGotico/numtag/issues/305: the pt-PT reader splits an ordinal with two scale
@@ -585,12 +588,17 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        self.assertEqual(len(rows), 11349 * len(langs) + 624 * ("ar" in langs))
+        # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # 1301 ordinals where ovos-number-parser has an ordinal.
+        counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
+        rbnf = {"af": 2602, "am": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "lo": 2602,
+                "my": 2602, "th": 2602}
+        self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -632,7 +640,7 @@ class TestRoundTrip(unittest.TestCase):
         return [number for number in numbers if number <= maximum]
 
     def test_the_reader_reads_every_cardinal_back(self):
-        for lang in WRITERS:
+        for lang in READ_BACK:
             failures = []
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
@@ -711,7 +719,7 @@ class TestRoundTrip(unittest.TestCase):
         self.assertEqual(failures, [])
 
     def test_every_literal_word_of_a_rule_is_a_form_of_the_reader(self):
-        for lang in WRITERS:
+        for lang in READ_BACK:
             lexicon = load(lang)
             known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
                 | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
@@ -786,7 +794,7 @@ class TestRoundTrip(unittest.TestCase):
                 yield from cls.literals(value, glued and not k)
 
     def test_the_reader_reads_every_ordinal_back(self):
-        for lang in ORDINAL_WRITERS:
+        for lang in READ_BACK_ORDINALS:
             failures = []
             for number in self.numbers(lang, "ordinal"):
                 if number == 0:
@@ -3081,7 +3089,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 32, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3095,14 +3103,69 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id"})
+        variants.write("variant", {"format_version": 32, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 31, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 32, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
+
+
+def _writer_only(**changes) -> dict:
+    """A writer-only lexicon with the writer block and the scale and digit marks of id."""
+    data = {"format_version": lexicon_module.FORMAT_VERSION,
+            "settings": {key: _file("id")["settings"][key] for key in ("scale", "decimal_mark", "group_mark")},
+            "writer": _file("id")["writer"]}
+    return {**data, **changes}
+
+
+class TestWriterOnly(unittest.TestCase):
+    """A lexicon with no words list writes numbers and reads none."""
+
+    def test_a_writer_only_lexicon_spells_as_its_writer_block_says(self):
+        Variants(self).write("variant", _writer_only())
+        self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
+        self.assertEqual(spell("-3", "variant")[0].text, "minus tiga")
+
+    def test_it_reads_nothing_and_says_so(self):
+        Variants(self).write("variant", _writer_only())
+        for call in (lambda: tag_numbers("dua puluh satu", "variant"), lambda: numtag.numbers_to_digits("dua", "variant"),
+                     lambda: numtag.tag_vague_quantities("dua", "variant"), lambda: load("variant")):
+            with self.assertRaisesRegex(UnsupportedLanguageError, "no reader for language 'variant'"):
+                call()
+
+    def test_its_capabilities_say_that_it_writes_and_does_not_read(self):
+        Variants(self).write("variant", _writer_only())
+        table = capabilities("variant")
+        self.assertEqual((table["reader"], table["writer"]), (False, True))
+        self.assertEqual((capabilities("id")["reader"], capabilities("id")["writer"]), (True, True))
+        self.assertEqual(table["forms"], capabilities("id")["forms"])
+
+    def test_another_key_or_setting_is_refused_by_name(self):
+        space = _file("id")["settings"]["space_groups"]
+        for data, message in (
+                (_writer_only(entries=[]), r"variant: unknown key 'entries' in a writer-only lexicon"),
+                (_writer_only(inflection={}), r"variant: unknown key 'inflection' in a writer-only lexicon"),
+                (_writer_only(settings={**_writer_only()["settings"], "space_groups": space}),
+                 r"variant: unknown key 'space_groups' in the settings of a writer-only lexicon"),
+                (_writer_only(settings={"scale": _file("id")["settings"]["scale"]}),
+                 r"variant: a writer-only lexicon needs the settings 'decimal_mark', 'group_mark'"),
+                ({key: value for key, value in _writer_only().items() if key != "writer"},
+                 r"variant: a lexicon with no 'words' is a writer-only lexicon and needs a writer block"),
+                (_writer_only(writer=None), r"variant: a lexicon with no 'words' is a writer-only lexicon and needs a writer block")):
+            variants = Variants(self)
+            variants.write("variant", data)
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                spell("2", "variant")
+
+    def test_a_lexicon_does_not_extend_a_writer_only_lexicon(self):
+        variants = Variants(self)
+        variants.write("base", _writer_only())
+        variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "base"})
+        with self.assertRaisesRegex(ValueError, "variant: the base 'base' is a writer-only lexicon"):
+            spell("2", "variant")
 
 
 class TestLoader(unittest.TestCase):

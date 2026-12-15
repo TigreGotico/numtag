@@ -95,12 +95,24 @@
  "silver_lexicons": 34,
  "part_silver": 2096,
  "part_silver_lexicons": 50,
- "lexicons": 59,
+ "lexicons": 69,
  "no_writer": [
   "eo",
   "lt",
   "mt",
   "sq",
   "sr"
+ ],
+ "no_reader": [
+  "af",
+  "am",
+  "fil",
+  "hy",
+  "ka",
+  "kk",
+  "km",
+  "lo",
+  "my",
+  "th"
  ]
 }

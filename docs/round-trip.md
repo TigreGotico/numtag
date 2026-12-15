@@ -42,7 +42,7 @@ The script takes every spelling that `spell` gives for a value, not only the fir
 
 ## Table
 
-A cell is "spellings that read back / all spellings". The leader languages come first.
+A cell is "spellings that read back / all spellings". The leader languages come first. A writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)) has no reader, so no spelling of it reads back: its row says "no reader".
 
 <!-- roundtrip-table -->
 | Language | Cardinal | Ordinal | Fraction | Decimal | Negative |
@@ -59,6 +59,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
 | bn | 235/235 (1 not written) | 34/34 | 94/94 | 6/6 | 0/5 |
 | mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
+| af | no reader | | | | |
+| am | no reader | | | | |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | apc | 247/247 (2 not written) | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ar | 309/309 | 60/66 | 82/87 | 4/4 | 6/6 |
@@ -77,6 +79,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fa | 310/310 | 69/69 | 22/22 (60 not written) | 10/10 | 7/7 |
 | fi | 211/211 | 39/39 | 75/75 (8 not written) | 6/6 | 5/5 |
+| fil | no reader | | | | |
 | fr-BE | 319/319 | 38/38 | 81/82 | 6/6 | 6/6 |
 | fr-CH | 340/340 | 38/38 | 81/82 | 6/6 | 6/6 |
 | fy | 207/207 | 34/34 | 82/82 (2 not written) | 6/6 | 5/5 |
@@ -84,10 +87,16 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | he | 215/215 | 57/57 (1 not written) | 82/82 | 6/6 | 5/5 |
 | hr | 352/352 | 34/34 | 46/46 (36 not written) | 4/4 | 6/6 |
 | hu | 207/207 | 34/34 | 82/82 | 10/10 | 6/6 |
+| hy | no reader | | | | |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
 | ja | 206/206 (1 not written) | 34/34 | 82/82 | none (4 not written) | 0/4 (1 not written) |
+| ka | no reader | | | | |
+| kk | no reader | | | | |
+| km | no reader | | | | |
+| lo | no reader | | | | |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
 | mwl | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
+| my | no reader | | | | |
 | nb | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |
 | ne | 207/207 | 34/34 | 82/82 | 6/6 | 5/5 |
 | nn | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |
@@ -98,6 +107,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | sk | 307/307 | 34/34 | 21/21 (61 not written) | 4/4 | 5/5 |
 | sl | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
+| th | no reader | | | | |
 | tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
 | uk | 207/207 | 34/34 | 45/45 (37 not written) | 4/4 | 5/5 |
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |

@@ -371,16 +371,20 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 
 ## languages, writer_languages and capabilities
 
-`languages()` gives the name of each lexicon: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. `capabilities(lang)` says what `spell` writes for one language, so a caller selects a route when it starts and does not wait for an error. `capabilities` does not raise. A tag with no lexicon gives `writer` False and an empty value for each other key.
+`languages()` gives the name of each lexicon that reads numbers: the languages that `tag_numbers` reads. `writer_languages()` gives the names that `spell` writes. A writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)) is in `writer_languages()` and not in `languages()`. `capabilities(lang)` says what `spell` writes for one language, and `reader` says whether `tag_numbers` reads it, so a caller selects a route when it starts and does not wait for an error. `capabilities` does not raise. A tag with no lexicon gives `reader` and `writer` False and an empty value for each other key.
 
 ```python
 >>> import numtag
 >>> "it" in numtag.languages(), "mt" in numtag.languages(), "mt" in numtag.writer_languages()
 (True, True, False)
+>>> "th" in numtag.languages(), "th" in numtag.writer_languages()
+(False, True)
 >>> numtag.capabilities("mt")
-{'lang': 'mt', 'writer': False, 'negative': False}
+{'lang': 'mt', 'reader': True, 'writer': False, 'negative': False}
+>>> numtag.capabilities("th")["reader"], numtag.capabilities("th")["writer"]
+(False, True)
 >>> numtag.capabilities("xx")
-{'lang': 'xx', 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
+{'lang': 'xx', 'reader': False, 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
 >>> numtag.capabilities("en")["negative"], numtag.capabilities("kab")["negative"]
 (True, False)
 >>> table = numtag.capabilities("ar")
@@ -399,7 +403,8 @@ The table comes from the lexicon of the language. A test calls `spell` with the 
 | Key | Meaning |
 |---|---|
 | `lang` | The name of the lexicon that the tag resolves to. For a tag with no lexicon, the tag as given |
-| `writer` | False when there is no writer. For a lexicon with no writer, only `lang` and `negative` are present |
+| `reader` | True when `tag_numbers` reads the language. False for a writer-only lexicon and for a tag with no lexicon |
+| `writer` | False when there is no writer. For a lexicon with no writer, only `lang`, `reader` and `negative` are present |
 | `forms` | "cardinal" and "ordinal", when the language writes them |
 | `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. `spell` accepts masculine, feminine, neuter and plural: one of these that is not in the tuple gives the words of a call with no gender. Any other value raises `ValueError` |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |

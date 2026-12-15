@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `31`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `32`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -209,6 +209,16 @@ A language that numtag also writes needs a `writer` block, which `numtag.spell` 
 4. Run `tests/test_writer.py` and `tests/test_writer_scripts.py`. The first checks the interpreter, the round trip and the stored rows of each lexicon, which `tests/golden_writers.py` runs through `numtag.spell`. The second checks that each file holds what its script writes.
 
 A rule of the block comes from CLDR (`common/rbnf/<lang>.xml`, Unicode License v3) or from a source that you quote in its `source` field. Mark a form that no source supports as SILVER.
+
+### A writer from CLDR RBNF alone
+
+A language that numtag writes and does not read gets a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `scripts/writer_rbnf.py` makes it from the CLDR RBNF file of the language.
+
+1. Put the CLDR RBNF file in `scripts/cldr/<lang>.xml`, with its licence header as the file has it. Only the scripts read these files.
+2. Add the language to `TABLE` in `scripts/writer_rbnf.py`: the CLDR version of the file, the rule set of the cardinal and of the ordinal, the scale with its reason, and each choice that the XML does not give, with its source. Add the decimal and group marks of `common/main/<lang>.xml` to `MARKS`.
+3. Run `python scripts/writer_rbnf.py <lang>`. It writes `numtag/lexicon/<lang>.json`.
+4. In a venv with ovos-number-parser, run `python scripts/onp_rbnf_rows.py <lang>` with the repository first on `PYTHONPATH`. It stores what ovos-number-parser says for 0 to 1000 and for 300 seeded numbers up to 10^12, as cardinals and as ordinals, in `tests/golden/onp-writers.jsonl.gz`.
+5. Run `python scripts/allow_list.py <lang>`. Each row where numtag and ovos-number-parser differ needs a category with a source in `category_rbnf`.
 
 ## Generated files
 

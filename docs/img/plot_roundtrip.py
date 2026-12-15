@@ -42,7 +42,7 @@ def headline(data) -> str:
     rows = data["rows"]
     spellings = sum(row["spellings"] for row in rows)
     failures = sum(row["failures"] for row in rows)
-    return (f"Of {spellings} spellings that `spell` writes in {len(rows)} languages, "
+    return (f"Of {spellings} spellings that `spell` writes in the {len(rows)} languages that numtag also reads, "
             f"{spellings - failures} ({100 * (spellings - failures) / spellings:.1f} %) read back to the same value.")
 
 

@@ -2313,7 +2313,36 @@ SRC["no_scientific"] = (f"numtag/lexicon/{lang}.json has no writer block for the
                         f"for scientific=True; ovos-number-parser numbers_{lang}.py has no scientific parameter and reads the plain number.")
 def no_scientific(row, got):
     return "no_scientific" if row.get("kw", {}).get("scientific") and got == {"err": "ValueError"} and "scientific" not in (writer_block(lang) or {}) else None
+sys.path.insert(0, "scripts"); import writer_rbnf
+from numtag import writer as writer_module
+def rbnf_form(row):
+    return "ordinal" if row["fn"] == "ordinal" else "cardinal"
+def rbnf_unrolled(row):
+    """The words of the row's number with no rollback: the rule sets of the writer block without their round texts."""
+    block = json.loads(json.dumps(writer_block(lang)))
+    for spec in block["rulesets"].values():
+        for rule in spec["rules"]: rule.pop("round", None)
+    ruleset = block["forms"][rbnf_form(row)]["variants"][0]["ruleset"]
+    return writer_module.Writer(lang, block, "short", False).render(ruleset, str(row["arg"]))
+if lang in writer_rbnf.TABLE:
+    _block = writer_block(lang)
+    _rolled = "; ".join(f"%{name} \"{rule['value']}: {rule['text']}\", the rule before it \"{rule['round']}\"" for name, spec in _block["rulesets"].items()
+                         for rule in spec["rules"] if "round" in rule)
+    SRC["rbnf_rollback"] = (f"{writer_rbnf.ROLLBACK} {writer_rbnf.cldr_name(lang)}, {_rolled}: a number that is an even multiple of the "
+                            "divisor of such a rule reads with the rule before it. ovos-number-parser reads the rule itself, because "
+                            "unicode-rbnf 2.5.2 does not roll back.")
+    SRC["rbnf_fallback"] = (f"{writer_rbnf.cldr_name(lang)}: the first digit fallback rule (\"=#,##0=\") of the rule sets of the form starts "
+                            f"above the maximum {_block['forms']['cardinal']['maximum']}, so from there the rules write digits, not words. "
+                            "numtag raises OutOfRangeError, a ValueError; ovos-number-parser writes the digits, or raises "
+                            "NotImplementedError for an ordinal that holds digits.")
+def category_rbnf(row, got):
+    if "out" in got and row.get("out") == rbnf_unrolled(row): return "rbnf_rollback"
+    maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
+    if got == {"err": "ValueError"} and row["arg"] > int(maximum) and (
+            row.get("err") == "NotImplementedError" or any(char.isdigit() for char in str(row.get("out")))): return "rbnf_fallback"
+    return None
 def categorize(row, got):
+    if lang in writer_rbnf.TABLE: return category_rbnf(row, got)
     if lang == "uk": return category_uk(row, got)
     if lang == "bg": return category_bg(row, got)
     if lang == "hr": return category_hr(row, got)

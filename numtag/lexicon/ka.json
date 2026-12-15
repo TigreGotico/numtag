@@ -1,0 +1,70 @@
+{
+  "format_version": 32,
+  "settings": {
+    "scale": {"value": "long", "source": "CLDR RBNF ka.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←← მილიარდ→%%th→;\", \"1000000000000: ←← ბილიონ→%%th→;\": «მილიარდ» is 10^9 and «ბილიონ» 10^12, the long scale."},
+    "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/ka.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
+    "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/ka.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF ka.xml (CLDR version 44) (scripts/cldr/ka.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF ka.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "მინუს →→;"},
+        {"value": "0", "text": "ნული;"},
+        {"value": "1", "text": "ერთი;"},
+        {"value": "2", "text": "ორი;"},
+        {"value": "3", "text": "სამი;"},
+        {"value": "4", "text": "ოთხი;"},
+        {"value": "5", "text": "ხუთი;"},
+        {"value": "6", "text": "ექვსი;"},
+        {"value": "7", "text": "შვიდი;"},
+        {"value": "8", "text": "რვა;"},
+        {"value": "9", "text": "ცხრა;"},
+        {"value": "10", "text": "ათი;"},
+        {"value": "11", "text": "თერთმეტი;"},
+        {"value": "12", "text": "თორმეტი;"},
+        {"value": "13", "text": "ცამეტი;"},
+        {"value": "14", "text": "თოთხმეტი;"},
+        {"value": "15", "text": "თხუთმეტი;"},
+        {"value": "16", "text": "თექვსმეტი;"},
+        {"value": "17", "text": "ჩვიდმეტი;"},
+        {"value": "18", "text": "თრვამეტი;"},
+        {"value": "19", "text": "ცხრამეტი;"},
+        {"value": "20", "text": "ოცი;", "radix": 20},
+        {"value": "21", "text": "ოცდა­→→;", "radix": 20},
+        {"value": "40", "text": "ორმოცი;", "radix": 20},
+        {"value": "41", "text": "ორმოცდა­→→;", "radix": 20},
+        {"value": "60", "text": "სამოცი;", "radix": 20},
+        {"value": "61", "text": "სამოცდა­→→;", "radix": 20},
+        {"value": "80", "text": "ოთხმოცი;", "radix": 20},
+        {"value": "81", "text": "ოთხმოცდა­→→;", "radix": 20},
+        {"value": "100", "text": "ას→%hundred→;"},
+        {"value": "200", "text": "ორას→%hundred→;"},
+        {"value": "300", "text": "სამას→%hundred→;"},
+        {"value": "400", "text": "ოთხას→%hundred→;"},
+        {"value": "500", "text": "ხუთას→%hundred→;"},
+        {"value": "600", "text": "ექვსას→%hundred→;"},
+        {"value": "700", "text": "შვიდას→%hundred→;"},
+        {"value": "800", "text": "რვაას→%hundred→;"},
+        {"value": "900", "text": "ცხრაას→%hundred→;"},
+        {"value": "1000", "text": "ათას→%th→;"},
+        {"value": "2000", "text": "←← ათას→%th→;"},
+        {"value": "1000000", "text": "←← მილიონ→%th→;"},
+        {"value": "1000000000", "text": "←← მილიარდ→%th→;"},
+        {"value": "1000000000000", "text": "←← ბილიონ→%th→;"},
+        {"value": "1000000000000000", "text": "←← ბილიარდ→%th→;"}
+      ]},
+      "hundred": {"source": "CLDR RBNF ka.xml (CLDR version 44), %hundred, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "ი;"},
+        {"value": "1", "text": "­=%spellout-cardinal=;"}
+      ]},
+      "th": {"source": "CLDR RBNF ka.xml (CLDR version 44), %th, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "ი;"},
+        {"value": "1", "text": " =%spellout-cardinal=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF ka.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "მძიმე", "places": 3, "read": "digits", "source": "CLDR RBNF ka.xml (CLDR version 44), %spellout-cardinal \"x.x: ←← მძიმე →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
+}

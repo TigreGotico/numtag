@@ -4,8 +4,9 @@ usage: python scripts/roundtrip.py [--check]
 
 A spelling passes when the reader finds exactly one mention, the mention covers
 the whole text, it has the same value and, for an ordinal, the ordinal kind. A value that ``spell``
-refuses counts as "not written". Writes benchmarks/roundtrip.json and the table
-of docs/round-trip.md. ``--check`` writes nothing and exits 1 when a file differs.
+refuses counts as "not written". A writer-only lexicon has no reader, so it has no round trip: the table marks
+it "no reader". Writes benchmarks/roundtrip.json and the table of docs/round-trip.md. ``--check`` writes nothing and
+exits 1 when a file differs.
 """
 import json
 import sys
@@ -14,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-from numtag import Kind, SpokenForm, UnsupportedLanguageError, capabilities, spell, tag_numbers, writer_languages  # noqa: E402
+from numtag import (Kind, SpokenForm, UnsupportedLanguageError, capabilities, languages, spell, tag_numbers,  # noqa: E402
+                    writer_languages)
 from numtag.tagger import lexicon_name  # noqa: E402
 from language_table import LEADERS  # noqa: E402
 
@@ -69,8 +71,13 @@ def measure(lang: str, category: str) -> dict:
     return cell
 
 
+def read_back() -> list[str]:
+    """The writer languages that the reader reads: every writer but the writer-only lexicons."""
+    return [lang for lang in writer_languages() if lang in languages()]
+
+
 def run() -> dict:
-    return {lang: {category: measure(lang, category) for category in CATEGORIES} for lang in writer_languages()}
+    return {lang: {category: measure(lang, category) for category in CATEGORIES} for lang in read_back()}
 
 
 def table(result: dict) -> str:
@@ -88,7 +95,8 @@ def table(result: dict) -> str:
             continue
         rows.append(cells(name, result[name]))
         done.add(name)
-    rows += [cells(lang, result[lang]) for lang in sorted(result) if lang not in done]
+    rows += [cells(lang, result[lang]) if lang in result else f"| {lang} | no reader | | | | |"
+             for lang in writer_languages() if lang not in done]
     head = "| Language | " + " | ".join(c.capitalize() for c in CATEGORIES) + " |\n|---" + "|---" * len(CATEGORIES) + "|\n"
     return head + "\n".join(rows) + "\n"
 
@@ -113,7 +121,7 @@ def main() -> int:
     dumped = json.dumps(result, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
     every_cell = [cell for lang_cells in result.values() for cell in lang_cells.values()]
     spellings, failures = sum(c["spellings"] for c in every_cell), sum(c["failures"] for c in every_cell)
-    print(f"languages in {len(writer_languages())}, out {len(result)}; spellings {spellings}, failures {failures}")
+    print(f"languages in {len(read_back())}, out {len(result)}; spellings {spellings}, failures {failures}")
     if "--check" in sys.argv:
         stale = [p for p, fresh in ((RESULT, dumped), (PAGE, page(result))) if p.read_text(encoding="utf-8") != fresh]
         for path in stale:
