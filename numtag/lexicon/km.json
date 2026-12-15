@@ -6,7 +6,7 @@
     "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/km.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
   },
   "writer": {
-    "source": "CLDR RBNF km.xml (CLDR version 44) (scripts/cldr/km.xml). The cardinal form reads %spellout-numbering: %spellout-cardinal is \"0: =%spellout-numbering=;\" alone, with no -x rule and no x.x rule.. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "source": "CLDR RBNF km.xml (CLDR version 44) (scripts/cldr/km.xml). The cardinal form reads %spellout-numbering: %spellout-cardinal is \"0: =%spellout-numbering=;\" alone, with no -x rule and no x.x rule. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {
       "spellout-numbering": {"source": "CLDR RBNF km.xml (CLDR version 44), %spellout-numbering, without the decimal rule, the special rules and the digit fallback", "rules": [
         {"value": "-x", "text": "ដក​→→;"},
