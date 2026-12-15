@@ -131,6 +131,29 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual([s.text for s in spell("100", "mt", gender="masculine")], ["mija", "mitt"])
         self.assertEqual([s.text for s in spell("1", "mt", gender="feminine")], ["waħda"])
 
+    def test_mt_before_a_noun_a_ten_keeps_the_counting_form_of_its_unit(self):
+        # Laws of Malta: «tmienja u erbgħin siegħa» (chapter 68, article 6), «erbgħa u għoxrin siegħa» (chapter 452);
+        # Wiktionary, Module:number list/data/mt: an attributive form for 2 to 19 and for none of 20 to 99
+        self.assertEqual([[s.text for s in spell(n, "mt")] for n in ("20", "22", "24", "48", "99")],
+                         [["għoxrin"], ["tnejn u għoxrin"], ["erbgħa u għoxrin"], ["tmienja u erbgħin"],
+                          ["disgħa u disgħin"]])
+        self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("5", "12", "19", "48", "148")],
+                         ["ħames", "tnax-il", "dsatax-il", "tmienja u erbgħin", "mija u tmienja u erbgħin"])
+
+    def test_mt_before_a_noun_the_hundreds_read_mitt(self):
+        # Laws of Malta: «ħames mitt euro» (chapter 9), «tliet mitt ġurnata» (chapter 16), «mija u għaxar snin»
+        # (chapter 12), «mija u sittax-il euro» (chapter 68), «tliet mija u disgħa u għoxrin euro» (chapter 9)
+        self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("100", "300", "500", "110", "116", "329")],
+                         ["mitt", "tliet mitt", "ħames mitt", "mija u għaxar", "mija u sittax-il",
+                          "tliet mija u disgħa u għoxrin"])
+        self.assertEqual(texts("mt", ["100", "300", "500", "110", "116"]),
+                         ["mija", "tliet mija", "ħames mija", "mija u għaxra", "mija u sittax"])
+
+    def test_mt_a_count_before_a_scale_word_is_a_number_before_a_noun(self):
+        # Laws of Malta: «sitta u erbgħin elf» and «ħamsa u għoxrin miljun» (chapter 386), «ħames mitt elf» (chapter 9)
+        self.assertEqual(texts("mt", ["46000", "25000000", "100000", "500000"]),
+                         ["sitta u erbgħin elf", "ħamsa u għoxrin miljun", "mitt elf", "ħames mitt elf"])
+
     def test_sq(self):
         # sq.xml %spellout-cardinal-masculine "11: →%spellout-cardinal-masculine→mbëdhjetë;", "20: njëzet[ e →→];",
         # "100: ←%spellout-cardinal-masculine←qind[ e →→];", "1000: ←%spellout-cardinal-masculine← mijë[ e →→];",
@@ -192,8 +215,10 @@ class TestSerbianLatin(unittest.TestCase):
                          ["treći", "dvadeset i prvi", "dvestoti", "dvesta prvi", "tristoti", "petstoti"])
 
     def test_a_tag_gets_its_script(self):
+        # CLDR 49 likelySubtags.xml: <likelySubtag from="sr_ME" to="sr_Latn_ME"/>, and sr alone is sr_Cyrl_RS
         for tag, words in (("sr-Latn", "dvesta"), ("sr-Latn-RS", "dvesta"), ("sr_latn_rs", "dvesta"), ("sr", "двеста"),
-                           ("sr-RS", "двеста"), ("sr-Cyrl", "двеста"), ("sr-Cyrl-RS", "двеста"), ("sr-BA", "двеста")):
+                           ("sr-RS", "двеста"), ("sr-Cyrl", "двеста"), ("sr-Cyrl-RS", "двеста"), ("sr-BA", "двеста"),
+                           ("sr-ME", "dvesta"), ("sr-Cyrl-ME", "двеста")):
             with self.subTest(tag=tag):
                 self.assertEqual(first("200", tag), words)
 
@@ -244,8 +269,8 @@ class TestReadBack(unittest.TestCase):
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
-        # «sebaʼ u għoxrin elf u mitejn u tletin», «erbaʼ miljuni u ħames mija u tliet u tmenin elf»
-        self.assertTrue(reads_back("mt", "27230") and reads_back("mt", "4583000"))
+        # «erbaʼ mija u erbaʼ elf», «erbaʼ miljuni u ħames mija u tlieta u tmenin elf»
+        self.assertTrue(reads_back("mt", "404000") and reads_back("mt", "4583000"))
 
 
 if __name__ == "__main__":

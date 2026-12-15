@@ -68,6 +68,14 @@ SR_HUNDREDTH = ("The rule \"{rule}→%%ordti→;\" writes «{rule}ти» for the
 MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
                   "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
                   "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")
+MT_LAWS = "Papers/Languages/Semitic/Maltese/laws_of_malta_number_forms.txt"
+MT_LIST = "Wiktionary (en), Module:number list/data/mt (Papers/Languages/Semitic/Maltese/wiktionary_maltese_number_list.json)"
+MT_TENS = ("the unit before a ten is the counting form, also before a noun and before «elf». Laws of Malta, chapter 68, article 6: "
+           "«tmienja u erbgħin siegħa»; chapter 386: «sitta u erbgħin elf». Ten chapters hold 433 such numbers and none with the "
+           f"form before a noun ({MT_LAWS}). {MT_LIST} gives an attributive form to 2 to 19 and to no number from 20 to 99")
+MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_cardinal = \"[[tliet]] [[mitt]]\", }}', and the same "
+               "for 400 to 900. Laws of Malta, chapter 9: «ħames mitt euro», «ħames mitt elf»; ten chapters hold 68 «mitt» and no "
+               f"«mija» directly before a noun, «elf» or «miljun» ({MT_LAWS})")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
@@ -137,6 +145,10 @@ TABLE = {
                                     ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE)],
                       "feminine": ["spellout-cardinal-type-b-feminine",
                                    ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE)]},
+           "replace": {f"→%spellout-cardinal-{gender}→ u ]": (f"→%spellout-cardinal-type-b-{gender}→ u ]", MT_TENS)
+                       for gender in ("masculine", "feminine")},
+           "round": {(f"spellout-cardinal-{gender}", "300"): ("←%spellout-cardinal-masculine← mitt;", MT_HUNDREDS)
+                     for gender in ("masculine", "feminine")},
            "note": ("The cardinal with no gender is the counting form that %spellout-numbering reads: "
                     "\"0: =%%spellout-cardinal-type-b-masculine=;\". The forms before a noun are the later variant of each "
                     "gender, with the name attributive. The rule 0 of %%thousands, \"ERROR-=0=\", writes digits, and "
