@@ -83,6 +83,13 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("eo", ["1", "2", "11", "21", "100", "1000", "1000000"], form=SpokenForm.ORDINAL),
                          ["unua", "dua", "dek unua", "dudek unua", "centa", "mila", "milionoa"])
 
+    def test_eo_stops_below_biliardo(self):
+        # eo.xml "1000000000000000: biliardo[ →→];": the eo reader has no «biliardo»
+        self.assertEqual(capabilities("eo")["forms"]["cardinal"]["maximum"], "999999999999999")
+        self.assertEqual(capabilities("eo")["forms"]["ordinal"]["maximum"], "999999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000", "eo")
+
     def test_lt(self):
         # lt.xml %spellout-cardinal-masculine "11: vienuolika;", "20: ←%%spellout-cardinal-feminine-accusative←dešimt[ →→];"
         # with %%spellout-cardinal-feminine-accusative "2: dvi;", "100: šimtas[ →→];", "1000: tūkstantis[ →→];",
@@ -97,6 +104,8 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("lt", ["1", "2", "4", "21"], gender="feminine"),
                          ["viena", "dvi", "keturios", "dvidešimt viena"])
         self.assertEqual(first("21", "lt", gender="masculine"), "dvidešimt vienas")
+        # "2000000000000: ←%spellout-cardinal-masculine←trilijonų[ →→];" with the space of the other scale rules
+        self.assertEqual(first("2000000000000", "lt"), "du trilijonų")
         self.assertNotIn("ordinal", capabilities("lt")["forms"])
 
     def test_lt_writes_the_dictionary_form_of_minus(self):
@@ -191,6 +200,11 @@ class TestReadBack(unittest.TestCase):
     def test_eo_a_bare_scale_noun_reads_back(self):
         # «miliono kvincent sepdek ok mil sesdek sep», «biliono»
         self.assertTrue(reads_back("eo", "1578067") and reads_back("eo", "1000000000000"))
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/901")
+    def test_eo_the_ordinal_of_a_round_scale_noun_reads_back(self):
+        # eo.xml "0: =%spellout-cardinal=a;" gives «du milionoja» for 2 x 10^6
+        self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):

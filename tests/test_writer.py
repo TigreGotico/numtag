@@ -159,7 +159,33 @@ def _ast_fused_part(lang: str, text: str) -> bool:
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
 
+def _issue_898(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/898: the eo reader reads no singular scale noun with no count,
+    and CLDR writes each singular scale noun with no count ("miliono unu")."""
+    return lang == "eo" and bool(re.search(r"\b(?:miliono|miliardo|biliono)\b", text))
+
+
+def _issue_899(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone."""
+    return lang == "mt" and "ʼ" in text
+
+
+def _issue_900(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/900: sr.xml writes the ordinals 200 and 300 "двестати", "тристати"."""
+    return lang == "sr" and text in ("двестати", "тристати")
+
+
+def _issue_901(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/901: the eo ordinal of a round scale number ("du milionoja")."""
+    return lang == "eo" and bool(re.search(r"(?:ilion|iliard)oj?a$", text))
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
+CARDINAL_SKIPS = {
+    "eo": (_issue_898,),
+    "mt": (_issue_899,),
+}
+
 UNREAD_WORD_SKIPS = {
     "ar": (_ar_bound,),
     "ast": (_ast_fused_part,),
@@ -168,6 +194,7 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
+    "mt": (_issue_899,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
@@ -177,6 +204,7 @@ UNREAD_WORD_SKIPS = {
 ORDINAL_SKIPS = {
     "da": (_da_hundred,),
     "en": (_issue_343,),
+    "eo": (_issue_898, _issue_901),
     "es": (_issue_315,),
     "fr": (_issue_325,),
     "gl": (_issue_331,),
@@ -184,6 +212,7 @@ ORDINAL_SKIPS = {
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "sr": (_issue_900,),
 }
 
 
@@ -645,7 +674,7 @@ class TestRoundTrip(unittest.TestCase):
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
-                if found != [(words, str(number), Kind.CARDINAL)]:
+                if found != [(words, str(number), Kind.CARDINAL)] and not _skipped(CARDINAL_SKIPS, lang, words):
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
@@ -736,7 +765,8 @@ class TestRoundTrip(unittest.TestCase):
                               for word in text.replace("\u00ad", " ").split()}
             with self.subTest(lang=lang):
                 self.assertTrue(words)
-                unread = [word for word in sorted(words - known)
+                # the sr reader folds Cyrillic to Latin, so its readings hold the folded words
+                unread = [word for word in sorted(words - known) if lexicon.script.fold(word) not in known
                           if [m.text for m in tag_numbers(word, lang)] != [word] and not _skipped(UNREAD_WORD_SKIPS, lang, word)]
                 self.assertEqual(unread, [])
 

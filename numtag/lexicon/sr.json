@@ -858,6 +858,31 @@
    "source": "Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt): \"milijardu\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count."
   },
   {
+   "word": "bilijarda",
+   "role": "scale_numeral",
+   "value": 15,
+   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form."
+  },
+  {
+   "word": "bilijarde",
+   "role": "scale_numeral",
+   "value": 15,
+   "plural": true,
+   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form."
+  },
+  {
+   "word": "bilijardi",
+   "role": "scale_numeral",
+   "value": 15,
+   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form."
+  },
+  {
+   "word": "bilijardu",
+   "role": "scale_numeral",
+   "value": 15,
+   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form."
+  },
+  {
    "word": "tisuća",
    "role": "scale_numeral",
    "value": 3,

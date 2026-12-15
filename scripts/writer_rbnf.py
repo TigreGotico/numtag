@@ -14,7 +14,8 @@ fallback (a rule with "#"). The conversion follows ICU4J RuleBasedNumberFormat:
   even multiple of the divisor reads with the rule before it. That rule text is the "round" text of the rule, so the
   rule before it has no substitution or the same divisor.
 - The maximum of a form is one less than the base value of the first digit fallback that its rule sets reach.
-- A rule that writes digits ("=0=", "=#,##0=") is no number rule. A radix such as "1,000" reads as 1000, as ICU reads it.
+- A rule that writes digits ("=0=", "=#,##0=") is no number rule, and nor is a rule whose text is "ERROR", which CLDR puts
+  where no call reaches. A radix such as "1,000" reads as 1000, as ICU reads it.
 The block has no fraction reading: CLDR RBNF has no fraction rules. Each entry of TABLE names the rule set of each form, the scale with its reason, and the choices that the XML does
 not give, each with its source.
 """
@@ -71,7 +72,13 @@ TABLE = {
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
     "am": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("short", "«ቢሊዮን» is 10^9 and «ቲሪሊዮን» 10^12, the short scale")},
-    "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal"},
+    "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
+           "maximum": {
+               "cardinal": ("999999999999999", "The rule 1000000000000000 writes «biliardo», a word that the eo reader does "
+                            "not read: PMEG 23.2 does not list it (tests/test_grammar_eo.py, "
+                            "test_biliardo_is_no_esperanto_number). The cardinal stops at 10^15 - 1"),
+               "ordinal": ("999999999999999", "The ordinal reads %spellout-cardinal, so it stops at 10^15 - 1 as the "
+                           "cardinal does")}},
     "fil": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
             "scale": ("short", "«bilyón» is 10^9 and «trilyón» 10^12, the short scale")},
     "hy": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
@@ -109,7 +116,12 @@ TABLE = {
                     "replaces each with the Lao word; the source of each replacement is in the rule set source.")},
     "lt": {"cldr": 44, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
            "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"]},
-           "replace": {"mīnus": ("minus", "Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/"
+           "replace": {"←%spellout-cardinal-masculine←trilijonų": (
+                           "←%spellout-cardinal-masculine← trilijonų",
+                           "lt.xml %spellout-cardinal-masculine \"2000000000000: ←%spellout-cardinal-masculine←trilijonų[ →→];\" "
+                           "has no space before the scale word, and the rules of «milijonų», «milijardų» and «kvadrilijonų» "
+                           "and the same rule of %spellout-cardinal-feminine have one"),
+                       "mīnus": ("minus", "Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/"
                                 "wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of "
                                 "numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i")},
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
@@ -167,7 +179,7 @@ def calls(text: str) -> set[str]:
 
 
 def is_number_rule(rule: dict) -> bool:
-    return rule["value"].isdigit() and not writes_digits(rule["text"])
+    return rule["value"].isdigit() and not writes_digits(rule["text"]) and rule["text"] != "ERROR;"
 
 
 def reached(xml: dict, start: list[str]) -> list[str]:

@@ -3761,7 +3761,6 @@
     "source": "CLDR RBNF lt.xml (CLDR version 44) (scripts/cldr/lt.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {
       "spellout-cardinal-feminine-accusative": {"source": "CLDR RBNF lt.xml (CLDR version 44), %spellout-cardinal-feminine-accusative, without the decimal rule, the special rules and the digit fallback", "rules": [
-        {"value": "0", "text": "ERROR;"},
         {"value": "2", "text": "dvi;"},
         {"value": "3", "text": "tris;"},
         {"value": "4", "text": "keturias;"},
@@ -3769,8 +3768,7 @@
         {"value": "6", "text": "šešias;"},
         {"value": "7", "text": "septynias;"},
         {"value": "8", "text": "aštuonias;"},
-        {"value": "9", "text": "devynias;"},
-        {"value": "10", "text": "ERROR;"}
+        {"value": "9", "text": "devynias;"}
       ]},
       "spellout-thousands": {"source": "CLDR RBNF lt.xml (CLDR version 44), %spellout-thousands, without the decimal rule, the special rules and the digit fallback", "rules": [
         {"value": "0", "text": "tūkstančių;"},
@@ -3803,7 +3801,7 @@
         {"value": "100", "text": "šimtas →→;"},
         {"value": "200", "text": "←%spellout-cardinal-masculine← šimtai →→;"}
       ]},
-      "spellout-cardinal-masculine": {"source": "CLDR RBNF lt.xml (CLDR version 44), %spellout-cardinal-masculine, without the decimal rule, the special rules and the digit fallback. «mīnus» is «minus»: Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i", "rules": [
+      "spellout-cardinal-masculine": {"source": "CLDR RBNF lt.xml (CLDR version 44), %spellout-cardinal-masculine, without the decimal rule, the special rules and the digit fallback. «←%spellout-cardinal-masculine←trilijonų» is «←%spellout-cardinal-masculine← trilijonų»: lt.xml %spellout-cardinal-masculine \"2000000000000: ←%spellout-cardinal-masculine←trilijonų[ →→];\" has no space before the scale word, and the rules of «milijonų», «milijardų» and «kvadrilijonų» and the same rule of %spellout-cardinal-feminine have one; «mīnus» is «minus»: Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i", "rules": [
         {"value": "-x", "text": "minus →→;"},
         {"value": "0", "text": "nulis;"},
         {"value": "1", "text": "vienas;"},
@@ -3830,7 +3828,7 @@
         {"value": "1000000000", "text": "vienas milijardas[ →→];"},
         {"value": "2000000000", "text": "←%spellout-cardinal-masculine← milijardų[ →→];"},
         {"value": "1000000000000", "text": "vienas trilijonas[ →→];"},
-        {"value": "2000000000000", "text": "←%spellout-cardinal-masculine←trilijonų[ →→];"},
+        {"value": "2000000000000", "text": "←%spellout-cardinal-masculine← trilijonų[ →→];"},
         {"value": "1000000000000000", "text": "vienas kvadrilijonas[ →→];"},
         {"value": "2000000000000000", "text": "←%spellout-cardinal-masculine← kvadrilijonų[ →→];"}
       ]},
