@@ -1,4 +1,8 @@
 """The capability table agrees with what spell does, for each writer."""
+import json
+import unittest
+from pathlib import Path
+
 import pytest
 
 import numtag
@@ -11,7 +15,7 @@ WRITER_ONLY = {"af", "am", "fil", "hy", "ka", "kk", "km", "lo", "my", "th"}
 
 def test_the_language_lists():
     assert "pt-PT" in languages() and "mt" in languages()
-    assert "pt-PT" in writer_languages() and "mt" not in writer_languages()
+    assert "pt-PT" in writer_languages() and "mt" in writer_languages()
     assert set(writer_languages()) - set(languages()) == WRITER_ONLY
     assert list(languages()) == sorted(languages())
 
@@ -25,10 +29,16 @@ def test_a_writer_only_language_writes_and_reads_nothing():
     assert capabilities("pt-PT")["reader"] is True
 
 
-def test_a_language_with_no_writer():
-    assert capabilities("mt") == {"lang": "mt", "reader": True, "writer": False, "negative": False}
-    with pytest.raises(NoWriterError):
-        spell("1", "mt")
+class TestNoWriter(unittest.TestCase):
+    def test_a_language_with_no_writer(self):
+        # every reader has a writer, so the test drops the writer block of a copy of mt
+        from test_writer import Variants
+        data = json.loads((Path(numtag.__file__).parent / "lexicon" / "mt.json").read_text(encoding="utf-8"))
+        del data["writer"]
+        Variants(self).write("mt", data)
+        assert capabilities("mt") == {"lang": "mt", "reader": True, "writer": False, "negative": False}
+        with pytest.raises(NoWriterError):
+            spell("1", "mt")
 
 
 def test_a_tag_resolves_to_its_lexicon():

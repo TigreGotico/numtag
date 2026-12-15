@@ -1,16 +1,26 @@
-"""The writer-only lexicons of scripts/writer_rbnf.py spell what the ICU rules of their CLDR RBNF file give.
+"""The writers of scripts/writer_rbnf.py spell what the ICU rules of their CLDR RBNF file give.
 
 Each expected text comes from the rule text of scripts/cldr/<lang>.xml, read by hand with the rules of ICU.
 """
 import unittest
+from fractions import Fraction
 
-from numtag import OutOfRangeError, SpokenForm, capabilities, spell
+import pytest
+
+from numtag import OutOfRangeError, SpokenForm, capabilities, languages, spell, tag_numbers, writer_languages
 
 ZWSP = "​"
 
 
-def first(value: str, lang: str, form: SpokenForm = SpokenForm.CARDINAL) -> str:
-    return spell(value, lang, form=form)[0].text
+def first(value: str, lang: str, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None) -> str:
+    return spell(value, lang, form=form, gender=gender)[0].text
+
+
+def texts(lang: str, values: list[str], **options) -> list[str]:
+    return [spell(value, lang, **options)[0].text for value in values]
+
+
+VALUES = ["0", "1", "2", "11", "21", "100", "101", "1000", "1001", "1000000"]
 
 
 class TestRollback(unittest.TestCase):
@@ -50,6 +60,147 @@ class TestScriptAndRange(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertFalse(capabilities(lang)["fraction"])
                 self.assertFalse(capabilities(lang)["reader"])
+
+
+
+class TestReaderLanguages(unittest.TestCase):
+    """eo, lt, mt, sq and sr: a writer block spliced into a reader lexicon."""
+
+    def test_the_five_read_and_write(self):
+        for lang in ("eo", "lt", "mt", "sq", "sr"):
+            with self.subTest(lang=lang):
+                self.assertIn(lang, languages())
+                self.assertIn(lang, writer_languages())
+                self.assertTrue(capabilities(lang)["reader"])
+
+    def test_eo(self):
+        # eo.xml %spellout-cardinal "10: dek[ →→];", "20: ←←dek[ →→];", "100: cent[ →→];", "1000: mil[ →→];",
+        # "1000000: miliono[ →→];", "2000000: ←← milionoj[ →→];"
+        self.assertEqual(texts("eo", VALUES), ["nulo", "unu", "du", "dek unu", "dudek unu", "cent", "cent unu", "mil",
+                                               "mil unu", "miliono"])
+        self.assertEqual(texts("eo", ["200", "2000", "2000000"]), ["ducent", "du mil", "du milionoj"])
+        # %spellout-ordinal "0: =%spellout-cardinal=a;"
+        self.assertEqual(texts("eo", ["1", "2", "11", "21", "100", "1000", "1000000"], form=SpokenForm.ORDINAL),
+                         ["unua", "dua", "dek unua", "dudek unua", "centa", "mila", "milionoa"])
+
+    def test_lt(self):
+        # lt.xml %spellout-cardinal-masculine "11: vienuolika;", "20: ←%%spellout-cardinal-feminine-accusative←dešimt[ →→];"
+        # with %%spellout-cardinal-feminine-accusative "2: dvi;", "100: šimtas[ →→];", "1000: tūkstantis[ →→];",
+        # "1000000: vienas milijonas[ →→];"
+        self.assertEqual(texts("lt", VALUES), ["nulis", "vienas", "du", "vienuolika", "dvidešimt vienas", "šimtas",
+                                               "šimtas vienas", "tūkstantis", "tūkstantis vienas", "vienas milijonas"])
+        # "2000/1000: ←%%spellout-thousands←[ →→];": %%spellout-thousands "2: =%spellout-cardinal-masculine= tūkstančiai;",
+        # "10: =%spellout-cardinal-masculine= tūkstančių;", "21: =%spellout-cardinal-masculine= tūkstantis;"
+        self.assertEqual(texts("lt", ["2000", "10000", "21000"]),
+                         ["du tūkstančiai", "dešimt tūkstančių", "dvidešimt vienas tūkstantis"])
+        # %spellout-cardinal-feminine "1: viena;", "2: dvi;", "4: =%spellout-cardinal-masculine=os;"
+        self.assertEqual(texts("lt", ["1", "2", "4", "21"], gender="feminine"),
+                         ["viena", "dvi", "keturios", "dvidešimt viena"])
+        self.assertEqual(first("21", "lt", gender="masculine"), "dvidešimt vienas")
+        self.assertNotIn("ordinal", capabilities("lt")["forms"])
+
+    def test_lt_writes_the_dictionary_form_of_minus(self):
+        # lt.xml "-x: mīnus →→;"; the lexicon writes "minus", the form that its reader reads
+        self.assertEqual(first("-5", "lt"), "minus penki")
+
+    def test_mt(self):
+        # mt.xml %%spellout-cardinal-type-b-masculine, the rule set of %spellout-numbering: "11: ħdax;",
+        # "20: [→→ u ]għoxrin;", "100: mija[ u →→];", "1000: elf[→%%and-type-b-masculine→];" with
+        # %%and-type-b-masculine "0: ;" and "1: ' u =%%spellout-cardinal-type-b-masculine=;", "1000000: miljun[...];"
+        self.assertEqual(texts("mt", VALUES), ["żero", "wieħed", "tnejn", "ħdax", "wieħed u għoxrin", "mija",
+                                               "mija u wieħed", "elf", "elf u wieħed", "miljun"])
+        # "3000: ←%%thousands← elef[...]" with %%thousands "3: tlitt;"; "11000/1000: ←%spellout-cardinal-masculine← elf[...]"
+        # and "11000000/1,000: ←%spellout-cardinal-masculine← miljun[...]" with %spellout-cardinal-masculine "11: ħdax-il;"
+        self.assertEqual(texts("mt", ["3000", "11000", "2000000", "11000000"]),
+                         ["tlitt elef", "ħdax-il elf", "żewġ miljuni", "ħdax-il miljun"])
+        # %%spellout-cardinal-type-b-feminine "1: waħda;"
+        self.assertEqual(texts("mt", ["1", "21"], gender="feminine"), ["waħda", "waħda u għoxrin"])
+
+    def test_mt_forms_before_a_noun_are_the_attributive_variant(self):
+        # %spellout-cardinal-masculine "2: żewġ;", "100: mitt;"; %spellout-cardinal-feminine "1: waħda;"
+        self.assertEqual([(s.text, sorted(s.names)) for s in spell("2", "mt")], [("tnejn", []), ("żewġ", ["attributive"])])
+        self.assertEqual([s.text for s in spell("100", "mt", gender="masculine")], ["mija", "mitt"])
+        self.assertEqual([s.text for s in spell("1", "mt", gender="feminine")], ["waħda"])
+
+    def test_sq(self):
+        # sq.xml %spellout-cardinal-masculine "11: →%spellout-cardinal-masculine→mbëdhjetë;", "20: njëzet[ e →→];",
+        # "100: ←%spellout-cardinal-masculine←qind[ e →→];", "1000: ←%spellout-cardinal-masculine← mijë[ e →→];",
+        # "1000000: një milion[ e →→];"
+        self.assertEqual(texts("sq", VALUES), ["zero", "një", "dy", "njëmbëdhjetë", "njëzet e një", "njëqind",
+                                               "njëqind e një", "një mijë", "një mijë e një", "një milion"])
+        # %spellout-cardinal-masculine "3: tre;", %spellout-cardinal-feminine "3: tri;"
+        self.assertEqual(first("3", "sq"), "tre")
+        self.assertEqual(first("3", "sq", gender="feminine"), "tri")
+        self.assertEqual(first("23", "sq", gender="feminine"), "njëzet e tri")
+
+    def test_sr(self):
+        # sr.xml %spellout-cardinal-masculine "20: двадесет[ и →→];", "100: сто[ →→];", "1000: хиљаду[ →→];",
+        # "1000000: милион[ →→];"
+        self.assertEqual(texts("sr", VALUES), ["нула", "један", "два", "једанаест", "двадесет и један", "сто",
+                                               "сто један", "хиљаду", "хиљаду један", "милион"])
+        # "2000: ←%spellout-cardinal-feminine← $(cardinal,one{хиљада}few{хиљаде}other{хиљада})$[ →→];" and the
+        # plural rules of sr: 21 is one, 2 and 22 are few, 5 is other
+        self.assertEqual(texts("sr", ["2000", "5000", "21000", "22000000000", "5000000000"]),
+                         ["две хиљаде", "пет хиљада", "двадесет и једна хиљада", "двадесет и две милијарде",
+                          "пет милијарди"])
+        self.assertEqual(texts("sr", ["1", "2"], gender="feminine"), ["једна", "две"])
+        self.assertEqual(texts("sr", ["1", "2"], gender="neuter"), ["једно", "два"])
+
+    def test_sr_ordinal(self):
+        # %spellout-ordinal "1: први;", "11: једанаести;", "20: двадесет→%%ordi→;" with %%ordi "0: и;" and
+        # "1: ' и =%spellout-ordinal=;", "100: сто→%%ordti→;" with %%ordti "0: ти;" and "1: ' =%spellout-ordinal=;"
+        self.assertEqual(texts("sr", ["1", "2", "11", "20", "21", "100", "101", "999"], form=SpokenForm.ORDINAL),
+                         ["први", "други", "једанаести", "двадесети", "двадесет и први", "стоти", "сто први",
+                          "деветсто деведесет и девети"])
+
+    def test_sr_ordinal_stops_below_1000(self):
+        # %spellout-ordinal has no rule from 1000: its last rule "400: ←%spellout-cardinal-feminine←сто→%%ordti→;"
+        # reads 1000 as «десетстоти»
+        self.assertEqual(capabilities("sr")["forms"]["ordinal"]["maximum"], "999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000", "sr", form=SpokenForm.ORDINAL)
+
+
+def reads_back(lang: str, value: str, **options) -> bool:
+    text = spell(value, lang, **options)[0].text
+    found = tag_numbers(text, lang)
+    return (len(found) == 1 and found[0].char_span == (0, len(text)) and Fraction(found[0].value) == Fraction(value)
+            and (options.get("form") != SpokenForm.ORDINAL or found[0].kind.value == "ordinal"))
+
+
+READ_BACK = [str(n) for n in [*range(1001), -1, -5, -21, 2000, 21000, 10 ** 6 * 2, 10 ** 9 * 22]]
+SR_ROUND_HUNDREDS = ["200", "300"]
+
+
+class TestReadBack(unittest.TestCase):
+    """The first spelling of each value reads back to the value with tag_numbers."""
+
+    def test_every_cardinal_and_gender_from_0_to_1000_reads_back(self):
+        for lang in ("eo", "lt", "mt", "sq", "sr"):
+            for gender in (None, *capabilities(lang)["forms"]["cardinal"]["genders"]):
+                with self.subTest(lang=lang, gender=gender):
+                    self.assertEqual([v for v in READ_BACK if not reads_back(lang, v, gender=gender)], [])
+
+    def test_every_ordinal_from_1_to_999_reads_back(self):
+        for lang, top in (("eo", 1000), ("sr", 999)):
+            with self.subTest(lang=lang):
+                values = [str(n) for n in range(1, top + 1) if str(n) not in SR_ROUND_HUNDREDS or lang != "sr"]
+                self.assertEqual([v for v in values if not reads_back(lang, v, form=SpokenForm.ORDINAL)], [])
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/898")
+    def test_eo_a_bare_scale_noun_reads_back(self):
+        # «miliono kvincent sepdek ok mil sesdek sep», «biliono»
+        self.assertTrue(reads_back("eo", "1578067") and reads_back("eo", "1000000000000"))
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")
+    def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
+        # «sebaʼ u għoxrin elf u mitejn u tletin», «erbaʼ miljuni u ħames mija u tliet u tmenin elf»
+        self.assertTrue(reads_back("mt", "27230") and reads_back("mt", "4583000"))
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/900")
+    def test_sr_round_hundred_ordinals_read_back(self):
+        # sr.xml "200: двеста→%%ordti→;" gives «двестати»; the reader reads «двестоти»
+        self.assertTrue(all(reads_back("sr", v, form=SpokenForm.ORDINAL) for v in SR_ROUND_HUNDREDS))
 
 
 if __name__ == "__main__":

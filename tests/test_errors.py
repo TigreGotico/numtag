@@ -1,4 +1,5 @@
 import json
+import unittest
 from pathlib import Path
 
 import pytest
@@ -95,14 +96,15 @@ def test_a_fraction_with_a_zero_denominator_is_a_value_error():
             numtag.spell(value, "en")
 
 
-# languages that have a lexicon and no writer
-NO_WRITER = ["mt"]
-
-
-@pytest.mark.parametrize("lang", NO_WRITER)
-def test_a_language_with_a_lexicon_and_no_writer_raises_no_writer_error(lang):
-    with pytest.raises(numtag.NoWriterError, match=f"^no writer for language '{lang}'$"):
-        numtag.spell("3", lang)
+class TestNoWriter(unittest.TestCase):
+    def test_a_language_with_a_lexicon_and_no_writer_raises_no_writer_error(self):
+        # every reader has a writer, so the test drops the writer block of a copy of mt
+        from test_writer import Variants
+        data = json.loads((LEXICONS / "mt.json").read_text(encoding="utf-8"))
+        del data["writer"]
+        Variants(self).write("mt", data)
+        with pytest.raises(numtag.NoWriterError, match="^no writer for language 'mt'$"):
+            numtag.spell("3", "mt")
 
 
 def test_no_writer_error_is_an_unsupported_language_error():
