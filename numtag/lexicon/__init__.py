@@ -894,7 +894,7 @@ def is_reader(lang: str) -> bool:
 
 
 def setting(lang: str, key: str):
-    """The value of a setting of the lexicon ``lang`` names, or its default. A writer-only lexicon reads too."""
+    """The value of a setting of the lexicon ``lang`` names, or its default. It reads a writer-only lexicon too."""
     item = _read(lang)["settings"].get(key)
     return DEFAULT_SETTINGS[key] if item is None else item["value"]
 

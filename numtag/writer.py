@@ -213,9 +213,10 @@ def _tidy(text: str) -> str:
 class Writer:
     """The writer of one lexicon."""
 
-    def __init__(self, name: str, block: dict, scale: str):
+    def __init__(self, name: str, block: dict, scale: str, last_place_abbreviated: bool):
         self.name = name
         self.block = block
+        self.last_place_abbreviated = last_place_abbreviated
         self.rulesets = {key: _Ruleset(key, spec["rules"]) for key, spec in block["rulesets"].items()}
         for ruleset in self.rulesets.values():
             for rule in ruleset.rules:
@@ -318,7 +319,7 @@ def _writer(name: str) -> Writer:
     block = writer_block(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, setting(name, "scale"))
+    return Writer(name, block, setting(name, "scale"), setting(name, "last_place_abbreviated"))
 
 
 @cache
@@ -508,7 +509,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         for name, text in _named_fraction_forms(writer, value):
             add(text, "variant_spelling", (name,))
         for spelling in list(spellings):
-            if short := _abbreviated(writer.name, value, spelling.text):
+            if short := _abbreviated(writer, value, spelling.text):
                 add(short, "variant_spelling")
     if late:
         kept = tuple(s for s in spellings if variant in s.names)
@@ -620,13 +621,13 @@ def _scale_fractions(writer: Writer, ruleset: str, value: str) -> list[str]:
     return found
 
 
-def _abbreviated(name: str, value: str, text: str) -> str | None:
+def _abbreviated(writer: Writer, value: str, text: str) -> str | None:
     """``text`` without its last place word, where the lexicon setting
     last_place_abbreviated reads a last digit after a place word as the next
     lower place: zh "一百五十" gives "一百五", and "两千两百" gives "两千二"."""
-    if not setting(name, "last_place_abbreviated") or not _is_digits(value):
+    if not writer.last_place_abbreviated or not _is_digits(value):
         return None
-    lexicon = load(name)
+    lexicon = load(writer.name)
     whole = digits.normalise(value)
     place = len(whole) - len(whole.rstrip("0"))
     if place < 1 or len(whole) < place + 2 or whole[-place - 2] == "0":
@@ -643,7 +644,7 @@ def _abbreviated(name: str, value: str, text: str) -> str | None:
             if place_of(lexicon, short[:start][-1:]) != place + 1:
                 return None
             # zh "两千两" ends on the alternate digit, heard as the unit 两 (tael): keep the standard digit word
-            return short[:start] + spell(digit[0].value, name)[0].text
+            return short[:start] + spell(digit[0].value, writer.name)[0].text
     return None
 
 
