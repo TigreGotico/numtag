@@ -54,7 +54,7 @@ jobs:
             system_deps: ''
           # the spoken forms: a writer change can change a row that text2spoken pins
           - repo: TigreGotico/text2spoken
-            test_path: tests/test_rows.py tests/test_ar.py tests/test_french.py tests/test_say_as_dates.py tests/test_say_as_languages.py tests/test_nofile_numtag.py
+            test_path: tests/test_rows.py tests/test_ar.py tests/test_french.py tests/test_say_as_dates.py tests/test_say_as_languages.py tests/test_nofile_numtag.py tests/test_loader.py tests/test_spellers.py tests/test_revision.py tests/test_say_as.py
             system_deps: ''
     steps:
       - uses: actions/checkout@v7
