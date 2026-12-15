@@ -264,6 +264,18 @@ LECTS["apc"]["feminine"] = {"words": {2: "تنتين"}, "same_from": 3, "source"
     W + ", Numerals: \"Number one and two have a masculine and feminine form.\", \"Numbers larger than 3 do not have "
     "gender\", and the table cells \"{{wikt-lang|apc|تنتين‎}} {{translit|apc|tintēn}}\" (2, f) and \"! colspan=\"2\" "
     "| 3 / ٣\", one cell for both genders. 1 has the feminine واحدة of ar")}
+# A source that gives the unit before a noun: each value from 3 to 10 whose word before the scale nouns from 10^6 up is
+# not the word of ar. The teens before these nouns are those of the table before ألف.
+H = f"Haddad & Albright, Spoken Arabic of Palestine (1927; {AR}haddad_albright1927_spoken_arabic_of_palestine.pdf)"
+LECTS["apc"]["before_noun"] = {
+    "words": {3: "تلت", 4: "أربع", 5: "خمس", 6: "ست", 7: "سبع", 8: "تمن", 9: "تسع", 10: "عشر"}, "source": (
+        H + ", p. 20 §6: \"If a noun should follow a number from three to ten the ة at the end of the number is dropped\" "
+        "(ثلاث دفاتر, أربع غروش, خمس محارم), and pp. 20-21 §7: \"The numbers 11 to 19 take the ending ـَر when followed by "
+        "a noun\" (ثلاتَّعشر ولد 13 boys). " + W + ", Numerals: \"numbers between 3 and 10 lose their final vowel before a "
+        "noun\", and the column \"Followed by noun\" gives تلت, أربع, خمس, ست, سبع, تمن, تسع and عشر, the spellings of this "
+        "rule set. ألف is an exception: \"Before a small set of nouns (e.g. {{lang|ar|ألف}}, {{translit|apc|ʾalf}}, "
+        "\"thousand\") the independent form is used\", and H p. 20 note 1 prefers the form with ة before \"thousand\". "
+        "SILVER: no source writes a number before مليون or a higher scale noun, so the general rule gives the form")}
 
 # The rule sets of ar that hold the words of a value, by the start of their name.
 UNITS = re.compile(r"(unit|teen)-m(-o)?$")
@@ -327,27 +339,36 @@ def build(lect: str) -> dict:
         if spec.get("feminine") and UNITS.match(name):
             spec["feminine"].setdefault("masculine", {})[name] = {int(r["value"]): r["text"] for r in rules[name]}
     rules = {name: rules[name] for name in base}
-    # The count before آلاف and ألف: a value of 3000 to 10000 gives the unit before آلاف, and a value of 11000 to
-    # 19000 the teen before ألف, in the attributive form that the table writes.
+    # The count before a scale noun: a value of 3000 to 10000 gives the unit before آلاف, and a value of 11000 to 19000
+    # the teen before ألف and every higher scale noun, in the attributive form that the table writes.
     unit = {v // 1000: w.split()[0] for v, w in words.items() if 3000 <= v <= 10000 and v % 1000 == 0}
     teen = {v // 1000: w.split()[0] for v, w in words.items() if 11000 <= v <= 19000 and v % 1000 == 0}
     made = {}
     if unit:
         made["unit-m-thousands"] = (overridden(rules["unit-m"], unit), [v * 1000 for v in sorted(unit)])
+    noun = spec.get("before_noun")
+    if noun:
+        made["unit-m-nouns"] = (overridden(rules["unit-m"], noun["words"]), [])
     if teen:
         for o in ("", "-o"):
-            made[f"teen-m{o}-thousands"] = (overridden(rules[f"teen-m{o}"], teen), [v * 1000 for v in sorted(teen)])
-            made[f"below-100-mm{o}-thousands"] = (renamed(rules[f"below-100-mm{o}"], {f"teen-m{o}": f"teen-m{o}-thousands"}), [])
+            made[f"teen-m{o}-attributive"] = (overridden(rules[f"teen-m{o}"], teen), [v * 1000 for v in sorted(teen)])
+            made[f"below-100-mm{o}-attributive"] = (renamed(rules[f"below-100-mm{o}"], {f"teen-m{o}": f"teen-m{o}-attributive"}), [])
         for name in [n for n in base if n.startswith("count")]:
             o = "-o" if name.endswith("-o") else ""
-            made[name + "-thousands"] = (renamed(rules[name], {f"below-100-mm{o}": f"below-100-mm{o}-thousands"}), [])
+            made[name + "-attributive"] = (renamed(rules[name], {f"below-100-mm{o}": f"below-100-mm{o}-attributive"}), [])
     for name, (rs, values) in made.items():
         rules[name], used[name] = rs, values
     for name in base:
         if CARDINAL.match(name):
-            rules[name] = [{**r, "text": rename(r["text"], {"unit-m": "unit-m-thousands"})} if unit and r["value"] == "3000" else
-                           {**r, "text": rename(r["text"], {c: c + "-thousands" for c in calls([r]) if c.startswith("count")})}
-                           if teen and r.get("radix") == 1000 else r for r in rules[name]]
+            for i, rule in enumerate(rules[name]):
+                calling = {}
+                if unit and rule["value"] == "3000":
+                    calling = {"unit-m": "unit-m-thousands"}
+                elif noun and "%unit-m←" in rule["text"]:
+                    calling = {"unit-m": "unit-m-nouns"}
+                elif teen and "radix" in rule:
+                    calling = {c: c + "-attributive" for c in calls([rule]) if c.startswith("count")}
+                rules[name][i] = {**rule, "text": rename(rule["text"], calling)}
     changed = {name for name in rules if name in made or rules[name] != base[name]}
     while more := {name for name in rules if name not in changed and calls(rules[name]) & changed}:
         changed |= more  # a rule set that calls a changed rule set changes with it
@@ -355,12 +376,14 @@ def build(lect: str) -> dict:
     names = {name: name if name in roots else name + "-lect" for name in changed}
     rulesets = {}
     for name in [n for n in rules if n in changed]:
-        text = f"{spec['name']} ({lect}): the rule set {name.removesuffix('-thousands')} of ar"
+        text = f"{spec['name']} ({lect}): the rule set {re.sub("-(thousands|nouns|attributive)$", "", name)} of ar"
         if used[name]:
             text += ", with the words of the table: " + "; ".join(cite[v] for v in used[name] if v in cite)
             if spec.get("feminine") and FEMININE_UNITS.match(name):
                 text += (". From " + str(spec["feminine"]["same_from"]) + " the feminine is the masculine of "
                          + name.replace("-f", "-m", 1) + ". " + spec["feminine"]["source"])
+        if noun and name.endswith(("-m-nouns", "teen-m-attributive", "teen-m-o-attributive")):
+            text += ". Before a noun: " + noun["source"]
         if called := sorted(names[c] for c in calls(rules[name]) if c in names):
             text += ". It calls " + ", ".join(called)
         rulesets[names[name]] = {"source": text, "rules": renamed(rules[name], names)}

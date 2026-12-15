@@ -1,7 +1,8 @@
 """The Arabic lects that extend ar. Each word is typed by hand from the table of ovos-number-parser AR_LECT_FORMS
 (origin/dev f3f56a0), which cites the grammar of each lect: arz Dirr 1904, acw Omar 1975, afb Qafisheh 1970, ars
 Ingham 1994 and Van Wagoner 1977, ary Wiktionary, aeb Wikipedia, arq Ben Sedira 1882, apc English Wikipedia
-"Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers"."""
+"Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers". The apc count before a million is not in that
+table: it is typed from Haddad & Albright 1927."""
 import pytest
 
 from numtag import capabilities, spell, tag_numbers
@@ -100,6 +101,20 @@ def test_levantine_two_has_a_feminine_and_the_numbers_above_two_have_none():
     assert [spell(value, "apc", gender="feminine")[0].text for value in ("2", "3", "5", "12", "13", "102")] == [
         "تنتين", "تلاتة", "خمسة", "تنعش", "تلتعش", "مية وتنتين"]
     assert [m.value for m in tag_numbers("تنتين", "apc")] == ["2"]
+
+
+@pytest.mark.parametrize(("value", "words"), [
+    ("3000000", "تلت ملايين"), ("4000000", "أربع ملايين"), ("8000000", "تمن ملايين"), ("10000000", "عشر ملايين"),
+    ("13000000", "تلتعشر مليون"), ("113000000", "مية وتلتعشر مليون"), ("3000000000", "تلت مليارات"),
+    ("12000000000", "تنعشر مليار"), ("4000", "أربعة آلاف"), ("8000", "تمانية آلاف"),
+])
+def test_a_levantine_count_takes_the_form_before_a_noun_but_for_the_thousands(value, words):
+    # Haddad & Albright 1927, p. 20 §6: from three to ten "the ة at the end of the number is dropped" before a noun;
+    # pp. 20-21 §7: 11 to 19 "take the ending ـَر". The spellings تلت and تمن are those of the column "Followed by
+    # noun" of English Wikipedia, Levantine Arabic grammar, which excepts ألف.
+    assert spell(value, "apc")[0].text == words
+    assert spell(value, "apc", gender="feminine")[0].text == words
+    assert [(m.text, m.value) for m in tag_numbers(words, "apc")] == [(words, value)]
 
 
 def test_levantine_writes_the_cells_of_its_table():

@@ -71,7 +71,7 @@ Each lect lexicon extends `ar`. It reads every word of `ar`, and it adds the wor
 | `ary` | Moroccan | `ary`, `ary-MA` | Wiktionary |
 | `aeb` | Tunisian | `aeb`, `aeb-TN` | English Wikipedia |
 | `arq` | Algerian | `arq`, `arq-DZ` | Ben Sedira 1882 |
-| `apc` | Levantine | `apc`, `apc-SY`, `apc-LB`, `apc-PS`, `ajp` | English Wikipedia, Wikibooks |
+| `apc` | Levantine | `apc`, `apc-SY`, `apc-LB`, `apc-PS`, `ajp` | English Wikipedia, Wikibooks, Haddad and Albright 1927 |
 
 The tags `ar`, `arb`, every `ar-` region tag, and the lect codes with no table (`aao`, `abh`, `acm`, `ayl`, `aec`, `avl`, `acx`, `adf`, `shu`, `apd`, `acq`, `ayn`, `ayh`, `abv`, `auz`, `ayp` and `ssh`) read `ar`.
 
@@ -89,13 +89,15 @@ A spoken lect writes the oblique case: its `default_case` setting gives the card
 [('ربعين', '40')]
 ```
 
-In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and before «ألف» a teen takes the ending -ar.
+In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
 
 ```python
 >>> spell('2', 'apc', gender='feminine')[0].text
 'تنتين'
 >>> [spell(n, 'apc')[0].text for n in ('13', '3000', '13000')]
 ['تلتعش', 'تلتة آلاف', 'تلتعشر ألف']
+>>> [spell(n, 'apc')[0].text for n in ('3000000', '8000000', '13000000')]
+['تلت ملايين', 'تمن ملايين', 'تلتعشر مليون']
 >>> read('ألف وتسعمية وتلاتين', 'apc')
 [('ألف وتسعمية وتلاتين', '1930')]
 ```

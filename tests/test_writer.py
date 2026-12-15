@@ -3945,7 +3945,8 @@ def test_variant_unknown_name_raises():
 class TestLevantine(unittest.TestCase):
     """Levantine Arabic (apc). The values are typed by hand from English Wikipedia, Levantine Arabic grammar
     (revision 1368977674), the numerals table, and from the table of ovos-number-parser AR_LECT_FORMS that quotes it.
-    A number that neither table gives takes the oblique word of ar."""
+    The count before a million follows Haddad & Albright 1927, p. 20 §6 and pp. 20-21 §7. A number that no source gives
+    takes the oblique word of ar."""
 
     def say(self, value, lang="apc", **kw) -> list[str]:
         return [s.text for s in spell(str(value), lang, **kw)]
@@ -3973,6 +3974,10 @@ class TestLevantine(unittest.TestCase):
     def test_the_count_before_a_thousand_takes_the_ending_of_the_teens(self):
         self.assertEqual([self.say(n)[0] for n in (11000, 13000)], ["حدعشر ألف", "تلتعشر ألف"])
 
+    def test_the_count_before_a_million_is_the_form_before_a_noun(self):
+        self.assertEqual([self.say(n)[0] for n in (3000000, 8000000, 11000000, 13000000)],
+                         ["تلت ملايين", "تمن ملايين", "حدعشر مليون", "تلتعشر مليون"])
+
     def test_a_negative_number_and_a_gender_read(self):
         self.assertEqual(self.say(-5)[0], "ناقص خمسة")
         # "Numbers larger than 3 do not have gender"
@@ -3986,7 +3991,8 @@ class TestLevantine(unittest.TestCase):
         self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
 
     def test_every_spelling_reads_back(self):
-        for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 11000000, 999999999]:
+        for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,
+                                          999999999, 3000000000, 13000000000]:
             for text in self.say(value) + self.say(value, gender="feminine") + self.say(value, case="nominative"):
                 with self.subTest(text=text):
                     mentions = tag_numbers(text, "apc")
