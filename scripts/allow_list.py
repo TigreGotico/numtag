@@ -735,7 +735,9 @@ THATCHER_AR = "Harder/Thatcher, Arabic Grammar of the Written Language, 3rd ed. 
 WRIGHT_AR = "Wright, A Grammar of the Arabic Language, vol. 1 (1896; Papers/Languages/Semitic/Arabic/wright1896_vol1_p264_s336_fractions_200dpi.png), §336 p. 264"
 AR_CLDR = "CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml)"
 SRC.update({
- "ar_joined_hundred": "Cairo Arabic Language Academy, fatwa 23 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»: the writer gives \"ثلاث مئة\" first and the joined \"ثلاثمئة\", which ovos-number-parser writes, as a later variant.",
+ "ar_ordinal_group_article": "Wright, A Grammar of the Arabic Language, vol. 1, §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\": the writer puts the article on each group word of an ordinal (\"الألف والمئة\"); ovos-number-parser writes it on the first only (\"الألف ومئة\").",
+ "ar_ordinal_construct_dual": "Wright, A Grammar of the Arabic Language, vol. 1, §326 p. 259: \"200,000\" is \"مائتا ألف\": the dual of 200 loses its final nūn before a scale word; ovos-number-parser writes \"المئتان ألف\".",
+ "ar_joined_hundred": "Makkah Arabic Language Academy fatwa 23, which reports the decision of the Cairo Arabic Language Academy (session 29, 1963) (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html): «فيكتب العدد (300) هكذا: ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»: the writer gives \"ثلاث مئة\" first and the joined \"ثلاثمئة\", which ovos-number-parser writes, as a later variant.",
  "ar_minus": AR_CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\"; ovos-number-parser writes \"سالب\".",
  "ar_decimal": AR_CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; ovos-number-parser writes \"فاصلة\".",
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
@@ -743,8 +745,8 @@ SRC.update({
  "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the ordinal form covers 1 to 999999999999999999, so spell raises ValueError for an ordinal outside it.",
  "ar_trillion_spelling": AR_CLDR + ": \"1000000000000: ترليون[ و>%spellout-numbering>];\"; the writer gives \"ترليون\" first and the spelling \"تريليون\" with ي, which ovos-number-parser writes, as the later variant named yaa (ar.wikipedia \"مليار\": \"بلغت قيمتها 2 تريليون دولار أمريكي\").",
  "ar_quadrillion": AR_CLDR + ": \"1000000000000000: كوادرليون[ و>%spellout-numbering>];\"; ovos-number-parser writes 10^15 as \"ألف تريليون\", a thousand trillions, which is the same number.",
- "ar_ordinal_remainder": "Arabic Language Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): \"يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها\", so \"الصفحة المئة والثالثة والعشرون\": the hundreds and the groups above stay cardinal and the last two digits are the ordinal; ovos-number-parser writes the whole number as a cardinal with the article (\"المئة وثلاثة وعشرون\").",
- "ar_ordinal_gender_case": "Arabic Language Academy fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): the hundred, the thousand and the groups above keep their form and the last two digits agree with the noun (\"المئة والثالثة والعشرون\"); numtag/lexicon/ar.json, the ar writer, spells the feminine and the oblique of every ordinal above 99, and ovos-number-parser raises NotImplementedError for all but 100 and 1000.",
+ "ar_ordinal_remainder": "Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة) fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): \"يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها\", so \"الصفحة المئة والثالثة والعشرون\": the hundreds and the groups above stay cardinal and the last two digits are the ordinal; ovos-number-parser writes the whole number as a cardinal with the article (\"المئة وثلاثة وعشرون\").",
+ "ar_ordinal_gender_case": "Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة) fatwa 2091 (Papers/Languages/Semitic/Arabic/majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): the hundred, the thousand and the groups above keep their form and the last two digits agree with the noun (\"المئة والثالثة والعشرون\"); numtag/lexicon/ar.json, the ar writer, spells the feminine and the oblique of every ordinal above 99, and ovos-number-parser raises NotImplementedError for all but 100 and 1000.",
  "ar_fraction_improper": THATCHER_AR + ": the table of the part words, then \"4⁵/₆ = أربعة وخمسة أسداس\" for a whole and a fraction; numtag/lexicon/ar.json, the ar writer: a fraction above 1 reads the numerator and the plural part (\"ثلاثة أنصاف\", Wright §336 p. 264: \"A half is نِصْف ... pl. أَنْصَاف\"), the same number as the mixed number that ovos-number-parser writes (\"واحد ونصف\").",
  "ar_fraction_whole": THATCHER_AR + ": \"³/₄ ثَلَاثَةُ أَرْبَاعٍ\" and the plurals \"أثلاث\" to \"أعشار\"; numtag/lexicon/ar.json, the ar writer: a count that the denominator divides, and a count of 0, read as the count and the plural part (\"أربعة أنصاف\", \"ثمانية أثمان\"), and a count of 2 over 2 as the dual \"نصفان\"; ovos-number-parser writes the count and the ordinal with the article (\"أربعة الثاني\", \"اثنان الثاني\"), which is no part word.",
  "ar_fraction_homograph": THATCHER_AR + " prints the singular part words \"خمس\", \"سبع\", \"ثمن\", \"تسع\" and \"عشر\"; numtag/lexicon/ar.json, the ar writer: unvocalised, \"خمس\", \"سبع\", \"تسع\" and \"عشر\" are the cardinals 5, 7, 9 and 10 and \"ثمن\" is also \"price\", so the singular of these parts reads \"جزء من خمسة\" (and the reader keeps \"خمس\" the number 5); ovos-number-parser writes the bare word.",
@@ -752,6 +754,42 @@ SRC.update({
  "ar_fraction_genitive": WRIGHT_AR + ": \"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" has the denominator after \"مِنْ\" in the genitive (-īna, §323 Rem. b; \"اثني عشر\", §322 Rem. c); numtag/lexicon/ar.json, the ar writer, writes the genitive; ovos-number-parser writes the nominative (\"عشرون\", \"اثنا عشر\").",
  "ar_fraction_circumlocution": WRIGHT_AR + ": \"The fractions above a tenth are expressed by a circumlocution; e.g. ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"; numtag/lexicon/ar.json, the ar writer, writes \"جزء من\" and the denominator, with the plural \"أجزاء\" after a count of 3 to 10 (SILVER: no closing \"جزءا\"); ovos-number-parser writes the count and the denominator as a cardinal with the article (\"ثلاثة الخمسون\", \"واحد الحادي والعشرون\"), which names no part.",
 })
+def flat_ar(text):
+    return re.sub(r"(\S) مئة", r"\1مئة", text).replace("ثمانيمئة", "ثمانمئة").replace("سالب", "ناقص").replace("فاصلة", "فاصل")
+AR_ORDINAL_STEPS = (
+    ("ar_trillion_spelling", lambda mine, onp: (mine, onp.replace("تريليون", "ترليون"))),
+    ("ar_quadrillion", lambda mine, onp: (mine, re.sub(r"(ال)?ألف ترليون", r"\1كوادرليون", onp))),
+    ("ar_ordinal_group_article", lambda mine, onp: (re.sub(r"\bوال", "و", mine), onp)),
+    ("ar_ordinal_construct_dual", lambda mine, onp: (re.sub(r"مئتا\b", "مئتان", mine), onp)),
+    ("ar_joined_hundred", lambda mine, onp: (flat_ar(mine), flat_ar(onp))),
+)
+def ar_split_remainder(text, kinds, value):
+    """The words of ``text`` before the last words that read as the number ``value`` of one of ``kinds``, and those words."""
+    words = text.split()
+    for k in range(1, 5):
+        tail = " ".join(words[-k:])
+        if [(m.text, m.kind.name, m.value) for m in tag_numbers(tail.removeprefix("و"), "ar")] in [[(tail.removeprefix("و"), kind, str(value))] for kind in kinds]:
+            return " ".join(words[:-k]), tail
+    return None
+def ar_ordinal_big(value, onp, mine):
+    """The category of an ordinal above 99: where the last two digits are no zero, numtag ends in their ordinal
+    and onp in their cardinal (both read back by numtag); the words before differ by the causes of the steps."""
+    remainder = value % 100
+    if remainder:
+        # the ordinal of a ten has the form of the cardinal with the article (issue 263), so numtag reads it back as a cardinal
+        kinds = ("ORDINAL", "CARDINAL") if remainder % 10 == 0 else ("ORDINAL",)
+        mine_split, onp_split = ar_split_remainder(mine, kinds, remainder), ar_split_remainder(onp, ("CARDINAL",), remainder)
+        if mine_split is None or onp_split is None: return None
+        mine, onp = mine_split[0], onp_split[0]
+    reasons = ["ar_ordinal_remainder"] if remainder else []
+    for name, step in AR_ORDINAL_STEPS:
+        new_mine, new_onp = step(mine, onp)
+        if (new_mine, new_onp) != (mine, onp): reasons.append(name)
+        mine, onp = new_mine, new_onp
+    if mine != onp or not reasons: return None
+    key = "+".join(reasons)
+    SRC[key] = " ".join(SRC[r] for r in reasons)
+    return key
 def category_ar(row, got):
     kw = row.get("kw", {})
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -763,16 +801,17 @@ def category_ar(row, got):
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal": return "ar_no_ordinal"
         return "ar_range"
+    if kw.get("gender") == "neutral" and out == "ValueError" and "out" in got: return "ar_neutral"
     if (row["fn"] == "ordinal" or kw.get("ordinals")) and "out" in got and int(row["arg"]) > 99:
-        return "ar_ordinal_gender_case" if out == "NotImplementedError" else "ar_ordinal_remainder"
+        if out == "NotImplementedError": return "ar_ordinal_gender_case"
+        return ar_ordinal_big(int(row["arg"]), out, mine)
     if row["fn"] == "number" and "out" in row and "out" in got:
         if out.replace("تريليون", "ترليون").replace("سالب", "ناقص") == mine: return "ar_trillion_spelling"
         if out.replace("ألف تريليون", "كوادرليون") == mine: return "ar_quadrillion"
     if kw.get("gender") == "neutral" and out == "ValueError": return "ar_neutral"
     if row["fn"] == "fraction" and "out" in row and "out" in got: return ar_fraction(row["arg"], out, mine)
     if row["fn"] != "number" or "out" not in row: return None
-    flat = lambda t: re.sub(r"(\S) مئة", r"\1مئة", t).replace("ثمانيمئة", "ثمانمئة").replace("سالب", "ناقص").replace("فاصلة", "فاصل")
-    if flat(out) != flat(mine): return None
+    if flat_ar(out) != flat_ar(mine): return None
     if re.search(r"\S مئة", mine): return "ar_joined_hundred"
     if "سالب" in out: return "ar_minus"
     if "فاصلة" in out: return "ar_decimal"

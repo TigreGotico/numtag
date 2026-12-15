@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `29`. Required. |
+| `format_version` | The integer `30`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 29. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 30. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -53,7 +53,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `bare_noun_counts_one` | boolean | `false` | A singular collective or fraction noun alone counts one ("дюжина яиц"). | tr: `true` |
 | `bidi_controls` | boolean | `false` | Directional marks and embedding controls read as spaces. | ar: `true` |
 | `cardinal_count_top` | integer | `3` | The largest scale exponent whose cardinal counts a larger scale word. With `3`, "mil e quinhentos milhões" is 1500 × 10^6. With `5`, a cardinal up to the 10^5 scale word also counts a larger one: hi "एक लाख खरब" is 10^5 × 10^11. | hi: `5` |
-| `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a one-letter prefix of `clitic_prefix` comes off. A longer prefix, as the article, leaves any number word. | ar: `3` |
+| `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a one-letter prefix of `clitic_prefix` comes off. A longer prefix, as the article, leaves any number word, but a word that keeps fewer letters than this reads only inside a longer number (ar "الست" alone is no six). | ar: `3` |
 | `clock_half` | boolean | `false` | A half right before a number names the half hour before that hour ("halb drei" is 2:30), so the half is no number of its own. | de: `true` |
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
@@ -162,6 +162,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `joiner_prefix` | no | A prefix glued to a number word that is the joiner (ar "و" in "وعشرون"). | ar: `["و"]` |
 | `lone_decimal_mark` | yes | Marks that make the digits after them decimals at the start of a number (".5"). | pt-PT: `[",", "."]` |
 | `minus` | yes | The words that make a number negative. | pt-PT: `["menos"]` |
+| `article_prefix` | no | A clitic prefix that is the definite article. A minus word before it still makes the number negative (ar "ناقص الألف"), and the group words and the ordinal word of one number agree in it ("المئة والثالثة"). | ar: `["ال"]` |
 | `minus_idioms` | yes | Phrases where a minus word is no sign ("pelo menos"). | pt-PT: `["pelo menos", "ao menos", "mais ou menos"]` |
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |

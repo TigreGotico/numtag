@@ -163,6 +163,51 @@ In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و i
 
 > CLDR RBNF, common/rbnf/he.xml: "1: ו=%spellout-numbering=;", "2: ושתיים;": ו is written joined to the next word. en.wiktionary "و", usage notes: "Arabic conjunctions and prepositions that have only one letter, such as وَ ( wa ) , are written as a prefix."
 
+## Arabic: a minus word before the article
+
+A minus word before a number word with the article "ال" makes the number negative: "ناقص الألف" is -1000. A preposition prefix after the minus word opens a new phrase, so the number stays positive: "ناقص بثلاثة كيلوغرامات" is "less, by three kilograms". Hebrew and Maltese do the same with their prepositions and their article: "מינוס השלושה" and "minus il-ħamsa" read positive.
+
+```python
+>>> read("ناقص الألف", "ar")
+[('ناقص الألف', '-1000')]
+>>> read("الوزن ناقص بثلاثة كيلوغرامات", "ar")
+[('بثلاثة', '3')]
+>>> read("מינוס השלושה", "he")
+[('השלושה', '3')]
+>>> read("minus il-ħamsa", "mt")
+[('il-ħamsa', '5')]
+```
+
+> SILVER: no saved source. The lexicon word `article_prefix` of ar.json lists the article; en.wikipedia "Arabic definite article": "al- is always prefixed to another word".
+
+## Arabic: the article before a two-letter number word
+
+The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only inside a phrase that reads without it.
+
+```python
+>>> read("الست مئة", "ar")
+[('الست مئة', '600')]
+>>> read("جاءت الست إلى البيت", "ar")
+[]
+>>> read("قالت الست لابنتها اشتري خمسة أرغفة", "ar")
+[('خمسة', '5')]
+```
+
+> SILVER: no saved source gives this reading. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
+
+## Arabic: group words and an ordinal
+
+The group words of a round number and the ordinal of the last two digits are one ordinal when both have the article or both have none: "المئة والثالثة والعشرون" is the 123rd. A group word without the article before a definite ordinal gives two numbers: in "مئة والثاني" the 100 and the 2nd are separate.
+
+```python
+>>> read("الصفحة المئة والثالثة والعشرون", "ar")
+[('المئة والثالثة والعشرون', '123')]
+>>> read("حصل الأول على مئة والثاني على تسعين", "ar")
+[('الأول', '1'), ('مئة', '100'), ('الثاني', '2'), ('تسعين', '90')]
+```
+
+> Wright, A Grammar of the Arabic Language, vol. 1, §330 pp. 261-262: "If a compound of this sort be defined, both its parts take the article". Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة), fatwa 2091: the ordinal "يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها", with the example "الصفحة المئة والثالثة والعشرون". CLDR RBNF ar, %spellout-ordinal-masculine: "100: المائة[ و>%%spellout-numbering-m>];" (the remainder is a cardinal there; numtag ends it in the ordinal, as the fatwa does).
+
 ## Hebrew scale words, ordinals above ten and fractions over ten
 
 Hebrew counts large numbers in the American scale with one change: 10^9 is "מיליארד". So 10^12 is "טריליון", 10^15 is "קוודריליון" and 10^18 is "קווינטיליון". The Academy of the Hebrew Language gave up "ביליון" in 2013, so `spell` never writes it, and the reader still reads it as 10^12. The writer goes up to 10^18 - 1.

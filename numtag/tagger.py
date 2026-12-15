@@ -83,6 +83,9 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     mentions: list[NumberMention] = []
     for run in _runs(tokens, lexicon):
         mentions += _tag_run(text, lexicon, run)
+    # a word whose article came off before a short rest reads only inside a longer number: ar "الست" is no six
+    short = {(t.start, t.end) for t in tokens if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest}
+    mentions = [m for m in mentions if m.char_span not in short]
     # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
     suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
     mentions = [m for m in mentions if m.char_span[1] not in suffixes]
@@ -232,8 +235,8 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
 
 
 def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
-    """A minus word before a number word with a clitic prefix: ar "ناقص الألف" is -1000."""
-    return token.clitic and previous.norm in lexicon.minus_words and token.gap.isspace()
+    """A minus word before a number word with an article prefix: ar "ناقص الألف" is -1000."""
+    return previous.norm in lexicon.minus_words and token.gap.isspace() and lexicon.definite(token)
 
 
 def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:

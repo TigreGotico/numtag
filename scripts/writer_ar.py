@@ -1,4 +1,4 @@
-"""Write the writer block of ar (cardinals, nominative, unvocalised) from Wright, the Cairo Academy and CLDR RBNF ar.
+"""Write the writer block of ar (cardinals, nominative, unvocalised) from Wright, the Cairo Academy decision that Makkah Academy fatwa 23 reports, and CLDR RBNF ar.
 
 usage: python scripts/writer_ar.py [--check]
 """
@@ -14,7 +14,7 @@ LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ar.json"
 AR = "Papers/Languages/Semitic/Arabic/"
 WRIGHT = f"Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; {AR}wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png)"
 CLDR = f"CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; {AR}cldr_ee05a4a_common_rbnf_ar.xml)"
-CAIRO = f"Cairo Arabic Language Academy, fatwa 23 ({AR}majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html)"
+CAIRO = f"Makkah Arabic Language Academy fatwa 23, which reports the decision of the Cairo Arabic Language Academy (session 29, 1963) ({AR}majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html)"
 CAIRO_ORDER = f"Arabic Language Academy fatwa 1383 ({AR}majma_m-a-arabia_fatwa1383_number_order.html)"
 POLARITY = (WRIGHT + ", §319 p. 254: \"The cardinal numbers from 3 to 10 take the fem. form, when the objects numbered are of the "
             "masc. gender; and conversely, the masc. form, when the objects numbered are fem.\"")
@@ -53,6 +53,7 @@ ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
 ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
 ORD_TENS_O = {n: word[:-2] + "ين" for n, word in ORD_TENS.items()}
 MAXIMUM = "9" * 18
+LONG_MAXIMUM = "9" * 12
 # The part words of 1/2 to 1/10: singular, dual, plural (Harder/Thatcher p. 228 prints the singular and the plural; the
 # duals of 3 to 10 take the ending -ān).
 FRACTION_NOUNS = {2: ("نصف", "نصفان", "أنصاف"), 3: ("ثلث", "ثلثان", "أثلاث"), 4: ("ربع", "ربعان", "أرباع"),
@@ -204,13 +205,19 @@ def ordinal_rulesets():
     return rs
 
 
-ORD_BIG = (WRIGHT + ", §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\". Cairo Academy fatwa 2091 (" + AR
+ORD_BIG = (WRIGHT + ", §330 pp. 261-262: \"If a compound of this sort be defined, both its parts take the article\". Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة) fatwa 2091 (" + AR
            + "majma_m-a-arabia_fatwa2091_ordinal_hundreds.html): the ordinal \"يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على "
            "هيئتها\", so \"الصفحة المئة والثالثة والعشرون\": the hundred, the thousand and the scale words keep the form of the cardinal, with the article, "
            "and the last two digits take the ordinal form. The ordinal before the ten joins with و as below 100. SILVER: the fatwa prints one "
            "group before the ordinal; a number of several groups (ألف والمئة والثالث والعشرون) puts the article on each group by the rule of "
            "§330, the group counts (الثلاث مئة, الخمسة آلاف) take the article on the first word, and the duals (المئتان, الألفان) and the scale "
-           "words (المليون, الترليون, الكوادرليون) follow the same rule; no saved source prints them. The oblique has المئتين and الألفين by the "
+           "words follow the same rule. The CLDR RBNF ar file (Papers/Languages/Semitic/Arabic/cldr_ee05a4a_common_rbnf_ar.xml) prints them with the "
+           "article, as this rule does: %spellout-ordinal-masculine \"100: المائة[ و>%%spellout-numbering-m>];\", \"200: المائتان[ و>%%spellout-numbering-m>];\", "
+           "\"1000: الألف[ و>%%spellout-numbering-m>];\", \"1000000: المليون[ و>%%spellout-numbering-m>];\", \"1000000000: المليار[ و>%%spellout-numbering-m>];\"; "
+           "%spellout-ordinal-feminine \"100: المائة[ و>%spellout-cardinal-feminine>];\", \"1000: الألف[ و>%spellout-cardinal-feminine>];\". Both rule sets "
+           "write the remainder above 99 as a cardinal; numtag follows the fatwa and ends the remainder in the ordinal. CLDR prints the dual of "
+           "1000 only in the construct form (\"2000: الألفي[ …]\"). SILVER: no saved source prints "
+           "الألفان or the group counts before an ordinal remainder. The oblique has المئتين and الألفين by the "
            "rule of the cardinal oblique, and the feminine ordinal has the same hundreds and thousands as the masculine (the fatwa prints "
            "\"المئة\" before a feminine \"الثالثة\")")
 
@@ -348,10 +355,14 @@ def forms(rs):
 
     def by_gender(obl):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
-    return {"cardinal": {"variants": variants("m", False), "gender": {"masculine": variants("m", False), "feminine": variants("f", False)},
-                         "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
-                         "maximum": MAXIMUM},
-            "ordinal": ordinal_form()}
+    cardinal = {"variants": variants("m", False), "gender": {"masculine": variants("m", False), "feminine": variants("f", False)},
+                "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
+                "maximum": MAXIMUM}
+    ordinal = ordinal_form()
+    # the long scale has no trillion below 10^18 but a billion at 10^12: the words stop where the two scales part
+    for form in (cardinal, ordinal):
+        form["scale"] = {"long": {**form, "maximum": LONG_MAXIMUM}}
+    return {"cardinal": cardinal, "ordinal": ordinal}
 
 
 # The فُعْل words of the parts that the phrase writes first; the variant name is the pattern.

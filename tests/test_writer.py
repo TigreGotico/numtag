@@ -139,8 +139,8 @@ def _issue_339(lang: str, text: str) -> bool:
 
 def _ar_bound(lang: str, text: str) -> bool:
     """The lexicon marks أحد, إحدى and the ordinals الحادي and حادية as bound: they read only before عشر, عشرة or a ten,
-    so the bare word is no number."""
-    return lang == "ar" and text in ("إحدى", "الحادي", "الحادية", "حادية")
+    so the bare word is no number. The definite six الست is "the lady" alone and reads only inside a number."""
+    return lang == "ar" and text in ("إحدى", "الحادي", "الحادية", "حادية", "الست")
 
 
 def _mwl_bint(lang: str, text: str) -> bool:
@@ -799,7 +799,7 @@ class TestRoundTrip(unittest.TestCase):
                     continue  # he: the masculine ordinal 2 reads as a cardinal (#782)
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
                 # Wright §330: Arabic ordinal tens are "identical in form with the cardinals", so a bare ten reads cardinal,
-                # and so does a round hundred or thousand (Academy fatwa 2091: "ألفاظ العقود وما فوقها ... تبقى على هيئتها")
+                # and so does a round hundred or thousand (Makkah Academy fatwa 2091: "ألفاظ العقود وما فوقها ... تبقى على هيئتها")
                 kind = Kind.CARDINAL if lang == "ar" and (number % 100 == 0 or number % 100 >= 20 and number % 10 == 0) else Kind.ORDINAL
                 if lang == "he" and number > 10:
                     kind = Kind.CARDINAL  # Hebrew Wikipedia: from 11 on the ordinal is the cardinal with the article
@@ -2687,7 +2687,7 @@ class TestRomanian(unittest.TestCase):
 
 class TestArabic(unittest.TestCase):
     """Cardinals of Modern Standard Arabic, unvocalised, nominative. Wright, A Grammar of the Arabic Language I
-    (3rd ed. 1896) §§318-327; the Cairo Arabic Language Academy fatwa 23; CLDR RBNF ar for the scale words."""
+    (3rd ed. 1896) §§318-327; Makkah Academy fatwa 23, which reports the Cairo Academy decision of 1963; CLDR RBNF ar for the scale words."""
 
     def say(self, value: str, gender: str = "masculine") -> str:
         return spell(value, "ar", gender=gender)[0].text
@@ -2726,7 +2726,7 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.all("21"), ["واحد وعشرون"])
 
     def test_hundreds_are_written_apart_with_the_academy_spelling_first(self):
-        # Cairo Academy fatwa 23: «فيكتب العدد (300) هكذا: ثلاث مئة»; Wright §325: 200 مائتان, 300 ثلاث مائة, 700 سبع مائة
+        # Makkah Academy fatwa 23 (the Cairo Academy decision of 1963): «فيكتب العدد (300) هكذا: ثلاث مئة»; Wright §325: 200 مائتان, 300 ثلاث مائة, 700 سبع مائة
         self.assertEqual([self.say(n) for n in ("100", "101", "111", "200", "300", "700", "999")],
                          ["مئة", "مئة وواحد", "مئة وأحد عشر", "مئتان", "ثلاث مئة", "سبع مئة", "تسع مئة وتسعة وتسعون"])
         self.assertEqual(self.say("101", "feminine"), "مئة وواحدة")
@@ -2789,6 +2789,16 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
+    def test_the_long_scale_stops_at_the_trillion(self):
+        # in the long scale 10^12 is a billion, a word the lexicon has no entry for: the words stop at 10^12 - 1
+        self.assertEqual([s.text for s in spell("999999999999", "ar", scale="long")][0],
+                         " و".join(f"{nines} {g}" for nines, g in [("تسع مئة وتسعة وتسعون", "مليار"), ("تسع مئة وتسعة وتسعون", "مليون"),
+                                                                    ("تسع مئة وتسعة وتسعون", "ألف")]) + " وتسع مئة وتسعة وتسعون")
+        for form in (SpokenForm.CARDINAL, SpokenForm.ORDINAL):
+            with self.assertRaises(OutOfRangeError):
+                spell("1000000000000", "ar", form=form, scale="long")
+        self.assertEqual(spell("1000000000000", "ar")[0].text, "ترليون")
+
     def frac(self, value: str) -> list[str]:
         return [s.text for s in spell(value, "ar")]
 
@@ -2847,7 +2857,7 @@ class TestArabic(unittest.TestCase):
                          ["أحد عشر ربع", "ثلاثة عشر سدس", "مئة وثلاثة أخماس", "أحد عشر جزء من اثنين", "ناقص نصف"])
 
     def test_the_joined_hundreds_come_after_the_apart_forms(self):
-        # Cairo Academy fatwa 23 «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; SILVER for the joined مئة: the text2spoken
+        # Makkah Academy fatwa 23 (the Cairo Academy decision of 1963) «ثلاث مئة بدلاً من ثلاث مائة، ومن ثلاثمائة»; SILVER for the joined مئة: the text2spoken
         # ar rows ar-041 «خمسمئة», ar-310, ar-358 «ثلاثمئة», ar-366 and ar-371 (Ryding 2005, pp. 348 and 350)
         self.assertEqual(self.all("500"), ["خمس مئة", "خمس مائة", "خمسمئة", "خمسمائة"])
         self.assertEqual(self.all("500", "feminine"), ["خمس مئة", "خمس مائة", "خمسمئة", "خمسمائة"])
@@ -2859,7 +2869,7 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.all("100"), ["مئة", "مائة"])
 
     def test_the_hundreds_variants_carry_their_names(self):
-        # Texts typed from the four spellings of the Cairo Academy fatwa 23 and Wright §325: apart مئة, apart مائة,
+        # Texts typed from the four spellings of Makkah Academy fatwa 23 and Wright §325: apart مئة, apart مائة,
         # joined مئة, joined مائة; the one-word forms are "joined", the مائة forms "alif".
         for number, words in (("300", ("ثلاث", "ثلاث")), ("500", ("خمس", "خمس")), ("900", ("تسع", "تسع")),
                               ("1900", ("ألف وتسع", "ألف وتسع"))):
@@ -3012,7 +3022,7 @@ class TestArabic(unittest.TestCase):
                         self.assertEqual([(m.text, m.value, m.kind) for m in mentions], [(s.text, str(n), kind)], (case, gender, n))
 
     def test_ordinals_above_99_keep_the_group_words_and_end_in_the_ordinal(self):
-        # Academy fatwa 2091: "الصفحة المئة والثالثة والعشرون" (feminine noun), the hundred and the thousand keep the
+        # Makkah Academy fatwa 2091: "الصفحة المئة والثالثة والعشرون" (feminine noun), the hundred and the thousand keep the
         # cardinal form with the article; the commentator's alternative "الثالثة والعشرون بعد المئة" is not written
         self.assertEqual(spell("123", "ar", form=SpokenForm.ORDINAL, gender="feminine")[0].text, "المئة والثالثة والعشرون")
         self.assertEqual(self.ordinals("123"), ["المئة والثالث والعشرون", "مئة وثالث وعشرون"])
@@ -3071,7 +3081,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 29, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 30, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3085,13 +3095,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 29, "extends": "id"})
+        variants.write("variant", {"format_version": 30, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 29, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 30, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 

@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 29
+FORMAT_VERSION = 30
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -255,6 +255,8 @@ class Lexicon:
     decimal_unit_words: frozenset[str]
     minus_words: frozenset[str]
     minus_idioms: tuple[tuple[str, ...], ...]
+    # Clitic prefixes that are the definite article, not a preposition.
+    article_prefixes: frozenset[str]
     # "per cent" in "vint per cent": a phrase whose last word is a number
     # word but names the percent sign after a number.
     percent_phrases: tuple[tuple[str, ...], ...]
@@ -506,6 +508,12 @@ class Lexicon:
     # "एक लाख खरब" is 10^5 x 10^11.
     cardinal_count_top: int = 3
 
+    def definite(self, token: Token) -> bool:
+        """True when the word has the article: read off as a prefix, or the first letters of a number word
+        whose rest is a number word ("الأربعون", while the hamza-less "الف" is a word of its own)."""
+        return token.prefix in self.article_prefixes or any(
+            token.norm.startswith(p) and token.norm[len(p):] in self.readings for p in self.article_prefixes)
+
     def ordinal_suffix_fits(self, suffix: str, digits: str) -> bool:
         """True when ``suffix`` is an ordinal suffix of the language that may
         follow the digit string ``digits``: fr "er" follows only "1" ("1er",
@@ -736,6 +744,7 @@ DEFAULT_WORDS = {
     "roman_lower_word": [],
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
+    "article_prefix": [],
     "clitic_prefix": [],
     "unspaced_word": [],
     "unspaced_cued_word": [],
@@ -1163,6 +1172,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         decimal_unit_words=frozenset(fold(w) for w in words["decimal_unit_word"]),
         minus_words=frozenset(words["minus"]),
         minus_idioms=tuple(tuple(p.split()) for p in words["minus_idioms"]),
+        article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
         negative_particles=frozenset(words["negative_particle"]),
         number_nouns=frozenset(words["number_noun"]),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),

@@ -33,6 +33,9 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Spanish "punto" | [languages/ibero.md](languages/ibero.md#spanish-punto) |
 | Kabyle: "n" between a count and a scale noun, and the decimal marker | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-n-between-a-count-and-a-scale-noun-and-the-decimal-marker) |
 | A joiner prefix before a number | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#a-joiner-prefix-before-a-number) |
+| Arabic: a minus word before the article | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-a-minus-word-before-the-article) |
+| Arabic: the article before a two-letter number word | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-the-article-before-a-two-letter-number-word) |
+| Arabic: group words and an ordinal | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-group-words-and-an-ordinal) |
 | Hebrew scale words, ordinals above ten and fractions over ten | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#hebrew-scale-words-ordinals-above-ten-and-fractions-over-ten) |
 | Croatian "jedna stotina" | [languages/slavic.md](languages/slavic.md#croatian-jedna-stotina) |
 | Decimal digits before a part word | [languages/slavic.md](languages/slavic.md#decimal-digits-before-a-part-word) |

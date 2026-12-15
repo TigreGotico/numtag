@@ -118,7 +118,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | "o jumătate" | 1 and 0.5 | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar | "العشرون", "المئة" and "الألف" as an ordinal, with and without the article: an ordinal of a round number has the form of the cardinal | a cardinal | #263 |
+| ar | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
+| ar | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
 | ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
