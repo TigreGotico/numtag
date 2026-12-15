@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.29.0a2](https://github.com/TigreGotico/numtag/tree/4.29.0a2) (2026-12-15)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a1...4.29.0a2)
+
+**Merged pull requests:**
+
+- ci: run the text2spoken row tests as a consumer check [\#896](https://github.com/TigreGotico/numtag/pull/896) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.29.0a1](https://github.com/TigreGotico/numtag/tree/4.29.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.28.0a1...4.29.0a1)
@@ -757,10 +765,6 @@
 ## [1.1.3a1](https://github.com/TigreGotico/numtag/tree/1.1.3a1) (2026-12-03)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.2a3...1.1.3a1)
-
-**Merged pull requests:**
-
-- fix\(nb\): a ten and one is «tjueen» for every gender [\#616](https://github.com/TigreGotico/numtag/pull/616) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.2a3](https://github.com/TigreGotico/numtag/tree/1.1.2a3) (2026-12-03)
 
