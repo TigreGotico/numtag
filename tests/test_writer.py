@@ -5388,10 +5388,13 @@ class TestPersian(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value) for m in tag_numbers(text, "fa")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#776: «دو هزارم» reads as the fraction 2/1000")
     def test_the_ordinal_of_a_round_thousand_reads_back(self):
-        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("دو هزارم", "fa")],
-                         [("دو هزارم", "2000", Kind.ORDINAL)])
+        # Academy p. 66: «دوهزار و ششصدمین» (-مین after a count of thousands); «دو هزارم» is the fraction 2/1000
+        for text, value in (("دو هزارمین", 2000), ("سه هزارمین", 3000), ("پنج هزارمین", 5000)):
+            self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers(text, "fa")],
+                             [(text, Fraction(value), Kind.ORDINAL)])
+        self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers("دو هزارم", "fa")],
+                         [("دو هزارم", Fraction(2, 1000), Kind.FRACTION)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#777: «هزار هزار میلیارد» reads as two numbers")
     def test_a_count_of_thousands_before_the_scale_word_reads_back(self):

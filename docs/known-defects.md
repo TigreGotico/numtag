@@ -15,7 +15,7 @@ The input is the last call of `tag_numbers`, `spell` or another public function 
 To add a defect, write a test that fails today and mark it with `pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it.
 
 
-433 strict xfails name 184 open issues.
+431 strict xfails name 182 open issues.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
@@ -164,7 +164,6 @@ To add a defect, write a test that fails today and mark it with `pytest.mark.xfa
 | [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `klokken to en halv time senere` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_clock_two_then_half_an_hour` |
 | [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `side to en halv side lang` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_page_two_then_half_a_page` |
 | [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `fire og tyve` | `[('fire og tyve', '24', 'cardinal')]` | `[('fire', '4', 'cardinal'), ('tyve', '20', 'cardinal')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_split_four_and_twenty` |
-| [#260](https://github.com/TigreGotico/numtag/issues/260) | pt | `dois milhões trezentos mil` | `[('dois milhões trezentos mil', '2300000', 'cardinal')]` | `[('dois milhões', '2000000', 'cardinal'), ('trezentos mil', '300000', 'cardinal')]` | `tests/test_grammar_pt.py::test_pt_a_million_count_then_a_round_hundred_then_mil` |
 | [#261](https://github.com/TigreGotico/numtag/issues/261) | ar | `ناس ميتين` | `[]` | `[('ميتين', '200', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_the_homograph_mitein_after_a_noun_is_a_word` |
 | [#263](https://github.com/TigreGotico/numtag/issues/263) | he | `השני` | `[('השני', '2', 'ordinal')]` | `[('השני', '2', 'cardinal')]` | `tests/test_grammar_he.py::TestOpenIssues::test_definite_article_ordinal_is_an_ordinal` |
 | [#263](https://github.com/TigreGotico/numtag/issues/263) | ar | `الألف` | `[('1000', 'ordinal')]` | `[('1000', 'cardinal')]` | `tests/test_open_issues_ar.py::test_a_definite_round_number_is_an_ordinal` |
@@ -366,7 +365,6 @@ To add a defect, write a test that fails today and mark it with `pytest.mark.xfa
 | [#763](https://github.com/TigreGotico/numtag/issues/763) | hu | `ezerkétszázharmincnégy egész ötszázhatvannyolc (the last of 2 calls)` | `[('ezerkétszázharmincnégy egész ötszázhatvannyolc', '1234.568')]` | `[('ezerkétszázharmincnégy', '1234'), ('ötszázhatvannyolc', '568')]` | `tests/test_writer.py::TestHungarian::test_the_decimals_as_one_number_read_back` |
 | [#771](https://github.com/TigreGotico/numtag/issues/771) | fi | `nolla viidesosaa (the last of 2 calls)` | `[('nolla viidesosaa', '0')]` | `[('nolla', '0')]` | `tests/test_writer.py::TestFinnish::test_a_fraction_with_the_count_zero_reads_back` |
 | [#774](https://github.com/TigreGotico/numtag/issues/774) | et | `null kolmandikku (the last of 2 calls)` | `[('null kolmandikku', '0')]` | `[('null', '0')]` | `tests/test_writer.py::TestEstonian::test_a_fraction_with_the_count_zero_reads_back` |
-| [#776](https://github.com/TigreGotico/numtag/issues/776) | fa | `دو هزارم` | `[('دو هزارم', '2000', 'ordinal')]` | `[('دو هزارم', '0.002', 'fraction')]` | `tests/test_writer.py::TestPersian::test_the_ordinal_of_a_round_thousand_reads_back` |
 | [#777](https://github.com/TigreGotico/numtag/issues/777) | fa | `هزار هزار میلیارد` | `[('هزار هزار میلیارد', '1000000000000000')]` | `[('هزار', '1000'), ('هزار میلیارد', '1000000000000')]` | `tests/test_writer.py::TestPersian::test_a_count_of_thousands_before_the_scale_word_reads_back` |
 | [#778](https://github.com/TigreGotico/numtag/issues/778) | fa | `صفر سوم (the last of 2 calls)` | `[('صفر سوم', '0')]` | `[('صفر', '0'), ('سوم', '3')]` | `tests/test_writer.py::TestPersian::test_a_fraction_with_the_count_zero_reads_back` |
 | [#779](https://github.com/TigreGotico/numtag/issues/779) | fa | `اولین` | `[('اولین', '1')]` | `[]` | `tests/test_writer.py::TestPersian::test_the_ordinal_avvalin_reads_back` |

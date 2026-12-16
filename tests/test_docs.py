@@ -157,7 +157,8 @@ class TestDocExamples(unittest.TestCase):
                 with self.subTest(lang=lang, text=text):
                     matches, got = row_matches(row, lang)
                     self.assertTrue(matches, f"gold {row['mentions']}, got {got}")
-        self.assertGreater(checked, 0)
+        if not os.environ.get("DOCS_FILES"):  # a single page can hold no gold-row example
+            self.assertGreater(checked, 0)
 
     def test_no_page_says_no_issue(self):
         for path in FILES:

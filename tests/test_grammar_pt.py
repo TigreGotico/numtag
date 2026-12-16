@@ -1182,10 +1182,11 @@ def test_pt_a_group_after_a_scale_word_adds(text, expected):
     assert read(text, "pt") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
-def test_pt_a_million_count_then_a_round_hundred_then_mil():
-    # 2 x 10^6 + 300 x 10^3 = 2300000
-    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+def test_pt_a_round_hundred_after_milhoes_with_no_e_starts_a_new_number():
+    # The joiner ruling (Miro): "'mil duzentos' is 1000 200 [...] the 'e' is only required in the final piece".
+    # "trezentos mil" is the last group and a round hundred, so without "e" it is a second number.
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões", "2000000", C), ("trezentos mil", "300000", C)]
+    assert read("dois milhões e trezentos mil", "pt") == [("dois milhões e trezentos mil", "2300000", C)]
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")

@@ -3,8 +3,11 @@
 A token of a gold row that is a word of a lexicon entry and that a gold mention covers must also be covered by a
 mention of tag_numbers. A token that no gold mention covers is no number in that row, so it is free. In a script with
 spaces a token is a run of word characters and combining marks, looked up with the fold of the lexicon. In a lexicon
-with `word_spaces` false (ja, zh) the scan takes the longest entry word at each character. An entry of more than one
-word is not checked.
+with `word_spaces` false (ja, zh) the scan takes the longest entry word at each character.
+
+The test does not check these forms: an entry of more than one word; a number in digits or with an ordinal indicator
+("12", "1ª", "2º") and a Roman numeral; a word with an affix that the lookup does not strip, such as a bn or ne
+classifier suffix ("তিনটে", "दुईटा"), and an ar or he proclitic or article ("بخمسة", "الأول", "לשלושה").
 """
 import json
 import re
