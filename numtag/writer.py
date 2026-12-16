@@ -213,7 +213,7 @@ def _tidy(text: str) -> str:
 class Writer:
     """The writer of one lexicon."""
 
-    def __init__(self, name: str, block: dict, scale: str, last_place_abbreviated: bool):
+    def __init__(self, name: str, block: dict, scale: str, last_place_abbreviated: bool, default_case: dict):
         self.name = name
         self.block = block
         self.last_place_abbreviated = last_place_abbreviated
@@ -224,6 +224,11 @@ class Writer:
                     if name not in self.rulesets:
                         raise ValueError(f"{self.name}: rule set {ruleset.name!r} calls the unknown rule set {name!r}")
         self.forms = block["forms"]
+        for form, case in default_case.items():
+            if case not in self.forms.get(form, {}).get("case", {}):
+                raise ValueError(f"{self.name}: the setting default_case names the case {case!r} of the form "
+                                 f"{form!r}, which the writer block does not have")
+        self.default_case = default_case
         self.decimal = block["decimal"]
         self.scale = scale
         self._small: dict[tuple[str, str], str] = {}  # (rule set, number below 1000): words, before _tidy
@@ -319,7 +324,8 @@ def _writer(name: str) -> Writer:
     block = writer_block(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, setting(name, "scale"), setting(name, "last_place_abbreviated"))
+    return Writer(name, block, setting(name, "scale"), setting(name, "last_place_abbreviated"),
+                  setting(name, "default_case"))
 
 
 @cache
@@ -365,7 +371,8 @@ def capabilities(lang: str) -> dict:
             cases[case] = ((None,) if free else ()) + tuple(sorted(g for g in by_gender if g != "variants")
                                                          if isinstance(by_gender, dict) else ())
         variants = [v for variants in _variant_lists(spec) for v in variants]
-        forms[form] = {"genders": tuple(sorted(spec.get("gender", {}))), "cases": cases, "maximum": spec["maximum"],
+        forms[form] = {"genders": tuple(sorted(spec.get("gender", {}))), "cases": cases,
+                       "default_case": writer.default_case.get(form), "maximum": spec["maximum"],
                        "names": tuple(sorted({n for v in variants for n in v.get("names", ())}
                                              | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
@@ -424,7 +431,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     and any other lexicon ignores them; a ``scale`` other than short or long
     raises ``ValueError``. With no ``scale`` the form reads at
     the lexicon's ``scale`` setting. ``case`` raises ``ValueError`` where
-    the lexicon has no such case. ``places`` is the count of decimals read,
+    the lexicon has no such case. With no ``case``, a form reads in the case
+    that the lexicon's ``default_case`` setting gives it, if any. ``places`` is the count of decimals read,
     default the lexicon's. ``scientific`` reads the exponent form where the
     lexicon has one. ``decimals`` is "digits" (one word per decimal),
     "number" (the decimals as one number, with the trailing zeros as
@@ -438,6 +446,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         value = digit_string(value)
     writer = _writer(lexicon_name(lang))
     form = SpokenForm(form)
+    if case is None:  # a year or a digit with no form of its own reads the cardinal
+        case = writer.default_case.get(form.value if form.value in writer.forms else SpokenForm.CARDINAL.value)
     if gender is not None and gender not in GENDERS:
         raise ValueError(f"{writer.name}: no gender {gender!r}; use {', '.join(map(repr, GENDERS))}")
     if decimals not in (None, "digits", "number", "fraction"):

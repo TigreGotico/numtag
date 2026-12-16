@@ -58,20 +58,48 @@ The Arabic lexicon also reads the one-word teens, the tens and the hundreds of s
 []
 ```
 
-## Levantine Arabic
+## Arabic lects
 
-The tags `apc` and `ajp`, and `apc-SY` and `apc-PS`, read and write the Syrian and Palestinian words in `numtag/lexicon/apc.json`. The lexicon extends `ar`, so it reads every word of `ar`, and it adds the words that its writer spells. Its writer spells the cardinals 0 to 999999999 with no case and with one form for both genders. The first spelling follows the Arabic script of the DLI Syrian Course for 1 to 12 and of Haddad and Albright (1927) elsewhere. The spelling `phonetic` writes the t that speakers say in 13, 30, 80, 300 and 3000, and the spelling `apart` writes the hundreds as two words. The writer has no ordinals and no fractions.
+Each lect lexicon extends `ar`. It reads every word of `ar`, and it adds the words of its own table. Its writer writes the words of the table, and a number that the table does not give keeps the word of `ar`. The ordinals, the fractions and the forms of `ar` stay. The tables come from `AR_LECT_FORMS` of ovos-number-parser, and each source field quotes the citation of the table.
+
+| Lexicon | Lect | Tags | Source of the table |
+| :--- | :--- | :--- | :--- |
+| `arz` | Egyptian | `arz`, `arz-EG`, `arz-Arab`, `arz-Arab-EG` | Dirr 1904 |
+| `acw` | Hijazi | `acw`, `acw-SA`, `acw-Arab` | Omar 1975 |
+| `afb` | Gulf | `afb`, `afb-AE`, `afb-BH`, `afb-KW`, `afb-OM`, `afb-QA`, `afb-SA`, `afb-IQ` | Qafisheh 1970 |
+| `ars` | Najdi | `ars`, `ars-SA` | Ingham 1994, Van Wagoner 1977 |
+| `ary` | Moroccan | `ary`, `ary-MA` | Wiktionary |
+| `aeb` | Tunisian | `aeb`, `aeb-TN` | English Wikipedia |
+| `arq` | Algerian | `arq`, `arq-DZ` | Ben Sedira 1882 |
+| `apc` | Levantine | `apc`, `apc-SY`, `apc-LB`, `apc-PS`, `ajp` | English Wikipedia, Wikibooks, Haddad and Albright 1927 |
+
+The tags `ar`, `arb`, every `ar-` region tag, and the lect codes with no table (`aao`, `abh`, `acm`, `ayl`, `aec`, `avl`, `acx`, `adf`, `shu`, `apd`, `acq`, `ayn`, `ayh`, `abv`, `auz`, `ayp` and `ssh`) read `ar`.
+
+A spoken lect writes the oblique case: its `default_case` setting gives the cardinal the case `genitive`, as the grammars of Hijazi, Gulf, Egyptian and Najdi Arabic write only the -een and -iin forms. A `case` argument replaces it.
 
 ```python
 >>> from numtag import spell
->>> [(s.text, sorted(s.names)) for s in spell('13', 'apc')]
-[('ثلاتعش', []), ('تلتعش', ['phonetic'])]
->>> spell('250', 'apc-SY')[0].text
-'ميتين وخمسين'
->>> spell('1930', 'apc')[0].text
-'ألف وتسعمية وثلاثين'
->>> read('ألف وتسعمية وثلاثين', 'apc')
-[('ألف وتسعمية وثلاثين', '1930')]
+>>> [spell(n, 'arz-EG')[0].text for n in ('7', '42', '1234')]
+['سبعة', 'اتنين وأربعين', 'ألف وميتين وأربعة وتلاتين']
+>>> spell('42', 'arz', case='nominative')[0].text
+'اتنين وأربعون'
+>>> spell('20', 'afb')[0].text
+'عشرين'
+>>> read('ربعين', 'ary')
+[('ربعين', '40')]
+```
+
+In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
+
+```python
+>>> spell('2', 'apc', gender='feminine')[0].text
+'تنتين'
+>>> [spell(n, 'apc')[0].text for n in ('13', '3000', '13000')]
+['تلتعش', 'تلتة آلاف', 'تلتعشر ألف']
+>>> [spell(n, 'apc')[0].text for n in ('3000000', '8000000', '13000000')]
+['تلت ملايين', 'تمن ملايين', 'تلتعشر مليون']
+>>> read('ألف وتسعمية وتلاتين', 'apc')
+[('ألف وتسعمية وتلاتين', '1930')]
 ```
 
 ## Examples from the gold rows

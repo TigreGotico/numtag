@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 32
+FORMAT_VERSION = 33
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -710,6 +710,7 @@ DEFAULT_SETTINGS = {
     "word_spaces": True,
     "joiner_marks_gap": False,
     "last_place_abbreviated": False,
+    "default_case": {},
 }
 DEFAULT_WORDS = {
     "and_a_half": [],
@@ -851,7 +852,8 @@ def _check(lang: str, data: dict) -> None:
         _check_writer_only(lang, data)
     if "writer" in data:
         if data["writer"] is not None:
-            _check_writer(lang, data["writer"])
+            # the writer of a file with a base is checked whole after the merge with the base
+            (_check_rulesets if "extends" in data else _check_writer)(lang, data["writer"])
         elif "extends" not in data:
             raise ValueError(f"{lang}: a null writer block drops the writer of a base, and this file has no base")
     cue_lists = {name for name in data.get("words", {}) if name.startswith("cue_")}
@@ -906,13 +908,10 @@ def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> Non
                          f"{', '.join(map(repr, verdicts))}")
 
 
-def _check_writer(lang: str, writer: dict) -> None:
-    """Refuse a key of the writer block that the writer does not read, and a rule set or form that is missing."""
+def _check_rulesets(lang: str, writer: dict) -> None:
+    """Refuse a key of the writer block or of a rule set or rule that the writer does not read, and a bad rule value."""
     _refuse(lang, "the writer block", writer, WRITER_KEYS)
-    for key in ("source", "rulesets", "forms", "decimal"):
-        if key not in writer:
-            raise ValueError(f"{lang}: the writer block has no {key!r}")
-    for name, ruleset in writer["rulesets"].items():
+    for name, ruleset in writer.get("rulesets", {}).items():
         _refuse(lang, f"rule set {name!r}", ruleset, RULESET_KEYS)
         for rule in ruleset["rules"]:
             _refuse(lang, f"a rule of {name!r}", rule, RULE_KEYS)
@@ -920,6 +919,14 @@ def _check_writer(lang: str, writer: dict) -> None:
             if value != "-x" and not (value.isascii() and value.isdigit() and (value == "0" or value[0] != "0")):
                 raise ValueError(f"{lang}: the value {value!r} of a rule of {name!r} is not '-x' or a whole number "
                                  "with no leading zero")
+
+
+def _check_writer(lang: str, writer: dict) -> None:
+    """Refuse a key of the writer block that the writer does not read, and a rule set or form that is missing."""
+    _check_rulesets(lang, writer)
+    for key in ("source", "rulesets", "forms", "decimal"):
+        if key not in writer:
+            raise ValueError(f"{lang}: the writer block has no {key!r}")
     forms = list(writer["forms"].items())
     for name, form in writer["forms"].items():
         for scale, sub in form.get("scale", {}).items():
@@ -1001,6 +1008,9 @@ def _read(lang: str) -> dict:
     if "writer" in data and data["writer"] is None:
         return merged
     if writer := {**base.get("writer", {}), **data.get("writer", {})}:
+        if "rulesets" in base.get("writer", {}) and "rulesets" in data.get("writer", {}):
+            writer["rulesets"] = {**base["writer"]["rulesets"], **data["writer"]["rulesets"]}
+        _check_writer(lang, writer)
         merged["writer"] = writer
     return merged
 

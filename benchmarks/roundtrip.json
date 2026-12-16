@@ -1,4 +1,226 @@
 {
+ "acw": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "aeb": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "afb": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
  "an": {
   "cardinal": {
    "examples": [],
@@ -35,8 +257,8 @@
   "cardinal": {
    "examples": [],
    "failures": 0,
-   "not_written": 2,
-   "spellings": 247
+   "not_written": 0,
+   "spellings": 208
   },
   "decimal": {
    "examples": [],
@@ -45,10 +267,30 @@
    "spellings": 4
   },
   "fraction": {
-   "examples": [],
-   "failures": 0,
-   "not_written": 82,
-   "spellings": 0
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
   },
   "negative": {
    "examples": [],
@@ -57,10 +299,32 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [],
-   "failures": 0,
-   "not_written": 34,
-   "spellings": 0
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
   }
  },
  "ar": {
@@ -107,6 +371,302 @@
    "failures": 0,
    "not_written": 0,
    "spellings": 6
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "arq": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "ars": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "ary": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 20"
+     ],
+     "text": "العشرون",
+     "value": "20"
+    },
+    {
+     "read": [
+      "cardinal 30"
+     ],
+     "text": "الثلاثون",
+     "value": "30"
+    },
+    {
+     "read": [
+      "cardinal 100"
+     ],
+     "text": "المئة",
+     "value": "100"
+    }
+   ],
+   "failures": 6,
+   "not_written": 0,
+   "spellings": 66
+  }
+ },
+ "arz": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 208
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 5"
+     ],
+     "text": "خمس",
+     "value": "1/5"
+    },
+    {
+     "read": [
+      "cardinal 7"
+     ],
+     "text": "سبع",
+     "value": "1/7"
+    },
+    {
+     "read": [],
+     "text": "ثمن",
+     "value": "1/8"
+    }
+   ],
+   "failures": 5,
+   "not_written": 0,
+   "spellings": 87
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
   },
   "ordinal": {
    "examples": [

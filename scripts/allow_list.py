@@ -2327,7 +2327,7 @@ def rbnf_before(row, table):
             if table:
                 for old, (new, _) in writer_rbnf.TABLE[lang].get("replace", {}).items(): rule["text"] = rule["text"].replace(new, old)
     ruleset = block["forms"][rbnf_form(row)]["variants"][0]["ruleset"]
-    return writer_module.Writer(lang, block, "short", False).render(ruleset, str(row["arg"]))
+    return writer_module.Writer(lang, block, "short", False, {}).render(ruleset, str(row["arg"]))
 if lang in writer_rbnf.TABLE:
     _block = writer_block(lang)
     _rounds = writer_rbnf.TABLE[lang].get("round", {})

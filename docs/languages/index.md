@@ -10,7 +10,7 @@ see: ../adding-a-language.md, ../benchmarks.md
 
 Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. A writer-only lexicon has no reader: its row says "no reader", and no spelling of its writer reads back ([round-trip.md](../round-trip.md)). "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
-![Of 70 lexicons, 60 read cardinals, 59 read ordinals, 57 read fractions and 70 have a writer.](../img/coverage.png)
+![Of 77 lexicons, 67 read cardinals, 66 read ordinals, 64 read fractions and 77 have a writer.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
@@ -34,11 +34,18 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `hi-IN` (resolves to `hi`) | yes | yes | yes | yes | 284 | 284 | 100.0% | [hi.md](hi.md) |
 | `bn-IN` (resolves to `bn`) | yes | yes | yes | yes | 75 | 75 | 100.0%[^bn] | [bn.md](bn.md) |
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
+| `acw` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `aeb` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `af` | no reader | no | no | yes | - | - | - |  |
+| `afb` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `am` | no reader | no | no | yes | - | - | - |  |
 | `an` | yes | yes | yes | yes | 153 | 153 | 100.0% | [ibero.md](ibero.md) |
 | `apc` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `ar` | yes | yes | yes | yes | 157 | 156 | 99.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `arq` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `ars` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `ary` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `arz` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `ast` | yes | yes | yes | yes | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
 | `az` | yes | yes | yes | yes | 176 | 176 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `bg` | yes | yes | yes | yes | 163 | 163 | 100.0% | [slavic.md](slavic.md) |

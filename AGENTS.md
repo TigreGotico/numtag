@@ -59,7 +59,7 @@ The full suite takes several minutes. `tests/test_docs.py` runs every example in
 4. A reading rule lives in [docs/rulings.md](docs/rulings.md) with its example and its source.
 5. A gold value comes from hand arithmetic or a quoted source, never from a run of numtag or another parser ([adding-a-language.md](docs/adding-a-language.md#gold-rows)).
 6. A value is a canonical digit string ([values.md](docs/values.md)).
-7. A lexicon that gets a reader, when it is added or later, has a floor in `tests/gold_floor.json`, at least 150 gold rows, and grammar tests that fail before the change and pass after it. A writer-only lexicon has no gold rows: the rows of `tests/golden/onp-writers.jsonl.gz` and the tests of its rules check it.
+7. A lexicon that gets a reader, when it is added or later, has a floor in `tests/gold_floor.json`, at least 150 gold rows, and grammar tests that fail before the change and pass after it. A writer-only lexicon has no gold rows: the rows of `tests/golden/onp-writers.jsonl.gz` and the tests of its rules check it. A lexicon that only `extends` another one, such as `ca-ES-valencia`, `apc` or `arz`, has no gold file of its own: cited tests, typed by hand, check every word that it adds.
 8. Every example in the docs runs as a test and shows the output it gives.
 9. `numtag/version.py` is never edited by hand. The release workflow bumps it from the conventional-commit prefix.
 

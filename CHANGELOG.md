@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.31.0a1](https://github.com/TigreGotico/numtag/tree/4.31.0a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.30.0a1...4.31.0a1)
+
+**Merged pull requests:**
+
+- feat: Arabic lect lexicons \(arz, acw, afb, ars, ary, aeb, arq\) and the cited apc forms [\#904](https://github.com/TigreGotico/numtag/pull/904) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.30.0a1](https://github.com/TigreGotico/numtag/tree/4.30.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a2...4.30.0a1)
@@ -752,7 +760,6 @@
 
 - feat\(cs, pl\): ordinals in the genitive and locative for dates and the clock [\#626](https://github.com/TigreGotico/numtag/pull/626) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(it\): read ordinal-denominator fractions and Latinate ordinals [\#624](https://github.com/TigreGotico/numtag/pull/624) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat\(eu\): declined numerals for the clock and the date [\#621](https://github.com/TigreGotico/numtag/pull/621) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.2.0a1](https://github.com/TigreGotico/numtag/tree/1.2.0a1) (2026-12-04)
 

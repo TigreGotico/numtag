@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 70)
+        self.assertEqual(len(NAMES), 77)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 31, 0, "32", None):
+        for version in (25, 32, 0, "33", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 32"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 33"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -336,7 +336,8 @@ class TestUnknownKeys(unittest.TestCase):
 
 
 # A key that no reading depends on: it cites the source of its value.
-NO_EFFECT = {"source": "the source of a rule is read by people and by tests/test_lexicon.py"}
+NO_EFFECT = {"source": "the source of a rule is read by people and by tests/test_lexicon.py",
+             "default_case": "the writer reads it, and tests/test_ar_lects.py checks it"}
 
 # Lexicons that give each key a place to act, in the order tried.
 CANDIDATES = ("en", "fi", "ar", "tr", "hu", "fr-FR", "ro", "de", "pt-PT", "fa", "el", "sr", "lt", "hr")
@@ -542,7 +543,7 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(numtag.revision(tag), numtag.revision(name))
 
     def test_a_language_that_linguatag_places_near_a_lexicon_reads_it(self):
-        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr-Latn"), ("sh", "sr-Latn"), ("arz", "ar"), ("ars", "ar"),
+        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr-Latn"), ("sh", "sr-Latn"), ("arz", "arz"), ("ars", "ars"),
                           ("arb", "ar"), ("ajp", "apc"), ("azj", "az"), ("ekk", "et"), ("pes", "fa")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)
@@ -580,7 +581,6 @@ class TestLanguageTags(unittest.TestCase):
     def test_swiss_german_reads_its_twenty(self):
         self.assertEqual([(m.text, m.value) for m in numtag.tag_numbers("zwänzg", "gsw")], [("zwänzg", "20")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/291")
     def test_egyptian_arabic_reads_its_twenty_two(self):
         self.assertEqual([(m.text, m.value) for m in numtag.tag_numbers("اتنين وعشرين", "arz")],
                          [("اتنين وعشرين", "22")])

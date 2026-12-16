@@ -28,13 +28,13 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `32`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `33`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
 | `entries` | A list of word entries. Each entry has `word`, `role` and `source`, and more keys by role. |
 
-A file with `extends` takes every setting, word list and entry of its base. Its own settings and word lists replace those of the base. Its own entry replaces the base entry with the same word and role. `pt-BR.json` is a full example: it extends `pt-PT` and changes two settings.
+A file with `extends` takes every setting, word list and entry of its base. Its own settings and word lists replace those of the base. Its own entry replaces the base entry with the same word and role. Its own writer rule sets replace the base rule sets with the same name. `pt-BR.json` is a full example: it extends `pt-PT` and changes two settings. `arz.json` extends `ar` and changes only the rule sets that hold an Egyptian word.
 
 The loader reads every setting and every word list below. A file that leaves one out raises `KeyError` when it loads. The `scale` setting is read only when the call passes no `scale`, so load a file with no `scale` argument as well as in both scales. An empty list is a valid value, and it needs a source too.
 
