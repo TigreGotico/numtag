@@ -27,3 +27,8 @@ def test_a_decimal_of_ten_to_the_minus_seven_reads_back_to_its_value():
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#854: gl: «tres cen milésimas» reads as two numbers")
 def test_a_count_before_cen_milesimas_reads_as_one_fraction():
     assert values("tres cen milésimas", "gl") == ["0.00003"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#868: gl: «tres medios» reads as the cardinal 3")
+def test_tres_medios_is_three_halves():
+    assert [(m.text, m.value) for m in tag_numbers("tres medios", "gl")] == [("tres medios", "1.5")]

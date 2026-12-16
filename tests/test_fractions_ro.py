@@ -90,8 +90,8 @@ def test_a_cardinal_that_a_part_noun_starts_with_stays_a_cardinal():
     assert fractions("Au trecut cincisprezece zile.") == [((10, 23), Fraction(15), Kind.CARDINAL)]
 
 
-HALF = "the reader keeps \"o\" and \"jumătate\" apart and has no plural \"jumătăți\""
-DE = "the reader does not take \"de\" between a count of 20 or more and a part noun"
+HALF = "#548: the reader keeps \"o\" and \"jumătate\" apart and has no plural \"jumătăți\""
+DE = "#548: the reader does not take \"de\" between a count of 20 or more and a part noun"
 
 
 def writer_rows():

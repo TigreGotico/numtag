@@ -49,3 +49,22 @@ def test_attested_spelling_reads_its_value(word, value):
 ])
 def test_a_half_word_before_a_one_word_hundred_adds_a_half_of_the_hundred(text, value):
     assert values(text, "bn") == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#534: bn: the minus word «ঋণ» is lost")
+def test_rin_ek_is_minus_one():
+    # spell("-1", "bn") gives «ঋণ এক»
+    assert values("ঋণ এক", "bn") == ["-1"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#925: bn: «একটা» and «একটি» as «a» read 1 at 1.0")
+@pytest.mark.parametrize("text", ["একটা বই", "একটি বই"])
+def test_ekta_before_a_noun_is_weak(text):
+    # Thompson 2012: "ekti gan a song"
+    assert [m.confidence < 0.5 for m in tag_numbers(text, "bn")] == [True]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#926: bn: a suffix on the last «ভাগ» stops the fraction")
+def test_a_suffix_on_the_last_bhag_keeps_the_fraction():
+    # Bangla Academy, entry তেভাগা: "তিন ভাগের এক ভাগ" is 1/3
+    assert values("তিন ভাগের এক ভাগই", "bn") == ["1/3"]

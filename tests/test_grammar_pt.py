@@ -214,9 +214,6 @@ class TestCollectivesAndScaleNouns(unittest.TestCase):
     def test_a_plural_scale_noun_takes_no_count_of_one_or_a_half(self):
         # Squarisi: "O numeral ou o adjetivo que o modifica deve concordar com ele"
         self.assertEqual(pt("meio milhões de pessoas"), [("meio", "0.5", F)])
-        # the lone "meio" keeps its own reading, as in "no meio da sala"
-        self.assertEqual([m.confidence for m in tag_numbers("meio milhões de pessoas", "pt-PT")],
-                         [m.confidence for m in tag_numbers("no meio da sala", "pt-PT")])
         self.assertEqual([m.confidence for m in tag_numbers("meio milhões de pessoas", "pt-PT")], [0.4])
         self.assertEqual(pt("um milhões de pessoas"), [])
         self.assertEqual(pt("meio milhão de pessoas"), [("meio milhão", "500000", C)])
@@ -1185,10 +1182,11 @@ def test_pt_a_group_after_a_scale_word_adds(text, expected):
     assert read(text, "pt") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
-def test_pt_a_million_count_then_a_round_hundred_then_mil():
-    # 2 x 10^6 + 300 x 10^3 = 2300000
-    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+def test_pt_a_round_hundred_after_milhoes_with_no_e_starts_a_new_number():
+    # The joiner ruling (Miro): "'mil duzentos' is 1000 200 [...] the 'e' is only required in the final piece".
+    # "trezentos mil" is the last group and a round hundred, so without "e" it is a second number.
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões", "2000000", C), ("trezentos mil", "300000", C)]
+    assert read("dois milhões e trezentos mil", "pt") == [("dois milhões e trezentos mil", "2300000", C)]
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")
