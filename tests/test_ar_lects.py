@@ -1,7 +1,8 @@
 """The Arabic lects that extend ar. Each word is typed by hand from the table of ovos-number-parser AR_LECT_FORMS
 (origin/dev f3f56a0), which cites the grammar of each lect: arz Dirr 1904, acw Omar 1975, afb Qafisheh 1970, ars
 Ingham 1994 and Van Wagoner 1977, ary Wiktionary, aeb Wikipedia, arq Ben Sedira 1882, apc English Wikipedia
-"Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers". The apc count before a million is not in that
+"Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers". The acw words are typed from the Arabic column
+of Omar 1975, printed pp. 59, 68 and 69 (PDF pp. 76, 85, 86). The apc count before a million is not in that
 table: it is typed from Haddad & Albright 1927."""
 import pytest
 
@@ -13,10 +14,10 @@ TABLES = {
             15: "خمستاشر", 16: "ستاشر", 17: "سبعتاشر", 18: "تمنتاشر", 19: "تسعتاشر", 30: "تلاتين", 80: "تمانين",
             100: "مية", 200: "ميتين", 300: "تلتمية", 400: "ربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية",
             800: "تمنمية", 900: "تسعمية"},
-    "acw": {2: "اتنين", 3: "تلاتة", 8: "تمنية", 11: "إحدعش", 12: "اتنعش", 13: "تلاطعش", 14: "اربعطعش",
-            15: "خمسطعش", 16: "سطعش", 17: "سبعطعش", 18: "تمنطعش", 19: "تسعطعش", 30: "تلاتين", 80: "تمانين",
-            100: "مية", 200: "ميتين", 300: "تلتمية", 400: "اربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية",
-            800: "تمنمية", 900: "تسعمية"},
+    "acw": {2: "اثنين", 3: "ثلاثة", 8: "ثمانية", 11: "إحدعش", 12: "إثنعش", 13: "ثلثعش", 14: "اربعتعش",
+            15: "خمستعش", 16: "ستّعش", 17: "سبعتعش", 18: "ثمنتعش", 19: "تسعتعش", 30: "ثلاثين", 80: "ثمانين",
+            100: "مية", 200: "ميتين", 300: "ثلثمية", 400: "اربعمية", 500: "خمسمية", 600: "ستمية", 700: "سبعمية",
+            800: "ثمنمية", 900: "تسعمية"},
     "afb": {11: "حدعش", 12: "ثنعش", 13: "ثلاطعش", 14: "اربعطعش", 15: "خمسطعش", 16: "سطعش", 17: "سبعطعش",
             18: "ثمنطعش", 19: "تسعطعش", 100: "مية", 200: "ميتين", 300: "ثلاثمية", 400: "اربعمية", 500: "خمسمية",
             600: "ستمية", 700: "سبعمية", 800: "ثمنمية", 900: "تسعمية"},
@@ -50,6 +51,25 @@ def test_a_lect_writes_the_word_of_its_table(lect, value, word):
 @pytest.mark.parametrize(("lect", "value", "word"), ROWS)
 def test_a_lect_reads_the_word_of_its_table(lect, value, word):
     assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", lect)] == [(word, str(value))]
+
+
+@pytest.mark.parametrize(("word", "value"), [
+    ("اتنين", "2"), ("تلاتة", "3"), ("تمنية", "8"), ("اتنعش", "12"), ("تلاطعش", "13"), ("اربعطعش", "14"),
+    ("خمسطعش", "15"), ("سطعش", "16"), ("سبعطعش", "17"), ("تمنطعش", "18"), ("تسعطعش", "19"), ("تلاتين", "30"),
+    ("تمانين", "80"), ("تلتمية", "300"), ("تمنمية", "800"),
+])
+def test_hijazi_reads_the_spellings_of_the_transliteration(word, value):
+    # Omar 1975 transliterates itneen, talaata, tamanya, itna9š, talaṭa9š ... tamanmiyya; ovos-number-parser spells
+    # these with the letters of the transliteration.
+    assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", "acw")] == [(word, value)]
+
+
+@pytest.mark.parametrize(("word", "value"), [("تنين", "2"), ("ربعة", "4")])
+def test_a_moroccan_word_that_is_also_a_noun_is_weak_alone(word, value):
+    # تنين is also "dragon" (English Wiktionary «تنين», revision 92916615); ربعة is also "of medium build"
+    # (Ibn Sīda, al-Mukhaṣṣaṣ, vol. 1 p. 184).
+    assert [(m.text, m.value, m.confidence) for m in tag_numbers(word, "ary")] == [(word, value, 0.4)]
+    assert [(m.value, m.confidence) for m in tag_numbers(f"{word} وعشرين", "ary")] == [(str(20 + int(value)), 1.0)]
 
 
 def test_egyptian_writes_the_row_of_text2spoken_ar_014():

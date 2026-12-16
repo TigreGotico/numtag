@@ -24,7 +24,7 @@ B = f"English Wikibooks, Levantine Arabic/Numbers (revision 4672979; {AR}wikiboo
 NOT_SAVED = "SILVER: no saved file holds {}, so the forms are quoted from the ovos-number-parser table and not checked against the page"
 
 # Each table maps a value to the word of the lect and the citation that ovos-number-parser writes beside it, word
-# for word. A value of 3000 to 10000 gives the unit before آلاف, and a value of 11000 to 19000 the teen before ألف.
+# for word. acw writes the Arabic column of Omar 1975 and quotes the page before the table. A value of 3000 to 10000 gives the unit before آلاف, and a value of 11000 to 19000 the teen before ألف.
 LECTS = {
     "arz": {
         "onp": "Egyptian Arabic (Cairene). Source: Adolf Dirr, Colloquial Egyptian Arabic Grammar, for the Use of Tourists, tr. W. H. Lyall, 1904, pp. 24 and 26.",
@@ -57,29 +57,29 @@ LECTS = {
     "acw": {
         "onp": "Hijazi Arabic (urban Jidda). Source: Margaret K. Omar, Saudi Arabic Basic Course: Urban Hijazi Dialect, Foreign Service Institute, 1975.",
         "words": {
-            2: ("اتنين", "Omar 1975 p. 59 itneen; SADA n=79"),
-            3: ("تلاتة", "Omar 1975 p. 59 talaata; SADA n=69"),
-            8: ("تمنية", "Omar 1975 p. 59 tamanya; SADA n=12"),
-            11: ("إحدعش", "Omar 1975 p. 59 iHda9š; SADA n=22"),
-            12: ("اتنعش", "Omar 1975 p. 59 itna9š; SADA n=1"),
-            13: ("تلاطعش", "Omar 1975 p. 68 talaṭṭa9š; SADA n=1"),
-            14: ("اربعطعش", "Omar 1975 p. 68 arba9ṭa9š; SADA n=12"),
-            15: ("خمسطعش", "Omar 1975 p. 68 xamasṭa9š; SADA n=36"),
-            16: ("سطعش", "Omar 1975 p. 68 siṭṭa9š; SADA n=5"),
-            17: ("سبعطعش", "Omar 1975 p. 68 saba9ṭa9š; SADA n=28"),
-            18: ("تمنطعش", "Omar 1975 p. 68 tamanṭa9š; SADA n=2"),
-            19: ("تسعطعش", "Omar 1975 p. 68 tisa9ṭa9š; SADA n=11"),
-            30: ("تلاتين", "Omar 1975 p. 68 talaatiin; SADA n=26"),
-            80: ("تمانين", "Omar 1975 p. 68 tamaniin; SADA n=14"),
-            100: ("مية", "Omar 1975 p. 68 miyya; SADA n=2154"),
-            200: ("ميتين", "Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800"),
-            300: ("تلتمية", "Omar 1975 p. 69 talatmiyya; SADA n=13"),
-            400: ("اربعمية", "Omar 1975 p. 69 arba9miyya; SADA n=70"),
-            500: ("خمسمية", "Omar 1975 p. 69 xamsmiyya; SADA n=514"),
-            600: ("ستمية", "Omar 1975 p. 69 sittmiyya; SADA n=37"),
-            700: ("سبعمية", "Omar 1975 p. 69 sab9miyya; SADA n=79"),
-            800: ("تمنمية", "Omar 1975 p. 69 tamanmiyya; SADA n=1"),
-            900: ("تسعمية", "Omar 1975 p. 69 tis9miyya; SADA n=110"),
+            2: ("اثنين", "Omar 1975 printed p. 59 (PDF p. 76): Arabic column «اثنين», transliteration \"itneen\". The table writes «اتنين», \"Omar 1975 p. 59 itneen; SADA n=79\""),
+            3: ("ثلاثة", "Omar 1975 printed p. 59 (PDF p. 76): Arabic column «ثلاثة», transliteration \"talaata\". The table writes «تلاتة», \"Omar 1975 p. 59 talaata; SADA n=69\""),
+            8: ("ثمانية", "Omar 1975 printed p. 59 (PDF p. 76): Arabic column «ثمانية», transliteration \"tamanya\". The table writes «تمنية», \"Omar 1975 p. 59 tamanya; SADA n=12\""),
+            11: ("إحدعش", "Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إحدعش», transliteration \"iHda9š\", the Arabic printed with vowel marks. The table writes «إحدعش», \"Omar 1975 p. 59 iHda9š; SADA n=22\""),
+            12: ("إثنعش", "Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إثنعش», transliteration \"itna9š\". The table writes «اتنعش», \"Omar 1975 p. 59 itna9š; SADA n=1\""),
+            13: ("ثلثعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلثعش», transliteration \"talaṭa9š\". The table writes «تلاطعش», \"Omar 1975 p. 68 talaṭṭa9š; SADA n=1\": it misquotes the page, which prints \"talaṭa9š\""),
+            14: ("اربعتعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «اربعتعش», transliteration \"arba9ṭa9š\". The table writes «اربعطعش», \"Omar 1975 p. 68 arba9ṭa9š; SADA n=12\""),
+            15: ("خمستعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «خمستعش», transliteration \"xamasṭa9š\". The table writes «خمسطعش», \"Omar 1975 p. 68 xamasṭa9š; SADA n=36\""),
+            16: ("ستّعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ستّعش», transliteration \"siṭṭa9š\", the Arabic printed with the shadda. The table writes «سطعش», \"Omar 1975 p. 68 siṭṭa9š; SADA n=5\""),
+            17: ("سبعتعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «سبعتعش», transliteration \"saba9ṭa9š\". The table writes «سبعطعش», \"Omar 1975 p. 68 saba9ṭa9š; SADA n=28\""),
+            18: ("ثمنتعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمنتعش», transliteration \"tamanṭa9š\". The table writes «تمنطعش», \"Omar 1975 p. 68 tamanṭa9š; SADA n=2\""),
+            19: ("تسعتعش", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «تسعتعش», transliteration \"tisa9ṭa9š\". The table writes «تسعطعش», \"Omar 1975 p. 68 tisa9ṭa9š; SADA n=11\""),
+            30: ("ثلاثين", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلاثين», transliteration \"talaatiin\". The table writes «تلاتين», \"Omar 1975 p. 68 talaatiin; SADA n=26\""),
+            80: ("ثمانين", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمانين», transliteration \"tamaniin\". The table writes «تمانين», \"Omar 1975 p. 68 tamaniin; SADA n=14\""),
+            100: ("مية", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\""),
+            200: ("ميتين", "Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\""),
+            300: ("ثلثمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\""),
+            400: ("اربعمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\""),
+            500: ("خمسمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\""),
+            600: ("ستمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\""),
+            700: ("سبعمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\""),
+            800: ("ثمنمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\""),
+            900: ("تسعمية", "Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\""),
         },
     },
     "afb": {
@@ -239,15 +239,20 @@ LECTS = {
 }
 LECTS["arz"].update(name="Egyptian Arabic", silver=NOT_SAVED.format("Dirr 1904"))
 LECTS["acw"].update(name="Hijazi Arabic", silver=(
-    f"SILVER: the scan {AR}omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were "
-    "not read for this lexicon, so the forms are quoted from the ovos-number-parser table"))
+    f"The words are read from the page images of {AR}omar1975_fsi_saudi_hijazi_studenttext.pdf: printed p. 59 (PDF "
+    "p. 76), p. 68 (PDF p. 85) and p. 69 (PDF p. 86). Each page prints an Arabic column beside the transliteration. The "
+    "writer writes that column without its vowel marks and keeps the shadda of «ستّعش». The table spells its words from "
+    "the transliteration («اتنين», «تلاطعش»), and the lexicon reads those spellings too"))
 LECTS["afb"].update(name="Gulf Arabic", silver=(
     f"The OCR text {AR}qafisheh1970_basic_gulf_arabic_abu_dhabi_eric_djvu.txt holds the glossary lines \"saba°ta°s "
     "seventeen\", \"xamsta® fs fifteen\", \"saba°miya seven hundred\" and \"xamsmiya five hundred\", and the vocabulary of "
     "p. 68 \"miya\", \"miyateen\", \"xamsmiya 500\", \"sitmiya 600\", \"tisi°miya 900\". SILVER: the OCR drops the "
     "underdot, so the ط of 13 to 19 is not checked, and the other glossary lines are not legible in the OCR"))
 LECTS["ars"].update(name="Najdi Arabic", silver=(
-    NOT_SAVED.format("Ingham 1994, Van Wagoner 1977 or the page 57 of Feghali 2008 that the table quotes")))
+    f"Feghali 2008 ({AR}feghali2008_gulf_arabic_dunwoody.pdf), printed p. 57 (PDF p. 44): \"it is very common in all "
+    "Gulf dialects to realize the //-t-// in numbers 13 to 19 as an emphatic //-ṭ-//, e.g., //θamanṭaʕʃ// eighteen\", "
+    "so the ط of 13 to 19 has a source; the table quotes the example as \"//θamanṭaʕʃar//\", and the page prints "
+    "\"//θamanṭaʕʃ//\". " + NOT_SAVED.format("Ingham 1994 or Van Wagoner 1977")))
 LECTS["ary"].update(name="Moroccan Arabic", silver=NOT_SAVED.format("the Wiktionary entries"))
 LECTS["aeb"].update(name="Tunisian Arabic", silver=NOT_SAVED.format("the two Wikipedia revisions"))
 LECTS["arq"].update(name="Algerian Arabic", silver=NOT_SAVED.format("Ben Sedira 1882"))

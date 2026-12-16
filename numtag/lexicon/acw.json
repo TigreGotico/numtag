@@ -5,432 +5,410 @@
     "default_case": {"value": {"cardinal": "genitive"}, "source": "ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_DIALECT_DEFAULT_CASE (origin/dev f3f56a0), where every lect but ar and arb has \"oblique\": \"A grammar stands behind that default for four lects only, each giving the ‑een/‑iin forms and no ‑aan/‑uun forms: Hijazi (Omar 1975, \"itneen\", \"talaatiin\"), Gulf (Qafisheh 1970, \"'iθneen\"), Egyptian (Dirr 1904, \"etnen, itnen\") and Najdi (Ingham 1994, p. 56, \"rajjālēn itnēn\" two men); see AR_LECT_FORMS for the full references. For Levantine, Mesopotamian, Moroccan, Tunisian and Libyan no grammar has been read, and the default is extrapolated from those four.\" The oblique is the case genitive of the ar writer"}
   },
   "entries": [
-    {"word": "اتنين", "role": "unit", "value": "2", "source": "Hijazi Arabic (acw): Omar 1975 p. 59 itneen; SADA n=79; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"},
-    {"word": "تلاتة", "role": "unit", "value": "3", "source": "Hijazi Arabic (acw): Omar 1975 p. 59 talaata; SADA n=69; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"},
-    {"word": "إحدعش", "role": "ten", "value": "11", "source": "Hijazi Arabic (acw): Omar 1975 p. 59 iHda9š; SADA n=22; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"},
-    {"word": "اتنعش", "role": "ten", "value": "12", "source": "Hijazi Arabic (acw): Omar 1975 p. 59 itna9š; SADA n=1; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"},
-    {"word": "تلاطعش", "role": "ten", "value": "13", "source": "Hijazi Arabic (acw): Omar 1975 p. 68 talaṭṭa9š; SADA n=1; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"},
-    {"word": "اربعطعش", "role": "ten", "value": "14", "source": "Hijazi Arabic (acw): Omar 1975 p. 68 arba9ṭa9š; SADA n=12; quoted from ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_LECT_FORMS (origin/dev f3f56a0). SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table"}
+    {"word": "اتنين", "role": "unit", "value": "2", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 59 (PDF p. 76), transliteration \"itneen\", Arabic column «اثنين». The spelling of ovos-number-parser AR_LECT_FORMS (origin/dev f3f56a0), \"Omar 1975 p. 59 itneen; SADA n=79\", from the transliteration"},
+    {"word": "تلاتة", "role": "unit", "value": "3", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 59 (PDF p. 76), transliteration \"talaata\", Arabic column «ثلاثة». The spelling of ovos-number-parser AR_LECT_FORMS (origin/dev f3f56a0), \"Omar 1975 p. 59 talaata; SADA n=69\", from the transliteration"},
+    {"word": "إحدعش", "role": "ten", "value": "11", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 59 (PDF p. 76), transliteration \"iHda9š\", Arabic column «إحدعش» printed with vowel marks"},
+    {"word": "اتنعش", "role": "ten", "value": "12", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 59 (PDF p. 76), transliteration \"itna9š\", Arabic column «إثنعش». The spelling of ovos-number-parser AR_LECT_FORMS (origin/dev f3f56a0), \"Omar 1975 p. 59 itna9š; SADA n=1\", from the transliteration"},
+    {"word": "تلاطعش", "role": "ten", "value": "13", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 68 (PDF p. 85), transliteration \"talaṭa9š\", Arabic column «ثلثعش». The spelling of ovos-number-parser AR_LECT_FORMS (origin/dev f3f56a0), \"Omar 1975 p. 68 talaṭṭa9š; SADA n=1\", from the transliteration; the table misquotes the page, which prints \"talaṭa9š\""},
+    {"word": "إثنعش", "role": "ten", "value": "12", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 59 (PDF p. 76), Arabic column «إثنعش», transliteration \"itna9š\", the Arabic printed with vowel marks"},
+    {"word": "ثلثعش", "role": "ten", "value": "13", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 68 (PDF p. 85), Arabic column «ثلثعش», transliteration \"talaṭa9š\""},
+    {"word": "اربعطعش", "role": "ten", "value": "14", "source": "Hijazi Arabic (acw): Omar, Saudi Arabic Basic Course (1975; Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf), printed p. 68 (PDF p. 85), transliteration \"arba9ṭa9š\", Arabic column «اربعتعش». The spelling of ovos-number-parser AR_LECT_FORMS (origin/dev f3f56a0), \"Omar 1975 p. 68 arba9ṭa9š; SADA n=12\", from the transliteration"}
   ],
   "writer": {
-    "source": "Hijazi Arabic (acw). ovos-number-parser, ovos_number_parser/numbers_ar.py, the table AR_LECT_FORMS (origin/dev f3f56a0), which says of each table: Hijazi Arabic (urban Jidda). Source: Margaret K. Omar, Saudi Arabic Basic Course: Urban Hijazi Dialect, Foreign Service Institute, 1975. SILVER: the scan Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf has no text layer, and its pages 59 and 68-69 were not read for this lexicon, so the forms are quoted from the ovos-number-parser table. The block holds the rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar, and so is the decimal word",
+    "source": "Hijazi Arabic (acw). ovos-number-parser, ovos_number_parser/numbers_ar.py, the table AR_LECT_FORMS (origin/dev f3f56a0), which says of each table: Hijazi Arabic (urban Jidda). Source: Margaret K. Omar, Saudi Arabic Basic Course: Urban Hijazi Dialect, Foreign Service Institute, 1975. The words are read from the page images of Papers/Languages/Semitic/Arabic/omar1975_fsi_saudi_hijazi_studenttext.pdf: printed p. 59 (PDF p. 76), p. 68 (PDF p. 85) and p. 69 (PDF p. 86). Each page prints an Arabic column beside the transliteration. The writer writes that column without its vowel marks and keeps the shadda of «ستّعش». The table spells its words from the transliteration («اتنين», «تلاطعش»), and the lexicon reads those spellings too. The block holds the rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar, and so is the decimal word",
     "rulesets": {
-      "unit-m-lect": {"source": "Hijazi Arabic (acw): the rule set unit-m of ar, with the words of the table: 2 «اتنين» (Omar 1975 p. 59 itneen; SADA n=79); 3 «تلاتة» (Omar 1975 p. 59 talaata; SADA n=69); 8 «تمنية» (Omar 1975 p. 59 tamanya; SADA n=12)", "rules": [
+      "unit-m-lect": {"source": "Hijazi Arabic (acw): the rule set unit-m of ar, with the words of the table: 2 «اثنين» (Omar 1975 printed p. 59 (PDF p. 76): Arabic column «اثنين», transliteration \"itneen\". The table writes «اتنين», \"Omar 1975 p. 59 itneen; SADA n=79\")", "rules": [
         {"value": "1", "text": "واحد;"},
-        {"value": "2", "text": "اتنين;"},
-        {"value": "3", "text": "تلاتة;"},
+        {"value": "2", "text": "اثنين;"},
+        {"value": "3", "text": "ثلاثة;"},
         {"value": "4", "text": "أربعة;"},
         {"value": "5", "text": "خمسة;"},
         {"value": "6", "text": "ستة;"},
         {"value": "7", "text": "سبعة;"},
-        {"value": "8", "text": "تمنية;"},
+        {"value": "8", "text": "ثمانية;"},
         {"value": "9", "text": "تسعة;"},
         {"value": "10", "text": "عشرة;"}
       ]},
-      "teen-m-lect": {"source": "Hijazi Arabic (acw): the rule set teen-m of ar, with the words of the table: 11 «إحدعش» (Omar 1975 p. 59 iHda9š; SADA n=22); 12 «اتنعش» (Omar 1975 p. 59 itna9š; SADA n=1); 13 «تلاطعش» (Omar 1975 p. 68 talaṭṭa9š; SADA n=1); 14 «اربعطعش» (Omar 1975 p. 68 arba9ṭa9š; SADA n=12); 15 «خمسطعش» (Omar 1975 p. 68 xamasṭa9š; SADA n=36); 16 «سطعش» (Omar 1975 p. 68 siṭṭa9š; SADA n=5); 17 «سبعطعش» (Omar 1975 p. 68 saba9ṭa9š; SADA n=28); 18 «تمنطعش» (Omar 1975 p. 68 tamanṭa9š; SADA n=2); 19 «تسعطعش» (Omar 1975 p. 68 tisa9ṭa9š; SADA n=11)", "rules": [
+      "teen-m-lect": {"source": "Hijazi Arabic (acw): the rule set teen-m of ar, with the words of the table: 11 «إحدعش» (Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إحدعش», transliteration \"iHda9š\", the Arabic printed with vowel marks. The table writes «إحدعش», \"Omar 1975 p. 59 iHda9š; SADA n=22\"); 12 «إثنعش» (Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إثنعش», transliteration \"itna9š\". The table writes «اتنعش», \"Omar 1975 p. 59 itna9š; SADA n=1\"); 13 «ثلثعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلثعش», transliteration \"talaṭa9š\". The table writes «تلاطعش», \"Omar 1975 p. 68 talaṭṭa9š; SADA n=1\": it misquotes the page, which prints \"talaṭa9š\"); 14 «اربعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «اربعتعش», transliteration \"arba9ṭa9š\". The table writes «اربعطعش», \"Omar 1975 p. 68 arba9ṭa9š; SADA n=12\"); 15 «خمستعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «خمستعش», transliteration \"xamasṭa9š\". The table writes «خمسطعش», \"Omar 1975 p. 68 xamasṭa9š; SADA n=36\"); 16 «ستّعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ستّعش», transliteration \"siṭṭa9š\", the Arabic printed with the shadda. The table writes «سطعش», \"Omar 1975 p. 68 siṭṭa9š; SADA n=5\"); 17 «سبعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «سبعتعش», transliteration \"saba9ṭa9š\". The table writes «سبعطعش», \"Omar 1975 p. 68 saba9ṭa9š; SADA n=28\"); 18 «ثمنتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمنتعش», transliteration \"tamanṭa9š\". The table writes «تمنطعش», \"Omar 1975 p. 68 tamanṭa9š; SADA n=2\"); 19 «تسعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «تسعتعش», transliteration \"tisa9ṭa9š\". The table writes «تسعطعش», \"Omar 1975 p. 68 tisa9ṭa9š; SADA n=11\")", "rules": [
         {"value": "11", "text": "إحدعش;"},
-        {"value": "12", "text": "اتنعش;"},
-        {"value": "13", "text": "تلاطعش;"},
-        {"value": "14", "text": "اربعطعش;"},
-        {"value": "15", "text": "خمسطعش;"},
-        {"value": "16", "text": "سطعش;"},
-        {"value": "17", "text": "سبعطعش;"},
-        {"value": "18", "text": "تمنطعش;"},
-        {"value": "19", "text": "تسعطعش;"}
+        {"value": "12", "text": "إثنعش;"},
+        {"value": "13", "text": "ثلثعش;"},
+        {"value": "14", "text": "اربعتعش;"},
+        {"value": "15", "text": "خمستعش;"},
+        {"value": "16", "text": "ستّعش;"},
+        {"value": "17", "text": "سبعتعش;"},
+        {"value": "18", "text": "ثمنتعش;"},
+        {"value": "19", "text": "تسعتعش;"}
       ]},
-      "below-100-mm-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-mm of ar, with the words of the table: 30 «تلاتين» (Omar 1975 p. 68 talaatiin; SADA n=26); 80 «تمانين» (Omar 1975 p. 68 tamaniin; SADA n=14). It calls teen-m-lect, unit-m-lect", "rules": [
+      "below-100-mm-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-mm of ar, with the words of the table: 30 «ثلاثين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلاثين», transliteration \"talaatiin\". The table writes «تلاتين», \"Omar 1975 p. 68 talaatiin; SADA n=26\"); 80 «ثمانين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمانين», transliteration \"tamaniin\". The table writes «تمانين», \"Omar 1975 p. 68 tamaniin; SADA n=14\"). It calls teen-m-lect, unit-m-lect", "rules": [
         {"value": "1", "text": "=%unit-m-lect=;"},
         {"value": "11", "text": "=%teen-m-lect=;"},
         {"value": "20", "text": "[→%unit-m-lect→ و]عشرون;"},
-        {"value": "30", "text": "[→%unit-m-lect→ و]تلاتين;"},
+        {"value": "30", "text": "[→%unit-m-lect→ و]ثلاثين;"},
         {"value": "40", "text": "[→%unit-m-lect→ و]أربعون;"},
         {"value": "50", "text": "[→%unit-m-lect→ و]خمسون;"},
         {"value": "60", "text": "[→%unit-m-lect→ و]ستون;"},
         {"value": "70", "text": "[→%unit-m-lect→ و]سبعون;"},
-        {"value": "80", "text": "[→%unit-m-lect→ و]تمانين;"},
+        {"value": "80", "text": "[→%unit-m-lect→ و]ثمانين;"},
         {"value": "90", "text": "[→%unit-m-lect→ و]تسعون;"}
       ]},
-      "below-1000-mm-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "below-1000-mm-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "below-1000-mm-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "below-1000-mm-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "below-1000-mm-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "below-1000-mm-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "below-1000-mm-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "below-1000-mm-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "below-100-ff-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-ff of ar, with the words of the table: 30 «تلاتين» (Omar 1975 p. 68 talaatiin; SADA n=26); 80 «تمانين» (Omar 1975 p. 68 tamaniin; SADA n=14)", "rules": [
+      "below-100-ff-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-ff of ar, with the words of the table: 30 «ثلاثين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلاثين», transliteration \"talaatiin\". The table writes «تلاتين», \"Omar 1975 p. 68 talaatiin; SADA n=26\"); 80 «ثمانين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمانين», transliteration \"tamaniin\". The table writes «تمانين», \"Omar 1975 p. 68 tamaniin; SADA n=14\")", "rules": [
         {"value": "1", "text": "=%unit-f=;"},
         {"value": "11", "text": "=%teen-f=;"},
         {"value": "20", "text": "[→%unit-f→ و]عشرون;"},
-        {"value": "30", "text": "[→%unit-f→ و]تلاتين;"},
+        {"value": "30", "text": "[→%unit-f→ و]ثلاثين;"},
         {"value": "40", "text": "[→%unit-f→ و]أربعون;"},
         {"value": "50", "text": "[→%unit-f→ و]خمسون;"},
         {"value": "60", "text": "[→%unit-f→ و]ستون;"},
         {"value": "70", "text": "[→%unit-f→ و]سبعون;"},
-        {"value": "80", "text": "[→%unit-f→ و]تمانين;"},
+        {"value": "80", "text": "[→%unit-f→ و]ثمانين;"},
         {"value": "90", "text": "[→%unit-f→ و]تسعون;"}
       ]},
-      "below-1000-ff-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-lect", "rules": [
+      "below-1000-ff-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-ff-lect", "rules": [
         {"value": "1", "text": "=%below-100-ff-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-ff-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-ff-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-ff-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-ff-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-ff-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-ff-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-ff-lect→];"}
       ]},
-      "below-1000-ff-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-lect", "rules": [
+      "below-1000-ff-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-ff-lect", "rules": [
         {"value": "1", "text": "=%below-100-ff-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-ff-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-ff-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-ff-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-ff-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-ff-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-ff-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-ff-lect→];"}
       ]},
-      "below-1000-ff-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-lect", "rules": [
+      "below-1000-ff-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-ff-lect", "rules": [
         {"value": "1", "text": "=%below-100-ff-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-ff-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-ff-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-ff-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-ff-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-ff-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-ff-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-ff-lect→];"}
       ]},
-      "below-1000-ff-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-lect", "rules": [
+      "below-1000-ff-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-ff-lect", "rules": [
         {"value": "1", "text": "=%below-100-ff-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-ff-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-ff-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-ff-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-ff-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-ff-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-ff-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-ff-lect→];"}
       ]},
-      "below-100-fm-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-fm of ar, with the words of the table: 30 «تلاتين» (Omar 1975 p. 68 talaatiin; SADA n=26); 80 «تمانين» (Omar 1975 p. 68 tamaniin; SADA n=14). It calls unit-m-lect", "rules": [
+      "below-100-fm-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-fm of ar, with the words of the table: 30 «ثلاثين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلاثين», transliteration \"talaatiin\". The table writes «تلاتين», \"Omar 1975 p. 68 talaatiin; SADA n=26\"); 80 «ثمانين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمانين», transliteration \"tamaniin\". The table writes «تمانين», \"Omar 1975 p. 68 tamaniin; SADA n=14\"). It calls unit-m-lect", "rules": [
         {"value": "1", "text": "=%unit-f=;"},
         {"value": "11", "text": "=%teen-f=;"},
         {"value": "20", "text": "[→%unit-m-lect→ و]عشرون;"},
-        {"value": "30", "text": "[→%unit-m-lect→ و]تلاتين;"},
+        {"value": "30", "text": "[→%unit-m-lect→ و]ثلاثين;"},
         {"value": "40", "text": "[→%unit-m-lect→ و]أربعون;"},
         {"value": "50", "text": "[→%unit-m-lect→ و]خمسون;"},
         {"value": "60", "text": "[→%unit-m-lect→ و]ستون;"},
         {"value": "70", "text": "[→%unit-m-lect→ و]سبعون;"},
-        {"value": "80", "text": "[→%unit-m-lect→ و]تمانين;"},
+        {"value": "80", "text": "[→%unit-m-lect→ و]ثمانين;"},
         {"value": "90", "text": "[→%unit-m-lect→ و]تسعون;"}
       ]},
-      "below-1000-fm-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-fm of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-fm-lect", "rules": [
+      "below-1000-fm-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-fm of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-fm-lect", "rules": [
         {"value": "1", "text": "=%below-100-fm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-fm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-fm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-fm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-fm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-fm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-fm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-fm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-fm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-fm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-fm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-fm-lect→];"}
       ]},
-      "below-1000-fm-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-fm-maia of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-fm-lect", "rules": [
+      "below-1000-fm-maia-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-fm-maia of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-fm-lect", "rules": [
         {"value": "1", "text": "=%below-100-fm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-fm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-fm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-fm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-fm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-fm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-fm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-fm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-fm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-fm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-fm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-fm-lect→];"}
       ]},
-      "count-lect": {"source": "Hijazi Arabic (acw): the rule set count of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "count-lect": {"source": "Hijazi Arabic (acw): the rule set count of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "count-joined-lect": {"source": "Hijazi Arabic (acw): the rule set count-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "count-joined-lect": {"source": "Hijazi Arabic (acw): the rule set count-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "count-maia-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "count-maia-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "count-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-lect", "rules": [
+      "count-maia-joined-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-joined of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-lect→];"}
       ]},
-      "unit-m-o-lect": {"source": "Hijazi Arabic (acw): the rule set unit-m-o of ar, with the words of the table: 2 «اتنين» (Omar 1975 p. 59 itneen; SADA n=79); 3 «تلاتة» (Omar 1975 p. 59 talaata; SADA n=69); 8 «تمنية» (Omar 1975 p. 59 tamanya; SADA n=12)", "rules": [
-        {"value": "1", "text": "واحد;"},
-        {"value": "2", "text": "اتنين;"},
-        {"value": "3", "text": "تلاتة;"},
-        {"value": "4", "text": "أربعة;"},
-        {"value": "5", "text": "خمسة;"},
-        {"value": "6", "text": "ستة;"},
-        {"value": "7", "text": "سبعة;"},
-        {"value": "8", "text": "تمنية;"},
-        {"value": "9", "text": "تسعة;"},
-        {"value": "10", "text": "عشرة;"}
-      ]},
-      "teen-m-o-lect": {"source": "Hijazi Arabic (acw): the rule set teen-m-o of ar, with the words of the table: 11 «إحدعش» (Omar 1975 p. 59 iHda9š; SADA n=22); 12 «اتنعش» (Omar 1975 p. 59 itna9š; SADA n=1); 13 «تلاطعش» (Omar 1975 p. 68 talaṭṭa9š; SADA n=1); 14 «اربعطعش» (Omar 1975 p. 68 arba9ṭa9š; SADA n=12); 15 «خمسطعش» (Omar 1975 p. 68 xamasṭa9š; SADA n=36); 16 «سطعش» (Omar 1975 p. 68 siṭṭa9š; SADA n=5); 17 «سبعطعش» (Omar 1975 p. 68 saba9ṭa9š; SADA n=28); 18 «تمنطعش» (Omar 1975 p. 68 tamanṭa9š; SADA n=2); 19 «تسعطعش» (Omar 1975 p. 68 tisa9ṭa9š; SADA n=11)", "rules": [
+      "teen-m-o-lect": {"source": "Hijazi Arabic (acw): the rule set teen-m-o of ar, with the words of the table: 11 «إحدعش» (Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إحدعش», transliteration \"iHda9š\", the Arabic printed with vowel marks. The table writes «إحدعش», \"Omar 1975 p. 59 iHda9š; SADA n=22\"); 12 «إثنعش» (Omar 1975 printed p. 59 (PDF p. 76): Arabic column «إثنعش», transliteration \"itna9š\". The table writes «اتنعش», \"Omar 1975 p. 59 itna9š; SADA n=1\"); 13 «ثلثعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثلثعش», transliteration \"talaṭa9š\". The table writes «تلاطعش», \"Omar 1975 p. 68 talaṭṭa9š; SADA n=1\": it misquotes the page, which prints \"talaṭa9š\"); 14 «اربعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «اربعتعش», transliteration \"arba9ṭa9š\". The table writes «اربعطعش», \"Omar 1975 p. 68 arba9ṭa9š; SADA n=12\"); 15 «خمستعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «خمستعش», transliteration \"xamasṭa9š\". The table writes «خمسطعش», \"Omar 1975 p. 68 xamasṭa9š; SADA n=36\"); 16 «ستّعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ستّعش», transliteration \"siṭṭa9š\", the Arabic printed with the shadda. The table writes «سطعش», \"Omar 1975 p. 68 siṭṭa9š; SADA n=5\"); 17 «سبعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «سبعتعش», transliteration \"saba9ṭa9š\". The table writes «سبعطعش», \"Omar 1975 p. 68 saba9ṭa9š; SADA n=28\"); 18 «ثمنتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ثمنتعش», transliteration \"tamanṭa9š\". The table writes «تمنطعش», \"Omar 1975 p. 68 tamanṭa9š; SADA n=2\"); 19 «تسعتعش» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «تسعتعش», transliteration \"tisa9ṭa9š\". The table writes «تسعطعش», \"Omar 1975 p. 68 tisa9ṭa9š; SADA n=11\")", "rules": [
         {"value": "11", "text": "إحدعش;"},
-        {"value": "12", "text": "اتنعش;"},
-        {"value": "13", "text": "تلاطعش;"},
-        {"value": "14", "text": "اربعطعش;"},
-        {"value": "15", "text": "خمسطعش;"},
-        {"value": "16", "text": "سطعش;"},
-        {"value": "17", "text": "سبعطعش;"},
-        {"value": "18", "text": "تمنطعش;"},
-        {"value": "19", "text": "تسعطعش;"}
+        {"value": "12", "text": "إثنعش;"},
+        {"value": "13", "text": "ثلثعش;"},
+        {"value": "14", "text": "اربعتعش;"},
+        {"value": "15", "text": "خمستعش;"},
+        {"value": "16", "text": "ستّعش;"},
+        {"value": "17", "text": "سبعتعش;"},
+        {"value": "18", "text": "ثمنتعش;"},
+        {"value": "19", "text": "تسعتعش;"}
       ]},
-      "below-100-mm-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-mm-o of ar, with the words of the table: 30 «تلاتين» (Omar 1975 p. 68 talaatiin; SADA n=26); 80 «تمانين» (Omar 1975 p. 68 tamaniin; SADA n=14). It calls teen-m-o-lect, unit-m-o-lect", "rules": [
-        {"value": "1", "text": "=%unit-m-o-lect=;"},
+      "below-100-mm-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-mm-o of ar. It calls teen-m-o-lect", "rules": [
+        {"value": "1", "text": "=%unit-m-o=;"},
         {"value": "11", "text": "=%teen-m-o-lect=;"},
-        {"value": "20", "text": "[→%unit-m-o-lect→ و]عشرين;"},
-        {"value": "30", "text": "[→%unit-m-o-lect→ و]تلاتين;"},
-        {"value": "40", "text": "[→%unit-m-o-lect→ و]أربعين;"},
-        {"value": "50", "text": "[→%unit-m-o-lect→ و]خمسين;"},
-        {"value": "60", "text": "[→%unit-m-o-lect→ و]ستين;"},
-        {"value": "70", "text": "[→%unit-m-o-lect→ و]سبعين;"},
-        {"value": "80", "text": "[→%unit-m-o-lect→ و]تمانين;"},
-        {"value": "90", "text": "[→%unit-m-o-lect→ و]تسعين;"}
+        {"value": "20", "text": "[→%unit-m-o→ و]عشرين;"},
+        {"value": "30", "text": "[→%unit-m-o→ و]ثلاثين;"},
+        {"value": "40", "text": "[→%unit-m-o→ و]أربعين;"},
+        {"value": "50", "text": "[→%unit-m-o→ و]خمسين;"},
+        {"value": "60", "text": "[→%unit-m-o→ و]ستين;"},
+        {"value": "70", "text": "[→%unit-m-o→ و]سبعين;"},
+        {"value": "80", "text": "[→%unit-m-o→ و]ثمانين;"},
+        {"value": "90", "text": "[→%unit-m-o→ و]تسعين;"}
       ]},
-      "below-1000-mm-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "below-1000-mm-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "below-1000-mm-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "below-1000-mm-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "below-1000-mm-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "below-1000-mm-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "below-1000-mm-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "below-1000-mm-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-mm-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "below-100-ff-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-100-ff-o of ar, with the words of the table: 30 «تلاتين» (Omar 1975 p. 68 talaatiin; SADA n=26); 80 «تمانين» (Omar 1975 p. 68 tamaniin; SADA n=14)", "rules": [
-        {"value": "1", "text": "=%unit-f-o=;"},
-        {"value": "11", "text": "=%teen-f-o=;"},
-        {"value": "20", "text": "[→%unit-f-o→ و]عشرين;"},
-        {"value": "30", "text": "[→%unit-f-o→ و]تلاتين;"},
-        {"value": "40", "text": "[→%unit-f-o→ و]أربعين;"},
-        {"value": "50", "text": "[→%unit-f-o→ و]خمسين;"},
-        {"value": "60", "text": "[→%unit-f-o→ و]ستين;"},
-        {"value": "70", "text": "[→%unit-f-o→ و]سبعين;"},
-        {"value": "80", "text": "[→%unit-f-o→ و]تمانين;"},
-        {"value": "90", "text": "[→%unit-f-o→ و]تسعين;"}
+      "below-1000-ff-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\")", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مية[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "ميتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمية[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o→];"}
       ]},
-      "below-1000-ff-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-o-lect", "rules": [
-        {"value": "1", "text": "=%below-100-ff-o-lect=;"},
-        {"value": "100", "text": "مية[ و→%below-100-ff-o-lect→];"},
-        {"value": "200", "text": "ميتين[ و→%below-100-ff-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "600", "text": "ستمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o-lect→];"}
+      "below-1000-ff-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\")", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مية[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "ميتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمية[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o→];"}
       ]},
-      "below-1000-ff-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-o-lect", "rules": [
-        {"value": "1", "text": "=%below-100-ff-o-lect=;"},
-        {"value": "100", "text": "مية[ و→%below-100-ff-o-lect→];"},
-        {"value": "200", "text": "ميتين[ و→%below-100-ff-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "600", "text": "ستمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o-lect→];"}
+      "below-1000-ff-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\")", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مية[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "ميتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمية[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o→];"}
       ]},
-      "below-1000-ff-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-o-lect", "rules": [
-        {"value": "1", "text": "=%below-100-ff-o-lect=;"},
-        {"value": "100", "text": "مية[ و→%below-100-ff-o-lect→];"},
-        {"value": "200", "text": "ميتين[ و→%below-100-ff-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "600", "text": "ستمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o-lect→];"}
+      "below-1000-ff-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\")", "rules": [
+        {"value": "1", "text": "=%below-100-ff-o=;"},
+        {"value": "100", "text": "مية[ و→%below-100-ff-o→];"},
+        {"value": "200", "text": "ميتين[ و→%below-100-ff-o→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-ff-o→];"},
+        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o→];"},
+        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o→];"},
+        {"value": "600", "text": "ستمية[ و→%below-100-ff-o→];"},
+        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-ff-o→];"},
+        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o→];"}
       ]},
-      "below-1000-ff-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set below-1000-ff-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-ff-o-lect", "rules": [
-        {"value": "1", "text": "=%below-100-ff-o-lect=;"},
-        {"value": "100", "text": "مية[ و→%below-100-ff-o-lect→];"},
-        {"value": "200", "text": "ميتين[ و→%below-100-ff-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "400", "text": "اربعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "500", "text": "خمسمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "600", "text": "ستمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "700", "text": "سبعمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-ff-o-lect→];"},
-        {"value": "900", "text": "تسعمية[ و→%below-100-ff-o-lect→];"}
-      ]},
-      "count-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "count-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "count-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "count-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "count-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "count-maia-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "count-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 p. 68 miyya; SADA n=2154); 200 «ميتين» (Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800); 300 «تلتمية» (Omar 1975 p. 69 talatmiyya; SADA n=13); 400 «اربعمية» (Omar 1975 p. 69 arba9miyya; SADA n=70); 500 «خمسمية» (Omar 1975 p. 69 xamsmiyya; SADA n=514); 600 «ستمية» (Omar 1975 p. 69 sittmiyya; SADA n=37); 700 «سبعمية» (Omar 1975 p. 69 sab9miyya; SADA n=79); 800 «تمنمية» (Omar 1975 p. 69 tamanmiyya; SADA n=1); 900 «تسعمية» (Omar 1975 p. 69 tis9miyya; SADA n=110). It calls below-100-mm-o-lect", "rules": [
+      "count-maia-joined-o-lect": {"source": "Hijazi Arabic (acw): the rule set count-maia-joined-o of ar, with the words of the table: 100 «مية» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «مية», transliteration \"miyya\". The table writes «مية», \"Omar 1975 p. 68 miyya; SADA n=2154\"); 200 «ميتين» (Omar 1975 printed p. 68 (PDF p. 85): Arabic column «ميتين», transliteration \"miyyateen*\"; p. 69: \"*A common alternate form is /miiteen/\". The table writes «ميتين», \"Omar 1975 p. 69 miyyateen, \"a common alternate form is /miiteen/\"; SADA n=800\"); 300 «ثلثمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثلثمية», transliteration \"talatmiyya\". The table writes «تلتمية», \"Omar 1975 p. 69 talatmiyya; SADA n=13\"); 400 «اربعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «اربعمية», transliteration \"arba9miyya\". The table writes «اربعمية», \"Omar 1975 p. 69 arba9miyya; SADA n=70\"); 500 «خمسمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «خمسمية», transliteration \"xamsmiyya*\". The table writes «خمسمية», \"Omar 1975 p. 69 xamsmiyya; SADA n=514\"); 600 «ستمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ستمية», transliteration \"sittmiyya*\"; the printed cell shows no dots under its ي. The table writes «ستمية», \"Omar 1975 p. 69 sittmiyya; SADA n=37\"); 700 «سبعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «سبعمية», transliteration \"sab9miyya*\". The table writes «سبعمية», \"Omar 1975 p. 69 sab9miyya; SADA n=79\"); 800 «ثمنمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «ثمنمية», transliteration \"tamanmiyya*\". The table writes «تمنمية», \"Omar 1975 p. 69 tamanmiyya; SADA n=1\"); 900 «تسعمية» (Omar 1975 printed p. 69 (PDF p. 86): Arabic column «تسعمية», transliteration \"tis9miyya*\". The table writes «تسعمية», \"Omar 1975 p. 69 tis9miyya; SADA n=110\"). It calls below-100-mm-o-lect", "rules": [
         {"value": "1", "text": "=%below-100-mm-o-lect=;"},
         {"value": "100", "text": "مية[ و→%below-100-mm-o-lect→];"},
         {"value": "200", "text": "ميتين[ و→%below-100-mm-o-lect→];"},
-        {"value": "300", "text": "تلتمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "300", "text": "ثلثمية[ و→%below-100-mm-o-lect→];"},
         {"value": "400", "text": "اربعمية[ و→%below-100-mm-o-lect→];"},
         {"value": "500", "text": "خمسمية[ و→%below-100-mm-o-lect→];"},
         {"value": "600", "text": "ستمية[ و→%below-100-mm-o-lect→];"},
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-lect→];"},
-        {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
+        {"value": "800", "text": "ثمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
       "cardinal-m": {"source": "Hijazi Arabic (acw): the rule set cardinal-m of ar. It calls below-1000-mm-lect, count-lect, unit-m-lect", "rules": [
