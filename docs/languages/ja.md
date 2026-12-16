@@ -33,10 +33,10 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 
 ## Limits
 
-- "・" is the decimal mark of CLDR, and numtag reads no decimal.
-- numtag reads no "兆" (10^12) and no "京" (10^16). The writer writes numbers below 10^12.
-- The financial numerals ("壱", "弐", "参", "拾") read no number.
+- The writer writes numbers below 10^12.
 - The words of `unspaced_word` are glosses after デジタル大辞泉, with no saved copy quoted. They are marked SILVER in the lexicon.
+
+[../known-defects.md](../known-defects.md) lists each Japanese reading that numtag gets wrong today, with its issue.
 
 ---
 [← Chinese](zh.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)

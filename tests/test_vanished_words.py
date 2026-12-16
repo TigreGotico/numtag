@@ -1,8 +1,10 @@
 """No number word vanishes.
 
 A token of a gold row that is a word of a lexicon entry and that a gold mention covers must also be covered by a
-mention of tag_numbers. A token that no gold mention covers is no number in that row, so it is free. A token is a
-run of word characters, so an entry of more than one word or a script with no spaces is not checked here.
+mention of tag_numbers. A token that no gold mention covers is no number in that row, so it is free. In a script with
+spaces a token is a run of word characters and combining marks, looked up with the fold of the lexicon. In a lexicon
+with `word_spaces` false (ja, zh) the scan takes the longest entry word at each character. An entry of more than one
+word is not checked.
 """
 import json
 import re
@@ -12,11 +14,12 @@ from pathlib import Path
 import pytest
 
 from numtag import tag_numbers
-from numtag.tokenize import fold
+from numtag.lexicon import load
+from numtag.tokenize import _combining_marks
 
 ROOT = Path(__file__).parent.parent
 GOLD = ROOT / "tests" / "gold"
-WORD = re.compile(r"\w+")
+MARKS = _combining_marks()
 
 # The gold rows where a number word vanishes today, each with its open issue.
 KNOWN = {
@@ -29,28 +32,44 @@ KNOWN = {
 
 @cache
 def number_words(lang: str) -> frozenset[str]:
-    """The folded one-word entries of a lexicon and of each lexicon that it extends."""
+    """The lookup forms of the one-word entries of a lexicon and of each lexicon that it extends."""
+    script = load(lang).script
     words: set[str] = set()
-    while lang:
-        data = json.loads((ROOT / "numtag" / "lexicon" / f"{lang}.json").read_text(encoding="utf-8"))
-        words |= {fold(entry["word"]) for entry in data.get("entries", []) if " " not in entry["word"]}
-        lang = data.get("extends")
+    name = lang
+    while name:
+        data = json.loads((ROOT / "numtag" / "lexicon" / f"{name}.json").read_text(encoding="utf-8"))
+        words |= {form for entry in data.get("entries", []) if " " not in entry["word"]
+                  for form in script.lexicon_forms(entry["word"])}
+        name = data.get("extends")
     return frozenset(words)
+
+
+def number_tokens(text: str, lang: str) -> list[tuple[int, int, str]]:
+    """(start, end, words) of each number word of ``text``."""
+    lexicon, words = load(lang), number_words(lang)
+    fold = lexicon.script.fold
+    if lexicon.word_spaces:
+        token = re.compile(rf"[\w{MARKS}{re.escape(lexicon.script.word_chars)}]+")
+        return [(m.start(), m.end(), m.group()) for m in token.finditer(text) if fold(m.group()) in words]
+    found, start, longest = [], 0, max(map(len, words))
+    while start < len(text):
+        end = next((start + n for n in range(min(longest, len(text) - start), 0, -1)
+                    if fold(text[start:start + n]) in words), None)
+        if end is None:
+            start += 1
+            continue
+        found.append((start, end, text[start:end]))
+        start = end
+    return found
 
 
 def vanished(text: str, lang: str, gold: list[tuple[int, int]] | None) -> list[str]:
     """The number words of ``text`` that a gold span covers and no mention covers. With ``gold`` None, every
     number word is a number."""
     spans = [m.char_span for m in tag_numbers(text, lang)]
-    lost = []
-    for token in WORD.finditer(text):
-        start, end = token.span()
-        if fold(token.group()) not in number_words(lang):
-            continue
-        expected = gold is None or any(s < end and start < e for s, e in gold)
-        if expected and not any(s < end and start < e for s, e in spans):
-            lost.append(token.group())
-    return lost
+    return [word for start, end, word in number_tokens(text, lang)
+            if (gold is None or any(s < end and start < e for s, e in gold))
+            and not any(s < end and start < e for s, e in spans)]
 
 
 def gold_rows():

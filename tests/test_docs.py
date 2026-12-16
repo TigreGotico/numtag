@@ -24,6 +24,7 @@ from pathlib import Path
 from unittest import mock
 
 import numtag
+import numtag.tagger
 from numtag.tagger import lexicon_name
 
 ROOT = Path(__file__).parent.parent
@@ -96,7 +97,7 @@ def examples() -> tuple[tuple, tuple]:
         return original(text, lang, **options)
 
     outcomes = []
-    with mock.patch.object(numtag, "tag_numbers", recorded):
+    with mock.patch.object(numtag, "tag_numbers", recorded), mock.patch.object(numtag.tagger, "tag_numbers", recorded):
         for path in FILES:
             blocks = fenced(path)
             names: dict = {}

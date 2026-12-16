@@ -13,6 +13,7 @@ import argparse
 import contextlib
 import functools
 import io
+import os
 import re
 import sys
 import unittest
@@ -212,6 +213,8 @@ def collect(run: bool) -> Recorder:
     import pytest
     recorder = Recorder(run)
     flags = ["-q", "-p", "no:cacheprovider", "--no-header", "-rN"] + ([] if run else ["--collect-only"])
+    # No third-party plugin (pytest-randomly, xdist) may change which tests run or their order.
+    os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
     output = io.StringIO()
     with contextlib.redirect_stdout(output):
         code = pytest.main([*flags, str(ROOT / "tests")], plugins=[recorder])
@@ -225,7 +228,7 @@ def page(rows: list[dict]) -> str:
     issues = {n for row in rows for n in row["issues"]}
     lines = [HEAD, f"{len(rows)} strict xfails name {len(issues)} open issues.\n",
              "| Issue | Language | Input | Expected | Actual | Test |", "|---|---|---|---|---|---|"]
-    for row in sorted(rows, key=lambda r: (r["issues"], r["test"], r["input"], r["expected"], r["actual"])):
+    for row in sorted(rows, key=lambda r: (r["issues"], r["test"], r["lang"], r["input"], r["expected"], r["actual"])):
         links = ", ".join(f"[#{n}]({REPO}{n})" for n in row["issues"])
         lines.append(f"| {links} | {row['lang'] or '-'} | {cell(row['input'])} | {cell(row['expected'])} "
                      f"| {cell(row['actual'])} | {cell(row['test'])} |")
