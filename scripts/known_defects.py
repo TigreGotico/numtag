@@ -170,7 +170,8 @@ class Recorder:
             return
         reason = item.get_closest_marker("xfail").kwargs.get("reason", "")
         issues = sorted({int(n) for n in ISSUE.findall(reason)})
-        self.rows.append({"test": item.nodeid.partition("[")[0], "issues": issues, **self.describe(call.excinfo.value)})
+        self.rows.append({"test": item.nodeid.partition("[")[0], "issues": issues,
+                          **self.describe(call.excinfo.value)})
 
     def describe(self, error) -> dict:
         lang, given = "", "no call"
