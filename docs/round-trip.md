@@ -18,13 +18,13 @@ This page tells you which spellings of `spell` the reader `tag_numbers` reads ba
 
 ```python
 >>> from numtag import spell, tag_numbers
->>> [s.text for s in spell("1/11", "ca")]
-['un onzè']
->>> [(m.kind.value, m.value) for m in tag_numbers("un onzè", "ca")]
-[('cardinal', '1'), ('ordinal', '11')]
+>>> [s.text for s in spell("3/5", "ca")]
+['tres cinquens']
+>>> [(m.text, m.kind.value, m.value) for m in tag_numbers("tres cinquens", "ca")]
+[('tres cinquens', 'fraction', '0.6')]
 ```
 
-The writer spells 1/11, but the reader finds two numbers. This spelling fails the round trip.
+The reader finds one mention that covers the whole spelling, with the value 3/5. This spelling passes the round trip. [known-defects.md](known-defects.md) lists the spellings that fail and have a strict xfail, such as "un onzè" for 1/11 in Catalan.
 
 ## What a pass is
 
@@ -126,29 +126,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 
-`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change. A ceiling above zero is a count of open failures, not a target: the issues in [Known causes](#known-causes) are the work that remains.
-
-## Known causes
-
-| Languages | Spelling | What the reader finds | Issue |
-|---|---|---|---|
-| ca, fr, id, it, kab, ms, nl, oc, pt, ru | a fraction with a denominator over 20, or an ordinal word as denominator: "un onzè", "un onzième" | a cardinal and an ordinal | #295 |
-| eu | a denominator over 20: "hogeita baten bat" | the cardinal 1 only | #295 |
-| pl | a denominator over 20: "jedna dwudziesta pierwsza" | the fraction 0.05 and the ordinal 1 | #295 |
-| de, de-CH, de-LI | "drei Halbe" | 3 and 0.5 | no issue |
-| es, gl, pt | "tres medios", "três meios" | the cardinal 3 only | no issue |
-| ro | an ordinal with its particle: "al doilea" | the ordinal without "al", so the mention does not span the spelling | #263 |
-| ro | "o jumătate" | 1 and 0.5 | no issue |
-| bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
-| en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
-| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
-| ar, acw, aeb, afb, apc, arq, ars, ary, arz | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
-| da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
-| eo | a singular scale noun with no count: "miliono", "biliono" | no number | #898 |
-| mt | a unit that ends in U+02BC, alone or before a scale word: "erbaʼ", "erbaʼ miljuni" | the unit only, and the span stops before the apostrophe | #899 |
+`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change. A ceiling above zero is a count of open failures, not a target. [known-defects.md](known-defects.md) lists the failed spellings that a strict xfail holds, with their issues.
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
 
 ---
-[← Benchmarks](benchmarks.md) · [Home](index.md)
+[← Benchmarks](benchmarks.md) · [Home](index.md) · [Known defects →](known-defects.md)

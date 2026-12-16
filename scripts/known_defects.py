@@ -244,6 +244,9 @@ def main() -> int:
     args = parser.parse_args()
     recorder = collect(run=not args.collect)
     bad = bad_items(recorder) + [f"{nodeid}: passes" for nodeid in recorder.xpassed]
+    if args.collect:
+        for nodeid, _, _ in recorder.items:
+            print(f"XFAIL {nodeid}")
     for line in bad:
         print(f"BAD {line}")
     print(f"{len(recorder.items)} xfail tests in, {len(recorder.rows)} rows out")

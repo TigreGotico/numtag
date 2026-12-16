@@ -38,7 +38,6 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 ## Limits
 
 - "একটা" and "একটি" also mark an indefinite noun ("a"), but they read as the number 1.
-- The reader does not read "ঋণ" as minus, because "ঋণ" also means "loan": "ঋণ পাঁচ" reads as 5. The writer writes -5 as "ঋণ পাঁচ" (CLDR RBNF `bn`: `-x: ঋণ >>;`).
 - The writer writes ordinals past 10 only with "তম". It reads the Sanskrit ordinals but does not write them.
 - No saved Bengali source spells the digits after "দশমিক". The writer reads each digit as one cardinal.
 - The writer writes 1/2 as "আধা", a fraction of 3 or 4 with the named part ("দুই-তৃতীয়াংশ"), and every other fraction with "ভাগের" ("একশো ভাগের ছয় ভাগ"). It does not write "শতকরা".

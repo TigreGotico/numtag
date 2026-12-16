@@ -11,12 +11,20 @@ the docs is never written from memory.
 """
 import contextlib
 import doctest
+import functools
 import io
 import json
 import os
 import re
+import subprocess
+import sys
 import unittest
+from collections import Counter
 from pathlib import Path
+from unittest import mock
+
+import numtag
+from numtag.tagger import lexicon_name
 
 ROOT = Path(__file__).parent.parent
 #: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
@@ -76,9 +84,19 @@ def quotes(path: Path) -> list[str]:
     return [p for p in pieces if len(p) >= 4]
 
 
-class TestDocExamples(unittest.TestCase):
-    def test_every_python_block_shows_its_output(self):
-        examples = 0
+@functools.cache
+def examples() -> tuple[tuple, tuple]:
+    """Run every python block once, in file order. Return the outcome of each block, (place, examples run,
+    failure text or ""), and each call of ``tag_numbers`` that the blocks make, (text, lang, options)."""
+    calls = []
+    original = numtag.tag_numbers
+
+    def recorded(text, lang, **options):
+        calls.append((text, lang, bool(options)))
+        return original(text, lang, **options)
+
+    outcomes = []
+    with mock.patch.object(numtag, "tag_numbers", recorded):
         for path in FILES:
             blocks = fenced(path)
             names: dict = {}
@@ -87,23 +105,63 @@ class TestDocExamples(unittest.TestCase):
                 if language != "python":
                     continue
                 where = f"{path.relative_to(ROOT)}:{line}"
-                with self.subTest(block=where):
-                    if ">>>" in body:
-                        test = PARSER.get_doctest(body, names, where, str(path), line)
-                        report = io.StringIO()
-                        result = runner.run(test, out=report.write, clear_globs=False)
-                        names.update(test.globs)
-                        examples += result.attempted
-                        self.assertEqual(result.failed, 0, report.getvalue())
-                        continue
-                    self.assertTrue(index + 1 < len(blocks) and blocks[index + 1][1] == "text",
-                                    f"{where}: a script block needs a ```text block with its output")
-                    printed = io.StringIO()
-                    with contextlib.redirect_stdout(printed):
-                        exec(compile(body, where, "exec"), names)
-                    examples += 1
-                    self.assertEqual(printed.getvalue().rstrip("\n"), blocks[index + 1][2].rstrip("\n"))
-        self.assertGreater(examples, 0)
+                if ">>>" in body:
+                    test = PARSER.get_doctest(body, names, where, str(path), line)
+                    report = io.StringIO()
+                    result = runner.run(test, out=report.write, clear_globs=False)
+                    names.update(test.globs)
+                    outcomes.append((where, result.attempted, report.getvalue() if result.failed else ""))
+                    continue
+                if not (index + 1 < len(blocks) and blocks[index + 1][1] == "text"):
+                    outcomes.append((where, 0, f"{where}: a script block needs a ```text block with its output"))
+                    continue
+                printed = io.StringIO()
+                with contextlib.redirect_stdout(printed):
+                    exec(compile(body, where, "exec"), names)
+                shown, expected = printed.getvalue().rstrip("\n"), blocks[index + 1][2].rstrip("\n")
+                outcomes.append((where, 1, "" if shown == expected else f"{where}: printed\n{shown}\nnot\n{expected}"))
+    return tuple(outcomes), tuple(calls)
+
+
+def gold_name(lang: str) -> str | None:
+    """The lexicon name of a language tag, or None for a tag that an example passes to show the error."""
+    try:
+        return lexicon_name(lang)
+    except numtag.UnsupportedLanguageError:
+        return None
+
+
+def gold_rows() -> dict[tuple[str, str], dict]:
+    """Each gold row by (lexicon name, text)."""
+    return {(path.stem, row["text"]): row for path in sorted((ROOT / "tests" / "gold").glob("*.jsonl"))
+            for row in map(json.loads, filter(str.strip, path.read_text(encoding="utf-8").splitlines()))}
+
+
+class TestDocExamples(unittest.TestCase):
+    def test_every_python_block_shows_its_output(self):
+        outcomes, _ = examples()
+        for where, _, failure in outcomes:
+            with self.subTest(block=where):
+                self.assertEqual(failure, "")
+        self.assertGreater(sum(count for _, count, _ in outcomes), 0)
+
+    def test_an_example_that_is_a_gold_row_gives_the_gold_reading(self):
+        from test_gold import row_matches
+        rows = gold_rows()
+        checked = 0
+        for text, lang, options in dict.fromkeys(examples()[1]):
+            row = None if options else rows.get((gold_name(lang), text))
+            if row:
+                checked += 1
+                with self.subTest(lang=lang, text=text):
+                    matches, got = row_matches(row, lang)
+                    self.assertTrue(matches, f"gold {row['mentions']}, got {got}")
+        self.assertGreater(checked, 0)
+
+    def test_no_page_says_no_issue(self):
+        for path in FILES:
+            with self.subTest(file=str(path.relative_to(ROOT))):
+                self.assertFalse("no issue" in path.read_text(encoding="utf-8").casefold(), "the words \"no issue\"")
 
     def test_every_json_block_parses_and_lexicon_items_are_real(self):
         files = lexicons()
@@ -128,6 +186,23 @@ class TestDocExamples(unittest.TestCase):
             for piece in quotes(path):
                 with self.subTest(file=path.name, quote=piece):
                     self.assertIn(normalise(piece), corpus)
+
+
+class TestKnownDefects(unittest.TestCase):
+    """Each xfail of tests/ is strict and names an issue in its reason, and docs/known-defects.md lists it. The check
+    reads the reasons offline: it does not ask GitHub whether the issue is open."""
+
+    def test_each_xfail_is_strict_names_an_issue_and_has_a_row(self):
+        run = subprocess.run([sys.executable, str(ROOT / "scripts" / "known_defects.py"), "--collect"],
+                             cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual([line for line in run.stdout.splitlines() if line.startswith("BAD")], [])
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        collected = Counter(line.split()[1].partition("[")[0] for line in run.stdout.splitlines()
+                            if line.startswith("XFAIL "))
+        page = (ROOT / "docs" / "known-defects.md").read_text(encoding="utf-8")
+        listed = Counter(re.findall(r"\| `(tests/[^`]+)` \|$", page, re.M))
+        self.assertGreater(sum(collected.values()), 0)
+        self.assertEqual(collected, listed, "run python scripts/known_defects.py")
 
 
 class TestGoldCounts(unittest.TestCase):
