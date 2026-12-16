@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.32.0a1](https://github.com/TigreGotico/numtag/tree/4.32.0a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.31.0a1...4.32.0a1)
+
+**Merged pull requests:**
+
+- feat: writers for eo, lt, mt, sq and sr from CLDR RBNF [\#903](https://github.com/TigreGotico/numtag/pull/903) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.31.0a1](https://github.com/TigreGotico/numtag/tree/4.31.0a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.30.0a1...4.31.0a1)
@@ -764,10 +772,6 @@
 ## [1.2.0a1](https://github.com/TigreGotico/numtag/tree/1.2.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.4a1...1.2.0a1)
-
-**Merged pull requests:**
-
-- feat\(tr\): cardinal and ordinal writer [\#622](https://github.com/TigreGotico/numtag/pull/622) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.4a1](https://github.com/TigreGotico/numtag/tree/1.1.4a1) (2026-12-03)
 
