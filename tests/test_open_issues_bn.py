@@ -49,3 +49,9 @@ def test_attested_spelling_reads_its_value(word, value):
 ])
 def test_a_half_word_before_a_one_word_hundred_adds_a_half_of_the_hundred(text, value):
     assert values(text, "bn") == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#534: bn: the minus word «ঋণ» is lost")
+def test_rin_ek_is_minus_one():
+    # spell("-1", "bn") gives «ঋণ এক»
+    assert values("ঋণ এক", "bn") == ["-1"]
