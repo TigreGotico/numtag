@@ -27,7 +27,7 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None, native_digits: 
 | Argument | Meaning |
 |---|---|
 | `text` | The text to read. numtag never changes it. |
-| `lang` | A language tag. `pt-BR` reads Brazilian Portuguese and every other `pt` tag reads European Portuguese. `fr-BE`, `fr-CH`, `en-US` and `ca-ES-valencia` read their own lexicons. Every other `fr` tag reads `fr-FR`, and `no` reads Norwegian Bokmål. Every other tag reads the lexicon of its primary subtag: `de-AT` reads `de`. The README lists the lexicons. The tag may use `-` or `_`, in any case. |
+| `lang` | A language tag. `pt-BR` reads Brazilian Portuguese and every other `pt` tag reads European Portuguese. `fr-BE`, `fr-CH`, `en-US` and `ca-ES-valencia` read their own lexicons. A `sr` tag writes Serbian in its likely script: a `sr-Latn` tag of any region and `sr-ME` write Latin letters, and `sr`, `sr-RS` and `sr-BA` write Cyrillic. Each reads both scripts. Every other `fr` tag reads `fr-FR`, and `no` reads Norwegian Bokmål. Every other tag reads the lexicon of its primary subtag: `de-AT` reads `de`. The README lists the lexicons. The tag may use `-` or `_`, in any case. |
 | `scale` | Optional, keyword only. `Scale.LONG`, `Scale.SHORT`, `"long"` or `"short"`. It replaces the default scale of the language. Read [number-scale.md](number-scale.md). |
 | `native_digits` | Optional, keyword only, default `False`. With `True`, the Arabic-Indic and Extended Arabic-Indic digits read as the digits that they write in every language, and the Arabic decimal separator "٫" as the decimal mark of the language. Without it, a language reads only the digits of its own script (ar, fa, bn, hi, mwr and ne read their own). The `text` of a mention is the text as written. |
 
@@ -376,11 +376,11 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 ```python
 >>> import numtag
 >>> "it" in numtag.languages(), "mt" in numtag.languages(), "mt" in numtag.writer_languages()
-(True, True, False)
+(True, True, True)
 >>> "th" in numtag.languages(), "th" in numtag.writer_languages()
 (False, True)
->>> numtag.capabilities("mt")
-{'lang': 'mt', 'reader': True, 'writer': False, 'negative': False}
+>>> numtag.capabilities("mt")["reader"], numtag.capabilities("mt")["writer"]
+(True, True)
 >>> numtag.capabilities("th")["reader"], numtag.capabilities("th")["writer"]
 (False, True)
 >>> numtag.capabilities("xx")
@@ -613,10 +613,11 @@ Every error of `spell` is a `ValueError`. Each class below is a subclass of `Val
 | `OutOfRangeError` | The value is above the largest number that the form has words for | `maximum`: that number, as a digit string | Use `scientific=True`, or show the digits |
 | `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"` | none | Correct the name. This is an error of the caller |
 
+Each lexicon of the package has a writer, so `NoWriterError` comes only from a lexicon file that has no `writer` block.
+
 | Input | Exception | Message |
 |---|---|---|
 | `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
-| `spell("3", "mt")`, a language with a lexicon and no writer | `NoWriterError` | `no writer for language 'mt'` |
 | `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
@@ -651,10 +652,6 @@ True
 ... except numtag.UnsupportedFormError as error:
 ...     print(error.missing)
 sign
->>> spell("1", "mt")
-Traceback (most recent call last):
-  ...
-numtag.writer.NoWriterError: no writer for language 'mt'
 ```
 
 ## Spelling

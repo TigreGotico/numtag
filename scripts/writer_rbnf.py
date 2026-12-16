@@ -14,6 +14,9 @@ fallback (a rule with "#"). The conversion follows ICU4J RuleBasedNumberFormat:
   even multiple of the divisor reads with the rule before it. That rule text is the "round" text of the rule, so the
   rule before it has no substitution or the same divisor.
 - The maximum of a form is one less than the base value of the first digit fallback that its rule sets reach.
+- A rule that writes digits ("=0=", "=#,##0=") is no number rule, and nor is a rule whose text is "ERROR", which CLDR puts
+  where no call reaches. A radix such as "1,000" reads as 1000, as ICU reads it.
+A lexicon of SCRIPTS extends a language of TABLE and holds the block of that language in another script.
 The block has no fraction reading: CLDR RBNF has no fraction rules. Each entry of TABLE names the rule set of each form, the scale with its reason, and the choices that the XML does
 not give, each with its source.
 """
@@ -38,6 +41,9 @@ ROLLBACK = (ICU + ": \"If that rule has two substitutions, its base value is not
             "number is an even multiple of the rule's divisor, use the rule that precedes it in the rule list.\"")
 APOSTROPHE = (ICU + ": \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes "
               "significant (this is how you can have a rule's rule text begin with whitespace).\"")
+RADIX = ("ICU4J NFRule.parseRuleDescriptor (Papers/Reference/Standards/icu4j_77bd4455_NFRule.java) reads the radix "
+         "after \"/\" with the loop of the base value: \"accumulate digits in val, skip punctuation\", so the radix "
+         "\"{radix}\" is the number without its commas")
 SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSystem=\"latn\"> "
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
@@ -51,13 +57,56 @@ LAO_FILE = "Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json"
 LAO = f"en.wiktionary ({LAO_FILE})"
 LAO_MODULE = f"en.wiktionary, Module:number list/data/lo ({LAO_FILE})"
 NO_SCALE = "the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value"
-# lang: CLDR version of the XML, the rule set of each form ("ordinal" None where the XML has no spellout-ordinal),
-# the scale and its reason, word replacements {CLDR word: (word, source)}, and notes on the conversion.
+PLURALS = "CLDR plural rules {lang} (Papers/Reference/Standards/cldr44_plurals.xml, <pluralRules locales=\"{locales}\">), whole numbers: {rules}"
+SR_PLURAL = PLURALS.format(lang="sr", locales="bs hr sh sr", rules=(
+    "\"one\": \"v = 0 and i % 10 = 1 and i % 100 != 11\", \"few\": \"v = 0 and i % 10 = 2..4 and i % 100 != 12..14\", "
+    "other for the rest"))
+SR_HUNDREDTH = ("The rule \"{rule}→%%ordti→;\" writes «{rule}ти» for the round hundred. Wiktionary (en), \"trista\" "
+                "(knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"tristoti (“three hundredth”)\": the "
+                "ordinal of a round hundred adds -ти to the form in -сто, as the rule 400 does, so the round text is «{word}». "
+                "The sr reader reads «{word}» with this source")
+LT_PLURAL = PLURALS.format(lang="lt", locales="lt", rules=(
+    "\"one\": \"n % 10 = 1 and n % 100 != 11..19\", \"few\": \"n % 10 = 2..9 and n % 100 != 11..19\", other for the rest; "
+    "\"many\" is \"f != 0\", no whole number"))
+LT_DECIMAL = ("CLDR 48 lt.xml reads the decimals as a fraction, \"x.x: [←← ir ]→%%fractions-feminine→;\", which the writer "
+              "block has no reading for. The rule is the one of CLDR RBNF lt.xml (CLDR version 44), "
+              "%spellout-cardinal-masculine \"x.x: ←← kablelis →→;\". VLKK, through the number guide of Visaginas "
+              "(knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"Dešimtainės ir "
+              "šimtainės skaičiaus dalys skiriamos kableliais\"")
+LT_SCALE = ("a scale word from 10^6 takes the plural category of its count: \"1000000: <%spellout-cardinal-masculine< "
+            "$(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];\", and the same for milijardas, trilijonas and "
+            "kvadrilijonas. ICU 78 (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): \"2000000 du "
+            "milijonai\", \"10000000 dešimt milijonų\". VLKK, through the number guide of Visaginas "
+            "(knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"3 milijonai\". "
+            "The lt.xml of unicode-rbnf 2.5.2 writes the genitive plural after every count from 2: «du milijonų»")
+MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
+                  "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
+                  "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")
+MT_LAWS = "Papers/Languages/Semitic/Maltese/laws_of_malta_number_forms.txt"
+MT_LIST = "Wiktionary (en), Module:number list/data/mt (Papers/Languages/Semitic/Maltese/wiktionary_maltese_number_list.json)"
+MT_TENS = ("the unit before a ten is the counting form, also before a noun and before «elf». Laws of Malta, chapter 68, article 6: "
+           "«tmienja u erbgħin siegħa»; chapter 386: «sitta u erbgħin elf». Ten chapters hold 433 such numbers and none with the "
+           f"form before a noun ({MT_LAWS}). {MT_LIST} gives an attributive form to 2 to 19 and to no number from 20 to 99")
+MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_cardinal = \"[[tliet]] [[mitt]]\", }}', and the same "
+               "for 400 to 900. Laws of Malta, chapter 9: «ħames mitt euro», «ħames mitt elf»; ten chapters hold 68 «mitt» and no "
+               f"«mija» directly before a noun, «elf» or «miljun» ({MT_LAWS})")
+# lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
+# ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
+# (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
+# {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
+# of a "$(cardinal,...)$" rule, and notes on the conversion.
 TABLE = {
     "af": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
     "am": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("short", "«ቢሊዮን» is 10^9 and «ቲሪሊዮን» 10^12, the short scale")},
+    "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
+           "maximum": {
+               "cardinal": ("999999999999999", "The rule 1000000000000000 writes «biliardo», a word that the eo reader does "
+                            "not read (tests/test_grammar_eo.py, test_biliardo_is_no_esperanto_number, after PMEG 23.2). "
+                            "The cardinal stops at 10^15 - 1"),
+               "ordinal": ("999999999999999", "The ordinal reads %spellout-cardinal, so it stops at 10^15 - 1 as the "
+                           "cardinal does")}},
     "fil": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
             "scale": ("short", "«bilyón» is 10^9 and «trilyón» 10^12, the short scale")},
     "hy": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
@@ -93,12 +142,67 @@ TABLE = {
            "note": ("CLDR lo.xml writes the zero, the minus word, the decimal word, the words of 100 to 10^6 and the "
                     "ordinal prefix in the Thai script (ศูนย์, ลบ, จุด, ร้อย, พัน, หมื่น, แสน, ล้าน, ที่). The writer "
                     "replaces each with the Lao word; the source of each replacement is in the rule set source.")},
+    "lt": {"cldr": 48, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+           "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"]},
+           "replace": {"mīnus": ("minus", "Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/"
+                                 "wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of "
+                                 "numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i")},
+           "decimal_text": ("←← kablelis →→;", LT_DECIMAL),
+           "onp_words": (r"\b(milijon|milijard|trilijon|kvadrilijon)(?:as|ai|ų)\b", LT_SCALE),
+           "plural": [{"category": "one", "mod10": [1], "not_mod100": list(range(11, 20)), "source": LT_PLURAL},
+                      {"category": "few", "mod10": list(range(2, 10)), "not_mod100": list(range(11, 20)),
+                       "source": LT_PLURAL}],
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
+    "mt": {"cldr": 44, "cardinal": "spellout-cardinal-type-b-masculine", "ordinal": None,
+           "gender": {"masculine": ["spellout-cardinal-type-b-masculine",
+                                    ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE)],
+                      "feminine": ["spellout-cardinal-type-b-feminine",
+                                   ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE)]},
+           "replace": {f"→%spellout-cardinal-{gender}→ u ]": (f"→%spellout-cardinal-type-b-{gender}→ u ]", MT_TENS)
+                       for gender in ("masculine", "feminine")},
+           "round": {(f"spellout-cardinal-{gender}", "300"): ("←%spellout-cardinal-masculine← mitt;", MT_HUNDREDS)
+                     for gender in ("masculine", "feminine")},
+           "note": ("The cardinal with no gender is the counting form that %spellout-numbering reads: "
+                    "\"0: =%%spellout-cardinal-type-b-masculine=;\". The forms before a noun are the later variant of each "
+                    "gender, with the name attributive. The rule 0 of %%thousands, \"ERROR-=0=\", writes digits, and "
+                    "no rule reaches it: the rule 3000 reads a quotient from 3 to 10. The XML has no ordinal rule set.")},
     "my": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
+    "sq": {"cldr": 44, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+           "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"]},
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
+    "sr": {"cldr": None, "file": ("unicode_rbnf 2.5.2, unicode_rbnf/rbnf/sr.xml; the $(cardinal,...)$ rules of this "
+                                  "file are in no CLDR release from 44 to 49"),
+           "cardinal": "spellout-cardinal-masculine", "ordinal": "spellout-ordinal",
+           "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"],
+                      "neuter": ["spellout-cardinal-neuter"]},
+           "maximum": {"ordinal": ("999", "the rule set has no rule from 1000: its last rule, "
+                                          "\"400: ←%spellout-cardinal-feminine←сто→%%ordti→;\", reads 1000 as «десетстоти», "
+                                          "a quotient of 10 before «сто». The ordinal stops at 999")},
+           "round": {(name, value): (f"{word};", SR_HUNDREDTH.format(rule=rule, word=word))
+                     for name, value, rule, word in (("spellout-ordinal", "200", "двеста", "двестоти"),
+                                                      ("spellout-ordinal", "300", "триста", "тристоти"))},
+           "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": SR_PLURAL},
+                      {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": SR_PLURAL}],
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    "\"0: =%spellout-cardinal-masculine=;\".")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
 }
 
+SR_LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
+                    "a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š".split(), strict=True))
+SR_LATIN_SOURCE = ("Wikipedia (en), \"Serbian Cyrillic alphabet\", oldid 1380570209 "
+                   "(Papers/Languages/Slavic/Serbo-Croatian/wikipedia_en_serbian_cyrillic_alphabet.wikitext): \"Serbian "
+                   "Cyrillic and Gaj’s Latin alphabet have a one-to-one correspondence. The Latin digraphs Lj, Nj, and Dž "
+                   "are treated as single letters\", with the Latin letter of each Cyrillic letter in its table")
+# A lexicon that extends a language of TABLE and writes its block in another script: (language, letters, source).
+SCRIPTS = {"sr-Latn": ("sr", SR_LATIN, SR_LATIN_SOURCE)}
+
 
 def cldr_name(lang: str) -> str:
+    if TABLE[lang]["cldr"] is None:
+        return f"CLDR RBNF {lang}.xml ({TABLE[lang]['file']})"
     return f"CLDR RBNF {lang}.xml (CLDR version {TABLE[lang]['cldr']})"
 
 
@@ -110,12 +214,16 @@ def read_xml(lang: str) -> dict[str, list[dict]]:
                              for r in rs.iter("rbnfrule")] for rs in grouping.iter("ruleset")}
 
 
+def writes_digits(text: str) -> bool:
+    return "#" in text or re.search(r"=0[0,.]*=", text) is not None
+
+
 def calls(text: str) -> set[str]:
     return set(re.findall(r"%%?([\w-]+)", text))
 
 
 def is_number_rule(rule: dict) -> bool:
-    return rule["value"].isdigit() and "#" not in rule["text"]
+    return rule["value"].isdigit() and not writes_digits(rule["text"]) and rule["text"] != "ERROR;"
 
 
 def reached(xml: dict, start: list[str]) -> list[str]:
@@ -141,10 +249,14 @@ def convert_text(lang: str, text: str) -> str:
     return text
 
 
+def radix(rule: dict) -> int:
+    return int(re.sub(r"[\s,.]", "", rule.get("radix", "10")))
+
+
 def divisor(rule: dict) -> int:
-    radix, base, value = int(rule.get("radix", 10)), int(rule["value"]), 1
-    while value * radix <= base:
-        value *= radix
+    radix_, base, value = radix(rule), int(rule["value"]), 1
+    while value * radix_ <= base:
+        value *= radix_
     return value
 
 
@@ -159,22 +271,28 @@ def rolls_back(numbers: list[dict], k: int) -> bool:
     return k + 1 == len(numbers) or first < int(numbers[k + 1]["value"])
 
 
-def convert_rules(lang: str, rules: list[dict]) -> list[dict]:
-    """The number rules and the -x rule, converted; a rule that rolls back gets the text of the rule before it as "round"."""
+def convert_rules(lang: str, name: str, rules: list[dict]) -> list[dict]:
+    """The number rules and the -x rule, converted; a rule that rolls back gets the text of the rule before it as "round",
+    and a rule of the "round" table gets the text of the table."""
     kept = [rule for rule in rules if rule["value"] == "-x" or is_number_rule(rule)]
     numbers = [rule for rule in kept if rule["value"] != "-x"]
     out = []
     for rule in kept:
         new = {"value": rule["value"], "text": convert_text(lang, rule["text"])}
         if "radix" in rule:
-            new["radix"] = int(rule["radix"])
+            new["radix"] = radix(rule)
         sources = [APOSTROPHE] if rule["text"].startswith("'") else []
+        if "radix" in rule and str(new["radix"]) != rule["radix"]:
+            sources.append(RADIX.format(radix=rule["radix"]))
         if rule["value"] != "-x" and rolls_back(numbers, numbers.index(rule)):
             before = numbers[numbers.index(rule) - 1]
             if ("←" in before["text"] or "→" in before["text"]) and divisor(before) != divisor(rule):
                 sys.exit(f"{lang}: the rule {rule['value']} rolls back to a rule with another divisor")
             new["round"] = convert_text(lang, before["text"])
             sources.append(ROLLBACK)
+        if (name, rule["value"]) in TABLE[lang].get("round", {}):
+            new["round"], why = TABLE[lang]["round"][name, rule["value"]]
+            sources.append(why + ".")
         if sources:
             new["source"] = " ".join(sources)
         out.append(new)
@@ -198,6 +316,9 @@ def scale_rule_texts(xml: dict, cardinal: str) -> str:
 def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
     rule = next((r for r in xml[cardinal] if r["value"] == "x.x"), None)
     where = f"{cldr_name(lang)}, %{cardinal}"
+    if "decimal_text" in TABLE[lang]:
+        text, why = TABLE[lang]["decimal_text"]
+        rule, where = {"value": "x.x", "text": text}, f"{where}: {why}"
     if "decimal" in TABLE[lang]:
         return {"word": None, "places": 3, "source": f"{where}. {TABLE[lang]['decimal']}"}
     match = re.fullmatch(r"←←([\s\u200b]*)(\S+?)([\s\u200b]*)→→→?;", rule["text"]) if rule else None
@@ -213,14 +334,36 @@ def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
     return {"word": word, "places": 3, "read": "digits", "source": source + "."}
 
 
-def form(lang: str, xml: dict, name: str) -> dict:
-    return {"variants": [{"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}],
-            "maximum": maximum(xml, reached(xml, [name]))}
+def variant(lang: str, spec) -> dict:
+    """A variant of a form from a rule set name, or from (name, variant name, source) for a later variant."""
+    name, *named = (spec,) if isinstance(spec, str) else spec
+    out = {"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}
+    if named:
+        out["names"] = [named[0]]
+        out["source"] += f": {named[1]}"
+    return out
+
+
+def form(lang: str, xml: dict, kind: str, genders: dict | None = None) -> dict:
+    """The form ``kind`` of TABLE; with ``genders``, the variants of each gender, and the variants of the gender
+    whose first rule set is the rule set of the form as the default. A maximum of TABLE replaces the computed one."""
+    name, genders = TABLE[lang][kind], genders or {}
+    default = next((specs for specs in genders.values() if variant(lang, specs[0])["ruleset"] == name), [name])
+    out = {"variants": [variant(lang, spec) for spec in default]}
+    if genders:
+        out["gender"] = {gender: [variant(lang, spec) for spec in specs] for gender, specs in genders.items()}
+    names = {item["ruleset"] for items in [out["variants"], *out.get("gender", {}).values()] for item in items}
+    out["maximum"] = maximum(xml, reached(xml, sorted(names)))
+    if kind in TABLE[lang].get("maximum", {}):
+        out["maximum"], reason = TABLE[lang]["maximum"][kind]
+        out["variants"][0]["source"] += f". {reason}"
+    return out
 
 
 def block(lang: str) -> dict:
     entry, xml = TABLE[lang], read_xml(lang)
-    roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else [])
+    roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
+        variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
     names = reached(xml, roots)
     rulesets = {}
     for name in names:
@@ -229,14 +372,29 @@ def block(lang: str) -> dict:
                  if any(old in rule["text"] for rule in xml[name])]
         if words:
             source += ". " + "; ".join(f"«{old}» is «{new}»: {why}" for old, new, why in words)
-        rulesets[name] = {"source": source, "rules": convert_rules(lang, xml[name])}
-    forms = {"cardinal": form(lang, xml, entry["cardinal"])}
+        rulesets[name] = {"source": source, "rules": convert_rules(lang, name, xml[name])}
+    forms = {"cardinal": form(lang, xml, "cardinal", entry.get("gender"))}
     if entry["ordinal"]:
-        forms["ordinal"] = form(lang, xml, entry["ordinal"])
+        forms["ordinal"] = form(lang, xml, "ordinal")
     note = f". {entry['note'].rstrip('.')}" if "note" in entry else ""
-    return {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}. CLDR RBNF has no fraction rules, so the "
-                      "block has no fraction reading", "rulesets": rulesets, "forms": forms,
-            "decimal": decimal_block(lang, xml, entry["cardinal"]), "fraction": None}
+    out = {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}. CLDR RBNF has no fraction rules, so the "
+                     "block has no fraction reading", "rulesets": rulesets, "forms": forms}
+    if "plural" in entry:
+        out["plural"] = entry["plural"]
+    return out | {"decimal": decimal_block(lang, xml, entry["cardinal"]), "fraction": None}
+
+
+def script_block(lang: str) -> dict:
+    """The block of the base language with each letter of its words in the script of ``lang``. A source keeps the letters
+    of the XML that it quotes."""
+    base, letters, source = SCRIPTS[lang]
+    table, out = str.maketrans(letters), block(base)
+    for spec in out["rulesets"].values():
+        for rule in spec["rules"]:
+            rule.update({key: rule[key].translate(table) for key in ("text", "round") if key in rule})
+    out["decimal"]["word"] = out["decimal"]["word"].translate(table)
+    out["source"] = f"The writer block of numtag/lexicon/{base}.json with each letter in the script of {lang}. {source}. " + out["source"]
+    return out
 
 
 def settings(lang: str) -> dict:
@@ -258,24 +416,25 @@ def settings(lang: str) -> dict:
 
 def write(lang: str, check: bool) -> None:
     path = LEXICONS / f"{lang}.json"
-    data = block(lang)
+    data = script_block(lang) if lang in SCRIPTS else block(lang)
     if path.exists() and "words" in json.loads(path.read_text(encoding="utf-8")):
         splice(path, data, check=check)
         return
-    head = json.dumps({"format_version": FORMAT_VERSION, "settings": settings(lang)}, ensure_ascii=False, indent=2)
+    top = {"extends": SCRIPTS[lang][0]} if lang in SCRIPTS else {"settings": settings(lang)}
+    head = json.dumps({"format_version": FORMAT_VERSION, **top}, ensure_ascii=False, indent=2)
     head = head.replace('{\n      "value"', '{"value"').replace('",\n      "source"', '", "source"').replace('"\n    }', '"}')
     text = render(head + "\n", data)
     assert json.loads(text)["writer"] == data
     if check:
         if not path.exists() or path.read_text(encoding="utf-8") != text:
-            sys.exit(f"{path}: the writer-only lexicon differs from the generator")
+            sys.exit(f"{path}: the lexicon differs from the generator")
         return
     path.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
     check = "--check" in sys.argv
-    langs = [arg for arg in sys.argv[1:] if not arg.startswith("--")] or sorted(TABLE)
+    langs = [arg for arg in sys.argv[1:] if not arg.startswith("--")] or sorted([*TABLE, *SCRIPTS])
     for lang in langs:
         write(lang, check)
     print(f"{len(langs)} languages in, {len(langs)} lexicons {'checked' if check else 'written'}")

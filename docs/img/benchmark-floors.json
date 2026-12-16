@@ -95,14 +95,8 @@
  "silver_lexicons": 34,
  "part_silver": 2124,
  "part_silver_lexicons": 56,
- "lexicons": 76,
- "no_writer": [
-  "eo",
-  "lt",
-  "mt",
-  "sq",
-  "sr"
- ],
+ "lexicons": 77,
+ "no_writer": [],
  "no_reader": [
   "af",
   "am",

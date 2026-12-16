@@ -160,7 +160,35 @@ def _ast_fused_part(lang: str, text: str) -> bool:
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
 
+def _lt_stem(lang: str, text: str) -> bool:
+    """The CLDR 48 lt rule set %%spellout-cardinal-stem-few holds stems ("ketur", "vienuolik") that a rule joins to an
+    ending ("=%%spellout-cardinal-stem-few=i" is "keturi"): a stem is no word by itself."""
+    return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
+
+
+def _issue_898(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/898: the eo reader reads no singular scale noun with no count,
+    and CLDR writes each singular scale noun with no count ("miliono unu")."""
+    return lang == "eo" and bool(re.search(r"\b(?:miliono|miliardo|biliono)\b", text))
+
+
+def _issue_899(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone,
+    so the unit before "u" or a scale word starts no number."""
+    return lang == "mt" and bool(re.search(r"ʼ (?:u|elf|elef|miljuni?|biljuni?|triljuni?|kvadriljuni?)\b", text))
+
+
+def _issue_901(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/901: the eo ordinal of a round scale number ("du milionoja")."""
+    return lang == "eo" and bool(re.search(r"(?:ilion|iliard)oj?a$", text))
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
+CARDINAL_SKIPS = {
+    "eo": (_issue_898,),
+    "mt": (_issue_899,),
+}
+
 UNREAD_WORD_SKIPS = {
     **dict.fromkeys(ARABIC, (_ar_bound,)),
     "ast": (_ast_fused_part,),
@@ -169,6 +197,8 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
+    "lt": (_lt_stem,),
+    "mt": (_issue_899,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
@@ -178,6 +208,7 @@ UNREAD_WORD_SKIPS = {
 ORDINAL_SKIPS = {
     "da": (_da_hundred,),
     "en": (_issue_343,),
+    "eo": (_issue_898, _issue_901),
     "es": (_issue_315,),
     "fr": (_issue_325,),
     "gl": (_issue_331,),
@@ -592,14 +623,14 @@ class TestGolden(unittest.TestCase):
         # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "lo": 2602,
-                "my": 2602, "th": 2602}
+        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
+                "lo": 2602, "lt": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -646,7 +677,7 @@ class TestRoundTrip(unittest.TestCase):
             for number in self.numbers(lang):
                 words = spell(str(number), lang)[0].text
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(words, lang)]
-                if found != [(words, str(number), Kind.CARDINAL)]:
+                if found != [(words, str(number), Kind.CARDINAL)] and not _skipped(CARDINAL_SKIPS, lang, words):
                     failures.append((number, words, found))
             with self.subTest(lang=lang):
                 self.assertEqual(failures[:3], [])
@@ -737,7 +768,8 @@ class TestRoundTrip(unittest.TestCase):
                               for word in text.replace("\u00ad", " ").split()}
             with self.subTest(lang=lang):
                 self.assertTrue(words)
-                unread = [word for word in sorted(words - known)
+                # the sr reader folds Cyrillic to Latin, so its readings hold the folded words
+                unread = [word for word in sorted(words - known) if lexicon.script.fold(word) not in known
                           if [m.text for m in tag_numbers(word, lang)] != [word] and not _skipped(UNREAD_WORD_SKIPS, lang, word)]
                 self.assertEqual(unread, [])
 
@@ -3309,6 +3341,9 @@ class TestSpell(unittest.TestCase):
                          ("dua puluh satu", SpellingReason.STANDARD, 0))
 
     def test_a_language_with_no_writer_raises_unsupported_language(self):
+        data = _file("mt")
+        del data["writer"]
+        Variants(self).write("mt", data)
         with self.assertRaises(UnsupportedLanguageError):
             spell("1", "mt")
         with self.assertRaises(UnsupportedLanguageError):

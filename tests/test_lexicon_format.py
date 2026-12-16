@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 76)
+        self.assertEqual(len(NAMES), 77)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -543,7 +543,7 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(numtag.revision(tag), numtag.revision(name))
 
     def test_a_language_that_linguatag_places_near_a_lexicon_reads_it(self):
-        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr"), ("sh", "sr"), ("arz", "arz"), ("ars", "ars"),
+        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr-Latn"), ("sh", "sr-Latn"), ("arz", "arz"), ("ars", "ars"),
                           ("arb", "ar"), ("ajp", "apc"), ("azj", "az"), ("ekk", "et"), ("pes", "fa")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)
@@ -559,7 +559,9 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(lexicon_name(tag), "pt-BR")
 
     def test_a_region_without_a_lexicon_reads_the_language(self):
-        for tag, name in [("de-AT", "de"), ("fr-CA", "fr-FR"), ("pt-AO", "pt-PT"), ("en-AU", "en"), ("ar-EG", "ar")]:
+        for tag, name in [("de-AT", "de"), ("fr-CA", "fr-FR"), ("pt-AO", "pt-PT"), ("en-AU", "en"), ("ar-EG", "ar"),
+                          ("sr-Latn-BA", "sr-Latn"), ("sr-Latn-ME", "sr-Latn"), ("sr-Latn-XK", "sr-Latn"),
+                          ("sr-BA", "sr"), ("sr-ME", "sr-Latn"), ("sr-Cyrl-BA", "sr"), ("zh-Hant-TW", "zh"), ("az-Arab-IR", "az")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)
 

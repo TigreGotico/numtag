@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 25 of 61 languages every spelling reads back. The lowest are ro at 78.5 %, el at 85.0 %, kab at 85.1 %.](img/roundtrip.png)
+![In 29 of 67 languages every spelling reads back. The lowest are ro at 78.5 %, el at 85.0 %, kab at 85.1 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -82,6 +82,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | el | 207/207 | 34/34 | 32/82 | 5/5 | 5/5 |
 | en | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
+| eo | 204/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
 | et | 312/312 | 34/34 | 49/49 (36 not written) | 6/6 | 6/6 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fa | 310/310 | 69/69 | 22/22 (60 not written) | 10/10 | 7/7 |
@@ -101,7 +102,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | kk | no reader | | | | |
 | km | no reader | | | | |
 | lo | no reader | | | | |
+| lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
+| mt | 238/244 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
 | mwl | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | my | no reader | | | | |
 | nb | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |
@@ -113,6 +116,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ru | 212/212 | 36/36 | 88/88 | 9/9 | 6/6 |
 | sk | 307/307 | 34/34 | 21/21 (61 not written) | 4/4 | 5/5 |
 | sl | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
+| sq | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
+| sr | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
+| sr-Latn | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | th | no reader | | | | |
 | tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
@@ -139,6 +145,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ar, acw, aeb, afb, apc, arq, ars, ary, arz | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
 | ar, acw, aeb, afb, apc, arq, ars, ary, arz | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
+| eo | a singular scale noun with no count: "miliono", "biliono" | no number | #898 |
+| mt | a unit that ends in U+02BC, alone or before a scale word: "erbaʼ", "erbaʼ miljuni" | the unit only, and the span stops before the apostrophe | #899 |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
 

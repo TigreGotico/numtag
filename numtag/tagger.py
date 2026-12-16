@@ -3,7 +3,7 @@ import unicodedata
 from dataclasses import replace
 from functools import cache, lru_cache
 
-from linguatag import closest_lang, default_region, standardize_lang
+from linguatag import closest_lang, default_region, likely_script, standardize_lang
 
 from numtag import digits
 from numtag.digits import Rational
@@ -29,14 +29,18 @@ CONFIDENCE = {None: 1.0, Reason.ARTICLE: 0.3, Reason.HOMOGRAPH: AMBIGUOUS_CONFID
 @lru_cache(maxsize=4096)
 def lexicon_name(lang: str) -> str:
     """The lexicon file for a language tag: the file of the whole tag when there is one ("pt-BR"
-    reads pt-BR, "fr_be" fr-BE), else the closest file to its language ("pt" reads pt-PT, "no"
-    reads Bokmål, nb, "de-AT" reads de)."""
+    reads pt-BR, "fr_be" fr-BE), else the file of its language and its likely script ("sr-Latn-BA" and
+    "sr-ME" read sr-Latn), else the closest file to its language ("pt" reads pt-PT, "no" reads Bokmål, nb,
+    "de-AT" reads de)."""
     tag = standardize_lang(lang)
     if tag in LEXICONS:
         return tag
     name = closest_lang(tag, LEXICONS, max_distance=0)
     if name is None or default_region(name) != default_region(tag):
-        name = closest_lang(tag.partition("-")[0], LEXICONS)
+        language = tag.partition("-")[0]
+        name = closest_lang(language, LEXICONS)
+        if name is not None and (script := likely_script(tag)):
+            name = closest_lang(f"{language}-{script}", LEXICONS, max_distance=0) or name
     if name is None:
         raise UnsupportedLanguageError(f"no lexicon for language {lang!r}")
     return name

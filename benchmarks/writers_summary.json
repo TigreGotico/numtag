@@ -1,7 +1,7 @@
 {
  "harness": "scripts/writers_summary.py",
  "source": "tests/golden/onp-writers.jsonl.gz",
- "source_sha256": "8c4d8a31c809c00b44cf5cc75cb594d19f201fa8e4658074d6f3a16ecdce7182",
+ "source_sha256": "db4b21eaa1a26c3f2f3de3d83709e5463e7373242dd66e472aefb7269efbe064",
  "rows": [
   {
    "lang": "af",
@@ -80,6 +80,12 @@
    "n": 11349,
    "agree": 7396,
    "first_form_agree": 3264
+  },
+  {
+   "lang": "eo",
+   "n": 2602,
+   "agree": 2602,
+   "first_form_agree": 2602
   },
   {
    "lang": "es",
@@ -214,10 +220,22 @@
    "first_form_agree": 2602
   },
   {
+   "lang": "lt",
+   "n": 1301,
+   "agree": 1120,
+   "first_form_agree": 1120
+  },
+  {
    "lang": "ms",
    "n": 11349,
    "agree": 11196,
    "first_form_agree": 11196
+  },
+  {
+   "lang": "mt",
+   "n": 1301,
+   "agree": 1086,
+   "first_form_agree": 1086
   },
   {
    "lang": "mwl",
@@ -296,6 +314,18 @@
    "n": 11349,
    "agree": 7136,
    "first_form_agree": 7136
+  },
+  {
+   "lang": "sq",
+   "n": 1301,
+   "agree": 1301,
+   "first_form_agree": 1301
+  },
+  {
+   "lang": "sr",
+   "n": 2602,
+   "agree": 2299,
+   "first_form_agree": 2299
   },
   {
    "lang": "sv",

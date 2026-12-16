@@ -10,7 +10,7 @@ see: ../adding-a-language.md, ../benchmarks.md
 
 Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. A writer-only lexicon has no reader: its row says "no reader", and no spelling of its writer reads back ([round-trip.md](../round-trip.md)). "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
-![Of 76 lexicons, 66 read cardinals, 65 read ordinals, 63 read fractions and 71 have a writer.](../img/coverage.png)
+![Of 77 lexicons, 67 read cardinals, 66 read ordinals, 64 read fractions and 77 have a writer.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
@@ -57,7 +57,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `el` | yes | yes | yes | yes | 161 | 161 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `en` | yes | yes | yes | yes | 444 | 442 | 99.5% | [en.md](en.md) |
 | `en-US` | yes | yes | yes | yes | - | - | - | [en.md](en.md) |
-| `eo` | yes | yes | yes | no | 213 | 213 | 100.0% |  |
+| `eo` | yes | yes | yes | yes | 213 | 213 | 100.0% |  |
 | `et` | yes | yes | yes | yes | 170 | 170 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `eu` | yes | yes | yes | yes | 168 | 168 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `fa` | yes | yes | yes | yes | 153 | 153 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
@@ -77,9 +77,9 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `kk` | no reader | no | no | yes | - | - | - |  |
 | `km` | no reader | no | no | yes | - | - | - |  |
 | `lo` | no reader | no | no | yes | - | - | - |  |
-| `lt` | yes | yes | yes | no | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
+| `lt` | yes | yes | yes | yes | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
 | `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `mt` | yes | yes | yes | no | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `mt` | yes | yes | yes | yes | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `mwl` | yes | yes | yes | yes | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
 | `my` | no reader | no | no | yes | - | - | - |  |
 | `nb` | yes | yes | yes | yes | 178 | 178 | 100.0% | [germanic.md](germanic.md) |
@@ -91,8 +91,9 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `ru` | yes | yes | yes | yes | 227 | 226 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | yes | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | yes | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
-| `sq` | yes | no | no | no | 170 | 170 | 100.0% |  |
-| `sr` | yes | yes | yes | no | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
+| `sq` | yes | no | no | yes | 170 | 170 | 100.0% |  |
+| `sr` | yes | yes | yes | yes | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
+| `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
 | `th` | no reader | no | no | yes | - | - | - |  |
 | `tr` | yes | yes | yes | yes | 189 | 189 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |

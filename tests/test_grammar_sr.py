@@ -108,16 +108,24 @@ class TestSerbian(unittest.TestCase):
                          ["nekoliko hiljada"])
 
 
-class TestOpenIssues(unittest.TestCase):
-    # Rows each open issue lists. The expected value is the issue's, worked out by hand.
+class TestBilijarda(unittest.TestCase):
+    # CLDR RBNF sr.xml "1000000000000000: билијарду[ →→];", "2000000000000000: ←%spellout-cardinal-feminine←
+    # $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];"; the rows of issue 250
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/250")
     def test_bilijarda_is_ten_to_the_fifteenth(self):
         self.assertEqual(read("jedan bilijarda", "sr"), [("jedan bilijarda", "1000000000000000", C)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/250")
     def test_three_bilijarde(self):
         self.assertEqual(read("tri bilijarde", "sr"), [("tri bilijarde", "3000000000000000", C)])
+        self.assertEqual(read("tri bilijarda", "sr"), [("tri bilijarda", "3000000000000000", C)])
+
+    def test_a_case_form_of_bilijarda(self):
+        self.assertEqual(read("pet bilijardi", "sr"), [("pet bilijardi", "5000000000000000", C)])
+        self.assertEqual(read("с две билијардама", "sr"), [("две билијардама", "2000000000000000", C)])
+
+
+class TestOpenIssues(unittest.TestCase):
+    # Rows each open issue lists. The expected value is the issue's, worked out by hand.
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/251")
     def test_quarter_noun_after_a_whole(self):

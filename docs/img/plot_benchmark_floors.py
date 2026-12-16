@@ -87,7 +87,7 @@ def facts(data) -> list[str]:
         "no saved source gives the word or rule.",
         f"A further {data['part_silver']} source fields in {data['part_silver_lexicons']} lexicons cite a source "
         "and mark one part SILVER.",
-        f"{len(data['no_writer'])} lexicons have no writer: " + ", ".join(data["no_writer"]) + ".",
+        *([f"{len(data['no_writer'])} lexicons have no writer: " + ", ".join(data["no_writer"]) + "."] if data["no_writer"] else []),
         f"{len(data['no_reader'])} lexicons have no reader: " + ", ".join(data["no_reader"]) + ".",
     ]
 

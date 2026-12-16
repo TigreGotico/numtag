@@ -2317,17 +2317,22 @@ sys.path.insert(0, "scripts"); import writer_rbnf
 from numtag import writer as writer_module
 def rbnf_form(row):
     return "ordinal" if row["fn"] == "ordinal" else "cardinal"
-def rbnf_unrolled(row):
-    """The words of the row's number with no rollback: the rule sets of the writer block without their round texts."""
+def rbnf_before(row, table):
+    """The words of the row's number with the rules of the XML alone: with ``table``, without the replacements and the round
+    texts of writer_rbnf.TABLE, else without any round text."""
     block = json.loads(json.dumps(writer_block(lang)))
-    for spec in block["rulesets"].values():
-        for rule in spec["rules"]: rule.pop("round", None)
+    for name, spec in block["rulesets"].items():
+        for rule in spec["rules"]:
+            if not table or (name, rule["value"]) in writer_rbnf.TABLE[lang].get("round", {}): rule.pop("round", None)
+            if table:
+                for old, (new, _) in writer_rbnf.TABLE[lang].get("replace", {}).items(): rule["text"] = rule["text"].replace(new, old)
     ruleset = block["forms"][rbnf_form(row)]["variants"][0]["ruleset"]
     return writer_module.Writer(lang, block, "short", False, {}).render(ruleset, str(row["arg"]))
 if lang in writer_rbnf.TABLE:
     _block = writer_block(lang)
+    _rounds = writer_rbnf.TABLE[lang].get("round", {})
     _rolled = "; ".join(f"%{name} \"{rule['value']}: {rule['text']}\", the rule before it \"{rule['round']}\"" for name, spec in _block["rulesets"].items()
-                         for rule in spec["rules"] if "round" in rule)
+                         for rule in spec["rules"] if "round" in rule and (name, rule["value"]) not in _rounds)
     SRC["rbnf_rollback"] = (f"{writer_rbnf.ROLLBACK} {writer_rbnf.cldr_name(lang)}, {_rolled}: a number that is an even multiple of the "
                             "divisor of such a rule reads with the rule before it. ovos-number-parser reads the rule itself, because "
                             "unicode-rbnf 2.5.2 does not roll back.")
@@ -2335,9 +2340,28 @@ if lang in writer_rbnf.TABLE:
                             f"above the maximum {_block['forms']['cardinal']['maximum']}, so from there the rules write digits, not words. "
                             "numtag raises OutOfRangeError, a ValueError; ovos-number-parser writes the digits, or raises "
                             "NotImplementedError for an ordinal that holds digits.")
+    for (_name, _value), (_text, _reason) in _rounds.items():
+        SRC[f"rbnf_round_{_value}"] = (f"{writer_rbnf.cldr_name(lang)}, %{_name}: {_reason}. ovos-number-parser writes the words "
+                                       "of the rule itself.")
+    SRC["rbnf_table"] = (f"{writer_rbnf.cldr_name(lang)}: " + ". ".join(dict.fromkeys(
+        _reason[0].upper() + _reason[1:] for _, _reason in [*writer_rbnf.TABLE[lang].get("replace", {}).values(), *_rounds.values(),
+                                                            *filter(None, [writer_rbnf.TABLE[lang].get("onp_words")])]))
+        + ". ovos-number-parser writes the words of the unicode-rbnf 2.5.2 rules.")
+    for _kind, (_top, _reason) in writer_rbnf.TABLE[lang].get("maximum", {}).items():
+        SRC[f"rbnf_maximum_{_kind}"] = (f"{writer_rbnf.cldr_name(lang)}, %{writer_rbnf.TABLE[lang][_kind]}: {_reason}. numtag raises "
+                                        "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
 def category_rbnf(row, got):
-    if "out" in got and row.get("out") == rbnf_unrolled(row): return "rbnf_rollback"
+    round_key = next(((name, str(row["arg"])) for name in (writer_block(lang)["forms"][rbnf_form(row)]["variants"][0]["ruleset"],)
+                      if (name, str(row["arg"])) in writer_rbnf.TABLE[lang].get("round", {})), None)
+    if round_key and "out" in got and got["out"] == writer_rbnf.TABLE[lang]["round"][round_key][0].rstrip(";"):
+        return f"rbnf_round_{round_key[1]}"
+    if "out" in got and row.get("out") == rbnf_before(row, table=True): return "rbnf_table"
+    if "out" in got and "out" in row and (words := writer_rbnf.TABLE[lang].get("onp_words")):
+        if re.sub(words[0], r"\1", row["out"]) == re.sub(words[0], r"\1", got["out"]): return "rbnf_table"
+    if "out" in got and row.get("out") == rbnf_before(row, table=False): return "rbnf_rollback"
     maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
+    if (got == {"err": "ValueError"} and row["arg"] > int(maximum) and "out" in row
+            and rbnf_form(row) in writer_rbnf.TABLE[lang].get("maximum", {})): return f"rbnf_maximum_{rbnf_form(row)}"
     if got == {"err": "ValueError"} and row["arg"] > int(maximum) and (
             row.get("err") == "NotImplementedError" or any(char.isdigit() for char in str(row.get("out")))): return "rbnf_fallback"
     return None

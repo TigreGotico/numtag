@@ -31,7 +31,7 @@ def say(value, lang, form=SpokenForm.CARDINAL):
 
 
 print(say("21", "en"))
-print(say("3", "mt"))
+print(say("3", "xx"))
 print(say("3", "an", form=SpokenForm.ORDINAL))
 print(say("-1", "kab"))
 print(say("1" + "0" * 40, "en"))
@@ -58,6 +58,8 @@ Every error of `spell` is a `ValueError`. Each class below is a subclass of `Val
 | `OutOfRangeError` | The value is above the largest number that the form has words for | `maximum`: that number, as a digit string | Use `scientific=True`, or show the digits |
 | `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"` | none | Correct the name. This is an error of the caller |
 
+Each lexicon of the package has a writer, so `NoWriterError` comes only from a lexicon file that has no `writer` block.
+
 ## The error for each input
 
 This script calls `spell` with one bad input for each case and prints the class, the attribute and the message.
@@ -68,7 +70,6 @@ from numtag import SpokenForm, spell
 
 calls = [
     (("3", "ko"), {}),
-    (("3", "mt"), {}),
     (("3", "an"), {"form": SpokenForm.ORDINAL}),
     (("3/4", "an"), {}),
     (("2.5", "en"), {"decimals": "fraction"}),
@@ -91,7 +92,6 @@ for args, options in calls:
 
 ```text
 UnsupportedLanguageError | - | no lexicon for language 'ko'
-NoWriterError | - | no writer for language 'mt'
 UnsupportedFormError | form | an: no ordinal form
 UnsupportedFormError | form | an: no fraction form
 UnsupportedFormError | decimal | en: no fraction reading of decimals
@@ -130,10 +130,6 @@ True
 ... except numtag.UnsupportedFormError as error:
 ...     print(error.missing)
 sign
->>> spell("1", "mt")
-Traceback (most recent call last):
-  ...
-numtag.writer.NoWriterError: no writer for language 'mt'
 ```
 
 ## Ask first: capabilities
@@ -143,9 +139,9 @@ numtag.writer.NoWriterError: no writer for language 'mt'
 ```python
 >>> import numtag
 >>> "it" in numtag.languages(), "mt" in numtag.languages(), "mt" in numtag.writer_languages()
-(True, True, False)
->>> numtag.capabilities("mt")
-{'lang': 'mt', 'reader': True, 'writer': False, 'negative': False}
+(True, True, True)
+>>> numtag.capabilities("mt")["reader"], numtag.capabilities("mt")["writer"]
+(True, True)
 >>> numtag.capabilities("xx")
 {'lang': 'xx', 'reader': False, 'writer': False, 'forms': {}, 'fraction': False, 'scientific': False, 'scales': (), 'decimals': (), 'negative': False}
 >>> numtag.capabilities("en")["negative"], numtag.capabilities("kab")["negative"]
