@@ -65,6 +65,20 @@ SR_HUNDREDTH = ("The rule \"{rule}→%%ordti→;\" writes «{rule}ти» for the
                 "(knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"tristoti (“three hundredth”)\": the "
                 "ordinal of a round hundred adds -ти to the form in -сто, as the rule 400 does, so the round text is «{word}». "
                 "The sr reader reads «{word}» with this source")
+LT_PLURAL = PLURALS.format(lang="lt", locales="lt", rules=(
+    "\"one\": \"n % 10 = 1 and n % 100 != 11..19\", \"few\": \"n % 10 = 2..9 and n % 100 != 11..19\", other for the rest; "
+    "\"many\" is \"f != 0\", no whole number"))
+LT_DECIMAL = ("CLDR 48 lt.xml reads the decimals as a fraction, \"x.x: [←← ir ]→%%fractions-feminine→;\", which the writer "
+              "block has no reading for. The rule is the one of CLDR RBNF lt.xml (CLDR version 44), "
+              "%spellout-cardinal-masculine \"x.x: ←← kablelis →→;\". VLKK, through the number guide of Visaginas "
+              "(knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"Dešimtainės ir "
+              "šimtainės skaičiaus dalys skiriamos kableliais\"")
+LT_SCALE = ("a scale word from 10^6 takes the plural category of its count: \"1000000: <%spellout-cardinal-masculine< "
+            "$(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];\", and the same for milijardas, trilijonas and "
+            "kvadrilijonas. ICU 78 (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): \"2000000 du "
+            "milijonai\", \"10000000 dešimt milijonų\". VLKK, through the number guide of Visaginas "
+            "(knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"3 milijonai\". "
+            "The lt.xml of unicode-rbnf 2.5.2 writes the genitive plural after every count from 2: «du milijonų»")
 MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
                   "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
                   "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")
@@ -79,7 +93,7 @@ MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_c
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
-# {CLDR word: (word, source)}, a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
+# {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
 # of a "$(cardinal,...)$" rule, and notes on the conversion.
 TABLE = {
     "af": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
@@ -128,16 +142,16 @@ TABLE = {
            "note": ("CLDR lo.xml writes the zero, the minus word, the decimal word, the words of 100 to 10^6 and the "
                     "ordinal prefix in the Thai script (ศูนย์, ลบ, จุด, ร้อย, พัน, หมื่น, แสน, ล้าน, ที่). The writer "
                     "replaces each with the Lao word; the source of each replacement is in the rule set source.")},
-    "lt": {"cldr": 44, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+    "lt": {"cldr": 48, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
            "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"]},
-           "replace": {"←%spellout-cardinal-masculine←trilijonų": (
-                           "←%spellout-cardinal-masculine← trilijonų",
-                           "lt.xml %spellout-cardinal-masculine \"2000000000000: ←%spellout-cardinal-masculine←trilijonų[ →→];\" "
-                           "has no space before the scale word, and the rules of «milijonų», «milijardų» and «kvadrilijonų» "
-                           "and the same rule of %spellout-cardinal-feminine have one"),
-                       "mīnus": ("minus", "Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/"
-                                "wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of "
-                                "numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i")},
+           "replace": {"mīnus": ("minus", "Wiktionary (en), \"minus\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/"
+                                 "wikt-minus.txt): Lithuanian, \"Preposition\", \"minus\". The minus word of "
+                                 "numtag/lexicon/lt.json is this dictionary form: Lithuanian spelling has no long i")},
+           "decimal_text": ("←← kablelis →→;", LT_DECIMAL),
+           "onp_words": (r"\b(milijon|milijard|trilijon|kvadrilijon)(?:as|ai|ų)\b", LT_SCALE),
+           "plural": [{"category": "one", "mod10": [1], "not_mod100": list(range(11, 20)), "source": LT_PLURAL},
+                      {"category": "few", "mod10": list(range(2, 10)), "not_mod100": list(range(11, 20)),
+                       "source": LT_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
     "mt": {"cldr": 44, "cardinal": "spellout-cardinal-type-b-masculine", "ordinal": None,
@@ -302,6 +316,9 @@ def scale_rule_texts(xml: dict, cardinal: str) -> str:
 def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
     rule = next((r for r in xml[cardinal] if r["value"] == "x.x"), None)
     where = f"{cldr_name(lang)}, %{cardinal}"
+    if "decimal_text" in TABLE[lang]:
+        text, why = TABLE[lang]["decimal_text"]
+        rule, where = {"value": "x.x", "text": text}, f"{where}: {why}"
     if "decimal" in TABLE[lang]:
         return {"word": None, "places": 3, "source": f"{where}. {TABLE[lang]['decimal']}"}
     match = re.fullmatch(r"←←([\s\u200b]*)(\S+?)([\s\u200b]*)→→→?;", rule["text"]) if rule else None

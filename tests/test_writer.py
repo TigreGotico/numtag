@@ -166,8 +166,9 @@ def _issue_898(lang: str, text: str) -> bool:
 
 
 def _issue_899(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone."""
-    return lang == "mt" and "ʼ" in text
+    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone,
+    so the unit before "u" or a scale word starts no number."""
+    return lang == "mt" and bool(re.search(r"ʼ (?:u|elf|elef|miljuni?|biljuni?|triljuni?|kvadriljuni?)\b", text))
 
 
 def _issue_901(lang: str, text: str) -> bool:

@@ -2344,8 +2344,9 @@ if lang in writer_rbnf.TABLE:
         SRC[f"rbnf_round_{_value}"] = (f"{writer_rbnf.cldr_name(lang)}, %{_name}: {_reason}. ovos-number-parser writes the words "
                                        "of the rule itself.")
     SRC["rbnf_table"] = (f"{writer_rbnf.cldr_name(lang)}: " + ". ".join(dict.fromkeys(
-        _reason[0].upper() + _reason[1:] for _, _reason in [*writer_rbnf.TABLE[lang].get("replace", {}).values(), *_rounds.values()]))
-        + ". ovos-number-parser writes the words of the rules of the XML.")
+        _reason[0].upper() + _reason[1:] for _, _reason in [*writer_rbnf.TABLE[lang].get("replace", {}).values(), *_rounds.values(),
+                                                            *filter(None, [writer_rbnf.TABLE[lang].get("onp_words")])]))
+        + ". ovos-number-parser writes the words of the unicode-rbnf 2.5.2 rules.")
     for _kind, (_top, _reason) in writer_rbnf.TABLE[lang].get("maximum", {}).items():
         SRC[f"rbnf_maximum_{_kind}"] = (f"{writer_rbnf.cldr_name(lang)}, %{writer_rbnf.TABLE[lang][_kind]}: {_reason}. numtag raises "
                                         "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
@@ -2355,6 +2356,8 @@ def category_rbnf(row, got):
     if round_key and "out" in got and got["out"] == writer_rbnf.TABLE[lang]["round"][round_key][0].rstrip(";"):
         return f"rbnf_round_{round_key[1]}"
     if "out" in got and row.get("out") == rbnf_before(row, table=True): return "rbnf_table"
+    if "out" in got and "out" in row and (words := writer_rbnf.TABLE[lang].get("onp_words")):
+        if re.sub(words[0], r"\1", row["out"]) == re.sub(words[0], r"\1", got["out"]): return "rbnf_table"
     if "out" in got and row.get("out") == rbnf_before(row, table=False): return "rbnf_rollback"
     maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
     if (got == {"err": "ValueError"} and row["arg"] > int(maximum) and "out" in row

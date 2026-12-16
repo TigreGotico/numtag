@@ -91,22 +91,39 @@ class TestReaderLanguages(unittest.TestCase):
             spell("1000000000000000", "eo")
 
     def test_lt(self):
-        # lt.xml %spellout-cardinal-masculine "11: vienuolika;", "20: ←%%spellout-cardinal-feminine-accusative←dešimt[ →→];"
-        # with %%spellout-cardinal-feminine-accusative "2: dvi;", "100: šimtas[ →→];", "1000: tūkstantis[ →→];",
-        # "1000000: vienas milijonas[ →→];"
+        # CLDR 48 lt.xml %spellout-cardinal-masculine "11: =%%spellout-cardinal-stem-few=a;" with "11: vienuolik;",
+        # "20: <%spellout-cardinal-feminine-accusative<dešimt[ >>];" with %spellout-cardinal-feminine-accusative "2: dvi;",
+        # "100: šimtas[ >>];", "1000: tūkstantis[ >>];", "1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijonas}...)$"
         self.assertEqual(texts("lt", VALUES), ["nulis", "vienas", "du", "vienuolika", "dvidešimt vienas", "šimtas",
                                                "šimtas vienas", "tūkstantis", "tūkstantis vienas", "vienas milijonas"])
-        # "2000/1000: ←%%spellout-thousands←[ →→];": %%spellout-thousands "2: =%spellout-cardinal-masculine= tūkstančiai;",
-        # "10: =%spellout-cardinal-masculine= tūkstančių;", "21: =%spellout-cardinal-masculine= tūkstantis;"
+        # "2000: <%spellout-cardinal-masculine< $(cardinal,one{tūkstantis}few{tūkstančiai}other{tūkstančių})$[ >>];"
         self.assertEqual(texts("lt", ["2000", "10000", "21000"]),
                          ["du tūkstančiai", "dešimt tūkstančių", "dvidešimt vienas tūkstantis"])
-        # %spellout-cardinal-feminine "1: viena;", "2: dvi;", "4: =%spellout-cardinal-masculine=os;"
+        # %spellout-cardinal-feminine "1: viena;", "2: dvi;", "4: =%%spellout-cardinal-stem-few=ios;"
         self.assertEqual(texts("lt", ["1", "2", "4", "21"], gender="feminine"),
                          ["viena", "dvi", "keturios", "dvidešimt viena"])
         self.assertEqual(first("21", "lt", gender="masculine"), "dvidešimt vienas")
-        # "2000000000000: ←%spellout-cardinal-masculine←trilijonų[ →→];" with the space of the other scale rules
-        self.assertEqual(first("2000000000000", "lt"), "du trilijonų")
         self.assertNotIn("ordinal", capabilities("lt")["forms"])
+
+    def test_lt_a_scale_word_takes_the_plural_category_of_its_count(self):
+        # CLDR 48 lt.xml "1000000: <%spellout-cardinal-masculine< $(cardinal,one{milijonas}few{milijonai}other{milijonų})$[ >>];"
+        # and the same for milijardas and trilijonas; CLDR plural rules lt: one "n % 10 = 1 and n % 100 != 11..19",
+        # few "n % 10 = 2..9 and n % 100 != 11..19". VLKK: "3 milijonai"
+        counts = ["1", "2", "5", "10", "11", "21", "22"]
+        self.assertEqual(texts("lt", [c + "000000" for c in counts]),
+                         ["vienas milijonas", "du milijonai", "penki milijonai", "dešimt milijonų", "vienuolika milijonų",
+                          "dvidešimt vienas milijonas", "dvidešimt du milijonai"])
+        self.assertEqual(texts("lt", [c + "000000000" for c in counts]),
+                         ["vienas milijardas", "du milijardai", "penki milijardai", "dešimt milijardų", "vienuolika milijardų",
+                          "dvidešimt vienas milijardas", "dvidešimt du milijardai"])
+        self.assertEqual(texts("lt", [c + "000000000000" for c in counts]),
+                         ["vienas trilijonas", "du trilijonai", "penki trilijonai", "dešimt trilijonų", "vienuolika trilijonų",
+                          "dvidešimt vienas trilijonas", "dvidešimt du trilijonai"])
+        self.assertEqual(first("2000000", "lt", gender="feminine"), "du milijonai")
+
+    def test_lt_reads_a_decimal_with_kablelis(self):
+        # CLDR 44 lt.xml "x.x: ←← kablelis →→;"; CLDR 48 reads a fraction, which the writer block has no reading for
+        self.assertEqual(first("3.5", "lt"), "trys kablelis penki")
 
     def test_lt_writes_the_dictionary_form_of_minus(self):
         # lt.xml "-x: mīnus →→;"; the lexicon writes "minus", the form that its reader reads
@@ -148,6 +165,17 @@ class TestReaderLanguages(unittest.TestCase):
                           "tliet mija u disgħa u għoxrin"])
         self.assertEqual(texts("mt", ["100", "300", "500", "110", "116"]),
                          ["mija", "tliet mija", "ħames mija", "mija u għaxra", "mija u sittax"])
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
+    def test_mt_a_decimal_before_a_noun_keeps_the_counting_form(self):
+        # Laws of Malta: «tnejn punt ħamsa metri» (chapter 10), «sebgħa punt ħamsa ċenteżmi» (chapter 123)
+        self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("2.5", "7.5")],
+                         ["tnejn punt ħamsa", "sebgħa punt ħamsa"])
+
+    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
+    def test_mt_a_negative_number_before_a_noun_keeps_the_counting_form(self):
+        # no source gives the form; the issue names the open question
+        self.assertEqual(spell("-5", "mt", variant="attributive")[0].text, "minus ħamsa")
 
     def test_mt_a_count_before_a_scale_word_is_a_number_before_a_noun(self):
         # Laws of Malta: «sitta u erbgħin elf» and «ħamsa u għoxrin miljun» (chapter 386), «ħames mitt elf» (chapter 9)
