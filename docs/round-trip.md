@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 26 of 54 languages every spelling reads back. The lowest are ro at 78.5 %, el at 85.0 %, kab at 85.1 %.](img/roundtrip.png)
+![In 25 of 61 languages every spelling reads back. The lowest are ro at 78.5 %, el at 85.0 %, kab at 85.1 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -59,11 +59,18 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
 | bn | 235/235 (1 not written) | 34/34 | 94/94 | 6/6 | 0/5 |
 | mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
+| acw | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| aeb | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | af | no reader | | | | |
+| afb | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | am | no reader | | | | |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
-| apc | 247/247 (2 not written) | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
+| apc | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | ar | 309/309 | 60/66 | 82/87 | 4/4 | 6/6 |
+| arq | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| ars | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| ary | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| arz | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | ast | 208/208 | 54/54 | 82/82 | 7/7 | 5/5 |
 | az | 207/207 | 34/34 | 81/83 | 5/5 | 5/5 |
 | bg | 305/305 | 34/34 | 69/69 (37 not written) | 5/5 | 6/6 |
@@ -113,7 +120,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 
-`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change.
+`benchmarks/roundtrip.json` holds each cell and the first three failed spellings with what the reader found. `tests/test_roundtrip.py` compares the file with a fresh run. `benchmarks/roundtrip_ceiling.json` holds the failure count of each cell. The test fails when a count goes above its ceiling. It also fails when a count goes below its ceiling, so a fix lowers the ceiling in the same change. A ceiling above zero is a count of open failures, not a target: the issues in [Known causes](#known-causes) are the work that remains.
 
 ## Known causes
 
@@ -128,9 +135,9 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | "o jumătate" | 1 and 0.5 | no issue |
 | bn, ja | a negative: "ঋণ এক", "マイナス一" | a positive number | no issue |
 | en | "one hundredth" as an ordinal | the fraction 0.01 | no issue |
-| ar | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
-| ar | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
-| ar | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "العشرون", "الثلاثون", "المئة" and "الألف" as an ordinal: the ordinal of a round number has the form of the cardinal | a cardinal | #263 |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | "مئة" and "ألف" as an ordinal without the article | a cardinal: the spelling is a homograph of the cardinal, and no reader can tell the two apart | a homograph, no issue |
+| ar, acw, aeb, afb, apc, arq, ars, ary, arz | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.

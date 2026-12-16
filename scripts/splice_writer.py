@@ -22,8 +22,8 @@ def render(text: str, block: dict) -> str:
         lines.append(f'      {_dump(name)}: {{"source": {_dump(block["rulesets"][name]["source"])}, "rules": [')
         lines += [f"        {_dump(rule)}" + ("," if j < len(rules) - 1 else "") for j, rule in enumerate(rules)]
         lines.append("      ]}" + ("," if i < len(names) - 1 else ""))
-    lines.append("    },")
     rest = [key for key in block if key not in ("source", "rulesets")]
+    lines.append("    }" + ("," if rest else ""))
     lines += [f"    {_dump(key)}: {_dump(block[key])}" + ("," if i < len(rest) - 1 else "") for i, key in enumerate(rest)]
     return head + ",\n" + "\n".join(lines) + "\n  }\n}\n"
 

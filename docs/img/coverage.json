@@ -5,19 +5,40 @@
   "fractions",
   "writer"
  ],
- "lexicons": 69,
+ "lexicons": 76,
  "totals": {
-  "cardinals": 59,
-  "ordinals": 58,
-  "fractions": 56,
-  "writer": 64
+  "cardinals": 66,
+  "ordinals": 65,
+  "fractions": 63,
+  "writer": 71
  },
  "rows": [
+  {
+   "lang": "acw",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "aeb",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
   {
    "lang": "af",
    "cardinals": false,
    "ordinals": false,
    "fractions": false,
+   "writer": true
+  },
+  {
+   "lang": "afb",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
    "writer": true
   },
   {
@@ -43,6 +64,34 @@
   },
   {
    "lang": "ar",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "arq",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "ars",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "ary",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "arz",
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
