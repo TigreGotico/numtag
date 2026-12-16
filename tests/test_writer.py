@@ -159,6 +159,12 @@ def _ast_fused_part(lang: str, text: str) -> bool:
                                                r"|dieciseis|ventiun|ventidos|ventitres|ventiseis", text))
 
 
+def _lt_stem(lang: str, text: str) -> bool:
+    """The CLDR 48 lt rule set %%spellout-cardinal-stem-few holds stems ("ketur", "vienuolik") that a rule joins to an
+    ending ("=%%spellout-cardinal-stem-few=i" is "keturi"): a stem is no word by itself."""
+    return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
+
+
 def _issue_898(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/898: the eo reader reads no singular scale noun with no count,
     and CLDR writes each singular scale noun with no count ("miliono unu")."""
@@ -190,6 +196,7 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
+    "lt": (_lt_stem,),
     "mt": (_issue_899,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
