@@ -240,6 +240,27 @@ The group words of a round number and the ordinal of the last two digits are one
 
 > Wright, A Grammar of the Arabic Language, vol. 1, §330 pp. 261-262: "If a compound of this sort be defined, both its parts take the article". Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة), fatwa 2091: the ordinal "يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها", with the example "الصفحة المئة والثالثة والعشرون". CLDR RBNF ar, %spellout-ordinal-masculine: "100: المائة[ و>%%spellout-numbering-m>];" (the remainder is a cardinal there; numtag ends it in the ordinal, as the fatwa does).
 
+## Arabic: weekday names
+
+The names of Monday, Tuesday and Wednesday are the words for two, three and four with the article: "الاثنين" is Monday and also "the two". After the word for day ("يوم", "نهار", the same words with the prefix و, ب or ل, and "اليوم"), the form with the article is the day, and it is no number. Before "الجاي", "القادم" or "الماضي" (next, last), it is the day too. After the word for day, a hundred word after the day is a number of its own: "يوم التلات مية ريال" is Tuesday and 100 riyals. A scale word after the day makes the day a count: "يوم التلات الف" is 3000. The word for two with the article before a hundred word is always Monday, because 200 is the dual "مائتان". Alone, the form is a homograph and has a low confidence. Inside a number it is a sure number: "الاثنين والعشرون" is 22. The lects add their spellings: arz and acw "الاتنين" and "التلاتة", apc and ary "التنين" and "التلاتة", apc "الأربعة", arz and ary "الاربع".
+
+```python
+>>> read("الموعد يوم التلات الجاي", "ar")
+[]
+>>> read("الاثنين الجاي", "ar")
+[]
+>>> read("يوم التلات مية ريال", "ar")
+[('مية', '100')]
+>>> read("يوم التلات الف", "ar")
+[('التلات الف', '3000')]
+>>> read("الاثنين والعشرون", "ar")
+[('الاثنين والعشرون', '22')]
+>>> read("ذكرني يوم الاتنين", "arz")
+[]
+```
+
+> en.wiktionary "الاثنين": "# [[Monday]]", synonym "يَوْم الاِثْنَيْن"; en.wiktionary "التلات" (Moroccan Arabic): "# [[Tuesday]]", synonyms "يوم التلات" and "نهار التلات"; Willmore, The Spoken Arabic of Egypt (1905): "the days of the week, as litnen Monday"; CLDR RBNF ar: "200: مائتان;". SILVER: no source opened shows a hundred word or the words for next and last after a day name, and the rule for a hundred word after the day comes from numtag issue #413.
+
 ## Hebrew scale words, ordinals above ten and fractions over ten
 
 Hebrew counts large numbers in the American scale with one change: 10^9 is "מיליארד". So 10^12 is "טריליון", 10^15 is "קוודריליון" and 10^18 is "קווינטיליון". The Academy of the Hebrew Language gave up "ביליון" in 2013, so `spell` never writes it, and the reader still reads it as 10^12. The writer goes up to 10^18 - 1.
