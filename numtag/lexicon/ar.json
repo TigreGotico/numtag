@@ -1,5 +1,5 @@
 {
-  "format_version": 33,
+  "format_version": 34,
   "settings": {
     "scale": {
       "value": "short",
@@ -200,6 +200,18 @@
     "lone_decimal_mark": {
       "value": [],
       "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): the spellout rules, from \"-x: ناقص >>;\" to \"1000000000000000000: =#,##0=;\", hold no such word."
+    },
+    "cue_day": {
+      "value": ["يوم", "ويوم", "بيوم", "ليوم", "اليوم", "نهار", "ونهار"],
+      "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\"; en.wiktionary \"التلات\" (Moroccan Arabic): \"# [[Tuesday]]\", synonyms \"يوم التلات\" and \"نهار التلات\", alternative form \"التلاتة\"; Crow, Arabic Manual (1901; Papers/Languages/Semitic/Arabic/crow1901_arabic_manual_syrian_dialect_djvu.txt): \"Monday, nahar (yowm) al-itneyn\", \"Tuesday, nahar (yowm) at-tleti\", \"Wednesday , nahar (yowm) al-arb'a\". The prefixes و, ب and ل: en.wiktionary \"و\": \"Arabic conjunctions and prepositions that have only one letter, such as وَ ( wa ) , are written as a prefix.\" SILVER: اليوم (the day, today) before a day name has no source opened."
+    },
+    "cue_after_day": {
+      "value": ["الجاي", "القادم", "الماضي"],
+      "source": "en.wiktionary \"جاي\" (Hijazi Arabic): \"# [[next]]\", \"الأسبوع الجاي\" \"next week\"; en.wiktionary \"قادم\": \"[[next]] {{qualifier|year, month, etc.}}\"; en.wiktionary \"ماضي\" (South Levantine Arabic): \"[[previous]], [[past]], [[last]]\", \"الأسبوع الماضي\" \"last week\"."
+    },
+    "cue_hundred": {
+      "value": ["مية", "مئة", "مائة"],
+      "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"300: <%spellout-numbering< مائة[ و>%spellout-numbering>];\"; en.wiktionary \"مية\": \"hundred\", the spoken form of مائة. The words of role hundred_multiplier."
     }
   },
   "entries": [
@@ -1880,6 +1892,46 @@
       "role": "unit",
       "value": "3",
       "source": "en.wikipedia, \"Levantine Arabic grammar\" (oldid 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), numerals table: before a noun \"تلات tlēt/tlat (North)\"; \"numbers between 3 and 10 lose their final vowel before a noun\"."
+    },
+    {
+      "word": "الاثنين",
+      "role": "unit",
+      "value": "2",
+      "gender": "masculine",
+      "ambiguous": true,
+      "context": [
+        {"prev": ["@day"], "then": "word", "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\": after the word for day the form with the article names the day."},
+        {"next": ["@after_day"], "then": "word", "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\". SILVER: the adjective of @after_day stands after the name of a day as after الأسبوع (week), and no source opened shows it after a day name."},
+        {"prev": ["@day"], "next": ["@hundred"], "then": "word", "starts": true, "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\": after the word for day the form names the day, and the hundred word after it is a number of its own; numtag issue #413: \"يوم التلات مية ريال\" is Tuesday and 100. SILVER: no grammar opened states it."},
+        {"next": ["@hundred"], "then": "word", "starts": true, "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"200: مائتان;\" and \"300: <%spellout-numbering< مائة[ و>%spellout-numbering>];\": 200 is the dual, so the word for two with the article before a hundred word is the day Monday, and the hundred word is a number of its own: \"الاتنين مية ريال\" is Monday and 100."}
+      ],
+      "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"2: إثنان;\"; en.wiktionary \"اثنان\": \"اِثْنَان • ( iṯnān ) m du ( oblique اِثْنَيْن ( iṯnayn ) )\"; en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\". Alone, the form with the article is also the name of a day, so it is low confidence."
+    },
+    {
+      "word": "الإثنين",
+      "role": "unit",
+      "value": "2",
+      "gender": "masculine",
+      "ambiguous": true,
+      "context": [
+        {"prev": ["@day"], "then": "word", "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\": after the word for day the form with the article names the day."},
+        {"next": ["@after_day"], "then": "word", "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\". SILVER: the adjective of @after_day stands after the name of a day as after الأسبوع (week), and no source opened shows it after a day name."},
+        {"prev": ["@day"], "next": ["@hundred"], "then": "word", "starts": true, "source": "en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\": after the word for day the form names the day, and the hundred word after it is a number of its own; numtag issue #413: \"يوم التلات مية ريال\" is Tuesday and 100. SILVER: no grammar opened states it."},
+        {"next": ["@hundred"], "then": "word", "starts": true, "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"200: مائتان;\" and \"300: <%spellout-numbering< مائة[ و>%spellout-numbering>];\": 200 is the dual, so the word for two with the article before a hundred word is the day Monday, and the hundred word is a number of its own: \"الاتنين مية ريال\" is Monday and 100."}
+      ],
+      "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"2: إثنان;\": CLDR writes two with hamza under alif; en.wiktionary \"الاثنين\": \"# [[Monday]]\", synonym \"يَوْم الاِثْنَيْن\". Alone, the form with the article is also the name of a day, so it is low confidence."
+    },
+    {
+      "word": "التلات",
+      "role": "unit",
+      "value": "3",
+      "ambiguous": true,
+      "context": [
+        {"prev": ["@day"], "then": "word", "source": "en.wiktionary \"التلات\" (Moroccan Arabic): \"# [[Tuesday]]\", synonyms \"يوم التلات\" and \"نهار التلات\", alternative form \"التلاتة\"; Willmore, The Spoken Arabic of Egypt (1905; Papers/Languages/Semitic/Arabic/willmore1905_spoken_arabic_of_egypt_djvu.txt), vocabulary: \"Tuesday (yum, nahar) it talat\": after the word for day the form with the article names the day."},
+        {"next": ["@after_day"], "then": "word", "source": "en.wiktionary \"التلات\" (Moroccan Arabic): \"# [[Tuesday]]\", synonyms \"يوم التلات\" and \"نهار التلات\", alternative form \"التلاتة\"; Willmore, The Spoken Arabic of Egypt (1905; Papers/Languages/Semitic/Arabic/willmore1905_spoken_arabic_of_egypt_djvu.txt), vocabulary: \"Tuesday (yum, nahar) it talat\". SILVER: the adjective of @after_day stands after the name of a day as after الأسبوع (week), and no source opened shows it after a day name."},
+        {"prev": ["@day"], "next": ["@hundred"], "then": "word", "starts": true, "source": "en.wiktionary \"التلات\" (Moroccan Arabic): \"# [[Tuesday]]\", synonyms \"يوم التلات\" and \"نهار التلات\", alternative form \"التلاتة\"; Willmore, The Spoken Arabic of Egypt (1905; Papers/Languages/Semitic/Arabic/willmore1905_spoken_arabic_of_egypt_djvu.txt), vocabulary: \"Tuesday (yum, nahar) it talat\": after the word for day the form names the day, and the hundred word after it is a number of its own; numtag issue #413: \"يوم التلات مية ريال\" is Tuesday and 100. SILVER: no grammar opened states it."}
+      ],
+      "source": "en.wikipedia, \"Levantine Arabic grammar\" (oldid 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt), numerals table: before a noun \"تلات tlēt/tlat (North)\"; en.wiktionary \"التلات\" (Moroccan Arabic): \"# [[Tuesday]]\", synonyms \"يوم التلات\" and \"نهار التلات\", alternative form \"التلاتة\"; Willmore, The Spoken Arabic of Egypt (1905; Papers/Languages/Semitic/Arabic/willmore1905_spoken_arabic_of_egypt_djvu.txt), vocabulary: \"Tuesday (yum, nahar) it talat\". Alone, the form with the article is also the name of a day, so it is low confidence."
     },
     {
       "word": "تنعش",
