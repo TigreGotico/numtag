@@ -21,6 +21,7 @@ GENERATED = [
     *(str(p.relative_to(ROOT)) for p in (ROOT / "docs/img").glob("*.png")),
     *(str(p.relative_to(ROOT)) for p in (ROOT / "tests/golden/revisions").glob("*.txt")),
     "benchmarks/writers_summary.json",
+    "docs/known-defects.md",
 ]
 FLOORS = ["tests/gold_floor.json", "tests/hf_benchmark_floor.json"]
 
@@ -46,7 +47,7 @@ def test_every_maker_script_has_a_command():
     assert {"tests/golden.py", "scripts/language_table.py", "scripts/allow_list.py"} <= commands
 
 
-@pytest.mark.parametrize("step", ["revisions", "figures"])
+@pytest.mark.parametrize("step", ["revisions", "figures", "known-defects"])
 def test_check_passes_on_a_clean_tree(step):
     run = subprocess.run([sys.executable, str(ROOT / "scripts/regen.py"), "--check", "--only", step],
                          cwd=ROOT, capture_output=True, text=True)

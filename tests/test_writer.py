@@ -411,7 +411,7 @@ class TestHindi(unittest.TestCase):
         self.assertEqual(every("2500")[:2], ["दो हज़ार पाँच सौ", "दो हजार पाँच सौ"])
         self.assertEqual(every("999"), ["नौ सौ निन्यानवे"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the place word of a scale fraction comes from the first cardinal "
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#531: the place word of a scale fraction comes from the first cardinal "
                        "rule set; no format 15 key gives it a variant spelling, so साढ़े तीन हजार is not offered")
     def test_hajar_after_a_scale_fraction(self):
         self.assertIn("साढ़े तीन हजार", [s.text for s in spell("3500", "hi")])
