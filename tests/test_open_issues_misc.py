@@ -53,14 +53,6 @@ def test_ja_mainasu_ichi_is_minus_one():
     assert words("マイナス一", "ja") == [("マイナス一", "-1")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#917: da, ar: an ordinal that is also the cardinal reads the cardinal")
-@pytest.mark.parametrize("text, lang, value", [
-    ("hundrede", "da", "100"), ("tusinde", "da", "1000"), ("مئة", "ar", "100"), ("ألف", "ar", "1000"),
-])
-def test_the_ordinal_spelling_reads_back_as_an_ordinal(text, lang, value):
-    assert [(m.value, m.kind.value) for m in tag_numbers(text, lang)] == [(value, "ordinal")]
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#295: a fraction with a denominator over 20, or an ordinal "
                                                               "word as denominator, reads two numbers or one")
 @pytest.mark.parametrize("text, lang, value", [

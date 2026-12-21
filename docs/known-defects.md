@@ -15,7 +15,7 @@ The input is the last call of `tag_numbers`, `spell` or another public function 
 To add a defect, write a test that fails today and mark it with `pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it.
 
 
-431 strict xfails name 182 open issues.
+427 strict xfails name 181 open issues.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
@@ -430,10 +430,6 @@ To add a defect, write a test that fails today and mark it with `pytest.mark.xfa
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de-CH | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de-LI | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
 | [#916](https://github.com/TigreGotico/numtag/issues/916) | ja | `マイナス一` | `[('マイナス一', '-1')]` | `[('一', '1')]` | `tests/test_open_issues_misc.py::test_ja_mainasu_ichi_is_minus_one` |
-| [#917](https://github.com/TigreGotico/numtag/issues/917) | ar | `ألف` | `[('1000', 'ordinal')]` | `[('1000', 'cardinal')]` | `tests/test_open_issues_misc.py::test_the_ordinal_spelling_reads_back_as_an_ordinal` |
-| [#917](https://github.com/TigreGotico/numtag/issues/917) | ar | `مئة` | `[('100', 'ordinal')]` | `[('100', 'cardinal')]` | `tests/test_open_issues_misc.py::test_the_ordinal_spelling_reads_back_as_an_ordinal` |
-| [#917](https://github.com/TigreGotico/numtag/issues/917) | da | `hundrede` | `[('100', 'ordinal')]` | `[('100', 'cardinal')]` | `tests/test_open_issues_misc.py::test_the_ordinal_spelling_reads_back_as_an_ordinal` |
-| [#917](https://github.com/TigreGotico/numtag/issues/917) | da | `tusinde` | `[('1000', 'ordinal')]` | `[('1000', 'cardinal')]` | `tests/test_open_issues_misc.py::test_the_ordinal_spelling_reads_back_as_an_ordinal` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `[]` | `['tisíce']` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | hr | `Bilo ih je oko tisuće.` | `[]` | `['tisuće']` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 | [#919](https://github.com/TigreGotico/numtag/issues/919) | he | `קניתי תריסר ביצים.` | `[]` | `['תריסר']` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
