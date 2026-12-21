@@ -66,7 +66,7 @@
     "bírgula",
     "birgula"
    ],
-   "source": "ovos-number-parser numbers_mwl.py (a lead): DEFAULT_SCALE=Scale.LONG, DECIMAL_MARKER=[\"bírgula\", \"ponto\", \"birgula\", ...], NEGATIVE_SIGN=[\"menos\"], fractions \"meio\", \"tércio\", \"quarto\", \"meia\" (\"ũa i meia -> 1.5\"). The comma marks the decimals, so \"ponto\" is no decimal marker (docs/rulings.md, \"Decimals\")."
+   "source": "mwl.wikipedia \"Númaro decimal\" rev 98952 (Papers/Languages/Iberian/Mirandese/ordinals-fractions/mwl_wikipedia_numeral_numaro-decimal_wikitext.txt): \"usa-se ua bírgula, andicando que l'algarismo a seguir pertence a l'orde de las décimas\"; ovos-number-parser numbers_mwl.py (a lead): DEFAULT_SCALE=Scale.LONG, DECIMAL_MARKER=[\"bírgula\", \"ponto\", \"birgula\", ...], NEGATIVE_SIGN=[\"menos\"], fractions \"meio\", \"tércio\", \"quarto\", \"meia\" (\"ũa i meia -> 1.5\"). The comma marks the decimals, so \"ponto\" is no decimal marker (docs/rulings.md, \"Decimals\")."
   },
   "minus": {
    "value": [
@@ -105,6 +105,19 @@
     "abos"
    ],
    "source": "mwl.wikipedia \"Netuno (planeta)\" (knowledge/wiki/audits/numtag/issue-fixes/168/mwl-wp-netuno.wikitext): \"la sue massa ye zassiete bezes la de la Tierra, mas solamente un zenuobe abos a de Júpiter\". A count, a cardinal and \"abos\" are a fraction, as Portuguese \"avos\": the mass of Neptune is 1/19 of the mass of Jupiter, and the page gives Jupiter 18.6 times the mass of Neptune."
+  },
+  "part_noun": {
+   "value": [
+    "parte",
+    "partes"
+   ],
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\". \"parte\" after an ordinal makes the fraction: \"ua quarta parte\" is 1/4."
+  },
+  "partitive": {
+   "value": [
+    "de"
+   ],
+   "source": "mwl.wikipedia \"Numeral\" rev 106936 (Papers/Languages/Iberian/Mirandese/ordinals-fractions/mwl_wikipedia_numeral_numaro-decimal_wikitext.txt): \"Un terço de l bolho por fabor.\": \"de\" after a word that is a part and an ordinal keeps the fraction."
   },
   "class_noun": {
    "value": [],
@@ -1645,6 +1658,446 @@
    "value": "mil",
    "gender": "feminine",
    "source": "Omniglot, \"Numbers in Mirandese\": \"7 siete\", \"9 nuobe\", \"12 duoze\", \"16 dezasseis, zasseis\", \"17 dezassiete, zassiete\", \"18 dezuito, zuio\", \"19 dezanuobe, zanuobe\", \"21 bint'i un\", \"200 duzientos\", \"400 quatrocientos\", \"500 quinhentos\", \"700 sietecientos\"; ordinals \"purmerio\", \"segundo\", \"terceiro\", \"sesto\", \"uitabo\", \"nono\", \"décimo\", \"undécimo\", \"duodécimo\", \"décimo terceiro\", \"bigésimo\", \"trigésimo\", \"quadragésimo\", \"quinquagésimo\", \"sessagésimo\", \"setuagésimo\", \"uctogésimo\", \"nonagésimo\", \"centésimo\", \"ducentésimo\", \"tricentésimo\", \"quadringentésimo\", \"quingentésimo\", \"seiscentésimo\", \"setingentésimo\", \"uctingentésimo\", \"noningentésimo\", \"milésimo\", \"un milhon\""
+  },
+  {
+   "word": "meio",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "ambiguous": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; \"un meio\" (ovos-number-parser tests/test_number_parser_mwl.py, a lead). Also the half before a unit, so it is ambiguous"
+  },
+  {
+   "word": "meios",
+   "role": "denominator",
+   "value": "2",
+   "gender": "masculine",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\""
+  },
+  {
+   "word": "quinto",
+   "role": "denominator",
+   "value": "5",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "quintos",
+   "role": "denominator",
+   "value": "5",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "sesto",
+   "role": "denominator",
+   "value": "6",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "sestos",
+   "role": "denominator",
+   "value": "6",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "sétimo",
+   "role": "denominator",
+   "value": "7",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "sétimos",
+   "role": "denominator",
+   "value": "7",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "uitabo",
+   "role": "denominator",
+   "value": "8",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "uitabos",
+   "role": "denominator",
+   "value": "8",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "nono",
+   "role": "denominator",
+   "value": "9",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "nonos",
+   "role": "denominator",
+   "value": "9",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "décimo",
+   "role": "denominator",
+   "value": "10",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\""
+  },
+  {
+   "word": "décimos",
+   "role": "denominator",
+   "value": "10",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; the plural after a count above one, as \"tércios\" and \"quartos\""
+  },
+  {
+   "word": "prumeiro",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "masculine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "prumeiros",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "masculine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "primeiro",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "primeiros",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "treceiro",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "masculine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "treceiros",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "masculine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "sétemo",
+   "role": "ordinal",
+   "value": "7",
+   "gender": "masculine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "sétemos",
+   "role": "ordinal",
+   "value": "7",
+   "gender": "masculine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "outabo",
+   "role": "ordinal",
+   "value": "8",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "outabos",
+   "role": "ordinal",
+   "value": "8",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "nobeno",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "nobenos",
+   "role": "ordinal",
+   "value": "9",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "dezeno",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "dezenos",
+   "role": "ordinal",
+   "value": "10",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "prumeira",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "feminine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "prumeiras",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "feminine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "primeira",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "feminine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "primeiras",
+   "role": "ordinal",
+   "value": "1",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "treceira",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "feminine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "treceiras",
+   "role": "ordinal",
+   "value": "3",
+   "gender": "feminine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "sétema",
+   "role": "ordinal",
+   "value": "7",
+   "gender": "feminine",
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "sétemas",
+   "role": "ordinal",
+   "value": "7",
+   "gender": "feminine",
+   "plural": true,
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "outaba",
+   "role": "ordinal",
+   "value": "8",
+   "gender": "feminine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "outabas",
+   "role": "ordinal",
+   "value": "8",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The feminine by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "onzeno",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "onzenos",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "dozeno",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "dozenos",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "trezeno",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "trezenos",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "catorzeno",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "catorzenos",
+   "role": "ordinal",
+   "value": "14",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "quinzeno",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "quinzenos",
+   "role": "ordinal",
+   "value": "15",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "binteno",
+   "role": "ordinal",
+   "value": "20",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "bintenos",
+   "role": "ordinal",
+   "value": "20",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "trinteno",
+   "role": "ordinal",
+   "value": "30",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "trintenos",
+   "role": "ordinal",
+   "value": "30",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "quarenteno",
+   "role": "ordinal",
+   "value": "40",
+   "gender": "masculine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "quarentenos",
+   "role": "ordinal",
+   "value": "40",
+   "gender": "masculine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "onzena",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "feminine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "onzenas",
+   "role": "ordinal",
+   "value": "11",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "dozena",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "feminine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "dozenas",
+   "role": "ordinal",
+   "value": "12",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
+  },
+  {
+   "word": "trezena",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "feminine",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\""
+  },
+  {
+   "word": "trezenas",
+   "role": "ordinal",
+   "value": "13",
+   "gender": "feminine",
+   "plural": true,
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; \"Deiqui palantre puode formar-se l numaral ourdinal ajuntando-le al cardinal l sufixo –eno/-ena\": \"onzeno\", \"dozeno\", \"trezeno\", \"catorzeno\", \"quinzeno\", \"binteno\", \"trinteno\", \"quarenteno\"; \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\". The plural by the rule \"barían an género i númaro\""
   }
  ],
   "writer": {
@@ -1811,9 +2264,46 @@
       "join-cardinal-f-ua": {"source": "The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: ovos-number-parser tests/test_mwl_periphrastic_hundreds.py, whose docstring reads \"Source: reviewed by a native central-dialect Mirandese speaker (2025-10-12)\": \"ciento i un\", \"dous cientos i trinta i quatro\", \"mil dous cientos i trinta i quatro\", \"mil cinco cientos\", \"mil duzientos i trinta i quatro\", \"dous milhones i quinhentos\" (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")", "rules": [
         {"value": "1", "text": "i =%cardinal-f-ua=;"},
         {"value": "100", "text": "=%cardinal-f-ua=;"}
+      ]},
+      "ordinal-m": {"source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; II.1.iv: \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\"; J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\". Past ten the cardinal stands in place of the ordinal, so the set stops at 10. The standard set takes \"purmeiro\", the form of the lexicon entry purmeira (Convenção example \"Acude a la purmeira fila\"), and \"terceiro\", which II.1.iv inflects", "rules": [
+        {"value": "1", "text": "purmeiro;"},
+        {"value": "2", "text": "segundo;"},
+        {"value": "3", "text": "terceiro;"},
+        {"value": "4", "text": "quarto;"},
+        {"value": "5", "text": "quinto;"},
+        {"value": "6", "text": "sesto;"},
+        {"value": "7", "text": "sétimo;"},
+        {"value": "8", "text": "uitabo;"},
+        {"value": "9", "text": "nono;"},
+        {"value": "10", "text": "décimo;"}
+      ]},
+      "ordinal-m-alt": {"source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; II.1.iv: \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\"; J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\": the second form of each pair of the lesson, and the form of the standard set where the lesson gives one form", "rules": [
+        {"value": "1", "text": "prumeiro;"},
+        {"value": "2", "text": "segundo;"},
+        {"value": "3", "text": "treceiro;"},
+        {"value": "4", "text": "quarto;"},
+        {"value": "5", "text": "quinto;"},
+        {"value": "6", "text": "sesto;"},
+        {"value": "7", "text": "sétemo;"},
+        {"value": "8", "text": "outabo;"},
+        {"value": "9", "text": "nobeno;"},
+        {"value": "10", "text": "dezeno;"}
+      ]},
+      "ordinal-f": {"source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", \"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; II.1.iv: \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", \"terceiro, terceira, terceiros, terceiras\"; Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"; J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", \"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\": the feminine \"purmeira\", \"terceira\" (II.1.iv), \"quarta\", \"quinta\", \"sesta\", \"sétima\", \"uitaba\", \"nona\", \"décima\" (IV), \"uitabas\" (§190, note 2). SILVER: \"segunda\" in this function; II.1.v prints it as a weekday", "rules": [
+        {"value": "1", "text": "purmeira;"},
+        {"value": "2", "text": "segunda;"},
+        {"value": "3", "text": "terceira;"},
+        {"value": "4", "text": "quarta;"},
+        {"value": "5", "text": "quinta;"},
+        {"value": "6", "text": "sesta;"},
+        {"value": "7", "text": "sétima;"},
+        {"value": "8", "text": "uitaba;"},
+        {"value": "9", "text": "nona;"},
+        {"value": "10", "text": "décima;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}},
-    "decimal": {"word": "bírgula", "places": 3, "read": "number", "source": "ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"un bírgula cinco\"; the lexicon entry bírgula. SILVER: the decimals read as one number, as in pt-PT, and no saved source reads a decimal part"}
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}, "minimum": "1", "maximum": "10"}},
+    "decimal": {"word": "bírgula", "places": 3, "read": "number", "source": "mwl.wikipedia \"Numeral\" rev 106936 and \"Númaro decimal\" rev 98952 (Papers/Languages/Iberian/Mirandese/ordinals-fractions/mwl_wikipedia_numeral_numaro-decimal_wikitext.txt): \"usa-se ua bírgula\", \"12,34563 ten 5 casas decimales\"; ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"un bírgula cinco\"; the lexicon entry bírgula. SILVER: the decimals read as one number, as in pt-PT, and no saved source reads a decimal part aloud"},
+    "fraction": {"mixed": false, "limit": 10, "single": "un {denominator}", "plural": "s", "named": {"2": "meio", "3": "tércio", "4": "quarto", "5": "quinto", "6": "sesto", "7": "sétimo", "8": "uitabo", "9": "nono", "10": "décimo"}, "denominator": "{cardinal} abos", "ordinal": false, "numerator": "cardinal-m", "variant_words": {"1/2": ["meio"], "1/4": ["ua quarta parte"], "3/4": ["trés quartas partes"]}, "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", \"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\". mwl.wikipedia \"Numeral\" rev 106936 and \"Númaro decimal\" rev 98952 (Papers/Languages/Iberian/Mirandese/ordinals-fractions/mwl_wikipedia_numeral_numaro-decimal_wikitext.txt): \"nun quarto\", \"meio\". A part over more than 10 is the cardinal and \"abos\": mwl.wikipedia \"Netuno (planeta)\" (knowledge/wiki/audits/numtag/issue-fixes/168/mwl-wp-netuno.wikitext): \"solamente un zenuobe abos a de Júpiter\": a cardinal and \"abos\" name a part over more than 10. Past ten no ordinal is used (II.1), so no part word is made from one. SILVER: \"un meio\" for 1/2 alone, as pt-PT \"um meio\""}
   }
 }

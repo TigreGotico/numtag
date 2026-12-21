@@ -1,5 +1,5 @@
-"""Write the writer block of mwl (cardinals) from the Convenção Ortográfica da Língua Mirandesa, "Numerais", and the
-forms of the lexicon.
+"""Write the writer block of mwl (cardinals, the ordinals 1 to 10 and fractions) from the Convenção Ortográfica da Língua
+Mirandesa, "Numerais", the lesson "Ls numarales" of Amadeu Ferreira, Vasconcellos 1900 §190 and the forms of the lexicon.
 
 usage: python scripts/writer_mwl.py mwl [--check]
 """
@@ -61,6 +61,27 @@ FEMININE_SOURCE = ("SILVER: the feminine hundreds are one word, \"duzientas\", \
 SILVER = ("SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser "
           "(tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, "
           "\"Numbers in Mirandese\"")
+FERREIRA = ("Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), "
+            "sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md)")
+F_ORD = (FERREIRA + ", II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros "
+         "dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula "
+         "mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", "
+         "\"quinto\", \"sesto\", \"sétimo / sétemo\", \"uitabo / outabo\", \"nono, nobeno\", \"décimo / dezeno\"; "
+         "II.1.iv: \"Ls numarales ourdinales barían an género i númaro\": \"purmeiro, purmeira, purmeiros, purmeiras\", "
+         "\"terceiro, terceira, terceiros, terceiras\"")
+F_FRAC = (FERREIRA + ", IV: \"Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la "
+          "palabra parte al númaro ourdinal\": \"metade, meio\", \"tércio\", \"quarta, quarta parte\", \"quinto, quinta "
+          "parte\", \"sesto, sesta parte\", \"sétimo, sétima parte\", \"uitabo/outabo, uitaba parte\", \"nono/nobeno, "
+          "nona/nobena parte\", \"décimo, décima parte\", \"onzena parte\", \"dozena parte\", \"trezena parte\", "
+          "\"bintena parte\"; \"trés quartas partes son para mi i ua quarta parte ye para el\"")
+VASC = ("J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), §190 \"Numeraes ordinaes\", printed "
+        "page 351 (Papers/Languages/Iberian/Mirandese/tg_vasconcelos1900_v1_pdfp375_printed351_ordinaes.png, read from "
+        "the page image): \"prumeiro\", \"segundo\", \"treceiro, terceiro\", \"quarto\", \"quinto\", \"sétimo ou sétemo\", "
+        "\"uitabo\", \"nono\"; footnote 2: \"Las uitabas de l Natal\"; \"O povo faz pouco uso dos ordinaes.\"")
+WIKI_NUMERAL = ("mwl.wikipedia \"Numeral\" rev 106936 and \"Númaro decimal\" rev 98952 (Papers/Languages/Iberian/"
+                "Mirandese/ordinals-fractions/mwl_wikipedia_numeral_numaro-decimal_wikitext.txt)")
+WIKI_ABOS = ("mwl.wikipedia \"Netuno (planeta)\" (knowledge/wiki/audits/numtag/issue-fixes/168/mwl-wp-netuno.wikitext): "
+             "\"solamente un zenuobe abos a de Júpiter\": a cardinal and \"abos\" name a part over more than 10")
 
 UNITS = ("zero un dous trés quatro cinco seis siete uito nuobe dieç onze doze treze catorze quinze dezasseis dezassiete "
          "dezuito dezanuobe binte").split()
@@ -123,20 +144,48 @@ rulesets = {}
 for name, rules, join_name, join in specs:
     rulesets[name] = {"source": SOURCES[name], "rules": rules}
     rulesets[join_name] = {"source": JOIN, "rules": join}
+ORDINALS = {
+    "ordinal-m": ("purmeiro segundo terceiro quarto quinto sesto sétimo uitabo nono décimo",
+                  F_ORD + "; " + VASC + ". Past ten the cardinal stands in place of the ordinal, so the set stops at 10. "
+                  "The standard set takes \"purmeiro\", the form of the lexicon entry purmeira (Convenção example "
+                  "\"Acude a la purmeira fila\"), and \"terceiro\", which II.1.iv inflects"),
+    "ordinal-m-alt": ("prumeiro segundo treceiro quarto quinto sesto sétemo outabo nobeno dezeno",
+                      F_ORD + "; " + VASC + ": the second form of each pair of the lesson, and the form of the "
+                      "standard set where the lesson gives one form"),
+    "ordinal-f": ("purmeira segunda terceira quarta quinta sesta sétima uitaba nona décima",
+                  F_ORD + "; " + F_FRAC + "; " + VASC + ": the feminine \"purmeira\", \"terceira\" (II.1.iv), \"quarta\", "
+                  "\"quinta\", \"sesta\", \"sétima\", \"uitaba\", \"nona\", \"décima\" (IV), \"uitabas\" (§190, note 2). "
+                  "SILVER: \"segunda\" in this function; II.1.v prints it as a weekday"),
+}
+for name, (words, source) in ORDINALS.items():
+    rulesets[name] = {"source": source, "rules": [R(i, w) for i, w in enumerate(words.split(), 1)]}
 maximum = "9" * (6 * TOP + 6)
+ORDINAL = {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
+                         {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}],
+           "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}
 forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
                       "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
                                  "feminine": [{"ruleset": "cardinal-f", "reason": "standard"},
                                               {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]},
-                      "maximum": maximum}}
+                      "maximum": maximum},
+         "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "10"}}
 block = {
     "source": CONV + ". The block spells the cardinals in the long scale, with the scale nouns of this lexicon "
               "(milhon, bilion) and a count up to 999999 before each.",
     "rulesets": rulesets,
     "forms": forms,
     "decimal": {"word": "bírgula", "places": 3, "read": "number",
-                "source": "ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"un bírgula "
+                "source": WIKI_NUMERAL + ": \"usa-se ua bírgula\", \"12,34563 ten 5 casas decimales\"; "
+                          "ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"un bírgula "
                           "cinco\"; the lexicon entry bírgula. SILVER: the decimals read as one number, as in "
-                          "pt-PT, and no saved source reads a decimal part"},
+                          "pt-PT, and no saved source reads a decimal part aloud"},
+    "fraction": {"mixed": False, "limit": 10, "single": "un {denominator}", "plural": "s",
+                 "named": {"2": "meio", "3": "tércio", "4": "quarto", "5": "quinto", "6": "sesto", "7": "sétimo",
+                           "8": "uitabo", "9": "nono", "10": "décimo"},
+                 "denominator": "{cardinal} abos", "ordinal": False, "numerator": "cardinal-m",
+                 "variant_words": {"1/2": ["meio"], "1/4": ["ua quarta parte"], "3/4": ["trés quartas partes"]},
+                 "source": F_FRAC + ". " + WIKI_NUMERAL + ": \"nun quarto\", \"meio\". A part over more than 10 is the "
+                           "cardinal and \"abos\": " + WIKI_ABOS + ". Past ten no ordinal is used (II.1), so no part "
+                           "word is made from one. SILVER: \"un meio\" for 1/2 alone, as pt-PT \"um meio\""},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
