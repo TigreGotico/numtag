@@ -185,7 +185,7 @@ block = {
                  "denominator": "{cardinal} abos", "ordinal": False, "numerator": "cardinal-m",
                  "variant_words": {"1/2": ["meio"], "1/4": ["ua quarta parte"], "3/4": ["trés quartas partes"]},
                  "source": F_FRAC + ". " + WIKI_NUMERAL + ": \"nun quarto\", \"meio\". A part over more than 10 is the "
-                           "cardinal and \"abos\": " + WIKI_ABOS + ". Past ten no ordinal is used (II.1), so no part "
-                           "word is made from one. SILVER: \"un meio\" for 1/2 alone, as pt-PT \"um meio\""},
+                           "cardinal and \"abos\": " + WIKI_ABOS + ". Past ten the cardinal usually takes the place of the ordinal (II.1.i), so the writer makes no "
+                           "ordinal part word above 10; the reader also reads the part words of IV.i. SILVER: \"un meio\" for 1/2 alone, as pt-PT \"um meio\""},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

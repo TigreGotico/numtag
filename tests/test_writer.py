@@ -2416,6 +2416,15 @@ class TestMirandese(unittest.TestCase):
         # Collectives, not ordinals: Ferreira V, "nobena [9]", "quinzena [15]", "bintena [20]".
         self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "quinzena", "bintena")], [[], [], []])
 
+    def test_the_part_noun_reads_the_feminine_collective_forms(self):
+        """Ferreira IV prints "nobena parte" and "bintena parte"; V keeps the bare forms collective."""
+        rows = [("nobena parte", Fraction(1, 9)), ("ua nobena parte", Fraction(1, 9)),
+                ("bintena parte", Fraction(1, 20)), ("ua bintena parte", Fraction(1, 20))]
+        self.assertEqual([[(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(t, "mwl")]
+                          for t, _ in rows],
+                         [[(t, value, "fraction")] for t, value in rows])
+        self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "bintena")], [[], []])
+
 
 class TestTurkish(unittest.TestCase):
     """TDK, Yazım Kuralları, "Sayıların Yazılışı", rule 2: "Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz,
