@@ -204,6 +204,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `denominator_first_particle` | no | Particles that stand between a denominator before them and a numerator after them: zh "三分之一" is 1/3, ja "三分の一" is 1/3. A particle may span more than one token. | zh: `["分之"]`; ja: `["分の"]` |
 | `cued_number` | no | With `word_spaces` `false`: number words that read only after a cue. The item holds `value`, `source` and `context`, a list of cues as in `unspaced_cued_word`, with a `then` of `"number"` or `"word"`. The tokenizer uses the first cue that matches. With `"number"`, the word reads with its entries. With `"word"` or no match, the word reads as a word, also next to another number word. Each word also needs an entry that gives its value. | zh: 百 is 100 in "百余人" and "数百个", and a word in "百姓" |
 | `vague_clitic` | no | A clitic that may stand between a vague quantifier and the scale word ("je" in "nekoliko je tisuća"). | hr: `["sam", "si", "je"]` |
+| `vague_of` | no | A word that joins a plural scale word to the scale word that it counts, in `tag_vague_quantities` ("milhares de milhões"). | pt-PT: `["de"]` |
 | `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
 
 ## Inflection classes
@@ -243,7 +244,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `half` | none | The word for a half ("meio"). |
 | `ordinal_ending`, `ordinal_prefix`, `denominator_prefix` | none | A piece that makes the cardinal before it an ordinal, the cardinal after it an ordinal, or the cardinal after it a denominator. |
 | `ordinal_suffix` | none | A suffix after digits ("º", "st"). It reads only `word`, `role`, `source`, `gender`, `after` and `cased`. |
-| `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source` and `ambiguous`. |
+| `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source`, `ambiguous` and `not_after`. |
 
 The loader reads an entry that holds `scale_of` after all other entries, because it takes its power of ten from that scale word. It reads `ordinal_scale` entries after all other entries for the same reason.
 
@@ -292,6 +293,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `count` | string | `""` | On a scale word: the count that the form holds. The dual ar "ألفان" is 2 × 10^3. | ar: `{"word": "ألفان", "role": "scale_numeral", "count": "2"}` |
 | `after` | list of digit strings | none | On an `ordinal_suffix`: the only numbers that the suffix follows. fr "er" lists "1", so "1er" is the 1st and "3er" is 3 and a word. Without it, the suffix follows any number. | fr-FR: `{"word": "er", "role": "ordinal_suffix", "after": ["1"]}` |
 | `cased` | boolean | `false` | On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
+| `not_after` | list of strings | none | On a `vague_quantifier`: a word that, right before the phrase, makes it no vague quantity. en "many" after "how" asks for a number. |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
 
 A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and `weak_alone`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.

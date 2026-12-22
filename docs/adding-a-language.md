@@ -82,6 +82,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `fraction_over`, `fraction_over_one`, `fraction_over_two` | A word or phrase between two cardinals that reads "a/b" aloud (eu "zati", ar "أجزاء من"); a phrase that stands for a numerator of 1 or 2 (ar "جزء من") | empty | empty |
 | `fraction_parts_of`, `fraction_part`, `fraction_per_hundred` | The words of a fraction that names the denominator first (bn "তিন ভাগের দুই ভাগ", "শতকরা দশ ভাগ") | empty | empty |
 | `class_noun` | A singular noun that names a class after a collective | "milhar" | empty |
+| `vague_of` | The word that joins a plural scale word to the scale word it counts, in `tag_vague_quantities` | "de", "of" | empty |
 | `half_unit` | Units of measure that a half before them halves | "quilo", "hora" | empty |
 | `abbreviation` | Number words that a period makes an abbreviation | "dez" | empty |
 | `lone_decimal_mark` | Marks that make the digits after them decimals at the start of a number | ",", "." | "." |
@@ -117,7 +118,7 @@ The effect carries through a chain of scale words ("nekoliko stotina tisuća"). 
 
 A number word before the vague word cancels it: "milijun više milijun" is two numbers, as "više" there means "plus". A digit string before it does not, except before a plural scale word. "3 milhões" is a count and a scale, so "3 milhões mil" is two numbers. A group that a joiner adds after the scale words keeps the number: "alguns mil e duzentos" is 1200, and "muitos mil milhões e duzentos mil" is 1000200000.
 
-The same entries feed `tag_vague_quantities` (read [api.md](api.md)). An entry whose word is a plural scale word or collective of the lexicon ("millions", "dezenas") gives a magnitude with the scale of that word. Every other entry gives an amount ("several", "muitos"). The flag `"ambiguous": true` gives the result a low confidence and `Reason.HOMOGRAPH`.
+The same entries feed `tag_vague_quantities` (read [api.md](api.md)). An entry whose word is a plural scale word or collective of the lexicon ("millions", "dezenas") gives a magnitude with the scale of that word. Every other entry gives an amount ("several", "muitos"). The flag `"ambiguous": true` gives the result a low confidence and `Reason.HOMOGRAPH`, and so does an ambiguous scale word in it ("several scores"). A vague word that stands before a scale word loses its own flag, because the scale word makes the quantity reading clear. The optional list `"not_after"` of an entry holds the words that make the entry no vague quantity when they stand right before it: en "many" lists "how" and "as". A plural scale word and the scale word after a `vague_of` word make one magnitude with the product of both scales: "milhares de milhões" is 10^9.
 
 These optional keys hold facts that the word form shows:
 

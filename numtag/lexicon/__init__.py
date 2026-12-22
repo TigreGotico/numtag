@@ -462,6 +462,12 @@ class Lexicon:
     # folded words of each phrase, and whether the phrase is also an ordinary
     # noun or adverb.
     vague_quantifiers: dict[tuple[str, ...], bool] = field(default_factory=dict)
+    # "how" in "how many": the folded words that, right before a vague phrase,
+    # make it no vague quantity.
+    vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
+    # "of" in "thousands of millions": a word that joins a plural scale word to
+    # the scale word that it counts.
+    vague_of: frozenset[str] = frozenset()
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
@@ -763,6 +769,7 @@ DEFAULT_WORDS = {
     "count_of": [],
     "one_after_noun": [],
     "vague_clitic": [],
+    "vague_of": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -851,7 +858,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous")),
+    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after")),
 }
 
 
@@ -1139,6 +1146,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         return tuple(found)
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
+    vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
 
     def put(spec: dict, entry: Entry) -> None:
         ambiguous = {w.casefold() for w in spec.get("ambiguous_forms", [])}
@@ -1206,7 +1214,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             if spec.get("cased", False):
                 suffix_cased[fold(spec["word"])] = spec["word"]
         elif role == "vague_quantifier":
-            vague_quantifiers[tuple(fold(w) for w in spec["word"].split())] = spec.get("ambiguous", False)
+            phrase = tuple(fold(w) for w in spec["word"].split())
+            vague_quantifiers[phrase] = spec.get("ambiguous", False)
+            if "not_after" in spec:
+                vague_not_after[phrase] = frozenset(fold(w) for w in spec["not_after"])
         else:
             raise ValueError(f"{lang}: unknown role {role!r} for {spec['word']!r}")
 
@@ -1328,6 +1339,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         count_of=frozenset(words["count_of"]),
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
+        vague_not_after=vague_not_after,
+        vague_of=frozenset(fold(w) for w in words["vague_of"]),
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],
