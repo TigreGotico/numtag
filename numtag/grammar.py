@@ -1439,7 +1439,7 @@ class Grammar:
         if self._is_word(i, self.lex.articles):
             numerators.append((i + 1, "1"))
         one_is_fraction = bool(self.lex.ordinal_articles) and self.lex.one_before_ordinal_scale_is_fraction \
-            and not self._after_article(i)
+            and not self.lex.spaced_count_names_parts and not self._after_article(i)
         # "heren bat": one after the denominator
         found += [Parse(i + 2, Rational("1", e.value), ambiguous=e.ambiguous or bool(e.cardinal),
                         parts=below(i, i + 1, e.value) + _piece(Role.COUNT, i + 1, i + 2, ONE))
@@ -1753,8 +1753,10 @@ class Grammar:
         by_place = self.lex.ordinal_joiner_by_place
         # "the one hundredth" is the ordinal, "one hundredth" the fraction; a one that is also
         # an article stays the fraction: "le un centième"
+        # where a spaced count names parts, "de ien hûndertste" stays 1/100 after its article too
         one_is_fraction = self.lex.one_before_ordinal_scale_is_fraction and not (
-            self.lex.ordinal_articles and self._after_article(i) and not self._is_word(i, self.lex.articles))
+            self.lex.ordinal_articles and not self.lex.spaced_count_names_parts and self._after_article(i)
+            and not self._is_word(i, self.lex.articles))
         for start, prefix, policy, run in prefixes:
             run_parts = _run_parts(run) if run else ()
             # after a ten, the joiner is the one between a ten and a unit:
@@ -2090,7 +2092,7 @@ class Grammar:
         word the tokenizer dropped ("cea de-a doua")."""
         if i > 0 and self._is_word(i - 1, self.lex.ordinal_articles):
             return True
-        words = re.findall(r"[^\W\d_]+", self.tokens[i].gap)
+        words = re.findall(r"[^\W\d_]+", self.tokens[i].gap) if i < len(self.tokens) else []
         return bool(words) and words[-1].casefold() in self.lex.ordinal_articles
 
     def _counts_next_part(self, run: tuple[Group, ...]) -> bool:
@@ -2129,8 +2131,10 @@ class Grammar:
         if self.lex.spaced_count_names_parts:
             ends = {f.end for f in fractions}
             # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal
+            # "de hûndert tredde rûnte": after an article the ordinal is one ordinal
+            article = self._after_article(i)
             ordinals = [o for o in ordinals if not self.tokens[o.end - 1].gap.isspace()
-                        or o.end not in ends and not self._mixed_ends_at(i, o.end)]
+                        or (article or o.end not in ends) and not self._mixed_ends_at(i, o.end)]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):

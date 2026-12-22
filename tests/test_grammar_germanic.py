@@ -848,6 +848,29 @@ class TestFrisianPrintedForms(unittest.TestCase):
                            ("tolvehûndert tredde", "1203", O)])
         self.assertEqual(read("it jier njoggentjinhûndert fyfte", "fy"), [("njoggentjinhûndert fyfte", "1905", O)])
 
+    def test_a_spaced_ordinal_after_an_article_stays_the_ordinal(self):
+        for text, mention, value in (("de hûndert tredde rûnte", "hûndert tredde", "103"),
+                                     ("dy hûndert fyfte kear", "hûndert fyfte", "105"),
+                                     ("it hûndert fyftichste boek", "hûndert fyftichste", "150"),
+                                     ("de twahûndert tolfde dei", "twahûndert tolfde", "212"),
+                                     ("de tweintich tredde", "tweintich tredde", "23"),
+                                     ("de 100 tredde", "100 tredde", "103"),
+                                     ("de tsien tûzenste besiker", "tsien tûzenste", "10000")):
+            with self.subTest(text):
+                self.assertEqual(read(text, "fy"), [(mention, value, O)])
+        # 2/3 and 3/4: no ordinal adds up from these words
+        self.assertEqual(read("de twa tredde", "fy"), [("twa tredde", "2/3", F)])
+        self.assertEqual(read("de trije fjirde", "fy"), [("trije fjirde", "0.75", F)])
+        self.assertEqual(read("de hûndert en trije fjirde", "fy"), [("hûndert en trije fjirde", "100.75", F)])
+        # one before a part word is a fraction, after an article too
+        self.assertEqual(read("de ien hûndertste", "fy"), [("ien hûndertste", "0.01", F)])
+
+    def test_a_joiner_and_an_ordinal_after_a_thousand_at_the_end_of_the_text(self):
+        # the reader asks for an ordinal past the last word here
+        for text in ("tûzen en earste", "de tûzen tredde", "it tûzen", "trije tûzen en de"):
+            with self.subTest(text):
+                tag_numbers(text, "fy")
+
     def test_only_a_space_sets_a_count_apart(self):
         # «Ordinal numbers» prints "hûndert-fjirtich-ste 140th"
         self.assert_reads([("hûndert-fjirtichste", "140", O)])
