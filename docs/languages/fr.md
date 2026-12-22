@@ -13,7 +13,7 @@ French has three lexicons. They read the same words: every French tag reads "sep
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| French (France) | `fr`, `fr-FR` and every other `fr` tag | `numtag/lexicon/fr-FR.json` | long | 205 | 203 |
+| French (France) | `fr`, `fr-FR` and every other `fr` tag | `numtag/lexicon/fr-FR.json` | long | 206 | 204 |
 | French (Belgium) | `fr-BE` | `numtag/lexicon/fr-BE.json` | long | 22 | 22 |
 | French (Switzerland) | `fr-CH` | `numtag/lexicon/fr-CH.json` | long | 20 | 20 |
 
@@ -142,6 +142,21 @@ A suffix that abbreviates one ordinal follows only its number. French "er" and "
 > Académie française, Dire, ne pas dire, "Abréviations des adjectifs numéraux": "Rappelons donc que premier et première s’abrègent en 1er et 1re, que second et seconde s’abrègent en 2d et 2de, et que toutes les autres formes s’abrègent en e : 3e, 5e, 100e, etc."
 
 > Office québécois de la langue française, Banque de dépannage linguistique, "Abréviation de l’adjectif ordinal": "Lorsque l’énoncé est écrit entièrement en capitales (par exemple dans un sous-titre) : la ou les lettres supérieures restent en minuscules.": the suffix of second is lower case, so "2D" (two dimensions) is no ordinal.
+
+## Grouped digit ordinals
+
+A digit ordinal takes its suffix on the last group, and the suffix marks the whole number. "10 000e" is the ten-thousandth, with a space, a no-break space or the group mark of the locale between the groups. A group of other than three digits starts another number. The rule is the same in every language with an ordinal suffix, such as Russian "-й".
+
+```python
+>>> read("le 10 000e visiteur", "fr-FR")
+[('10 000e', '10000')]
+>>> read("10 000-й посетитель", "ru")
+[('10 000-й', '10000')]
+>>> read("page 10 2e ligne", "fr-FR")
+[('10', '10'), ('2e', '2')]
+```
+
+> Vikidia, "Vikidia:10 000e article": "c'est donc bien Fusée qui est le 10 000ème article".
 
 ## Roman numerals with a suffix
 

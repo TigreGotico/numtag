@@ -25,7 +25,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `pt-PT` | yes | yes | yes | yes | 479 | 474 | 99.0% | [pt.md](pt.md) |
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
 | `es-CO` (resolves to `es`) | yes | yes | yes | yes | 242 | 240 | 99.2% | [ibero.md](ibero.md) |
-| `fr-FR` | yes | yes | yes | yes | 205 | 203 | 99.0% | [fr.md](fr.md) |
+| `fr-FR` | yes | yes | yes | yes | 206 | 204 | 99.0% | [fr.md](fr.md) |
 | `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `de-DE` (resolves to `de`) | yes | yes | yes | yes | 208 | 208 | 100.0% | [germanic.md](germanic.md) |
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |

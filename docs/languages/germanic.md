@@ -95,6 +95,15 @@ Text typed with no umlaut key writes "ä", "ö" and "ü" as "ae", "oe" and "ue".
 [('sechsundfuenfzig', '56')]
 ```
 
+## German grouped digit ordinals
+
+A period after the digits marks an ordinal only with a cue, and a number of more than three digits needs a word before it. With space groups that word stands before the first group: "der 10 000. Besucher" is an ordinal, and "Es waren 10 000. Danach" ends a sentence.
+
+```python
+>>> read("der 10 000. Besucher", "de")
+[('10 000', '10000')]
+```
+
 ## Examples from the gold rows
 
 ```python
