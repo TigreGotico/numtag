@@ -223,6 +223,17 @@ Digits after a decimal marker are the decimal digits only when no part word foll
 
 > Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
 
+Words follow the same rule. A count before a part word that is no power of ten is the numerator of that part, never a decimal digit. In Russian the whole part, "целых" and the fraction add, with or without "и": "две целых три пятых" is 2 3/5. No source here gives Ukrainian a whole part before such a fraction, so in "дві цілих три п'ятих" the whole part and the fraction are two numbers.
+
+```python
+>>> read("Ответ: две целых три пятых.", "ru")
+[('две целых три пятых', '2.6')]
+>>> read("Відповідь: дві цілих три п'ятих.", "uk")
+[('дві', '2'), ("три п'ятих", '0.6')]
+```
+
+> Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
+
 ## Plural part words that are also ordinals
 
 In Russian, Ukrainian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.

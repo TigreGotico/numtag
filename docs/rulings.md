@@ -27,11 +27,14 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Roman numerals with a suffix | [languages/fr.md](languages/fr.md#roman-numerals-with-a-suffix) |
 | A name before a large Roman numeral | [languages/fr.md](languages/fr.md#a-name-before-a-large-roman-numeral) |
 | A count over an ordinal denominator | [languages/fr.md](languages/fr.md#a-count-over-an-ordinal-denominator) |
+| Grouped digit ordinals | [languages/fr.md](languages/fr.md#grouped-digit-ordinals) |
 | The group apostrophe in Swiss French | [languages/fr.md](languages/fr.md#the-group-apostrophe-in-swiss-french) |
 | Regional words: "septante", "huitante", "octante", "nonante" | [languages/fr.md](languages/fr.md#regional-words-septante-huitante-octante-nonante) |
 | Galician "mil e" | [languages/ibero.md](languages/ibero.md#galician-mil-e) |
 | Spanish "punto" | [languages/ibero.md](languages/ibero.md#spanish-punto) |
+| Spanish ordinals in one word | [languages/ibero.md](languages/ibero.md#spanish-ordinals-in-one-word) |
 | Kabyle: "n" between a count and a scale noun, and the decimal marker | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-n-between-a-count-and-a-scale-noun-and-the-decimal-marker) |
+| Kabyle clock hours | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-clock-hours) |
 | A joiner prefix before a number | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#a-joiner-prefix-before-a-number) |
 | Arabic: a minus word before the article | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-a-minus-word-before-the-article) |
 | Arabic: the article before a two-letter number word | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-the-article-before-a-two-letter-number-word) |
@@ -45,6 +48,8 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | German part words with a glued count | [languages/germanic.md](languages/germanic.md#german-part-words-with-a-glued-count) |
 | Norwegian part words after a cardinal | [languages/germanic.md](languages/germanic.md#norwegian-part-words-after-a-cardinal) |
 | Danish «og» after a scale word | [languages/germanic.md](languages/germanic.md#danish-og-after-a-scale-word) |
+| Umlauts written as ae, oe and ue | [languages/germanic.md](languages/germanic.md#umlauts-written-as-ae-oe-and-ue) |
+| German grouped digit ordinals | [languages/germanic.md](languages/germanic.md#german-grouped-digit-ordinals) |
 | "een paar" and "ein paar" | [languages/germanic.md](languages/germanic.md#een-paar-and-ein-paar) |
 | Hungarian part words of a hundred or more | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-part-words-of-a-hundred-or-more) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
