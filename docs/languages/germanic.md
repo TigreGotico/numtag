@@ -305,5 +305,7 @@ In Dutch and German, "een paar" and "ein paar" are an amount with no value. The 
 
 > Onze Taal 72 (2003), "De verandering van een telwoord": "Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele." De Nieuwe Taalgids 57 (1964), "Twee en een paar": "dat het laatste ook wel meer dan twee kan zijn". DWDS, "ein paar": "bezeichnet eine unbestimmte Anzahl, eine Reihe von Personen oder Sachen einer Gattung".
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← Italian, Romanian, Basque, Indonesian and Malay](it-ro-eu-id.md) · [Home](../index.md) · [Greek, Arabic, Hebrew, Persian, Kabyle and Maltese →](el-ar-he-fa-kab.md)

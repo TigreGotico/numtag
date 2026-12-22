@@ -36,7 +36,7 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 - The writer writes numbers below 10^12.
 - The words of `unspaced_word` are glosses after デジタル大辞泉, with no saved copy quoted. They are marked SILVER in the lexicon.
 
-[../known-defects.md](../known-defects.md) lists each Japanese reading that numtag gets wrong today, with its issue.
+[../known-defects.md](../known-defects.md) lists wrong Japanese readings and spellings, with their issues. The list is not complete.
 
 ---
 [← Chinese](zh.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)

@@ -143,7 +143,7 @@ numtag reads "nineteen ninety nine" as two numbers, 19 and 99. A year grammar jo
 
 ## Known defects
 
-[../known-defects.md](../known-defects.md) lists each English reading that numtag gets wrong today, with its issue.
+[../known-defects.md](../known-defects.md) lists wrong English readings and spellings, with their issues. The list is not complete.
 
 ## The joiner "and"
 

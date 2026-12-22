@@ -177,5 +177,7 @@ A glued part word of a hundred or more with no count before it reads as one part
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← English](en.md) · [Home](../index.md) · [Baltic languages →](baltic.md)

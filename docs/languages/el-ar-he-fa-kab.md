@@ -303,5 +303,7 @@ A fraction with a denominator above ten reads the numerator, "חלקי" and the 
 
 > he.wikipedia "שמות מספרים" (revision 44323581): "ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)"; "יש 15 אפסים לפי השיטה האמריקנית"; "בישראל ובעברית נהוגה כיום שיטה המבוססת על השיטה האמריקאית בהבדל אחד": the quadrillion is 10^15.
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← Germanic languages](germanic.md) · [Home](../index.md) · [Hindi →](hi.md)

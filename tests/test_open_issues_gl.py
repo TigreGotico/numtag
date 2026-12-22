@@ -18,10 +18,12 @@ def test_two_word_denominator_reads_as_one_fraction():
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#852: gl: 10^-7 and 10^-8 read «unha millonésima», 10^-6")
-def test_a_decimal_of_ten_to_the_minus_seven_reads_back_to_its_value():
-    for value, places in (("0.0000001", 7), ("0.00000001", 8)):
-        for spelling in spell(value, "gl", places=places, decimals="fraction"):
-            assert values(spelling.text, "gl") == [value.rstrip("0")], spelling.text
+@pytest.mark.parametrize("value, places", [("0.0000001", 7), ("0.00000001", 8)])
+def test_a_decimal_below_ten_to_the_minus_six_is_not_a_millionth(value, places):
+    spellings = [s.text for s in spell(value, "gl", places=places, decimals="fraction")]
+    assert "unha millonésima" not in spellings
+    for text in spellings:
+        assert values(text, "gl") == [value], text
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#854: gl: «tres cen milésimas» reads as two numbers")

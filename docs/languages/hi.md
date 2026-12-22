@@ -32,5 +32,7 @@ The `hi` lexicon reads Hindi numbers in the Devanagari script and in Devanagari 
 - "पाँच में से चार" gives two counts, 5 and 4, because "पाँच में से चार लोग आए" counts people. Only "भागों में से" with "भाग" after the numerator makes a fraction.
 - "अरब" and "खरब" also name places and peoples, so they give a mention only after a count: "सऊदी अरब" gives no mention, and "दो अरब" is 2000000000.
 
+[../known-defects.md](../known-defects.md) lists wrong Hindi readings and spellings, with their issues. The list is not complete.
+
 ---
 [← Greek, Arabic, Hebrew, Persian, Kabyle and Maltese](el-ar-he-fa-kab.md) · [Home](../index.md) · [Bengali →](bn.md)
