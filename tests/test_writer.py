@@ -1295,14 +1295,12 @@ class TestDanish(unittest.TestCase):
         self.assertEqual([s.text for s in spell("40", "da", form=SpokenForm.ORDINAL)], ["fyrrende", "fyrretyvende"])
         self.assertEqual(self.say("2", form=SpokenForm.ORDINAL, gender="neuter"), "andet")
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="TigreGotico/numtag#726")
     def test_og_before_a_final_cardinal_group_below_100_after_a_scale(self):
         # Dansk Sprognævn SV00017853 gives "en million og en"; andlo confirmed the same boundary on #726.
         self.assertEqual([self.say(n) for n in ("1000001", "2000024", "1000000005", "1000000000001")],
                          ["en million og en", "to millioner og fireogtyve", "en milliard og fem", "en billion og en"])
         self.assertEqual(self.say("1000001", gender="neuter"), "en million og et")
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="TigreGotico/numtag#726")
     def test_og_before_a_final_ordinal_group_below_100_after_a_scale(self):
         self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1000001", "2000024", "1000000005")],
                          ["en million og første", "to millioner og fireogtyvende", "en milliard og femte"])

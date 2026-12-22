@@ -43,6 +43,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Croatian vague quantities before a scale word | [languages/slavic.md](languages/slavic.md#croatian-vague-quantities-before-a-scale-word) |
 | German part words with a glued count | [languages/germanic.md](languages/germanic.md#german-part-words-with-a-glued-count) |
 | Norwegian part words after a cardinal | [languages/germanic.md](languages/germanic.md#norwegian-part-words-after-a-cardinal) |
+| Danish «og» after a scale word | [languages/germanic.md](languages/germanic.md#danish-og-after-a-scale-word) |
 | "een paar" and "ein paar" | [languages/germanic.md](languages/germanic.md#een-paar-and-ein-paar) |
 | Hungarian part words of a hundred or more | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-part-words-of-a-hundred-or-more) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
