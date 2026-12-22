@@ -115,7 +115,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ro | 207/207 | 1/35 | 46/84 | 4/4 | 5/5 |
 | ru | 212/212 | 36/36 | 88/88 | 9/9 | 6/6 |
 | sk | 307/307 | 34/34 | 21/21 (61 not written) | 4/4 | 5/5 |
-| sl | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
+| sl | 209/209 | 34/34 | 82/82 | 4/4 | 5/5 |
 | sq | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | sr | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
 | sr-Latn | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
