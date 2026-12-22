@@ -2,7 +2,7 @@
   "format_version": 34,
   "settings": {
     "compound_at_word_chars": {"value": true, "source": "Academy of Persian Language and Literature, «دستور خط فارسی» (2022), rule 10: «دوهزار», «یازده‌هزار», «یک‌میلیون», «یک‌چهارم», «دوپنجم»; Virastaran, «عددنویسی»: «بیست‌ویکم», «سی‌وششمین»."},
-    "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"0: صفر;\". A part word after «صفر» names zero parts, as after any other count."},
+    "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"0: صفر;\". structural: a part word after «صفر» names zero parts, as after any other count."},
     "scale": {
       "value": "short",
       "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"1000000000: << میلیارد\" and \"1000000000000: << هزار میلیارد\": میلیارد is 10^9 and 10^12 is a thousand of them, the short-scale values."

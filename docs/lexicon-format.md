@@ -178,6 +178,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |
 | `number_name` | no | Names that start with a number word and hold no number (fa Tuesday). | de: `["ein paar"]` |
+| `lone_ordinal` | no | A word as written that is the ordinal where it stands alone, and keeps its cardinal value inside a longer number: "השני" is second, "השני עשר" is 12. | he: `["השני"]` |
 | `number_noun` | no | Nouns that name a number, so the article word after them is the number ("o número um"). | pt-PT: `["número", "numero"]` |
 | `of` | yes | The word after which a plural noun multiplies a scale noun ("de"). | pt-PT: `["de"]` |
 | `one_after_noun` | no | A word after a noun that counts one of it (eu "bat" in "milioi bat"). | eu: `["bat"]` |

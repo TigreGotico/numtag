@@ -277,6 +277,9 @@ class Lexicon:
     # fa "سه شنبه" (Tuesday): a name whose first word is a number word, and
     # that names no number.
     number_names: tuple[tuple[str, ...], ...]
+    # Words as written that are ordinals where they stand alone and counts
+    # inside a longer number (he "השני").
+    lone_ordinals: frozenset[str]
     articles: frozenset[str]
     of_words: frozenset[str]
     denominator_particles: frozenset[str]
@@ -737,6 +740,7 @@ DEFAULT_WORDS = {
     "denominator_suffix": [],
     "denominator_first_particle": [],
     "number_name": [],
+    "lone_ordinal": [],
     "percent_before": [],
     "digit_suffix_mark": [],
     "date_month": [],
@@ -1238,6 +1242,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
         negative_particles=frozenset(words["negative_particle"]),
         number_nouns=frozenset(words["number_noun"]),
+        lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),

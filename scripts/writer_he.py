@@ -208,7 +208,7 @@ ORD_CAP = (hewiki("כאשר משתמשים במספר סודר מ־11 ומעלה
            "ordinal there. The ordinal form goes to 10^18 - 1, the cardinal form of this writer. SILVER: no saved text prints the article before "
            "a number of two or more words other than «החמישה עשר»; its place before the first word only follows the printed «החמישה עשר». No saved text prints "
            + silver("האחד עשר") + "")
-ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The reader reads «שני» and «השני» as the cardinal 2 ({ORD2}), so the writer raises "
+ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The reader reads «שני» as the cardinal 2 ({ORD2}), so the writer raises "
         "UnsupportedFormError for the masculine ordinal 2 (the writer's own limit); the feminine «שנייה» reads back")
 FRACTION_SRC = (hewiki("כאשר המכנה מעל 2 וקטן מ־5, יבואו המונה והמכנה בזכר כגון רבע, שני רבעים, שלושה רבעים, שני שלישים וכו'.",
                        "כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות.",

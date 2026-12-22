@@ -130,5 +130,29 @@ class TestHalfSpaceAndParts(unittest.TestCase):
                 self.assertEqual(fa(text), [(text, "1000000000000000", C)])
 
 
+class TestHalfSpaceInsideALongerNumber(unittest.TestCase):
+    def test_a_listed_hundred_with_a_half_space_is_one_piece(self):
+        # 100 x 1000; 700 x 1000; 700 + 50; 600 + 20; 800 x 10^6; 300 + 5
+        for text, value in (("یک_صد_هزار", "100000"), ("هفت_صد_هزار", "700000"), ("هفت_صد_و_پنجاه", "750"),
+                            ("هفت_صد_وپنجاه", "750"), ("شش_صد_وبیست", "620"), ("هشت_صد_میلیون", "800000000"),
+                            ("سی_صد_و_پنج", "305")):
+            text = text.replace("_", "\u200c")
+            with self.subTest(text=text):
+                self.assertEqual(fa(text), [(text, value, C)])
+
+    def test_a_half_space_word_that_is_two_numbers_stays_unread(self):
+        for text in ("دو_سه روز", "سه_شنبه", "ده_ها", "دو_قلو"):
+            with self.subTest(text=text):
+                self.assertEqual(fa(text.replace("_", "\u200c")), [])
+
+    def test_zero_before_a_date_keeps_the_day(self):
+        self.assertEqual(fa("از ساعت صفر سوم فروردین"), [("صفر", "0", C), ("سوم", "3", O)])
+
+    def test_a_scale_word_before_an_ordinal_keeps_the_ordinal(self):
+        # 1000 + 3; 1000 + 300 + 5
+        self.assertEqual(fa("هزار سوم"), [("هزار سوم", "1003", O)])
+        self.assertEqual(fa("هزار و سیصد پنجم"), [("هزار و سیصد پنجم", "1305", O)])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -388,16 +388,26 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         if not is_digits and any(mark in letters for mark in split_marks) and len(letters) == len(offsets) \
                 and script.fold(letters) not in number_words:
             pieces = list(re.finditer(f"[^{re.escape(split_marks)}]+", letters))
-            spans = []
-            for p in pieces:
-                a, b = p.span()
-                for joiner in compound_inner:  # "ویکم" is "و" and "یکم"
-                    if script.fold(p.group()) not in number_words and p.group().startswith(joiner) \
-                            and script.fold(p.group()[len(joiner):]) in number_words:
-                        spans.append((a, a + len(joiner), joiner))
-                        a += len(joiner)
-                spans.append((a, b, script.fold(letters[a:b])))
-            if all(norm in number_words for _, _, norm in spans):
+            spans, k = [], 0
+            while k < len(pieces):
+                a, last = pieces[k].start(), None
+                for n in range(len(pieces), k, -1):  # the longest listed run: "یک‌صد" is one word
+                    if script.fold(letters[a:pieces[n - 1].end()]) in number_words:
+                        last = n
+                        break
+                if last:
+                    spans.append((a, pieces[last - 1].end(), script.fold(letters[a:pieces[last - 1].end()])))
+                    k = last
+                    continue
+                word, b = pieces[k].group(), pieces[k].end()
+                joiner = next((j for j in compound_inner  # "ویکم" is "و" and "یکم"
+                               if word.startswith(j) and script.fold(word[len(j):]) in number_words), None)
+                if joiner is None:
+                    spans = []
+                    break
+                spans += [(a, a + len(joiner), joiner), (a + len(joiner), b, script.fold(word[len(joiner):]))]
+                k += 1
+            if len(spans) > 1:
                 fused = spans
         if parts:
             for n, (a, b) in enumerate(parts):

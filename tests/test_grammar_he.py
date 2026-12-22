@@ -142,6 +142,24 @@ class TestPartWordsAndLoneDozen(unittest.TestCase):
         self.assertEqual(he("שני תריסר"), [("שני תריסר", "24", C)])
 
 
+class TestTheSecondInsideANumber(unittest.TestCase):
+    def test_the_definite_second_keeps_its_count_inside_a_number(self):
+        # 12; 2 x 1000; 2 x 10^6; 20 + 2; 2/3
+        for text, mention in (("הכרך השני-עשר כולל", ("השני-עשר", "12", C)), ("הכרך השני עשר", ("השני עשר", "12", C)),
+                              ("בפרק השני עשר", ("השני עשר", "12", C)), ("החודש השני עשר", ("השני עשר", "12", C)),
+                              ("השני אלפים", ("השני אלפים", "2000", C)), ("השני מיליון", ("השני מיליון", "2000000", C)),
+                              ("העשרים והשני", ("העשרים והשני", "22", C)), ("השני חלקי שלוש", ("השני חלקי שלוש", "2/3", F))):
+            with self.subTest(text=text):
+                self.assertEqual(he(text), [mention])
+
+    def test_a_lone_definite_second_is_a_homograph(self):
+        for text in ("היום השני", "המקום השני והשלישי."):
+            with self.subTest(text=text):
+                first = tag_numbers(text, "he")[0]
+                self.assertEqual((first.text, first.kind.value), ("השני", O))
+                self.assertLess(first.confidence, 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
 

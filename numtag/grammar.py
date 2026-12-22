@@ -1389,7 +1389,9 @@ class Grammar:
             return _piece(Role.DENOMINATOR, start, end, Rational(denominator))
 
         numerators = [(end, value) for end, value in self.small(i, nonzero=not self.lex.zero_counts_parts)
-                      if not self._ordinal_form(end - 1)]
+                      if not self._ordinal_form(end - 1)
+                      # zero parts only where the words end: "صفر سوم فروردین" is an hour and a day
+                      and (value.strip("0") or self._ends_part(end + 1))]
         # "1 sixth", "3 quarters": digits count the parts. A denominator that
         # is also a common noun takes no digits: "3 quartos" are three rooms.
         # A count equal to the denominator is a count of things ("2 вторых
@@ -1745,10 +1747,11 @@ class Grammar:
             run_parts = _run_parts(run) if run else ()
             # after a ten, the joiner is the one between a ten and a unit:
             # "forty and eighth" is 40 and 8th, as "forty and eight" is 40 and 8.
-            # A word that also names a part takes the joiner the language asks
-            # for: "صد دوم" is 100/2 and "صد و دوم" 102nd
+            # After a hundred alone, a word that also names a part takes the joiner
+            # the language asks for: "صد دوم" is 100/2 and "صد و دوم" 102nd
             tens = bool(run) and not run[-1].exponent and not _whole(run[-1].count).endswith("00")
-            part_word = self._readings(start, "denominator") and not self._readings(start, "ordinal_scale")
+            part_word = len(run) == 1 and not run[-1].exponent and self._readings(start, "denominator") \
+                and not self._readings(start, "ordinal_scale")
             positions = [start] if prefix is None or self.lex.ordinal_style == "every_word" \
                 else self._after_joiner(
                     start, policy if by_place or tens or part_word else Joiner.OPTIONAL)
