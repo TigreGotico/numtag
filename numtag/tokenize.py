@@ -440,16 +440,16 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
     found: list[Token] = []
 
     def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
-        # a cue sees the word before across a space, as in space-segmented "一 百"
-        prev = found[-1].norm if found and (linked or spaced) else None
         before = script.fold(word[:end - len(key)])
         rest = script.fold(word[end:])
         if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
             rest = script.fold(tokens[index + 1].text)
+        # across a space a cue sees the word before only for a word that ends there: "一 百", not "五 百姓"
+        prev = found[-1].norm if found and (linked or spaced and not rest) else None
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
-                    and (cue.next is None or any(_starts(rest, w) for w in cue.next))):
+                    and (cue.next is None or any(_starts(rest or "@end", w) for w in cue.next))):
                 return cue.then != "number"
         return True
 
