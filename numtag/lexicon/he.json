@@ -1,6 +1,7 @@
 {
   "format_version": 34,
   "settings": {
+    "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/he.xml (unicode-org/cldr, cldrVersion 50): \"0: אפס;\". A part word after «אפס» names zero parts, as after any other count."},
     "scale": {
       "value": "long",
       "source": "CLDR RBNF, common/rbnf/he.xml (unicode-org/cldr, cldrVersion 50): \"1000000000: מיליארד\", \"1000000000000: ביליון\": the milliard is 10^9 and ביליון is 10^12. he.wikipedia \"ביליון\" (redirects to מיליארד): \"מיליארד (1,000,000,000) הוא מספר טבעי השווה לאלף מיליונים\"; \"ב שיטת הספירה האמריקאית משמשת המילה ביליון במקום ה מילה\" (only the American system uses ביליון for the milliard)."
@@ -592,6 +593,12 @@
       "source": "en.wiktionary \"תריסר\": \"תְּרֵיסָר • ( tresár )\", \"dozen\"."
     },
     {
+      "word": "תריסר",
+      "role": "value_word",
+      "value": "12",
+      "source": "en.wiktionary \"תריסר\": \"תְּרֵיסָר • ( tresár )\", \"dozen\". The word names 12 with no count before it."
+    },
+    {
       "word": "תריסרים",
       "role": "collective",
       "value": "12",
@@ -737,6 +744,13 @@
       "source": "he.wiktionary \"אלפית\": \"דבר השוה ל1/1000 מתוך דבר מסוים.\""
     },
     {
+      "word": "אלפיות",
+      "role": "denominator",
+      "value": "1000",
+      "plural": true,
+      "source": "he.wikipedia \"לוז'\": \"לדיוק של אלפיות השנייה\"; he.wikipedia \"מייטנריום\": \"3.8 אלפיות השנייה\"."
+    },
+    {
       "word": "ראשון",
       "role": "ordinal",
       "value": "1",
@@ -757,6 +771,13 @@
       "value": "2",
       "gender": "feminine",
       "source": "en.wiktionary \"שני\": \"Ordinal : שֵׁנִי ( shení ) m , שנייה / שְׁנִיָּה ( shniyá ) f\"."
+    },
+    {
+      "word": "השני",
+      "role": "ordinal",
+      "value": "2",
+      "gender": "masculine",
+      "source": "CLDR RBNF, common/rbnf/he.xml (unicode-org/cldr, cldrVersion 50), spellout-ordinal-masculine: \"2: שני;\". The word with the article is the ordinal: the article of a counted noun stands on the noun, not on the count. «שני» alone is also the count (en.wiktionary \"שני\": \"masculine construct state of שניים\")."
     },
     {
       "word": "שלישי",

@@ -113,9 +113,33 @@ class TestHebrew(unittest.TestCase):
 class TestOpenIssues(unittest.TestCase):
     # Rows each open issue lists. The expected value is the issue's, worked out by hand.
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/263")
     def test_definite_article_ordinal_is_an_ordinal(self):
         self.assertEqual(read("השני", "he"), [("השני", "2", O)])
+
+
+class TestPartWordsAndLoneDozen(unittest.TestCase):
+    def test_the_definite_masculine_second_is_the_ordinal(self):
+        # #782: "היום השני" is the second day; "שני ספרים" is two books
+        self.assertEqual(he("היום השני"), [("השני", "2", O)])
+        self.assertEqual(he("שני ספרים"), [("שני", "2", C)])
+
+    def test_a_plural_part_word_takes_the_count(self):
+        # 3/1000 = 0.003 (#784); 3/9 = 1/3 (#783); 3/4 = 0.75 and 12/16 = 0.75 (#785)
+        self.assertEqual(he("שלוש אלפיות"), [("שלוש אלפיות", "0.003", F)])
+        self.assertEqual(he("שלוש תשיעיות"), [("שלוש תשיעיות", "1/3", F)])
+        self.assertEqual(he("שלושה חלקי ארבעה"), [("שלושה חלקי ארבעה", "0.75", F)])
+        self.assertEqual(he("שתים עשרה חלקי שש עשרה"), [("שתים עשרה חלקי שש עשרה", "0.75", F)])
+
+    def test_zero_parts_are_one_mention_of_value_zero(self):
+        # #787: 0/5, 0/100 and 0/10
+        for text in ("אפס חמישיות", "אפס מאיות", "אפס עשיריות"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text), [(text, "0", C)])
+
+    def test_a_dozen_needs_no_count(self):
+        # #919: 12, and 2 x 12 = 24
+        self.assertEqual(he("קניתי תריסר ביצים."), [("תריסר", "12", C)])
+        self.assertEqual(he("שני תריסר"), [("שני תריסר", "24", C)])
 
 
 if __name__ == "__main__":

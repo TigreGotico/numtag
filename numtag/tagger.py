@@ -69,6 +69,7 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
     return tokenize(text, frozenset(lexicon.ordinal_suffixes), lexicon.lone_decimal_marks,
                     lexicon.abbreviations, lexicon.number_words, lexicon.script,
                     compound_words=lexicon.compound_parts,
+                    split_marks=lexicon.script.word_chars if lexicon.compound_at_word_chars else "",
                     compound_inner=lexicon.joiners, compound_last=lexicon.compound_last_parts,
                     shared_letter=lexicon.compound_shared_letter,
                     dotted_i=lexicon.dotted_i, apostrophes=lexicon.word_apostrophes,

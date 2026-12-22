@@ -89,5 +89,46 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual(read("پنجاه‌ام", "fa"), [("پنجاه‌ام", "50", O)])
 
 
+class TestHalfSpaceAndParts(unittest.TestCase):
+    Z = "\u200c"
+
+    def test_the_half_space_spelling_reads_as_the_spaced_one(self):
+        # #780: 10^6, 2 x 1000, 20 + 1, 30 + 6, 100 x 10^9, 11 x 1000; 1/4 and 2/5
+        for text, value, kind in (("یک_میلیون", "1000000", C), ("دو_هزار", "2000", C), ("بیست_ویکم", "21", O),
+                                  ("بیست_ویک", "21", C), ("سی_و_ششمین", "36", O), ("صد_میلیارد", "100000000000", C),
+                                  ("یازده_هزار", "11000", C), ("یک_چهارم", "0.25", F), ("دو_پنجم", "0.4", F)):
+            text = text.replace("_", self.Z)
+            with self.subTest(text=text):
+                self.assertEqual(fa(text), [(text, value, kind)])
+
+    def test_a_half_space_word_that_is_no_number_stays_unread(self):
+        # "سه‌شنبه" is Tuesday and "خانه‌ها" is "houses"
+        self.assertEqual(fa(f"سه{self.Z}شنبه"), [])
+        self.assertEqual(fa(f"خانه{self.Z}ها"), [])
+
+    def test_zero_parts_are_one_mention_of_value_zero(self):
+        # #778: 0/3 and 0/5
+        self.assertEqual(fa("صفر سوم"), [("صفر سوم", "0", C)])
+        self.assertEqual(fa("صفر پنجم"), [("صفر پنجم", "0", C)])
+
+    def test_a_round_hundred_before_a_part_word_counts_parts_without_the_joiner(self):
+        # #845: 100/2 = 50; 100 + 2 = 102 takes "و"
+        self.assertEqual(fa("صد دوم"), [("صد دوم", "50", C)])
+        self.assertEqual(fa("صد و دوم"), [("صد و دوم", "102", O)])
+        self.assertEqual(fa("صد هزارم"), [("صد هزارم", "100000", O)])
+
+    def test_the_ordinal_of_a_round_thousand(self):
+        # #776: 2 x 1000 and 3 x 1000
+        self.assertEqual(fa("دو هزارمین"), [("دو هزارمین", "2000", O)])
+        self.assertEqual(fa("سه هزارمین"), [("سه هزارمین", "3000", O)])
+
+    def test_first_and_quadrillion_spellings(self):
+        # #779: 1; #832: 10^15
+        self.assertEqual(fa("اولین"), [("اولین", "1", O)])
+        for text in ("یک کوادریلیون", "یک کوآدریلیون"):
+            with self.subTest(text=text):
+                self.assertEqual(fa(text), [(text, "1000000000000000", C)])
+
+
 if __name__ == "__main__":
     unittest.main()
