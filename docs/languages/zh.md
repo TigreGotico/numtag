@@ -44,7 +44,7 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 - The writer writes numbers below 10^12.
 - The words of `unspaced_word` are glosses after CC-CEDICT, with no saved copy quoted. They are marked SILVER in the lexicon.
 
-[../known-defects.md](../known-defects.md) lists the wrong Chinese readings that a strict xfail holds, with their issues.
+[../known-defects.md](../known-defects.md) lists wrong Chinese readings and spellings, with their issues. The list is not complete.
 
 ---
 [← Slavic languages](slavic.md) · [Home](../index.md) · [Japanese →](ja.md)

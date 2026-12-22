@@ -778,10 +778,14 @@ class TestRoundTrip(unittest.TestCase):
         self.assertEqual([m.value for m in tag_numbers("hogeita baten bat", "eu")], ["1/21"])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/305")
-    def test_the_pt_PT_reader_reads_ordinals_with_two_scale_groups_and_high_scale_words(self):
-        found = [[m.value for m in tag_numbers(spell(n, "pt-PT", form=SpokenForm.ORDINAL)[0].text, "pt-PT")]
-                 for n in ("347713783", "1000000000000000000")]
-        self.assertEqual(found, [["347713783"], ["1000000000000000000"]])
+    def test_the_pt_PT_reader_reads_an_ordinal_with_two_scale_groups(self):
+        text = spell("347713783", "pt-PT", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual([m.value for m in tag_numbers(text, "pt-PT")], ["347713783"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/305")
+    def test_the_pt_PT_reader_reads_the_ordinal_scale_word_of_ten_to_the_eighteenth(self):
+        text = spell("1000000000000000000", "pt-PT", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual([m.value for m in tag_numbers(text, "pt-PT")], ["1000000000000000000"])
 
     @classmethod
     def glued(cls, parsed: dict) -> set:

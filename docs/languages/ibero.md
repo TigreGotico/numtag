@@ -236,5 +236,7 @@ Mirandese uses the ordinals 1 to 10. Past ten, the cardinal stands in their plac
 
 > J. Leite de Vasconcellos, Estudos de Philologia Mirandesa I (1900), §190, p. 351: "prumeiro", "treceiro, terceiro", "sétimo ou sétemo", "nono"; "O povo faz pouco uso dos ordinaes."
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← Portuguese](pt.md) · [Home](../index.md) · [French →](fr.md)

@@ -207,5 +207,7 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 
 > Euskaltzaindiaren Hiztegia, "laurden": "Lau zati berdinetan banatu den zerbaiten zati bakoitza."; "final laurden": "Finalerdien aurretik jokatzen diren lau partida edo norgehiagoketako bakoitza."; "heren": "Hiru zati berdinetan banatu den zerbaiten zati bakoitza.", "Hirugarrena. Heren egunean piztu zen".
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← French](fr.md) · [Home](../index.md) · [Germanic languages →](germanic.md)

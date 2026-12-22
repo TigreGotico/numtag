@@ -255,5 +255,7 @@ The three French lexicons use the long scale. Pass `scale="short"` to read the l
 
 > [...] TLFi, BILLION: "B. — Un million de millions (10^12)." [...]
 
+[../known-defects.md](../known-defects.md) lists wrong French readings and spellings, with their issues. The list is not complete.
+
 ---
 [← Iberian languages and Occitan](ibero.md) · [Home](../index.md) · [Italian, Romanian, Basque, Indonesian and Malay →](it-ro-eu-id.md)

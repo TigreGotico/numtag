@@ -87,7 +87,7 @@ Read the pages in this order.
 | [design.md](design.md) | Principles, tokenizer, lexicon, grammar, string arithmetic and determinism |
 | [benchmarks.md](benchmarks.md) | Accuracy against ovos-number-parser, with the commands |
 | [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back, per language and category |
-| [known-defects.md](known-defects.md) | The wrong readings and spellings that a strict xfail of the tests holds, with their open issues |
+| [known-defects.md](known-defects.md) | Wrong readings and spellings, each with its open issue, from the strict xfails of the tests |
 
 ## Terms
 

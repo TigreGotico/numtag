@@ -4,8 +4,9 @@ usage: python scripts/known_defects.py [--check | --collect]
 
 The script runs only the xfail tests of tests/. While a test runs, it records each outermost call of a public reader
 or writer function, and the comparison that fails. A row of the page holds the issue numbers of the xfail reason,
-the language and input of the last call before the failure, and the two sides of the comparison that fails. When the
-test compares a part of the output that leaves out a text of it, the row also holds the output.
+the language and input of the last call before the failure, and the two sides of the comparison that fails. The language
+is ``several`` when the calls name more than one. When the test compares a part of the output that leaves out a text of
+it, the row also holds the output.
 ``--check`` writes nothing and exits 1 when the page differs. ``--collect`` runs no test: it lists each xfail that is
 not strict or names no issue, and exits 1 when there is one. Every run prints the count of xfail tests in and of
 rows out.
@@ -42,31 +43,51 @@ CHECKS = ("assertEqual", "assertIn", "assertNotIn", "assertTrue", "assertFalse",
 HEAD = """# Known defects
 
 <!-- agent-hint
-covers: The wrong readings and spellings that a strict xfail holds, with the open issue, input, expected and actual value.
+covers: Wrong readings and spellings, one row for each strict xfail, with the issue, input, expected and actual value.
 source: the strict xfails of tests/, scripts/known_defects.py
 generated: yes, the whole page, by scripts/known_defects.py
 verify: python scripts/known_defects.py --check
 see: round-trip.md, rulings.md
 -->
 
-This page lists the defects of numtag that a strict xfail of `tests/` holds: a reading or a spelling that is wrong \
-today. Some known defects have no xfail, so they have no row here. The \
-[open issues](https://github.com/TigreGotico/numtag/issues) hold them. A strict xfail fails when the defect is fixed, \
-so the fix also removes its xfail, and this page loses the row.
+This page lists wrong readings and spellings of numtag. Each row gives an input, the correct result ("Expected") and \
+the wrong result ("Actual"). The list is not complete: the [open issues](https://github.com/TigreGotico/numtag/issues) \
+hold more defects.
 
-The input is the last call of `tag_numbers`, `spell` or another public function before the check fails. For \
-`tag_numbers` the input is the text. A test that makes more than one call says how many calls it made. A character \
-that does not show in print is a Python escape: `\\xa0` is a no-break space and `\\u200c` is a zero width non-joiner. \
-The language `variant` is a lexicon that a test makes.
+## How to read a row
+
+"Language" is the second argument of the call. An input that is a plain text is the first argument of `tag_numbers`: \
+for the language `eu` and the input `bi`, the call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, \
+the input names the function. When a test makes more than one call, the row shows the last call before the check fails \
+and the number of different calls.
 
 "Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such \
 as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, \
 "from" and the output of the call follow it.
 
-To add a defect, write a test that fails today and mark it with \
-`pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run \
-`python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, \
-and that this page lists it.
+| Notation | Meaning |
+|---|---|
+| `holds X`, `does not hold X` | The output must contain X, or must not contain X |
+| `True`, `False` | The test checks a condition on the output |
+| `no error` | The call must give a result, and it raises the error in "Actual" |
+| `no call` | The test calls no public function |
+| `several` | The test calls more than one language, and "Actual" names the languages that fail |
+| `variant` | The language is a lexicon that the test makes |
+| `\\xa0`, `\\u200c` | A no-break space and a zero width non-joiner, written as Python escapes |
+| ` …` | The cell is cut |
+
+## Run a row or add a defect
+
+Each row is a strict xfail of `tests/`: a test that must fail while the defect is open. After a fix the test passes, \
+and the test run reports an error until the xfail marker is removed. Then this page loses the row. \
+`python -m pytest --runxfail <test>`, with the name in the "Test" column, shows the comparison that fails.
+
+To add a defect, write a test that fails in the `tests/` file of the language and mark it with \
+`pytest.mark.xfail(strict=True, raises=AssertionError, reason="#<issue>: <what is wrong>")`. The reason names the open \
+issue. Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it \
+names an issue, and that this page lists it. No check asks GitHub if the issue is open.
+
+## Defects
 
 """
 FOOT = "\n---\n[← Round trip](round-trip.md) · [Home](index.md)\n"
@@ -95,9 +116,9 @@ def plain(value):
     return value
 
 
-def cell(text: str) -> str:
+def cell(text: str, width: int | None = WIDTH) -> str:
     text = "".join(c if c.isprintable() else c.encode("unicode_escape").decode() for c in text)
-    text = text if len(text) <= WIDTH else text[:WIDTH] + " …"
+    text = text if width is None or len(text) <= width else text[:width] + " …"
     return "`" + text.replace("`", "'").replace("|", "\\|") + "`"
 
 
@@ -191,10 +212,13 @@ class Recorder:
             given = str(args[0]) if name == "tag_numbers" and not options else \
                 f"{name}({shown(args[0]) if args else ''}{options})"
             distinct = len({(c[0], repr(c[1]), repr(c[2])) for c in self.calls})
-            if distinct > 1:
+            languages = {str(c[1][1] if len(c[1]) > 1 else c[2].get("lang", "")) for c in self.calls}
+            if len(languages) > 1:
+                lang, given = "several", f"{distinct} calls in {len(languages)} languages"
+            elif distinct > 1:
                 given += f" (the last of {distinct} calls)"
         expected, actual = self.values(error)
-        output = self.calls[-1][3] if self.calls else []
+        output = self.calls[-1][3] if self.calls and lang != "several" else []
         if not isinstance(output, Exception):
             parts = output if isinstance(output, (list, tuple)) else [output]
             if any(part.text not in actual for part in parts):
@@ -242,7 +266,7 @@ def page(rows: list[dict]) -> str:
              "| Issue | Language | Input | Expected | Actual | Test |", "|---|---|---|---|---|---|"]
     for row in sorted(rows, key=lambda r: (r["issues"], r["test"], r["lang"], r["input"], r["expected"], r["actual"])):
         links = ", ".join(f"[#{n}]({REPO}{n})" for n in row["issues"])
-        lines.append(f"| {links} | {row['lang'] or '-'} | {cell(row['input'])} | {cell(row['expected'])} "
+        lines.append(f"| {links} | {row['lang'] or '-'} | {cell(row['input'], None)} | {cell(row['expected'])} "
                      f"| {cell(row['actual'])} | {cell(row['test'])} |")
     return "\n".join(lines) + "\n" + FOOT
 

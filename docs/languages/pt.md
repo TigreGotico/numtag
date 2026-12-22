@@ -117,7 +117,7 @@ The sections below quote each source and show each rule at work. The main rule o
 [('2243', '2243')]
 ```
 
-[../known-defects.md](../known-defects.md) lists the wrong Portuguese readings that a strict xfail holds, with their issues.
+[../known-defects.md](../known-defects.md) lists wrong Portuguese readings and spellings, with their issues. The list is not complete.
 
 ## The joiner before the last group
 

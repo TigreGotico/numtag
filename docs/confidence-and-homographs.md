@@ -213,7 +213,7 @@ numtag gives one reading per stretch of words, its first choice. At a few points
 [('dois mil', '2000'), ('meio', '0.5')]
 ```
 
-[known-defects.md](known-defects.md) lists the wrong readings of a homograph or an article that a strict xfail holds, with their issues.
+[known-defects.md](known-defects.md) lists wrong readings of a homograph or an article, with their issues. The list is not complete.
 
 ## Sources
 

@@ -41,7 +41,7 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 - No saved Bengali source spells the digits after "দশমিক". The writer reads each digit as one cardinal.
 - The writer writes 1/2 as "আধা", a fraction of 3 or 4 with the named part ("দুই-তৃতীয়াংশ"), and every other fraction with "ভাগের" ("একশো ভাগের ছয় ভাগ"). It does not write "শতকরা".
 
-[../known-defects.md](../known-defects.md) lists the wrong Bengali readings that a strict xfail holds, with their issues.
+[../known-defects.md](../known-defects.md) lists wrong Bengali readings and spellings, with their issues. The list is not complete.
 
 ---
 [← Hindi](hi.md) · [Home](../index.md) · [English →](en.md)

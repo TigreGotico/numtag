@@ -280,5 +280,7 @@ A joiner and a number after the scale words of a vague amount keep those words i
 
 Source: maintainer ruling.
 
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
+
 ---
 [← Nepali](ne.md) · [Home](../index.md) · [Chinese →](zh.md)
