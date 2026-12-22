@@ -74,12 +74,15 @@ def test_a_restrictive_adverb_before_the_article_counts(text, lang, expected):
 
 
 def _file(**entry) -> dict:
-    return {"format_version": 33, "extends": "pt-PT",
+    return {"format_version": 34, "extends": "pt-PT",
             "entries": [{"word": "x", "role": "unit", "value": "1", "source": "s", **entry}]}
 
 
 NEEDS_SIDE = ("x: a cue of entry 'x' needs 'prev' or 'next', a 'source', and a 'then' of "
               "'number', 'word', 'homograph'")
+
+
+STARTS = "x: 'starts' in a cue of entry 'x' is true, and only with a 'then' of 'word'"
 
 
 @pytest.mark.parametrize("cue, message", [
@@ -88,6 +91,8 @@ NEEDS_SIDE = ("x: a cue of entry 'x' needs 'prev' or 'next', a 'source', and a '
     ({"then": "word", "source": "s"}, NEEDS_SIDE),  # no side
     ({"prev": ["a"], "then": "word", "source": "s", "after": ["b"]},
      "x: unknown key 'after' in a cue of entry 'x'"),
+    ({"prev": ["a"], "then": "number", "source": "s", "starts": True}, STARTS),
+    ({"prev": ["a"], "then": "word", "source": "s", "starts": False}, STARTS),
 ])
 def test_the_loader_refuses_a_bad_cue(cue, message):
     with pytest.raises(ValueError, match=re.escape(message)):
