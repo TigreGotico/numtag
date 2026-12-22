@@ -833,6 +833,21 @@ class TestFrisianPrintedForms(unittest.TestCase):
                            ("hûndert en twa tredde", "302/3", F), ("hûndert en ien tsiende", "100.1", F),
                            ("hûndert en ien kwart", "100.25", F)])
 
+    def test_any_count_after_a_hundred_and_en_is_the_numerator_of_a_mixed_number(self):
+        # 100 + 20/3; 100 + 50/3; 200 + 30/5; 100 + 25/8; 200 + 23/4; 300 + 31/4; 100 + 21/3
+        self.assert_reads([("hûndert en tweintich tredde", "320/3", F), ("hûndert en fyftich tredde", "350/3", F),
+                           ("twahûndert en tritich fyfte", "206", C),
+                           ("hûndert en fiifentweintich achtste", "103.125", F),
+                           ("twahûndert en trijeentweintich fjirde", "205.75", F),
+                           ("trijehûndert en ienentritich fjirde", "307.75", F),
+                           ("hûndert en ienentweintich tredde", "107", C)])
+
+    def test_a_count_of_a_thousand_or_more_stays_in_the_ordinal(self):
+        # 1900 + 5; 1100 + 5; 1200 + 3
+        self.assert_reads([("njoggentjinhûndert fyfte", "1905", O), ("alvehûndert fyfte", "1105", O),
+                           ("tolvehûndert tredde", "1203", O)])
+        self.assertEqual(read("it jier njoggentjinhûndert fyfte", "fy"), [("njoggentjinhûndert fyfte", "1905", O)])
+
     def test_only_a_space_sets_a_count_apart(self):
         # «Ordinal numbers» prints "hûndert-fjirtich-ste 140th"
         self.assert_reads([("hûndert-fjirtichste", "140", O)])

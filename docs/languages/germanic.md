@@ -148,7 +148,7 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 
 ## West Frisian fractions and ordinals
 
-West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A thousand still composes: "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
+West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A count of a thousand or more still composes, also as "alvehûndert": "alvehûndert fyfte" is the 1105th, and "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
 
 ```python
 >>> read('trije hûndertste', 'fy'), read('trijehûndertste', 'fy')
@@ -158,6 +158,8 @@ West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A c
 >>> read('nul fyfte', 'fy'), read('hûndert en earste', 'fy')
 ([('nul fyfte', '0')], [('hûndert en earste', '101')])
 ```
+
+> Fryske Akademy, «Paadwizer Fryske stavering» (2015), 7.7: "Haadtelwurden wurde oant en mei it wurd tûzen oaninoar skreaun"
 
 > Taalportaal, «Fractions»: "ien sânde one seventh 1/7 , twa sechsde two sixth 2/6 . In fractions, only one word order is possible, viz., cardinal before ordinal"
 

@@ -1303,6 +1303,9 @@ class Grammar:
             # "hundrede og en halv": an article at the end of the whole belongs to the part
             if j == last.end and self._is_word(j - 1, self.lex.articles):
                 continue
+            # a count in one word is one count: "en trijeentweintich fjirde" has no part "tweintich fjirde"
+            if self.lex.spaced_count_names_parts and j < len(self.tokens) and self.tokens[j].glued:
+                continue
             # "três e um quarto"; "три целых и шесть седьмых" has the marker before the joiner
             parts = _run_parts(run) + tuple(
                 (Role.DECIMAL_MARK if self._is_word(k, self.lex.decimal_markers) else Role.JOINER, k, k + 1, None)
@@ -1384,6 +1387,10 @@ class Grammar:
         return any(self.tokens[k].gap.isspace() and self._is_word(k, self.lex.joiners)
                    and self._readings(k - 1, "hundred") for k in range(start + 1, end))
 
+    def _mixed_ends_at(self, i: int, end: int) -> bool:
+        """A hundred, a joiner apart and a fraction from ``i`` to ``end``: "hûndert en tweintich tredde" is 100 20/3."""
+        return any(self._joins_hundred(k - 2, k) and any(f.end == end for f in self.fractions(k)) for k in range(i + 2, end - 1))
+
     def fractions(self, i: int) -> list[Parse]:
         """A numerator and a denominator: "dois terços", "a third",
         "doze vinte e cinco avos", "doze avos"."""
@@ -1395,7 +1402,8 @@ class Grammar:
 
         numerators = [(end, value) for end, value in self.small(i, nonzero=not self.lex.spaced_count_names_parts)
                       if not self._ordinal_form(end - 1)
-                      and not (self.lex.spaced_count_names_parts and self._joins_hundred(i, end))]
+                      and not (self.lex.spaced_count_names_parts
+                               and (self._joins_hundred(i, end) or not _less(Rational(value), Rational("1000"))))]
         # "1 sixth", "3 quarters": digits count the parts. A denominator that
         # is also a common noun takes no digits: "3 quartos" are three rooms.
         # A count equal to the denominator is a count of things ("2 вторых
@@ -2121,7 +2129,8 @@ class Grammar:
         if self.lex.spaced_count_names_parts:
             ends = {f.end for f in fractions}
             # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal
-            ordinals = [o for o in ordinals if o.end not in ends or not self.tokens[o.end - 1].gap.isspace()]
+            ordinals = [o for o in ordinals if not self.tokens[o.end - 1].gap.isspace()
+                        or o.end not in ends and not self._mixed_ends_at(i, o.end)]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):
