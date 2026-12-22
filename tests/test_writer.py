@@ -2385,6 +2385,63 @@ class TestMirandese(unittest.TestCase):
                     with self.subTest(gender=gender, value=value, text=text):
                         self.assertEqual([m.value for m in tag_numbers(text, "mwl")], [str(value)])
 
+    def test_the_ordinals_one_to_ten(self):
+        """The rule sets ordinal-m, ordinal-m-alt and ordinal-f cite Ferreira, "Ls numarales" (2008), II.1, and
+        Vasconcellos 1900, §190."""
+        self.assertEqual([self.say(str(n), form="ordinal") for n in range(1, 11)],
+                         [["purmeiro", "prumeiro"], ["segundo"], ["terceiro", "treceiro"], ["quarto"], ["quinto"],
+                          ["sesto"], ["sétimo", "sétemo"], ["uitabo", "outabo"], ["nono", "nobeno"],
+                          ["décimo", "dezeno"]])
+        self.assertEqual([self.say(str(n), form="ordinal", gender="feminine")[0] for n in range(1, 11)],
+                         ["purmeira", "segunda", "terceira", "quarta", "quinta", "sesta", "sétima", "uitaba", "nona",
+                          "décima"])
+        with self.assertRaises(ValueError):
+            spell("11", "mwl", form="ordinal")
+
+    def test_every_ordinal_spelling_reads_back(self):
+        for gender in ("masculine", "feminine"):
+            for value in range(1, 11):
+                for text in self.say(str(value), form="ordinal", gender=gender):
+                    with self.subTest(gender=gender, text=text):
+                        self.assertEqual([(m.value, m.kind.value) for m in tag_numbers(text, "mwl")],
+                                         [(str(value), "ordinal")])
+
+    def test_the_fractions(self):
+        """The fraction object cites Ferreira, "Ls numarales" (2008), IV, and mwl.wikipedia for "abos"."""
+        rows = {"1/2": ["un meio", "meio"], "3/2": ["trés meios"], "2/3": ["dous tércios"],
+                "1/4": ["un quarto", "ua quarta parte"], "3/4": ["trés quartos", "trés quartas partes"],
+                "7/8": ["siete uitabos"], "9/10": ["nuobe décimos"], "3/11": ["trés onze abos"],
+                "-1/2": ["menos un meio"]}
+        self.assertEqual({f: self.say(f) for f in rows}, rows)
+
+    def test_every_fraction_spelling_reads_back(self):
+        for bottom in (*range(2, 13), 19, 100):
+            for top in range(1, 3 * bottom):
+                if top % bottom == 0:
+                    continue
+                for text in self.say(f"{top}/{bottom}"):
+                    with self.subTest(text=text):
+                        self.assertEqual([(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(text, "mwl")],
+                                         [(text, Fraction(top, bottom), "fraction")])
+
+    def test_the_reader_reads_the_ferreira_ordinals_and_parts(self):
+        rows = [("onzeno", "11", "ordinal"), ("quarenteno", "40", "ordinal"), ("treceira", "3", "ordinal"),
+                ("ua quarta parte", "0.25", "fraction"), ("dozena parte", "1/12", "fraction"),
+                ("un quinto de l bolho", "0.2", "fraction")]
+        self.assertEqual([[(m.value, m.kind.value) for m in tag_numbers(t, "mwl")] for t, _, _ in rows],
+                         [[(v, k)] for _, v, k in rows])
+        # Collectives, not ordinals: Ferreira V, "nobena [9]", "quinzena [15]", "bintena [20]".
+        self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "quinzena", "bintena")], [[], [], []])
+
+    def test_the_part_noun_reads_the_feminine_collective_forms(self):
+        """Ferreira IV prints "nobena parte" and "bintena parte"; V keeps the bare forms collective."""
+        rows = [("nobena parte", Fraction(1, 9)), ("ua nobena parte", Fraction(1, 9)),
+                ("bintena parte", Fraction(1, 20)), ("ua bintena parte", Fraction(1, 20))]
+        self.assertEqual([[(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(t, "mwl")]
+                          for t, _ in rows],
+                         [[(t, value, "fraction")] for t, value in rows])
+        self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "bintena")], [[], []])
+
 
 class TestTurkish(unittest.TestCase):
     """TDK, Yazım Kuralları, "Sayıların Yazılışı", rule 2: "Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz,

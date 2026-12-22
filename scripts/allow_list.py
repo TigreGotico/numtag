@@ -958,6 +958,7 @@ def category_oc(row, got):
     key = "+".join(sorted(set(reasons)))
     SRC[key] = " ".join(SRC[r] for r in sorted(set(reasons)))
     return key
+MWL_LESSON = "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md)"
 MWL_ADENDA = "M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Filoloxía Asturiana 3-4 (2003), printed page 341: \"foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê e uô\""
 CONV_MWL = "Convenção Ortográfica da Língua Mirandesa (1999), \"Numerais\" (Papers/Languages/Iberian/Mirandese/convencao_ortografica_lingua_mirandesa_1999.pdf, PDF page 55, read from the page image)"
 SRC.update({
@@ -967,8 +968,10 @@ SRC.update({
  "mwl_feminine": CONV_MWL + ": \"1 -Un, Ũa\", \"2 - Dous, Dues\", \"21 - Bint'i un, Bint'i ũa\"; numtag/lexicon/mwl.json, the writer block: the feminine \"ũa\", \"dues\" and the hundreds in \"-ientas\" (\"duzientas\", \"trezientas\", \"quatrocientas\" to \"nuobecientas\") agree with the count before \"mil\" (SILVER: no saved source writes the feminine of a hundred or before \"mil\"); ovos-number-parser keeps the masculine in some places.",
  "mwl_short": "numtag/lexicon/mwl.json, the setting scale: ovos-number-parser tests/test_number_parser_mwl.py (no review note, a lead): \"mil milhones\" is 10^9 and \"un bilion\" 10^12, so Mirandese counts in the long scale only and a call for the short scale reads the long one.",
  "mwl_range": "numtag/lexicon/mwl.json, the mwl writer: a number goes up to 999999999999999999, below the scale noun that the lexicon lacks (\"trilion\"); past it spell raises ValueError.",
- "mwl_no_ordinal": "numtag/lexicon/mwl.json, the mwl writer: the writer block has the cardinal form only, so spell raises ValueError for an ordinal.",
- "mwl_no_fraction": "numtag/lexicon/mwl.json, the mwl writer: the writer block has no fraction block, so spell raises ValueError for a fraction.",
+ "mwl_no_ordinal": "numtag/lexicon/mwl.json, the mwl writer: the ordinal form goes from 1 to 10, and outside it spell raises ValueError. " + MWL_LESSON + ", II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion\".",
+ "mwl_ordinal_forms": MWL_LESSON + ", II.1: \"purmeiro / prumeiro / primeiro\"; II.1.iv: \"purmeiro, purmeira, purmeiros, purmeiras\"; Convenção Ortográfica da Língua Mirandesa (1999), example \"Acude a la purmeira fila\". ovos-number-parser writes \"purmerio\", \"purmeria\" of Omniglot, \"Numbers in Mirandese\", which no printed grammar gives.",
+ "mwl_abos": MWL_LESSON + ", II.1: past ten ordinals are \"mui pouco ousados\" and the cardinal usually stands in their place (II.1.i); II.1.ii gives the popular -eno forms and IV.i prints \"onzena parte\" and \"bintena parte\"; mwl.wikipedia \"Netuno (planeta)\": \"solamente un zenuobe abos a de Júpiter\". So the writer spells a part over more than 10 as the cardinal and \"abos\". ovos-number-parser writes the Latinate ordinal (\"bigésimos\", \"centésimo\") or the bare cardinal (\"un dieç mil\").",
+ "mwl_negative": "numtag docs/lexicon-format.md, Fractions: \"A negative fraction starts with the minus word\", as a negative cardinal (\"menos dieç\"), and a numerator of one takes the singular part word (" + MWL_LESSON + ", IV: \"ua quarta parte\", \"trés quartas partes\"). ovos-number-parser writes \"menos un meios\" and \"un menos dous\".",
 })
 MWL_FORMS = {"duoze": "doze", "zasseis": "dezasseis", "zassiete": "dezassiete", "zuio": "dezuito", "zuia": "dezuito",
              "zanuobe": "dezanuobe"}
@@ -986,6 +989,23 @@ def mwl_canon(tokens, hundreds=True):
         t = {"ũa": "un", "ua": "un", "dues": "dous", "bint'": "bint'i"}.get(MWL_FORMS.get(t, t), MWL_FORMS.get(t, t))
         out += (MWL_HUNDREDS.get(t, t) if hundreds else t).split()
     return out
+def mwl_fraction(num, den, mine):
+    """The category of a fraction row where numtag writes "menos" first, or the cardinal and "abos" over more than 10."""
+    def say(n): return spell(str(n), "mwl")[0].text
+    reasons, negative, num, den = [], (num < 0) != (den < 0) and num != 0, abs(num), abs(den)
+    if negative:
+        if not mine.startswith("menos "): return None
+        reasons.append("mwl_negative")
+        mine = mine[len("menos "):]
+    if den > 10:
+        if mine != f"{say(num)} {say(den)} abos": return None
+        reasons.append("mwl_abos")
+    elif mine != spell(f"{num}/{den}", "mwl")[0].text:
+        return None
+    if not reasons: return None
+    key = "+".join(sorted(reasons))
+    SRC[key] = " ".join(SRC[r] for r in sorted(reasons))
+    return key
 def category_mwl(row, got):
     kw = row.get("kw", {})
     out, mine = str(row.get("out", row.get("err"))), str(got.get("out", got.get("err")))
@@ -994,9 +1014,12 @@ def category_mwl(row, got):
         return "zero_denominator" if got == {"err": "ValueError"} else None
     if got == {"err": "ValueError"}:
         if row["fn"] == "ordinal" or kw.get("ordinals"): return "mwl_no_ordinal"
-        if row["fn"] == "fraction": return "mwl_no_fraction"
         return "mwl_range"
     if kw.get("scientific"): return "scientific"
+    if (row["fn"] == "ordinal" or kw.get("ordinals")) and {out, mine} in ({"purmerio", "purmeiro"}, {"purmeria", "purmeira"}):
+        return "mwl_ordinal_forms"
+    if row["fn"] == "fraction":
+        return mwl_fraction(*map(int, row["arg"].split("/")), mine)
     if kw.get("scale") == "short" and re.search(r"(bilion|biliones|trilion|triliones)", out) and "bírgula" not in out: return "mwl_short"
     a, b = out.split(), mine.split()
     if mwl_canon(a) != mwl_canon(b): return None
