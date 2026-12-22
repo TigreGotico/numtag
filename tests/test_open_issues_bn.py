@@ -24,9 +24,11 @@ def test_negative_fraction_keeps_its_sign_on_read_back():
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#534: bn: negative sign lost on read-back; 400001/4 spelled as two numbers")
-def test_fraction_above_one_reads_back_as_one_value():
-    # 400001/4 = 100000.25
-    assert values(spell("400001/4", "bn")[0].text, "bn") == ["100000.25"]
+def test_fraction_above_one_is_spelled_as_one_value():
+    # «চার লাখ এক-চতুর্থাংশ» is 400000 and a quarter; 400001/4 = 100000.25
+    spellings = [s.text for s in spell("400001/4", "bn")]
+    assert "চার লাখ এক-চতুর্থাংশ" not in spellings
+    assert [values(text, "bn") for text in spellings] == [["100000.25"]] * len(spellings)
 
 
 @pytest.mark.parametrize("word, value", [

@@ -290,9 +290,10 @@ class TestReadBack(unittest.TestCase):
         # «miliono kvincent sepdek ok mil sesdek sep», «biliono»
         self.assertTrue(reads_back("eo", "1578067") and reads_back("eo", "1000000000000"))
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/901")
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/901")
     def test_eo_the_ordinal_of_a_round_scale_noun_reads_back(self):
-        # eo.xml "0: =%spellout-cardinal=a;" gives «du milionoja» for 2 x 10^6
+        # eo.xml "0: =%spellout-cardinal=a;" puts «a» after the noun ending of «du milionoj»
+        self.assertNotIn("du milionoja", [s.text for s in spell("2000000", "eo", form=SpokenForm.ORDINAL)])
         self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
 
     @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")

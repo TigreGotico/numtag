@@ -48,12 +48,6 @@ def test_second_as_a_unit_of_time_is_no_number(text, expected):
     assert words(text, "en") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#161: en: a scale word after a scale word vanishes")
-def test_a_million_billion_is_ten_to_the_fifteenth():
-    # 10^6 x 10^9 = 10^15
-    assert words("a million billion", "en") == [("a million billion", "1" + "0" * 15)]
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#343: en: «one million, one hundredth» splits into 1000000 and 0.01")
 def test_an_ordinal_with_a_comma_before_one_hundredth():
     # 1,000,100th

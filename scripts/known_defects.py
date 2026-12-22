@@ -56,10 +56,14 @@ hold more defects.
 
 ## How to read a row
 
-Each lexicon has its own table, and the table "other" holds the rest. "Language" is the second argument of the call. \
-An input that is a plain text is the first argument of `tag_numbers`: for the language `eu` and the input `bi`, the \
-call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, the input names the function. When a test makes more than one call, the row shows the last call before the check fails \
-and the number of different calls.
+Each lexicon with a row has its own table, and the table "other" holds the rest. A lexicon with no table has no strict \
+xfail, and it can still have open issues. A regional lexicon, such as `fr-CH` or `pt-BR`, extends another lexicon, and \
+most rows of that lexicon also hold for it.
+
+"Language" is the second argument of the call. An input that is a plain text is the first argument of `tag_numbers`: for \
+the language `eu` and the input `bi`, the call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, the \
+input names the function. When a test makes more than one call, the row shows the last call before the check fails and \
+the number of different calls.
 
 "Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such \
 as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, \
@@ -73,7 +77,8 @@ correct, and the defect is only that X is missing |
 | `True`, `False` | The test checks a condition on the output |
 | `no error` | The call must give a result, and it raises the error in "Actual" |
 | `no call`, with the language `-` | The test calls no public function |
-| `several` | The test calls more than one language, and "Actual" names the languages that fail |
+| `several` | The test calls more than one language. "Actual" is the list of the failures, each with its language, and \
+the cell can be cut before the last one. The command below shows the full list |
 | `variant` | The language is a lexicon that the test makes |
 | `\\xa0`, `\\u200c` | A no-break space and a zero width non-joiner, written as Python escapes |
 | ` …` | The cell is cut |
@@ -84,13 +89,19 @@ Each row is a strict xfail of `tests/`: a test that must fail while the defect i
 and the test run reports an error until the xfail marker is removed. Then `python scripts/known_defects.py` removes \
 the row from this page.
 
-`python -m pytest --runxfail <test>`, with the name in the "Test" column, shows the comparison that fails. A test with \
-more than one row runs all its rows. `python -m pytest --collect-only -q <test>` lists the name of each case.
+`python -m pytest -vv --runxfail "<test>"`, with the name in the "Test" column, shows the comparison that fails. A test \
+with more than one row runs all its rows. `python -m pytest --collect-only -q "<test>"` lists the name of each case. When \
+a fix covers only some of the cases, keep the marker on the cases that still fail.
 
 To add a defect, write a test that fails in the `tests/` file of the language and mark it with \
 `pytest.mark.xfail(strict=True, raises=AssertionError, reason="#<issue>: <what is wrong>")`. When the call raises an \
-error, name that error in `raises`. The reason names the open issue. Then run `python scripts/known_defects.py`. \
-`tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it. No check \
+error, name that error in `raises`. The reason names the open issue.
+
+Expect only a result that the issue states as correct and that agrees with the gold rows (`tests/gold/`), the \
+[rulings](rulings.md), the [reading rules](reading-rules.md) and the other tests. When the correct result is not sure, \
+write no xfail and leave the issue open.
+
+Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it. No check \
 asks GitHub if the issue is open.
 
 ## Defects

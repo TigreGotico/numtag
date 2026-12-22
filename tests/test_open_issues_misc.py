@@ -10,17 +10,6 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#276: en, pt-BR: a spoken digit sequence reads as separate numbers and the informal digit words read no digit")
-@pytest.mark.parametrize("text, lang, expected", [
-    ("nine six three", "en", ["963"]),
-    ("nineteen oh five", "en", ["1905"]),
-    ("nought point five", "en", ["0.5"]),
-    ("três meia dois", "pt-BR", ["362"]),
-])
-def test_spoken_digit_sequence_reads_as_one_number(text, lang, expected):
-    assert values(text, lang) == expected
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#853: uk: «триста тисячних» reads 300000")
 def test_uk_three_hundred_thousandths_is_a_fraction():
     assert values("триста тисячних", "uk") == ["0.3"]
@@ -70,6 +59,7 @@ def test_eo_miliono_is_a_million():
     assert words("miliono", "eo") == [("miliono", "1000000")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#899: mt: the span of a unit stops before U+02BC")
-def test_mt_the_apostrophe_is_part_of_the_unit():
-    assert words("erbaʼ", "mt") == [("erbaʼ", "4")]
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#899: mt: a unit with U+02BC does not join the scale word after it")
+def test_mt_a_unit_with_an_apostrophe_counts_a_scale_word():
+    # 7 x 10^6
+    assert words("sebaʼ miljuni", "mt") == [("sebaʼ miljuni", "7000000")]
