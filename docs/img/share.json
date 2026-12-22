@@ -218,13 +218,6 @@
    "leader": false
   },
   {
-   "lang": "mwl",
-   "rows": 162,
-   "rows_right": 162,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "bg",
    "rows": 163,
    "rows_right": 163,
@@ -277,6 +270,13 @@
    "lang": "sq",
    "rows": 170,
    "rows_right": 170,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "mwl",
+   "rows": 173,
+   "rows_right": 173,
    "share": 100.0,
    "leader": false
   },
