@@ -12,7 +12,7 @@ numtag reads German, Dutch, West Frisian, Danish, Swedish and the two written fo
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| German | every `de` tag but `de-CH` and `de-LI` | `numtag/lexicon/de.json` | long | 200 | 200 |
+| German | every `de` tag but `de-CH` and `de-LI` | `numtag/lexicon/de.json` | long | 208 | 208 |
 | Dutch | every `nl` tag | `numtag/lexicon/nl.json` | long | 187 | 187 |
 | West Frisian | every `fy` tag | `numtag/lexicon/fy.json` | long | 156 | 156 |
 | Danish | every `da` tag | `numtag/lexicon/da.json` | long | 181 | 181 |
@@ -80,6 +80,19 @@ A count and a part with no whole before them stay one fraction: "zweidrittel" is
 [('eindreiviertel', '1.75')]
 >>> read('Das Glas ist zweidrittel voll.', 'de')
 [('zweidrittel', '2/3')]
+```
+
+## Umlauts written as ae, oe and ue
+
+Text typed with no umlaut key writes "ä", "ö" and "ü" as "ae", "oe" and "ue". The German lexicon reads both spellings, so "fuenf" is 5. Wikipedia (de), "Umlaut":
+
+> "Umschreibungen (ae, oe, ue)"
+
+```python
+>>> read('Der Zug braucht zwoelf Minuten bis Berlin.', 'de')
+[('zwoelf', '12')]
+>>> read('Im Saal sitzen sechsundfuenfzig Gaeste.', 'de')
+[('sechsundfuenfzig', '56')]
 ```
 
 ## Examples from the gold rows

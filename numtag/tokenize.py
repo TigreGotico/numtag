@@ -373,7 +373,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
                 number_words is None or lookup not in number_words):
             source = folded if dotted_i else letters.translate(_APOSTROPHES)
             if len(source) == len(offsets):
-                parts = _split_compound(source, compound_words, compound_inner, shared_letter, compound_last)
+                parts = _split_compound(source, compound_words, compound_inner, shared_letter, compound_last,
+                                        script.fold if script.letter_folds else str.casefold)
         fused = []
         if denominator_suffixes and not is_digits and len(lookup) == len(offsets):
             fused = _split_fused(lookup, denominator_suffixes, suffix_cardinals, suffix_joiner)
@@ -578,9 +579,10 @@ def _joiner_split(token: Token, number_words: frozenset[str], script: Script) ->
 
 
 def _split_compound(word: str, parts: frozenset[str], inner: frozenset[str],
-                    shared_letter: bool = False, last: frozenset[str] = frozenset()) -> list[tuple[int, int]]:
+                    shared_letter: bool = False, last: frozenset[str] = frozenset(),
+                    key=str.casefold) -> list[tuple[int, int]]:
     """The offsets of the fewest parts that ``word`` splits into, each one in
-    ``parts`` after case folding, no ``inner`` part at either end and no
+    ``parts`` after ``key`` folds it, no ``inner`` part at either end and no
     ``last`` part before the end; [] when
     it splits in no way. Among splits with as many parts, the one with the
     longest last part wins. With ``shared_letter``, a part that ends in a
@@ -597,7 +599,7 @@ def _split_compound(word: str, parts: frozenset[str], inner: frozenset[str],
             starts.append(covered - 1)
         for start in starts:
             for end in range(min(len(word), start + longest), covered, -1):
-                part = word[start:end].casefold()
+                part = key(word[start:end])
                 if part not in parts or (part in inner and (start == 0 or end == len(word))) \
                         or (part in last and end < len(word)):
                     continue
