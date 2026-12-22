@@ -412,6 +412,7 @@
       "role": "unit",
       "value": "1",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lweḥda n tṣ̣ebḥit\"; Tatoeba sentence 11224479 \"Ha-tt-an d lweḥda d wezgen.\" (\"It's half past one.\"); the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -419,6 +420,7 @@
       "role": "unit",
       "value": "2",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef tizi n jjuj d wezgen n tmeddit\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -426,6 +428,7 @@
       "role": "unit",
       "value": "2",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 13763605 \"Ha-tt-an d zzuǧ ɣiṛ ṛṛbeɛ.\" (\"It's quarter to two.\"); the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -433,6 +436,7 @@
       "role": "unit",
       "value": "2",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 13763607 \"Ha-tt-an d ssaɛtin ɣiṛ ṛṛbeɛ.\" (\"It's quarter to two.\"); a native Kabyle speaker on TigreGotico/chronologia#846 (https://github.com/TigreGotico/chronologia/pull/846#issuecomment-5573978767): \"For the clock hour, you write \\\"ssaɛtin\\\" (d ssaɛtin = it's two o'clock)\", and on two hours: \"Only two o'clock.\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -440,6 +444,7 @@
       "role": "unit",
       "value": "4",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef ṛṛebɛa d wezgen n tmeddit\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -447,6 +452,7 @@
       "role": "unit",
       "value": "5",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa n tmeddit\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -454,6 +460,7 @@
       "role": "unit",
       "value": "6",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 11226836 \"Ad d-uɣaleɣ ɣef ssetta d wezgen.\" (\"I will be back at half past six.\"); a native Kabyle speaker on TigreGotico/chronologia#846 (https://github.com/TigreGotico/chronologia/pull/846#issuecomment-5573978767): \"Six is ssetta, but seven is ssebɛa (always with the final -a).\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -461,6 +468,7 @@
       "role": "unit",
       "value": "7",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: a native Kabyle speaker on TigreGotico/chronologia#846 (https://github.com/TigreGotico/chronologia/pull/846#issuecomment-5573978767): \"Six is ssetta, but seven is ssebɛa (always with the final -a).\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -468,6 +476,7 @@
       "role": "unit",
       "value": "7",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 13763598 \"Ha-tt-an d ssebɛ u ṛṛbeɛ.\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -475,6 +484,7 @@
       "role": "unit",
       "value": "8",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 13763628 \"Ha-tt-an d ttmanya ɣiṛ ṛṛbeɛ.\" (\"It's a quarter to eight.\"); the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -482,6 +492,7 @@
       "role": "unit",
       "value": "9",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef ttesɛa n tṣ̣ebḥit ay mlalen\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -489,6 +500,7 @@
       "role": "ten",
       "value": "10",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"Lɛecṛa n tṣ̣ebḥit\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -496,6 +508,7 @@
       "role": "ten",
       "value": "10",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: Tatoeba sentence 12173337 \"Attan d lεacra d wezgen.\" (\"It is ten-thirty.\"); the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -503,6 +516,7 @@
       "role": "ten",
       "value": "11",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef leḥdac d wezgen n tṣ̣ebḥit\"; Tatoeba sentence 13763625 \"Ha-tt-an d leḥḍac u ṛṛbeɛ.\" (\"It's a quarter past eleven.\"); the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {
@@ -510,6 +524,7 @@
       "role": "ten",
       "value": "12",
       "final": true,
+      "initial": true,
       "source": "A clock hour with the Arabic article: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef ttnac n yiḍ\"; the hour noun closes the number, and the minutes after \"u\" are a number of their own: kab.wikipedia, \"Tafsut n Yimaziɣen\": \"ɣef lxemsa u xemsin n ddqayeq\"."
     },
     {

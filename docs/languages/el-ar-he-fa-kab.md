@@ -129,13 +129,15 @@ In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has
 
 ## Kabyle clock hours
 
-Kabyle tells the time with Arabic hour nouns that carry the article: "lxemsa" is five o'clock, and "ttnac" is twelve o'clock. Each hour noun reads as its number. The hour closes the number, so the minutes after "u" are a number of their own. kab.wikipedia, "Tafsut n Yimaziɣen", writes "ɣef lxemsa u xemsin n ddqayeq", at five and fifty minutes.
+Kabyle tells the time with Arabic hour nouns that carry the article: "lxemsa" is five o'clock, and "ttnac" is twelve o'clock. Each hour noun reads as its number. The hour noun opens and closes its number. A number before it does not join it, and the minutes after "u" are a number of their own. kab.wikipedia, "Tafsut n Yimaziɣen", writes "ɣef lxemsa u xemsin n ddqayeq", at five and fifty minutes.
 
 ```python
 >>> read('ɣef lxemsa n tmeddit', 'kab')
 [('lxemsa', '5')]
 >>> read('ɣef lxemsa u xemsin n ddqayeq', 'kab')
 [('lxemsa', '5'), ('xemsin', '50')]
+>>> read('mya u lxemsa', 'kab')
+[('mya', '100'), ('lxemsa', '5')]
 >>> read('xemsa u xemsin', 'kab')
 [('xemsa u xemsin', '55')]
 ```

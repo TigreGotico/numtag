@@ -139,6 +139,8 @@ class Entry:
     # A case ending or a suffix closes the number ("beşte", "ötöt"): no
     # word of the number follows the form.
     final: bool = False
+    # No number word and no joiner before the form joins it (kab "lxemsa", an hour noun).
+    initial: bool = False
     # A ten that takes a unit after it although it is not a round ten from
     # twenty up ("on beş", "tizenöt").
     takes_unit: bool = False
@@ -296,6 +298,8 @@ class Lexicon:
     vague_before_count: frozenset[str]
     # "binlerce" in "yüz binlerce": a vague word whose count before it is part of the vague quantity.
     vague_after_count: frozenset[str]
+    # "on" in "on binlerce": the first word of a count that a vague word takes.
+    vague_count: frozenset[str]
     # "zum" in "zum 1000. Mal": a word before digits that makes their period an ordinal mark.
     period_ordinal_before: frozenset[str]
     # "ein" in "Er lud mich ein.": an article that alone at the end of a
@@ -631,6 +635,11 @@ class Lexicon:
         return {value: tuple(dict.fromkeys(words)) for value, words in found.items()}
 
     @cached_property
+    def initial_words(self) -> frozenset[str]:
+        """The words that open a number."""
+        return frozenset(w for w, entries in self.readings.items() if all(e.initial for e in entries))
+
+    @cached_property
     def compound_last_parts(self) -> frozenset[str]:
         """The compound parts that close a number, so they are only the last
         part of a compound: fy "fiven" is no part of "fiventweintich"."""
@@ -769,6 +778,7 @@ DEFAULT_WORDS = {
     "whole_part_noun": [],
     "vague_before_count": [],
     "vague_after_count": [],
+    "vague_count": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -831,7 +841,7 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
 _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
                             "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
                             "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone",
-                            "number_after", "context"}
+                            "number_after", "context", "initial"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
@@ -1157,7 +1167,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             **facts))
         elif role in VALUE_ROLES:
             put(spec, Entry(role, spec["value"], addend=spec.get("addend", False),
-                            bound=spec.get("bound", False), takes_unit=spec.get("takes_unit", False),
+                            bound=spec.get("bound", False), initial=spec.get("initial", False),
+                            takes_unit=spec.get("takes_unit", False),
                             takes_units=frozenset(spec.get("takes_units", ())),
                             case=frozenset(spec.get("case", ())),
                             ordinal_unit=spec.get("ordinal_unit", False), numerator=spec.get("numerator", ""),
@@ -1258,6 +1269,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         percent_before=frozenset(words["percent_before"]),
         vague_before_count=frozenset(words["vague_before_count"]),
         vague_after_count=frozenset(words["vague_after_count"]),
+        vague_count=frozenset(words["vague_count"]),
         period_ordinal_before=frozenset(w.casefold() for w in words["period_ordinal_before"]),
         article_needs_noun=frozenset(words["article_needs_noun"]),
         partitives=frozenset(words["partitive"]),

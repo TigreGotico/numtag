@@ -72,8 +72,9 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `negative_particle` | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного") | empty | empty |
 | `number_noun` | Nouns that name a number, so the article word after them is the number ("o número um") | "número" | empty |
 | `number_name` | Names and set phrases that start with a number word and hold no number (fa "سه شنبه" for Tuesday, ru "одно и то же" for the same) | empty | empty |
-| `vague_before_count` | Vague words that take a count in words after them into the vague quantity (tr "birkaç on bin") | empty | empty |
-| `vague_after_count` | Vague words that take a count in words before them into the vague quantity (tr "yüz binlerce") | empty | empty |
+| `vague_before_count` | Vague words that take a word of `vague_count`, with an optional scale word, after them into the vague quantity (tr "birkaç on bin") | empty | empty |
+| `vague_after_count` | Vague words that take a word of `vague_count` before them into the vague quantity (tr "yüz binlerce") | empty | empty |
+| `vague_count` | The number words that the two lists above take (tr "on", "yüz") | empty | empty |
 | `article_one` | Articles that also mean one | "um", "uma" | "a", "an" |
 | `of` | The word after which a plural noun multiplies a scale noun | "de" | empty |
 | `fraction_of` | The word between a fraction and a collective | "de" | "of" |

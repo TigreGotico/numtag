@@ -141,6 +141,24 @@ class TestVagueQuantity(unittest.TestCase):
         self.assertEqual(read("10 Mayıs 2020 binlerce kişi", "tr"), [("10", "10", C), ("2020", "2020", C)])
         self.assertEqual(read("birkaç 2020 model", "tr"), [("2020", "2020", C)])
 
+    def test_a_number_outside_the_sourced_shape_keeps_its_reading(self):
+        # only a bare "on" or "yüz" joins "binlerce", and "on" or "yüz" with a scale word follows "birkaç"
+        for text, expected in (
+                ("Bin dokuz yüz doksan dokuzda binlerce ev yıkıldı.", [("Bin dokuz yüz doksan dokuzda", "1999", C)]),
+                ("iki bin yirmide binlerce insan öldü", [("iki bin yirmide", "2020", C)]),
+                ("Akşam saat yedide binlerce taraftar stada geldi.", [("yedide", "7", C)]),
+                ("Saat beşte binlerce kişi toplandı.", [("beşte", "5", C)]),
+                ("Nüfusun yüzde yirmisi binlerce lira borçlu.", [("yirmisi", "20", C)]),
+                ("Birkaç beş yıldızlı otelde kaldık.", [("beş", "5", C)]),
+                ("Şehirde birkaç dört yıldızlı otel var.", [("dört", "4", C)]),
+                ("Birkaç üçüncü sınıf öğrencisi geldi.", [("üçüncü", "3", O)]),
+                ("Birkaç ikinci el telefon aldım.", [("ikinci", "2", O)]),
+                ("Birkaç iki kişilik oda kaldı.", [("iki", "2", C)]),
+                ("Birkaç bir buçuk litrelik şişe aldım.", [("bir buçuk", "1.5", F)]),
+                ("Her üç kişiden biri binlerce lira ödüyor.", [("üç", "3", C), ("biri", "1", C)])):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "tr"), expected)
+
     def test_the_vague_words_that_are_also_other_words_are_ambiguous(self):
         # TDK lists "onlarca" also as the adverb "Onlara göre" and "kaç" also as the verb "kaçmak";
         # "birkaç" has one sense only

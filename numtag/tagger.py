@@ -8,8 +8,8 @@ from linguatag import closest_lang, default_region, likely_script, standardize_l
 from numtag import digits
 from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
-from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, is_reader, load,
-                            writer_block)
+from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, SCALE_ROLES, Lexicon, Scale, UnsupportedLanguageError,
+                            is_reader, load, writer_block)
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
@@ -294,13 +294,20 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     duzentos e trinta e seis mil" is one number."""
     runs: list[list[Token]] = []
     for token in tokens:
-        if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+        if runs and not _opens_number(lexicon, runs[-1][-1], token) and (
+                token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
                      or _minus_before_clitic(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
+
+
+def _opens_number(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A word that opens a number does not join a number or a joiner before it: kab "mya u lxemsa" is 100 and 5."""
+    return token.norm in lexicon.initial_words and (previous.norm in lexicon.joiners
+                                                    or previous.norm in lexicon.readings)
 
 
 def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
@@ -372,10 +379,14 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                             for p in lexicon.denominator_first_particles if len(p) <= start)):
             i += 1
             continue
-        # "birkaç on bin", "yüz binlerce": a count in words is part of a vague quantity.
-        # Digits there are another number ("2020 binlerce kişi").
-        if not negative and not run[start].is_digits and (i > 0 and run[i - 1].norm in lexicon.vague_before_count
-                             or best.end < len(run) and run[best.end].norm in lexicon.vague_after_count):
+        # "yüz binlerce", "birkaç on bin": a count word, or after the vague word a count word
+        # and a scale word, is part of the vague quantity
+        count = run[i:best.end]
+        if count[0].norm in lexicon.vague_count and (
+                len(count) == 1 and best.end < len(run) and run[best.end].norm in lexicon.vague_after_count
+                or i > 0 and run[i - 1].norm in lexicon.vague_before_count
+                and (len(count) == 1 or len(count) == 2 and any(
+                    e.role in SCALE_ROLES for e in lexicon.readings.get(count[1].norm, ())))):
             i = best.end
             continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)

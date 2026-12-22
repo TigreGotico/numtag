@@ -209,6 +209,18 @@ class TestClockHours(unittest.TestCase):
         self.assertEqual(kab("ɣef lxemsa u xemsin n ddqayeq"), [("lxemsa", "5", C), ("xemsin", "50", C)])
         self.assertEqual(kab("xemsa u xemsin"), [("xemsa u xemsin", "55", C)])
 
+    def test_a_number_before_an_hour_noun_does_not_join_it(self):
+        # the hour noun is a number of its own: 100, 1000, 50, 20 or 100, and then the hour
+        for text, first, value, hour, hour_value in (
+                ("mya u lxemsa", "mya", "100", "lxemsa", "5"),
+                ("alef u lxemsa", "alef", "1000", "lxemsa", "5"),
+                ("xemsin u lxemsa", "xemsin", "50", "lxemsa", "5"),
+                ("ɛecrin u lxemsa", "ɛecrin", "20", "lxemsa", "5"),
+                ("mya lxemsa", "mya", "100", "lxemsa", "5"),
+                ("mya u lɛecṛa", "mya", "100", "lɛecṛa", "10")):
+            with self.subTest(text=text):
+                self.assertEqual(kab(text), [(first, value, C), (hour, hour_value, C)])
+
     def test_the_cardinal_two_takes_a_ten(self):
         # "jjuǧ" is the cardinal 2, not only the hour: 2 + 20 = 22
         self.assertEqual(kab("jjuǧ u ɛecrin"), [("jjuǧ u ɛecrin", "22", C)])
