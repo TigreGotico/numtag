@@ -1,17 +1,26 @@
 # Slavic languages
 
-numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene and Croatian. The number words decline, and each lexicon lists each case form as a word.
+<!-- agent-hint
+covers: What numtag reads in Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian.
+source: numtag/lexicon/{ru,uk,bg,pl,cs,sk,sl,hr,sr}.json, the same names under tests/gold/*.jsonl
+generated: no
+verify: sed '/^\x60\x60\x60/d' docs/languages/slavic.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin && PYTHONPATH=tests python -c $'import re,sys\nfrom pathlib import Path\nfrom test_gold import score_file\nrows=re.findall(r"lexicon/([\\w-]+)\\.json\\x60 \\| \\w+ \\| (\\d+) \\| (\\d+) \\|",Path(sys.argv[1]).read_text())\ngot=[(r[0],str(s.rows),str(s.correct)) for r in rows for s in [score_file(Path("tests/gold/"+r[0]+".jsonl"))]]\nbad=[r for r,g in zip(rows,got) if r!=g]\nn=len(re.findall(r"^\\|.*lexicon/",Path(sys.argv[1]).read_text(),re.M))\nprint(len(rows),"rows",n,"table rows",len(bad),"wrong",bad)\nsys.exit(1 if bad or not rows or n!=len(rows) else 0)' docs/languages/slavic.md
+see: ../rulings.md, ../adding-a-language.md
+-->
+
+numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian. The number words decline, and each lexicon lists each case form as a word.
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 187 | 186 |
-| Ukrainian | every `uk` tag | `numtag/lexicon/uk.json` | short | 178 | 178 |
-| Bulgarian | every `bg` tag | `numtag/lexicon/bg.json` | short | 156 | 156 |
-| Polish | every `pl` tag | `numtag/lexicon/pl.json` | long | 161 | 161 |
-| Czech | every `cs` tag | `numtag/lexicon/cs.json` | long | 175 | 174 |
+| Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 227 | 226 |
+| Ukrainian | every `uk` tag | `numtag/lexicon/uk.json` | short | 184 | 184 |
+| Bulgarian | every `bg` tag | `numtag/lexicon/bg.json` | short | 163 | 163 |
+| Polish | every `pl` tag | `numtag/lexicon/pl.json` | long | 167 | 167 |
+| Czech | every `cs` tag | `numtag/lexicon/cs.json` | long | 185 | 184 |
 | Slovak | every `sk` tag | `numtag/lexicon/sk.json` | long | 154 | 154 |
-| Slovene | every `sl` tag | `numtag/lexicon/sl.json` | long | 162 | 162 |
-| Croatian | every `hr` tag | `numtag/lexicon/hr.json` | long | 169 | 168 |
+| Slovene | every `sl` tag | `numtag/lexicon/sl.json` | long | 166 | 166 |
+| Croatian | every `hr` tag | `numtag/lexicon/hr.json` | long | 183 | 182 |
+| Serbian | every `sr` tag | `numtag/lexicon/sr.json` | long | 149 | 149 |
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -31,6 +40,17 @@ The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, th
 [('pětadvacet', '25')]
 >>> read('petindvajset', 'sl')
 [('petindvajset', '25')]
+```
+
+Every word of a Russian cardinal declines, so a ten in the genitive, dative or another oblique case takes a unit in the same case. "двадцати девяти" is 29. In the clock "без двадцати девять" (twenty to nine), the genitive "двадцати" and the nominative "девять" are two numbers. A ten in the nominative takes any unit after it.
+
+```python
+>>> read('двадцати девяти', 'ru')
+[('двадцати девяти', '29')]
+>>> read('без двадцати девять', 'ru')
+[('двадцати', '20'), ('девять', '9')]
+>>> read('без двадцати пяти девять', 'ru')
+[('двадцати пяти', '25'), ('девять', '9')]
 ```
 
 ## Examples from the gold rows
@@ -82,18 +102,45 @@ Czech "jednou" is the instrumental of "jedna" and also the adverb "once". Alone,
 
 > SSJČ, "jednou": "jednou čísl. nás. příslovečná 1. k jeden; jedenkrát: j. dvě jsou dvě; j. za den"; "4. kdysi; někdy: byl j. jeden král"
 
-## Croatian "stotina"
+## Counted hundreds nouns
 
-A count and the noun "stotina" write the hundreds of a cardinal, as "petsto" does. A scale word after them counts them. "stotinu" is the hundred "sto".
+A count and the noun for a group of a hundred write the hundreds of a cardinal, as "petsto" does. A scale word after them counts them. This holds for Croatian "stotina", Czech "stovka", Polish "setka", Russian "сотня", Ukrainian "сотня" and Serbian "stotina", in each case form that takes a count. Croatian "stotinu" is the hundred "sto". A half after the count adds half a hundred, so "pet i pol stotina" is 550. A count of a thousand or more takes no hundreds noun, so a year before "stotine ljudi" stays a year.
 
 ```python
 >>> read('pet stotina tisuća', 'hr')
 [('pet stotina tisuća', '500000')]
 >>> read('stotinu tisuća ljudi', 'hr')
 [('stotinu tisuća', '100000')]
+>>> read('pet i pol stotina ljudi', 'hr')
+[('pet i pol stotina', '550')]
+>>> read('Godine 1995 stotine ljudi', 'hr')
+[('1995', '1995')]
+>>> read('pět stovek tisíc', 'cs')
+[('pět stovek tisíc', '500000')]
+>>> read('пять сотен тысяч', 'ru')
+[('пять сотен тысяч', '500000')]
+>>> read('pet stotina hiljada', 'sr')
+[('pet stotina hiljada', '500000')]
 ```
 
 > Hrvatski pravopis (Institut za hrvatski jezik i jezikoslovlje), 5.4.1. Jednorječnice: "glavni brojevi stotice do 1000: sto ili stotinu"; "Stotice do 1000 mogu se pisati i kao sveza glavnoga broja i imenice stotina: četiri stotine, devet stotina."
+
+## Serbian in two scripts
+
+The Serbian lexicon lists its words in the Latin script. Each Cyrillic letter reads as its Latin letter or digraph, so a text in either script reads. A date names its day with the genitive ordinal, and a year ends in an ordinal.
+
+```python
+>>> read('Видимо се двадесет петог маја.', 'sr')
+[('двадесет петог', '25')]
+>>> read('To se desilo dve hiljade dvadeset pete godine.', 'sr')
+[('dve hiljade dvadeset pete', '2025')]
+>>> read('Хиљаду и једна ноћ', 'sr')
+[('Хиљаду и једна', '1001')]
+>>> read('Rođen je 25. avgusta.', 'sr')
+[('25', '25')]
+```
+
+> Vikipedija (sr), "Редни број": "Када се редни број пише цифрама тада се иза броја додаје тачка да би се разликовало од обичног броја: 13. страна, 25. август, 3. спрат."
 
 ## The scale
 
@@ -105,7 +152,7 @@ Russian, short scale:
 
 Ukrainian, short scale:
 
-> CLDR RBNF uk renders 10^9 as "один мільярд" and 10^12 as "один більйон": Ukrainian names 10^9 "мільярд" and 10^12 "більйон", so a -illion counts in the short scale. Wiktionary (en), "трильйон": "trillion".
+> Ukrainian counts in the short scale: 10^9 "мільярд", 10^12 "трильйон", 10^15 "квадрильйон" (Кравчук, Янченко, «Математика 5», 2022, p. 31). CLDR RBNF uk writes "більйон" and "більярд"; the writer replaces them.
 
 Bulgarian, short scale:
 
@@ -131,4 +178,107 @@ Croatian, long scale:
 
 > CLDR RBNF hr renders 10^9 as "jedna milijarda" and 10^12 as "jedan bilijun": Croatian counts in the long scale.
 
+Serbian, long scale:
+
+> Vikipedija (sr), "Билион": "Билион је назив за позитиван природан број који се записује као 1.000.000.000.000".
+
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+
+## Croatian "jedna stotina"
+
+Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("Na skupu je bila jedna stotina ljudi.", "hr")]
+[('jedna stotina', '100', 0.4)]
+>>> read("Na skupu je bilo pet stotina ljudi.", "hr")
+[('pet stotina', '500')]
+```
+
+> Hrvatski jezični portal, "stȍtina": "100 izbrojanih jedinica čega uzetih kao cjelina"; "stotìna": "stoti dio jednog cijelog, ob. u zn. maleni dio čega". Hrvatski pravopis, 5.4.2. Višerječnice: "jedna stotina (1/100)".
+
+## Decimal digits before a part word
+
+Digits after a decimal marker are the decimal digits only when no part word follows them. Before a power of ten they are its numerator, as words are: Russian "2 целых 5 сотых", Czech "2 celé 5 setin", Slovene "2 celi 5 stotink" and Croatian "2 cijela 5 stotinki" are 2.05. Before any other part word they are no decimal digits, so "2 целых 3 пятых" is no 2.3.
+
+```python
+>>> read("Ответ: 2 целых 5 сотых.", "ru")
+[('2 целых 5 сотых', '2.05')]
+>>> read("Rezultat je dve celi pet stotink.", "sl")
+[('dve celi pet stotink', '2.05')]
+```
+
+> Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
+
+## Plural part words that are also ordinals
+
+In Russian, Ukrainian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.
+
+```python
+>>> read("В школе 3 пятых класса.", "ru")
+[('3', '3'), ('пятых', '5')]
+>>> read("W szkole 3 piąte klasy.", "pl")
+[('3', '3'), ('piąte', '5')]
+>>> read("три пятых", "ru")
+[('три пятых', '0.6')]
+>>> read("3 четверти", "ru")
+[('3 четверти', '0.75')]
+```
+
+> Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "Дробные числительные пишутся раздельно, например: две пятых (2/5)".
+
+## Croatian vague quantities before a scale word
+
+A word of vague quantity right before a scale word takes the place of its count. In Croatian, "nekoliko", "puno", "više" and "mnogo" govern the genitive plural, so "nekoliko milijuna" is no number. After "oko" or "više od", "milijuna" is the genitive singular and counts one. The `vague_quantifier` entries of the lexicon hold these words.
+
+```python
+>>> read("Prije nekoliko milijuna godina.", "hr")
+[]
+>>> read("Bilo ih je nekoliko stotina.", "hr")
+[]
+>>> read("Bilo ih je oko milijuna.", "hr")
+[('milijuna', '1000000')]
+>>> read("Bilo ih je više od milijuna.", "hr")
+[('milijuna', '1000000')]
+>>> read("Bilo ih je pet milijuna.", "hr")
+[('pet milijuna', '5000000')]
+```
+
+> Hrvatski jezični portal, "više": "6. (čega) neodređena količina a. ob. veća od četiri, a manja od desetak; nekoliko [više milijuna ljudi]".
+
+A clitic of the `vague_clitic` list may stand between the vague word and the scale word: "nekoliko je tisuća puta dalje" holds no number. The reading follows the vague word and ignores the case of the scale word. So "Puno je milijun eura" also reads no number, although "milijun" there is a singular form that counts one million. This is a known trade-off.
+
+```python
+>>> read("Najbliža zvijezda nekoliko je tisuća puta dalje od posljednjeg planeta.", "hr")
+[]
+>>> read("Puno je milijun eura za taj projekt.", "hr")
+[]
+>>> read("Do 2030 nekoliko milijuna ljudi", "hr")
+[('2030', '2030')]
+```
+
+A joiner and a number after the scale words of a vague amount keep those words in the number. This holds only where the lexicon requires the joiner before the last group. Portuguese requires "e" there, so "alguns mil e cinco" is 1005, as "mil e cinco" is. Croatian and English may leave the joiner out. So "i" and "and" there can join two phrases. The vague amount then names no number, and the number after the joiner reads alone.
+
+```python
+>>> read("alguns mil e cinco", "pt-PT")
+[('mil e cinco', '1005')]
+>>> read("nekoliko tisuća i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko milijuna i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko stotina tisuća i pet", "hr")
+[('pet', '5')]
+>>> read("nekoliko tisuća i pet stotina", "hr")
+[('pet stotina', '500')]
+>>> read("nekoliko milijuna i dvjesto tisuća", "hr")
+[('dvjesto tisuća', '200000')]
+>>> read("nekoliko tisuća milijuna i pet", "hr")
+[('pet', '5')]
+>>> read("a few thousand and five", "en")
+[('five', '5')]
+```
+
+Source: maintainer ruling.
+
+---
+[← Nepali](ne.md) · [Home](../index.md) · [Chinese →](zh.md)

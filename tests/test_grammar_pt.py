@@ -2,6 +2,8 @@
 comment beside it; sources are in numtag/lexicon/pt-PT.json."""
 import unittest
 
+import pytest
+
 from helpers import read, sure
 from numtag import Form, Scale, tag_numbers
 
@@ -63,6 +65,19 @@ class TestBindingRulings(unittest.TestCase):
         # 2 x 1000000 x 12 = 24000000; 3 x 1000000 = 3000000
         self.assertEqual(pt("dois milhões de dúzias e três milhões"),
                          [("dois milhões de dúzias", "24000000", C), ("três milhões", "3000000", C)])
+
+
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "meio" is the count of one half, as "um terço" is one third.
+    def test_um_meio_is_one_half_in_both_variants(self):
+        for lang in ("pt-PT", "pt-BR"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("um meio", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("Misture um meio de cada.", lang), [("um meio", "0.5", F)])
+                self.assertEqual(read("meio", lang), [("meio", "0.5", F)])
+
+    def test_um_meio_dia_is_still_the_article_and_noon(self):
+        self.assertEqual(read("um meio-dia", "pt-PT"), [("um", "1", C)])
 
 
 class TestHalves(unittest.TestCase):
@@ -445,6 +460,17 @@ class TestCardinals(unittest.TestCase):
         self.assertEqual(pt("entre mil e quinhentos e dois mil"),
                          [("mil e quinhentos", "1500", C), ("dois mil", "2000", C)])
 
+    def test_a_range_joiner_after_the_hundred_splits_before_a_scale_noun(self):
+        # "cem e um milhão" is no number (a singular scale noun counts only
+        # one), so the range is 100 and 10^6, not 101 and a lone "milhão"
+        self.assertEqual(pt("entre cem e um milhão de pessoas"),
+                         [("cem", "100", C), ("um milhão", "1000000", C)])
+        self.assertEqual(read("entre cien y un millón de personas", "es"),
+                         [("cien", "100", C), ("un millón", "1000000", C)])
+        # a number inside the hundreds still reads whole: 60 + 7 = 67, x 10^6
+        self.assertEqual(pt("entre cinco mil e sessenta e sete milhões"),
+                         [("cinco mil", "5000", C), ("sessenta e sete milhões", "67000000", C)])
+
     def test_a_range_cue_ends_the_first_number_at_the_range_joiner(self):
         # 100 x 1000 = 100000; 10^6
         self.assertEqual(pt("entre cem mil e um milhão de euros"),
@@ -822,7 +848,8 @@ class TestDigits(unittest.TestCase):
         # the native-mark path takes only a first group of 1 to 9 then groups of three
         self.assertEqual(read("12\u00a03.5", "fi"), [])
         self.assertEqual(read("12 3.5", "fi"), [("12", "12", C), ("3.5", "3.5", D)])
-        self.assertEqual(read("12'3.5", "fr-CH"), [])
+        # an apostrophe joins only a group of three, so the runs are two numbers, as "12 3.5" is
+        self.assertEqual(read("12'3.5", "fr-CH"), [("12", "12", C), ("3.5", "3.5", D)])
         self.assertEqual(read("0\u00a0234.5", "ru"), [])
         self.assertEqual(read("1\u00a02345.6", "fi"), [])
         self.assertEqual(read("1 2345.6", "fi"), [("1", "1", C), ("2345.6", "2345.6", D)])
@@ -1137,6 +1164,39 @@ class TestArticleAndGender(unittest.TestCase):
         self.assertEqual([m.value for m in mentions], ["3", "2500000"])
 
 
+class TestOpenIssues(unittest.TestCase):
+    # Rows each open issue lists. The expected value is the issue's, worked out by hand.
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/163")
+    def test_minus_word_before_a_number_after_a_verb(self):
+        self.assertEqual(read("desceu a menos três graus", "pt"), [("menos três", "-3", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/227")
+    def test_digit_group_after_the_decimal_point_pt_pt(self):
+        self.assertEqual(read("43 279.168 29", "pt-PT"), [("43 279.168 29", "43279.16829", D)])
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
+@pytest.mark.parametrize("text, expected", [
+    ('dois mil milhões trezentos mil', [('dois mil milhões trezentos mil', '2000300000', C)]),
+])
+def test_pt_a_group_after_a_scale_word_adds(text, expected):
+    # 2 x 1000 x 1000000 + 300 x 1000 = 2000300000
+    assert read(text, "pt") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
+def test_pt_a_million_count_then_a_round_hundred_then_mil():
+    # 2 x 10^6 + 300 x 10^3 = 2300000
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")
+def test_pt_pt_segundo_milesimo_is_the_ordinal_2000():
+    # 2 x 1000 = 2000, ordinal
+    assert read("o segundo milésimo", "pt-PT") == [("segundo milésimo", "2000", O)]
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -1166,6 +1226,16 @@ class TestAbbreviations(unittest.TestCase):
     def test_dez_and_a_period_at_a_sentence_end_is_ten(self):
         self.assertEqual(pt("ganhou dez. Ele ganhou cinco."), [("dez", "10", C), ("cinco", "5", C)])
         self.assertEqual(pt("ganhou dez."), [("dez", "10", C)])
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mil centésimos", "pt-PT", "10"),  # 1000/100
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]
 
 
 class TestDecimalCountOfParts(unittest.TestCase):

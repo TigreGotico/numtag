@@ -1,14 +1,23 @@
-# Greek, Arabic, Hebrew, Persian and Kabyle
+# Greek, Arabic, Hebrew, Persian, Kabyle and Maltese
 
-numtag reads Greek, Arabic, Hebrew, Persian and Kabyle. Arabic and Persian text can use the Arabic-Indic digits, and numtag reads them as digits.
+<!-- agent-hint
+covers: What numtag reads in Greek, Arabic, Hebrew, Persian, Kabyle and Maltese.
+source: numtag/lexicon/{el,ar,he,fa,kab,mt}.json, the same names under tests/gold/*.jsonl
+generated: no
+verify: sed '/^\x60\x60\x60/d' docs/languages/el-ar-he-fa-kab.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin && PYTHONPATH=tests python -c $'import re,sys\nfrom pathlib import Path\nfrom test_gold import score_file\nrows=re.findall(r"lexicon/([\\w-]+)\\.json\\x60 \\| \\w+ \\| (\\d+) \\| (\\d+) \\|",Path(sys.argv[1]).read_text())\ngot=[(r[0],str(s.rows),str(s.correct)) for r in rows for s in [score_file(Path("tests/gold/"+r[0]+".jsonl"))]]\nbad=[r for r,g in zip(rows,got) if r!=g]\nn=len(re.findall(r"^\\|.*lexicon/",Path(sys.argv[1]).read_text(),re.M))\nprint(len(rows),"rows",n,"table rows",len(bad),"wrong",bad)\nsys.exit(1 if bad or not rows or n!=len(rows) else 0)' docs/languages/el-ar-he-fa-kab.md
+see: ../rulings.md, ../adding-a-language.md
+-->
+
+numtag reads Greek, Arabic, Hebrew, Persian, Kabyle and Maltese. Arabic and Persian text can use the Arabic-Indic digits, and numtag reads them as digits.
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Greek | every `el` tag | `numtag/lexicon/el.json` | short | 159 | 158 |
+| Greek | every `el` tag | `numtag/lexicon/el.json` | short | 161 | 161 |
 | Arabic | every `ar` tag | `numtag/lexicon/ar.json` | short | 157 | 156 |
 | Hebrew | every `he` tag | `numtag/lexicon/he.json` | long | 160 | 157 |
-| Persian | every `fa` tag | `numtag/lexicon/fa.json` | short | 151 | 151 |
-| Kabyle | every `kab` tag | `numtag/lexicon/kab.json` | short | 163 | 163 |
+| Persian | every `fa` tag | `numtag/lexicon/fa.json` | short | 153 | 153 |
+| Kabyle | every `kab` tag | `numtag/lexicon/kab.json` | short | 199 | 199 |
+| Maltese | every `mt` tag | `numtag/lexicon/mt.json` | short | 185 | 177 |
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -32,6 +41,65 @@ The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, th
 [('עשרים וחמישה', '25')]
 >>> read('είκοσι πέντε', 'el')
 [('είκοσι πέντε', '25')]
+>>> read('ħamsa u għoxrin', 'mt')
+[('ħamsa u għoxrin', '25')]
+```
+
+## Spoken Arabic
+
+The Arabic lexicon also reads the one-word teens, the tens and the hundreds of spoken Egyptian, Levantine, Moroccan and Gulf Arabic. The forms come from the Wiktionary number lists of each lect. A word that is also a Standard Arabic word stays a word: "تنين" is the dragon, "ثمن" the price and "زوج" the spouse. "ميتين" is also the plural of "dead", so it is weak alone.
+
+```python
+>>> read('عمره حداشر سنة', 'ar')
+[('حداشر', '11')]
+>>> read('الف وخمستعش', 'ar')
+[('الف وخمستعش', '1015')]
+>>> read('ثم ظهر التنين', 'ar')
+[]
+```
+
+## Arabic lects
+
+Each lect lexicon extends `ar`. It reads every word of `ar`, and it adds the words of its own table. Its writer writes the words of the table, and a number that the table does not give keeps the word of `ar`. The ordinals, the fractions and the forms of `ar` stay. The tables come from `AR_LECT_FORMS` of ovos-number-parser, and each source field quotes the citation of the table.
+
+| Lexicon | Lect | Tags | Source of the table |
+| :--- | :--- | :--- | :--- |
+| `arz` | Egyptian | `arz`, `arz-EG`, `arz-Arab`, `arz-Arab-EG` | Dirr 1904 |
+| `acw` | Hijazi | `acw`, `acw-SA`, `acw-Arab` | Omar 1975 |
+| `afb` | Gulf | `afb`, `afb-AE`, `afb-BH`, `afb-KW`, `afb-OM`, `afb-QA`, `afb-SA`, `afb-IQ` | Qafisheh 1970 |
+| `ars` | Najdi | `ars`, `ars-SA` | Ingham 1994, Van Wagoner 1977 |
+| `ary` | Moroccan | `ary`, `ary-MA` | Wiktionary |
+| `aeb` | Tunisian | `aeb`, `aeb-TN` | English Wikipedia |
+| `arq` | Algerian | `arq`, `arq-DZ` | Ben Sedira 1882 |
+| `apc` | Levantine | `apc`, `apc-SY`, `apc-LB`, `apc-PS`, `ajp` | English Wikipedia, Wikibooks, Haddad and Albright 1927 |
+
+The tags `ar`, `arb`, every `ar-` region tag, and the lect codes with no table (`aao`, `abh`, `acm`, `ayl`, `aec`, `avl`, `acx`, `adf`, `shu`, `apd`, `acq`, `ayn`, `ayh`, `abv`, `auz`, `ayp` and `ssh`) read `ar`.
+
+A spoken lect writes the oblique case: its `default_case` setting gives the cardinal the case `genitive`, as the grammars of Hijazi, Gulf, Egyptian and Najdi Arabic write only the -een and -iin forms. A `case` argument replaces it.
+
+```python
+>>> from numtag import spell
+>>> [spell(n, 'arz-EG')[0].text for n in ('7', '42', '1234')]
+['سبعة', 'اتنين وأربعين', 'ألف وميتين وأربعة وتلاتين']
+>>> spell('42', 'arz', case='nominative')[0].text
+'اتنين وأربعون'
+>>> spell('20', 'afb')[0].text
+'عشرين'
+>>> read('ربعين', 'ary')
+[('ربعين', '40')]
+```
+
+In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
+
+```python
+>>> spell('2', 'apc', gender='feminine')[0].text
+'تنتين'
+>>> [spell(n, 'apc')[0].text for n in ('13', '3000', '13000')]
+['تلتعش', 'تلتة آلاف', 'تلتعشر ألف']
+>>> [spell(n, 'apc')[0].text for n in ('3000000', '8000000', '13000000')]
+['تلت ملايين', 'تمن ملايين', 'تلتعشر مليون']
+>>> read('ألف وتسعمية وتلاتين', 'apc')
+[('ألف وتسعمية وتلاتين', '1930')]
 ```
 
 ## Examples from the gold rows
@@ -83,4 +151,142 @@ Kabyle, short scale:
 
 > languagesandnumbers.com, "Counting in Kabyle": "amelyun [1 million]", "amelyar [1 billion]": each word has one fixed value.
 
+Maltese, short scale:
+
+> CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml): "1000000000: biljun[ u >>];" names 10^9, the short scale.
+
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+
+## Kabyle: "n" between a count and a scale noun, and the decimal marker
+
+A Kabyle count of a scale noun has "n" between the count and the noun: "kṛad n yimelyunen" is 3 x 10^6. The lexicon lists the word in `count_of`. The decimal marker "ticcert" is the Kabyle word for the comma sign. The words "tafrayt", "fasila" and "fasel" are SILVER: the leader-bench sentences write them and no saved source gives them.
+
+```python
+>>> read("Sɛiɣ kṛad n yimelyunen n yidularen.", "kab")
+[('kṛad n yimelyunen', '3000000')]
+>>> read("meyya d setta ticcert rebεa u sebεin", "kab")
+[('meyya d setta ticcert rebεa u sebεin', '106.74')]
+```
+
+> Tatoeba sentence 14128398 "Sɛiɣ kṛad n yimelyunen n yidularen." ("I have three million dollars."), 13729949 "Sɛiɣ 13 n yimelyunen n yidulaṛen." ("I have 13 million dollars.").
+
+> Mahrazi (2013), Lexique de didactique et des sciences du langage, Haut Commissariat à l'Amazighité, p. 111: "Virgule  ticcert / tiskert".
+
+## A joiner prefix before a number
+
+In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و in Arabic, written joined to the next word. A joiner inside a number stays in the span: "עשרים ושלוש" is 23. A joiner before the first word of a number is no part of it, so the span starts after the letter. A one-letter article or preposition glued to a number word ("בשלושה") stays in the span of that word.
+
+```python
+>>> read("עשרים ושלוש", "he")
+[('עשרים ושלוש', '23')]
+>>> read("קניתי ספר ועשרה עטים", "he")
+[('עשרה', '10')]
+>>> read("בשלושה ימים", "he")
+[('בשלושה', '3')]
+>>> read("ובשלושה ימים", "he")
+[('בשלושה', '3')]
+>>> read("بين 15 و20 درجة", "ar")
+[('15', '15'), ('20', '20')]
+```
+
+> CLDR RBNF, common/rbnf/he.xml: "1: ו=%spellout-numbering=;", "2: ושתיים;": ו is written joined to the next word. en.wiktionary "و", usage notes: "Arabic conjunctions and prepositions that have only one letter, such as وَ ( wa ) , are written as a prefix."
+
+## Arabic: a minus word before the article
+
+A minus word before a number word with the article "ال" makes the number negative: "ناقص الألف" is -1000. A preposition prefix after the minus word opens a new phrase, so the number stays positive: "ناقص بثلاثة كيلوغرامات" is "less, by three kilograms". Hebrew and Maltese do the same with their prepositions and their article: "מינוס השלושה" and "minus il-ħamsa" read positive.
+
+```python
+>>> read("ناقص الألف", "ar")
+[('ناقص الألف', '-1000')]
+>>> read("الوزن ناقص بثلاثة كيلوغرامات", "ar")
+[('بثلاثة', '3')]
+>>> read("מינוס השלושה", "he")
+[('השלושה', '3')]
+>>> read("minus il-ħamsa", "mt")
+[('il-ħamsa', '5')]
+```
+
+> SILVER: no saved source. The lexicon word `article_prefix` of ar.json lists the article; en.wikipedia "Arabic definite article": "al- is always prefixed to another word".
+
+## Arabic: the article before a two-letter number word
+
+The article comes off before a number word of two letters: "الست مئة" is the six hundred, 600. A lone "الست" reads nothing: it is the word "lady", and the definite numeral is "الستة". The two-letter word reads as a number only before a hundred, a scale or a teen word without the article ("الست مئة", "الست آلاف", "الست عشرة" is 16), or before a joined word that also has the article ("الست والعشرون" is 26). In every other place it is a word, which ends the number before it: "الست وعشرون" is "the lady and twenty", "مئة الست وعشرون" is 100 and 20, and a minus word before it gives no number.
+
+```python
+>>> read("الست مئة", "ar")
+[('الست مئة', '600')]
+>>> read("جاءت الست إلى البيت", "ar")
+[]
+>>> read("قالت الست لابنتها اشتري خمسة أرغفة", "ar")
+[('خمسة', '5')]
+>>> read("جاءت الست وعشرون طالبة", "ar")
+[('عشرون', '20')]
+>>> read("الست والعشرون", "ar")
+[('الست والعشرون', '26')]
+```
+
+> SILVER: no saved source gives this reading. Wright, A Grammar of the Arabic Language, vol. 1, §322 Rem. c, states that the compounds 11 to 19 stay indeclinable when they take the article. The rule for a joined ten with the article extends Wright §330, which states it for the ordinal compounds. The lexicon setting `clitic_min_rest` keeps the word for "I am not" a word.
+
+## Arabic: group words and an ordinal
+
+The group words of a round number and the ordinal of the last two digits are one ordinal when both have the article or both have none: "المئة والثالثة والعشرون" is the 123rd. A group word without the article before a definite ordinal gives two numbers: in "مئة والثاني" the 100 and the 2nd are separate. A definite group word and one ordinal word has two readings: "المئة والثاني" is the 102nd, or the hundred and then the second of a list ("حصل الأول على المئة والثاني على التسعين"). The reader gives the 102nd as a homograph, with the low confidence of a homograph. An ordinal with its ten ("المئة والثالثة والعشرون") is one number at full confidence.
+
+```python
+>>> read("الصفحة المئة والثالثة والعشرون", "ar")
+[('المئة والثالثة والعشرون', '123')]
+>>> read("حصل الأول على مئة والثاني على تسعين", "ar")
+[('الأول', '1'), ('مئة', '100'), ('الثاني', '2'), ('تسعين', '90')]
+```
+
+> Wright, A Grammar of the Arabic Language, vol. 1, §330 pp. 261-262: "If a compound of this sort be defined, both its parts take the article". Makkah Arabic Language Academy (مجمع اللغة العربية بمكة المكرمة), fatwa 2091: the ordinal "يأتي على صيغة اسم الفاعل ما عدا ألفاظ العقود وما فوقها من مئةٍ وألفٍ ونحو ذلك فتبقى على هيئتها", with the example "الصفحة المئة والثالثة والعشرون". CLDR RBNF ar, %spellout-ordinal-masculine: "100: المائة[ و>%%spellout-numbering-m>];" (the remainder is a cardinal there; numtag ends it in the ordinal, as the fatwa does).
+
+## Arabic: weekday names
+
+The names of Monday, Tuesday and Wednesday are the words for two, three and four with the article: "الاثنين" is Monday and also "the two". After the word for day ("يوم", "نهار", the same words with the prefix و, ب or ل, and "اليوم"), the form with the article is the day, and it is no number. Before "الجاي", "القادم" or "الماضي" (next, last), it is the day too. After the word for day, a hundred word after the day is a number of its own: "يوم التلات مية ريال" is Tuesday and 100 riyals. A scale word after the day makes the day a count: "يوم التلات الف" is 3000. The word for two with the article before a hundred word is always Monday, because 200 is the dual "مائتان". Alone, the form is a homograph and has a low confidence. Inside a number it is a sure number: "الاثنين والعشرون" is 22. The lects add their spellings: arz and acw "الاتنين" and "التلاتة", apc and ary "التنين" and "التلاتة", apc "الأربعة", arz and ary "الاربع".
+
+```python
+>>> read("الموعد يوم التلات الجاي", "ar")
+[]
+>>> read("الاثنين الجاي", "ar")
+[]
+>>> read("يوم التلات مية ريال", "ar")
+[('مية', '100')]
+>>> read("يوم التلات الف", "ar")
+[('التلات الف', '3000')]
+>>> read("الاثنين والعشرون", "ar")
+[('الاثنين والعشرون', '22')]
+>>> read("ذكرني يوم الاتنين", "arz")
+[]
+```
+
+> en.wiktionary "الاثنين": "# [[Monday]]", synonym "يَوْم الاِثْنَيْن"; en.wiktionary "التلات" (Moroccan Arabic): "# [[Tuesday]]", synonyms "يوم التلات" and "نهار التلات"; Willmore, The Spoken Arabic of Egypt (1905): "the days of the week, as litnen Monday"; CLDR RBNF ar: "200: مائتان;". SILVER: no source opened shows a hundred word or the words for next and last after a day name, and the rule for a hundred word after the day comes from numtag issue #413.
+
+## Hebrew scale words, ordinals above ten and fractions over ten
+
+Hebrew counts large numbers in the American scale with one change: 10^9 is "מיליארד". So 10^12 is "טריליון", 10^15 is "קוודריליון" and 10^18 is "קווינטיליון". The Academy of the Hebrew Language gave up "ביליון" in 2013, so `spell` never writes it, and the reader still reads it as 10^12. The writer goes up to 10^18 - 1.
+
+An ordinal of 11 or more is the cardinal with the article "ה" before its first word. The bare cardinal is the second spelling. The reader reads both as the cardinal.
+
+A fraction with a denominator above ten reads the numerator, "חלקי" and the denominator, both feminine. The writer keeps "מאית" and "אלפית" for 1/100 and 1/1000. A half after a whole part reads the whole part and "וחצי".
+
+```python
+>>> spell('1000000000000', 'he')[0].text
+'טריליון'
+>>> spell('3000000000000000', 'he', gender='masculine')[0].text
+'שלושה קוודריליון'
+>>> [s.text for s in spell('11', 'he', form='ordinal')]
+['האחד עשר', 'אחד עשר']
+>>> spell('1/11', 'he')[0].text
+'אחת חלקי אחת עשרה'
+>>> spell('23/2', 'he')[0].text
+'אחת עשרה וחצי'
+>>> read('שלוש עשרה חלקי עשרים', 'he')
+[('שלוש עשרה חלקי עשרים', '0.65')]
+>>> read('שלושה קוודריליון', 'he')
+[('שלושה קוודריליון', '3000000000000000')]
+```
+
+> he.wikipedia "שמות מספרים" (revision 44323581): "ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)"; "יש 15 אפסים לפי השיטה האמריקנית"; "בישראל ובעברית נהוגה כיום שיטה המבוססת על השיטה האמריקאית בהבדל אחד": the quadrillion is 10^15.
+
+---
+[← Germanic languages](germanic.md) · [Home](../index.md) · [Hindi →](hi.md)

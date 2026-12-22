@@ -1,0 +1,406 @@
+{
+ "rows": [
+  {
+   "lang": "ro",
+   "spellings": 335,
+   "failures": 72,
+   "share": 78.5
+  },
+  {
+   "lang": "el",
+   "spellings": 333,
+   "failures": 50,
+   "share": 85.0
+  },
+  {
+   "lang": "kab",
+   "spellings": 522,
+   "failures": 78,
+   "share": 85.1
+  },
+  {
+   "lang": "id",
+   "spellings": 332,
+   "failures": 45,
+   "share": 86.4
+  },
+  {
+   "lang": "ms",
+   "spellings": 341,
+   "failures": 45,
+   "share": 86.8
+  },
+  {
+   "lang": "nl",
+   "spellings": 342,
+   "failures": 43,
+   "share": 87.4
+  },
+  {
+   "lang": "pl",
+   "spellings": 332,
+   "failures": 37,
+   "share": 88.9
+  },
+  {
+   "lang": "ca",
+   "spellings": 332,
+   "failures": 35,
+   "share": 89.5
+  },
+  {
+   "lang": "ca-ES-valencia",
+   "spellings": 332,
+   "failures": 35,
+   "share": 89.5
+  },
+  {
+   "lang": "it",
+   "spellings": 350,
+   "failures": 32,
+   "share": 90.9
+  },
+  {
+   "lang": "eu",
+   "spellings": 332,
+   "failures": 19,
+   "share": 94.3
+  },
+  {
+   "lang": "oc",
+   "spellings": 367,
+   "failures": 21,
+   "share": 94.3
+  },
+  {
+   "lang": "acw",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "aeb",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "afb",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "apc",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "arq",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "ars",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "ary",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "arz",
+   "spellings": 370,
+   "failures": 11,
+   "share": 97.0
+  },
+  {
+   "lang": "mt",
+   "spellings": 260,
+   "failures": 7,
+   "share": 97.3
+  },
+  {
+   "lang": "ar",
+   "spellings": 472,
+   "failures": 11,
+   "share": 97.7
+  },
+  {
+   "lang": "bn",
+   "spellings": 374,
+   "failures": 5,
+   "share": 98.7
+  },
+  {
+   "lang": "eo",
+   "spellings": 250,
+   "failures": 3,
+   "share": 98.8
+  },
+  {
+   "lang": "ja",
+   "spellings": 326,
+   "failures": 4,
+   "share": 98.8
+  },
+  {
+   "lang": "tr",
+   "spellings": 335,
+   "failures": 3,
+   "share": 99.1
+  },
+  {
+   "lang": "az",
+   "spellings": 334,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "da",
+   "spellings": 332,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "es",
+   "spellings": 342,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "pt-BR",
+   "spellings": 338,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "pt-PT",
+   "spellings": 333,
+   "failures": 2,
+   "share": 99.4
+  },
+  {
+   "lang": "de",
+   "spellings": 339,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "de-CH",
+   "spellings": 339,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "de-LI",
+   "spellings": 339,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "gl",
+   "spellings": 337,
+   "failures": 1,
+   "share": 99.7
+  },
+  {
+   "lang": "fr-BE",
+   "spellings": 451,
+   "failures": 1,
+   "share": 99.8
+  },
+  {
+   "lang": "fr-CH",
+   "spellings": 472,
+   "failures": 1,
+   "share": 99.8
+  },
+  {
+   "lang": "fr-FR",
+   "spellings": 450,
+   "failures": 1,
+   "share": 99.8
+  },
+  {
+   "lang": "an",
+   "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "ast",
+   "spellings": 356,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "bg",
+   "spellings": 419,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "cs",
+   "spellings": 332,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "en",
+   "spellings": 433,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "en-US",
+   "spellings": 433,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "et",
+   "spellings": 407,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "fa",
+   "spellings": 418,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "fi",
+   "spellings": 336,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "fy",
+   "spellings": 334,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "he",
+   "spellings": 365,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "hi",
+   "spellings": 353,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "hr",
+   "spellings": 442,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "hu",
+   "spellings": 339,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "lt",
+   "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "mwl",
+   "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "mwr",
+   "spellings": 536,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "nb",
+   "spellings": 361,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "ne",
+   "spellings": 334,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "nn",
+   "spellings": 361,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "ru",
+   "spellings": 351,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sk",
+   "spellings": 371,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sl",
+   "spellings": 332,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sq",
+   "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sr",
+   "spellings": 248,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sr-Latn",
+   "spellings": 248,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "sv",
+   "spellings": 332,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "uk",
+   "spellings": 295,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "zh",
+   "spellings": 343,
+   "failures": 0,
+   "share": 100.0
+  }
+ ]
+}
