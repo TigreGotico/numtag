@@ -96,7 +96,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
 | `th` | no reader | no | no | yes | - | - | - |  |
-| `tr` | yes | yes | yes | yes | 189 | 189 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
+| `tr` | yes | yes | yes | yes | 192 | 192 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |
 | `zh` | yes | yes | no | yes | 152 | 152 | 100.0% | [zh.md](zh.md) |
 
