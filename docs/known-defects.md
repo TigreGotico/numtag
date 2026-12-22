@@ -8,15 +8,15 @@ verify: python scripts/known_defects.py --check
 see: round-trip.md, rulings.md
 -->
 
-This page lists wrong readings and spellings of numtag. Each row gives an input, the correct result ("Expected") and the wrong result ("Actual"). The list is not complete: the [open issues](https://github.com/TigreGotico/numtag/issues) hold more defects.
+This page lists wrong readings and spellings of numtag. Each row gives an input, the result that the test expects ("Expected") and the result that numtag gives ("Actual"). The issue of the row describes the defect. The list is not complete: the [open issues](https://github.com/TigreGotico/numtag/issues) hold more defects.
 
 ## How to read a row
 
-Each lexicon with a row has its own table, and the table "other" holds the rest. A lexicon with no table has no strict xfail, and it can still have open issues. A regional lexicon, such as `fr-CH` or `pt-BR`, extends another lexicon, and most rows of that lexicon also hold for it.
+Each lexicon with a row has its own table, and the table "other" holds the rest. A lexicon with no table has no strict xfail, and it can still have open issues. A regional lexicon extends another lexicon, and most rows of that lexicon also hold for it: `fr-CH` extends `fr-BE`, and `fr-BE` extends `fr-FR`. The key `extends` of `numtag/lexicon/fr-CH.json` names the other lexicon.
 
-"Language" is the second argument of the call. An input that is a plain text is the first argument of `tag_numbers`: for the language `eu` and the input `bi`, the call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, the input names the function. When a test makes more than one call, the row shows the last call before the check fails and the number of different calls.
+"Language" is the second argument of the call. An input that is a plain text is the first argument of `tag_numbers`: for the language `eu` and the input `bi`, the call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, the input shows the call without the language: add the language as the second argument. When a test makes more than one call, the row shows the last call before the check fails and the number of different calls.
 
-"Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, "from" and the output of the call follow it. A mention shows as its text and value, with the kind and the confidence when the test compares them. Two numbers in brackets, such as `[18, 28]` or `(0, 70)`, are the start and the end of a mention.
+"Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, "from" and the output of the call follow it. A mention shows as its text and value, with the kind and the confidence when the test compares them. In a mention with no text, a pair such as `[18, 42]` before the kind or the value is the start and the end of the mention.
 
 | Notation | Meaning |
 |---|---|
@@ -31,11 +31,13 @@ Each lexicon with a row has its own table, and the table "other" holds the rest.
 
 ## Run a row or add a defect
 
+First install the tests as [AGENTS.md](../AGENTS.md) shows.
+
 Each row is a strict xfail of `tests/`: a test that must fail while the defect is open. After a fix the test passes, and the test run reports an error until the xfail marker is removed. Then `python scripts/known_defects.py` removes the row from this page.
 
 `python -m pytest -vv --runxfail "<test>"`, with the name in the "Test" column, shows the comparison that fails. A test with more than one row runs all its rows. `python -m pytest --collect-only -q "<test>"` lists the name of each case. When a fix covers only some of the cases, keep the marker on the cases that still fail.
 
-To add a defect, write a test that fails in the `tests/` file of the language and mark it with `pytest.mark.xfail(strict=True, raises=AssertionError, reason="#<issue>: <what is wrong>")`. When the call raises an error, name that error in `raises`. The reason names the open issue.
+To add a defect, write a test that fails in the `tests/` file of the language or of its group (`tests/test_grammar_germanic.py` holds `nb`) and mark it with `pytest.mark.xfail(strict=True, raises=AssertionError, reason="#<issue>: <what is wrong>")`. When the call raises an error, name that error in `raises`. The reason names the open issue.
 
 Expect only a result that the issue states as correct and that agrees with the gold rows (`tests/gold/`), the [rulings](rulings.md), the [reading rules](reading-rules.md) and the other tests. When the correct result is not sure, write no xfail and leave the issue open.
 
@@ -43,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-383 strict xfails name 172 open issues.
+370 strict xfails name 167 open issues.
 
 ### ar
 
@@ -52,7 +54,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `ألفان ومليون` | `[('ألفان ومليون', '1002000', 'cardinal')]` | `[('ألفان', '2000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `خمسة آلاف ومليون` | `[('خمسة آلاف ومليون', '1005000', 'cardinal')]` | `[('خمسة آلاف', '5000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
 | [#238](https://github.com/TigreGotico/numtag/issues/238) | ar | `55,5 مليار` | `[('55,5 مليار', '55500000000', 'cardinal')]` | `[('مليار', '1000000000', 'cardinal')]` | `tests/test_grammar_ar.py::TestOpenIssues::test_decimal_comma_before_a_scale_word` |
-| [#261](https://github.com/TigreGotico/numtag/issues/261) | ar | `ناس ميتين` | `[]` | `[('ميتين', '200', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_the_homograph_mitein_after_a_noun_is_a_word` |
 | [#267](https://github.com/TigreGotico/numtag/issues/267) | ar | `بخمسمية الف` | `[('خمسمية الف', '500000', 'cardinal')]` | `[('بخمسمية الف', '500000', 'cardinal')]` | `tests/test_grammar_ar.py::TestOpenIssues::test_proclitic_ba_stays_outside_the_span` |
 | [#890](https://github.com/TigreGotico/numtag/issues/890) | ar | `خُمْس` | `[('خُمْس', '0.2', 'fraction')]` | `[('خُمْس', '5', 'cardinal')]` | `tests/test_grammar_ar.py::TestArabic::test_a_vowelled_part_word_is_a_fraction` |
 
@@ -134,7 +135,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Der Elf Legolas` | `[]` | `[('Elf', '11', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Er hat es außer Acht gelassen` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Nimm dich in Acht` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
-| [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Tausend Dank` | `[]` | `[('Tausend', '1000', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `hundertdreiviertel` | `[('hundertdreiviertel', '100.75', 'fraction')]` | `[('hundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_hundred_and_three_quarters_compound` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `einhundertdreiviertel` | `[('einhundertdreiviertel', '100.75', 'fraction')]` | `[('einhundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_one_hundred_and_three_quarters_compound` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `zweihunderteinviertel` | `[('zweihunderteinviertel', '200.25', 'fraction')]` | `[('zweihunderteinviertel', '50.25', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_two_hundred_and_a_quarter_compound` |
@@ -191,9 +191,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#228](https://github.com/TigreGotico/numtag/issues/228) | en | `5 thousand 2 hundred` | `[('5 thousand 2 hundred', '5200', 'cardinal')]` | `[('5 thousand', '5000', 'cardinal')]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_groups_of_thousand_and_hundred` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | en | `2 hundred` | `[('2 hundred', '200', 'cardinal')]` | `[]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_before_hundred` |
 | [#343](https://github.com/TigreGotico/numtag/issues/343) | en | `one million, one hundredth` | `[('1000100', 'ordinal')]` | `[('1000000', 'cardinal'), ('0.01', 'fraction')] from [('one million', '1000000'), ('one hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_an_ordinal_with_a_comma_before_one_hundredth` |
-| [#393](https://github.com/TigreGotico/numtag/issues/393) | en | `spell('100', form='ordinal')` | `['one hundredth', 'hundredth']` | `['hundredth']` | `tests/test_open_issues_en.py::test_bare_ordinal_is_a_variant` |
-| [#393](https://github.com/TigreGotico/numtag/issues/393) | en | `spell('1000', form='ordinal')` | `['one thousandth', 'thousandth']` | `['thousandth']` | `tests/test_open_issues_en.py::test_bare_ordinal_is_a_variant` |
-| [#393](https://github.com/TigreGotico/numtag/issues/393) | en | `spell('1000000', form='ordinal')` | `['one millionth', 'millionth']` | `['millionth']` | `tests/test_open_issues_en.py::test_bare_ordinal_is_a_variant` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `one one-hundredth` | `['0.01']` | `['1', '0.01'] from [('one', '1'), ('one-hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `thirty-three and seventy-five one-hundredths shares` | `['33.75']` | `['33', '75', '1'] from [('thirty-three', '33'), ('seventy-five', '75'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
@@ -368,8 +365,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `बारह अरब जनजातियां` | `[('बारह', '12', 'cardinal')]` | `[('बारह अरब', '12000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_a_number_before_arab_tribes` |
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `1970 अरब लीग शिखर सम्मेलन` | `[('1970', '1970', 'cardinal')]` | `[('1970 अरब', '1970000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_a_year_before_the_arab_league` |
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `पश्चिमी एशिया में एक अरब संप्रभु राज्य है` | `[('एक', '1', 'cardinal')]` | `[('एक अरब', '1000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_ek_arab_is_an_arab_before_a_noun` |
-| [#457](https://github.com/TigreGotico/numtag/issues/457) | hi | `सौ दो` | `[('सौ', '100', 'cardinal'), ('दो', '2', 'cardinal')]` | `[('सौ दो', '102', 'cardinal')]` | `tests/test_grammar_hi.py::TestCardinals::test_bare_sau_then_a_unit_is_two_numbers` |
-| [#457](https://github.com/TigreGotico/numtag/issues/457) | hi | `हज़ार सौ` | `[('हज़ार', '1000', 'cardinal'), ('सौ', '100', 'cardinal')]` | `[('हज़ार सौ', '1100', 'cardinal')]` | `tests/test_grammar_hi.py::TestCardinals::test_thousand_then_bare_sau_is_two_numbers` |
 | [#531](https://github.com/TigreGotico/numtag/issues/531) | hi | `spell('3500')` | `holds 'साढ़े तीन हजार'` | `['तीन हज़ार पाँच सौ', 'तीन हजार पाँच सौ', 'साढ़े तीन हज़ार']` | `tests/test_writer.py::TestHindi::test_hajar_after_a_scale_fraction` |
 
 ### hr
@@ -386,7 +381,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#747](https://github.com/TigreGotico/numtag/issues/747) | hr | `dva cijela i pedeset` | `[2.5]` | `[2.0, 50.0] from [('dva', '2'), ('pedeset', '50')]` | `tests/test_writer.py::TestCroatian::test_a_decimal_with_the_whole_word_reads_back` |
 | [#748](https://github.com/TigreGotico/numtag/issues/748) | hr | `nula petina (the last of 2 calls)` | `[('nula petina', '0')]` | `[('nula', '0'), ('petina', '0.2')]` | `tests/test_writer.py::TestCroatian::test_a_fraction_with_the_count_zero_reads_back` |
 | [#885](https://github.com/TigreGotico/numtag/issues/885) | hr | `pet tisuća devetina (the last of 2 calls)` | `[('pet tisuća devetina', 'fraction', '5000/9')]` | `[('pet tisuća', 'cardinal', '5000'), ('devetina', 'fraction', '1/9')]` | `tests/test_writer.py::TestCroatian::test_issue_885_a_numerator_of_1000_or_more_reads_back` |
-| [#888](https://github.com/TigreGotico/numtag/issues/888) | hr | `šesto` | `[('600', 'cardinal')]` | `[('6', 'ordinal')] from [('šesto', '6')]` | `tests/test_writer.py::TestCroatian::test_issue_888_the_bare_variant_sesto_reads_as_600` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | hr | `Bilo ih je oko tisuće.` | `['tisuće']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 
 ### hu
@@ -414,7 +408,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | id | `dua belas juta triliun tiga ratus empat puluh lima` | `[('dua belas juta triliun tiga ratus empat puluh lima', '12000000000000000345', 'cardinal')]` | `[('dua belas juta', '12000000', 'cardinal'), ('tiga ratus empat puluh lima', '345', 'cardinal')]` | `tests/test_grammar_id.py::test_id_a_scale_word_after_a_scale_word_multiplies` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | id | `satu juta triliun` | `[('satu juta triliun', '1000000000000000000', 'cardinal')]` | `[('satu juta', '1000000', 'cardinal')]` | `tests/test_grammar_id.py::test_id_a_scale_word_after_a_scale_word_multiplies` |
-| [#295](https://github.com/TigreGotico/numtag/issues/295) | id | `satu kedua puluh satu` | `[('satu kedua puluh satu', '1/21')]` | `[('satu', '1'), ('kedua puluh satu', '21')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 
 ### it
 
@@ -464,7 +457,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ttmanya n tmeddit` | `[('ttmanya', '8', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
 | [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ttnac n tmeddit` | `[('ttnac', '12', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
 | [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ṛṛebɛa n tmeddit` | `[('ṛṛebɛa', '4', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#295](https://github.com/TigreGotico/numtag/issues/295) | kab | `yiwen wis xemsa` | `[('yiwen wis xemsa', '0.2')]` | `[('yiwen', '1'), ('wis xemsa', '5')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 
 ### lt
 
@@ -479,7 +471,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#265](https://github.com/TigreGotico/numtag/issues/265) | ms | `dua koma lima` | `[('dua koma lima', '2.5', 'decimal')]` | `[('dua', '2', 'cardinal'), ('lima', '5', 'cardinal')]` | `tests/test_grammar_ms.py::test_ms_koma_is_the_decimal_mark` |
-| [#295](https://github.com/TigreGotico/numtag/issues/295) | ms | `satu kedua puluh satu` | `[('satu kedua puluh satu', '1/21')]` | `[('satu', '1'), ('kedua puluh satu', '21')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 | [#518](https://github.com/TigreGotico/numtag/issues/518) | ms | `dua koma lima` | `['2.5']` | `['2', '5'] from [('dua', '2'), ('lima', '5')]` | `tests/test_open_issues_ms.py::test_koma_is_a_decimal_mark` |
 
 ### mt
@@ -495,7 +486,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#899](https://github.com/TigreGotico/numtag/issues/899) | mt | `sebaʼ miljuni` | `[('sebaʼ miljuni', '7000000')]` | `[('seba', '7')]` | `tests/test_open_issues_misc.py::test_mt_a_unit_with_an_apostrophe_counts_a_scale_word` |
 | [#899](https://github.com/TigreGotico/numtag/issues/899) | mt | `erbaʼ mija u erbaʼ elf (the last of 2 calls)` | `True` | `False from [('erbaʼ mija u erba', '404'), ('elf', '1000')]` | `tests/test_writer_rbnf.py::TestReadBack::test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number` |
 | [#906](https://github.com/TigreGotico/numtag/issues/906) | mt | `spell('7.5', variant='attributive') (the last of 2 calls)` | `['tnejn punt ħamsa', 'sebgħa punt ħamsa']` | `['żewġ punt ħames', 'sebaʼ punt ħames']` | `tests/test_writer_rbnf.py::TestReaderLanguages::test_mt_a_decimal_before_a_noun_keeps_the_counting_form` |
-| [#906](https://github.com/TigreGotico/numtag/issues/906) | mt | `spell('-5', variant='attributive')` | `'minus ħamsa'` | `'minus ħames'` | `tests/test_writer_rbnf.py::TestReaderLanguages::test_mt_a_negative_number_before_a_noun_keeps_the_counting_form` |
 
 ### mwr
 
@@ -563,7 +553,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#116](https://github.com/TigreGotico/numtag/issues/116) | pt-PT | `tag_vague_quantities('milhares de milhões') (the last of 2 calls)` | `[('milhares de milhões', 'magnitude')]` | `[('milhares', 'magnitude'), ('milhões', 'magnitude')]` | `tests/test_vague.py::test_a_scale_word_of_a_scale_word_is_one_magnitude` |
-| [#137](https://github.com/TigreGotico/numtag/issues/137) | pt-PT | `2 vírgula 5 centésimas` | `['0.025']` | `['2', '5', '100'] from [('2', '2'), ('5', '5'), ('centésimas', '100')]` | `tests/test_open_issues_pt.py::test_plural_part_word_after_a_decimal_is_not_an_ordinal` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | pt | `desceu a menos três graus` | `[('menos três', '-3', 'cardinal')]` | `[('três', '3', 'cardinal')]` | `tests/test_grammar_pt.py::TestOpenIssues::test_minus_word_before_a_number_after_a_verb` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | pt-PT | `o termómetro desceu já a menos 15 graus` | `[('menos 15', '-15')]` | `[('15', '15')]` | `tests/test_open_issues_pt.py::test_a_menos_before_digits_and_a_temperature_is_the_sign` |
 | [#227](https://github.com/TigreGotico/numtag/issues/227) | pt-PT | `43 279.168 29` | `[('43 279.168 29', '43279.16829', 'decimal')]` | `[('43 279.168', '43279.168', 'decimal'), ('29', '29', 'cardinal')]` | `tests/test_grammar_pt.py::TestOpenIssues::test_digit_group_after_the_decimal_point_pt_pt` |

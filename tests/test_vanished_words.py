@@ -123,4 +123,11 @@ def test_a_word_that_the_gold_row_gives_no_number_is_free():
     # Priberam, "quarto", sense 4: a room (the gold row pt-PT.jsonl:373 has no mention)
     assert words_and_read("Dormiu no quarto dos fundos.", "pt-PT", []) == ([], [])
     assert not vanishes("Dormiu no quarto dos fundos.", "pt-PT", None)
+
+
+def test_a_word_that_no_mention_covers_vanishes(monkeypatch):
+    mentions = tag_numbers("a million", "en")
+    monkeypatch.setitem(globals(), "tag_numbers", lambda text, lang: mentions)
     assert words_and_read("a million billion", "en", [(0, 17)]) == (["million", "billion"], ["million"])
+    mentions = []
+    assert words_and_read("a million billion", "en", [(0, 17)]) == (["million", "billion"], [])

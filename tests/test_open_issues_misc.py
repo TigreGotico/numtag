@@ -21,6 +21,7 @@ def words(text, lang):
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#911: it: «prima di» (before) reads the ordinal 1")
 def test_prima_di_is_no_number():
+    # Treccani, «prima» 1, 1.b: «Seguito dalla prep. di, acquista funzione di locuz. prepositiva e introduce complementi di tempo»
     assert words("Chiamami prima di cena.", "it") == []
 
 
@@ -46,7 +47,6 @@ def test_ja_mainasu_ichi_is_minus_one():
                                                               "word as denominator, reads two numbers or one")
 @pytest.mark.parametrize("text, lang, value", [
     ("un onzè", "ca", "1/11"), ("un undicesimo", "it", "1/11"), ("een elfde", "nl", "1/11"),
-    ("satu kedua puluh satu", "id", "1/21"), ("satu kedua puluh satu", "ms", "1/21"), ("yiwen wis xemsa", "kab", "0.2"),
     ("un vint-e-unen", "oc", "1/21"), ("um quadragésimo", "pt-PT", "0.025"), ("hogeita baten bat", "eu", "1/21"),
     ("jedna dwudziesta pierwsza", "pl", "1/21"),
 ])

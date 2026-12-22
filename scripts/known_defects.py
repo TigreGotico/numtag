@@ -50,25 +50,27 @@ verify: python scripts/known_defects.py --check
 see: round-trip.md, rulings.md
 -->
 
-This page lists wrong readings and spellings of numtag. Each row gives an input, the correct result ("Expected") and \
-the wrong result ("Actual"). The list is not complete: the [open issues](https://github.com/TigreGotico/numtag/issues) \
-hold more defects.
+This page lists wrong readings and spellings of numtag. Each row gives an input, the result that the test expects \
+("Expected") and the result that numtag gives ("Actual"). The issue of the row describes the defect. \
+The list is not complete: the [open issues](https://github.com/TigreGotico/numtag/issues) hold more defects.
 
 ## How to read a row
 
 Each lexicon with a row has its own table, and the table "other" holds the rest. A lexicon with no table has no strict \
-xfail, and it can still have open issues. A regional lexicon, such as `fr-CH` or `pt-BR`, extends another lexicon, and \
-most rows of that lexicon also hold for it.
+xfail, and it can still have open issues. A regional lexicon extends another lexicon, and most rows of that lexicon \
+also hold for it: `fr-CH` extends `fr-BE`, and `fr-BE` extends `fr-FR`. The key `extends` of `numtag/lexicon/fr-CH.json` \
+names the other lexicon.
 
 "Language" is the second argument of the call. An input that is a plain text is the first argument of `tag_numbers`: for \
 the language `eu` and the input `bi`, the call is `tag_numbers("bi", "eu")`. For `spell` and the other functions, the \
-input names the function. When a test makes more than one call, the row shows the last call before the check fails and \
+input shows the call without the language: add the language as the second argument. When a test makes more than one call, the row shows the last call before the check fails and \
 the number of different calls.
 
 "Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such \
 as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, \
 "from" and the output of the call follow it. A mention shows as its text and value, with the kind and the confidence \
-when the test compares them. Two numbers in brackets, such as `[18, 28]` or `(0, 70)`, are the start and the end of a mention.
+when the test compares them. In a mention with no text, a pair such as `[18, 42]` before the kind or the value is the \
+start and the end of the mention.
 
 | Notation | Meaning |
 |---|---|
@@ -85,6 +87,8 @@ the cell can be cut before the last one. The command below shows the full list |
 
 ## Run a row or add a defect
 
+First install the tests as [AGENTS.md](../AGENTS.md) shows.
+
 Each row is a strict xfail of `tests/`: a test that must fail while the defect is open. After a fix the test passes, \
 and the test run reports an error until the xfail marker is removed. Then `python scripts/known_defects.py` removes \
 the row from this page.
@@ -93,7 +97,8 @@ the row from this page.
 with more than one row runs all its rows. `python -m pytest --collect-only -q "<test>"` lists the name of each case. When \
 a fix covers only some of the cases, keep the marker on the cases that still fail.
 
-To add a defect, write a test that fails in the `tests/` file of the language and mark it with \
+To add a defect, write a test that fails in the `tests/` file of the language or of its group \
+(`tests/test_grammar_germanic.py` holds `nb`) and mark it with \
 `pytest.mark.xfail(strict=True, raises=AssertionError, reason="#<issue>: <what is wrong>")`. When the call raises an \
 error, name that error in `raises`. The reason names the open issue.
 
@@ -101,8 +106,8 @@ Expect only a result that the issue states as correct and that agrees with the g
 [rulings](rulings.md), the [reading rules](reading-rules.md) and the other tests. When the correct result is not sure, \
 write no xfail and leave the issue open.
 
-Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it. No check \
-asks GitHub if the issue is open.
+Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it. \
+No check asks GitHub if the issue is open.
 
 ## Defects
 

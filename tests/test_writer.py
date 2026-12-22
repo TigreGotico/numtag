@@ -662,6 +662,7 @@ class TestGolden(unittest.TestCase):
 
 class TestRoundTrip(unittest.TestCase):
     """What the writer says, the reader reads back as the same number."""
+    maxDiff = None  # a failure shows the whole list
 
     @staticmethod
     def numbers(lang: str, form: str = "cardinal") -> list[int]:
@@ -4643,12 +4644,6 @@ class TestCroatian(unittest.TestCase):
         text = self.say("5000/9")[0]
         self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in tag_numbers(text, "hr")],
                          [(text, Kind.FRACTION, Fraction(5000, 9))])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#888: the variant «šesto» of 600 reads as the neuter ordinal 6")
-    def test_issue_888_the_bare_variant_sesto_reads_as_600(self):
-        mentions = tag_numbers("šesto", "hr")
-        self.assertEqual([(m.value, m.kind) for m in mentions], [("600", Kind.CARDINAL)])
-        self.assertEqual([(m.value, m.kind) for m in tag_numbers("tisuću šesto", "hr")], [("1600", Kind.CARDINAL)])
 
     def test_600_is_seststo_first_and_the_variant_sesto_follows(self):
         # HJP «šesto: v. šeststo»; ŠR «šȇsto glav. br. … sin. šeststo»

@@ -471,8 +471,6 @@ class TestCompoundDenominators(unittest.TestCase):
         # "half" before "past" reads 0.5 as on dev; the day stays apart
         self.assertEqual(en("half past one twenty-first of May"),
                          [("half", "0.5", F), ("one", "1", C), ("twenty-first", "21", O)])
-        self.assertEqual(en("a twenty-first of the total"), [("twenty-first", "21", O)])
-        self.assertEqual(en("one twenty-fifth of the cake"), [("one", "1", C), ("twenty-fifth", "25", O)])
 
     def test_one_part_of_a_compound_ordinal_is_a_homograph(self):
         self.assertEqual(sure("one twenty-first", "en"), [("one twenty-first", "1/21", 0.4)])

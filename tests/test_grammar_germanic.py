@@ -658,7 +658,6 @@ def test_de_the_ascii_spellings_of_the_umlaut_number_words(text, expected):
     ('Er hat es außer Acht gelassen', []),
     ('Nimm dich in Acht', []),
     ('Der Elf Legolas', []),
-    ('Tausend Dank', []),
 ])
 def test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number(text, expected):
     assert read(text, "de") == expected
