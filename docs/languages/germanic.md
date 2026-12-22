@@ -184,6 +184,24 @@ Each word and each setting in a lexicon carries the source of its rule. [../addi
 >>> from numtag import tag_vague_quantities
 ```
 
+## Danish «og» after a scale word
+
+Danish writes «og» before a final group below 100 after «million», «milliard» and the larger scale words. A remainder of 100 or more takes no «og» after the scale word.
+
+The sources give the cardinal. Dansk Sprognævn, svarbase SV00017853 ([source](https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/)), gives «en million og en». andlo confirmed on [TigreGotico/numtag#726](https://github.com/TigreGotico/numtag/issues/726) that the rule holds for any final group below 100.
+
+The ordinal is inferred, and the lexicon marks it SILVER. It follows the cardinal and the «og» that an ordinal takes after «hundrede» and «tusind». No saved source prints an ordinal after a scale word. CLDR RBNF da disagrees: its ordinal rule for «million» has no «og».
+
+```python
+>>> from numtag import SpokenForm, spell
+>>> [spell(n, "da")[0].text for n in ("1000001", "2000024", "1000000005")]
+['en million og en', 'to millioner og fireogtyve', 'en milliard og fem']
+>>> [spell(n, "da", form=SpokenForm.ORDINAL)[0].text for n in ("1000001", "2000024")]
+['en million og første', 'to millioner og fireogtyvende']
+>>> [spell(n, "da")[0].text for n in ("1000100", "1000101")]
+['en million hundrede', 'en million hundrede og en']
+```
+
 ## German part words with a glued count
 
 In German a count written in one word with a part word is part of the denominator: "Zweihundertstel" is the 200th part, 1/200, as "zehntausendstel" is 1/10000. A count written apart is the numerator. So "zwei Hundertstel" is 2/100, and "drei Zweihundertstel" is 3/200. A value with no finite decimal form stays a fraction: "ein Dreitausendstel" is "1/3000". A number in digits is the numerator too, so "3 Zweihundertstel" is 3/200.
