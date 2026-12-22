@@ -5,7 +5,7 @@ import unittest
 import pytest
 
 from helpers import read, sure
-from numtag import Scale, tag_numbers
+from numtag import Scale, spell, tag_numbers
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 
@@ -112,9 +112,10 @@ class TestHalfSpaceAndParts(unittest.TestCase):
         self.assertEqual(fa("صفر پنجم"), [("صفر پنجم", "0", C)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/845")
-    def test_a_round_hundred_before_a_part_word_counts_parts_without_the_joiner(self):
-        # 100/2 = 50, the text that the writer gives for "100/2"
-        self.assertEqual(fa("صد دوم"), [("صد دوم", "50", C)])
+    def test_the_writer_spelling_of_a_round_hundred_of_parts_reads_back(self):
+        # 100/2 = 50
+        for spelling in spell("100/2", "fa"):
+            self.assertEqual([value for _, value, _ in fa(spelling.text)], ["50"], spelling.text)
 
     def test_the_ordinal_of_a_round_hundred_with_the_joiner(self):
         self.assertEqual(fa("صد و دوم"), [("صد و دوم", "102", O)])

@@ -116,7 +116,7 @@ These counts stay apart:
 - A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
 - A count before a part word after punctuation.
 - A count of 1000 or more before a part word that is also a common noun, as "század" (century) or "desetina".
-- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", et "aastal", sk "roku", hr "od", "u", "godine").
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko").
 
 Not all part words of a language join a count of zero. Hungarian "nulla tizenegyed", Finnish "nolla kahdeskymmenesosaa" and Croatian "nula desetina" read the zero alone.
 

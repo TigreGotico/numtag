@@ -183,7 +183,7 @@ A half before a part word halves that part. German "ein halbes Viertel" is a hal
 
 ## West Frisian fractions and ordinals
 
-West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A count of a thousand or more still composes, also as "alvehûndert": "alvehûndert fyfte" is the 1105th, and "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. After "de", "it" or "dy", such words stay one ordinal: "de hûndert tredde rûnte" is the 103rd round. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
+West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A count of a thousand or more still composes, also as "alvehûndert": "alvehûndert fyfte" is the 1105th, and "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. After an article, a demonstrative or a possessive ("de", "dizze", "myn"), such words stay one ordinal: "de hûndert tredde rûnte" is the 103rd round. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
 
 ```python
 >>> read('trije hûndertste', 'fy'), read('trijehûndertste', 'fy')

@@ -21,7 +21,7 @@
     "dot_ordinal": {"value": true, "source": "Wikipedia, \"Estonian orthography\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikipedia-Estonian_orthography.wikitext): \"The period (full stop) is used at the end of sentences, as an ordinal mark\""}
   },
   "words": {
-    "partitive_cue": {"value": ["aastal"], "source": "This rule is structural, with no outside source: after \"aastal\" (year) a count of thousands is a year, so in \"aastal kaks tuhat kolmandikku\" the part word stands alone."},
+    "partitive_cue": {"value": ["aastal", "aasta", "aastast"], "source": "This rule is structural, with no outside source: after \"aastal\", \"aasta\" or \"aastast\" (year) a count of thousands is a year, so in \"aastal kaks tuhat kolmandikku\" the part word stands alone."},
     "joiner": {"value": ["ja"], "source": "'ja' (and) joins a half to a number ('kaks ja pool'), as 'poolteist' names one and a half; no conjunction joins the parts of a number (CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 21: \"kakskümmend üks\")."},
     "decimal_marker": {"value": ["koma"], "source": "CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 2.5: \"kaks koma viis\"; Wiktionary, \"koma\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-et-koma.wikitext): \"{{lb|et|mathematics}} [[decimal point]]\""},
     "minus": {"value": ["miinus"], "source": "CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of -5: \"miinus viis\""},

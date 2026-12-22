@@ -25,7 +25,7 @@
     "joiner": {"value": ["i"], "source": "CLDR RBNF hr: \"dvadeset i jedan\"; Wiktionary (en), \"pol\": \"tri i pol mjeseca\", \"three and a half months\"."},
     "decimal_marker": {"value": ["zarez", "cijela", "cijele", "cijelih"], "source": "CLDR RBNF hr: \"x.x: << zarez >>;\". Croatian also reads the whole part with cijela, cijele or cijelih: a paraphrase, with no read source."},
     "vague_hundred_counter": {"value": ["nekoliko"], "source": "numtag issue 123: \"nekoliko sto tisuća\" is a few hundred thousand, no exact number. Only \"nekoliko\" is listed: \"puno je sto tisuća\" says that 100000 is much."},
-    "partitive_cue": {"value": ["od", "do", "u", "godine", "godini", "godinu"], "source": "This rule is structural, with no outside source: in \"od pet tisuća trećina\" the thousands are the whole, and after \"do\", \"u\" or a form of \"godina\" they are a year."},
+    "partitive_cue": {"value": ["od", "do", "u", "godine", "godini", "godinu", "godina", "nakon", "iz", "oko"], "source": "This rule is structural, with no outside source: in \"od pet tisuća trećina\" the thousands are the whole, after \"do\", \"u\" or a form of \"godina\" they are a year, and after \"nakon\", \"iz\" or \"oko\" they are a year or the whole."},
     "minus": {"value": ["minus"], "source": "CLDR RBNF hr: \"-x: minus >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Croatian idiom that puts \"minus\" before a positive number."},
     "article_one": {"value": [], "source": "Croatian has no article; \"jedan\" is a numeral."},
