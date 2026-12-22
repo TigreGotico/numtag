@@ -551,6 +551,39 @@ class TestConfidence(unittest.TestCase):
         self.assertEqual(self.confidence("van egy almám", "hu"), [("egy", True)])
 
 
+class TestCountsBeforePartWords(unittest.TestCase):
+    def test_a_count_of_zero(self):
+        # zero parts of any size are 0
+        for text, lang in (("nolla viidesosaa", "fi"), ("null kolmandikku", "et"), ("nulla ötöd", "hu")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, lang), [(text, "0", C)])
+
+    def test_a_count_of_a_thousand_or_more(self):
+        # 1000 + 1 over 3; 2000 over 3; 1001 / 5 = 200.2; 2000 + 3 over 3; 1001 / 30
+        for text, lang, value, kind in (
+                ("tuhat üks kolmandikku", "et", "1001/3", F), ("tuhat üks viiendikku", "et", "200.2", F),
+                ("kaks tuhat kolmandikku", "et", "2000/3", F), ("kaksituhatta kolme kolmasosaa", "fi", "2003/3", F),
+                ("tuhat yksi kolmaskymmenesosaa", "fi", "1001/30", F), ("ezer harmad", "hu", "1000/3", F)):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, lang), [(text, value, kind)])
+
+    def test_a_common_noun_takes_a_thousand_things(self):
+        # "ezer század" is a thousand centuries, no 1000/100
+        self.assertEqual(read("ezer század", "hu"), [("ezer", "1000", C)])
+
+    def test_a_hundred_after_the_hungarian_decimal_word(self):
+        # «ötszáz» after «egész» is the digits 500: 1.5, and 1.568
+        self.assertEqual(read("egy egész ötszáz", "hu"), [("egy egész ötszáz", "1.5", D)])
+        self.assertEqual(read("egy egész ötszázhatvannyolc", "hu"), [("egy egész ötszázhatvannyolc", "1.568", D)])
+
+
+class TestPossessiveDay(unittest.TestCase):
+    def test_the_back_vowel_forms(self):
+        # AkH 12, 298 writes the digit forms «28-a»; Wiktionary «másodika»: the second day of a month
+        self.assertEqual(read("harmincadikán", "hu"), [("harmincadikán", "30", O)])
+        self.assertEqual(read("másodika", "hu"), [("másodika", "2", O)])
+
+
 class TestOpenIssues(unittest.TestCase):
     # Rows each open issue lists. The expected value is the issue's, worked out by hand.
 
@@ -558,27 +591,21 @@ class TestOpenIssues(unittest.TestCase):
     def test_digit_group_after_the_decimal_point_fi(self):
         self.assertEqual(read("43 279.168 29", "fi"), [("43 279.168 29", "43279.16829", D)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_day_with_superessive(self):
         self.assertEqual(read("május tizenötödikén", "hu"), [("tizenötödikén", "15", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_day_before_a_month(self):
         self.assertEqual(read("tizenötödike április", "hu"), [("tizenötödike", "15", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_first_day(self):
         self.assertEqual(read("elseje", "hu"), [("elseje", "1", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_first_day_superessive(self):
         self.assertEqual(read("elsején", "hu"), [("elsején", "1", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_twenty_first_day(self):
         self.assertEqual(read("huszonegyedikén", "hu"), [("huszonegyedikén", "21", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/230")
     def test_possessive_thirtieth_day(self):
         self.assertEqual(read("harmincadika", "hu"), [("harmincadika", "30", O)])
 

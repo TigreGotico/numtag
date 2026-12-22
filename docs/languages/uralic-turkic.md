@@ -104,6 +104,48 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 > hu.wikipedia, Bróm: "háromszázad része a klórénak". hu.wikipedia, Oxigén: "kétezred részét". hu.wikipedia, Atommag: "tízezred része". hu.wikipedia, Izotópos összetétel: "százezred Å-nyi (1 fm)". hu.wikipedia, ETME: "háromezred részével". AkH 12 §293: "Ha azonban a tőszámnévi jelzős törtszámnév egészében jelzői szerepű, a két számnevet egybeírjuk, például: az ország kétharmad része, háromnegyed óra múlva".
 
+## A count of zero or of a thousand before a part word
+
+A count of zero, or a count from 1000 to below 1000000 in words, joins the part word after it. These counts stay apart:
+
+- A count in digits.
+- A count with a joiner word in it, which leaves the mixed number.
+- A count before a part word that is also an ordinal form.
+- A count of 1000 or more before a part word that is also a common noun, as "század" (century).
+
+```python
+>>> read("nolla viidesosaa", "fi")
+[('nolla viidesosaa', '0')]
+>>> read("tuhat üks kolmandikku", "et")
+[('tuhat üks kolmandikku', '1001/3')]
+>>> read("ezeregy harmad", "hu")
+[('ezeregy harmad', '1001/3')]
+>>> read("ezer század", "hu")
+[('ezer', '1000')]
+```
+
+## Hungarian day of the month
+
+The day of the month is the ordinal with the possessive ending "-a" or "-e", and "-án" or "-én" after it. The first day is "elseje".
+
+```python
+>>> read("május tizenötödikén", "hu")
+[('tizenötödikén', '15')]
+>>> read("elseje", "hu")
+[('elseje', '1')]
+```
+
+> Wiktionary, "tizenötödike": "the [[fifteenth]] {{gloss|day of a month}}". Wiktionary, "elseje": "the [[first]] {{gloss|day of a month}}".
+
+## Hungarian decimals with a hundred
+
+A hundred in one word after "egész" gives three decimal digits.
+
+```python
+>>> read("egy egész ötszázhatvannyolc", "hu")
+[('egy egész ötszázhatvannyolc', '1.568')]
+```
+
 ## Turkish vague quantities
 
 Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" and "milyonlarca". Turkish writes the hundred as "yüz", a numeral that is one hundred alone, so "yüz" after a vague word also reads no number. "iki yüz" keeps its count.

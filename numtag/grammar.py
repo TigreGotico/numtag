@@ -735,8 +735,12 @@ class Grammar:
                 and not self._readings(position + 1, "denominator") else []
             if position in digit_ends:
                 continue
-            digit_ends.update(end for end, _ in digits_after)
-            for end, chunk in self.small(position, multiplied=False) + zeros + digits_after:
+            digit_ends.update(end for end, _ in digits_after + word)
+            # a hundred written in one word with its count is digits: "egész ötszáz" is .500
+            word = [(end, chunk) for end, chunk in self.small(position)
+                    if len(chunk) == 3 and all(t.glued for t in self.tokens[position + 1:end])] \
+                if self.lex.compound_words and self.lex.decimal_fraction and not parts else []
+            for end, chunk in word + self.small(position, multiplied=False) + zeros + digits_after:
                 if parts and len(chunk) == 3:
                     continue
                 if end not in best or parts + 1 < best[end][0]:
@@ -1505,7 +1509,34 @@ class Grammar:
                 if end < len(self.tokens) and self.tokens[end].glued:
                     continue  # "tremila|cento": the count ends with its word
                 found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
-        return found + later
+        return found + later + self._zero_and_thousand_parts(i)
+
+    def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
+        """A count of zero, or from a thousand to below a million, written in
+        words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
+        1000/3. A count with a joiner stays a mixed number. A part word that
+        is also an ordinal form is left to the ordinal ("две тысячи пятых" is
+        2005th)."""
+        counts = [(end, value) for end, value in self.tens_units(i) if value == "0"] \
+            + [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
+        found = []
+        for end, numerator in counts:
+            if end >= len(self.tokens) or self.tokens[end].glued \
+                    or self._readings(end, "ordinal") or self._readings(end, "ordinal_scale") \
+                    or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
+                continue
+            denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
+                            if not self.lex.fraction_agreement or e.invariant
+                            or e.plural != self._singular_count(numerator)]
+            denominators += self._glued_denominators(end, plural=True)
+            denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
+            count = _piece(Role.COUNT, i, end, Rational(numerator))
+            found += [Parse(stop, Rational(numerator, value), ambiguous=ambiguous,
+                            parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
+                      for stop, value, ambiguous in denominators
+                      # a common noun takes a thousand things, not a thousand parts
+                      if not ambiguous or numerator == "0" and not self.lex.fraction_agreement]
+        return found
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
         """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph

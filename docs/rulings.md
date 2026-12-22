@@ -47,6 +47,9 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Danish «og» after a scale word | [languages/germanic.md](languages/germanic.md#danish-og-after-a-scale-word) |
 | "een paar" and "ein paar" | [languages/germanic.md](languages/germanic.md#een-paar-and-ein-paar) |
 | Hungarian part words of a hundred or more | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-part-words-of-a-hundred-or-more) |
+| A count of zero or of a thousand before a part word | [languages/uralic-turkic.md](languages/uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word) |
+| Hungarian day of the month | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-day-of-the-month) |
+| Hungarian decimals with a hundred | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-decimals-with-a-hundred) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
 | Indonesian "titik" | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-titik) |
 | Basque part words | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#basque-part-words) |

@@ -4483,7 +4483,6 @@ class TestCroatian(unittest.TestCase):
         # HJP, «cio»: «[ jedno cijelo i dvadeset ; dva cijela i pedeset ]»
         self.assertEqual([float(m.value) for m in tag_numbers("dva cijela i pedeset", "hr")], [2.5])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#748: «nula petina» reads as two mentions")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hr")], [("nula petina", "0")])
 
@@ -4596,7 +4595,6 @@ class TestCroatian(unittest.TestCase):
                         self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in mentions],
                                          [(text, Kind.FRACTION, Fraction(top, d))])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#885: a numerator of 1000 or more reads as a cardinal and a fraction")
     def test_issue_885_a_numerator_of_1000_or_more_reads_back(self):
         text = self.say("5000/9")[0]
         self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in tag_numbers(text, "hr")],
@@ -4661,7 +4659,6 @@ class TestSlovak(unittest.TestCase):
     def test_the_feminine_ordinal_of_1000_reads_back(self):
         self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("tisíca", "sk")], [("tisíca", "1000", Kind.ORDINAL)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#753: «nula pätín» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "sk")], [("nula pätín", "0")])
 
@@ -4778,7 +4775,6 @@ class TestHungarian(unittest.TestCase):
     def ordinal(self, value) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#761: «nulla ötöd» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hu")], [("nulla ötöd", "0")])
 
@@ -4791,12 +4787,10 @@ class TestHungarian(unittest.TestCase):
         self.assertEqual([(m.text, m.value) for m in tag_numbers("egy négyezer-hatszázötöd", "hu")],
                          [("egy négyezer-hatszázötöd", "1/4605")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#808: a count of 1000 or more before a part word reads no fraction")
     def test_a_count_of_1000_or_more_before_a_part_word_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("1001/3")[0], "hu")],
                          [("ezeregy harmad", "1001/3")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#763: «egész ötszázhatvannyolc» reads as two cardinals")
     def test_the_decimals_as_one_number_read_back(self):
         text = self.say("1234.568", decimals="number")[0]
         self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "hu")], [(text, "1234.568")])
@@ -5023,7 +5017,6 @@ class TestFinnish(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value) for m in tag_numbers(text, "fi")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#771: «nolla viidesosaa» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual(self.read(self.say("0/5")[0]), [("nolla viidesosaa", "0")])
 
@@ -5130,7 +5123,6 @@ class TestFinnish(unittest.TestCase):
             spell("1e-10", "fi", form=SpokenForm.ORDINAL)
         self.assertEqual(self.ordinal(0), ["nollas"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#820: «tuhat yksi kolmasosaa» reads as the count only")
     def test_a_fraction_with_a_count_of_a_thousand_reads_back(self):
         self.assertEqual(self.read(self.say("1001/3")[0]), [("tuhat yksi kolmasosaa", "1001/3")])
 
@@ -5206,7 +5198,6 @@ class TestEstonian(unittest.TestCase):
         # ÕS 2018, «kolmandik»: «Seitseteist kahekümne kolmandikku»
         self.assertEqual(self.read("Seitseteist kahekümne kolmandikku"), [("Seitseteist kahekümne kolmandikku", "17/23")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#774: «null kolmandikku» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual(self.read(self.say("0/3")[0]), [("null kolmandikku", "0")])
 
