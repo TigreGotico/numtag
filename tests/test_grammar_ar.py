@@ -312,7 +312,6 @@ class TestSpokenArabic(unittest.TestCase):
 class TestOpenIssues(unittest.TestCase):
     # Rows each open issue lists. The expected value is the issue's, worked out by hand.
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/238")
     def test_decimal_comma_before_a_scale_word(self):
         self.assertEqual(read("55,5 مليار", "ar"), [("55,5 مليار", "55500000000", C)])
 
@@ -335,6 +334,33 @@ def test_ar_a_larger_scale_joined_with_and_adds(text, expected):
 def test_ar_the_homograph_mitein_after_a_noun_is_a_word():
     # "ناس ميتين" is "dead people": no number
     assert ar("ناس ميتين") == []
+
+
+class TestSignsAndMarks(unittest.TestCase):
+    def test_a_minus_word_before_a_day_word_keeps_its_sign(self):
+        # #934: -(2 x 100) = -200
+        self.assertEqual([m.value for m in tag_numbers("ناقص الاثنين مية", "ar")], ["-200"])
+        self.assertEqual([m.value for m in tag_numbers("ناقص اثنين مية", "ar")], ["-200"])
+
+    def test_a_comma_that_cannot_group_marks_decimals(self):
+        # #238: 55.5 x 10^9 and 5.5 x 10^6; three digits after the comma are a group
+        for text, value in (("55,5 مليار", "55500000000"), ("5,5 مليون", "5500000"), ("55,500", "55500")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "ar")], [(text, value)])
+
+
+class TestCommaPairs(unittest.TestCase):
+    def test_a_bare_comma_pair_is_no_decimal(self):
+        # pages, verses, questions, a score, a time and a date
+        for text in ("الصفحات 5,6", "الآيات 12,13", "الأسئلة 3,4 و 5", "فاز الفريق 2,1", "الساعة 8,30 صباحا", "يوم 12,11"):
+            with self.subTest(text=text):
+                self.assertNotIn("decimal", [m.kind.value for m in tag_numbers(text, "ar")])
+
+    def test_a_scale_word_or_a_sign_marks_the_decimal(self):
+        # 2.5 x 10^6; 50.5 before a percent sign; 2.5 after a currency sign
+        for text, value in (("2,5 مليون", "2500000"), ("50,5%", "50.5"), ("$2,50", "2.5")):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "ar")], [value])
 
 
 if __name__ == "__main__":

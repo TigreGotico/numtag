@@ -25,6 +25,7 @@
         "denominator_suffix_joiner": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "zero_counts_parts": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_at_word_chars": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "alternative_decimal_mark": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_shared_letter": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_words": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "decimal_fraction": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

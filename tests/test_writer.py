@@ -166,14 +166,8 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
-def _issue_899(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone,
-    so the unit before "u" or a scale word starts no number."""
-    return lang == "mt" and bool(re.search(r"ʼ (?:u|elf|elef|miljuni?|biljuni?|triljuni?|kvadriljuni?)\b", text))
-
-
+# The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
-    "mt": (_issue_899,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -185,7 +179,6 @@ UNREAD_WORD_SKIPS = {
     "fr": (_issue_325,),
     "kab": (_issue_373,),
     "lt": (_lt_stem,),
-    "mt": (_issue_899,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),

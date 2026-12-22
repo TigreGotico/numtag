@@ -46,11 +46,17 @@ class TestGoldFiles(unittest.TestCase):
 class TestPrefixedSpans(unittest.TestCase):
     """ar و and he ו are written as a prefix, so a span may start right after them."""
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/281")
     def test_ar_and_he_gold_files_pass(self):
         for lang, rows in (("ar", 157), ("he", 160)):
             n_in, errors = check_gold.check_file(GOLD_DIR / f"{lang}.jsonl")
             self.assertEqual((n_in, errors), (rows, []))
+
+
+class TestPrefixInsideALexiconWord(unittest.TestCase):
+    def test_a_span_inside_a_number_word_is_refused(self):
+        for lang, text, start in (("ar", "واحد", 1), ("he", "שלוש", 1), ("he", "שמונה", 1)):
+            with self.subTest(text=text), self.assertRaises(AssertionError):
+                check_gold.check_row(_row(text, _m(start, len(text), "1")), lang)
 
 
 class TestCheckerRefusesBadRows(unittest.TestCase):

@@ -497,6 +497,10 @@ class Grammar:
         match = self._digit_pattern.fullmatch(text)
         if not match and self._group_point and (si := self._group_point.fullmatch(text)):
             return end, Rational.from_decimal(si[1].replace(self.lex.group_mark, ""), si[2]), True
+        if not match and (mark := self.lex.alternative_decimal_mark) \
+                and (token.measured or self._scale_follows(end)) \
+                and (other := re.fullmatch(rf"([0-9]+){re.escape(mark)}([0-9]{{1,2}})", text)):
+            return end, Rational.from_decimal(other[1], other[2]), True
         if not match:
             # where the comma marks decimals, a point that cannot group digits
             # marks them: "1.5", "3.14159", "0.500". A time of day also takes
@@ -515,6 +519,13 @@ class Grammar:
         whole_text = text.split(self.lex.decimal_mark)[0] if match.group(1) else text
         whole = whole_text.replace(self.lex.group_mark, "")
         return end, Rational.from_decimal(whole, match.group(1) or ""), bool(match.group(1))
+
+    def _scale_follows(self, i: int) -> bool:
+        """A scale word or a percent phrase stands right after the digits."""
+        if i >= len(self.tokens) or not self.tokens[i].gap.isspace() or self.tokens[i].clitic:
+            return False
+        return any(e.role in ("scale_numeral", "scale_noun") for e in self._entries(i)) \
+            or any(self._is_phrase(i, p) for p in self.lex.percent_phrases)
 
     def _space_group(self, i: int) -> bool:
         """A group of three digits after a single space ("000" in "1 000")."""

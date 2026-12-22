@@ -248,6 +248,9 @@ class Lexicon:
     compound_at_word_chars: bool
     # A part word after zero is a fraction of value 0.
     zero_counts_parts: bool
+    # A second decimal mark, read where one or two digits follow it and a
+    # scale word, a percent or a currency sign marks the number ("55,5 مليار").
+    alternative_decimal_mark: str
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
     # period_ordinal_lowercase any lower-case word after it ("17. mai"), or
@@ -703,6 +706,7 @@ DEFAULT_SETTINGS = {
     "compound_shared_letter": False,
     "compound_at_word_chars": False,
     "zero_counts_parts": False,
+    "alternative_decimal_mark": "",
     "period_ordinals": False,
     "period_ordinal_lowercase": False,
     "period_ordinal_free_digits": 0,
@@ -1278,6 +1282,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         compound_shared_letter=settings["compound_shared_letter"],
         compound_at_word_chars=settings["compound_at_word_chars"],
         zero_counts_parts=settings["zero_counts_parts"],
+        alternative_decimal_mark=settings["alternative_decimal_mark"],
         period_ordinals=settings["period_ordinals"],
         period_ordinal_lowercase=settings["period_ordinal_lowercase"],
         period_ordinal_free_digits=settings["period_ordinal_free_digits"],
