@@ -591,19 +591,19 @@ class Grammar:
     def hundreds(self, i: int, multiplied: bool = True) -> list[tuple[int, str, bool]]:
         """(end, value, bound): a bound form stands only before the rest of
         the number ("cento e um", never "cento" alone). Without
-        ``multiplied``, no hundreds from a count and a multiplier ("two
-        hundred")."""
+        ``multiplied``, hundreds from a count and a multiplier only where they
+        are one word ("twahûndert", not "two hundred")."""
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
                  if e.value != "100" or self._goes_on(i, e) or not self._vague_step(i)[0]]
-        if not multiplied:
-            return found
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)
         if self._is_word(i, self.lex.articles):
             counts.append((i + 1, "1"))
         # "ढाई सौ" is 250, "सवा सौ" 125: a count that is no whole number makes whole hundreds
-        for end, count in self._part_counts(i):
+        if not multiplied:
+            counts = [(end, count) for end, count in counts if end < len(self.tokens) and self.tokens[end].glued]
+        for end, count in self._part_counts(i) if multiplied else ():
             for multiplier in self._readings(end, "hundred_multiplier"):
                 hundreds = count.scaled(multiplier.exponent)
                 if (not multiplier.plural or multiplier.counted) and hundreds.is_whole():
@@ -1388,7 +1388,7 @@ class Grammar:
         def below(start: int, end: int, denominator: str) -> Pieces:
             return _piece(Role.DENOMINATOR, start, end, Rational(denominator))
 
-        numerators = [(end, value) for end, value in self.small(i, nonzero=True)
+        numerators = [(end, value) for end, value in self.small(i, nonzero=not self.lex.spaced_count_names_parts)
                       if not self._ordinal_form(end - 1)]
         # "1 sixth", "3 quarters": digits count the parts. A denominator that
         # is also a common noun takes no digits: "3 quartos" are three rooms.
@@ -2108,6 +2108,9 @@ class Grammar:
             ordinals = [o for o in ordinals if not (
                 o.end in ends and (self._plural_part(o.end - 1) if by_place else self._plural_ordinal(o.end - 1))
                 and not (by_place and self._composes(o, i)))]
+        if self.lex.spaced_count_names_parts:
+            ends = {f.end for f in fractions}
+            ordinals = [o for o in ordinals if o.end not in ends or self.tokens[o.end - 1].glued]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):

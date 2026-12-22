@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `34`. Required. |
+| `format_version` | The integer `35`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 34. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 35. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -79,6 +79,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
 | `fraction_words_kept` | boolean | `false` | `numbers_to_digits` writes the counts of a fraction in digits and keeps its fraction words ("dois e meio" is "2 e meio"). With `false` it writes the value ("one third" is "0.3333333333333333"). | pt-PT: `true` |
 | `ordinal_composes_by_place` | boolean | `false` | A plural ordinal that the count and the ordinal word compose is the ordinal, not a fraction: the count must end above the place of the ordinal word, and a ten word before a unit composes none ("двадцать третьих" is the 23rd, "десять третьих" is 10/3, "пять десятых" is 5/10). | ru: `true` |
+| `spaced_count_names_parts` | boolean | `false` | Number words are written together, so a cardinal that stands apart from a part word is its numerator, `nul` included: the fraction wins over one ordinal of the same words ("trije hûndertste" is 3/100, "trijehûndertste" is 300th). A word that names no part keeps the ordinal ("tweintich earste" is 21st). | fy: `true` |
 | `fraction_of_scale` | boolean | `false` | A fraction before "de" and a scale noun takes that part of it ("um quarto de milhão" is 250000). | pt-PT: `true` |
 | `glued_denominator_alone` | boolean | `false` | With `glued_denominators`: the glued part word with no number before it is one part of the product ("háromszázad" is 1/300). `false` where it names no number. | de: `true` |
 | `glued_denominator_alone_ambiguous` | boolean | `false` | With `glued_denominator_alone`: the lone reading has a second meaning, the count of parts, and has the confidence of a homograph. | de: `true` |

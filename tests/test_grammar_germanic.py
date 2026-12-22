@@ -664,7 +664,6 @@ def test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number(text, e
     assert read(text, "de") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/168")
 @pytest.mark.parametrize("text, expected", [
     ('sechtjin', [('sechtjin', '16', C)]),
 ])
@@ -781,3 +780,44 @@ class TestGermanGluedUndBeforeOne(unittest.TestCase):
         # Duden gives "hundertundein" only: "und" before a two is no part of the number
         self.assertEqual(read("hundertundzwei", "de"), [])
         self.assertEqual(read("tausendundzwei", "de"), [])
+
+
+class TestFrisianPrintedForms(unittest.TestCase):
+    """Forms that the Taalportaal pages in Papers/Languages/Germanic/Frisian/ print (#790 to #797)."""
+
+    def assert_reads(self, rows, lang="fy"):
+        for text, value, kind in rows:
+            with self.subTest(text):
+                self.assertEqual(read(text, lang), [(text, value, kind)])
+
+    def test_the_variant_spellings(self):
+        # «Cardinal numbers», Table 2: "60 sechtich", "16 sechtjin"; «Ordinal numbers»: "twintich-ste",
+        # "fiifde fifth", "sechde sixth (also: sechsde/sechste sixth )"
+        self.assert_reads([("sechtich", "60", C), ("sechtjin", "16", C), ("sechtichste", "60", O),
+                           ("twintichste", "20", O), ("ienentwintichste", "21", O), ("fiifde", "5", O),
+                           ("sechde", "6", O), ("sechsde", "6", O), ("nulde", "0", O),
+                           ("miljoenste", "1000000", O), ("miljardste", "1000000000", O)])
+
+    def test_en_after_a_hundred(self):
+        # "hûndert en earste one hundred first"; "hûndertentsien"; "hûndert(en)seis"
+        self.assert_reads([("hûndert en earste", "101", O), ("hûndertentsien", "110", C),
+                           ("hûndertenseis", "106", C)])
+
+    def test_a_count_apart_from_a_part_word_is_its_numerator(self):
+        # «Fractions»: cardinal, then ordinal. 2/6 = 1/3; 3/100 = 0.03; 100/4 = 25; 0/5 = 0
+        self.assert_reads([("twa sechsde", "1/3", F), ("ien alfde", "1/11", F), ("trije hûndertste", "0.03", F),
+                           ("tweintich tredde", "20/3", F), ("njoggentjin tredde", "19/3", F),
+                           ("hûndert fjirde", "25", C), ("nul fyfte", "0", C), ("nul tredde", "0", C)])
+
+    def test_one_word_and_a_word_that_names_no_part_stay_ordinals(self):
+        # "trijehûndertste" is one word, the 300th; «earste» is no part word, so "tweintich earste" is 21st
+        self.assert_reads([("trijehûndertste", "300", O), ("tweintich earste", "21", O),
+                           ("twa miljoenste", "2000000", O)])
+
+    def test_the_decimals_as_one_number_of_200_or_more(self):
+        # «Fractions»: "komma hûndertienentachtich (= 34.181)": the digits are the number after «komma»
+        self.assert_reads([("ien komma twahûndertien", "1.201", D), ("ien komma twahûndert", "1.2", D)])
+        # the same word in Dutch and German; a hundred word apart still multiplies ("one point two hundred")
+        self.assert_reads([("een komma tweehonderd", "1.2", D)], "nl")
+        self.assert_reads([("eins komma zweihundertzehn", "1.21", D)], "de")
+        self.assert_reads([("one point two hundred", "120", C)], "en")

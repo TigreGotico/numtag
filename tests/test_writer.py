@@ -744,7 +744,7 @@ class TestRoundTrip(unittest.TestCase):
                 except writer_module.UnsupportedFormError:
                     if lang not in ("he", "fy"):
                         raise
-                    continue  # he writes the counts 2 to 10 over 3 and no count of 31 or 32; fy writes the counts 1 to 19 (#796)
+                    continue  # he writes the counts 2 to 10 over 3 and no count of 31 or 32; fy writes the counts 1 to 19 only
                 values = [m.value for m in tag_numbers(text, lang)]
                 if not values or set(values) - allowed:
                     failures.append((lang, value, text, values))
@@ -3140,7 +3140,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 35, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3154,13 +3154,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id"})
+        variants.write("variant", {"format_version": 35, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 35, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -3532,7 +3532,7 @@ class TestZeroFraction(unittest.TestCase):
             except writer_module.UnsupportedFormError:
                 if lang not in ("he", "fy") or value not in ("0/3", "-0/3"):
                     raise
-                return None  # he writes no fraction with the count 0 (#787); fy writes none either (#797)
+                return None  # he writes no fraction with the count 0 (#787); fy writes none either
 
         self.assertEqual([written("-0/3", lang) for lang in FRACTION_WRITERS], [written("0/3", lang) for lang in FRACTION_WRITERS])
 
@@ -5923,12 +5923,10 @@ class TestFrisian(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value, m.kind.name) for m in tag_numbers(text, "fy")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#790: «sechtich» reads no number")
     def test_the_printed_sixty_without_s_reads_back(self):
         # Taalportaal «Cardinal numbers», Table 2: "60 sechtich"
         self.assertEqual(self.read("sechtich"), [("sechtich", "60", "CARDINAL")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#791: «fiifde» reads no number")
     def test_the_printed_fifth_reads_back(self):
         # Taalportaal «Ordinal numbers»: "fiifde fifth (also fyfte and fyfste )"
         self.assertEqual(self.read("fiifde"), [("fiifde", "5", "ORDINAL")])
@@ -5941,22 +5939,18 @@ class TestFrisian(unittest.TestCase):
         # Taalportaal «Ordinal numbers», Table 1: "1.000.000 miljoen-ste"
         self.assertEqual(self.read("miljoenste"), [("miljoenste", "1000000", "ORDINAL")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#794: «hûndert en earste» reads as two numbers")
     def test_the_conjunction_after_a_hundred_reads_back(self):
         # Taalportaal «Ordinal numbers»: "hûndert en earste one hundred first"
         self.assertEqual(self.read("hûndert en earste"), [("hûndert en earste", "101", "ORDINAL")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#796: «tweintich tredde» reads as the ordinal 23")
     def test_a_round_numerator_before_a_part_word_reads_back(self):
         # Taalportaal «Fractions»: a definite cardinal and a definite ordinal, no limit on the cardinal
         self.assertEqual(self.read("tweintich tredde"), [("tweintich tredde", "20/3", "FRACTION")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#797: «nul fyfte» reads as the ordinal 5")
     def test_a_part_word_after_nul_reads_back(self):
-        # Taalportaal «Fractions»: a definite cardinal and a definite ordinal
-        self.assertEqual(self.read("nul fyfte"), [("nul fyfte", "0", "FRACTION")])
+        # Taalportaal «Fractions»: a definite cardinal and a definite ordinal; 0/5 is whole, so the kind is cardinal
+        self.assertEqual(self.read("nul fyfte"), [("nul fyfte", "0", "CARDINAL")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: decimals of 200 or more read as two numbers")
     def test_decimals_read_as_one_number_of_200_or_more_read_back(self):
         # Taalportaal «Fractions»: the decimals as one number, "fjouwerentritich komma hûndertienentachtich (= 34.181)"
         self.assertEqual(self.read("ien komma twahûndertien"), [("ien komma twahûndertien", "1.201", "DECIMAL")])

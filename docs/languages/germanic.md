@@ -146,6 +146,28 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 
 > Wikipedia (fy), "Haadstjoertiid" (knowledge/wiki/audits/numtag/issue-fixes/fy-143/sources/Haadstjoertiid.wikitext): "fan healwei sânen oant sân oere jûns"
 
+## West Frisian fractions and ordinals
+
+West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A cardinal that stands apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for each numerator, "nul" included. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
+
+```python
+>>> read('trije hûndertste', 'fy'), read('trijehûndertste', 'fy')
+([('trije hûndertste', '0.03')], [('trijehûndertste', '300')])
+>>> read('tweintich tredde', 'fy'), read('tweintich earste', 'fy')
+([('tweintich tredde', '20/3')], [('tweintich earste', '21')])
+>>> read('nul fyfte', 'fy'), read('hûndert en earste', 'fy')
+([('nul fyfte', '0')], [('hûndert en earste', '101')])
+```
+
+> Taalportaal, «Fractions»: "ien sânde one seventh 1/7 , twa sechsde two sixth 2/6 . In fractions, only one word order is possible, viz., cardinal before ordinal"
+
+After a decimal marker, a count and a multiplier in one word are decimal digits. A multiplier word that stands apart multiplies the decimal number.
+
+```python
+>>> read('ien komma twahûndertien', 'fy'), read('one point two hundred', 'en')
+([('ien komma twahûndertien', '1.201')], [('one point two hundred', '120')])
+```
+
 ## The scale
 
 Each lexicon sets its default scale from these sources. Pass `scale="long"` or `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).
