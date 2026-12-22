@@ -791,5 +791,19 @@ def test_en_a_group_after_a_decimal_scale_adds(text, expected):
 
 
 
+class TestDecimalBeforeAPart(unittest.TestCase):
+    def test_the_one_before_a_part_word_is_no_decimal_digit(self):
+        # "one half" is 1/2 = 0.5, so the decimal is 3 + 5/10 = 3.5
+        self.assertEqual(read("three point five one half", "en"),
+                         [("three point five", "3.5", D), ("one half", "0.5", F)])
+        # 3 + 1/10 = 3.1
+        self.assertEqual(read("three point one", "en"), [("three point one", "3.1", D)])
+
+    def test_the_one_before_a_part_that_is_no_half_stays_a_decimal_digit(self):
+        # growth of 0.1 per cent, one quarter compared with the quarter before: 0 + 1/10 = 0.1
+        self.assertEqual(read("GDP grew zero point one quarter on quarter", "en"),
+                         [("zero point one", "0.1", D)])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -168,6 +168,19 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 
 > Wikipedia (fy), "Haadstjoertiid" (knowledge/wiki/audits/numtag/issue-fixes/fy-143/sources/Haadstjoertiid.wikitext): "fan healwei sânen oant sân oere jûns"
 
+## Halves after a decimal, and half of a part
+
+A word for one before a half counts that half, so it is no decimal digit: "drei Komma fünf ein halb" is 3.5 and a half. A word for one before another part word stays a decimal digit, because the part word may be a period, as in "zero point one quarter on quarter". In the same way, a unit that a hyphen joins to a hundreds word counts the hundreds, and it is no decimal digit: Catalan "un coma vint i dos-cents" is 1.2 and 200.
+
+A half before a part word halves that part. German "ein halbes Viertel" is a half of a quarter, so it reads 1/8. The rule follows Duden, "halb": "die Hälfte von etwas umfassend".
+
+```python
+>>> read('drei Komma fünf ein halb', 'de')
+[('drei Komma fünf', '3.5'), ('ein halb', '0.5')]
+>>> read('Er trank ein halbes Viertel Wein.', 'de')
+[('ein halbes Viertel', '0.125')]
+```
+
 ## The scale
 
 Each lexicon sets its default scale from these sources. Pass `scale="long"` or `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).
