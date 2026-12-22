@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 33
+FORMAT_VERSION = 34
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -90,10 +90,13 @@ class Cue:
     """A neighbour that decides a word: ``prev`` holds the words that may
     stand right before it and ``next`` the words right after it, as literal
     folded words or built-in ``@`` classes. A ``next`` item may also be a pair
-    (members, word): one or more members, then the word. None matches any word."""
+    (members, word): one or more members, then the word. None matches any word.
+    A ``starts`` cue decides the word only where it starts a longer number,
+    and the other cues only a lone word."""
     prev: frozenset[str] | None
     next: frozenset | None
     then: str
+    starts: bool = False
 
 
 @dataclass(frozen=True)
@@ -529,12 +532,13 @@ class Lexicon:
             return False
         return key not in self.ordinal_suffix_after or digits in self.ordinal_suffix_after[key]
 
-    def cue(self, entries, before: Token | None, after: Token | None) -> str | None:
+    def cue(self, entries, before: Token | None, after: Token | None, starts: bool = False) -> str | None:
         """The verdict of the first cue of ``entries`` that the words around a
-        lone word match ("number", "word" or "homograph"), or None."""
+        lone word match ("number", "word" or "homograph"), or None. With
+        ``starts``, only the cues of a word that starts a longer number."""
         for entry in entries:
             for cue in entry.context:
-                if (cue.prev is None or self._fits(cue.prev, before)) \
+                if cue.starts == starts and (cue.prev is None or self._fits(cue.prev, before)) \
                         and (cue.next is None or self._fits(cue.next, after)):
                     return cue.then
         return None
@@ -835,7 +839,7 @@ ENTRY_KEYS = {
 # The word lists whose item holds cues, and the keys of such a cue.
 CUED_WORDS = ("unspaced_cued_word", "cued_number")
 CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
-CUE_KEYS = frozenset(("prev", "next", "then", "source"))
+CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts"))
 
 
 def _refuse(lang: str, where: str, found, allowed) -> None:
@@ -877,6 +881,9 @@ def _check(lang: str, data: dict) -> None:
             _refuse(lang, f"entry {spec['word']!r} of role {role!r}", spec, allowed)
         for cue in spec.get("context", ()):
             _check_cue(lang, f"a cue of entry {spec['word']!r}", cue, CUE_VERDICTS)
+            if "starts" in cue and (cue["starts"] is not True or cue["then"] != "word"):
+                raise ValueError(f"{lang}: 'starts' in a cue of entry {spec['word']!r} is true, "
+                                 f"and only with a 'then' of 'word'")
 
 
 def _check_writer_only(lang: str, data: dict) -> None:
@@ -1101,7 +1108,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     def cues(spec: dict, weak: bool) -> tuple[Cue, ...]:
         """The cues of ``context``, then those of the older keys. A form
         outside ``weak_forms`` takes no ``weak_after`` or ``weak_before`` cue."""
-        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"]) for c in spec.get("context", ())]
+        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"], c.get("starts", False))
+                 for c in spec.get("context", ())]
         if "number_after" in spec:
             found.append(Cue(side(spec["number_after"]), None, "number"))
         if weak:

@@ -36,6 +36,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Arabic: a minus word before the article | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-a-minus-word-before-the-article) |
 | Arabic: the article before a two-letter number word | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-the-article-before-a-two-letter-number-word) |
 | Arabic: group words and an ordinal | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-group-words-and-an-ordinal) |
+| Arabic: weekday names | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#arabic-weekday-names) |
 | Hebrew scale words, ordinals above ten and fractions over ten | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#hebrew-scale-words-ordinals-above-ten-and-fractions-over-ten) |
 | Croatian "jedna stotina" | [languages/slavic.md](languages/slavic.md#croatian-jedna-stotina) |
 | Decimal digits before a part word | [languages/slavic.md](languages/slavic.md#decimal-digits-before-a-part-word) |
