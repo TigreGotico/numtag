@@ -1379,6 +1379,11 @@ class Grammar:
 
     # Other numbers ----------------------------------------------------
 
+    def _joins_hundred(self, start: int, end: int) -> bool:
+        """A joiner apart from a hundred: "hûndert en trije fjirde" is 100 3/4, not 103/4."""
+        return any(self.tokens[k].gap.isspace() and self._is_word(k, self.lex.joiners)
+                   and self._readings(k - 1, "hundred") for k in range(start + 1, end))
+
     def fractions(self, i: int) -> list[Parse]:
         """A numerator and a denominator: "dois terços", "a third",
         "doze vinte e cinco avos", "doze avos"."""
@@ -1389,7 +1394,8 @@ class Grammar:
             return _piece(Role.DENOMINATOR, start, end, Rational(denominator))
 
         numerators = [(end, value) for end, value in self.small(i, nonzero=not self.lex.spaced_count_names_parts)
-                      if not self._ordinal_form(end - 1)]
+                      if not self._ordinal_form(end - 1)
+                      and not (self.lex.spaced_count_names_parts and self._joins_hundred(i, end))]
         # "1 sixth", "3 quarters": digits count the parts. A denominator that
         # is also a common noun takes no digits: "3 quartos" are three rooms.
         # A count equal to the denominator is a count of things ("2 вторых
@@ -2114,7 +2120,8 @@ class Grammar:
                 and not (by_place and self._composes(o, i)))]
         if self.lex.spaced_count_names_parts:
             ends = {f.end for f in fractions}
-            ordinals = [o for o in ordinals if o.end not in ends or self.tokens[o.end - 1].glued]
+            # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal
+            ordinals = [o for o in ordinals if o.end not in ends or not self.tokens[o.end - 1].gap.isspace()]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         if self._is_word(i, self.lex.ordinal_particles):

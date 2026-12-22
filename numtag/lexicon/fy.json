@@ -79,7 +79,7 @@
   },
   "spaced_count_names_parts": {
    "value": true,
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"ien sânde one seventh 1/7 , twa sechsde two sixth 2/6 . In fractions, only one word order is possible, viz., cardinal before ordinal\"; Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) writes an ordinal as one word (\"hûndert-ste\", \"ienentwintich-ste\"), so a count that stands apart is a numerator"
+   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"ien sânde one seventh 1/7 , twa sechsde two sixth 2/6 . In fractions, only one word order is possible, viz., cardinal before ordinal\"; Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) writes an ordinal as one word (\"hûndert-ste\", \"ienentwintich-ste\"), so a count below a thousand that a space sets apart is a numerator"
   },
   "ordinal_style": {
    "value": "last_word",

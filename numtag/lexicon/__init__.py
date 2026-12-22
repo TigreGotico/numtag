@@ -322,7 +322,7 @@ class Lexicon:
     # A plural ordinal that the count and the ordinal word compose stays the
     # ordinal, not the fraction ("двадцать третьих" is the 23rd, "десять третьих" is 10/3).
     ordinal_composes_by_place: bool = False
-    # A cardinal that stands apart from a part word is its numerator, never a part
+    # A count below a thousand that a space sets apart from a part word is its numerator, not a part
     # of one ordinal (fy "trije hûndertste" is 3/100, "trijehûndertste" 300th).
     spaced_count_names_parts: bool = False
     # After a decimal marker a numerator and a power-of-ten denominator

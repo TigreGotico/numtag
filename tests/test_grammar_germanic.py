@@ -820,6 +820,22 @@ class TestFrisianPrintedForms(unittest.TestCase):
         self.assert_reads([("een komma tweehonderd", "1.2", D)], "nl")
         self.assert_reads([("eins komma zweihundertzehn", "1.21", D)], "de")
         self.assert_reads([("one point two hundred", "120", C)], "en")
+        # the same rule where the language writes the count and the hundred as one word
+        self.assert_reads([("uno virgola duecento", "1.2", D)], "it")
+        self.assert_reads([("yksi pilkku kaksisataa", "1.2", D)], "fi")
+        self.assert_reads([("üks koma kakssada kümme", "1.21", D)], "et")
+        self.assert_reads([("egy egész kétszáz", "1.2", D)], "hu")
+
+    def test_a_hundred_en_a_count_and_a_part_word_are_a_mixed_number(self):
+        # «Fractions»: "a cardinal, an optional coordinating en and , and a simple fraction"
+        # 100 + 3/4; 200 + 5/8; 100 + 2/3; 100 + 1/10; 100 + 1/4
+        self.assert_reads([("hûndert en trije fjirde", "100.75", F), ("twahûndert en fiif achtste", "200.625", F),
+                           ("hûndert en twa tredde", "302/3", F), ("hûndert en ien tsiende", "100.1", F),
+                           ("hûndert en ien kwart", "100.25", F)])
+
+    def test_only_a_space_sets_a_count_apart(self):
+        # «Ordinal numbers» prints "hûndert-fjirtich-ste 140th"
+        self.assert_reads([("hûndert-fjirtichste", "140", O)])
 
 
 class TestNordicScaleWords(unittest.TestCase):
