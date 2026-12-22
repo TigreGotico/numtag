@@ -7,12 +7,6 @@
    "share": 78.5
   },
   {
-   "lang": "el",
-   "spellings": 333,
-   "failures": 50,
-   "share": 85.0
-  },
-  {
    "lang": "kab",
    "spellings": 522,
    "failures": 78,
@@ -59,6 +53,12 @@
    "spellings": 350,
    "failures": 32,
    "share": 90.9
+  },
+  {
+   "lang": "el",
+   "spellings": 333,
+   "failures": 25,
+   "share": 92.5
   },
   {
    "lang": "eu",
@@ -134,21 +134,9 @@
   },
   {
    "lang": "bn",
-   "spellings": 374,
+   "spellings": 379,
    "failures": 5,
    "share": 98.7
-  },
-  {
-   "lang": "eo",
-   "spellings": 250,
-   "failures": 3,
-   "share": 98.8
-  },
-  {
-   "lang": "ja",
-   "spellings": 326,
-   "failures": 4,
-   "share": 98.8
   },
   {
    "lang": "tr",
@@ -265,6 +253,12 @@
    "share": 100.0
   },
   {
+   "lang": "eo",
+   "spellings": 250,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
    "lang": "et",
    "spellings": 407,
    "failures": 0,
@@ -313,6 +307,12 @@
    "share": 100.0
   },
   {
+   "lang": "ja",
+   "spellings": 327,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
    "lang": "lt",
    "spellings": 216,
    "failures": 0,
@@ -326,7 +326,7 @@
   },
   {
    "lang": "mwr",
-   "spellings": 536,
+   "spellings": 543,
    "failures": 0,
    "share": 100.0
   },

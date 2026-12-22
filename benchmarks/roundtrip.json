@@ -815,7 +815,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 1,
-   "spellings": 235
+   "spellings": 237
   },
   "decimal": {
    "examples": [],
@@ -827,7 +827,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 94
+   "spellings": 96
   },
   "negative": {
    "examples": [
@@ -861,7 +861,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 34
+   "spellings": 35
   }
  },
  "ca": {
@@ -1220,7 +1220,7 @@
      "value": "1/15"
     }
    ],
-   "failures": 50,
+   "failures": 25,
    "not_written": 0,
    "spellings": 82
   },
@@ -1303,24 +1303,8 @@
  },
  "eo": {
   "cardinal": {
-   "examples": [
-    {
-     "read": [],
-     "text": "miliono",
-     "value": "1000000"
-    },
-    {
-     "read": [],
-     "text": "miliardo",
-     "value": "1000000000"
-    },
-    {
-     "read": [],
-     "text": "biliono",
-     "value": "1000000000000"
-    }
-   ],
-   "failures": 3,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 207
   },
@@ -1986,8 +1970,8 @@
   "cardinal": {
    "examples": [],
    "failures": 0,
-   "not_written": 1,
-   "spellings": 206
+   "not_written": 0,
+   "spellings": 207
   },
   "decimal": {
    "examples": [],
@@ -2002,30 +1986,8 @@
    "spellings": 82
   },
   "negative": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1"
-     ],
-     "text": "マイナス一",
-     "value": "-1"
-    },
-    {
-     "read": [
-      "cardinal 5"
-     ],
-     "text": "マイナス五",
-     "value": "-5"
-    },
-    {
-     "read": [
-      "cardinal 21"
-     ],
-     "text": "マイナス二十一",
-     "value": "-21"
-    }
-   ],
-   "failures": 4,
+   "examples": [],
+   "failures": 0,
    "not_written": 1,
    "spellings": 4
   },
@@ -2281,7 +2243,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 310
+   "spellings": 316
   },
   "decimal": {
    "examples": [],
@@ -2293,7 +2255,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 85
+   "spellings": 86
   },
   "negative": {
    "examples": [],
