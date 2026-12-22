@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 34
+FORMAT_VERSION = 35
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -256,6 +256,8 @@ class Lexicon:
     decimal_markers: frozenset[str]
     # "deux unités et quinze centièmes": a word that joins a whole number to a decimal fraction only.
     decimal_unit_words: frozenset[str]
+    # "unitate" in "hogeita lau unitate eta bost hamarren": a noun that ends the whole part before a fraction.
+    whole_part_nouns: frozenset[str]
     minus_words: frozenset[str]
     minus_idioms: tuple[tuple[str, ...], ...]
     # Clitic prefixes that are the definite article, not a preposition.
@@ -760,6 +762,7 @@ DEFAULT_WORDS = {
     "unspaced_word": [],
     "unspaced_cued_word": [],
     "cued_number": [],
+    "whole_part_noun": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -1224,6 +1227,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         joiners=frozenset(words["joiner"]),
         decimal_markers=frozenset(words["decimal_marker"]),
         decimal_unit_words=frozenset(fold(w) for w in words["decimal_unit_word"]),
+        whole_part_nouns=frozenset(words["whole_part_noun"]),
         minus_words=frozenset(words["minus"]),
         minus_idioms=tuple(tuple(p.split()) for p in words["minus_idioms"]),
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),

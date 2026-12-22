@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `34`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `35`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -64,6 +64,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 |---|---|---|---|
 | `joiner` | The word that joins parts of a number | "e" | "and" |
 | `decimal_marker` | The words that start the fraction part | "vírgula" | "point" |
+| `whole_part_noun` | A noun that ends the whole part before a joiner and a fraction (eu "unitate"): the whole number and the fraction make one decimal when the denominator is a power of ten | empty | empty |
 | `minus` | The words that make a number negative | "menos" | "minus", "negative" |
 | `minus_idioms` | Phrases where a minus word is no sign | "pelo menos" | empty |
 | `percent_phrase` | Phrases whose last word is the percent sign after a number | empty | empty |

@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `34`. Required. |
+| `format_version` | The integer `35`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 34. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 35. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -196,6 +196,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `unspaced_word` | no | With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `unspaced_cued_word` | no | Words like those of `unspaced_word` that a neighbour can turn back into a number. The item holds `value`, `source` and an optional `context`, a list of cues as in [Context cues](#context-cues), with a `then` of `"number"` or `"word"`. `prev` names the piece right before the word in the same run. A `prev` item of two letters or more matches the letters right before the word in the same written word: `分之` before 百. `next` names words that the letters right after it start with. The tokenizer uses the first cue that matches: with `"number"` it does not cut the word whole, so the number word inside it reads. With no match, it cuts the word whole. A cue names literal words or `cue_` classes, not the built-in `@` classes. A `next` item `@<name>+<word>` matches one or more words of the class and then the word: `@zh_numeral+次` matches "十五次", not "九点". An optional `words` list limits a cue to those words of `value`: a cue with `"words": ["周三"]` applies only after 周三. | zh: 周三 is Wednesday in "下周三开会", but before 次 it is 周 and the count 3: "每周三次" |
 | `decimal_unit_word` | no | Words that join a whole number to a decimal fraction and nothing else. The word never marks a decimal on its own: a fraction whose denominator is a power of ten must follow it, with the joiner in between or not. So fr "deux unités et quinze centièmes" is 2.15 and "deux unités et quatre boîtes" is two numbers. | fr-FR: `["unité", "unités"]`; gl: `["unidade", "unidades"]` |
+| `whole_part_noun` | no | Nouns that end the whole part before a joiner and a fraction. The whole number and the fraction are then one number, and it is a decimal only when the denominator is a power of ten. So eu "hogeita lau unitate eta bost hamarren" is 24.5 and "hamar unitate eta bi heren" is 10 and 2/3, a fraction. | eu: `["unitate"]` |
 | `denominator_suffix` | no | Suffixes that make a denominator of a cardinal in one word: "cuarentavos" is 40 parts, "dosmilavos" 2000 parts. The suffix may share its first letter with the cardinal. A suffix that stands alone as a word is no denominator. | es: `["avo", "avos"]` |
 | `denominator_first_particle` | no | Particles that stand between a denominator before them and a numerator after them: zh "三分之一" is 1/3, ja "三分の一" is 1/3. A particle may span more than one token. | zh: `["分之"]`; ja: `["分の"]` |
 | `cued_number` | no | With `word_spaces` `false`: number words that read only after a cue. The item holds `value`, `source` and `context`, a list of cues as in `unspaced_cued_word`, with a `then` of `"number"` or `"word"`. The tokenizer uses the first cue that matches. With `"number"`, the word reads with its entries. With `"word"` or no match, the word reads as a word, also next to another number word. Each word also needs an entry that gives its value. | zh: 百 is 100 in "百余人" and "数百个", and a word in "百姓" |
