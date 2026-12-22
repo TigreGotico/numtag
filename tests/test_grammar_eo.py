@@ -172,6 +172,8 @@ class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
         self.assertEqual(eo("mil miliono"), [("mil", "1000", C)])
         self.assertEqual(eo("unu kaj duona miliono"), [("unu", "1", C)])
         self.assertEqual(eo("duona miliono"), [])
+        self.assertEqual(eo("kvarono de miliono"), [("kvarono", "0.25", F)])
+        self.assertEqual(eo("tri kvaronoj da miliono"), [("tri kvaronoj", "0.75", F)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the reader reads no «duona» before a scale noun")
     def test_one_and_a_half_million(self):

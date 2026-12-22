@@ -977,7 +977,9 @@ class Grammar:
                 noun = role == "scale_noun"
                 # eo "miliono unu": a noun that holds its count of one stands after no number that could count it
                 if noun and entry.count == "1" and (self._after_vague(i) or i > 0 and (self.tokens[i - 1].is_digits or any(
-                        self._readings(i - 1, r) for r in ("unit", "ten", "hundred", "scale_numeral", "ordinal")))):
+                        self._readings(i - 1, r) for r in ("unit", "ten", "hundred", "scale_numeral", "ordinal"))
+                        # "kvarono de miliono": a part of a million, not a second number
+                        or i > 1 and self._readings(i - 2, "denominator") and not self._is_word(i - 1, self.lex.joiners))):
                     continue
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):
