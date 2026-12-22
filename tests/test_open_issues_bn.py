@@ -100,3 +100,8 @@ def test_ordinal_of_twenty_follows_the_cardinal(value, first):
 
 def test_the_lokkho_ordinal_is_offered():
     assert "এক লক্ষতম" in texts("100000", "ordinal")
+
+
+@pytest.mark.parametrize("text", ["সন্ধ্যায় ছটা দেখলাম", "ভোরে ছটা দেখা যায়"])
+def test_a_locative_time_of_day_leaves_the_glow_sense_weak(text):
+    assert [(m.value, m.confidence) for m in tag_numbers(text, "bn")] == [("6", 0.4)]

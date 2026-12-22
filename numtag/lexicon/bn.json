@@ -166,7 +166,7 @@
   {
    "word": "এক",
    "role": "unit",
-   "context": [{"prev": ["সকাল", "সকালে", "দুপুর", "দুপুরে", "বিকেল", "বিকালে", "সন্ধ্যা", "সন্ধ্যায়", "রাত", "রাতে", "ভোর", "ভোরে"], "then": "number", "source": "A time of day before the word names a clock hour [SILVER: the list of words]."}, {"next": ["বাজে", "বাজল", "বাজলে", "বাজার", "বাজলো", "দিন", "ঘণ্টা", "ঘন্টা", "মিনিট", "সেকেন্ড", "সপ্তাহ", "মাস", "বছর", "টাকা", "কেজি", "কিলো", "লিটার", "মিটার", "কিলোমিটার", "কাপ", "গ্লাস", "আপেল", "করে"], "then": "number", "source": "Before a clock word, a measure word, a time word or করে (each) the word counts [SILVER: the list of words]."}],
+   "context": [{"prev": ["সকাল", "দুপুর", "বিকেল", "সন্ধ্যা", "রাত", "ভোর"], "then": "number", "source": "A time of day in its bare form before the word names a clock hour; the locative forms stand before any noun (সন্ধ্যায় ছটা, the evening glow) and give no cue [SILVER: the list of words]."}, {"next": ["বাজে", "বাজল", "বাজলে", "বাজলো", "দিন", "ঘণ্টা", "ঘন্টা", "মিনিট", "সেকেন্ড", "সপ্তাহ", "মাস", "বছর", "টাকা", "কেজি", "কিলো", "লিটার", "মিটার", "কিলোমিটার", "কাপ", "গ্লাস", "আপেল", "করে"], "then": "number", "source": "Before a clock word, a measure word, a time word or করে (each) the word counts [SILVER: the list of words]."}],
    "value": "1",
    "stems": {"এক": ["bn.classifier"]},
    "ambiguous_forms": ["একটা", "একটি"],
@@ -205,7 +205,7 @@
    "role": "unit",
    "value": "6",
    "stems": {"ছয়": ["bn.classifier"], "ছ": ["bn.classifier.bound"]},
-   "context": [{"prev": ["সকাল", "সকালে", "দুপুর", "দুপুরে", "বিকেল", "বিকালে", "সন্ধ্যা", "সন্ধ্যায়", "রাত", "রাতে", "ভোর", "ভোরে"], "then": "number", "source": "A time of day before the word names a clock hour [SILVER: the list of words]."}, {"next": ["বাজে", "বাজল", "বাজলে", "বাজার", "বাজলো", "দিন", "ঘণ্টা", "ঘন্টা", "মিনিট", "সেকেন্ড", "সপ্তাহ", "মাস", "বছর", "টাকা", "কেজি", "কিলো", "লিটার", "মিটার", "কিলোমিটার", "কাপ", "গ্লাস", "আপেল", "করে"], "then": "number", "source": "Before a clock word, a measure word, a time word or করে (each) the word counts [SILVER: the list of words]."}],
+   "context": [{"prev": ["সকাল", "দুপুর", "বিকেল", "সন্ধ্যা", "রাত", "ভোর"], "then": "number", "source": "A time of day in its bare form before the word names a clock hour; the locative forms stand before any noun (সন্ধ্যায় ছটা, the evening glow) and give no cue [SILVER: the list of words]."}, {"next": ["বাজে", "বাজল", "বাজলে", "বাজলো", "দিন", "ঘণ্টা", "ঘন্টা", "মিনিট", "সেকেন্ড", "সপ্তাহ", "মাস", "বছর", "টাকা", "কেজি", "কিলো", "লিটার", "মিটার", "কিলোমিটার", "কাপ", "গ্লাস", "আপেল", "করে"], "then": "number", "source": "Before a clock word, a measure word, a time word or করে (each) the word counts [SILVER: the list of words]."}],
    "ambiguous_forms": ["ছটা"],
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html), row 6, Cardinal: \"ছয় (choẏ)\"; Thompson, Bengali (LOALL 18, 2012), Appendix II \"Numbers\", pp. 372-374 (Papers/Languages/Indo-Aryan/Bengali/thompson2012_bengali_loall18_ia_djvu.txt, OCR): \"6 choy\"; Samsad Bengali-English Dictionary (DSAL), p. 374 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_cha_hw.html): \"ছটা chaṭā n . glow, shine, lustre; light; beauty, glamour, splendour ( রূপের ছটা )\"; alone ছটা is a weak number."
   },
