@@ -229,6 +229,24 @@ class TestArticleBeforeAHalf(unittest.TestCase):
                 self.assertEqual(read("mig dia", lang), [("mig", "0.5", F)])
 
 
+class TestSpanishFusedOrdinals(unittest.TestCase):
+    def test_every_fused_ordinal_from_the_thirties(self):
+        # ten + unit, in the four forms and the apocope of 1 and 3
+        for word, value in (("trigesimoprimero", "31"), ("trigesimoprimera", "31"), ("trigesimoprimer", "31"),
+                            ("trigesimosegundo", "32"), ("trigesimotercer", "33"), ("trigesimocuarta", "34"),
+                            ("trigesimoquinto", "35"), ("trigesimosexta", "36"), ("trigesimoséptimo", "37"),
+                            ("trigesimoctavo", "38"), ("trigesimonovena", "39"), ("cuadragesimosegundas", "42"),
+                            ("nonagesimonoveno", "99")):
+            with self.subTest(word=word):
+                self.assertEqual(read(f"el {word} mes", "es"), [(word, value, O)])
+
+    def test_the_teens_and_twenties_that_lacked_a_form(self):
+        # "decimonono" is "decimonoveno"; "vigesimotercer" before a masculine noun
+        self.assertEqual(read("el decimonono mes", "es"), [("decimonono", "19", O)])
+        self.assertEqual(read("la decimonona", "es"), [("decimonona", "19", O)])
+        self.assertEqual(read("el vigesimotercer mes", "es"), [("vigesimotercer", "23", O)])
+
+
 class TestGalician(unittest.TestCase):
     def test_e_joins_tens_and_units_and_cento_takes_no_e(self):
         # 200 + 30 + 4 = 234; 100 + 1 = 101
@@ -652,7 +670,6 @@ def test_es_the_range_guard_skips_an_article_after_entre(text, expected):
     assert read(text, "es") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/139")
 @pytest.mark.parametrize("text, expected", [
     ('el decimonono mes', [('decimonono', '19', O)]),
     ('el decimonona mes', [('decimonona', '19', O)]),
