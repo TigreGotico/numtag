@@ -449,7 +449,9 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
-                    and (cue.next is None or any(_starts(rest or "@end", w) for w in cue.next))):
+                    and (cue.next is None or any(_starts(rest, w) for w in cue.next)
+                         # "@end": the numeral and this word are the whole text
+                         or "@end" in cue.next and not rest and len(tokens) == 1 and all(c in cue.prev for c in before))):
                 return cue.then != "number"
         return True
 

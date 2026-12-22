@@ -22,7 +22,7 @@ The `zh` lexicon reads Chinese numbers written in Han numerals and in digits. Ch
 | Minus | "负" | CLDR 47 RBNF `zh`: `-x: 负→→;` |
 | Twenty | "廿": "廿一" is 21 | CLDR 47 RBNF `zh`: `21: 廿→→;` |
 | Financial numerals | "壹" to "玖", "拾", "佰" and "仟", inside a number or before "元": "壹佰" is 100 | CLDR 47 RBNF `zh`, `%spellout-cardinal-financial` |
-| Full-width digits | "１２" is 12, "１．５" is 1.5, "１，２３４" is 1234 | Unicode Character Database |
+| Full-width digits | "１２" is 12, "１．５" is 1.5. "，" is no group mark: "１，２３４" holds 1 and 234 | Unicode Character Database |
 
 ```python
 >>> from numtag import tag_numbers
@@ -38,7 +38,7 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 
 "几百", "好几百" and "几十" name no exact count and read no number. "数百" and "上百" read 100. A financial numeral reads only beside a place word or a currency word, because most of them are common words ("大陆", "队伍").
 
-"兆" also means mega, so it reads 10^12 only before a currency word or a lower group: "五兆流量" holds 5. "京" reads 10^16 only at the end of the text or before a currency word or a lower group.
+"兆" also means mega, so it reads 10^12 only before a currency word or an "亿" group: "五兆流量" holds 5. "京" reads 10^16 only where the numeral is the whole text, or before a currency word or a count of "兆". "百货大楼", "百货商店", "百货公司", "百货商场", "百货店" and "百姓" hold no number.
 
 ```python
 >>> [(m.text, m.value) for m in tag_numbers("我们一起去，一共十二万三千元。", "zh")]
