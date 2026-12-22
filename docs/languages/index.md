@@ -88,7 +88,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `oc` | yes | yes | yes | yes | 174 | 174 | 100.0% | [ibero.md](ibero.md) |
 | `pl` | yes | yes | yes | yes | 167 | 167 | 100.0% | [slavic.md](slavic.md) |
 | `ro` | yes | yes | yes | yes | 164 | 164 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `ru` | yes | yes | yes | yes | 227 | 226 | 99.6% | [slavic.md](slavic.md) |
+| `ru` | yes | yes | yes | yes | 229 | 228 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | yes | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | yes | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
 | `sq` | yes | no | no | yes | 170 | 170 | 100.0% |  |
