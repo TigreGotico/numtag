@@ -15,7 +15,7 @@ This page compares numtag with ovos-number-parser on accuracy. Both libraries re
 | Item | Value |
 |---|---|
 | ovos-number-parser | 0.24.62a1 from PyPI, `extract_number_spans(text, lang, ordinals=True)` |
-| Corpus | `tests/gold/`: 479 pt-PT rows, 470 pt-BR rows, 444 en rows |
+| Corpus | `tests/gold/`: 480 pt-PT rows, 470 pt-BR rows, 445 en rows |
 
 The parser runs with ordinals on, because that mode finds more of the gold mentions. The reports hold no version of numtag. [languages/index.md](languages/index.md) gives the numtag gold score of each language from `benchmarks/results.json`, which `scripts/language_table.py --measure` writes for the installed code.
 
@@ -39,15 +39,15 @@ Each run writes a JSON report and prints it. `docs/img/plot_benchmarks.py` reads
 
 A row is right when the set of (start, end, value) that the library gives equals the gold set. A gold mention marked `low_confidence` counts when the library reports it at all. A mention is found when the library gives the same span and value.
 
-![pt-PT: numtag 99.0 %, ovos-number-parser 81.0 %. pt-BR: numtag 98.9 %, ovos-number-parser 83.0 %. en: numtag 99.5 %, ovos-number-parser 80.6 %.](img/benchmarks.png)
+![pt-PT: numtag 99.0 %, ovos-number-parser 80.8 %. pt-BR: numtag 98.9 %, ovos-number-parser 83.0 %. en: numtag 99.6 %, ovos-number-parser 80.4 %.](img/benchmarks.png)
 
 `img/plot_benchmarks.py` makes this figure from `benchmarks/numtag.json` and `benchmarks/parser.json`.
 
 | Language | Rows | numtag rows right | parser rows right | Gold mentions | numtag found | parser found |
 |---|---|---|---|---|---|---|
-| pt-PT | 479 | 474 | 388 | 530 | 528 | 414 |
+| pt-PT | 480 | 475 | 388 | 531 | 529 | 414 |
 | pt-BR | 470 | 465 | 390 | 513 | 511 | 410 |
-| en | 444 | 442 | 358 | 486 | 485 | 400 |
+| en | 445 | 443 | 358 | 487 | 486 | 400 |
 
 `python docs/img/plot_benchmarks.py --check` compares each row of the table with the two reports. A script writes [languages/index.md](languages/index.md), which gives the numtag gold score of every language. The rows that numtag misses are in [languages/pt.md](languages/pt.md) and [languages/en.md](languages/en.md). The gold values come from sources and hand arithmetic, not from either library.
 

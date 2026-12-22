@@ -33,6 +33,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Galician "mil e" | [languages/ibero.md](languages/ibero.md#galician-mil-e) |
 | Spanish "punto" | [languages/ibero.md](languages/ibero.md#spanish-punto) |
 | Spanish ordinals in one word | [languages/ibero.md](languages/ibero.md#spanish-ordinals-in-one-word) |
+| A decimal count of parts | [languages/ibero.md](languages/ibero.md#a-decimal-count-of-parts) |
 | Kabyle: "n" between a count and a scale noun, and the decimal marker | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-n-between-a-count-and-a-scale-noun-and-the-decimal-marker) |
 | Kabyle clock hours | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#kabyle-clock-hours) |
 | A joiner prefix before a number | [languages/el-ar-he-fa-kab.md](languages/el-ar-he-fa-kab.md#a-joiner-prefix-before-a-number) |
