@@ -137,7 +137,7 @@ def test_an_unknown_case_raises_and_lists_the_cases_of_the_language():
 
 
 # (language, digits of the largest cardinal): hand-typed from the first value past it.
-ORDINAL_MAXIMA = [("da", 21), ("nb", 21), ("hi", 18), ("ne", 15), ("mwr", 14), ("id", 18), ("ms", 18)]
+ORDINAL_MAXIMA = [("da", 24), ("nb", 24), ("hi", 18), ("ne", 15), ("mwr", 14), ("id", 18), ("ms", 18)]
 
 
 @pytest.mark.parametrize(("lang", "figures"), ORDINAL_MAXIMA)
@@ -165,7 +165,7 @@ def test_the_largest_ordinal_of_id_spells_and_the_next_raises():
 
 
 FRACTIONS_ABOVE_THE_MAXIMUM = [("1/1" + "0" * 45, "en", 33), ("1" + "0" * 45 + "/3", "en", 33),
-                               ("1" + "0" * 45 + "/2", "de", 24), ("-1/1" + "0" * 45, "da", 21),
+                               ("1" + "0" * 45 + "/2", "de", 24), ("-1/1" + "0" * 45, "da", 24),
                                ("1/" + "9" * 19, "id", 18)]
 
 
@@ -294,7 +294,7 @@ def test_a_reading_that_the_language_lacks_raises_unsupported_form_error(value, 
 
 @pytest.mark.parametrize("value, lang, kwargs, maximum", [
     ("1" + "0" * 33, "en", {}, "9" * 33),
-    ("1" + "0" * 45, "da", {"form": "ordinal"}, "9" * 21),
+    ("1" + "0" * 45, "da", {"form": "ordinal"}, "9" * 24),
     ("1/1" + "0" * 45, "en", {}, "9" * 33),
     ("1000000", "eu", {"case": "inessive"}, "999999"),
 ])
