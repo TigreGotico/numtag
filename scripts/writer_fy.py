@@ -378,10 +378,10 @@ def ordinal_rules(inner=False):
         pattern = "the ordinal ending of the cardinal; " + ORD_SUFFIX
         if 22 <= n <= 29:
             pattern += ("; Table 1 prints «ienentwintich-ste» for 21, the form with the allomorph «twin-» of "
-                        "«tweintich» (numtag issue 790)")
+                        "«tweintich»")
         if n == 21:
             source = (ORD_TABLE + ": «ienentwintich-ste»; " + TWIN + ". The writer spells the allomorph «twin-» as «twein-» "
-                      "as the cardinal does: the reader reads no «twintich» (numtag issue 790)")
+                      "as the cardinal does")
         else:
             source = where(word, pattern, "ordinal") if n > 1 else ORD_TABLE + "; " + ORD_FIRST
         rules.append(R(n, word, source))
@@ -417,8 +417,8 @@ rulesets = {
     "ordinal-scale": {"source": ORD_LAST + " A part of «ordinal»: the rest after a scale word", "rules": ordinal_scale},
     "ordinal-inner": {"source": ORD_LAST + " A part of «ordinal»: the rest after a scale word keeps the count of one before a smaller scale word", "rules": ordinal_rules(inner=True)},
 }
-# A denominator has a part word from 3 to 99: the ordinal of the denominator. The reader reads a count of 2 or more before «hûndertste» or
-# «tûzenste» as the ordinal of a hundred or a thousand («twa hûndertste» is 200), so those two words follow the count 1 only.
+# A denominator has a part word from 3 to 99: the ordinal of the denominator. The writer gives «hûndertste» and
+# «tûzenste» after the count 1 only.
 # The count of 2 has no word, so any other denominator raises UnsupportedFormError.
 part = [rule for rule in ordinal_rules() if rule["value"] != "-x" and 3 <= int(rule["value"]) <= 99]
 part_one = ([R(2, "=%no-part=")] + part + [R(100, "hûndertste", "SILVER: no saved text prints «ien hûndertste»; " + ORD_TABLE),
@@ -428,8 +428,8 @@ PART_SOURCE = (FRACTION + "; " + FRACTION_ANY + ": the part word is the ordinal 
                "fy.wikipedia, «Arrival (film)» (revision 1228751; " + PAPERS + "fywiki_Arrival_film_rev1228751.json; wiki tier) prints "
                + wiki_quote("fywiki_Arrival_film_rev1228751.json", "ien tolfde part") + ". SILVER: no other saved text prints a part word above «achtste» "
                "(«ien alfde», «trije tweintichste», «ien hûndertste»); the denominators are 3 to 99, and 100 and 1000 after the count 1 only. "
-               "The reader reads «tweintich tredde» as an ordinal (numtag issue 796), so the numerators are 1 to 19, and «nul» before a part word as an ordinal "
-               "(numtag issue 797). The reader reads no other denominator as a part word, so the writer has no rule for it and raises UnsupportedFormError. "
+               "The writer gives the numerators 1 to 19 and no numerator 0. "
+               "The writer has no rule for another denominator and raises UnsupportedFormError. "
                "1/2 is «in heal» and 1/4 is «in kwart»; the writer has no other count of «heal»")
 rulesets["part"] = {"source": PART_SOURCE, "rules": part}
 rulesets["part-one"] = {"source": PART_SOURCE, "rules": part_one}
@@ -455,7 +455,7 @@ block = {
                            "(the page prints «en in heal» after the counts 2 and 5, and the form of 1.5 as «oardel»), and none prints a whole of 100 or more before «en in heal». The reader reads «ien miljoen en in heal» as 1500000, so a whole that ends in six zeros "
                            "has no words and the call raises UnsupportedFormError. "
                            "The writer gives no other mixed number: a fraction above 1 reads the numerator and the part word («njoggen achtste» for 9/8). "
-                           "The denominators are 3 to 99, and the numerators 1 to 19, the limits of the reader (numtag issues 796 and 797), and the writer's own."},
+                           "The denominators are 3 to 99, and the numerators 1 to 19, the limits of the writer."},
 }
 if "--silver" in sys.argv:
     print("PRINTED =", sorted(f for f in CHECKED if printed(f, INDEX)))

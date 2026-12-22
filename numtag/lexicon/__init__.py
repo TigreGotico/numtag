@@ -347,6 +347,9 @@ class Lexicon:
     # A plural ordinal that the count and the ordinal word compose stays the
     # ordinal, not the fraction ("двадцать третьих" is the 23rd, "десять третьих" is 10/3).
     ordinal_composes_by_place: bool = False
+    # A count below a thousand that a space sets apart from a part word is its numerator, not a part
+    # of one ordinal (fy "trije hûndertste" is 3/100, "trijehûndertste" 300th).
+    spaced_count_names_parts: bool = False
     # After a decimal marker a numerator and a power-of-ten denominator
     # give the decimals ("öt egész két tized" is 5.2).
     decimal_fraction: bool = False
@@ -723,6 +726,7 @@ DEFAULT_SETTINGS = {
     "whole_count_before_part": False,
     "fraction_one_ending_is_singular": False,
     "ordinal_composes_by_place": False,
+    "spaced_count_names_parts": False,
     "decimal_fraction": False,
     "glued_denominators": False,
     "spaced_denominator_counts": False,
@@ -1332,6 +1336,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         whole_count_before_part=settings["whole_count_before_part"],
         fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
         ordinal_composes_by_place=settings["ordinal_composes_by_place"],
+        spaced_count_names_parts=settings["spaced_count_names_parts"],
         decimal_fraction=settings["decimal_fraction"],
         glued_denominators=settings["glued_denominators"],
         spaced_denominator_counts=settings["spaced_denominator_counts"],

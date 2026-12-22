@@ -489,6 +489,19 @@
    "source": "CLDR RBNF da (unicode-rbnf 2.4.1 data, da.xml), %spellout-cardinal-common: \"1000000000000000: billiard[ →→]\", \"2000000000000000: ←← billiarder[ →→]\""
   },
   {
+   "word": "trilliard",
+   "role": "scale_noun",
+   "value": 21,
+   "source": "Den Danske Ordbog, «trilliard» (Papers/Languages/Germanic/Danish/wayback_ddo_trilliard.html): \"(an)tallet 10 21 (et ettal efterfulgt af 21 nuller); tusind trillioner\""
+  },
+  {
+   "word": "trilliarder",
+   "role": "scale_noun",
+   "value": 21,
+   "plural": true,
+   "source": "Den Danske Ordbog, «trilliard» (Papers/Languages/Germanic/Danish/wayback_ddo_trilliard.html): \"(an)tallet 10 21 (et ettal efterfulgt af 21 nuller); tusind trillioner\""
+  },
+  {
    "word": "trillion",
    "role": "scale_noun",
    "rank": 3,
@@ -949,6 +962,18 @@
    "source": "CLDR RBNF da (unicode-rbnf 2.4.1 data, da.xml), %spellout-ordinal-common: 100 → \"hundredede\", 1000000 → \"millionte\", 1000000000 → \"milliardte\", 1000000000000 → \"billionte\", 1000000000000000 → \"billiardte\""
   },
   {
+   "word": "trillionte",
+   "role": "ordinal_scale",
+   "value": "trillion",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «trillionte»"
+  },
+  {
+   "word": "trilliardte",
+   "role": "ordinal_scale",
+   "value": "trilliard",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «trilliardte»"
+  },
+  {
    "word": "billiardte",
    "role": "ordinal_scale",
    "value": "billiard",
@@ -1254,6 +1279,14 @@
   {"word": "nioghalvfemsindstyvendedele", "role": "denominator", "value": "99", "plural": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende\""},
   {"word": "milliontedel", "role": "denominator", "value": "1000000", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\""},
   {"word": "milliontedele", "role": "denominator", "value": "1000000", "plural": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\""},
+  {"word": "billiontedel", "role": "denominator", "value": "1000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «billiontedel»"},
+  {"word": "billiontedele", "role": "denominator", "value": "1000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «billiontedele»"},
+  {"word": "billiardtedel", "role": "denominator", "value": "1000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «billiardtedel»"},
+  {"word": "billiardtedele", "role": "denominator", "value": "1000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «billiardtedele»"},
+  {"word": "trilliontedel", "role": "denominator", "value": "1000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliontedel»"},
+  {"word": "trilliontedele", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliontedele»"},
+  {"word": "trilliardtedel", "role": "denominator", "value": "1000000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliardtedel»"},
+  {"word": "trilliardtedele", "role": "denominator", "value": "1000000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliardtedele»"},
   {"word": "milliardtedel", "role": "denominator", "value": "1000000000", "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\""},
   {"word": "milliardtedele", "role": "denominator", "value": "1000000000", "plural": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\""},
   {"word": "førstedel", "role": "denominator", "value": "1", "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"},
@@ -1307,7 +1340,9 @@
         {"value": "1000000000000000", "text": "en billiard[ →%cardinal-c-scale→];"},
         {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-c-scale→];"},
         {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-c-scale→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-c-scale→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-c-scale→];"},
+        {"value": "1000000000000000000000", "text": "en trilliard[ →%cardinal-c-scale→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← trilliarder[ →%cardinal-c-scale→];"}
       ]},
       "cardinal-n": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"1: et;\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1352,7 +1387,9 @@
         {"value": "1000000000000000", "text": "en billiard[ →%cardinal-n-scale→];"},
         {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-n-scale→];"},
         {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-n-scale→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-n-scale→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-n-scale→];"},
+        {"value": "1000000000000000000000", "text": "en trilliard[ →%cardinal-n-scale→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← trilliarder[ →%cardinal-n-scale→];"}
       ]},
       "cardinal-c-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\"", "rules": [
         {"value": "0", "text": "og =%cardinal-c=;"},
@@ -1475,7 +1512,9 @@
         {"value": "1000000000000000", "text": "[en ]billiard→%ordinal-c-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-c-scales→;"},
         {"value": "1000000000000000000", "text": "[en ]trillion→%ordinal-c-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-c-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-c-scales→;"},
+        {"value": "1000000000000000000000", "text": "[en ]trilliard→%ordinal-c-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-c-scales→;"}
       ]},
       "ordinal-c-inner": {"source": "a part of ordinal-c", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1514,7 +1553,9 @@
         {"value": "1000000000000000", "text": "en billiard→%ordinal-c-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-c-scales→;"},
         {"value": "1000000000000000000", "text": "en trillion→%ordinal-c-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-c-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-c-scales→;"},
+        {"value": "1000000000000000000000", "text": "en trilliard→%ordinal-c-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-c-scales→;"}
       ]},
       "ordinal-c-de": {"source": "a part of ordinal-c", "rules": [
         {"value": "0", "text": ";"},
@@ -1572,7 +1613,9 @@
         {"value": "1000000000000000", "text": "[en ]billiard→%ordinal-n-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-n-scales→;"},
         {"value": "1000000000000000000", "text": "[en ]trillion→%ordinal-n-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-n-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-n-scales→;"},
+        {"value": "1000000000000000000000", "text": "[en ]trilliard→%ordinal-n-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-n-scales→;"}
       ]},
       "ordinal-n-inner": {"source": "a part of ordinal-n", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1611,7 +1654,9 @@
         {"value": "1000000000000000", "text": "en billiard→%ordinal-n-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-n-scales→;"},
         {"value": "1000000000000000000", "text": "en trillion→%ordinal-n-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-n-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-n-scales→;"},
+        {"value": "1000000000000000000000", "text": "en trilliard→%ordinal-n-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-n-scales→;"}
       ]},
       "ordinal-n-de": {"source": "a part of ordinal-n", "rules": [
         {"value": "0", "text": ";"},
@@ -1669,7 +1714,9 @@
         {"value": "1000000000000000", "text": "[en ]billiard→%ordinal-long-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-long-scales→;"},
         {"value": "1000000000000000000", "text": "[en ]trillion→%ordinal-long-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-long-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-long-scales→;"},
+        {"value": "1000000000000000000000", "text": "[en ]trilliard→%ordinal-long-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-long-scales→;"}
       ]},
       "ordinal-long-inner": {"source": "a part of ordinal-long", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1708,7 +1755,9 @@
         {"value": "1000000000000000", "text": "en billiard→%ordinal-long-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-long-scales→;"},
         {"value": "1000000000000000000", "text": "en trillion→%ordinal-long-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-long-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-long-scales→;"},
+        {"value": "1000000000000000000000", "text": "en trilliard→%ordinal-long-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-long-scales→;"}
       ]},
       "ordinal-long-de": {"source": "a part of ordinal-long", "rules": [
         {"value": "0", "text": ";"},
@@ -1762,7 +1811,9 @@
         {"value": "1000000000000000", "text": "billiardte[og→%ordinal-c→]del;"},
         {"value": "2000000000000000", "text": "←%denominator-count←billiardte[og→%ordinal-c→]del;"},
         {"value": "1000000000000000000", "text": "trillionte[og→%ordinal-c→]del;"},
-        {"value": "2000000000000000000", "text": "←%denominator-count←trillionte[og→%ordinal-c→]del;"}
+        {"value": "2000000000000000000", "text": "←%denominator-count←trillionte[og→%ordinal-c→]del;"},
+        {"value": "1000000000000000000000", "text": "trilliardte[og→%ordinal-c→]del;"},
+        {"value": "2000000000000000000000", "text": "←%denominator-count←trilliardte[og→%ordinal-c→]del;"}
       ]},
       "denominator-count": {"source": "SILVER: \"en halv\" and \"tre halve\" (Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «halv»: \"fx en halv\"); a denominator past 100 with a rest is one word with \"og\" (\"hundredeogførstedel\")", "rules": [
         {"value": "0", "text": "nul;"},
@@ -1797,7 +1848,7 @@
         {"value": "200", "text": "←←hundrede[og→→];"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-c", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-c", "reason": "standard"}, {"ruleset": "ordinal-long", "reason": "variant_spelling"}], "gender": {"neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-c", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-c", "reason": "standard"}, {"ruleset": "ordinal-long", "reason": "variant_spelling"}], "gender": {"neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-common x.x: \"←← komma →→\"."},
     "scientific": {"times": "gange ti i", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
     "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "dele"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-c", "source": "Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «tredjedel»: \"fx to tredjedele = 2/3\"; «fjerdedel»: \"fx tre fjerdedele = 3/4\". sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\". SILVER: \"en halv\" and \"tre halve\" (Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «halv»: \"fx en halv\"); a denominator past 100 with a rest is one word with \"og\" (\"hundredeogførstedel\")."}

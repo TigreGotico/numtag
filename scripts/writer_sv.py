@@ -40,7 +40,7 @@ PART = {3: "tredjedel", 4: "fjärdedel", 5: "femtedel", 6: "sjättedel", 7: "sju
         10: "tiondel", 11: "elftedel", 12: "tolftedel"}
 # 10^exponent, singular, plural: the scale_noun entries of sv.json (long scale).
 SCALES = [(6, "miljon", "miljoner"), (9, "miljard", "miljarder"), (12, "biljon", "biljoner"),
-          (15, "biljard", "biljarder"), (18, "triljon", "triljoner")]
+          (15, "biljard", "biljarder"), (18, "triljon", "triljoner"), (21, "triljard", "triljarder")]
 
 
 def R(value, text, source=None):
@@ -112,7 +112,7 @@ SOURCES = {
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
-maximum = "9" * 21
+maximum = "9" * 24
 block = {
     "source": CLDR + ". Swedish counts in the long scale of this lexicon: \"miljard\" for 10^9, \"biljon\" for 10^12.",
     "rulesets": rulesets,

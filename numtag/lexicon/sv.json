@@ -398,6 +398,19 @@
    "source": "CLDR RBNF sv (unicode-rbnf 2.4.1 data, sv.xml), %spellout-numbering: \"1000000000000000: en biljard[ →→]\", \"2000000000000000: ←%spellout-cardinal-reale← biljarder[ →→]\""
   },
   {
+   "word": "triljard",
+   "role": "scale_noun",
+   "value": 21,
+   "source": "sv.wiktionary, «triljard» (Papers/Languages/Germanic/Swedish/wiktionary_sv_triljard_3782320.html; wiki tier)"
+  },
+  {
+   "word": "triljarder",
+   "role": "scale_noun",
+   "value": 21,
+   "plural": true,
+   "source": "sv.wiktionary, «triljard» (Papers/Languages/Germanic/Swedish/wiktionary_sv_triljard_3782320.html; wiki tier)"
+  },
+  {
    "word": "triljon",
    "role": "scale_noun",
    "rank": 3,
@@ -821,6 +834,18 @@
    "source": "CLDR RBNF sv (unicode-rbnf 2.4.1 data, sv.xml), %spellout-ordinal-masculine: 100 → \"etthundrade\", 1000 → \"ettusende\", 1000000 → \"en miljonte\", 1000000000 → \"en miljardte\", 1000000000000 → \"en biljonte\", 1000000000000000 → \"en biljardte\""
   },
   {
+   "word": "triljonte",
+   "role": "ordinal_scale",
+   "value": "triljon",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «triljonte»"
+  },
+  {
+   "word": "triljardte",
+   "role": "ordinal_scale",
+   "value": "triljard",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «triljardte»"
+  },
+  {
    "word": "biljardte",
    "role": "ordinal_scale",
    "value": "biljard",
@@ -872,6 +897,14 @@
   {"word": "nittiondelar", "role": "denominator", "value": "90", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "miljontedel", "role": "denominator", "value": "1000000", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "miljontedelar", "role": "denominator", "value": "1000000", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
+  {"word": "biljontedel", "role": "denominator", "value": "1000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «biljontedel»"},
+  {"word": "biljontedelar", "role": "denominator", "value": "1000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «biljontedelar»"},
+  {"word": "biljardtedel", "role": "denominator", "value": "1000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «biljardtedel»"},
+  {"word": "biljardtedelar", "role": "denominator", "value": "1000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «biljardtedelar»"},
+  {"word": "triljontedel", "role": "denominator", "value": "1000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «triljontedel»"},
+  {"word": "triljontedelar", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «triljontedelar»"},
+  {"word": "triljardtedel", "role": "denominator", "value": "1000000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «triljardtedel»"},
+  {"word": "triljardtedelar", "role": "denominator", "value": "1000000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «triljardtedelar»"},
   {"word": "miljardtedel", "role": "denominator", "value": "1000000000", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "miljardtedelar", "role": "denominator", "value": "1000000000", "plural": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\"; secondary source"},
   {"word": "förstadel", "role": "denominator", "value": "1", "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
@@ -927,7 +960,9 @@
         {"value": "1000000000000000", "text": "en biljard[ →→];"},
         {"value": "2000000000000000", "text": "←%cardinal-c← biljarder[ →→];"},
         {"value": "1000000000000000000", "text": "en triljon[ →→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← triljoner[ →→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← triljoner[ →→];"},
+        {"value": "1000000000000000000000", "text": "en triljard[ →→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← triljarder[ →→];"}
       ]},
       "numbering-in": {"source": "a part of numbering", "rules": [
         {"value": "0", "text": "noll;"},
@@ -1008,7 +1043,9 @@
         {"value": "1000000000000000", "text": "en biljard[ →→];"},
         {"value": "2000000000000000", "text": "←%cardinal-c← biljarder[ →→];"},
         {"value": "1000000000000000000", "text": "en triljon[ →→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← triljoner[ →→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← triljoner[ →→];"},
+        {"value": "1000000000000000000000", "text": "en triljard[ →→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← triljarder[ →→];"}
       ]},
       "cardinal-c-in": {"source": "a part of cardinal-c", "rules": [
         {"value": "0", "text": "noll;"},
@@ -1114,7 +1151,9 @@
         {"value": "1000000000000000", "text": "[en ]biljard→%ordinal-te→;"},
         {"value": "2000000000000000", "text": "←%cardinal-c← biljard→%ordinal-teer→;"},
         {"value": "1000000000000000000", "text": "[en ]triljon→%ordinal-te→;"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← triljon→%ordinal-teer→;"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← triljon→%ordinal-teer→;"},
+        {"value": "1000000000000000000000", "text": "[en ]triljard→%ordinal-te→;"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← triljard→%ordinal-teer→;"}
       ]},
       "ordinal-in": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "nollte;"},
@@ -1201,7 +1240,9 @@
         {"value": "1000000000000000", "text": "[en ]biljard→%ordinal-m-te→;"},
         {"value": "2000000000000000", "text": "←%cardinal-c← biljard→%ordinal-m-teer→;"},
         {"value": "1000000000000000000", "text": "[en ]triljon→%ordinal-m-te→;"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← triljon→%ordinal-m-teer→;"}
+        {"value": "2000000000000000000", "text": "←%cardinal-c← triljon→%ordinal-m-teer→;"},
+        {"value": "1000000000000000000000", "text": "[en ]triljard→%ordinal-m-te→;"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-c← triljard→%ordinal-m-teer→;"}
       ]},
       "ordinal-m-in": {"source": "a part of ordinal-m", "rules": [
         {"value": "0", "text": "nollte;"},
@@ -1282,7 +1323,9 @@
         {"value": "1000000000000000", "text": "biljardte→%denominator-de→;"},
         {"value": "2000000000000000", "text": "←%t←biljardte→%denominator-de→;"},
         {"value": "1000000000000000000", "text": "triljonte→%denominator-de→;"},
-        {"value": "2000000000000000000", "text": "←%t←triljonte→%denominator-de→;"}
+        {"value": "2000000000000000000", "text": "←%t←triljonte→%denominator-de→;"},
+        {"value": "1000000000000000000000", "text": "triljardte→%denominator-de→;"},
+        {"value": "2000000000000000000000", "text": "←%t←triljardte→%denominator-de→;"}
       ]},
       "denominator-nde": {"source": "a part of denominator", "rules": [
         {"value": "0", "text": "ndel;"},
@@ -1293,7 +1336,7 @@
         {"value": "1", "text": "=%denominator=;"}
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "numbering", "reason": "standard"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal", "reason": "variant_spelling"}]}, "minimum": "0", "maximum": "999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "numbering", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-c", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-c", "reason": "standard"}], "neuter": [{"ruleset": "numbering", "reason": "standard"}]}, "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}, {"ruleset": "ordinal", "reason": "variant_spelling"}]}, "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-numbering x.x: \"←← komma →→\"."},
     "scientific": {"times": "gånger tio upphöjt till", "source": "Not checked against a grammar."},
     "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halva", "del": "delar"}, "named": {"2": "halv", "100": "hundradel", "1000": "tusendel", "1000000": "miljontedel"}, "denominator": "{cardinal}del", "ruleset": "denominator", "numerator": "cardinal-c", "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". SILVER: en.wikipedia only; \"tre halva\" is not shown."}
