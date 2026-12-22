@@ -4,8 +4,8 @@ usage: python scripts/writer_zh.py zh [--check]
 
 scripts/cldr/<lang>.xml is common/rbnf/<lang>.xml of the CLDR release-47 tag. The
 rule sets are copied rule by rule, without the decimal rules and the digit
-fallback. The lexicon reads no word above 億/亿 (10^8), so the forms stop
-below 兆 (10^12).
+fallback. The lexicon reads no word above 京 (10^16), so the forms stop
+below 10^20.
 """
 import re
 import sys
@@ -31,7 +31,7 @@ FRACTION = {
            "mext2017_shogakko_gakushu_shido_yoryo_kaisetsu_sansu.pdf), printed page 106: \"は「二分の一」と読む\". "
            "The same pattern for other fractions is SILVER: no saved source shows another."),
 }
-MAXIMUM = "9" * 12
+MAXIMUM = "9" * 20
 WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
 
 
@@ -69,7 +69,7 @@ def write(lang: str, check: bool) -> None:
              "source": f"{cldr} %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): "
                        "\"1: 〇=%spellout-numbering=;\""}]
     forms["ordinal"]["minimum"] = "0"
-    block = {"source": cldr + ". The forms stop below 10^12: the lexicon reads no 兆 or 京.",
+    block = {"source": cldr + ". The forms stop below 10^20.",
              "rulesets": rulesets, "forms": forms,
              "decimal": {"word": None, "places": 3,
                          "source": f"{cldr}, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal "

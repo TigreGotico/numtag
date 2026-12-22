@@ -398,15 +398,13 @@ def test_yizao_after_weekday_reads_only_its_own_numeral():
 
 
 # A bare 百 reads only after a cue of cued_number: before a scale word or
-# 余/多, or after 数/上/几. Attested rows from UD_Chinese-GSDSimp (master
+# 余/多, or after a numeral. Attested rows from UD_Chinese-GSDSimp (master
 # b79a1c2f, CC BY-SA 4.0): train-s1332, train-s597, train-s440. Values:
 # 百 = 100; 百亿 = 100 x 10^8; 百万 = 100 x 10^4.
 @pytest.mark.parametrize("text, expected", [
     ("连坐者达百余人", [("百", "100", C)]),
     ("总预算超过百亿美元", [("百亿", "10000000000", C)]),
-    ("百万的坦克雄师", [("百万", "1000000", C)]),
-    ("数百个", [("百", "100", C)]),
-    ("上百个", [("百", "100", C)])])
+    ("百万的坦克雄师", [("百万", "1000000", C)])])
 def test_cued_bare_bai_reads_100(text, expected):
     assert zh(text) == expected
 
@@ -416,6 +414,8 @@ def test_cued_bare_bai_reads_100(text, expected):
 @pytest.mark.parametrize("text, expected", [
     ("老百姓", []), ("百姓", []), ("百货", []), ("百度", []), ("百合", []),
     ("百分比", []), ("百家", []), ("百花齐放", []), ("千百", [("千", "1000", C)]),
+    # "several hundred" names no exact count
+    ("数百个", []), ("上百个", []), ("好几百", []),
     ("百分之五十八", [("百分之五十八", "0.58", "fraction")])])
 def test_uncued_bai_is_no_count(text, expected):
     assert zh(text) == expected
@@ -444,7 +444,6 @@ def test_digit_bai_duo_wan_is_approximate_3000000():
     assert [m[:2] for m in zh("该车在10年间销售了3百多万辆。")] == [("10", "10"), ("3百多万", "3000000")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#506: a spaced 一 before 百 reads 100")
 def test_zh_a_spaced_yi_before_bai_is_one_hundred():
     # 1 x 100 = 100
     assert read("一 百", "zh") == [("一 百", "100", C)]

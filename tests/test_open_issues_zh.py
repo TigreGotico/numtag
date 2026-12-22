@@ -10,6 +10,5 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#483: zh/ja: follow-ups to the abbreviated last place (一百五)")
 def test_space_separates_two_numbers_in_zh():
     assert values("一百 五", "zh") == ["100", "5"]

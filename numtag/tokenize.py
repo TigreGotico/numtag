@@ -429,7 +429,7 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
                     script: Script, cues: dict, cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
     """Each word cut into the longest number word or unspaced word at each
     letter, or the letter alone where none starts. An unspaced word right after
-    a number word is not cut, so "万一" stays out of "一万一千", and neither is
+    a number word is not cut where it starts with a number word, so "万一" stays out of "一万一千", and neither is
     a cued word whose first matching cue says "number". A cued number word
     with no "number" cue reads as a word.
     Each piece after the
@@ -440,7 +440,8 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
     found: list[Token] = []
 
     def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
-        prev = found[-1].norm if found and linked else None
+        # a cue sees the word before across a space, as in space-segmented "一 百"
+        prev = found[-1].norm if found and (linked or spaced) else None
         before = script.fold(word[:end - len(key)])
         rest = script.fold(word[end:])
         if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
@@ -457,11 +458,12 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
             found.append(token)
             continue
         word, k, after_number = token.text, 0, False
+        spaced = token.gap.isspace()
         linked = token.attached or (token.gap == "" and bool(found))
         while k < len(word):
             size = next((n for n in range(min(longest, len(word) - k), 1, -1)
                          if (key := script.fold(word[k:k + n])) in number_words
-                         or (key in unspaced and not after_number
+                         or (key in unspaced and (not after_number or key not in cues and key[0] not in number_words)
                              and cut_whole(key, word, k + n, index, linked or k > 0))), 1)
             piece = word[k:k + size]
             key = script.fold(piece)

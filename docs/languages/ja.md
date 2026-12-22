@@ -16,10 +16,12 @@ The `ja` lexicon reads Japanese numbers written in Han numerals and in digits. J
 |---|---|---|
 | Digits | "〇" (0), "一" to "九" (1 to 9), and "零" (0) | CLDR 47 RBNF `ja`, `%spellout-cardinal`. "零" from `%spellout-cardinal-financial` |
 | Tens | "十" alone or after a digit: "十二" is 12, "二十五" is 25 | CLDR 47 RBNF `ja`: `10: 十[→→];`, `20: ←←十[→→];` |
-| Places | "百" (100) and "千" (1000), alone or after a digit. "万" (10^4) and "億" (10^8) after a count | CLDR 47 RBNF `ja`: `100: 百[→→];`, `200: ←←百[→→];`, `10000: ←←万[→→];` |
+| Places | "百" (100) and "千" (1000), alone or after a digit. "万" (10^4), "億" (10^8), "兆" (10^12) and "京" (10^16) after a count | CLDR 47 RBNF `ja`: `100: 百[→→];`, `200: ←←百[→→];`, `10000: ←←万[→→];` |
 | Empty places | no mark: "百五" is 105, "千十" is 1010 | CLDR 47 RBNF `ja`: `100: 百[→→];` |
 | Ordinals | "第" before a number: "第三" is 3rd | CLDR 47 RBNF `ja`: `0: 第=%spellout-numbering=;` |
 | Minus | "マイナス" | CLDR 47 RBNF `ja`: `-x: マイナス→→;` |
+| Financial numerals | "壱", "弐", "参", "伍" and "拾", inside a number or before "円": "壱万円" holds 10000 | CLDR 47 RBNF `ja`, `%spellout-cardinal-financial` |
+| Full-width digits | "１２" is 12 | Unicode Character Database |
 
 ```python
 >>> from numtag import tag_numbers
@@ -31,11 +33,11 @@ The `ja` lexicon reads Japanese numbers written in Han numerals and in digits. J
 
 A word that holds a numeral and names no number reads nothing. The lexicon lists these words in `unspaced_word`: "一緒" (together), "一昨日" (the day before yesterday), "一応" and "一体". "十分" (enough) reads no number, except after the hour word "時": "3時十分" holds 3 and 10.
 
+Other such words are "一般", "一時停止", "千葉", "四国" and "九州". "十分間" (ten minutes) reads 10. A financial numeral alone reads no number, because most of them are common words ("参加"). "京" reads no number in "京都", and "兆" reads none in "兆候".
+
 ## Limits
 
 - "・" is the decimal mark of CLDR, and numtag reads no decimal.
-- numtag reads no "兆" (10^12) and no "京" (10^16). The writer writes numbers below 10^12.
-- The financial numerals ("壱", "弐", "参", "拾") read no number.
 - The words of `unspaced_word` are glosses after デジタル大辞泉, with no saved copy quoted. They are marked SILVER in the lexicon.
 
 ---

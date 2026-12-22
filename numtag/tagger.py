@@ -500,7 +500,8 @@ def place_of(lexicon: Lexicon, word: str) -> int | None:
 def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
     """The place of the word before a last lone digit that takes the next
     lower place: zh "一百五" gives 2, as 五 stands for 50."""
-    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits:
+    # a space before the digit starts a new number: "一百 五" is 100 and 5
+    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits or words[-1].gap.isspace():
         return None
     if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
         return None
