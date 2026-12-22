@@ -15,7 +15,7 @@ The input is the last call of `tag_numbers`, `spell` or another public function 
 To add a defect, write a test that fails today and mark it with `pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, and that this page lists it.
 
 
-427 strict xfails name 181 open issues.
+421 strict xfails name 180 open issues.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
@@ -217,12 +217,6 @@ To add a defect, write a test that fails today and mark it with `pytest.mark.xfa
 | [#393](https://github.com/TigreGotico/numtag/issues/393) | en | `spell('1000', form='ordinal')` | `['one thousandth', 'thousandth']` | `['thousandth']` | `tests/test_open_issues_en.py::test_bare_ordinal_is_a_variant` |
 | [#393](https://github.com/TigreGotico/numtag/issues/393) | en | `spell('1000000', form='ordinal')` | `['one millionth', 'millionth']` | `['millionth']` | `tests/test_open_issues_en.py::test_bare_ordinal_is_a_variant` |
 | [#401](https://github.com/TigreGotico/numtag/issues/401) | pt-PT | `o segundo milésimo` | `[('segundo milésimo', '2000', 'ordinal')]` | `[('segundo', '2', 'ordinal'), ('milésimo', '1000', 'ordinal')]` | `tests/test_grammar_pt.py::test_pt_pt_segundo_milesimo_is_the_ordinal_2000` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | acw | `يوم الاتنين` | `[]` | `['2']` | `tests/test_open_issues_ar.py::test_monday_is_not_a_number_in_a_lect` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | arz | `الموعد يوم الاتنين الجاي` | `[]` | `['2']` | `tests/test_open_issues_ar.py::test_monday_is_not_a_number_in_a_lect` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | arz | `يوم الاتنين` | `[]` | `['2']` | `tests/test_open_issues_ar.py::test_monday_is_not_a_number_in_a_lect` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | ar | `الموعد يوم التلات الجاي` | `[]` | `['3']` | `tests/test_open_issues_ar.py::test_weekday_name_is_not_a_number` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | ar | `يوم التلات` | `[]` | `['3']` | `tests/test_open_issues_ar.py::test_weekday_name_is_not_a_number` |
-| [#413](https://github.com/TigreGotico/numtag/issues/413) | ar | `يوم التلات مية ريال` | `['100']` | `['300']` | `tests/test_open_issues_ar.py::test_weekday_name_is_not_a_number` |
 | [#418](https://github.com/TigreGotico/numtag/issues/418) | eu | `spell('1', form='ordinal')` | `holds 'lehenengo'` | `[]` | `tests/test_open_issues_eu.py::test_ordinal_one_has_the_variant_lehenengo` |
 | [#421](https://github.com/TigreGotico/numtag/issues/421) | kab | `Ass-a, rebɛa ɣef tnac seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yella ugeffur d aṭas.` | `[('rebɛa ɣef tnac', '4/12', 'fraction')]` | `[('rebɛa', '4', 'cardinal'), ('tnac', '12', 'cardinal')]` | `tests/test_grammar_kab.py::test_kab_a_count_over_a_count_is_a_fraction` |
 | [#421](https://github.com/TigreGotico/numtag/issues/421) | kab | `Ass-a, sdis ɣef tmanya seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yewwi-d ugeffur.` | `[('sdis ɣef tmanya', '6/8', 'fraction')]` | `[('sdis', '6', 'cardinal'), ('tmanya', '8', 'cardinal')]` | `tests/test_grammar_kab.py::test_kab_a_count_over_a_count_is_a_fraction` |
