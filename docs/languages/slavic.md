@@ -246,6 +246,17 @@ A word of vague quantity right before a scale word takes the place of its count.
 
 > Hrvatski jezični portal, "više": "6. (čega) neodređena količina a. ob. veća od četiri, a manja od desetak; nekoliko [više milijuna ljudi]".
 
+A vague word before "sto" counts the hundred, so "nekoliko sto tisuća" is no number. The `vague_hundred` list of the lexicon holds "sto". "par" (a few) and "desetak" (about ten) are vague words too.
+
+```python
+>>> read("Došlo je nekoliko sto tisuća ljudi.", "hr")
+[]
+>>> read("Treba par milijuna.", "hr")
+[]
+>>> read("Došlo je sto tisuća ljudi.", "hr")
+[('sto tisuća', '100000')]
+```
+
 A clitic of the `vague_clitic` list may stand between the vague word and the scale word: "nekoliko je tisuća puta dalje" holds no number. The reading follows the vague word and ignores the case of the scale word. So "Puno je milijun eura" also reads no number, although "milijun" there is a singular form that counts one million. This is a known trade-off.
 
 ```python

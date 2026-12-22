@@ -342,6 +342,9 @@ class Grammar:
                              and (not self.tokens[start - 1].is_digits or self._plural_scale(start))):
                 return True, i
         before = end - 1
+        # "nekoliko sto tisuća": the vague word counts the hundred before the scale word
+        if self._is_word(before, self.lex.vague_hundreds) and self._vague_step(before)[0]:
+            return True, i
         if any(e.role in AMOUNT_ROLES for e in self._entries(before)):
             return None, before
         return False, i
@@ -596,7 +599,8 @@ class Grammar:
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
-                 if e.value != "100" or self._goes_on(i, e) or not self._vague_step(i)[0]]
+                 if e.value != "100" or self._goes_on(i, e) and not self._is_word(i, self.lex.vague_hundreds)
+                 or not self._vague_step(i)[0]]
         if not multiplied:
             return found
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)

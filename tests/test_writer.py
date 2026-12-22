@@ -4478,7 +4478,6 @@ class TestCroatian(unittest.TestCase):
     def ordinal(self, value, **options) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL, **options)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#747: «dva cijela i pedeset» reads as two cardinals")
     def test_a_decimal_with_the_whole_word_reads_back(self):
         # HJP, «cio»: «[ jedno cijelo i dvadeset ; dva cijela i pedeset ]»
         self.assertEqual([float(m.value) for m in tag_numbers("dva cijela i pedeset", "hr")], [2.5])

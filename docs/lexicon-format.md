@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `34`. Required. |
+| `format_version` | The integer `35`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 34. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 35. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -200,6 +200,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `denominator_first_particle` | no | Particles that stand between a denominator before them and a numerator after them: zh "三分之一" is 1/3, ja "三分の一" is 1/3. A particle may span more than one token. | zh: `["分之"]`; ja: `["分の"]` |
 | `cued_number` | no | With `word_spaces` `false`: number words that read only after a cue. The item holds `value`, `source` and `context`, a list of cues as in `unspaced_cued_word`, with a `then` of `"number"` or `"word"`. The tokenizer uses the first cue that matches. With `"number"`, the word reads with its entries. With `"word"` or no match, the word reads as a word, also next to another number word. Each word also needs an entry that gives its value. | zh: 百 is 100 in "百余人" and "数百个", and a word in "百姓" |
 | `vague_clitic` | no | A clitic that may stand between a vague quantifier and the scale word ("je" in "nekoliko je tisuća"). | hr: `["sam", "si", "je"]` |
+| `vague_hundred` | no | A hundred word that a vague quantity word right before it counts, so it names no number before a scale word ("nekoliko sto tisuća"). | hr: `["sto"]` |
 | `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
 
 ## Inflection classes

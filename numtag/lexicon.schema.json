@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 34",
+  "title": "numtag lexicon, format version 35",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 34
+      "const": 35
     },
     "extends": {
       "type": "string"
@@ -152,6 +152,7 @@
         "roman_title": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "roman_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "vague_clitic": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "vague_hundred": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "word_apostrophe": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "unspaced_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "unspaced_cued_word": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "context": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/cue_words"}, {"properties": {"then": {"enum": ["number", "word"]}}}]}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

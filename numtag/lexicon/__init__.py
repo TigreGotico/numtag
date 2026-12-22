@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 34
+FORMAT_VERSION = 35
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -455,6 +455,8 @@ class Lexicon:
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
+    # "sto" in "nekoliko sto tisuća": a hundred word that a vague word right before it counts.
+    vague_hundreds: frozenset[str] = frozenset()
     # "a" in "a noua": the word before an ordinal that needs an article.
     ordinal_articles: frozenset[str] = frozenset()
     # The article follows its noun ("etxe bat"), so it is weak after a word.
@@ -748,6 +750,7 @@ DEFAULT_WORDS = {
     "count_of": [],
     "one_after_noun": [],
     "vague_clitic": [],
+    "vague_hundred": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -1305,6 +1308,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
+        vague_hundreds=frozenset(fold(w) for w in words["vague_hundred"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],
         fraction_after_scale=settings["fraction_after_scale"],

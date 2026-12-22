@@ -96,6 +96,24 @@ class TestScales(unittest.TestCase):
         # "dvjesto" is two hundred in one word, so the vague word before it takes no count away: 200
         self.assertEqual(read("nekoliko dvjesto ljudi", "hr"), [("dvjesto", "200", C)])
 
+    def test_croatian_a_vague_word_counts_the_hundred(self):
+        # a few hundred thousand is no exact number; the same words without "nekoliko" are 100 x 1000
+        for text in ("nekoliko sto tisuća ljudi", "nekoliko sto milijuna eura", "Nekoliko je sto tisuća ljudi"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "hr"), [])
+        self.assertEqual(read("sto tisuća ljudi", "hr"), [("sto tisuća", "100000", C)])
+
+    def test_croatian_a_few_and_about_ten_are_no_count(self):
+        # Wiktionary: "par" is "few, handful, several", "desetak" is "around ten"
+        for text in ("par milijuna", "desetak milijuna", "par tisuća ljudi"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "hr"), [])
+
+    def test_croatian_decimal_after_the_word_for_the_whole_part(self):
+        # HJP, "cio": "jedno cijelo i dvadeset ; dva cijela i pedeset", 1.20 and 2.50
+        self.assertEqual(read("jedno cijelo i dvadeset", "hr"), [("jedno cijelo i dvadeset", "1.2", "decimal")])
+        self.assertEqual(read("dva cijela i pedeset", "hr"), [("dva cijela i pedeset", "2.5", "decimal")])
+
     def test_croatian_vague_quantity_stops_at_punctuation(self):
         # a full stop or a comma ends the phrase, so "Tisuću" and "tisuću" count one thousand
         self.assertEqual(read("Bilo ih je nekoliko stotina. Tisuću ljudi je došlo.", "hr"), [("Tisuću", "1000", C)])
