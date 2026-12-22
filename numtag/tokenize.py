@@ -6,6 +6,9 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 
 _LONE_MARK = re.compile(r"[.,][0-9]+")
+# a run of full-width digits, and a "，" in it that could group three of them
+_WIDE_RUN = re.compile(r"[０-９]+(?:[，．,.][０-９]+)*")
+_WIDE_GROUP = re.compile(r"，[０-９]{3}(?![０-９])")
 _EXPONENT = re.compile(r"[eE][+-]?[0-9]+(?![^\W_])")
 _TRAILING_MARK = re.compile(r"\D+$")
 _WORD = re.compile(r"[^\W\d_]+")
@@ -123,6 +126,16 @@ class Script:
 
 
 DEFAULT_SCRIPT = Script()
+
+
+def _silent_wide_run(run: re.Match) -> str:
+    """Blank a full-width run that gives no number (structural): a grouped number or a
+    list ("１，２３４"), a negative ("－５", but not the range "５－１０") or a percentage."""
+    before, after = run.string[:run.start()], run.string[run.end():]
+    signed = before.endswith(("－", "−", "-")) and not before[-2:-1].isdigit()
+    if signed or after.startswith(("％", "%")) or _WIDE_GROUP.search(run[0]):
+        return "、" * len(run[0])
+    return run[0]
 
 
 @cache
@@ -311,6 +324,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     scan = text
     if script.bidi_controls:
         scan = text.translate({ord(c): " " for c in BIDI_CONTROLS})
+    scan = _WIDE_RUN.sub(_silent_wide_run, scan)
     table = script.digit_table
     tokens: list[Token] = []
     previous_end = 0
@@ -488,7 +502,7 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
                     script: Script, cues: dict, cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
     """Each word cut into the longest number word or unspaced word at each
     letter, or the letter alone where none starts. An unspaced word right after
-    a number word is not cut, so "万一" stays out of "一万一千", and neither is
+    a number word is not cut where it starts with a number word, so "万一" stays out of "一万一千", and neither is
     a cued word whose first matching cue says "number". A cued number word
     with no "number" cue reads as a word.
     Each piece after the
@@ -499,15 +513,18 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
     found: list[Token] = []
 
     def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
-        prev = found[-1].norm if found and linked else None
         before = script.fold(word[:end - len(key)])
         rest = script.fold(word[end:])
         if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
             rest = script.fold(tokens[index + 1].text)
+        # across a space a cue sees the word before only for a word that ends there: "一 百", not "五 百姓"
+        prev = found[-1].norm if found and (linked or spaced and not rest) else None
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
-                    and (cue.next is None or any(_starts(rest, w) for w in cue.next))):
+                    and (cue.next is None or any(_starts(rest, w) for w in cue.next)
+                         # "@end": the numeral and this word are the whole text
+                         or "@end" in cue.next and not rest and len(tokens) == 1 and all(c in cue.prev for c in before))):
                 return cue.then != "number"
         return True
 
@@ -516,11 +533,12 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
             found.append(token)
             continue
         word, k, after_number = token.text, 0, False
+        spaced = token.gap.isspace()
         linked = token.attached or (token.gap == "" and bool(found))
         while k < len(word):
             size = next((n for n in range(min(longest, len(word) - k), 1, -1)
                          if (key := script.fold(word[k:k + n])) in number_words
-                         or (key in unspaced and not after_number
+                         or (key in unspaced and (not after_number or key not in cues and key[0] not in number_words)
                              and cut_whole(key, word, k + n, index, linked or k > 0))), 1)
             piece = word[k:k + size]
             key = script.fold(piece)
