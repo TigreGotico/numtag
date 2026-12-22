@@ -255,7 +255,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None,
              cued_numbers: frozenset[str] = frozenset(), denominator_suffixes: frozenset[str] = frozenset(),
              suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", ""),
-             halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset()) -> list[Token]:
+             halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset(),
+             split_marks: str = "") -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -296,7 +297,9 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     numbers are ordinals, and the digit string reads no number.
 
     The words of each phrase in ``phrases`` become one token
-    ("quatre-vingts"). ``group_mark`` joins digits as "." and "," do
+    ("quatre-vingts"). A word that holds one of ``split_marks`` and is no
+    number word becomes one token per piece when each piece is a number
+    word; the tagger keeps the pieces only when they make one number. ``group_mark`` joins digits as "." and "," do
     ("1'234"), and so does each character of ``group_forms`` ("1’234"). An
     ordinal suffix listed with a hyphen ("-lea") follows a hyphen ("2-lea"). The words of each listed compound in ``compounds``
     become one token ("dètz-e-sèt", "bint'i un"). Given ``suffix_fits``, a
@@ -387,6 +390,30 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
             if lookup in number_words and not (tokens and gap.isspace() and tokens[-1].norm in number_words
                                                and all(lookup[a:b] == norm for a, b, norm in fused[:-1])):
                 fused = []
+        if not is_digits and any(mark in letters for mark in split_marks) and len(letters) == len(offsets) \
+                and script.fold(letters) not in number_words:
+            pieces = list(re.finditer(f"[^{re.escape(split_marks)}]+", letters))
+            spans, k = [], 0
+            while k < len(pieces):
+                a, last = pieces[k].start(), None
+                for n in range(len(pieces), k, -1):  # the longest listed run: "یک‌صد" is one word
+                    if script.fold(letters[a:pieces[n - 1].end()]) in number_words:
+                        last = n
+                        break
+                if last:
+                    spans.append((a, pieces[last - 1].end(), script.fold(letters[a:pieces[last - 1].end()])))
+                    k = last
+                    continue
+                word, b = pieces[k].group(), pieces[k].end()
+                joiner = next((j for j in compound_inner  # "ویکم" is "و" and "یکم"
+                               if word.startswith(j) and script.fold(word[len(j):]) in number_words), None)
+                if joiner is None:
+                    spans = []
+                    break
+                spans += [(a, a + len(joiner), joiner), (a + len(joiner), b, script.fold(word[len(joiner):]))]
+                k += 1
+            if len(spans) > 1:
+                fused = spans
         if parts:
             for n, (a, b) in enumerate(parts):
                 first, last = offsets[a], offsets[b - 1] + 1

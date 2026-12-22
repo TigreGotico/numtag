@@ -5457,16 +5457,13 @@ class TestPersian(unittest.TestCase):
         # CLDR RBNF fa: «1000000000000: << هزار میلیارد[ و >>];»
         self.assertEqual(self.read("هزار هزار میلیارد"), [("هزار هزار میلیارد", "1000000000000000")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#778: «صفر سوم» reads as 0 and the ordinal 3")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual(self.read(self.say("0/3")[0]), [("صفر سوم", "0")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#779: «اولین» reads no number")
     def test_the_ordinal_avvalin_reads_back(self):
         # English Wiktionary, entry «اولین»: adjective «first»
         self.assertEqual(self.read("اولین"), [("اولین", "1")])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#780: the half-space spelling reads no number")
     def test_the_half_space_spelling_reads_back(self):
         # Farhangestan, rule 10, p. 65: «یک‌میلیون»; Virastaran: «بیست‌ویکم»
         self.assertEqual(self.read("یک‌میلیون"), [("یک‌میلیون", "1000000")])
@@ -5691,7 +5688,6 @@ class TestHebrew(unittest.TestCase):
         # Hebrew Wikipedia: «כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות»; the entry «תשיעית» is a part word
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שלוש תשיעיות", "he")], [("שלוש תשיעיות", Fraction(1, 3))])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#784: «שלוש אלפיות» reads as the count only")
     def test_the_plural_of_a_thousandth_reads_back(self):
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שלוש אלפיות", "he")], [("שלוש אלפיות", Fraction(3, 1000))])
 
@@ -5705,7 +5701,6 @@ class TestHebrew(unittest.TestCase):
         # Hebrew Wikipedia: «חמישית, שלוש חמישיות»; English Wiktionary «חמישית»: «חלק אחד מבין חמישה חלקים שווים»
         self.assertEqual([(m.text, m.kind) for m in tag_numbers("חמישית", "he")], [("חמישית", Kind.FRACTION)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#787: «אפס חמישיות» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual(self.read("אפס חמישיות"), [("אפס חמישיות", "0")])
 

@@ -64,6 +64,8 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
 | `compound_shared_letter` | boolean | `false` | Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen"). | sv: `true` |
+| `compound_at_word_chars` | boolean | `false` | A word that holds a character of `word_chars`, and that is no number word, reads as its pieces when each piece is a number word and the pieces make one number: "یک‌میلیون" is "یک میلیون". | fa: `true` |
+| `zero_counts_parts` | boolean | `false` | A part word after the word for zero is a fraction of value 0 when the words end there: "صفر سوم" is zero thirds. | fa, he: `true` |
 | `compound_words` | boolean | `false` | Number words are written together as one word ("zweihundert", "kaksikymmentäviisi"). The tokenizer splits such a word into the chain of number words it is made of. | de: `true` |
 | `default_case` | object | `{}` | The case that `spell` writes for each form when the call names no case: a key is a form (`cardinal`, `ordinal`, `year`), and a value is a case of that form in the writer block. A year or a digit string with no form of its own takes the case of the cardinal. A `case` argument replaces it. The reader does not read it. | arz: `{"cardinal": "genitive"}` |
 | `decimal_fraction` | boolean | `false` | After a decimal marker, a numerator and a power-of-ten denominator give the decimals ("öt egész két tized" is 5.2). | hu: `true` |
@@ -178,6 +180,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |
 | `number_name` | no | Names that start with a number word and hold no number (fa Tuesday). | de: `["ein paar"]` |
+| `lone_ordinal` | no | A word as written that is the ordinal where it stands alone, and keeps its cardinal value inside a longer number: "השני" is second, "השני עשר" is 12. | he: `["השני"]` |
 | `number_noun` | no | Nouns that name a number, so the article word after them is the number ("o número um"). | pt-PT: `["número", "numero"]` |
 | `of` | yes | The word after which a plural noun multiplies a scale noun ("de"). | pt-PT: `["de"]` |
 | `one_after_noun` | no | A word after a noun that counts one of it (eu "bat" in "milioi bat"). | eu: `["bat"]` |

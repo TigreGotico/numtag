@@ -243,6 +243,11 @@ class Lexicon:
     compound_words: bool
     # Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen").
     compound_shared_letter: bool
+    # A word that holds a character of ``word_chars`` and whose pieces are all
+    # number words reads as those words.
+    compound_at_word_chars: bool
+    # A part word after zero is a fraction of value 0.
+    zero_counts_parts: bool
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
     # period_ordinal_lowercase any lower-case word after it ("17. mai"), or
@@ -278,6 +283,9 @@ class Lexicon:
     # fa "سه شنبه" (Tuesday): a name whose first word is a number word, and
     # that names no number.
     number_names: tuple[tuple[str, ...], ...]
+    # Words as written that are ordinals where they stand alone and counts
+    # inside a longer number (he "השני").
+    lone_ordinals: frozenset[str]
     articles: frozenset[str]
     of_words: frozenset[str]
     denominator_particles: frozenset[str]
@@ -693,6 +701,8 @@ DEFAULT_SETTINGS = {
     "hundred_counts_below_thousand": False,
     "compound_words": False,
     "compound_shared_letter": False,
+    "compound_at_word_chars": False,
+    "zero_counts_parts": False,
     "period_ordinals": False,
     "period_ordinal_lowercase": False,
     "period_ordinal_free_digits": 0,
@@ -765,6 +775,7 @@ DEFAULT_WORDS = {
     "denominator_suffix": [],
     "denominator_first_particle": [],
     "number_name": [],
+    "lone_ordinal": [],
     "percent_before": [],
     "digit_suffix_mark": [],
     "date_month": [],
@@ -1265,6 +1276,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         hundred_counts_below_thousand=settings["hundred_counts_below_thousand"],
         compound_words=settings["compound_words"],
         compound_shared_letter=settings["compound_shared_letter"],
+        compound_at_word_chars=settings["compound_at_word_chars"],
+        zero_counts_parts=settings["zero_counts_parts"],
         period_ordinals=settings["period_ordinals"],
         period_ordinal_lowercase=settings["period_ordinal_lowercase"],
         period_ordinal_free_digits=settings["period_ordinal_free_digits"],
@@ -1280,6 +1293,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
         negative_particles=frozenset(words["negative_particle"]),
         number_nouns=frozenset(words["number_noun"]),
+        lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),

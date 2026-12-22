@@ -69,6 +69,7 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
     return tokenize(text, frozenset(lexicon.ordinal_suffixes), lexicon.lone_decimal_marks,
                     lexicon.abbreviations, lexicon.number_words, lexicon.script,
                     compound_words=lexicon.compound_parts,
+                    split_marks=lexicon.script.word_chars if lexicon.compound_at_word_chars else "",
                     compound_inner=lexicon.joiners, compound_last=lexicon.compound_last_parts,
                     shared_letter=lexicon.compound_shared_letter,
                     dotted_i=lexicon.dotted_i, apostrophes=lexicon.word_apostrophes,
@@ -86,6 +87,25 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")),
                     halves=lexicon.half_words,
                     half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset())
+
+
+def _rejoin(text: str, tokens: list[Token], lexicon: Lexicon) -> list[Token]:
+    """A word split at a character of ``word_chars`` stays one word unless its
+    pieces make one number: "دو‌سه" is not read."""
+    marks = lexicon.script.word_chars
+    groups: list[list[Token]] = []
+    for token in tokens:
+        if groups and not text[groups[-1][-1].end:token.start].strip(marks):
+            groups[-1].append(token)
+        else:
+            groups.append([token])
+    found = []
+    for group in groups:
+        start, end = group[0].start, group[-1].end
+        if len(group) > 1 and [m.char_span for m in _tag_run(text, lexicon, group)] != [(start, end)]:
+            group = [Token(text[start:end], start, end, False, group[0].gap, key=lexicon.script.fold(text[start:end]))]
+        found += group
+    return found
 
 
 def _eastern_table(lexicon: Lexicon) -> dict[int, str]:
@@ -106,6 +126,8 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
         text = text.translate(_eastern_table(lexicon))
     text = underscores_as_spaces(text)
     tokens = _tokenize(text, lexicon)
+    if lexicon.compound_at_word_chars:
+        tokens = _rejoin(text, tokens, lexicon)
     short = [k for k, t in enumerate(tokens) if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest]
     alone = _short_words_alone(tokens, lexicon, short)
     while True:
@@ -426,6 +448,9 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                          signed=negative, cue=cue)
         words = run[start:best.end]
         kind = _kind(lexicon, words, best)
+        # "היום השני" is the second day; "השני עשר" stays 12
+        if len(words) == 1 and lexicon.script.fold(words[0].text) in lexicon.lone_ordinals:
+            kind = Kind.ORDINAL
         if signed:
             # the digit string is one part with its sign: "-2" is -2
             role, first_index, end, part_value = pieces[0]

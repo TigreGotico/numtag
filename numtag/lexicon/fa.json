@@ -1,6 +1,8 @@
 {
   "format_version": 35,
   "settings": {
+    "compound_at_word_chars": {"value": true, "source": "Academy of Persian Language and Literature, «دستور خط فارسی» (2022), rule 10: «دوهزار», «یازده‌هزار», «یک‌میلیون», «یک‌چهارم», «دوپنجم»; Virastaran, «عددنویسی»: «بیست‌ویکم», «سی‌وششمین»."},
+    "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"0: صفر;\". structural: a part word after «صفر» names zero parts, as after any other count."},
     "scale": {
       "value": "short",
       "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"1000000000: << میلیارد\" and \"1000000000000: << هزار میلیارد\": میلیارد is 10^9 and 10^12 is a thousand of them, the short-scale values."
@@ -474,6 +476,18 @@
       "role": "scale_noun",
       "rank": 4,
       "source": "fa.wikipedia, \"پتا\", knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-peta.wikitext: \"۱۰<sup>۱۵</sup> که این عدد [[کادریلیون]] نام دارد\"; fa.wikipedia, \"الگو:نام اعداد بزرگ\", knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-template-nam-adad-bozorg.wikitext: the row of 10^15 names «کادریلیون» in the short scale and «بیلیارد» in the long scale, and the row of 10^24 names «کادریلیون» in the long scale. The lexicon scale is short, so the default is 10^15; scale=long gives 10^24. fa.wikipedia, \"نام اعداد بزرگ\", knowledge/wiki/audits/numtag/follow-up-prs/scale-names/sources/fa-wp-nam-adad-bozorg.wikitext: \"برای بیان اعداد بزرگ از مقیاس بزرگ استفاده می‌شود\"; \"۶۰۰ سپتیلیون (کوادریلیون)\". Persian usage names large numbers in the long scale, and the page prints «کوادریلیون» for the long-scale 10^24, so the name of 10^15 is ambiguous between the scales. The short-scale reading, 10^15, is the choice of the writer and follows the scale setting of the lexicon"
+    },
+    {
+      "word": "کوادریلیون",
+      "role": "scale_noun",
+      "rank": 4,
+      "source": "fa.wikipedia \"الگو:نام اعداد بزرگ\", the row of 10^15: «[[کوآدریلیون|کادریلیون]]»; fa.wikipedia \"نام اعداد بزرگ\": «۶۰۰ سپتیلیون (کوادریلیون)»."
+    },
+    {
+      "word": "کوآدریلیون",
+      "role": "scale_noun",
+      "rank": 4,
+      "source": "fa.wikipedia \"الگو:نام اعداد بزرگ\", the row of 10^15: «[[کوآدریلیون|کادریلیون]]»; fa.wikipedia \"نام اعداد بزرگ\": «۶۰۰ سپتیلیون (کوادریلیون)»."
     },
     {
       "word": "نیم",
@@ -1008,6 +1022,12 @@
       "value": "1",
       "ambiguous": true,
       "source": "en.wiktionary \"ـمین\": \"For the irregular Arabic-derived plural اول ( avval , “ first ” )\"; en.wiktionary \"اول\" also lists it as an adverb: \"first , firstly\"."
+    },
+    {
+      "word": "اولین",
+      "role": "ordinal",
+      "value": "1",
+      "source": "en.wiktionary \"اولین\": adjective \"first\", synonym «اول»."
     },
     {
       "word": "نخستین",
