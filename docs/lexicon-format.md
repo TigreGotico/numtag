@@ -75,6 +75,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
+| `whole_count_before_part` | boolean | `false` | A count of zero, or from 1000 to below 1000000, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). | fi, et, hu, hr, sk: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
 | `fraction_words_kept` | boolean | `false` | `numbers_to_digits` writes the counts of a fraction in digits and keeps its fraction words ("dois e meio" is "2 e meio"). With `false` it writes the value ("one third" is "0.3333333333333333"). | pt-PT: `true` |
@@ -206,6 +207,8 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `cued_number` | no | With `word_spaces` `false`: number words that read only after a cue. The item holds `value`, `source` and `context`, a list of cues as in `unspaced_cued_word`, with a `then` of `"number"` or `"word"`. The tokenizer uses the first cue that matches. With `"number"`, the word reads with its entries. With `"word"` or no match, the word reads as a word, also next to another number word. Each word also needs an entry that gives its value. | zh: 百 is 100 in "百余人" and "数百个", and a word in "百姓" |
 | `vague_clitic` | no | A clitic that may stand between a vague quantifier and the scale word ("je" in "nekoliko je tisuća"). | hr: `["sam", "si", "je"]` |
 | `vague_of` | no | A word that joins a plural scale word to the scale word that it counts, in `tag_vague_quantities` ("milhares de milhões"). | pt-PT: `["de"]` |
+| `vague_hundred_counter` | no | A vague quantity word that counts the hundred after it, so the hundred and a scale word after it name no number ("nekoliko sto tisuća"). | hr: `["nekoliko"]` |
+| `partitive_cue` | no | With `whole_count_before_part`: after this word in the same clause, a count of 1000 or more is a year or the whole of which a part is taken, so it takes no part word ("od pet tisuća trećina"). | hr: `["od", "u", "godine"]` |
 | `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
 
 ## Inflection classes

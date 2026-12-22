@@ -328,6 +328,8 @@ class Lexicon:
     # A denominator after a numerator above one takes its plural form
     # ("dois terços"); False where it keeps one form ("két harmad").
     fraction_agreement: bool = True
+    # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
+    whole_count_before_part: bool = False
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
     fraction_one_ending_is_singular: bool = False
@@ -473,6 +475,10 @@ class Lexicon:
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
+    # "nekoliko" in "nekoliko sto tisuća": a vague word that counts the hundred after it.
+    vague_hundred_counters: frozenset[str] = frozenset()
+    # "od" in "od pet tisuća trećina": after it in a clause, a thousands count takes no part word.
+    partitive_cues: frozenset[str] = frozenset()
     # "a" in "a noua": the word before an ordinal that needs an article.
     ordinal_articles: frozenset[str] = frozenset()
     # The article follows its noun ("etxe bat"), so it is weak after a word.
@@ -695,6 +701,7 @@ DEFAULT_SETTINGS = {
     "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
+    "whole_count_before_part": False,
     "fraction_one_ending_is_singular": False,
     "ordinal_composes_by_place": False,
     "decimal_fraction": False,
@@ -772,6 +779,8 @@ DEFAULT_WORDS = {
     "one_after_noun": [],
     "vague_clitic": [],
     "vague_of": [],
+    "vague_hundred_counter": [],
+    "partitive_cue": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -1295,6 +1304,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         dotted_i=settings["dotted_i"],
         fraction_agreement=settings["fraction_agreement"],
+        whole_count_before_part=settings["whole_count_before_part"],
         fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
         ordinal_composes_by_place=settings["ordinal_composes_by_place"],
         decimal_fraction=settings["decimal_fraction"],
@@ -1346,6 +1356,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         vague_not_after=vague_not_after,
         vague_of=frozenset(fold(w) for w in words["vague_of"]),
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
+        vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),
+        partitive_cues=frozenset(fold(w) for w in words["partitive_cue"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],
         fraction_after_scale=settings["fraction_after_scale"],

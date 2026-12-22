@@ -2,6 +2,7 @@
   "format_version": 35,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sk renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Slovak counts in the long scale."},
+    "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 753: \"nula pätín\" is 0/5, as \"päť pätín\" is 5/5. A count of a thousand or more reads the same way."},
     "group_mark": {"value": " ", "source": "CLDR common/main/sk.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. Pravidlá slovenského pravopisu (2000), Písanie čísloviek: \"jednotlivé skupiny sa oddeľujú medzerou, napr. 5 328, 28 565\". No dot groups digits."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/sk.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},
     "space_groups": {"value": true, "source": "Pravidlá slovenského pravopisu (2000), Písanie čísloviek: \"jednotlivé skupiny sa oddeľujú medzerou, napr. 5 328, 28 565\"."},
@@ -21,6 +22,7 @@
     "decimal_fractions": {"value": false, "source": "CLDR RBNF sk reads the decimals after \"čiarka\" as a cardinal (\"dva čiarka päť\"); this lexicon has no read source for a power-of-ten fraction after a decimal marker."}
   },
   "words": {
+    "partitive_cue": {"value": ["roku"], "source": "This rule is structural, with no outside source: after \"roku\" (year) a count of thousands is a year, so in \"v roku dvetisíc pätín\" the part word stands alone."},
     "joiner": {"value": ["a"], "source": "\"a\" joins a half to a whole: a paraphrase, with no page quote."},
     "decimal_marker": {"value": ["čiarka", "celá", "celé", "celých"], "source": "CLDR RBNF sk: \"x.x: << čiarka >>;\". Slovak also reads the whole part with celá, celé or celých, as Czech does (Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"dvě celé tři\"): for Slovak this is a paraphrase, with no read source."},
     "whole_marker": {"value": ["celá", "celé", "celých", "čiarka"], "source": "Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"dvě celé tři\". \"celá\" means \"whole\", so a part word after the decimals names their place. For Slovak this is a paraphrase, with no read source (SILVER). After \"čiarka\" the part word can name the place too, and no saved source shows that it counts tenths there, so no decimal counts parts after it (SILVER)."},

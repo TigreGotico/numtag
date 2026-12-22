@@ -342,9 +342,22 @@ class Grammar:
                              and (not self.tokens[start - 1].is_digits or self._plural_scale(start))):
                 return True, i
         before = end - 1
+        # "nekoliko sto tisuća": the vague word counts the hundred before the scale word
+        if self._counted_hundred(before):
+            return True, i
         if any(e.role in AMOUNT_ROLES for e in self._entries(before)):
             return None, before
         return False, i
+
+    def _counted_hundred(self, i: int) -> bool:
+        """A hundred word right after a word of ``vague_hundred_counters``, or
+        with one clitic between: the word counts the hundred."""
+        if not self.lex.vague_hundred_counters or not any(e.value == "100" for e in self._readings(i, "hundred")):
+            return False
+        k = i - 1
+        if k > 0 and self._is_word(k, self.lex.vague_clitics) and self.tokens[i].links_to_previous():
+            i, k = k, k - 1
+        return k >= 0 and self.tokens[i].links_to_previous() and self._is_word(k, self.lex.vague_hundred_counters)
 
     def _plural_scale(self, i: int) -> bool:
         """"milhões": a plural scale word or collective. With a count before it
@@ -596,7 +609,8 @@ class Grammar:
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
-                 if e.value != "100" or self._goes_on(i, e) or not self._vague_step(i)[0]]
+                 if e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
+                 or not self._vague_step(i)[0]]
         if not multiplied:
             return found
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)
@@ -733,10 +747,15 @@ class Grammar:
             written_digits = self._plain_digits(position)
             digits_after = [(position + 1, written_digits)] if written_digits and not parts \
                 and not self._readings(position + 1, "denominator") else []
+            # a hundred written in one word with its count is digits: "egész ötszáz" is .500
+            word = [(end, chunk) for end, chunk in self.small(position)
+                    if len(chunk) == 3 and all(t.glued for t in self.tokens[position + 1:end])] \
+                if self.lex.compound_words and self.lex.decimal_fraction and not parts else []
             if position in digit_ends:
                 continue
-            digit_ends.update(end for end, _ in digits_after)
-            for end, chunk in self.small(position, multiplied=False) + zeros + digits_after:
+            digit_ends.update(end for end, _ in digits_after + word)
+            # the word is read whole: no count in it reads alone before its hundred
+            for end, chunk in word or self.small(position, multiplied=False) + zeros + digits_after:
                 if parts and len(chunk) == 3 or self._counts_next(end, chunk):
                     continue
                 # a count before a part word that is no power of ten is a numerator,
@@ -1560,7 +1579,43 @@ class Grammar:
                 if end < len(self.tokens) and self.tokens[end].glued:
                     continue  # "tremila|cento": the count ends with its word
                 found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
-        return found + later
+        return found + later + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
+
+    def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
+        """A count of zero, or from a thousand to below a million, written in
+        words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
+        1000/3. A count with a joiner stays a mixed number. A part word that
+        is also an ordinal form is left to the ordinal ("tuhannesta
+        neljännestä" is 1004th), and a part word after punctuation starts a new
+        phrase. After a partitive cue in the clause, a count of a thousand or
+        more is the whole that the part is taken of."""
+        start = i
+        while start and self.tokens[start].links_to_previous():
+            start -= 1
+        partitive = any(self._is_word(k, self.lex.partitive_cues) for k in range(start, i))
+        score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
+        counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
+        if not partitive:
+            counts += [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
+        found = []
+        for end, numerator in counts:
+            if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
+                    or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
+                continue
+            denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
+                            if not self.lex.fraction_agreement or e.invariant
+                            or e.plural != self._singular_count(numerator)]
+            if numerator != "0":  # "nulla kétszázad" stays two readings
+                denominators += self._glued_denominators(end, plural=True)
+                denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
+            count = _piece(Role.COUNT, i, end, Rational(numerator))
+            found += [Parse(stop, Rational(numerator, value), ambiguous=ambiguous,
+                            parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
+                      for stop, value, ambiguous in denominators
+                      # a common noun takes a thousand things, not a thousand parts
+                      if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
+        return found
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
         """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph

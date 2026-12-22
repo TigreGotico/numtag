@@ -104,6 +104,61 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 > hu.wikipedia, Bróm: "háromszázad része a klórénak". hu.wikipedia, Oxigén: "kétezred részét". hu.wikipedia, Atommag: "tízezred része". hu.wikipedia, Izotópos összetétel: "százezred Å-nyi (1 fm)". hu.wikipedia, ETME: "háromezred részével". AkH 12 §293: "Ha azonban a tőszámnévi jelzős törtszámnév egészében jelzői szerepű, a két számnevet egybeírjuk, például: az ország kétharmad része, háromnegyed óra múlva".
 
+## A count of zero or of a thousand before a part word
+
+With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+
+These counts stay apart:
+
+- A count in digits.
+- A zero right after a number word, which is a result ("tri nula").
+- A count with a joiner word in it, which leaves the mixed number.
+- A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
+- A count before a part word after punctuation.
+- A count of 1000 or more before a part word that is also a common noun, as "század" (century) or "desetina".
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", et "aastal", sk "roku", hr "od", "u", "godine").
+
+Not all part words of a language join a count of zero. Hungarian "nulla tizenegyed", Finnish "nolla kahdeskymmenesosaa" and Croatian "nula desetina" read the zero alone.
+
+The nominative of a part word can be the genitive plural too, so a text can have two readings. numtag reads Croatian "Bilo je tisuću trećina" as 1000/3.
+
+```python
+>>> read("nolla viidesosaa", "fi")
+[('nolla viidesosaa', '0')]
+>>> read("tuhat üks kolmandikku", "et")
+[('tuhat üks kolmandikku', '1001/3')]
+>>> read("ezeregy harmad", "hu")
+[('ezeregy harmad', '1001/3')]
+>>> read("ezer század", "hu")
+[('ezer', '1000')]
+>>> read("tuhannesta neljännestä", "fi")
+[('tuhannesta neljännestä', '1004')]
+>>> read("vuonna kaksituhatta kolmasosaa", "fi")
+[('kaksituhatta', '2000')]
+```
+
+## Hungarian day of the month
+
+The day of the month is the ordinal with the possessive ending "-a" or "-e", and "-án" or "-én" after it. The first day is "elseje".
+
+```python
+>>> read("május tizenötödikén", "hu")
+[('tizenötödikén', '15')]
+>>> read("elseje", "hu")
+[('elseje', '1')]
+```
+
+> Wiktionary, "tizenötödike": "the [[fifteenth]] {{gloss|day of a month}}". Wiktionary, "elseje": "the [[first]] {{gloss|day of a month}}".
+
+## Hungarian decimals with a hundred
+
+A hundred in one word after "egész" gives three decimal digits.
+
+```python
+>>> read("egy egész ötszázhatvannyolc", "hu")
+[('egy egész ötszázhatvannyolc', '1.568')]
+```
+
 ## Turkish vague quantities
 
 Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" and "milyonlarca". Turkish writes the hundred as "yüz", a numeral that is one hundred alone, so "yüz" after a vague word also reads no number. "iki yüz" keeps its count.
