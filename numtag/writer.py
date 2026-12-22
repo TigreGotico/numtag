@@ -874,6 +874,8 @@ def _fraction(writer: Writer, ruleset: str, value: str, maximum: str | None) -> 
         text = _counted(writer, ruleset, spec, top, bottom)
         if "mixed_for_ordinals" in spec and _reads_as_ordinal(top, bottom):
             text = _mixed_for_ordinals(writer, ruleset, spec, whole, rest, bottom)
+    elif spec and bottom == "1" and spec.get("over_one") is False:
+        raise UnsupportedFormError(f"{writer.name}: a fraction over 1 has no spelling: {value}", "form")
     elif spec and rest != "0" and digits.compare("2", bottom) <= 0 and digits.compare(bottom, str(spec["limit"])) <= 0:
         text = _mixed(writer, ruleset, spec, whole, rest, bottom)
     if text is None:
@@ -965,7 +967,8 @@ def _mixed(writer: Writer, ruleset: str, spec: dict, whole: str, numerator: str,
         return " ".join([*lead, spec["mixed_named"][denominator]])
     if lead and "mixed_named" in spec:
         return None  # the mixed forms are the ones that ``mixed_named`` lists
-    if denominator in spec["named"]:
+    blocked = spec.get("mixed_words_not_after", {}).get(f"{numerator}/{denominator}")
+    if denominator in spec["named"] and not (lead and blocked and re.fullmatch(blocked, whole)):
         word = spec["named"][denominator]
         if numerator != "1":
             plural = spec.get("plural", {})

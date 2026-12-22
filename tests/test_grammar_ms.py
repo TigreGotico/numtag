@@ -75,7 +75,6 @@ class TestVague(unittest.TestCase):
                          [("beberapa", "amount")])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#265: spoken koma is not read as a decimal mark")
 def test_ms_koma_is_the_decimal_mark():
     # 2 + 5/10 = 2.5, one decimal mention
     assert read("dua koma lima", "ms") == [("dua koma lima", "2.5", D)]

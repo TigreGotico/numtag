@@ -260,6 +260,7 @@
             "denominator": {"type": "string"},
             "single": {"type": "string"},
             "mixed": {"type": "boolean"},
+            "over_one": {"type": "boolean"},
             "capitalise": {"type": "boolean"},
             "ordinal": {"type": "boolean"},
             "joiner": {"type": "string"},

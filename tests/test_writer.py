@@ -166,26 +166,13 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
-def _issue_898(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/898: the eo reader reads no singular scale noun with no count,
-    and CLDR writes each singular scale noun with no count ("miliono unu")."""
-    return lang == "eo" and bool(re.search(r"\b(?:miliono|miliardo|biliono)\b", text))
-
-
 def _issue_899(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone,
     so the unit before "u" or a scale word starts no number."""
     return lang == "mt" and bool(re.search(r"ʼ (?:u|elf|elef|miljuni?|biljuni?|triljuni?|kvadriljuni?)\b", text))
 
 
-def _issue_901(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/901: the eo ordinal of a round scale number ("du milionoja")."""
-    return lang == "eo" and bool(re.search(r"(?:ilion|iliard)oj?a$", text))
-
-
-# The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
-    "eo": (_issue_898,),
     "mt": (_issue_899,),
 }
 
@@ -208,7 +195,6 @@ UNREAD_WORD_SKIPS = {
 ORDINAL_SKIPS = {
     "da": (_da_hundred,),
     "en": (_issue_343,),
-    "eo": (_issue_898, _issue_901),
     "es": (_issue_315,),
     "fr": (_issue_325,),
     "gl": (_issue_331,),
@@ -6142,7 +6128,6 @@ class TestGreek(unittest.TestCase):
     def ordinal(self, value, **options) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL, **options)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#860: a count before a compound part word does not read as a fraction")
     def test_a_count_before_a_compound_part_word_reads_back(self):
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("δύο δέκατα τρίτα", "el")],
                          [("δύο δέκατα τρίτα", Fraction(2, 13))])

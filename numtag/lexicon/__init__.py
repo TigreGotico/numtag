@@ -575,6 +575,11 @@ class Lexicon:
         return frozenset(self.readings) | self.joiners | self.and_a_half
 
     @cached_property
+    def teens_by_suffix(self) -> bool:
+        """A teen is a unit and a suffix word ("dua belas"), so "sepuluh" takes no unit."""
+        return any(e.role == "teen_suffix" for entries in self.readings.values() for e in entries)
+
+    @cached_property
     def half_words(self) -> frozenset[str]:
         return frozenset(w for w, entries in self.readings.items() if any(e.role == "half" for e in entries))
 
@@ -795,6 +800,7 @@ FRACTION_KEYS = frozenset((
     "mixed_words_below",
     "numerator_by_denominator",
     "mixed_words_not_after",
+    "over_one",
     "mixed_named",
     "denominator",
     "single",

@@ -49,6 +49,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Hungarian part words of a hundred or more | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-part-words-of-a-hundred-or-more) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
 | Indonesian "titik" | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-titik) |
+| Indonesian and Malay mixed fractions | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-and-malay-mixed-fractions) |
 | Basque part words | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#basque-part-words) |
 | A count before a larger scale noun | [number-scale.md](number-scale.md#a-count-before-a-larger-scale-noun) |
 | A scale noun agrees with its count | [number-scale.md](number-scale.md#a-scale-noun-agrees-with-its-count) |
