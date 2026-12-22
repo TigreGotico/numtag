@@ -4,7 +4,8 @@ Expected values are hand arithmetic. Scale and financial words: CLDR 47 rbnf ja.
 """
 import pytest
 
-from numtag import spell, tag_numbers
+from numtag import OutOfRangeError, spell, tag_numbers
+from numtag.writer import SpokenForm
 
 
 def read(text, lang):
@@ -106,3 +107,24 @@ def test_values(lang, text, values):
 ])
 def test_near_misses(lang, text, values):
     assert [v for _, v in read(text, lang)] == values
+
+
+# 拾 before a financial digit, and words that end in 参
+@pytest.mark.parametrize("text, values", [
+    ("金拾弐円", ["12"]), ("拾参円", ["13"]), ("拾伍円", ["15"]), ("拾弐万円", ["120000"]), ("金壱百拾参円", ["113"]),
+    ("弐拾参円", ["23"]), ("金参拾弐万円", ["320000"]), ("拾得物", []), ("拾い", []), ("収拾", []),
+    ("収拾参加", []), ("ゴミ拾参加者", []), ("事態を収拾伍日", []),
+    ("人参百本", ["100"]), ("人参千切り", ["1000"]), ("朝鮮人参千円", ["1000"]), ("人参万能", ["10000"]),
+    ("墓参百回", ["100"]), ("直参千人", ["1000"]), ("推参百回", ["100"]), ("見参百回", ["100"]),
+    ("不参百名", ["100"]), ("代参百回", ["100"]), ("帰参百日", ["100"]), ("遅参百回", ["100"]),
+    ("仏参百回", ["100"]), ("衆参百人", ["100"]),
+])
+def test_ja_ten_and_san_words(text, values):
+    assert [v for _, v in read(text, "ja")] == values
+
+
+def test_ja_ordinals_stop_below_kei():
+    text = spell("9999999999999999", "ja", form=SpokenForm.ORDINAL)[0].text
+    assert [m.value for m in tag_numbers(text, "ja")] == ["9999999999999999"]
+    with pytest.raises(OutOfRangeError):
+        spell("10000000000000000", "ja", form=SpokenForm.ORDINAL)

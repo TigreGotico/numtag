@@ -33,11 +33,13 @@ FRACTION = {
 }
 # zh reads 兆 only beside a currency word or a lower group, so its forms stop below it
 MAXIMUM = {"ja": "9" * 20, "zh": "9" * 12}
+# "第" is no cue for 京, so a ja ordinal stops below it
+ORDINAL_MAXIMUM = {"ja": "9" * 16, "zh": "9" * 12}
 WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
 
 
-def form(name: str, lang: str) -> dict:
-    return {"variants": [{"ruleset": name, "reason": "standard"}], "maximum": MAXIMUM[lang]}
+def form(name: str, maximum: str) -> dict:
+    return {"variants": [{"ruleset": name, "reason": "standard"}], "maximum": maximum}
 
 
 def write(lang: str, check: bool) -> None:
@@ -54,7 +56,7 @@ def write(lang: str, check: bool) -> None:
             rules.append({"value": value, "text": re.sub(r"%%?([\w-]+)", r"%\1", text)})
         rulesets[name] = {"source": f"{cldr} %{name}, without the decimal rules and the digit fallback", "rules": rules}
 
-    forms = {"cardinal": form("spellout-cardinal", lang), "ordinal": form("spellout-ordinal", lang)}
+    forms = {"cardinal": form("spellout-cardinal", MAXIMUM[lang]), "ordinal": form("spellout-ordinal", ORDINAL_MAXIMUM[lang])}
     if lang == "zh":
         rulesets["spellout-ordinal-zero"] = {
             "source": f"{WIKI}, line 37: \"Usually 零 is preferred, but in some areas, 〇 may be a more common informal "
