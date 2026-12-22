@@ -295,7 +295,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     The words of each phrase in ``phrases`` become one token
     ("quatre-vingts"). A word that holds one of ``split_marks`` and is no
     number word becomes one token per piece when each piece is a number
-    word. ``group_mark`` joins digits as "." and "," do
+    word; the tagger keeps the pieces only when they make one number. ``group_mark`` joins digits as "." and "," do
     ("1'234"), and so does each character of ``group_forms`` ("1’234"). An
     ordinal suffix listed with a hyphen ("-lea") follows a hyphen ("2-lea"). The words of each listed compound in ``compounds``
     become one token ("dètz-e-sèt", "bint'i un"). Given ``suffix_fits``, a
