@@ -1295,6 +1295,24 @@ class TestDanish(unittest.TestCase):
         self.assertEqual([s.text for s in spell("40", "da", form=SpokenForm.ORDINAL)], ["fyrrende", "fyrretyvende"])
         self.assertEqual(self.say("2", form=SpokenForm.ORDINAL, gender="neuter"), "andet")
 
+    def test_og_before_a_final_cardinal_group_below_100_after_a_scale(self):
+        # Dansk Sprognævn SV00017853 gives "en million og en"; andlo confirmed the same boundary on #726.
+        self.assertEqual([self.say(n) for n in ("1000001", "2000024", "1000000005", "1000000000001")],
+                         ["en million og en", "to millioner og fireogtyve", "en milliard og fem", "en billion og en"])
+        self.assertEqual(self.say("1000001", gender="neuter"), "en million og et")
+
+    def test_og_before_a_final_ordinal_group_below_100_after_a_scale(self):
+        self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1000001", "2000024", "1000000005")],
+                         ["en million og første", "to millioner og fireogtyvende", "en milliard og femte"])
+        self.assertEqual([s.text for s in spell("2000040", "da", form=SpokenForm.ORDINAL)],
+                         ["to millioner og fyrrende", "to millioner og fyrretyvende"])
+
+    def test_a_scale_remainder_of_100_or_more_keeps_the_existing_join(self):
+        self.assertEqual([self.say(n) for n in ("1000100", "1000101", "1001000", "1001001")],
+                         ["en million hundrede", "en million hundrede og en", "en million tusind", "en million tusind og en"])
+        self.assertEqual([self.say(n, form=SpokenForm.ORDINAL) for n in ("1000100", "1000101")],
+                         ["en million hundrede", "en million hundrede og første"])
+
     def test_fractions_take_the_ordinal_and_del(self):
         self.assertEqual([self.say(f) for f in ("2/3", "3/4", "1/27", "1/100", "1/2")],
                          ["to tredjedele", "tre fjerdedele", "en syvogtyvendedel", "en hundrededel", "en halv"])
@@ -3122,7 +3140,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 33, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 34, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3136,13 +3154,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 33, "extends": "id"})
+        variants.write("variant", {"format_version": 34, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 33, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 34, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 

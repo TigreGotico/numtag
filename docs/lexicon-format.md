@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `33`. Required. |
+| `format_version` | The integer `34`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 33. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 34. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -293,7 +293,7 @@ A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_coll
 
 ### Context cues
 
-The key `context` holds an ordered list of cues. A cue looks at the word right before a lone word and the word right after it, in the same run of words. Punctuation ends the run. The tagger uses the first cue that matches. A cue has no effect on a word inside a longer number: "vigésimo segundo" stays 22. A scale word takes cues too: mwr "अरब" is 10^9, and before "देस" it is the name Arabia.
+The key `context` holds an ordered list of cues. A cue looks at the word right before a lone word and the word right after it, in the same run of words. Punctuation ends the run. The tagger uses the first cue that matches. A cue has no effect on a word inside a longer number: "vigésimo segundo" stays 22. A cue with `starts` is the exception: it decides only a word that starts a longer number. A scale word takes cues too: mwr "अरब" is 10^9, and before "देस" it is the name Arabia.
 
 | Key | Value | Meaning |
 |---|---|---|
@@ -301,6 +301,7 @@ The key `context` holds an ordered list of cues. A cue looks at the word right b
 | `next` | list of strings | The words that may stand right after the word. |
 | `then` | `number`, `word` or `homograph` | The reading when the cue matches. |
 | `source` | string | Required. The source of the cue. |
+| `starts` | `true` | Optional, with a `then` of `word` only. The cue decides the word only when it starts a longer number, and `next` names the second word of that number. The word is then no number, and the number starts at the next word: ar "يوم التلات مية ريال" is Tuesday and 100. |
 
 A cue holds `prev`, `next` or both. With both, both must match. A string is a word, or the name of a class with `@` before it. The class `@x` is the word list `cue_x`. Four classes need no list:
 

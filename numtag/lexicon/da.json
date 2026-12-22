@@ -1,5 +1,5 @@
 {
-  "format_version": 33,
+  "format_version": 34,
  "settings": {
   "scale": {
    "value": "long",
@@ -1298,16 +1298,16 @@
         {"value": "200", "text": "←%count-n← hundrede[ og →%count→];"},
         {"value": "1000", "text": "tusind[ →%and→];", "source": "Dansk Sprognævn, sproget.dk «Et eller flere ord» (Papers/Languages/Germanic/Danish/sproget-dk-et-eller-flere-ord.html): \"Talord under 100 skrives i ét ord: halvtreds femogfirs halvanden Talord over 100 skrives i to eller flere ord: to hundred(e) fire tusind(e) (og) tre hundred(e) (og) treoghalvfems (parentes om og og flertalsbøjningen angiver at disse valgfrit kan tages med eller udelades)\"; the writer takes \"hundrede\", \"tusind\" and \"og\""},
         {"value": "2000", "text": "←%count-n← tusind[ →%and→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\": the count of \"tusind\" is neuter"},
-        {"value": "1000000", "text": "en million[ →%cardinal-c→];"},
-        {"value": "2000000", "text": "←%cardinal-c← millioner[ →%cardinal-c→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"2000000: ←%spellout-cardinal-common← millioner[ →→];\": the count of a scale noun is common in each gender"},
-        {"value": "1000000000", "text": "en milliard[ →%cardinal-c→];"},
-        {"value": "2000000000", "text": "←%cardinal-c← milliarder[ →%cardinal-c→];"},
-        {"value": "1000000000000", "text": "en billion[ →%cardinal-c→];"},
-        {"value": "2000000000000", "text": "←%cardinal-c← billioner[ →%cardinal-c→];"},
-        {"value": "1000000000000000", "text": "en billiard[ →%cardinal-c→];"},
-        {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-c→];"},
-        {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-c→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-c→];"}
+        {"value": "1000000", "text": "en million[ →%cardinal-c-scale→];"},
+        {"value": "2000000", "text": "←%cardinal-c← millioner[ →%cardinal-c-scale→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"2000000: ←%spellout-cardinal-common← millioner[ →→];\": the count of a scale noun is common in each gender"},
+        {"value": "1000000000", "text": "en milliard[ →%cardinal-c-scale→];"},
+        {"value": "2000000000", "text": "←%cardinal-c← milliarder[ →%cardinal-c-scale→];"},
+        {"value": "1000000000000", "text": "en billion[ →%cardinal-c-scale→];"},
+        {"value": "2000000000000", "text": "←%cardinal-c← billioner[ →%cardinal-c-scale→];"},
+        {"value": "1000000000000000", "text": "en billiard[ →%cardinal-c-scale→];"},
+        {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-c-scale→];"},
+        {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-c-scale→];"},
+        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-c-scale→];"}
       ]},
       "cardinal-n": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"1: et;\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1343,16 +1343,24 @@
         {"value": "200", "text": "←%count-n← hundrede[ og →%count-n→];"},
         {"value": "1000", "text": "tusind[ →%and-n→];", "source": "Dansk Sprognævn, sproget.dk «Et eller flere ord» (Papers/Languages/Germanic/Danish/sproget-dk-et-eller-flere-ord.html): \"Talord under 100 skrives i ét ord: halvtreds femogfirs halvanden Talord over 100 skrives i to eller flere ord: to hundred(e) fire tusind(e) (og) tre hundred(e) (og) treoghalvfems (parentes om og og flertalsbøjningen angiver at disse valgfrit kan tages med eller udelades)\"; the writer takes \"hundrede\", \"tusind\" and \"og\""},
         {"value": "2000", "text": "←%count-n← tusind[ →%and-n→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\": the count of \"tusind\" is neuter"},
-        {"value": "1000000", "text": "en million[ →%cardinal-n→];"},
-        {"value": "2000000", "text": "←%cardinal-c← millioner[ →%cardinal-n→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"2000000: ←%spellout-cardinal-common← millioner[ →→];\": the count of a scale noun is common in each gender"},
-        {"value": "1000000000", "text": "en milliard[ →%cardinal-n→];"},
-        {"value": "2000000000", "text": "←%cardinal-c← milliarder[ →%cardinal-n→];"},
-        {"value": "1000000000000", "text": "en billion[ →%cardinal-n→];"},
-        {"value": "2000000000000", "text": "←%cardinal-c← billioner[ →%cardinal-n→];"},
-        {"value": "1000000000000000", "text": "en billiard[ →%cardinal-n→];"},
-        {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-n→];"},
-        {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-n→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-n→];"}
+        {"value": "1000000", "text": "en million[ →%cardinal-n-scale→];"},
+        {"value": "2000000", "text": "←%cardinal-c← millioner[ →%cardinal-n-scale→];", "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"2000000: ←%spellout-cardinal-common← millioner[ →→];\": the count of a scale noun is common in each gender"},
+        {"value": "1000000000", "text": "en milliard[ →%cardinal-n-scale→];"},
+        {"value": "2000000000", "text": "←%cardinal-c← milliarder[ →%cardinal-n-scale→];"},
+        {"value": "1000000000000", "text": "en billion[ →%cardinal-n-scale→];"},
+        {"value": "2000000000000", "text": "←%cardinal-c← billioner[ →%cardinal-n-scale→];"},
+        {"value": "1000000000000000", "text": "en billiard[ →%cardinal-n-scale→];"},
+        {"value": "2000000000000000", "text": "←%cardinal-c← billiarder[ →%cardinal-n-scale→];"},
+        {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-n-scale→];"},
+        {"value": "2000000000000000000", "text": "←%cardinal-c← trillioner[ →%cardinal-n-scale→];"}
+      ]},
+      "cardinal-c-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\"", "rules": [
+        {"value": "0", "text": "og =%cardinal-c=;"},
+        {"value": "100", "text": "=%cardinal-c=;"}
+      ]},
+      "cardinal-n-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\"", "rules": [
+        {"value": "0", "text": "og =%cardinal-n=;"},
+        {"value": "100", "text": "=%cardinal-n=;"}
       ]},
       "count": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-common: a count below a million, with \"en\" for 1 (\"enogtyve\")", "rules": [
         {"value": "0", "text": "nul;"},
@@ -1517,13 +1525,15 @@
         {"value": "1", "text": " og =%ordinal-c=;"},
         {"value": "100", "text": " =%ordinal-c=;"}
       ]},
-      "ordinal-c-scale": {"source": "a part of ordinal-c", "rules": [
+      "ordinal-c-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal-c-inner=;"}
+        {"value": "1", "text": " og =%ordinal-c-inner=;"},
+        {"value": "100", "text": " =%ordinal-c-inner=;"}
       ]},
-      "ordinal-c-scales": {"source": "a part of ordinal-c", "rules": [
+      "ordinal-c-scales": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "er =%ordinal-c-inner=;"}
+        {"value": "1", "text": "er og =%ordinal-c-inner=;"},
+        {"value": "100", "text": "er =%ordinal-c-inner=;"}
       ]},
       "ordinal-n": {"source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-neuter: \"2: andet;\". Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «anden»: \"som er nr. 2 i en rækkefølge\", neuter \"andet\"; «tyvende»: \"som er nr. 20 i en rækkefølge\", near \"enogtyvende toogtyvende treogtyvende\"; «million»: \"Se også millionte\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1612,13 +1622,15 @@
         {"value": "1", "text": " og =%ordinal-n=;"},
         {"value": "100", "text": " =%ordinal-n=;"}
       ]},
-      "ordinal-n-scale": {"source": "a part of ordinal-n", "rules": [
+      "ordinal-n-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal-n-inner=;"}
+        {"value": "1", "text": " og =%ordinal-n-inner=;"},
+        {"value": "100", "text": " =%ordinal-n-inner=;"}
       ]},
-      "ordinal-n-scales": {"source": "a part of ordinal-n", "rules": [
+      "ordinal-n-scales": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "er =%ordinal-n-inner=;"}
+        {"value": "1", "text": "er og =%ordinal-n-inner=;"},
+        {"value": "100", "text": "er =%ordinal-n-inner=;"}
       ]},
       "ordinal-long": {"source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"Ordenstallet 40. skulle altså hedde fyrretyvende og 99. nioghalvfemsindstyvende. Reglen gælder stadig, men det vil sikkert overraske nogle, at Retskrivningsordbogen siden udgaven i 1986 også medtager de mere regelmæssigt dannede kortformer uden -tyve-, f.eks. fyrrende og nioghalvfemsende. Dansk Sprognævn regner dem dermed for lige så korrekte som de gamle, lange former. De nye korte former er indtil videre mest udbredte i talesproget.\"; the writer reads the short form first and the long form second", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1707,13 +1719,15 @@
         {"value": "1", "text": " og =%ordinal-long=;"},
         {"value": "100", "text": " =%ordinal-long=;"}
       ]},
-      "ordinal-long-scale": {"source": "a part of ordinal-long", "rules": [
+      "ordinal-long-scale": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal-long-inner=;"}
+        {"value": "1", "text": " og =%ordinal-long-inner=;"},
+        {"value": "100", "text": " =%ordinal-long-inner=;"}
       ]},
-      "ordinal-long-scales": {"source": "a part of ordinal-long", "rules": [
+      "ordinal-long-scales": {"source": "Dansk Sprognævn, svarbase SV00017853, https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: \"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: \"The same goes for any final group below 100 after a scale word: «to millioner og fireogtyve», «en milliard og fem».\" SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1), %%ord-de-c and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has \"1: ' =%spellout-ordinal-common=;\", with no \"og\"", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "er =%ordinal-long-inner=;"}
+        {"value": "1", "text": "er og =%ordinal-long-inner=;"},
+        {"value": "100", "text": "er =%ordinal-long-inner=;"}
       ]},
       "denominator": {"source": "Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «tredjedel»: \"fx to tredjedele = 2/3\"; «fjerdedel»: \"fx tre fjerdedele = 3/4\". sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\". SILVER: \"en halv\" and \"tre halve\" (Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «halv»: \"fx en halv\"); a denominator past 100 with a rest is one word with \"og\" (\"hundredeogførstedel\")", "rules": [
         {"value": "3", "text": "tredjedel;"},

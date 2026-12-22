@@ -1,5 +1,29 @@
 # Changelog
 
+## [4.32.2a1](https://github.com/TigreGotico/numtag/tree/4.32.2a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.1a1...4.32.2a1)
+
+**Merged pull requests:**
+
+- fix\(da\): write «og» after scale words [\#933](https://github.com/TigreGotico/numtag/pull/933) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.32.1a1](https://github.com/TigreGotico/numtag/tree/4.32.1a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.0a1...4.32.1a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): weekday names after «يوم» are no numbers \(\#413\) [\#929](https://github.com/TigreGotico/numtag/pull/929) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.32.0a1](https://github.com/TigreGotico/numtag/tree/4.32.0a1) (2026-12-16)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.31.0a1...4.32.0a1)
+
+**Merged pull requests:**
+
+- feat: writers for eo, lt, mt, sq and sr from CLDR RBNF [\#903](https://github.com/TigreGotico/numtag/pull/903) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.31.0a1](https://github.com/TigreGotico/numtag/tree/4.31.0a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.30.0a1...4.31.0a1)
@@ -756,18 +780,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.2.0a1...1.3.0a1)
 
-**Merged pull requests:**
-
-- feat\(cs, pl\): ordinals in the genitive and locative for dates and the clock [\#626](https://github.com/TigreGotico/numtag/pull/626) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(it\): read ordinal-denominator fractions and Latinate ordinals [\#624](https://github.com/TigreGotico/numtag/pull/624) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.2.0a1](https://github.com/TigreGotico/numtag/tree/1.2.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.1.4a1...1.2.0a1)
-
-**Merged pull requests:**
-
-- feat\(tr\): cardinal and ordinal writer [\#622](https://github.com/TigreGotico/numtag/pull/622) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.1.4a1](https://github.com/TigreGotico/numtag/tree/1.1.4a1) (2026-12-03)
 

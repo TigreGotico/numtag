@@ -40,6 +40,16 @@ FRACTION = (DDO + ", «tredjedel»: \"fx to tredjedele = 2/3\"; «fjerdedel»: \
             "syvendedel, syttendedel og syvogtyvendedel\"")
 SILVER_FRACTION = ("SILVER: \"en halv\" and \"tre halve\" (" + DDO + ", «halv»: \"fx en halv\"); a denominator past 100 with a "
                    "rest is one word with \"og\" (\"hundredeogførstedel\")")
+SCALE_OG = ("Dansk Sprognævn, svarbase SV00017853, "
+            "https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/: "
+            "\"Man vil altså udtale tallene: et hundrede og en, et tusinde og en, en million og en\"; "
+            "TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: "
+            "\"The same goes for any final group below 100 after a scale word: "
+            "«to millioner og fireogtyve», «en milliard og fem».\"")
+SCALE_OG_ORD = (SCALE_OG + " SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred "
+                "from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (" + CLDR + ", %%ord-de-c "
+                "and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has "
+                "\"1: ' =%spellout-ordinal-common=;\", with no \"og\"")
 
 UNITS = "nul en to tre fire fem seks syv otte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split()
 TENS = {20: "tyve", 30: "tredive", 40: "fyrre", 50: "halvtreds", 60: "tres", 70: "halvfjerds", 80: "firs", 90: "halvfems"}
@@ -70,9 +80,14 @@ def cardinal(name, one, count, joined):
     rules += [R(100, f"hundrede[ og →%{count}→]", HUNDRED), R(200, f"←%count-n← hundrede[ og →%{count}→]"),
               R(1000, f"tusind[ →%{joined}→]", WORDS), R(2000, f"←%count-n← tusind[ →%{joined}→]", NEUTER)]
     for exponent, singular, plural in SCALES:
-        rules += [R(10 ** exponent, f"en {singular}[ →%{name}→]"),
-                  R(2 * 10 ** exponent, f"←%cardinal-c← {plural}[ →%{name}→]", SCALE_COUNT if exponent == 6 else None)]
+        rules += [R(10 ** exponent, f"en {singular}[ →%{name}-scale→]"),
+                  R(2 * 10 ** exponent, f"←%cardinal-c← {plural}[ →%{name}-scale→]", SCALE_COUNT if exponent == 6 else None)]
     return name, rules
+
+
+def scale_tail(name):
+    """Join a scale remainder below 100 with «og»; larger remainders recurse unchanged."""
+    return f"{name}-scale", [R(0, f"og =%{name}="), R(100, f"=%{name}=")]
 
 
 def ordinal(name, two, long):
@@ -92,8 +107,8 @@ def ordinal(name, two, long):
     return [(name, rules), (f"{name}-inner", inner),
             (f"{name}-de", [R(0, ""), R(1, f" og =%{name}=")]),
             (f"{name}-group", [R(0, "e"), R(1, f" og =%{name}="), R(100, f" =%{name}=")]),
-            (f"{name}-scale", [R(0, "te"), R(1, f" =%{name}-inner=")]),
-            (f"{name}-scales", [R(0, "te"), R(1, f"er =%{name}-inner=")])]
+            (f"{name}-scale", [R(0, "te"), R(1, f" og =%{name}-inner="), R(100, f" =%{name}-inner=")]),
+            (f"{name}-scales", [R(0, "te"), R(1, f"er og =%{name}-inner="), R(100, f"er =%{name}-inner=")])]
 
 
 def denominator():
@@ -125,6 +140,7 @@ def count(name, one, joined):
 
 
 sets = ([cardinal("cardinal-c", "en", "count", "and"), cardinal("cardinal-n", "et", "count-n", "and-n"),
+         scale_tail("cardinal-c"), scale_tail("cardinal-n"),
          count("count", "en", "and"), count("count-n", "et", "and-n"),
          ("and", [R(0, "og =%count="), R(100, "=%count=")]), ("and-n", [R(0, "og =%count-n="), R(100, "=%count-n=")])]
         + ordinal("ordinal-c", "anden", False) + ordinal("ordinal-n", "andet", False)
@@ -132,6 +148,11 @@ sets = ([cardinal("cardinal-c", "en", "count", "and"), cardinal("cardinal-n", "e
 SOURCES = {
     "cardinal-c": CLDR + ", %spellout-cardinal-common, with the scale words of this lexicon. " + WORDS + ". " + HUNDRED,
     "cardinal-n": CLDR + ", %spellout-cardinal-neuter: \"1: et;\"",
+    "cardinal-c-scale": SCALE_OG,
+    "cardinal-n-scale": SCALE_OG,
+    "ordinal-c-scale": SCALE_OG_ORD, "ordinal-c-scales": SCALE_OG_ORD,
+    "ordinal-n-scale": SCALE_OG_ORD, "ordinal-n-scales": SCALE_OG_ORD,
+    "ordinal-long-scale": SCALE_OG_ORD, "ordinal-long-scales": SCALE_OG_ORD,
     "count": CLDR + ", %spellout-cardinal-common: a count below a million, with \"en\" for 1 (\"enogtyve\")",
     "and": CLDR + ", %%and-small: \"0: og =%spellout-cardinal-common=;\", \"100: =%spellout-cardinal-common=;\"",
     "ordinal-c": CLDR + ", %spellout-ordinal-common. " + ORDINAL + ". " + TENS_ORD + ". " + SILVER_TENS,
