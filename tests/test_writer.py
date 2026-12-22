@@ -4404,6 +4404,19 @@ class TestBulgarian(unittest.TestCase):
         self.assertEqual([self.say(n, gender=g)[0] for g in ("masculine", "feminine", "neuter") for n in (1, 2)],
                          ["един", "два", "една", "две", "едно", "две"])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="numtag#936")
+    def test_a_number_with_no_noun_is_neuter(self):
+        # bg.wikipedia, «Число в българския език»: «Две и две прави четири», «Осем минус едно е равно на седем»;
+        # CLDR bg.xml, %spellout-numbering «0: =%spellout-cardinal-neuter=;». 21 and 102 are inferred from that rule.
+        self.assertEqual([self.say(n)[0] for n in (1, 2, 21, 102)],
+                         ["едно", "две", "двайсет и едно", "сто и две"])
+
+    def test_the_count_of_a_scale_word_keeps_the_gender_of_that_word(self):
+        # CLDR bg.xml, %spellout-cardinal-neuter: «2000: <%spellout-cardinal-feminine< хиляди»,
+        # «1000000: <%spellout-cardinal-masculine< милион(а)»
+        self.assertEqual([self.say(n)[0] for n in (2000, 21000, 10 ** 6, 2 * 10 ** 6, 10 ** 9)],
+                         ["две хиляди", "двайсет и една хиляди", "един милион", "два милиона", "един милиард"])
+
     def test_the_ordinals(self):
         # ИБЕ: «1. (първи), 2. (втори), 3. (трети), 4. (четвърти), 5. (пети), 20. (двайсети), 36. (трийсет и шести)»
         self.assertEqual([self.ordinal(n)[0] for n in (1, 2, 3, 4, 5, 20, 36)],
