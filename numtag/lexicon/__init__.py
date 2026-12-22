@@ -241,6 +241,9 @@ class Lexicon:
     compound_words: bool
     # Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen").
     compound_shared_letter: bool
+    # A second decimal mark, read where the digits before one or two more
+    # digits cannot be a group ("55,5" where "," groups).
+    alternative_decimal_mark: str
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
     # period_ordinal_lowercase any lower-case word after it ("17. mai"), or
@@ -659,6 +662,7 @@ DEFAULT_SETTINGS = {
     "hundred_counts_below_thousand": False,
     "compound_words": False,
     "compound_shared_letter": False,
+    "alternative_decimal_mark": "",
     "period_ordinals": False,
     "period_ordinal_lowercase": False,
     "period_ordinal_free_digits": 0,
@@ -1216,6 +1220,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         hundred_counts_below_thousand=settings["hundred_counts_below_thousand"],
         compound_words=settings["compound_words"],
         compound_shared_letter=settings["compound_shared_letter"],
+        alternative_decimal_mark=settings["alternative_decimal_mark"],
         period_ordinals=settings["period_ordinals"],
         period_ordinal_lowercase=settings["period_ordinal_lowercase"],
         period_ordinal_free_digits=settings["period_ordinal_free_digits"],

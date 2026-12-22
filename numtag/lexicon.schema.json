@@ -23,6 +23,7 @@
         "comma_between_classes": {"properties": {"value": {"type": "boolean"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_parts_by_role": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "denominator_suffix_joiner": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "alternative_decimal_mark": {"properties": {"value": {"type": "string", "default": ""}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_shared_letter": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "compound_words": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "decimal_fraction": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

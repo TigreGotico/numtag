@@ -331,7 +331,10 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         # that is a joiner prefix alone: "و500" is "و" and "500"
         glued_to_word = is_digits and gap == "" and tokens and not tokens[-1].is_digits
         after_joiner = bool(glued_to_word) and (unspaced is not None
-                                                or script.fold(tokens[-1].text) in script.joiner_prefixes)
+                                                or script.fold(tokens[-1].text) in script.joiner_prefixes
+                                                # "fl-1964": an article with its hyphen
+                                                or tokens[-1].text[-1] in script.word_chars
+                                                and script.fold(tokens[-1].text) in script.clitic_prefixes)
         if glued_to_word and not after_joiner:
             previous_end = match.end()
             continue
@@ -418,7 +421,19 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         tokens = _split_prefixes(tokens, number_words, script)
     if phrases:
         tokens = _merge_phrases(text, tokens, phrases)
-    return _note_elisions(_drop_compound_nouns(text, tokens, number_words, halves, half_units))
+    return _link_apostrophes(_note_elisions(_drop_compound_nouns(text, tokens, number_words, halves, half_units)),
+                             number_words, script)
+
+
+def _link_apostrophes(tokens: list[Token], number_words: frozenset[str], script: Script) -> list[Token]:
+    """An apostrophe that ends a number word that the lexicon lists with it
+    ("seba'") does not part it from the next word."""
+    found = list(tokens)
+    for k in range(1, len(tokens)):
+        gap = tokens[k].gap.translate(_APOSTROPHES)
+        if gap[:1] == "'" and gap[1:].isspace() and script.fold(tokens[k - 1].text + "'") in number_words:
+            found[k] = replace(tokens[k], gap=gap[1:])
+    return found
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.

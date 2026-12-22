@@ -380,8 +380,9 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                              and run[start].norm in lexicon.nouns_after_count):
             i += 1
             continue
-        # a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100
-        if best.end > start + 1 and not run[start].is_digits and lexicon.cue(
+        # a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100.
+        # A minus word before it makes it a number.
+        if best.end > start + 1 and not negative and not run[start].is_digits and lexicon.cue(
                 lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
                 run[start + 1], starts=True) == "word":
             i += 1

@@ -41,9 +41,9 @@
   "entries": [
     {"word": "żero", "role": "unit", "value": "0", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"0: żero;\"."},
     {"word": "wieħed", "role": "unit", "value": "1", "gender": "masculine", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"1: wieħed;\"."},
-    {"word": "tnejn", "role": "unit", "value": "2", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"2: tnejn;\"."},
-    {"word": "tlieta", "role": "unit", "value": "3", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"3: tlieta;\"."},
-    {"word": "erbgħa", "role": "unit", "value": "4", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"4: erbgħa;\"."},
+    {"word": "tnejn", "role": "unit", "value": "2", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"2: tnejn;\".", "context": [{"prev": ["nhar"], "then": "word", "source": "en.wiktionary \"Tnejn\": \"Monday\". \"nhar\" (day) before the article and the word names the day. SILVER: no grammar opened states the rule."}]},
+    {"word": "tlieta", "role": "unit", "value": "3", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"3: tlieta;\".", "context": [{"prev": ["nhar"], "then": "word", "source": "en.wiktionary \"Tlieta\": \"Tuesday\". \"nhar\" (day) before the article and the word names the day. SILVER: no grammar opened states the rule."}]},
+    {"word": "erbgħa", "role": "unit", "value": "4", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"4: erbgħa;\".", "context": [{"prev": ["nhar"], "then": "word", "source": "en.wiktionary \"Erbgħa\": \"Wednesday\". \"nhar\" (day) before the article and the word names the day. SILVER: no grammar opened states the rule."}]},
     {"word": "ħamsa", "role": "unit", "value": "5", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"5: ħamsa;\"."},
     {"word": "sitta", "role": "unit", "value": "6", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"6: sitta;\"."},
     {"word": "sebgħa", "role": "unit", "value": "7", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml), %spellout-numbering: \"7: sebgħa;\"."},

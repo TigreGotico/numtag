@@ -13,6 +13,7 @@
       "value": ".",
       "source": "en.wikipedia \"Decimal separator\": \"Countries where a dot ( . ) is used as a decimal separator include:\", a list that holds \"Saudi Arabia\", \"Syria\", \"Qatar\" and \"United Arab Emirates\"."
     },
+    "alternative_decimal_mark": {"value": ",", "source": "en.wikipedia \"Decimal separator\": \"Countries where a comma (,) is used as a decimal separator include:\", a list that holds \"Algeria\", \"Lebanon\" and \"Morocco\". A comma before one or two digits is no group mark, so it marks decimals."},
     "space_groups": {
       "value": false,
       "source": "ar.wikipedia \"مليار\" groups digits with a comma, not a space: \"( 1,000,000,000 - 9 أصفار)\"."

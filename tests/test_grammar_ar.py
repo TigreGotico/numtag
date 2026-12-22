@@ -339,3 +339,25 @@ def test_ar_the_homograph_mitein_after_a_noun_is_a_word():
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSignsMarksAndTheDragon(unittest.TestCase):
+    def test_a_minus_word_before_a_day_word_keeps_its_sign(self):
+        # #934: -(2 x 100) = -200
+        self.assertEqual([m.value for m in tag_numbers("ناقص الاثنين مية", "ar")], ["-200"])
+        self.assertEqual([m.value for m in tag_numbers("ناقص اثنين مية", "ar")], ["-200"])
+
+    def test_a_comma_that_cannot_group_marks_decimals(self):
+        # #238: 55.5 x 10^9 and 5.5 x 10^6; three digits after the comma are a group
+        for text, value in (("55,5 مليار", "55500000000"), ("5,5 مليون", "5500000"), ("55,500", "55500")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "ar")], [(text, value)])
+
+    def test_the_dragon_is_no_number(self):
+        # #907: the definite noun is never 2; the count before a noun is
+        for lang in ("apc", "ary"):
+            for text in ("التنين الصيني رمز القوة", "ثم ظهر التنين", "بالتنين", "والتنين الأحمر"):
+                with self.subTest(lang=lang, text=text):
+                    self.assertEqual(tag_numbers(text, lang), [])
+            self.assertEqual([m.value for m in tag_numbers("عندي تنين ريال", lang)], ["2"])
+            self.assertLess(tag_numbers("رأيت تنين في الفيلم", lang)[0].confidence, 1.0)
