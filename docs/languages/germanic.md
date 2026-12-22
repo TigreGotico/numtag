@@ -186,7 +186,11 @@ Each word and each setting in a lexicon carries the source of its rule. [../addi
 
 ## Danish «og» after a scale word
 
-Danish writes «og» before a final group below 100 after «million», «milliard» and the larger scale words, in cardinals and ordinals. Dansk Sprognævn, svarbase SV00017853 ([source](https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/)), gives «en million og en». andlo confirmed on [TigreGotico/numtag#726](https://github.com/TigreGotico/numtag/issues/726) that the same boundary holds for any final group below 100. A remainder of 100 or more keeps the existing join.
+Danish writes «og» before a final group below 100 after «million», «milliard» and the larger scale words. A remainder of 100 or more takes no «og» after the scale word.
+
+The sources give the cardinal. Dansk Sprognævn, svarbase SV00017853 ([source](https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/)), gives «en million og en». andlo confirmed on [TigreGotico/numtag#726](https://github.com/TigreGotico/numtag/issues/726) that the rule holds for any final group below 100.
+
+The ordinal is inferred, and the lexicon marks it SILVER. It follows the cardinal and the «og» that an ordinal takes after «hundrede» and «tusind». No saved source prints an ordinal after a scale word. CLDR RBNF da disagrees: its ordinal rule for «million» has no «og».
 
 ```python
 >>> from numtag import SpokenForm, spell

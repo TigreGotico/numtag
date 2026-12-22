@@ -46,10 +46,10 @@ SCALE_OG = ("Dansk Sprognævn, svarbase SV00017853, "
             "TigreGotico/numtag#726, https://github.com/TigreGotico/numtag/issues/726, andlo: "
             "\"The same goes for any final group below 100 after a scale word: "
             "«to millioner og fireogtyve», «en milliard og fem».\"")
-SCALE_OG_ORD = (SCALE_OG + " An ordinal joins in the same way: " + ARTICLE +
-                ", https://sproget.dk/sprogviden/artikler-fra-blade-og-tidsskrifter/sprogligt-politikens-sprogklumme/"
-                "den-101-dalmatiner-moeder-den-101-stryger/: \"ordenstallet 101. skulle bogstaveres og udtales "
-                "hundred(e) (og) første\".")
+SCALE_OG_ORD = (SCALE_OG + " SILVER: the ordinal. No saved source prints an ordinal after a scale word; its \"og\" is inferred "
+                "from the cardinal and from the \"og\" of an ordinal after \"hundrede\" and \"tusind\" (" + CLDR + ", %%ord-de-c "
+                "and %%ord-e-c: \"1: ' og =%spellout-ordinal-common=;\"). CLDR disagrees after \"million\": %%ord-te-c has "
+                "\"1: ' =%spellout-ordinal-common=;\", with no \"og\"")
 
 UNITS = "nul en to tre fire fem seks syv otte ni ti elleve tolv tretten fjorten femten seksten sytten atten nitten".split()
 TENS = {20: "tyve", 30: "tredive", 40: "fyrre", 50: "halvtreds", 60: "tres", 70: "halvfjerds", 80: "firs", 90: "halvfems"}
