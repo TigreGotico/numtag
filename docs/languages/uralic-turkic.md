@@ -15,7 +15,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
 | Estonian | every `et` tag | `numtag/lexicon/et.json` | long | 170 | 170 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
-| Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 189 | 189 |
+| Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
