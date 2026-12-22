@@ -743,6 +743,17 @@ class TestCountBeforeAPartWordAfterAMarker(unittest.TestCase):
                 self.assertEqual(read(text, lang), [(whole, "2", C), (part, "0.6", F)])
 
 
+@pytest.mark.parametrize("text, lang, values", [
+    # with no "и", the part word stays a mention of its own
+    ("две цяло пет десети", "bg", ["2.5", "10"]),
+    ("две цяло и пет десети", "bg", ["2.5"]),
+    ("dve celé päť desatín", "sk", ["2.5"]),
+])
+def test_a_part_word_after_a_marker_of_the_whole_part_names_the_place(text, lang, values):
+    # 2 whole and 5 tenths: 2.5, never 2.5 x 1/10 = 0.25
+    assert [value for _, value, _ in read(text, lang)] == values
+
+
 if __name__ == "__main__":
     unittest.main()
 

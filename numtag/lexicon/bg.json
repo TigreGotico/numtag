@@ -22,6 +22,7 @@
   "words": {
     "joiner": {"value": ["и"], "source": "CLDR RBNF bg: \"и\" joins the last part of a number (\"двайсет и един\")."},
     "decimal_marker": {"value": ["цяло", "запетая"], "source": "CLDR RBNF bg: \"x.x: << цяло и >>;\". Уикипедия (bg), \"Десетичен знак\": the decimal mark is the \"десетична запетая\"; reading запетая aloud for it is a paraphrase, with no page quote."},
+    "whole_marker": {"value": ["цяло"], "source": "CLDR RBNF bg: \"x.x: << цяло и >>;\". \"цяло\" means \"whole\": the word ends the whole part, and a part word after the decimals names their place (\"две цяло и пет десети\" is 2.5)."},
     "minus": {"value": ["минус"], "source": "CLDR RBNF bg: \"-x: минус >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Bulgarian idiom that puts \"минус\" before a positive number."},
     "article_one": {"value": ["един", "една", "едно"], "source": "\"един\" also stands before a noun as an indefinite article, so alone before a noun it is a weak number. Wiktionary (en), \"един\", gives only the numeral sense: this is a paraphrase of usage, not a page quote."},

@@ -65,6 +65,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `joiner` | The word that joins parts of a number | "e" | "and" |
 | `decimal_marker` | The words that start the fraction part | "vírgula" | "point" |
 | `whole_part_noun` | A noun that ends the whole part before a joiner and a fraction (eu "unitate"): the whole number and the fraction make one decimal when the denominator is a power of ten | empty | empty |
+| `whole_marker` | The decimal markers that name the whole part, so a part word after them names a place (bg "цяло") | empty | empty |
 | `minus` | The words that make a number negative | "menos" | "minus", "negative" |
 | `minus_idioms` | Phrases where a minus word is no sign | "pelo menos" | empty |
 | `percent_phrase` | Phrases whose last word is the percent sign after a number | empty | empty |

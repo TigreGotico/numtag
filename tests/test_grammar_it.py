@@ -319,3 +319,10 @@ if __name__ == "__main__":
 def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
     from helpers import sure
     assert sure(text, lang) == [(text, expected, 0.4)]
+
+
+class TestDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/3 = 5/6
+        self.assertEqual(it("2,5 terzi"), [("2,5 terzi", "5/6", "fraction")])
+        self.assertEqual(it("due virgola cinque terzi"), [("due virgola cinque terzi", "5/6", "fraction")])

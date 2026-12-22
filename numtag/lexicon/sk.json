@@ -23,6 +23,7 @@
   "words": {
     "joiner": {"value": ["a"], "source": "\"a\" joins a half to a whole: a paraphrase, with no page quote."},
     "decimal_marker": {"value": ["čiarka", "celá", "celé", "celých"], "source": "CLDR RBNF sk: \"x.x: << čiarka >>;\". Slovak also reads the whole part with celá, celé or celých, as Czech does (Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"dvě celé tři\"): for Slovak this is a paraphrase, with no read source."},
+    "whole_marker": {"value": ["celá", "celé", "celých"], "source": "Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"dvě celé tři\". \"celá\" means \"whole\", so a part word after the decimals names their place. For Slovak this is a paraphrase, with no read source (SILVER)."},
     "minus": {"value": ["mínus"], "source": "CLDR RBNF sk: \"-x: mínus >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Slovak idiom that puts \"mínus\" before a positive number."},
     "article_one": {"value": [], "source": "Slovak has no article; \"jeden\" is a numeral."},

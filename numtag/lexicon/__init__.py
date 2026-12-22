@@ -256,6 +256,8 @@ class Lexicon:
     readings: dict[str, tuple[Entry, ...]]
     joiners: frozenset[str]
     decimal_markers: frozenset[str]
+    # "цяло" in "две цяло и пет десети": a decimal marker that names the whole part.
+    whole_markers: frozenset[str]
     # "deux unités et quinze centièmes": a word that joins a whole number to a decimal fraction only.
     decimal_unit_words: frozenset[str]
     # "unitate" in "hogeita lau unitate eta bost hamarren": a noun that ends the whole part before a fraction.
@@ -786,6 +788,7 @@ DEFAULT_WORDS = {
     "vague_before_count": [],
     "vague_after_count": [],
     "vague_count": [],
+    "whole_marker": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -1254,6 +1257,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         readings={w: tuple(e) for w, e in readings.items()},
         joiners=frozenset(words["joiner"]),
         decimal_markers=frozenset(words["decimal_marker"]),
+        whole_markers=frozenset(words["whole_marker"]),
         decimal_unit_words=frozenset(fold(w) for w in words["decimal_unit_word"]),
         whole_part_nouns=frozenset(words["whole_part_noun"]),
         minus_words=frozenset(words["minus"]),

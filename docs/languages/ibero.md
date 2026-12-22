@@ -12,7 +12,7 @@ numtag reads Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirand
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 242 | 240 |
+| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 243 | 241 |
 | Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 186 | 186 |
 | Catalan | every `ca` tag except `ca-ES-valencia` | `numtag/lexicon/ca.json` | long | 228 | 226 |
 | Asturian | every `ast` tag | `numtag/lexicon/ast.json` | long | 176 | 175 |
@@ -110,6 +110,19 @@ The lexicon holds the one-word form of every ordinal from 11 to 99, in the mascu
 [('trigesimoprimer', '31')]
 >>> read('El corredor llegó en el puesto decimonono.', 'es')
 [('decimonono', '19')]
+```
+
+## A decimal count of parts
+
+A decimal before a plural part word counts its parts, as a whole count does: "dos punto cinco décimas" is 2.5 x 1/10 = 0.25. A product with no finite decimal form is a fraction, so "2,5 terços" is 5/6. A part word that is also a common noun takes no decimal ("2,5 quartos" are rooms). No decimal counts parts in a language where a part word names the place of the decimals, or after a marker that names the whole part (bg "цяло", sk "celé", hu "egész").
+
+```python
+>>> read('dos punto cinco décimas', 'es')
+[('dos punto cinco décimas', '0.25')]
+>>> read('2,5 terços', 'pt-PT')
+[('2,5 terços', '5/6')]
+>>> read('две цяло и пет десети', 'bg')
+[('две цяло и пет десети', '2.5')]
 ```
 
 ## Examples from the gold rows

@@ -804,3 +804,10 @@ if __name__ == "__main__":
 def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
     from helpers import sure
     assert sure(text, lang) == [(text, expected, 0.4)]
+
+
+class TestSpanishDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/10 = 0.25
+        self.assertEqual(read("dos punto cinco décimas", "es"), [("dos punto cinco décimas", "0.25", D)])
+        self.assertEqual(read("La diferencia fue de 2,5 décimas.", "es"), [("2,5 décimas", "0.25", D)])
