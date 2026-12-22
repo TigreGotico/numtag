@@ -53,7 +53,7 @@ TENS = {20: "tjue", 30: "tretti", 40: "førti", 50: "femti", 60: "seksti", 70: "
 FIRST = "nulte første andre tredje fjerde femte sjette sjuende åttende niende tiende ellevte tolvte".split()
 # 10^exponent, singular, plural: the scale_noun entries of nb.json (long scale).
 SCALES = [(6, "million", "millioner"), (9, "milliard", "milliarder"), (12, "billion", "billioner"),
-          (15, "billiard", "billiarder"), (18, "trillion", "trillioner")]
+          (15, "billiard", "billiarder"), (18, "trillion", "trillioner"), (21, "trilliard", "trilliarder")]
 
 
 def R(value, text, source=None):
@@ -160,7 +160,7 @@ SOURCES = {
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
-maximum = "9" * 21
+maximum = "9" * 24
 
 
 def pair(name):

@@ -61,7 +61,7 @@ TENS_ORDINAL = {20: ("tyvende", None), 30: ("tredivte", None), 40: ("fyrrende", 
 FIRST = "nulte første anden tredje fjerde femte sjette syvende ottende niende tiende ellevte tolvte".split()
 # 10^exponent, singular, plural: the scale_noun entries of da.json (long scale).
 SCALES = [(6, "million", "millioner"), (9, "milliard", "milliarder"), (12, "billion", "billioner"),
-          (15, "billiard", "billiarder"), (18, "trillion", "trillioner")]
+          (15, "billiard", "billiarder"), (18, "trillion", "trillioner"), (21, "trilliard", "trilliarder")]
 
 
 def R(value, text, source=None):
@@ -163,7 +163,7 @@ SOURCES = {
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
-maximum = "9" * 21
+maximum = "9" * 24
 block = {
     "source": CLDR + ". Danish counts in the long scale of this lexicon: " + DDO + ", «milliard»: \"(an)tallet "
               "1.000.000.000 (10 9 ); tusinde millioner\".",
