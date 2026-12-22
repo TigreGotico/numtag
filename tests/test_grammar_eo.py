@@ -143,3 +143,18 @@ class TestSmallWords(unittest.TestCase):
         # 10^(6 x rank), PMEG 23.2: kvadriliono has 24 zeros, deciliono 60
         self.assertEqual(eo("unu kvadriliono"), [("unu kvadriliono", "1" + "0" * 24, C)])
         self.assertEqual(eo("du decilionoj"), [("du decilionoj", "2" + "0" * 60, C)])
+
+
+class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
+    """CLDR RBNF eo writes «miliono» with no count, and «milionoa» as its ordinal (#898, #901)."""
+
+    def test_a_singular_scale_noun_with_no_count_is_one(self):
+        self.assertEqual(eo("miliono"), [("miliono", "1000000", C)])
+        # 10^6 + 2
+        self.assertEqual(eo("miliono du"), [("miliono du", "1000002", C)])
+        self.assertEqual(eo("du miliono"), [("du", "2", C)])
+
+    def test_the_ordinal_of_a_round_scale_noun(self):
+        self.assertEqual(eo("milionoa"), [("milionoa", "1000000", O)])
+        self.assertEqual(eo("du milionoja"), [("du milionoja", "2000000", O)])
+        self.assertEqual(eo("miliardoa"), [("miliardoa", "1000000000", O)])

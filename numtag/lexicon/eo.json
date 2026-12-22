@@ -338,6 +338,14 @@
    "word": "miliono",
    "role": "scale_noun",
    "rank": 1,
+   "count": "1",
+   "stems": {"miliono": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
+  },
+  {
+   "word": "miliono",
+   "role": "scale_noun",
+   "rank": 1,
    "stems": {
     "miliono": [
      "eo.o"
@@ -356,6 +364,14 @@
     ]
    },
    "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): \"miliono 1 000 000 (ses nuloj)\"; \"La valoroj de la vortoj biliono, triliono k.t.p. montrataj ĉi-antaŭe sekvas la tiel nomatan “longan skalon”\""
+  },
+  {
+   "word": "biliono",
+   "role": "scale_noun",
+   "rank": 2,
+   "count": "1",
+   "stems": {"biliono": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
   },
   {
    "word": "biliono",
@@ -563,6 +579,14 @@
     ]
    },
    "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): \"deciliono° (60 nuloj)\"; \"La valoroj de la vortoj biliono, triliono k.t.p. montrataj ĉi-antaŭe sekvas la tiel nomatan “longan skalon”\""
+  },
+  {
+   "word": "miliardo",
+   "role": "scale_noun",
+   "value": 9,
+   "count": "1",
+   "stems": {"miliardo": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
   },
   {
    "word": "miliardo",
@@ -1228,6 +1252,45 @@
     ]
    },
    "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Se oni aldonas la finaĵon A al nombra vorteto, oni kreas A-vorton, kiu montras pozicion en vicordo.\"; \"unua = en pozicio numero unu en vicordo\""
+  },
+  {
+   "word": "milionoa",
+   "role": "ordinal_scale",
+   "value": "miliono",
+   "stems": {"milionoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "milionoja",
+   "role": "ordinal_scale",
+   "value": "miliono",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "miliardoa",
+   "role": "ordinal_scale",
+   "value": "miliardo",
+   "stems": {"miliardoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "miliardoja",
+   "role": "ordinal_scale",
+   "value": "miliardo",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "bilionoa",
+   "role": "ordinal_scale",
+   "value": "biliono",
+   "stems": {"bilionoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "bilionoja",
+   "role": "ordinal_scale",
+   "value": "biliono",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
   },
   {
    "word": "mila",

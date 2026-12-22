@@ -541,7 +541,8 @@ class Grammar:
                 found.append((end, value))
             # A round ten from twenty up takes a unit after it, and so does
             # a ten whose entry says so ("on beş", "tizenöt").
-            if self.lex.tens_order != TensOrder.UNIT_TEN and (bound or takes_unit or _round_ten(value)):
+            if self.lex.tens_order != TensOrder.UNIT_TEN and (bound or takes_unit or _round_ten(value)) \
+                    and not (value == "10" and self.lex.teens_by_suffix):
                 for j in self._after_joiner(end, self.lex.joiner_tens_units):
                     found += [(j + 1, digits.add(value, unit.value))
                               for unit in self._readings(j, "unit") if unit.value != "0" and (not only or unit.value in only)
@@ -974,6 +975,9 @@ class Grammar:
                 if entry.weak_alone and not self.starts_number(i + 1):
                     continue
                 noun = role == "scale_noun"
+                # eo "miliono unu": a noun that holds its count of one stands after no number that could count it
+                if noun and entry.count == "1" and any(self._readings(i - 1, r) for r in ("unit", "ten", "hundred")):
+                    continue
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):
                     needs_count = False
