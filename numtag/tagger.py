@@ -1,45 +1,76 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
+import unicodedata
+from dataclasses import replace
+from functools import cache, lru_cache
+
+from linguatag import closest_lang, default_region, likely_script, standardize_lang
+
 from numtag import digits
 from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
-from numtag.lexicon import CARDINAL_ROLES, Lexicon, Scale, exists, load
-from numtag.mention import Form, Kind, NumberMention, Part, Reason, Role
+from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, is_reader, load,
+                            writer_block)
+from numtag.lexicon import revision as lexicon_revision
+from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import PeriodCues, Token, fold, tokenize
+from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokenize
 
-# The hyphen-minus and the minus sign that start a signed digit string.
-SIGNS = "-\u2212"
+# The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
+EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
+EASTERN_DECIMAL_MARK = "٫"
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
-ARTICLE_CONFIDENCE = 0.3
 AMBIGUOUS_CONFIDENCE = 0.4
 # The score of a mention, by the reason it is not sure.
-CONFIDENCE = {None: 1.0, Reason.ARTICLE: ARTICLE_CONFIDENCE, Reason.HOMOGRAPH: AMBIGUOUS_CONFIDENCE}
+CONFIDENCE = {None: 1.0, Reason.ARTICLE: 0.3, Reason.HOMOGRAPH: AMBIGUOUS_CONFIDENCE}
 
 
-# The lexicon of a language tag with no region, or with a region that has no
-# lexicon of its own.
-BASE_LEXICON = {"pt": "pt-PT", "fr": "fr-FR", "no": "nb"}
-
-
+@lru_cache(maxsize=4096)
 def lexicon_name(lang: str) -> str:
-    """The lexicon file for a language tag: the region's file when there is
-    one ("pt-br" reads pt-BR, "fr-be" fr-BE), else the language's base file:
-    every other "pt" tag reads pt-PT, "no" (Norwegian) reads Bokmål, nb, and
-    every other tag its primary language ("de-AT" reads de)."""
-    parts = lang.replace("_", "-").split("-")
-    primary, region = parts[0].lower(), (parts[1].upper() if len(parts) > 1 else "")
-    if region and exists(f"{primary}-{region}"):
-        return f"{primary}-{region}"
-    return BASE_LEXICON.get(primary, primary)
+    """The lexicon file for a language tag: the file of the whole tag when there is one ("pt-BR"
+    reads pt-BR, "fr_be" fr-BE), else the file of its language and its likely script ("sr-Latn-BA" and
+    "sr-ME" read sr-Latn), else the closest file to its language ("pt" reads pt-PT, "no" reads Bokmål, nb,
+    "de-AT" reads de)."""
+    tag = standardize_lang(lang)
+    if tag in LEXICONS:
+        return tag
+    name = closest_lang(tag, LEXICONS, max_distance=0)
+    if name is None or default_region(name) != default_region(tag):
+        language = tag.partition("-")[0]
+        name = closest_lang(language, LEXICONS)
+        if name is not None and (script := likely_script(tag)):
+            name = closest_lang(f"{language}-{script}", LEXICONS, max_distance=0) or name
+    if name is None:
+        raise UnsupportedLanguageError(f"no lexicon for language {lang!r}")
+    return name
+
+
+@cache
+def languages() -> tuple[str, ...]:
+    """The name of each lexicon that reads numbers: the languages that ``tag_numbers`` reads. A writer-only
+    lexicon is in ``writer_languages`` only."""
+    return tuple(name for name in LEXICONS if is_reader(name))
+
+
+@cache
+def writer_languages() -> tuple[str, ...]:
+    """The name of each lexicon that has a writer: the languages that ``spell`` writes."""
+    return tuple(name for name in LEXICONS if writer_block(name) is not None)
+
+
+def revision(lang: str) -> str:
+    """The sha256 of the canonical bytes of the lexicon that ``lang`` reads, with its base lexicon
+    merged in. It changes when any word or setting of the lexicon changes."""
+    return lexicon_revision(lexicon_name(lang))
 
 
 def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
     return tokenize(text, frozenset(lexicon.ordinal_suffixes), lexicon.lone_decimal_marks,
                     lexicon.abbreviations, lexicon.number_words, lexicon.script,
                     compound_words=lexicon.compound_parts,
-                    compound_inner=lexicon.joiners, shared_letter=lexicon.compound_shared_letter,
+                    compound_inner=lexicon.joiners, compound_last=lexicon.compound_last_parts,
+                    shared_letter=lexicon.compound_shared_letter,
                     dotted_i=lexicon.dotted_i, apostrophes=lexicon.word_apostrophes,
                     suffix_marks=lexicon.ordinal_suffix_marks, digit_suffix_marks=lexicon.digit_suffix_marks,
                     period_ordinals=PeriodCues(lexicon.period_ordinal_before, lexicon.period_ordinal_lowercase,
@@ -47,16 +78,53 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     if lexicon.period_ordinals else None,
                     dot_ordinal=lexicon.dot_ordinal, date_months=lexicon.date_months,
                     phrases=lexicon.phrases, group_mark=lexicon.group_mark,
-                    compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".")
+                    compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".",
+                    suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms,
+                    unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
+                    unspaced_cues=lexicon.unspaced_cues, cued_numbers=lexicon.cued_numbers,
+                    denominator_suffixes=lexicon.denominator_suffixes, suffix_cardinals=lexicon.unaccented_number_words,
+                    suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")),
+                    halves=lexicon.half_words,
+                    half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset())
 
 
-def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[NumberMention]:
-    """Every non-overlapping number in ``text``, in reading order."""
+def _eastern_table(lexicon: Lexicon) -> dict[int, str]:
+    """The Eastern digits as ASCII digits, and the Arabic decimal separator as the decimal mark of the language."""
+    table = {ord(char): str(n) for run in EASTERN_DIGITS for n, char in enumerate(run)}
+    return {**table, ord(EASTERN_DECIMAL_MARK): lexicon.decimal_mark}
+
+
+def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
+                native_digits: bool = False) -> list[NumberMention]:
+    """Every non-overlapping number in ``text``, in reading order. With ``native_digits``, the Arabic-Indic and
+    Extended Arabic-Indic digits read as the digits they write in every language ("١٢" is 12), and
+    the Arabic decimal separator as the decimal mark of the language. An underscore between two letters
+    reads as a space ("twenty_one" is 21)."""
     lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
+    original = text
+    if native_digits:
+        text = text.translate(_eastern_table(lexicon))
+    text = underscores_as_spaces(text)
     tokens = _tokenize(text, lexicon)
-    mentions: list[NumberMention] = []
-    for run in _runs(tokens, lexicon):
-        mentions += _tag_run(text, lexicon, run)
+    short = [k for k, t in enumerate(tokens) if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest]
+    alone = _short_words_alone(tokens, lexicon, short)
+    while True:
+        # such a word keeps its article and is a word of its own, which ends a number like any other word
+        words = [replace(t, key=None, clitic=False, prefix="", attached=False) if k in alone else t
+                 for k, t in enumerate(tokens)]
+        mentions: list[NumberMention] = []
+        for run in _runs(words, lexicon):
+            mentions += _tag_run(text, lexicon, run)
+        # a short word that ends its mention joined no word after it ("ناقص الست", "مئة والست"): it is a word
+        unjoined = {k for k in short if k not in alone and not any(
+            m.char_span[0] <= tokens[k].start and tokens[k].end < m.char_span[1] for m in mentions)}
+        if not unjoined:
+            break
+        alone |= unjoined
+    tokens = words
+    # a number that stops before the suffix of its own word is no number: "seisavos" holds no six
+    suffixes = {t.start for t in tokens if not t.is_digits and t.norm.startswith(SUFFIX_MARK)}
+    mentions = [m for m in mentions if m.char_span[1] not in suffixes]
     # "1/0" is a fraction with a zero denominator: it has no value, so its
     # digits give no mention. A chain of slashes ("3/5/2025") is no fraction.
     after_slash = [k > 0 and t.gap == "/" for k, t in enumerate(tokens)] + [False]
@@ -66,13 +134,75 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None) -> list[Num
     mentions = [m for m in mentions
                 if not any(start < m.char_span[1] and m.char_span[0] < end for start, end in no_value)]
     mentions = _slash_fractions(text, tokens, mentions, after_slash)
-    for token, value, kind, reason in roman_numerals(text, lexicon, tokens, [m.char_span for m in mentions]):
+    for token, value, kind, reason, gender in roman_numerals(text, lexicon, tokens, [m.char_span for m in mentions]):
         span = (token.start, token.end)
         mentions.append(NumberMention(
-            span, token.text, value, kind, Form.ROMAN, None, CONFIDENCE[reason],
+            span, token.text, value, kind, Form.ROMAN, gender, CONFIDENCE[reason],
             reasons=frozenset() if reason is None else frozenset({reason}),
             parts=(Part(Role.COUNT, span, token.text, value),)))
-    return sorted(mentions, key=lambda m: m.char_span)
+    mentions.sort(key=lambda m: m.char_span)
+    for mention in mentions:
+        object.__setattr__(mention, "lang", lexicon.lang)  # a frozen mention takes its language here, once
+        if text != original:
+            for part in (mention, *mention.parts):  # the text of a mention is the text as written
+                object.__setattr__(part, "text", original[part.char_span[0]:part.char_span[1]])
+    return mentions
+
+
+def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:
+    """Every run of two or more spoken digits in ``text``, in reading order.
+
+    A digit is a mention of ``tag_numbers`` that is one cardinal word from 0
+    to 9 and no article. Only spaces stand between the digits of a run.
+    """
+    runs: list[DigitRun] = []
+    run: list[NumberMention] = []
+    for mention in tag_numbers(text, lang) + [None]:
+        digit = (mention is not None and mention.kind is Kind.CARDINAL and mention.form is Form.WORDS
+                 and len(mention.value) == 1 and Reason.ARTICLE not in mention.reasons)
+        if digit and run and not text[run[-1].char_span[1]:mention.char_span[0]].strip(" "):
+            run.append(mention)
+            continue
+        if len(run) > 1:
+            start, end = run[0].char_span[0], run[-1].char_span[1]
+            runs.append(DigitRun((start, end), text[start:end], "".join(m.value for m in run), tuple(run)))
+        run = [mention] if digit else []
+    return runs
+
+
+def _rational(value: str) -> Rational:
+    """The exact value of a canonical digit string that is not negative."""
+    if "/" in value:
+        return Rational(*value.split("/"))
+    return Rational.from_decimal(*value.split(".")) if "." in value else Rational(value)
+
+
+def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
+    """Every whole number, unit word, joiner and fraction below one in ``text``.
+
+    "due centimetri e mezzo" is one measure of 2.5. Exactly two words stand
+    between the two mentions of ``tag_numbers``: the unit and a joiner of the
+    language. The whole number is a cardinal that is not negative.
+    """
+    joiners = load(lexicon_name(lang)).joiners
+    mentions = tag_numbers(text, lang)
+    measures = []
+    for whole, part in zip(mentions, mentions[1:]):
+        between = text[whole.char_span[1]:part.char_span[0]]
+        words = between.split(" ")
+        if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
+                or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
+                or words[2].casefold() not in joiners):
+            continue
+        fraction = _rational(part.value)
+        if digits.compare(fraction.numerator, fraction.denominator) >= 0:  # the part is one or more
+            continue
+        start = whole.char_span[1] + 1
+        span = (whole.char_span[0], part.char_span[1])
+        value = (_rational(whole.value) + _rational(part.value)).canonical()
+        measures.append(MixedMeasure(span, text[span[0]:span[1]], value, words[1], (start, start + len(words[1])),
+                                     (whole, part)))
+    return measures
 
 
 def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMention],
@@ -126,18 +256,64 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
     return [m for m in mentions if m.char_span not in consumed] + fractions
 
 
+def _short_words_alone(tokens: list[Token], lexicon: Lexicon, short: list[int]) -> set[int]:
+    """The positions of the words whose article came off before a short rest and that no bare hundred, scale
+    or teen word follows, and no joined word with the article: ar "الست" is "the lady", but "الست مئة" is
+    600, "الست عشرة" is 16 and "الست والعشرون" is 26. Before a joined word without the article it is no
+    number: "الست وعشرون" is the lady and 20."""
+    alone = set()
+    for k in short:
+        after = tokens[k + 1:k + 3]
+        if after and not after[0].prefix and (after[0].gap.isspace() or after[0].gap == "-") and any(
+                entry.role in ("hundred", "scale_numeral", "teen") for entry in lexicon.readings.get(after[0].norm, ())):
+            continue
+        if len(after) == 2 and after[0].norm in lexicon.joiners and lexicon.definite(after[1]):
+            continue
+        alone.add(k)
+    return alone
+
+
+def underscores_as_spaces(text: str) -> str:
+    """``text`` with a space for each underscore between two letters, one character for one, so every offset
+    stays the same. A combining mark counts as a letter: hi "दो_सौ" is "दो सौ"."""
+    if "_" not in text:
+        return text
+    chars = list(text)
+    for k in range(1, len(chars) - 1):
+        if chars[k] == "_" and unicodedata.category(chars[k - 1])[0] in "LM" \
+                and unicodedata.category(chars[k + 1])[0] == "L":
+            chars[k] = " "
+    return "".join(chars)
+
+
 def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     """Stretches of tokens with only spaces or hyphens between them: a
-    number never crosses punctuation. Where the lexicon allows it, a comma
-    after a scale word links a number word: "dois milhões, duzentos e
-    trinta e seis mil" is one number."""
+    number never crosses punctuation. A clock word joins the digits it touches
+    or follows with a period ("14.30h", "kl. 14.30"). Where the lexicon allows
+    it, a comma after a scale word links a number word: "dois milhões,
+    duzentos e trinta e seis mil" is one number."""
     runs: list[list[Token]] = []
     for token in tokens:
-        if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)):
+        if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+                     or _minus_before_clitic(lexicon, runs[-1][-1], token)
+                     or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
+
+
+def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A minus word before a number word with an article prefix: ar "ناقص الألف" is -1000."""
+    return previous.norm in lexicon.minus_words and token.gap.isspace() and lexicon.definite(token)
+
+
+def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A clock word that touches the digits ("14.30h", "14.30Uhr"), and the
+    digits after an abbreviated clock word and its period ("kl. 14.30")."""
+    if token.is_digits:
+        return token.gap.startswith(".") and token.gap[1:].isspace() and previous.norm in lexicon.clock_abbreviation
+    return previous.is_digits and token.gap == "" and token.norm in lexicon.clock_after
 
 
 def _comma_between_classes(lexicon: Lexicon, previous: Token, token: Token) -> bool:
@@ -156,6 +332,7 @@ def _comma_between_classes(lexicon: Lexicon, previous: Token, token: Token) -> b
 
 def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     grammar = Grammar(lexicon, run)
+    stripped = text.strip()
     mentions = []
     number_end = -1  # the run index after the last number
     count_end = -1  # the run index after the last sure cardinal
@@ -171,13 +348,30 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         # "-2 milhões e meio" is minus two and a half million: the sign of a
         # digit string that starts a number applies to the whole number
         signed = _signed(run[start])
-        number_grammar = Grammar(lexicon, run, unsigned=start) if signed else grammar
-        parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)]
+        norm = run[start].norm
+        if not (run[start].is_digits or norm in lexicon.readings or norm in lexicon.articles
+                or norm in lexicon.ordinal_particles or norm in lexicon.fraction_per_hundred
+                or norm in lexicon.fraction_over_starts):
+            i += 1
+            continue
+        number_grammar = grammar.unsigned_at(start) if signed else grammar
+        parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
+                  and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
+                       or _gaps_marked(lexicon, run[start:p.end])
+                       or _abbreviated_place(lexicon, run[start:p.end])
+                       and _gaps_marked(lexicon, run[start:p.end - 1]))]
         # a number starts and ends at the edges of a word, never inside one
         if not parses or run[i].glued:
             i += 1
             continue
         best = max(parses, key=lambda p: p.end)
+        # a cued word beside a denominator-first particle is a number only inside the whole fraction
+        if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
+                and (number_grammar.particle_end(best.end) is not None
+                     or any(number_grammar.particle_end(start - len(p)) == start
+                            for p in lexicon.denominator_first_particles if len(p) <= start)):
+            i += 1
+            continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)
                              or _not_a_single(lexicon, run, start, best)
                              # "öt hét" is five weeks: right after a sure cardinal, a word
@@ -186,12 +380,35 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                              and run[start].norm in lexicon.nouns_after_count):
             i += 1
             continue
-        value = -best.value if negative != signed else best.value
-        span = (run[i].start, run[best.end - 1].end)
-        reason = _reason(number_grammar, lexicon, run, start, best, alone=text.strip() == run[start].text,
-                         signed=negative)
-        kind = _kind(lexicon, run[start:best.end], best)
+        # a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100
+        if best.end > start + 1 and not run[start].is_digits and lexicon.cue(
+                lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
+                run[start + 1], starts=True) == "word":
+            i += 1
+            continue
+        # another cue decides only a lone word: "vigésimo segundo" stays 22
+        cue = None if best.end != start + 1 or run[start].is_digits else lexicon.cue(
+            lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
+            run[best.end] if best.end < len(run) else None)
+        if cue == "word":
+            i += 1
+            continue
+        value = best.value
         pieces = best.parts
+        if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
+            # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
+            digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
+            shift = Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+            value = value + shift
+            # the part that holds the digit takes the same shift
+            role, first_index, end, part_value = pieces[-1]
+            pieces = pieces[:-1] + ((role, first_index, end, part_value + shift),)
+        value = -value if negative != signed else value
+        span = (run[i].start, run[best.end - 1].end)
+        reason = _reason(number_grammar, lexicon, run, start, best, alone=stripped == run[start].text,
+                         signed=negative, cue=cue)
+        words = run[start:best.end]
+        kind = _kind(lexicon, words, best)
         if signed:
             # the digit string is one part with its sign: "-2" is -2
             role, first_index, end, part_value = pieces[0]
@@ -200,8 +417,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             pieces = ((Role.MINUS, i, start, None),) + pieces
         mentions.append(NumberMention(
             span, text[span[0]:span[1]], value.canonical(), kind,
-            _form(run[start:best.end]), _gender(lexicon, run[start:best.end]), CONFIDENCE[reason],
-            number_scale=_number_scale(lexicon, run[start:best.end]),
+            _form(words), _gender(lexicon, words), CONFIDENCE[reason],
+            number_scale=_number_scale(lexicon, words),
             reasons=frozenset() if reason is None else frozenset({reason}),
             parts=_parts(text, run, pieces)))
         count_end = best.end if kind == Kind.CARDINAL and reason is None else -1
@@ -219,7 +436,7 @@ def _parts(text: str, run: list[Token], pieces: Pieces) -> tuple[Part, ...]:
 
 
 def _signed(token: Token) -> bool:
-    return token.is_digits and not token.suffix and not token.period_ordinal and token.latin[:1] in "-\u2212"
+    return token.is_digits and not token.suffix and not token.period_ordinal and token.latin[:1] in SIGNS
 
 
 def _not_a_single(lexicon: Lexicon, run: list[Token], start: int, parse: Parse) -> bool:
@@ -269,6 +486,87 @@ def _whole_words(grammar: Grammar, run: list[Token], start: int, parse: Parse) -
     return not any(grammar.closes(k) for k in range(start, end - 1) if k != parse.parts_at)
 
 
+_PLACE_ROLES = ("ten", "hundred", "ten_multiplier", "hundred_multiplier", "scale_numeral", "scale_noun")
+
+
+def place_of(lexicon: Lexicon, word: str) -> int | None:
+    """The power of ten that a place word names, or None for another word."""
+    for entry in lexicon.readings.get(word, ()):
+        if entry.role in _PLACE_ROLES:
+            return entry.exponent if entry.exponent else len(entry.value) - 1
+    return None
+
+
+def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
+    """The place of the word before a last lone digit that takes the next
+    lower place: zh "一百五" gives 2, as 五 stands for 50."""
+    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits:
+        return None
+    if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
+        return None
+    place = place_of(lexicon, words[-2].norm)
+    return place if place and place >= 2 else None
+
+
+_SCALE_EXPONENTS: dict[int, tuple[Lexicon, list[int]]] = {}
+
+
+def _scale_exponents(lexicon: Lexicon) -> list[int]:
+    """The sorted powers of ten of the scale words of ``lexicon``, kept per lexicon (a Lexicon is
+    unhashable, so the key is its id and the entry holds the lexicon alive)."""
+    if id(lexicon) not in _SCALE_EXPONENTS:
+        _SCALE_EXPONENTS[id(lexicon)] = lexicon, sorted(
+            {e.exponent for entries in lexicon.readings.values() for e in entries
+             if e.role in ("scale_numeral", "scale_noun")})
+    return _SCALE_EXPONENTS[id(lexicon)][1]
+
+
+def _fraction_terms_marked(lexicon: Lexicon, run: list[Token], parse: Parse) -> bool:
+    """True for a fraction whose denominator and count each mark their gaps: zh "一百分之一"."""
+    return any(role == Role.DENOMINATOR for role, *_ in parse.parts) \
+        and all(_gaps_marked(lexicon, run[start:end]) for _, start, end, _ in parse.parts)
+
+
+def _gaps_marked(lexicon: Lexicon, words: list[Token]) -> bool:
+    """True when a joiner stands at each skipped place: zh "一百零五" is 105,
+    and "一百五" is no 105. A place word multiplies the digit before it, or 1,
+    and every term after the last place at least as high ("十二万" is 12 x
+    10^4, "三亿四千万" is 3 x 10^8 + 4000 x 10^4). Two terms in a row whose
+    places differ by more than one need a joiner between them. After a place
+    word, the rest needs a joiner only when it is below the next lower scale
+    word: "一亿一百零七万" is 101070000, "一亿零五" is 100000005."""
+    if any(t.is_digits for t in words):
+        return True
+    scales = _scale_exponents(lexicon)
+    terms: list[tuple[int, bool, bool]] = []  # (place, a joiner stands before it, a place word ends here)
+    digit, joined = False, False
+    for token in words:
+        if token.norm in lexicon.joiners:
+            joined = True
+            continue
+        place = place_of(lexicon, token.norm)
+        if place is None:
+            if any(e.role == "unit" for e in lexicon.readings.get(token.norm, ())):
+                digit = True
+            continue
+        tail = next((k + 1 for k in range(len(terms) - 1, -1, -1) if terms[k][0] >= place), 0)
+        if digit or not terms[tail:]:
+            terms.append((0, joined, False))
+            joined = False
+        terms[tail:] = [(p + place, j, e) for p, j, e in terms[tail:]] + [(place, True, True)]
+        digit = False
+    if digit:
+        terms.append((0, joined, False))
+
+    def marked(upper: tuple[int, bool, bool], lower: tuple[int, bool, bool]) -> bool:
+        if lower[1]:
+            return True
+        if upper[2]:
+            return lower[0] >= max((s for s in scales if s < upper[0]), default=upper[0] - 1)
+        return upper[0] - lower[0] <= 1
+    return all(marked(upper, lower) for upper, lower in zip(terms, terms[1:]))
+
+
 def _ordinal_word(lexicon: Lexicon, tokens: list[Token]) -> bool:
     """True when the last word of a number has an ordinal form among its
     readings. A form that is both an ordinal and a case of a cardinal reads
@@ -291,12 +589,10 @@ def _kind(lexicon: Lexicon, tokens: list[Token], parse: Parse) -> Kind:
     a half ("2,5 milhões", "dois vírgula zero"). A value that is not whole is
     decimal when the words use a decimal mark, else a fraction. A whole
     value whose last word is an ordinal form is ordinal ("kahdeskymmenes")."""
-    if parse.kind == Kind.ORDINAL:
+    if parse.kind in (Kind.ORDINAL, Kind.FRACTION):  # "百分之百" is a fraction of value 1
         return parse.kind
-    if parse.value.is_whole() and _ordinal_word(lexicon, tokens):
-        return Kind.ORDINAL
     if parse.value.is_whole():
-        return Kind.CARDINAL
+        return Kind.ORDINAL if _ordinal_word(lexicon, tokens) else Kind.CARDINAL
     return Kind.DECIMAL if parse.decimal else Kind.FRACTION
 
 
@@ -329,9 +625,14 @@ def _number_scale(lexicon: Lexicon, tokens: list[Token]) -> Scale | None:
 
 
 def _reason(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int, parse: Parse,
-            *, alone: bool = False, signed: bool = False) -> Reason | None:
+            *, alone: bool = False, signed: bool = False, cue: str | None = None) -> Reason | None:
     """Why the number is not sure, or None for a sure number. ``alone``: the
-    word is the whole text. ``signed``: a minus word starts the number."""
+    word is the whole text. ``signed``: a minus word starts the number.
+    ``cue``: the verdict of a lexicon cue on the words around a lone word."""
+    if cue == "number":
+        return None
+    if cue == "homograph":
+        return None if signed else Reason.HOMOGRAPH
     # The article stands next to its noun: before it ("um livro"), or after
     # it where the language puts it there ("liburu bat"). A number in digits
     # and an ordinal are part of the noun phrase: "un 20 por ciento", "una
@@ -379,9 +680,6 @@ def _reason(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int, pa
         and run[start - 1].norm in lexicon.articles \
         and any(not e.plural for e in lexicon.of(run[start].norm, "denominator")) \
         and _kind(lexicon, word, parse) == Kind.ORDINAL
-    # "a les nou": the word before it agrees only with the number reading
-    agrees = parse.end == start + 1 and start > 0 and bool(entries) \
-        and all(run[start - 1].norm in e.number_after for e in entries)
     # "al per cent": a percent phrase with no number before it, at the end or
     # before "of", is the price ("Ho he venut per cent.") or the percent sign
     # with its number missing ("el tant per cent de descompte"). Before a
@@ -394,7 +692,8 @@ def _reason(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int, pa
     whole = alone and parse.end == start + 1 and bool(entries) \
         and all(e.weak_at_end and not e.ambiguous for e in entries)
     # "miinus viis": a minus word starts only a number, so it makes the reading clear
-    cardinal_percent = percent_follows and parse.kind == Kind.CARDINAL
+    cardinal_percent = (percent_follows or start > 0 and run[start - 1].norm in lexicon.percent_before) \
+        and parse.kind == Kind.CARDINAL
     homograph = ((parse.ambiguous and not whole) or lone_ambiguous) and not cardinal_percent \
         or listed or weak_ordinal or bare_percent
-    return Reason.HOMOGRAPH if homograph and not signed and not agrees else None
+    return Reason.HOMOGRAPH if homograph and not signed else None

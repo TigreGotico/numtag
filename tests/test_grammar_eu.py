@@ -4,7 +4,7 @@ import unittest
 
 import pytest
 from helpers import read
-from numtag import tag_numbers
+from numtag import spell, tag_numbers
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 
@@ -227,6 +227,12 @@ class TestAraua203Fractions(unittest.TestCase):
         ("bi bosten", "0.4", F),  # 2/5
         ("hogeita zazpi ehunen", "0.27", F),  # 27/100
         ("berrogeita hiru milaren", "0.043", F),  # 43/1000
+        ("hogeita hamarren bat", "1/30", F),  # table, p. 27
+        ("hamar milaren bat", "0.0001", F),  # table, p. 27: 1/10000
+        ("hogeita bosten bat", "0.04", F),  # 1/25
+        ("berrogeita bosten bat", "1/45", F),
+        ("hiru milaren bat", "1/3000", F),  # the same rule: bat after a denominator of 3000
+        ("ehun eta hogeita hamarren bat", "1/130", F),
         ("hamarretik zazpi", "0.7", F),  # 7/10, p. 27
         ("hamarretatik zazpi", "0.7", F),
         ("hamarretarik zazpi", "0.7", F),
@@ -245,6 +251,20 @@ class TestAraua203Fractions(unittest.TestCase):
     def test_a_noun_after_the_compound(self):
         self.assertEqual(eu("milioi erdi euro"), [("milioi erdi", "500000", C)])
 
+    def test_a_denominator_of_several_words_is_one_part_of_the_whole_number(self):
+        self.assertEqual(eu("berrogeita bosten bat urte"), [("berrogeita bosten bat", "1/45", F)])
+        self.assertEqual(eu("Hamar milaren bat euro."), [("Hamar milaren bat", "0.0001", F)])
+
+    def test_a_word_with_ren_and_bat_is_also_about_that_number(self):
+        # "ehunen bat film" is "about a hundred films" as well as one hundredth: both readings are common
+        for text in ("ehunen bat film", "milaren bat langile", "hogeita hamarren bat", "hamar milaren bat"):
+            with self.subTest(text=text):
+                self.assertEqual([m.confidence for m in tag_numbers(text, "eu")], [0.4])
+        # the irregular forms have no such reading
+        self.assertEqual([m.confidence for m in tag_numbers("heren bat", "eu")], [1.0])
+        # a count with no "bat" is no homograph
+        self.assertEqual([m.confidence for m in tag_numbers("bi ehunen", "eu")], [1.0])
+
     def test_the_ablative_denominator_needs_a_count_after_it(self):
         # Araua 35 uses the same ablative in clock phrases: "hirurak eta bostetik" is five past three
         self.assertEqual(eu("hirurak eta bostetik"), [])
@@ -255,6 +275,18 @@ class TestAraua203Fractions(unittest.TestCase):
         self.assertEqual(eu("bostetik hamar"), [("hamar", "10", C)])
         self.assertEqual(eu("bostetik bost"), [("bost", "5", C)])
 
+    def test_a_number_before_the_ablative_word_is_part_of_the_denominator(self):
+        # "hogeita bostetik bi" is 2/25 and "mila eta bostetik bi" 2/1005, never 2/5 of something: the reader
+        # holds no denominator of several words, so it gives no 0.4
+        for text in ("hogeita bostetik bi", "mila eta bostetik bi"):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, k in eu(text) if k == F], [])
+
+    def test_the_ko_form_has_the_low_confidence(self):
+        # "bosteko" also means "of five": "bosteko bi talde" may be two groups of five
+        self.assertEqual(confidence("bosteko bi", "eu"), [("bosteko bi", 0.4)])
+        self.assertEqual(confidence("bostetik bi", "eu"), [("bostetik bi", 1.0)])
+
     def test_the_genitive_ren_alone_is_no_number(self):
         # "bosten artean" is "among five": the -(r)en word reads only with a count or "bat"
         self.assertEqual(eu("bosten artean"), [])
@@ -264,24 +296,163 @@ class TestAraua203Gaps(unittest.TestCase):
     # Rows of 203. araua that numtag does not read yet. Each test fails until
     # its issue is fixed; the expected value is the norm's, worked out by hand.
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/93")
-    def test_a_denominator_of_two_words(self):
-        # table, p. 27: "hogeita hamarren bat" is 1/30, "hamar milaren bat" is 1/10000
-        self.assertEqual(eu("hogeita hamarren bat"), [("hogeita hamarren bat", "1/30", F)])
+    def test_the_denominator_in_the_ablative_before_the_count(self):
+        self.assertEqual(eu("hamarretik zazpi"), [("hamarretik zazpi", "0.7", F)])  # 7/10
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/93")
-    def test_a_denominator_of_two_words_with_a_scale(self):
-        self.assertEqual(eu("hamar milaren bat"), [("hamar milaren bat", "0.0001", F)])
+    def test_the_denominator_in_the_plain_ablative(self):
+        self.assertEqual(eu("bostetik bi"), [("bostetik bi", "0.4", F)])  # 2/5
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/95")
+    def test_the_denominator_with_ko_before_the_count(self):
+        self.assertEqual(eu("bosteko bi"), [("bosteko bi", "0.4", F)])  # 2/5
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/95")
     def test_unitate_eta_joins_the_whole_part_and_the_fraction(self):
         text = "hogeita lau unitate eta bost hamarren"  # 24 + 5/10
         self.assertEqual(eu(text), [(text, "24.5", D)])
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/95")
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/95")
     def test_unitate_eta_after_zero(self):
         text = "zero unitate eta hogeita zazpi ehunen"  # 0 + 27/100
         self.assertEqual(eu(text), [(text, "0.27", D)])
+
+
+class TestOpenIssues(unittest.TestCase):
+    # Rows each open issue lists. The expected value is the issue's, worked out by hand.
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/231")
+    def test_plural_article_on_the_denominator_herenak(self):
+        self.assertEqual(read("bi herenak", "eu"), [("bi herenak", "2/3", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/231")
+    def test_plural_article_on_the_denominator_laurdenek(self):
+        self.assertEqual(read("hiru laurdenek", "eu"), [("hiru laurdenek", "0.75", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/232")
+    def test_clock_hour_in_the_plural_absolutive(self):
+        self.assertEqual(read("bostak", "eu"), [("bostak", "5", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/232")
+    def test_clock_hour_in_the_plural_absolutive_hirurak(self):
+        self.assertEqual(read("hirurak", "eu"), [("hirurak", "3", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/232")
+    def test_clock_hour_in_the_inessive(self):
+        self.assertEqual(read("hiruretan", "eu"), [("hiruretan", "3", C)])
+
+
+CASES = ("absolutive", "inessive", "ablative", "allative", "genitive", "locative-genitive")
+
+
+def declined(number: str, case: str) -> str:
+    return spell(number, "eu", case=case)[0].text
+
+
+class TestDeclinedNumerals(unittest.TestCase):
+    """Forms printed in Euskaltzaindia's 35. araua (hours), 203. araua (numbers, dates; pages in the lexicon source) and
+    the EBE notes on hiru and lau. Each expected string is copied from the page, never from numtag."""
+
+    def check(self, case, forms):
+        self.assertEqual({n: declined(n, case) for n in forms}, forms)
+
+    def test_the_hours_in_the_definite_plural(self):
+        # 35. araua p. 185: "ordu bata, ordu biak, hirurak, laurak, bostak, seiak, zazpiak"; p. 181: "Goizeko zortziak";
+        # 203. araua p. 55: "zortziak", "bederatziak", "hamabiak", "hamaikak"
+        self.check("absolutive-plural", {"1": "bata", "2": "biak", "3": "hirurak", "4": "laurak", "5": "bostak",
+                                         "6": "seiak", "7": "zazpiak", "8": "zortziak", "9": "bederatziak",
+                                         "11": "hamaikak", "12": "hamabiak"})
+
+    def test_the_hours_in_the_inessive_plural(self):
+        # 35. araua p. 185: "ordu batean", "bietan", "hiruretan"; 203. araua pp. 54-55: "lauretan", "bostetan",
+        # "hamaiketan", "hamabietan", "zortzietan", "bederatzietan"; 35. araua p. 184: "Hamabostetan"
+        self.check("inessive-plural", {"1": "batean", "2": "bietan", "3": "hiruretan", "4": "lauretan", "5": "bostetan",
+                                       "8": "zortzietan", "9": "bederatzietan", "11": "hamaiketan",
+                                       "12": "hamabietan", "15": "hamabostetan"})
+
+    def test_the_hours_in_the_ablative_and_allative_plural(self):
+        # 203. araua pp. 54-55: "zortzietatik", "zortzietara", "hiruretatik", "hiruretara", "lauretatik", "bostetara",
+        # "bietatik", "bietara", "hamabietatik", "hamaiketatik", "ordu/oren batetik", "ordu/oren batera"
+        self.check("ablative-plural", {"1": "batetik", "2": "bietatik", "3": "hiruretatik", "4": "lauretatik",
+                                       "8": "zortzietatik", "11": "hamaiketatik", "12": "hamabietatik"})
+        self.check("allative-plural", {"1": "batera", "2": "bietara", "3": "hiruretara", "5": "bostetara",
+                                       "8": "zortzietara"})
+
+    def test_hiru_and_lau_take_r_only_alone(self):
+        # 203. araua p. 39: "hirurak, hirurek, hirurei, hiruretan, hiruretako, hiruretatik, hiruretara, hiruren" and the
+        # same with "laur"; p. 40: "hamahiruetatik hogeita lauetara", "berrogeita lauek"; p. 55: "hogeita hiruak",
+        # "hogeita lauetan", "hogeita batak"
+        self.check("genitive-plural", {"3": "hiruren", "4": "lauren"})
+        self.check("locative-genitive-plural", {"3": "hiruretako", "4": "lauretako"})
+        self.check("absolutive-plural", {"13": "hamahiruak", "23": "hogeita hiruak", "21": "hogeita batak",
+                                         "24": "hogeita lauak"})
+        self.check("ablative-plural", {"13": "hamahiruetatik"})
+        self.check("allative-plural", {"24": "hogeita lauetara"})
+        self.check("inessive-plural", {"24": "hogeita lauetan"})
+
+    def test_the_wrong_forms_of_the_hours_are_never_written(self):
+        # EBE «Orduak nola esan»: "*hiruak, *hiruetan | hirurak, hiruretan", "*lauak, *lauetan | laurak, lauretan"
+        wrong = {"hiruak", "hiruetan", "hiruetatik", "hiruetara", "lauak", "lauetan", "lauetatik", "lauetara"}
+        written = {declined(n, case + "-plural") for n in ("3", "4") for case in CASES}
+        self.assertEqual(written & wrong, set())
+
+    def test_the_minutes_in_the_inessive_ablative_and_allative_singular(self):
+        # 35. araua pp. 183, 185: "Seiak eta bostean", "Hamarrak eta hamarrean", "Laurak eta hogeian",
+        # "hirurak eta hemezortzian"; 203. araua p. 56: "hirurak eta bostean", "bostetik", "bostera", "zortzian", "hiruan"
+        self.check("inessive", {"1": "batean", "3": "hiruan", "4": "lauan", "5": "bostean", "8": "zortzian",
+                                "10": "hamarrean", "11": "hamaikan", "17": "hamazazpian", "18": "hemezortzian",
+                                "20": "hogeian", "25": "hogeita bostean"})
+        self.check("ablative", {"1": "batetik", "3": "hirutik", "4": "lautik", "5": "bostetik", "6": "seitik",
+                                "12": "hamabitik", "100": "ehunetik"})
+        self.check("allative", {"3": "hirura", "4": "laura", "5": "bostera", "8": "zortzira"})
+
+    def test_the_date_in_the_absolutive_singular(self):
+        # 203. araua p. 37: "zazpia"; p. 66: "martxoaren zazpia"; p. 40: "hirua, laua"; p. 38: "a + a = a"
+        self.check("absolutive", {"1": "bata", "3": "hirua", "4": "laua", "7": "zazpia", "11": "hamaika"})
+
+    def test_the_genitive_singular(self):
+        # 203. araua p. 39: "ehun eta hamaikaren"
+        self.check("genitive", {"101": "ehun eta bataren", "111": "ehun eta hamaikaren"})
+
+    def test_the_year_and_the_day_with_ko(self):
+        # 203. araua p. 66: "mila bederatziehun eta laurogeita hiruko"; p. 65: "bi mila eta hiruko"; p. 67:
+        # "irailaren hamaikako"; p. 37: "biko"; p. 40: "hiruko", "lauko"; "bateko" follows the same rule and is not printed
+        self.check("locative-genitive", {"1": "bateko", "2": "biko", "3": "hiruko", "4": "lauko", "11": "hamaikako",
+                                         "1983": "mila bederatziehun eta laurogeita hiruko",
+                                         "2003": "bi mila eta hiruko"})
+
+    def test_a_plural_thousand_drops_its_a_only_at_the_end(self):
+        # 203. araua p. 39: "1000k [milak]"; "mila" + "etan" by "a + e = e"
+        self.check("absolutive-plural", {"1000": "milak", "1983": "mila bederatziehun eta laurogeita hiruak"})
+        self.check("inessive-plural", {"1000": "miletan", "2000": "bi miletan"})
+
+    def test_forms_that_follow_the_printed_rule_only(self):
+        # not printed as such: the singular genitive "-aren" of 203. araua p. 39, "hamazazpian" of p. 38 and "laurogeita
+        # hiruko" of p. 66 give the pattern of each form below
+        self.check("absolutive", {"12": "hamabia"})
+        self.check("inessive", {"14": "hamalauan"})
+        self.check("genitive", {"15": "hamabostaren"})
+        self.check("locative-genitive", {"2024": "bi mila eta hogeita lauko"})
+
+    def test_a_number_outside_one_to_999999_raises(self):
+        with self.assertRaisesRegex(ValueError, r"^eu: no words name a number above 999999$"):
+            declined("1000000", "inessive")
+        with self.assertRaisesRegex(ValueError, r"^eu: no words name a number above 999999$"):
+            declined("5000000", "genitive-plural")
+        with self.assertRaisesRegex(ValueError, r"^eu: case 'inessive-plural' has no form for 0$"):
+            declined("0", "inessive-plural")
+        with self.assertRaisesRegex(ValueError, r"^eu: case 'inessive' has no form for -3$"):
+            declined("-3", "inessive")
+
+    def test_a_plain_cardinal_is_unchanged(self):
+        self.assertEqual([spell(n, "eu")[0].text for n in ("3", "8", "21", "2024")],
+                         ["hiru", "zortzi", "hogeita bat", "bi mila eta hogeita lau"])
+
+
+class TestDeclinedNumeralsRead(unittest.TestCase):
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/623")
+    def test_every_declined_form_reads_as_one_number(self):
+        unread = [(case, number) for base in CASES for case in (base, base + "-plural") for number in range(1, 32)
+                  if eu(declined(str(number), case)) != [(declined(str(number), case), str(number), C)]]
+        self.assertEqual(unread, [])
 
 
 if __name__ == "__main__":

@@ -1,16 +1,26 @@
 # Iberian languages and Occitan
 
+<!-- agent-hint
+covers: What numtag reads in Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirandese.
+source: numtag/lexicon/{es,gl,ca,ast,an,oc,mwl}.json, the same names under tests/gold/*.jsonl
+generated: no
+verify: sed '/^\x60\x60\x60/d' docs/languages/ibero.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin && PYTHONPATH=tests python -c $'import re,sys\nfrom pathlib import Path\nfrom test_gold import score_file\nrows=re.findall(r"lexicon/([\\w-]+)\\.json\\x60 \\| \\w+ \\| (\\d+) \\| (\\d+) \\|",Path(sys.argv[1]).read_text())\ngot=[(r[0],str(s.rows),str(s.correct)) for r in rows for s in [score_file(Path("tests/gold/"+r[0]+".jsonl"))]]\nbad=[r for r,g in zip(rows,got) if r!=g]\nn=len(re.findall(r"^\\|.*lexicon/",Path(sys.argv[1]).read_text(),re.M))\nprint(len(rows),"rows",n,"table rows",len(bad),"wrong",bad)\nsys.exit(1 if bad or not rows or n!=len(rows) else 0)' docs/languages/ibero.md
+see: ../rulings.md, ../adding-a-language.md
+-->
+
 numtag reads Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirandese. All of them count in the long scale: "billón" and its cognates are 10^12.
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 235 | 232 |
-| Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 185 | 184 |
-| Catalan | every `ca` tag | `numtag/lexicon/ca.json` | long | 214 | 211 |
+| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 237 | 235 |
+| Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 186 | 186 |
+| Catalan | every `ca` tag except `ca-ES-valencia` | `numtag/lexicon/ca.json` | long | 228 | 226 |
 | Asturian | every `ast` tag | `numtag/lexicon/ast.json` | long | 176 | 175 |
 | Aragonese | every `an` tag | `numtag/lexicon/an.json` | long | 153 | 153 |
-| Occitan | every `oc` tag | `numtag/lexicon/oc.json` | long | 173 | 173 |
+| Occitan | every `oc` tag | `numtag/lexicon/oc.json` | long | 174 | 174 |
 | Mirandese | every `mwl` tag | `numtag/lexicon/mwl.json` | long | 162 | 162 |
+
+`ca-ES-valencia.json` extends `ca.json` with the main forms of the AVL Diccionari normatiu valencià ("huit", "dèsset", "desseté", "un quint"). It has no gold file.
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -132,6 +142,22 @@ Catalan "nou" is nine and also "new", and "u" is one and also the name of a lett
 
 > DIEC2 "nou" 2 1: "Vuit més un. Aviat farà nou anys."; DIEC2 "nou" 3 1 1: "Originat o ocorregut fa poc, aparegut de poc, que apareix per primera vegada. Una moda nova. Un règim nou."
 
+## Longer ordinals and the time unit "segons"
+
+A longer Catalan ordinal ends in "-unè", "-dosè", "-tresè" or "-quatrè", never in "primer", "segon", "tercer" or "quart". The Occitan ones end in "-unen" and "-dosen". So a cardinal and one of these words after a space are two numbers. "vint segons" is 20 and the time unit "segons", and "deu segons" is 10. After a cardinal, a cue of the lexicon reads the plural "segons" as the time unit, so it gives no mention. A hyphen still joins them, because ICU 78 wrote the Catalan 22nd "vint-i-segon".
+
+```python
+>>> from numtag import tag_numbers
+>>> [(m.text, m.value, m.kind.value) for m in tag_numbers('Espera vint segons.', 'ca')]
+[('vint', '20', 'cardinal')]
+>>> [(m.text, m.value, m.kind.value) for m in tag_numbers('el vint-i-segon', 'ca')]
+[('vint-i-segon', '22', 'ordinal')]
+>>> [(m.text, m.value, m.kind.value) for m in tag_numbers('vint segondas', 'oc')]
+[('vint', '20', 'cardinal'), ('segondas', '2', 'ordinal')]
+```
+
+> CLDR RBNF ca: "1: unè;", "2: dosè;". ca.wikipedia "Numerals en català": "presenten unes formes específiques per als quatre primers", "21è | vint-i-unè".
+
 ## The scale
 
 Each lexicon sets its default scale from these sources. Pass `scale="long"` or `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).
@@ -165,3 +191,32 @@ Mirandese, long scale:
 > ovos-number-parser numbers_mwl.py (a lead): DEFAULT_SCALE=Scale.LONG, DECIMAL_MARKER=["bírgula", "ponto", "birgula", ...], NEGATIVE_SIGN=["menos"], fractions "meio", "tércio", "quarto", "meia" ("ũa i meia -> 1.5") [...]
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+
+## Galician "mil e"
+
+In Galician, the table of cardinals in RAG Normas 16.1 writes "cento un", with no "e" after "cento". The table ends at "mil", so it shows no form after "mil". Text also writes "dous mil e vinte e seis", and a split reading gives a wrong value, so the "e" between groups is optional. Both forms read as one number.
+
+```python
+>>> read("A lei entra en vigor en dous mil e vinte e seis.", "gl")
+[('dous mil e vinte e seis', '2026')]
+>>> read("en dous mil vinte e seis", "gl")
+[('dous mil vinte e seis', '2026')]
+```
+
+> Maintainer ruling: "be lenient and read 'mil e' as one number"
+
+## Spanish "punto"
+
+Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco" is 2.5. The Ortografía (2010) recommends the point, and much of Latin America writes and says it. "el apartado 3 punto 2" reads 3.2, and that is the known cost.
+
+```python
+>>> read("El valor es dos punto cinco, o dos coma cinco.", "es")
+[('dos punto cinco', '2.5'), ('dos coma cinco', '2.5')]
+```
+
+> RAE-ASALE, Diccionario panhispánico de dudas, 2.ª edición, "punto": "En algunas áreas hispanohablantes, separa la parte entera de la parte decimal en los números escritos con cifras: π = 3.1416… En España y amplias zonas de América se usa para ello la coma (→ coma2, 5): π = 3,1416… Ambas opciones son válidas de acuerdo con la normativa internacional."
+
+> Sociedad Española de Astronomía, "¿Punto o coma?": "hasta 2010 recomendaban la coma (Diccionario panhispánico de dudas, 2005) mientras que ahora recomiendan el punto".
+
+---
+[← Portuguese](pt.md) · [Home](../index.md) · [French →](fr.md)

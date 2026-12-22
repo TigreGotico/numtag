@@ -1,10 +1,12 @@
 """Arithmetic on digit strings.
 
 A magnitude is a string of ASCII digits with no sign. A ``Rational`` is a sign,
-a numerator and a denominator, each a magnitude. No value ever passes through
-the number types of Python, so no value has a size limit or a rounding error.
+a numerator and a denominator, each a magnitude. No value passes through
+``float``, so no value has a rounding error. ``divide_whole`` uses Python ``int``,
+which is exact at any size, for a magnitude within the ``int`` string limit of the process.
 Single digits and carries are small machine integers; ``ord`` reads a digit.
 """
+import sys
 from dataclasses import dataclass
 
 _ZERO = ord("0")
@@ -84,10 +86,20 @@ def shift(a: str, places: int) -> str:
 
 def divide_whole(a: str, b: str) -> tuple[str, str]:
     """Quotient and remainder of magnitude ``a`` by magnitude ``b``."""
-    if normalise(b) == "0":
+    a, b = normalise(a), normalise(b)
+    if b == "0":
         raise ZeroDivisionError(f"{a} / 0")
+    if b.rstrip("0") == "1":
+        # a power of ten cuts the digits: the quotient is the head, the remainder the tail
+        places = len(b) - 1
+        cut = max(len(a) - places, 0)
+        return a[:cut] or "0", normalise(a[cut:])
+    limit = sys.get_int_max_str_digits()  # a host program may lower it; 0 means no limit
+    if not limit or (len(a) <= limit and len(b) <= limit):
+        quotient, remainder = divmod(int(a), int(b))
+        return str(quotient), str(remainder)
     quotient, remainder = [], "0"
-    for c in normalise(a):
+    for c in a:
         remainder = normalise(remainder + c)
         digit = 0
         while compare(remainder, b) >= 0:
@@ -153,11 +165,6 @@ class Rational:
                         multiply(self.denominator, other.denominator),
                         self.negative != other.negative)
 
-    def __truediv__(self, other: "Rational") -> "Rational":
-        return Rational(multiply(self.numerator, other.denominator),
-                        multiply(self.denominator, other.numerator),
-                        self.negative != other.negative)
-
     def __neg__(self) -> "Rational":
         return Rational(self.numerator, self.denominator, not self.negative)
 
@@ -189,8 +196,3 @@ class Rational:
         # In lowest terms with the least power of ten, the last digit is never 0.
         digits = digits.rjust(places + 1, "0")
         return f"{sign}{digits[:-places]}.{digits[-places:]}"
-
-
-def divide(a: str, b: str) -> str:
-    """The canonical string of ``a / b`` for magnitudes."""
-    return Rational(a, b).canonical()

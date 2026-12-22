@@ -24,6 +24,13 @@ def best_time(text: str, lang: str) -> float:
     return best
 
 
+WORDS = "the quick brown fox jumps over a lazy dog while people read many books about history and science every day".split()
+
+
+def prose(n: int) -> str:
+    return " ".join(WORDS[i % len(WORDS)] for i in range(n))
+
+
 class TestGrowth(unittest.TestCase):
     def assert_linear(self, unit: str, lang: str, n: int) -> None:
         ratios = []
@@ -70,6 +77,27 @@ class TestGrowth(unittest.TestCase):
         for unit, lang in (("dois dias e três horas ", "pt-PT"), ("two days and three hours ", "en")):
             with self.subTest(unit=unit, lang=lang):
                 self.assert_linear(unit, lang, 50)
+
+    def test_plain_prose_reads_fast(self):
+        # Measured on a quiet machine: 2,000 words of prose take under 20 ms.
+        # The budget is 60 ms, times 3 for a loaded CI runner. A linear reader
+        # gives a ratio of 2 and a quadratic one 4, so the ratio budget is 3.
+        # Load on the 4,000-word run makes the ratio larger and load on the
+        # 2,000-word run makes it smaller, so the lowest of up to ATTEMPTS counts.
+        measures = []
+        while len(measures) < ATTEMPTS and (not measures or min(m[0] for m in measures) >= 0.060 * 3
+                                            or min(m[1] / m[0] for m in measures) >= 3.0):
+            measures.append((best_time(prose(2000), "en"), best_time(prose(4000), "en")))
+        self.assertLess(min(m[0] for m in measures), 0.060 * 3, f"2000 words, seconds: {measures}")
+        self.assertLess(min(m[1] / m[0] for m in measures), 3.0, f"4000 words over 2000 words: {measures}")
+
+    def test_a_long_number_run_and_a_long_digit_token(self):
+        # Budgets are the dev times (224 ms and 201 ms), times 3: a reader
+        # change must not make these slower.
+        run = best_time("two hundred and thirty five thousand " * 60, "en")
+        self.assertLess(run, 0.225 * 3, f"300-word number run: {run * 1000:.0f} ms")
+        digits = best_time(("1234567890" * 400)[:4000], "en")
+        self.assertLess(digits, 0.200 * 3, f"4000-digit token: {digits * 1000:.0f} ms")
 
 
 if __name__ == "__main__":
