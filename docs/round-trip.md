@@ -146,7 +146,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ar, acw, aeb, afb, apc, arq, ars, ary, arz | the bare part word of 1/5, 1/7, 1/9 and 1/10 («خمس», «سبع», «تسع», «عشر»), and «ثمن» of 1/8 | a cardinal, or no number | #890 |
 | da | "hundrede" as an ordinal | a cardinal | a ruling in the writer tests |
 | eo | a singular scale noun with no count: "miliono", "biliono" | no number | #898 |
-| mt | a unit that ends in U+02BC, alone or before a scale word: "erbaʼ", "erbaʼ miljuni" | the unit only, and the span stops before the apostrophe | #899 |
+| mt | a lone unit that ends in U+02BC: "erbaʼ" | the unit, and the span stops before the apostrophe | #899 |
 
 Run `python scripts/roundtrip.py` to measure again. The script prints the count of languages and spellings in and out, and writes the result file and the table on this page.
 

@@ -349,5 +349,19 @@ class TestSignsAndMarks(unittest.TestCase):
                 self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "ar")], [(text, value)])
 
 
+class TestCommaPairs(unittest.TestCase):
+    def test_a_bare_comma_pair_is_no_decimal(self):
+        # pages, verses, questions, a score, a time and a date
+        for text in ("الصفحات 5,6", "الآيات 12,13", "الأسئلة 3,4 و 5", "فاز الفريق 2,1", "الساعة 8,30 صباحا", "يوم 12,11"):
+            with self.subTest(text=text):
+                self.assertNotIn("decimal", [m.kind.value for m in tag_numbers(text, "ar")])
+
+    def test_a_scale_word_or_a_sign_marks_the_decimal(self):
+        # 2.5 x 10^6; 50.5 before a percent sign; 2.5 after a currency sign
+        for text, value in (("2,5 مليون", "2500000"), ("50,5%", "50.5"), ("$2,50", "2.5")):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "ar")], [value])
+
+
 if __name__ == "__main__":
     unittest.main()

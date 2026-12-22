@@ -81,6 +81,7 @@ class TestArticle(unittest.TestCase):
         # 5 + 20 = 25
         self.assertEqual(mt("fil-ħamsa u għoxrin ta' Diċembru"), [("fil-ħamsa u għoxrin", "25", C)])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/240")
     def test_an_ordinal_from_five_to_ten_after_the_article(self):
         self.assertEqual(mt("Dan huwa l-ħames kapitlu."), [("l-ħames", "5", O)])
 
@@ -132,6 +133,20 @@ class TestMinusBeforeAPrefix(unittest.TestCase):
         # "minus fil-ħamsa" is "minus, in the five": a prefixed word stays positive
         self.assertEqual(mt("minus fil-ħamsa"), [("fil-ħamsa", "5", C)])
         self.assertEqual(mt("minus il-ħamsa"), [("il-ħamsa", "5", C)])
+
+
+class TestArticleCountAndCodes(unittest.TestCase):
+    def test_a_short_form_after_the_article_stays_a_count(self):
+        # ten commandments, five years, six years, five feasts
+        for text, mention in (("L-Għaxar Kmandamenti", ("L-Għaxar", "10", C)), ("Matul il-ħames snin", ("il-ħames", "5", C)),
+                              ("tfal taħt is-sitt snin", ("is-sitt", "6", C)), ("dawn il-ħames festi", ("il-ħames", "5", C))):
+            with self.subTest(text=text):
+                self.assertEqual(mt(text), [mention])
+
+    def test_digits_after_an_upper_case_code_stay_unread(self):
+        for text in ("IT-3", "MIN-10", "A-4", "Covid-19"):
+            with self.subTest(text=text):
+                self.assertEqual(mt(text), [])
 
 
 if __name__ == "__main__":

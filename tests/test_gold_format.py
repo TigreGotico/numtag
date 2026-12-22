@@ -52,6 +52,13 @@ class TestPrefixedSpans(unittest.TestCase):
             self.assertEqual((n_in, errors), (rows, []))
 
 
+class TestPrefixInsideALexiconWord(unittest.TestCase):
+    def test_a_span_inside_a_number_word_is_refused(self):
+        for lang, text, start in (("ar", "واحد", 1), ("he", "שלוש", 1), ("he", "שמונה", 1)):
+            with self.subTest(text=text), self.assertRaises(AssertionError):
+                check_gold.check_row(_row(text, _m(start, len(text), "1")), lang)
+
+
 class TestCheckerRefusesBadRows(unittest.TestCase):
     """The checker must fail on each kind of broken row, or a green run proves nothing."""
 

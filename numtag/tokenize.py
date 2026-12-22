@@ -190,6 +190,8 @@ class Token:
     glued: bool = False
     # The lower-case form where the language folds case in its own way.
     folded: str = ""
+    # A digit string next to a percent or currency sign.
+    measured: bool = False
     # A digit string that a period makes an ordinal ("3" in "am 3. Mai").
     period_ordinal: bool = False
     # A piece of a word that the tokenizer split ("venti" and "tré" in
@@ -334,7 +336,9 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
                                                 or script.fold(tokens[-1].text) in script.joiner_prefixes
                                                 # "fl-1964": an article with its hyphen
                                                 or tokens[-1].text[-1] in script.word_chars
-                                                and script.fold(tokens[-1].text) in script.clitic_prefixes)
+                                                and script.fold(tokens[-1].text) in script.clitic_prefixes
+                                                # "IT-3" is a code, not "it-3"
+                                                and not (len(tokens[-1].text) > 2 and tokens[-1].text.isupper()))
         if glued_to_word and not after_joiner:
             previous_end = match.end()
             continue
@@ -408,7 +412,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
                 or (day_month and is_digits and not suffix and _DAY_MONTH.fullmatch(latin) is not None
                     and _DAY_MONTH_END.match(text, end) is not None)
             tokens.append(Token(word, start, end, is_digits, gap, suffix, key=key, folded=folded,
-                                attached=after_joiner, period_ordinal=period))
+                                attached=after_joiner, period_ordinal=period,
+                                measured=is_digits and _measured(text, start, end)))
         previous_end = end
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
@@ -434,6 +439,13 @@ def _link_apostrophes(tokens: list[Token], number_words: frozenset[str], script:
         if gap[:1] == "'" and gap[1:].isspace() and script.fold(tokens[k - 1].text + "'") in number_words:
             found[k] = replace(tokens[k], gap=gap[1:])
     return found
+
+
+def _measured(text: str, start: int, end: int) -> bool:
+    """A percent sign follows the digits, or a currency sign stands beside them."""
+    before, after = text[:start].rstrip()[-1:], text[end:].lstrip()[:1]
+    return after != "" and (after in "%٪‰" or unicodedata.category(after) == "Sc") \
+        or before != "" and unicodedata.category(before) == "Sc"
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.

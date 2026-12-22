@@ -241,8 +241,8 @@ class Lexicon:
     compound_words: bool
     # Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen").
     compound_shared_letter: bool
-    # A second decimal mark, read where the digits before one or two more
-    # digits cannot be a group ("55,5" where "," groups).
+    # A second decimal mark, read where one or two digits follow it and a
+    # scale word, a percent or a currency sign marks the number ("55,5 مليار").
     alternative_decimal_mark: str
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
