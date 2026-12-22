@@ -28,7 +28,6 @@ MARKS = _combining_marks()
 KNOWN = {
     ("cs", "Bylo jich kolem tisíce."): 918,
     ("hr", "Bilo ih je oko tisuće."): 918,
-    ("he", "קניתי תריסר ביצים."): 919,
     ("hu", "Egy hét múlva jövök."): 920,
 }
 
