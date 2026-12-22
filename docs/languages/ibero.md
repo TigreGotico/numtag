@@ -114,7 +114,7 @@ The lexicon holds the one-word form of every ordinal from 11 to 99, in the mascu
 
 ## A decimal count of parts
 
-A decimal before a plural part word counts its parts, as a whole count does: "dos punto cinco décimas" is 2.5 x 1/10 = 0.25. A product with no finite decimal form is a fraction, so "2,5 terços" is 5/6. A part word that is also a common noun takes no decimal ("2,5 quartos" are rooms). No decimal counts parts in a language where a part word names the place of the decimals, or after a marker that names the whole part (bg "цяло", sk "celé", hu "egész").
+A decimal before a plural part word counts its parts, as a whole count does: "dos punto cinco décimas" is 2.5 x 1/10 = 0.25. A product with no finite decimal form is a fraction, so "2,5 terços" is 5/6. A part word that is also a common noun takes no decimal ("2,5 quartos" are rooms). No decimal counts parts in a language where a part word names the place of the decimals, after a marker that names the whole part (bg "цяло", sk "celé", hu "egész"), or after the comma word of bg ("запетая") and sk ("čiarka").
 
 ```python
 >>> read('dos punto cinco décimas', 'es')

@@ -157,7 +157,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `count_of` | no | A word between a count and its scale word ("de" in "douăzeci de mii"). | ro: `["de"]` |
 | `date_month` | no | Month names before which the period after digits ends the year of a date ("2008. február"). | hu: `["január", "február", "március"]` |
 | `decimal_marker` | yes | The words that start the fraction part ("vírgula", "point"). | pt-PT: `["vírgula", "virgula"]` |
-| `whole_marker` | no | The decimal markers that name the whole part ("цяло", "egész"). After one, a part word names the place of the decimals, so a decimal counts no parts: bg "две цяло и пет десети" is 2.5. | bg: `["цяло"]` |
+| `whole_marker` | no | The decimal markers after which a part word can name the place of the decimals: a marker that names the whole part ("цяло", "egész"), or a comma word with no source for a count of parts ("запетая"). After one, a decimal counts no parts: bg "две цяло и пет десети" is 2.5. | bg: `["цяло", "запетая"]` |
 | `denominator_particle` | yes | A particle after a denominator (pt "avos"). | pt-PT: `["avos"]` |
 | `digit_suffix_mark` | no | Marks that glue a case ending to a digit string ("5-öt", "5'te"). | fi: `[":"]` |
 | `fraction_of` | yes | The word between a fraction and a collective ("de", "of"). | pt-PT: `["de"]` |

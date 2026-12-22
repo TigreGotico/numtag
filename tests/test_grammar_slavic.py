@@ -744,10 +744,12 @@ class TestCountBeforeAPartWordAfterAMarker(unittest.TestCase):
 
 
 @pytest.mark.parametrize("text, lang, values", [
-    # with no "и", the part word stays a mention of its own
-    ("две цяло пет десети", "bg", ["2.5", "10"]),
+    ("две цяло пет десети", "bg", ["2.5"]),
     ("две цяло и пет десети", "bg", ["2.5"]),
+    ("две запетая пет десети", "bg", ["2.5"]),
     ("dve celé päť desatín", "sk", ["2.5"]),
+    # the part word after a sk decimal stays outside the mention
+    ("dve čiarka päť desatín", "sk", ["2.5"]),
 ])
 def test_a_part_word_after_a_marker_of_the_whole_part_names_the_place(text, lang, values):
     # 2 whole and 5 tenths: 2.5, never 2.5 x 1/10 = 0.25
