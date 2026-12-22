@@ -1522,11 +1522,18 @@ class Grammar:
         round_count = end - i > 1 and numerator.endswith("00")
         return [Parse(p.end, Rational(numerator, _whole(p.value)),
                       parts=count + _piece(Role.DENOMINATOR, end, p.end, Rational(_whole(p.value))),
-                      ambiguous=round_count or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
+                      # "εκατοστά δεύτερα" is also centimetres and then "second"
+                      ambiguous=round_count or p.end - end > 1 and any(e.ambiguous for e in self._readings(end, "denominator"))
+                      or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
                       and not self._is_word(p.end, self.lex.fraction_of_words))
                 for p in self.ordinals(end)
                 if p.value.is_whole() and not p.ambiguous and self._part_ordinal(p.end - 1, numerator)
-                and _above_ten(_whole(p.value))]
+                and _above_ten(_whole(p.value)) and not self._ten_takes_no_unit(end, p.end)]
+
+    def _ten_takes_no_unit(self, i: int, end: int) -> bool:
+        """A ten ordinal with ``takes_units`` stands before another unit: el «δέκατα πρώτα» is no 11th part."""
+        return any(t.takes_units and not any(u.value in t.takes_units for u in self._readings(k + 1, "ordinal"))
+                   for k in range(i, end - 1) for t in self._readings(k, "ordinal"))
 
     def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
         """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can

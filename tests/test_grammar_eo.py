@@ -161,11 +161,24 @@ class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
         self.assertEqual(eo("du milionoja"), [("du milionoja", "2000000", O)])
         self.assertEqual(eo("miliardoa"), [("miliardoa", "1000000000", O)])
 
-    def test_the_ordinal_in_a_after_pmeg(self):
+    def test_the_ordinal_in_a_after_an_article_or_a_possessive(self):
         # PMEG 23.4: «Nia miliona kliento»
         self.assertEqual(eo("la miliona vizitanto"), [("miliona", "1000000", O)])
-        self.assertEqual(eo("miliarda"), [("miliarda", "1000000000", O)])
-        self.assertEqual(eo("biliona"), [("biliona", "1000000000000", O)])
+        self.assertEqual(eo("Nia miliona kliento"), [("miliona", "1000000", O)])
+        self.assertEqual(eo("la miliarda"), [("miliarda", "1000000000", O)])
+        self.assertEqual(eo("la bilionan"), [("bilionan", "1000000000000", O)])
+
+    def test_the_word_in_a_elsewhere_reads_nothing(self):
+        for text in ("centbilionaj monbiletoj", "miliona urbo", "dekmiliona urbo", "milionaj homoj", "la milionaj homoj"):
+            with self.subTest(text):
+                self.assertEqual(eo(text), [])
+
+    def test_a_part_word_or_a_vague_word_before_the_noun_gives_no_million(self):
+        for text in ("duonan milionon", "kvaronan milionon", "dekona miliono", "okona miliono", "kvinona miliono",
+                     "sesona miliono", "milona miliono", "kelka miliono", "kelkaj miliono", "iom da miliono",
+                     "kelke da miliono", "multe da miliono"):
+            with self.subTest(text):
+                self.assertEqual(eo(text), [])
 
     def test_a_noun_after_a_count_gives_no_second_number(self):
         self.assertEqual(eo("5 miliono"), [("5", "5", C)])

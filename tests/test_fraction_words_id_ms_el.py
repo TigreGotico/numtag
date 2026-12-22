@@ -38,6 +38,17 @@ def test_el_a_count_before_a_compound_part_word():
     assert [(m.text, m.value) for m in tag_numbers("τρία εικοστά πρώτα", "el")] == [("τρία εικοστά πρώτα", "1/7")]
 
 
+def test_el_dekata_joins_no_first_or_second():
+    # 11th and 12th parts are «ενδέκατα» and «δωδέκατα»
+    assert read("πέντε δέκατα πρώτα", "el") == [("πέντε δέκατα", "0.5", F), ("πρώτα", "1", "ordinal")]
+    assert read("δύο δέκατα δεύτερα", "el") == [("δύο δέκατα", "0.2", F), ("δεύτερα", "2", "ordinal")]
+
+
+def test_el_centimetres_and_an_ordinal_are_a_homograph():
+    for text in ("δύο εκατοστά δεύτερα", "δύο εκατοστά τρίτα"):
+        assert [(m.text, m.confidence) for m in tag_numbers(text, "el")] == [(text, 0.4)]
+
+
 def test_el_the_millionth_part():
     # Triantafyllides: «το εκατομμυριοστό»
     assert read("ένα εκατομμυριοστό", "el") == [("ένα εκατομμυριοστό", "0.000001", F)]

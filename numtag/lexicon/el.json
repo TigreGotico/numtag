@@ -2049,10 +2049,10 @@
     },
     {
       "word": "δέκατα",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["3", "4", "5", "6", "7", "8", "9"],
       "value": "10",
       "gender": "neuter",
-      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"10: δέκατος;\"; en.wiktionary page δέκατος: \"Declension of δέκατος\", whose Modern Greek table gives every form."
+      "source": "CLDR RBNF el writes 11 and 12 as one word, «ενδέκατος», «δωδέκατος», so «δέκατα» names no part with «πρώτα» or «δεύτερα». CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"10: δέκατος;\"; en.wiktionary page δέκατος: \"Declension of δέκατος\", whose Modern Greek table gives every form."
     },
     {
       "word": "δέκατων",
