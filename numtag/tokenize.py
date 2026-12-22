@@ -6,6 +6,9 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 
 _LONE_MARK = re.compile(r"[.,][0-9]+")
+# full-width digits joined by "，" or "．", and a "，" there that could group three of them
+_WIDE_RUN = re.compile(r"[０-９]+(?:[，．][０-９]+)+")
+_WIDE_GROUP = re.compile(r"，[０-９]{3}(?![０-９])")
 _EXPONENT = re.compile(r"[eE][+-]?[0-9]+(?![^\W_])")
 _TRAILING_MARK = re.compile(r"\D+$")
 _WORD = re.compile(r"[^\W\d_]+")
@@ -302,6 +305,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     scan = text
     if script.bidi_controls:
         scan = text.translate({ord(c): " " for c in BIDI_CONTROLS})
+    # "１，２３４" is a grouped number or a list, so its run reads as no number (structural)
+    scan = _WIDE_RUN.sub(lambda m: "、" * len(m[0]) if _WIDE_GROUP.search(m[0]) else m[0], scan)
     table = script.digit_table
     tokens: list[Token] = []
     previous_end = 0

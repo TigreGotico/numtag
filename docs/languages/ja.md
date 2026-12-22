@@ -21,7 +21,7 @@ The `ja` lexicon reads Japanese numbers written in Han numerals and in digits. J
 | Ordinals | "第" before a number: "第三" is 3rd | CLDR 47 RBNF `ja`: `0: 第=%spellout-numbering=;` |
 | Minus | "マイナス" | CLDR 47 RBNF `ja`: `-x: マイナス→→;` |
 | Financial numerals | "壱", "弐", "参", "伍" and "拾", inside a number or before "円": "壱万円" holds 10000 | CLDR 47 RBNF `ja`, `%spellout-cardinal-financial` |
-| Full-width digits | "１２" is 12, "１．５" is 1.5. "，" is no group mark: "１，２３４" holds 1 and 234 | Unicode Character Database |
+| Full-width digits | "１２" is 12, "１．５" is 1.5. "１，２３４" is a grouped number or a list, so it reads no number | Unicode Character Database |
 
 ```python
 >>> from numtag import tag_numbers
