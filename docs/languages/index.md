@@ -22,9 +22,9 @@ The leader languages come first, each named by its full tag and the lexicon that
 
 | Language | Cardinals | Ordinals | Fractions | Writer | Gold rows | Rows right | Share | Page |
 |---|---|---|---|---|---|---|---|---|
-| `pt-PT` | yes | yes | yes | yes | 479 | 474 | 99.0% | [pt.md](pt.md) |
+| `pt-PT` | yes | yes | yes | yes | 480 | 475 | 99.0% | [pt.md](pt.md) |
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
-| `es-CO` (resolves to `es`) | yes | yes | yes | yes | 242 | 240 | 99.2% | [ibero.md](ibero.md) |
+| `es-CO` (resolves to `es`) | yes | yes | yes | yes | 243 | 241 | 99.2% | [ibero.md](ibero.md) |
 | `fr-FR` | yes | yes | yes | yes | 206 | 204 | 99.0% | [fr.md](fr.md) |
 | `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `de-DE` (resolves to `de`) | yes | yes | yes | yes | 208 | 208 | 100.0% | [germanic.md](germanic.md) |
@@ -55,7 +55,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `de-CH` | yes | yes | yes | yes | - | - | - | [germanic.md](germanic.md) |
 | `de-LI` | yes | yes | yes | yes | - | - | - | [germanic.md](germanic.md) |
 | `el` | yes | yes | yes | yes | 161 | 161 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `en` | yes | yes | yes | yes | 444 | 442 | 99.5% | [en.md](en.md) |
+| `en` | yes | yes | yes | yes | 445 | 443 | 99.6% | [en.md](en.md) |
 | `en-US` | yes | yes | yes | yes | - | - | - | [en.md](en.md) |
 | `eo` | yes | yes | yes | yes | 213 | 213 | 100.0% |  |
 | `et` | yes | yes | yes | yes | 170 | 170 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
