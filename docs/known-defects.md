@@ -37,7 +37,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 ## Defects
 
-411 strict xfails name 179 open issues.
+339 strict xfails name 167 open issues.
 
 ### ar
 
@@ -105,8 +105,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#161](https://github.com/TigreGotico/numtag/issues/161) | cs | `dvanáct trilionů tři sta čtyřicet pět` | `[('dvanáct trilionů tři sta čtyřicet pět', '12000000000000000345', 'cardinal')]` | `[('dvanáct', '12', 'cardinal'), ('tři sta čtyřicet pět', '345', 'cardinal')]` | `tests/test_grammar_slavic.py::test_cs_a_scale_word_above_million_scales_the_count` |
-| [#161](https://github.com/TigreGotico/numtag/issues/161) | cs | `jeden trilion jedna` | `[('jeden trilion jedna', '1000000000000000001', 'cardinal')]` | `[('jeden', '1', 'cardinal'), ('jedna', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::test_cs_a_scale_word_above_million_scales_the_count` |
 | [#368](https://github.com/TigreGotico/numtag/issues/368) | cs | `jedna stá padesátá` | `1` | `2 from [('jedna', '1'), ('stá padesátá', '150')]` | `tests/test_grammar_slavic.py::test_cs_a_fraction_part_above_99_is_one_mention` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `['tisíce']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 
@@ -124,12 +122,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `der fuenfte Tag` | `[('fuenfte', '5', 'ordinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `der zwoelfte Tag` | `[('zwoelfte', '12', 'ordinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `in fuenf Tagen` | `[('fuenf', '5', 'cardinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `in fuenfzehn Tagen` | `[('fuenfzehn', '15', 'cardinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `in fuenfzig Tagen` | `[('fuenfzig', '50', 'cardinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
-| [#148](https://github.com/TigreGotico/numtag/issues/148) | de | `in zwoelf Tagen` | `[('zwoelf', '12', 'cardinal')]` | `[]` | `tests/test_grammar_germanic.py::test_de_the_ascii_spellings_of_the_umlaut_number_words` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Der Elf Legolas` | `[]` | `[('Elf', '11', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Er hat es außer Acht gelassen` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Nimm dich in Acht` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
@@ -181,11 +173,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#115](https://github.com/TigreGotico/numtag/issues/115) | en | `tag_vague_quantities('many scores') (the last of 2 calls)` | `(0.4, ['homograph'])` | `(1.0, []) from [('many scores', 'magnitude')]` | `tests/test_vague.py::test_a_scale_word_with_a_homograph_sense_gives_the_homograph_confidence` |
-| [#115](https://github.com/TigreGotico/numtag/issues/115) | en | `tag_vague_quantities('several scores were averaged') (the last of 2 calls)` | `(0.4, ['homograph'])` | `(1.0, []) from [('several scores', 'magnitude')]` | `tests/test_vague.py::test_a_scale_word_with_a_homograph_sense_gives_the_homograph_confidence` |
-| [#116](https://github.com/TigreGotico/numtag/issues/116) | en | `tag_vague_quantities('thousands of millions') (the last of 2 calls)` | `[('thousands of millions', 'magnitude')]` | `[('thousands', 'magnitude'), ('millions', 'magnitude')]` | `tests/test_vague.py::test_a_scale_word_of_a_scale_word_is_one_magnitude` |
-| [#118](https://github.com/TigreGotico/numtag/issues/118) | en | `tag_vague_quantities('How many people came?') (the last of 2 calls)` | `[]` | `[('many', 'amount')]` | `tests/test_vague.py::test_many_in_a_question_or_after_as_is_no_vague_quantity` |
-| [#118](https://github.com/TigreGotico/numtag/issues/118) | en | `tag_vague_quantities('as many as 6,000 people') (the last of 2 calls)` | `[]` | `[('many', 'amount')]` | `tests/test_vague.py::test_many_in_a_question_or_after_as_is_no_vague_quantity` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | en | `a million billion` | `[('a million billion', '1000000000000000')]` | `[('a million', '1000000')]` | `tests/test_open_issues_en.py::test_a_million_billion_is_ten_to_the_fifteenth` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | en | `a million billion` | `['million', 'billion']` | `['million'] from [('a million', '1000000')]` | `tests/test_vanished_words.py::test_a_scale_word_after_a_scale_word_does_not_vanish` |
 | [#166](https://github.com/TigreGotico/numtag/issues/166) | en | `one point five million two thousand` | `[('one point five million two thousand', '1502000', 'cardinal')]` | `[('one point five million', '1500000', 'cardinal'), ('two thousand', '2000', 'cardinal')]` | `tests/test_grammar_en.py::test_en_a_group_after_a_decimal_scale_adds` |
@@ -220,32 +207,8 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#108](https://github.com/TigreGotico/numtag/issues/108) | es | `cien por cien y cinco por ciento` | `[('cien', '100', 'cardinal'), ('cinco', '5', 'cardinal')]` | `[('cien', '100', 'cardinal'), ('cien y cinco', '105', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_a_number_after_a_percent_phrase_starts_a_new_number` |
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `Llegó a casa a las mil y quinientas.` | `[]` | `[('mil y quinientas', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_las_mil_y_quinientas_is_an_idiom_with_no_number` |
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `entre los mil y quinientos euros` | `[('mil', '1000', 'cardinal'), ('quinientos', '500', 'cardinal')]` | `[('mil y quinientos', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_the_range_guard_skips_an_article_after_entre` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el decimonona mes` | `[('decimonona', '19', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el decimonono mes` | `[('decimonono', '19', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoctava mes` | `[('trigesimoctava', '38', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoctavo mes` | `[('trigesimoctavo', '38', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimocuarta mes` | `[('trigesimocuarta', '34', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimocuarto mes` | `[('trigesimocuarto', '34', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimonovena mes` | `[('trigesimonovena', '39', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimonoveno mes` | `[('trigesimonoveno', '39', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoprimer mes` | `[('trigesimoprimer', '31', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoprimera mes` | `[('trigesimoprimera', '31', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoprimero mes` | `[('trigesimoprimero', '31', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoquinta mes` | `[('trigesimoquinta', '35', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoquinto mes` | `[('trigesimoquinto', '35', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimosegunda mes` | `[('trigesimosegunda', '32', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimosegundo mes` | `[('trigesimosegundo', '32', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimosexta mes` | `[('trigesimosexta', '36', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimosexto mes` | `[('trigesimosexto', '36', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoséptima mes` | `[('trigesimoséptima', '37', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimoséptimo mes` | `[('trigesimoséptimo', '37', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimotercer mes` | `[('trigesimotercer', '33', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimotercera mes` | `[('trigesimotercera', '33', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el trigesimotercero mes` | `[('trigesimotercero', '33', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
-| [#139](https://github.com/TigreGotico/numtag/issues/139) | es | `el vigesimotercer mes` | `[('vigesimotercer', '23', 'ordinal')]` | `[]` | `tests/test_grammar_ibero.py::test_es_the_fused_ordinals_of_19_23_and_31_to_39` |
 | [#312](https://github.com/TigreGotico/numtag/issues/312) | es | `Solo queda un día.` | `[('un', '1', 1.0)]` | `[('un', '1', 0.3)]` | `tests/test_context_cues.py::test_a_restrictive_adverb_before_the_article_counts` |
 | [#914](https://github.com/TigreGotico/numtag/issues/914) | es | `tres medios` | `[('tres medios', '1.5')]` | `[('tres', '3')]` | `tests/test_open_issues_misc.py::test_es_tres_medios_is_three_halves` |
 
@@ -253,8 +216,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | et | `10 000. külastaja` | `[('10 000', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | et | `10\xa0000. külastaja` | `[('10\xa0000', '10000', 'ordinal')]` | `[]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
 | [#774](https://github.com/TigreGotico/numtag/issues/774) | et | `null kolmandikku (the last of 2 calls)` | `[('null kolmandikku', '0')]` | `[('null', '0')]` | `tests/test_writer.py::TestEstonian::test_a_fraction_with_the_count_zero_reads_back` |
 | [#815](https://github.com/TigreGotico/numtag/issues/815) | et | `Seitseteist kahekümne kolmandikku` | `[('Seitseteist kahekümne kolmandikku', '17/23')]` | `[('Seitseteist', '17'), ('kahekümne kolmandikku', '20/3')]` | `tests/test_writer.py::TestEstonian::test_a_part_word_of_several_words_reads_back` |
 
@@ -262,11 +223,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#94](https://github.com/TigreGotico/numtag/issues/94) | eu | `hamarretik zazpi` | `[('hamarretik zazpi', '0.7', 'fraction')]` | `[('zazpi', '7', 'cardinal')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_the_denominator_in_the_ablative_before_the_count` |
-| [#94](https://github.com/TigreGotico/numtag/issues/94) | eu | `bostetik bi` | `[('bostetik bi', '0.4', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_the_denominator_in_the_plain_ablative` |
-| [#94](https://github.com/TigreGotico/numtag/issues/94) | eu | `bosteko bi` | `[('bosteko bi', '0.4', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_the_denominator_with_ko_before_the_count` |
-| [#95](https://github.com/TigreGotico/numtag/issues/95) | eu | `zero unitate eta hogeita zazpi ehunen` | `[('zero unitate eta hogeita zazpi ehunen', '0.27', 'decimal')]` | `[('zero', '0', 'cardinal'), ('hogeita zazpi ehunen', '0.27', 'fraction')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_unitate_eta_after_zero` |
-| [#95](https://github.com/TigreGotico/numtag/issues/95) | eu | `hogeita lau unitate eta bost hamarren` | `[('hogeita lau unitate eta bost hamarren', '24.5', 'decimal')]` | `[('hogeita lau', '24', 'cardinal'), ('bost hamarren', '0.5', 'fraction')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_unitate_eta_joins_the_whole_part_and_the_fraction` |
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `bi herenak` | `[('bi herenak', '2/3', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_herenak` |
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `hiru laurdenek` | `[('hiru laurdenek', '0.75', 'fraction')]` | `[('hiru', '3', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_laurdenek` |
 | [#232](https://github.com/TigreGotico/numtag/issues/232) | eu | `hiruretan` | `[('hiruretan', '3', 'cardinal')]` | `[]` | `tests/test_grammar_eu.py::TestOpenIssues::test_clock_hour_in_the_inessive` |
@@ -291,8 +247,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | fi | `Hän oli museon 10 000. kävijä.` | `[('10 000', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | fi | `Hän oli museon 10\xa0000. kävijä.` | `[('10\xa0000', '10000', 'ordinal')]` | `[]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
 | [#227](https://github.com/TigreGotico/numtag/issues/227) | fi | `43 279.168 29` | `[('43 279.168 29', '43279.16829', 'decimal')]` | `[('43 279.168', '43279.168', 'decimal'), ('29', '29', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_digit_group_after_the_decimal_point_fi` |
 | [#771](https://github.com/TigreGotico/numtag/issues/771) | fi | `nolla viidesosaa (the last of 2 calls)` | `[('nolla viidesosaa', '0')]` | `[('nolla', '0')]` | `tests/test_writer.py::TestFinnish::test_a_fraction_with_the_count_zero_reads_back` |
 | [#820](https://github.com/TigreGotico/numtag/issues/820) | fi | `tuhat yksi kolmasosaa (the last of 2 calls)` | `[('tuhat yksi kolmasosaa', '1001/3')]` | `[('tuhat yksi', '1001')]` | `tests/test_writer.py::TestFinnish::test_a_fraction_with_a_count_of_a_thousand_reads_back` |
@@ -314,8 +268,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | fr-FR | `le 10 000e visiteur` | `[('10 000e', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000e', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | fr-FR | `le 10\xa0000e visiteur` | `[('10\xa0000e', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000e', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | fr-FR | `2 cents` | `[('2 cents', '200', 'cardinal')]` | `[]` | `tests/test_grammar_fr.py::TestOpenIssues::test_fr_digit_before_cents` |
 | [#275](https://github.com/TigreGotico/numtag/issues/275) | fr-FR | `1e5km` | `[]` | `[('1e', '1', 'ordinal'), ('5', '5', 'cardinal')]` | `tests/test_grammar_fr.py::TestOpenIssues::test_fr_e_notation_glued_to_a_unit` |
 | [#591](https://github.com/TigreGotico/numtag/issues/591) | fr | `spell('1900', form='cardinal')` | `holds 'mille neuf cent'` | `['mille neuf cents', 'mille-neuf-cents']` | `tests/test_bench_gold_fr.py::test_invariable` |
@@ -402,8 +354,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | hu | `a 10 000. látogató` | `[('10 000', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | hu | `a 10\xa0000. látogató` | `[('10\xa0000', '10000', 'ordinal')]` | `[]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
 | [#230](https://github.com/TigreGotico/numtag/issues/230) | hu | `tizenötödike április` | `[('tizenötödike', '15', 'ordinal')]` | `[]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_possessive_day_before_a_month` |
 | [#230](https://github.com/TigreGotico/numtag/issues/230) | hu | `május tizenötödikén` | `[('tizenötödikén', '15', 'ordinal')]` | `[]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_possessive_day_with_superessive` |
 | [#230](https://github.com/TigreGotico/numtag/issues/230) | hu | `elseje` | `[('elseje', '1', 'ordinal')]` | `[]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_possessive_first_day` |
@@ -429,7 +379,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#161](https://github.com/TigreGotico/numtag/issues/161) | it | `novecentonovantanove sistiliardi` | `[('novecentonovantanove sistiliardi', '999000000000000000000000000000000000000000', 'cardinal')]` | `[('novecentonovantanove', '999', 'cardinal')]` | `tests/test_grammar_it.py::test_it_sistiliardi_is_10_to_the_39` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | it | `un undicesimo` | `[('un undicesimo', '1/11')]` | `[('un', '1'), ('undicesimo', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 | [#589](https://github.com/TigreGotico/numtag/issues/589) | it | `spell('101', form='ordinal', gender='masculine')` | `holds 'centesimoprimo'` | `['centunesimo']` | `tests/test_bench_gold_it.py::test_joinedord_speak` |
 | [#589](https://github.com/TigreGotico/numtag/issues/589) | it | `spell('21', form='ordinal', gender='masculine')` | `holds 'ventesimoprimo'` | `['ventunesimo']` | `tests/test_bench_gold_it.py::test_joinedord_speak` |
@@ -462,17 +411,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef leḥdac n tmeddit` | `[('leḥdac', '11', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef lweḥda n tmeddit` | `[('lweḥda', '1', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef lxemsa n tmeddit` | `[('lxemsa', '5', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef lɛecṛa n tmeddit` | `[('lɛecṛa', '10', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ssaɛtin n tmeddit` | `[('ssaɛtin', '2', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ssebɛa n tmeddit` | `[('ssebɛa', '7', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ssetta n tmeddit` | `[('ssetta', '6', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ttesɛa n tmeddit` | `[('ttesɛa', '9', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ttmanya n tmeddit` | `[('ttmanya', '8', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ttnac n tmeddit` | `[('ttnac', '12', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
-| [#149](https://github.com/TigreGotico/numtag/issues/149) | kab | `ɣef ṛṛebɛa n tmeddit` | `[('ṛṛebɛa', '4', 'cardinal')]` | `[]` | `tests/test_grammar_kab.py::test_kab_the_clock_hours_with_the_arabic_article` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | kab | `yiwen wis xemsa` | `[('yiwen wis xemsa', '0.2')]` | `[('yiwen', '1'), ('wis xemsa', '5')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 | [#421](https://github.com/TigreGotico/numtag/issues/421) | kab | `Ass-a, rebɛa ɣef tnac seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yella ugeffur d aṭas.` | `[('rebɛa ɣef tnac', '4/12', 'fraction')]` | `[('rebɛa', '4', 'cardinal'), ('tnac', '12', 'cardinal')]` | `tests/test_grammar_kab.py::test_kab_a_count_over_a_count_is_a_fraction` |
 | [#421](https://github.com/TigreGotico/numtag/issues/421) | kab | `Ass-a, sdis ɣef tmanya seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yewwi-d ugeffur.` | `[('sdis ɣef tmanya', '6/8', 'fraction')]` | `[('sdis', '6', 'cardinal'), ('tmanya', '8', 'cardinal')]` | `tests/test_grammar_kab.py::test_kab_a_count_over_a_count_is_a_fraction` |
@@ -581,7 +519,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#116](https://github.com/TigreGotico/numtag/issues/116) | pt-PT | `tag_vague_quantities('milhares de milhões') (the last of 2 calls)` | `[('milhares de milhões', 'magnitude')]` | `[('milhares', 'magnitude'), ('milhões', 'magnitude')]` | `tests/test_vague.py::test_a_scale_word_of_a_scale_word_is_one_magnitude` |
 | [#137](https://github.com/TigreGotico/numtag/issues/137) | pt-PT | `2 vírgula 5 centésimas` | `['0.025']` | `['2', '5', '100'] from [('2', '2'), ('5', '5'), ('centésimas', '100')]` | `tests/test_open_issues_pt.py::test_plural_part_word_after_a_decimal_is_not_an_ordinal` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | pt | `desceu a menos três graus` | `[('menos três', '-3', 'cardinal')]` | `[('três', '3', 'cardinal')]` | `tests/test_grammar_pt.py::TestOpenIssues::test_minus_word_before_a_number_after_a_verb` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | pt-PT | `o termómetro desceu já a menos 15 graus` | `[('menos 15', '-15')]` | `[('15', '15')]` | `tests/test_open_issues_pt.py::test_a_menos_before_digits_and_a_temperature_is_the_sign` |
@@ -623,12 +560,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#97](https://github.com/TigreGotico/numtag/issues/97) | ru | `две целых одна треть` | `[('две целых одна треть', '7/3', 'fraction')]` | `[('две целых одна', '2.1', 'decimal'), ('треть', '1/3', 'fraction')]` | `tests/test_grammar_slavic.py::test_ru_a_count_before_a_part_word_after_tselykh_adds_the_whole_part` |
-| [#97](https://github.com/TigreGotico/numtag/issues/97) | ru | `две целых три пятых` | `[('две целых три пятых', '2.6', 'fraction')]` | `[('две целых три', '2.3', 'decimal'), ('пятых', '5', 'ordinal')]` | `tests/test_grammar_slavic.py::test_ru_a_count_before_a_part_word_after_tselykh_adds_the_whole_part` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | ru | `10 000-й посетитель` | `[('10 000-й', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000-й', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | ru | `10\xa0000-й посетитель` | `[('10\xa0000-й', '10000', 'ordinal')]` | `[]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
 | [#516](https://github.com/TigreGotico/numtag/issues/516) | ru | `тысячи тысяч` | `[]` | `[('тысячи', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::test_ru_thousands_of_thousands_reads_no_number` |
-| [#520](https://github.com/TigreGotico/numtag/issues/520) | ru | `одна целая три четверти` | `[('одна целая три четверти', '1.75', 'fraction')]` | `[('одна целая три', '1.3', 'decimal')]` | `tests/test_grammar_slavic.py::test_ru_a_whole_one_with_three_quarters_is_one_point_seven_five` |
 | [#848](https://github.com/TigreGotico/numtag/issues/848) | ru | `три целых восемь тысяч шестьсот восемьдесят пять десятитысячных (the last of 2 calls)` | `['7737/2000']` | `['3800', '137/2000'] from [('три целых восемь тысяч', '3800'), ('шестьсот восемьдесят пять десятитысячных', '0.0685')]` | `tests/test_writer.py::TestRussian::test_a_decimal_with_a_thousands_word_in_the_numerator_reads_back` |
 | [#849](https://github.com/TigreGotico/numtag/issues/849) | ru | `нолю целым одной десятой (the last of 2 calls)` | `['1/10']` | `['0', '1/10'] from [('нолю', '0'), ('одной десятой', '0.1')]` | `tests/test_writer.py::TestRussian::test_a_decimal_in_the_dative_and_the_instrumental_reads_back` |
 
@@ -636,6 +568,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#97](https://github.com/TigreGotico/numtag/issues/97) | sk | `dve celé tri pätiny` | `[('dve celé tri pätiny', '2.6', 'fraction')]` | `[('dve celé tri', '2.3', 'decimal'), ('pätiny', '0.2', 'fraction')]` | `tests/test_grammar_slavic.py::test_sk_a_count_before_a_part_word_after_cele_adds_the_whole_part` |
 | [#99](https://github.com/TigreGotico/numtag/issues/99) | sk | `päť stoviek tisíc` | `[('päť stoviek tisíc', '500000', 'cardinal')]` | `[('päť', '5', 'cardinal'), ('tisíc', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovak_counted_hundreds_before_thousand` |
 | [#753](https://github.com/TigreGotico/numtag/issues/753) | sk | `nula pätín (the last of 2 calls)` | `[('nula pätín', '0')]` | `[('nula', '0')]` | `tests/test_writer.py::TestSlovak::test_a_fraction_with_the_count_zero_reads_back` |
 | [#757](https://github.com/TigreGotico/numtag/issues/757) | sk | `tisíca` | `[('tisíca', '1000', 'ordinal')]` | `[('tisíca', '1000', 'cardinal')]` | `tests/test_writer.py::TestSlovak::test_the_feminine_ordinal_of_1000_reads_back` |
@@ -658,20 +591,10 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
 
-### sv
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | sv | `Han var den 10 000:e besökaren.` | `[('10 000:e', '10000', 'ordinal')]` | `[('10', '10', 'cardinal'), ('000:e', '0', 'ordinal')]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-| [#131](https://github.com/TigreGotico/numtag/issues/131) | sv | `Han var den 10\xa0000:e besökaren.` | `[('10\xa0000:e', '10000', 'ordinal')]` | `[]` | `tests/test_group_marks.py::test_a_grouped_digit_ordinal_is_one_ordinal` |
-
 ### tr
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#101](https://github.com/TigreGotico/numtag/issues/101) | tr | `birkaç on bin kişi` | `[]` | `[('on bin', '10000', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::test_tr_a_number_word_before_a_vague_plural_is_no_number` |
-| [#101](https://github.com/TigreGotico/numtag/issues/101) | tr | `on binlerce kişi` | `[]` | `[('on', '10', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::test_tr_a_number_word_before_a_vague_plural_is_no_number` |
-| [#101](https://github.com/TigreGotico/numtag/issues/101) | tr | `yüz binlerce kişi` | `[]` | `[('yüz', '100', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::test_tr_a_number_word_before_a_vague_plural_is_no_number` |
 | [#233](https://github.com/TigreGotico/numtag/issues/233) | tr | `yüzde kırkını` | `[('kırkını', '40', 'cardinal')]` | `[]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_case_form_of_forty` |
 | [#234](https://github.com/TigreGotico/numtag/issues/234) | tr | `2020'nin ilk yarısı` | `holds ('ilk', '1', 'ordinal')` | `[('2020', '2020', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_ilk_is_the_first` |
 | [#235](https://github.com/TigreGotico/numtag/issues/235) | tr | `çeyrek milyon` | `[('çeyrek milyon', '250000', 'cardinal')]` | `[('çeyrek', '0.25', 'fraction'), ('milyon', '1000000', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_turkish_a_quarter_before_a_scale_word` |
