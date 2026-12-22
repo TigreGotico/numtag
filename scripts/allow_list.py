@@ -557,7 +557,6 @@ SRC.update({
  "da_decimal": "numtag docs/values.md: a value is a canonical digit string, so 2.25 has two decimals; ovos-number-parser pads the decimals with \"nul\".",
  "da_negative": "numtag/lexicon/da.json, the da writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "da_range": "numtag/lexicon/da.json, the da writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
- "da_og": DA_SN + ": \"(parentes om og og flertalsbøjningen angiver at disse valgfrit kan tages med eller udelades)\"; numtag follows CLDR RBNF da, %spellout-cardinal-common: \"1000000: million[ →→];\", with no \"og\" after a scale word; ovos-number-parser writes \"og\" there.",
  "da_neuter": "CLDR RBNF da, %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\" and %spellout-cardinal-neuter: \"1: et;\", \"100: hundrede[ og →→];\": the count of tusind and a neuter number end in \"et\"; ovos-number-parser writes \"en\".",
  "da_ordinals": "numtag/lexicon/da.json, the da writer: ordinals=True reads the ordinal (\"første\", Den Danske Ordbog «anden»: \"som er nr. 2 i en rækkefølge\"); ovos-number-parser returns the cardinal.",
  "da_short": "numtag/lexicon/da.json, the setting scale: Danish counts in the long scale (Den Danske Ordbog, «billion»: \"(an)tallet 10 12\"); the writer has no short-scale reading.",
@@ -584,7 +583,8 @@ def category_da(row, got):
     flat = lambda t: t.replace("tusinde", "tusind")
     if flat(re.sub(r"( nul)+$", "", out)) == flat(mine) and " komma " in mine: return "da_decimal"
     if flat(out) == flat(mine): return "da_tusind"
-    if flat(out).replace(" og ", " ") == flat(mine).replace(" og ", " "): return "da_og"
+    # The writers agree on "og" (numtag#726); a row that differs only there needs a new sourced category.
+    if flat(out).replace(" og ", " ") == flat(mine).replace(" og ", " "): return None
     neuter = lambda t: re.sub(r"\bet\b", "en", flat(t)).replace(" og ", " ")
     if neuter(out) == neuter(mine): return "da_neuter"
     return None

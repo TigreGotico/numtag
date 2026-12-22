@@ -380,7 +380,13 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                              and run[start].norm in lexicon.nouns_after_count):
             i += 1
             continue
-        # a cue decides only a lone word: "vigésimo segundo" stays 22
+        # a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100
+        if best.end > start + 1 and not run[start].is_digits and lexicon.cue(
+                lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
+                run[start + 1], starts=True) == "word":
+            i += 1
+            continue
+        # another cue decides only a lone word: "vigésimo segundo" stays 22
         cue = None if best.end != start + 1 or run[start].is_digits else lexicon.cue(
             lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
             run[best.end] if best.end < len(run) else None)
