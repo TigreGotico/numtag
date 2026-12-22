@@ -1350,7 +1350,6 @@ class TestNorwegianNynorsk(unittest.TestCase):
         for text in ("ein billion", "éin billion", "ein million første"):
             self.assertEqual(len(tag_numbers(text, "nn")), 1)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/875")
     def test_the_ordinal_of_1100_reads_back(self):
         text = spell("1100", "nn", form=SpokenForm.ORDINAL)[0].text
         self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "nn")], [("1100", Kind.ORDINAL)])
@@ -3140,7 +3139,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 35, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 34, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3154,13 +3153,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 35, "extends": "id"})
+        variants.write("variant", {"format_version": 34, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 35, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 34, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 

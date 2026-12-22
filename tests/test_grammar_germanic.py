@@ -552,7 +552,6 @@ class TestOpenIssues(unittest.TestCase):
         # 100 + 3/4 = 100.75
         self.assertEqual(read("einhundertdreiviertel", "de"), [("einhundertdreiviertel", "100.75", F)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/246")
     def test_norwegian_annet_is_second(self):
         self.assertEqual(read("annet kvartal", "nb"), [("annet", "2", O)])
 
@@ -821,3 +820,39 @@ class TestFrisianPrintedForms(unittest.TestCase):
         self.assert_reads([("een komma tweehonderd", "1.2", D)], "nl")
         self.assert_reads([("eins komma zweihundertzehn", "1.21", D)], "de")
         self.assert_reads([("one point two hundred", "120", C)], "en")
+
+
+class TestNordicScaleWords(unittest.TestCase):
+    """10^18 ordinals and the word for 10^21 (#727, #735, #872, #878)."""
+
+    def test_the_word_for_ten_to_the_21_reads_and_writes(self):
+        # Den Danske Ordbog «trilliard»; sv.wiktionary «triljard»; no and nn Wikipedia «Trilliard»: 10^21
+        for lang, one, two in (("da", "en trilliard", "to trilliarder"), ("sv", "en triljard", "två triljarder"),
+                               ("nb", "en trilliard", "to trilliarder"), ("nn", "ein trilliard", "to trilliardar")):
+            with self.subTest(lang):
+                self.assertEqual(spell("1" + "0" * 21, lang)[0].text, one)
+                self.assertEqual(spell("2" + "0" * 21, lang)[0].text, two)
+                self.assertEqual(read(one, lang), [(one, "1" + "0" * 21, C)])
+                self.assertEqual(read(two, lang), [(two, "2" + "0" * 21, C)])
+
+    def test_the_ordinals_of_the_high_scale_words(self):
+        for text, lang, value in (("en trillionte", "nb", "1" + "0" * 18), ("to trillionte", "nb", "2" + "0" * 18),
+                                  ("to trillionte", "da", "2" + "0" * 18), ("två triljonte", "sv", "2" + "0" * 18),
+                                  ("to trilliardte", "nn", "2" + "0" * 21), ("två triljardte", "sv", "2" + "0" * 21)):
+            with self.subTest((lang, text)):
+                self.assertEqual(read(text, lang), [(text, value, O)])
+
+    def test_the_part_words_of_the_high_scale_words(self):
+        for text, lang, exponent in (("en billiontedel", "da", 12), ("en trilliardtedel", "da", 21),
+                                     ("en biljontedel", "sv", 12), ("en trilliarddel", "nb", 21)):
+            with self.subTest((lang, text)):
+                self.assertEqual(read(text, lang), [(text, "0." + "0" * (exponent - 1) + "1", F)])
+
+    def test_nynorsk_og_before_a_round_hundred_ordinal(self):
+        # #875: the cardinal is «tusen og hundre» (CLDR nn); the ordinal of 1100 keeps the «og»
+        self.assertEqual(read("tusen og hundrede", "nn"), [("tusen og hundrede", "1100", O)])
+        self.assertEqual(read("to og hundrede", "nn"), [("to", "2", C), ("hundrede", "100", O)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/879")
+    def test_bokmal_writes_og_before_the_last_element_after_a_million(self):
+        self.assertEqual(spell("1000001", "nb")[0].text, "en million og en")
