@@ -4,7 +4,8 @@ usage: python scripts/known_defects.py [--check | --collect]
 
 The script runs only the xfail tests of tests/. While a test runs, it records each outermost call of a public reader
 or writer function, and the comparison that fails. A row of the page holds the issue numbers of the xfail reason,
-the language and input of the last call before the failure, the expected value and the value the test got.
+the language and input of the last call before the failure, and the two sides of the comparison that fails. When the
+test compares a part of the output that leaves out a text of it, the row also holds the output.
 ``--check`` writes nothing and exits 1 when the page differs. ``--collect`` runs no test: it lists each xfail that is
 not strict or names no issue, and exits 1 when there is one. Every run prints the count of xfail tests in and of
 rows out.
@@ -41,20 +42,26 @@ CHECKS = ("assertEqual", "assertIn", "assertNotIn", "assertTrue", "assertFalse",
 HEAD = """# Known defects
 
 <!-- agent-hint
-covers: Each reading or spelling that numtag gets wrong today, with its open issue, input, expected and actual value.
+covers: The wrong readings and spellings that a strict xfail holds, with the open issue, input, expected and actual value.
 source: the strict xfails of tests/, scripts/known_defects.py
 generated: yes, the whole page, by scripts/known_defects.py
 verify: python scripts/known_defects.py --check
 see: round-trip.md, rulings.md
 -->
 
-This page lists each known defect of numtag: a reading or a spelling that is wrong today. Each row is a strict xfail \
-of `tests/`. A strict xfail fails when the defect is fixed, so the fix also removes its xfail, and this page loses \
-the row.
+This page lists the defects of numtag that a strict xfail of `tests/` holds: a reading or a spelling that is wrong \
+today. Some known defects have no xfail, so they have no row here. The \
+[open issues](https://github.com/TigreGotico/numtag/issues) hold them. A strict xfail fails when the defect is fixed, \
+so the fix also removes its xfail, and this page loses the row.
 
 The input is the last call of `tag_numbers`, `spell` or another public function before the check fails. For \
-`tag_numbers` the input is the text. "Expected" is the value that the test asserts, and "Actual" is the value that \
-numtag gives. A test that makes more than one call says how many calls it made.
+`tag_numbers` the input is the text. A test that makes more than one call says how many calls it made. A character \
+that does not show in print is a Python escape: `\\xa0` is a no-break space and `\\u200c` is a zero width non-joiner. \
+The language `variant` is a lexicon that a test makes.
+
+"Expected" and "Actual" are the two sides of the comparison that fails. A test can compare a part of the output, such \
+as the values, the variants or the number words that numtag reads. When that part leaves out a text of the output, \
+"from" and the output of the call follow it.
 
 To add a defect, write a test that fails today and mark it with \
 `pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run \
@@ -89,7 +96,7 @@ def plain(value):
 
 
 def cell(text: str) -> str:
-    text = " ".join(str(text).split())
+    text = "".join(c if c.isprintable() else c.encode("unicode_escape").decode() for c in text)
     text = text if len(text) <= WIDTH else text[:WIDTH] + " …"
     return "`" + text.replace("`", "'").replace("|", "\\|") + "`"
 
@@ -187,6 +194,11 @@ class Recorder:
             if distinct > 1:
                 given += f" (the last of {distinct} calls)"
         expected, actual = self.values(error)
+        output = self.calls[-1][3] if self.calls else []
+        if not isinstance(output, Exception):
+            parts = output if isinstance(output, (list, tuple)) else [output]
+            if any(part.text not in actual for part in parts):
+                actual += f" from {shown(output)}"
         return {"lang": lang, "input": given, "expected": expected, "actual": actual}
 
     def values(self, error) -> tuple[str, str]:

@@ -63,7 +63,7 @@ The full suite takes several minutes. `tests/test_docs.py` runs every example in
 7. A lexicon that gets a reader, when it is added or later, has a floor in `tests/gold_floor.json`, at least 150 gold rows, and grammar tests that fail before the change and pass after it. A writer-only lexicon has no gold rows: the rows of `tests/golden/onp-writers.jsonl.gz` and the tests of its rules check it. A lexicon that only `extends` another one, such as `ca-ES-valencia`, `apc` or `arz`, has no gold file of its own: cited tests, typed by hand, check every word that it adds.
 8. Every example in the docs runs as a test and shows the output it gives.
 9. `numtag/version.py` is never edited by hand. The release workflow bumps it from the conventional-commit prefix.
-10. The docs show correct behaviour only. A known defect is a strict xfail whose reason names its open issue (`reason="#<issue>: ..."`). `python scripts/known_defects.py` writes it to `docs/known-defects.md`.
+10. The docs show correct behaviour only. A defect goes in a strict xfail whose reason names its open issue (`reason="#<issue>: ..."`), not in the prose. `python scripts/known_defects.py` writes each xfail to `docs/known-defects.md`.
 11. A docs example whose text is a gold row gives the reading of the gold row. `tests/test_docs.py` checks it.
 12. No number word vanishes. A word of a lexicon entry that a gold mention covers is also in a mention of `tag_numbers`. `tests/test_vanished_words.py` checks it.
 13. A floor in `tests/gold_floor.json` or `tests/hf_benchmark_floor.json` moves only up, toward 1.0. A ceiling in `benchmarks/roundtrip_ceiling.json` moves only down, toward 0.

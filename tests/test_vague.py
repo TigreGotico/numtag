@@ -26,8 +26,9 @@ def at(text: str, words: str, kind: VagueKind, scale: str | None = None, bound: 
 def vague(text: str, lang: str) -> list[VagueQuantity]:
     """The vague quantities of ``text``; no number of ``tag_numbers`` overlaps one, so
     numbers_to_digits and extract_number never turn a vague word into digits."""
+    mentions = tag_numbers(text, lang)
     found = tag_vague_quantities(text, lang)
-    for m in tag_numbers(text, lang):
+    for m in mentions:
         for q in found:
             assert not (m.char_span[0] < q.char_span[1] and q.char_span[0] < m.char_span[1]), (m, q)
     return found

@@ -66,13 +66,24 @@ def number_tokens(text: str, lang: str) -> list[tuple[int, int, str]]:
     return found
 
 
-def vanished(text: str, lang: str, gold: list[tuple[int, int]] | None) -> list[str]:
-    """The number words of ``text`` that a gold span covers and no mention covers. With ``gold`` None, every
-    number word is a number."""
+def gold_words(text: str, lang: str, gold: list[tuple[int, int]] | None) -> list[tuple[int, int, str]]:
+    """(start, end, word) of each number word of ``text`` that a gold span covers. With ``gold`` None, every number
+    word is a number."""
+    return [(start, end, word) for start, end, word in number_tokens(text, lang)
+            if gold is None or any(s < end and start < e for s, e in gold)]
+
+
+def words_and_read(text: str, lang: str, gold: list[tuple[int, int]] | None) -> tuple[list[str], list[str]]:
+    """The gold words of ``text``, and those of them that a mention covers."""
+    words = gold_words(text, lang, gold)
     spans = [m.char_span for m in tag_numbers(text, lang)]
-    return [word for start, end, word in number_tokens(text, lang)
-            if (gold is None or any(s < end and start < e for s, e in gold))
-            and not any(s < end and start < e for s, e in spans)]
+    return [word for _, _, word in words], [word for start, end, word in words
+                                            if any(s < end and start < e for s, e in spans)]
+
+
+def vanishes(text: str, lang: str, gold: list[tuple[int, int]] | None) -> bool:
+    words, read = words_and_read(text, lang, gold)
+    return read != words
 
 
 def gold_rows():
@@ -85,7 +96,7 @@ def gold_rows():
 
 def test_no_number_word_of_a_gold_row_vanishes():
     rows = list(gold_rows())
-    found = {(lang, text) for lang, text, gold in rows if vanished(text, lang, gold)}
+    found = {(lang, text) for lang, text, gold in rows if vanishes(text, lang, gold)}
     assert len(rows) > 9000
     assert sorted(found - KNOWN.keys()) == []
     assert sorted(KNOWN.keys() - found) == [], "a known row reads well: remove it from KNOWN and its xfail"
@@ -98,16 +109,18 @@ def test_no_number_word_of_a_gold_row_vanishes():
 ])
 def test_a_known_vanished_word(lang, text):
     gold = next(g for name, t, g in gold_rows() if (name, t) == (lang, text))
-    assert vanished(text, lang, gold) == []
+    words, read = words_and_read(text, lang, gold)
+    assert read == words
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#161: en: «billion» after «a million» vanishes")
 def test_a_scale_word_after_a_scale_word_does_not_vanish():
-    assert vanished("a million billion", "en", None) == []
+    words, read = words_and_read("a million billion", "en", None)
+    assert read == words
 
 
 def test_a_word_that_the_gold_row_gives_no_number_is_free():
     # Priberam, "quarto", sense 4: a room (the gold row pt-PT.jsonl:373 has no mention)
-    assert vanished("Dormiu no quarto dos fundos.", "pt-PT", []) == []
-    assert vanished("Dormiu no quarto dos fundos.", "pt-PT", None) == []
-    assert vanished("a million billion", "en", [(0, 17)]) == ["billion"]
+    assert words_and_read("Dormiu no quarto dos fundos.", "pt-PT", []) == ([], [])
+    assert not vanishes("Dormiu no quarto dos fundos.", "pt-PT", None)
+    assert vanishes("a million billion", "en", [(0, 17)])
