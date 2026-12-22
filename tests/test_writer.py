@@ -4154,6 +4154,18 @@ class TestSlovenian(unittest.TestCase):
                  "trinajst", "štirinajst", "petnajst", "šestnajst", "sedemnajst", "osemnajst", "devetnajst", "dvajset"]
         self.assertEqual([self.say(n)[0] for n in range(21)], words)
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="numtag#937")
+    def test_a_number_with_no_noun_takes_the_feminine_dve(self):
+        # Lektorsko društvo Slovenije, «Količine in števniki»: «zborno pravilno štejemo: nič, ena, dve, tri, štiri»,
+        # «leto 2002 pravilno samo kot [dva tisoč dve]»
+        self.assertEqual([self.say(n)[0] for n in (1, 2, 3, 4, 102, 2002)],
+                         ["ena", "dve", "tri", "štiri", "sto dve", "dva tisoč dve"])
+
+    def test_the_joined_ten_and_the_count_of_a_scale_word_keep_dva(self):
+        # sl.wikipedia: «22 (dváindvájset)»; Fran, «dva»: «dva tisoč»; Fran, «milijon»: «dva milijona in pol»
+        self.assertEqual([self.say(n)[0] for n in (22, 122, 2000, 2 * 10 ** 6)],
+                         ["dvaindvajset", "sto dvaindvajset", "dva tisoč", "dva milijona"])
+
     def test_the_unit_and_the_ten_are_one_word_with_in(self):
         self.assertEqual([self.say(n)[0] for n in (21, 22, 23, 24, 25, 31, 42, 43, 51, 99)],
                          ["enaindvajset", "dvaindvajset", "triindvajset", "štiriindvajset", "petindvajset", "enaintrideset",
