@@ -737,14 +737,15 @@ class Grammar:
             written_digits = self._plain_digits(position)
             digits_after = [(position + 1, written_digits)] if written_digits and not parts \
                 and not self._readings(position + 1, "denominator") else []
-            if position in digit_ends:
-                continue
-            digit_ends.update(end for end, _ in digits_after + word)
             # a hundred written in one word with its count is digits: "egész ötszáz" is .500
             word = [(end, chunk) for end, chunk in self.small(position)
                     if len(chunk) == 3 and all(t.glued for t in self.tokens[position + 1:end])] \
                 if self.lex.compound_words and self.lex.decimal_fraction and not parts else []
-            for end, chunk in word + self.small(position, multiplied=False) + zeros + digits_after:
+            if position in digit_ends:
+                continue
+            digit_ends.update(end for end, _ in digits_after + word)
+            # the word is read whole: no count in it reads alone before its hundred
+            for end, chunk in word or self.small(position, multiplied=False) + zeros + digits_after:
                 if parts and len(chunk) == 3:
                     continue
                 if end not in best or parts + 1 < best[end][0]:
