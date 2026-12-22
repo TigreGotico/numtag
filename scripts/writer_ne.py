@@ -39,7 +39,8 @@ ROBERTS = ("Roberts et al., Lessons in Nepali (1966), ERIC ED143237, book p. 142
 TURNER = ("Turner, A Comparative and Etymological Dictionary of the Nepali Language (1931): सवा p. 593 \"More by one "
           "quarter, plus one quarter (e.g. s˚ cār four and a quarter)\"; आधा p. 35 \"Half\"")
 SILVER_FRACTION = ("SILVER: डेढ (1½) and अढाई (2½), as hi डेढ़ and अढ़ाई, and a fraction as the denominator, भागको, the "
-                   "numerator and भाग (\"चार भागको एक भाग\"); no saved source")
+                   "numerator and भाग (\"चार भागको एक भाग\"); no saved source. SILVER: पौने एक for ¾; Roberts (1966) p. 142 attests paune "
+                   "before a number of 2 or more only")
 
 
 def R(value, text, source=None):

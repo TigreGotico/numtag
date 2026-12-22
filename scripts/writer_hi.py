@@ -13,7 +13,7 @@ CLDR = "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1)"
 SCALE = (CLDR + ", %spellout-cardinal: \"100: ←← सौ[ →→];\", \"1000: ←← हज़ार[ →→];\", \"100000: ←← लाख[ →→];\", "
          "\"10000000: ←← करोड़[ →→];\", \"1000000000: ←← अरब[ →→];\", \"100000000000: ←← खरब[ →→];\"")
 ORDINAL = (CLDR + ", %spellout-ordinal-masculine: \"1: पहला;\", \"2: दूसरा;\", \"3: तीसरा;\", \"4: चौथा;\", \"5: पाँचवाँ;\", "
-           "\"6: छठा;\", \"7: =%spellout-cardinal=वाँ;\"")
+           "\"6: छठा;\", \"7: =%spellout-cardinal=वाँ;\". SILVER: the ordinal of 0 (शून्यवाँ), which no saved source gives")
 ORDINAL_F = (CLDR + ", %spellout-ordinal-feminine: \"1: पहली;\", \"2: दूसरी;\", \"3: तीसरी;\", \"4: चौथी;\", \"5: पाँचवी;\", "
              "\"6: छठी;\", \"7: =%spellout-cardinal=वी;\"")
 KHN = ("Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/"
