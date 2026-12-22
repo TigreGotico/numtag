@@ -1755,6 +1755,10 @@ class Grammar:
                 found += self._ordinal_words(j, run, run_parts + _joined(start, j),
                                              scales=not by_place or (j == start and not last_group_counts),
                                              teens=teens, one_is_fraction=one_is_fraction)
+                # nn "tusen og hundrede": the joiner that stands before a round hundred
+                if by_place and j != start and self.lex.joiner_before_round_hundred and run[-1].exponent >= THOUSAND \
+                        and any(s.exponent == 2 for s in self._readings(j, "ordinal_scale")):
+                    found += self._ordinal_words(j, run, run_parts + _joined(start, j), only_scales=True)
             if self.lex.scale_ordinal_after_count and prefix is not None and start not in positions \
                     and not self._readings(start, "denominator"):
                 # the joiner of a unit ordinal stands before no scale ordinal: "دو میلیونم"; a count and a
