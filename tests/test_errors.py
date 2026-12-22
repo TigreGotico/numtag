@@ -189,15 +189,20 @@ def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
         numtag.spell("3", "an", form=numtag.SpokenForm.ORDINAL)
 
 
-@pytest.mark.parametrize("lang", ["an", "mwl"])
-def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error(lang):
-    with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no fraction form$"):
-        numtag.spell("3/4", lang)
+def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^an: no fraction form$"):
+        numtag.spell("3/4", "an")
 
 
 def test_a_language_with_no_fraction_words_raises_unsupported_form_error():
-    with pytest.raises(numtag.UnsupportedFormError, match="^mwl: no fraction form$"):
-        numtag.spell("3/4", "mwl")
+    with pytest.raises(numtag.UnsupportedFormError, match="^eo: no fraction form$"):
+        numtag.spell("3/4", "eo")
+
+
+def test_an_ordinal_past_the_maximum_of_the_form_raises_out_of_range_error():
+    """Ferreira, "Ls numarales" (2008), II.1: past ten the cardinal stands in place of the ordinal."""
+    with pytest.raises(numtag.OutOfRangeError, match="^mwl: no words name a number above 10$"):
+        numtag.spell("11", "mwl", form=numtag.SpokenForm.ORDINAL)
 
 
 def test_a_language_with_no_scientific_reading_raises_unsupported_form_error():
