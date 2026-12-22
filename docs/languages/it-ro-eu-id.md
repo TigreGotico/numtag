@@ -225,7 +225,6 @@ The denominator can also come first, in the ablative, with the count after it: "
 >>> read("hirurak eta bostetik", "eu")
 []
 ```
-```
 
 [../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
