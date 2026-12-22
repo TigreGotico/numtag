@@ -554,7 +554,8 @@ class Grammar:
                 found.append((end, value))
             # A round ten from twenty up takes a unit after it, and so does
             # a ten whose entry says so ("on beş", "tizenöt").
-            if self.lex.tens_order != TensOrder.UNIT_TEN and (bound or takes_unit or _round_ten(value)):
+            if self.lex.tens_order != TensOrder.UNIT_TEN and (bound or takes_unit or _round_ten(value)) \
+                    and not (value == "10" and self.lex.teens_by_suffix):
                 for j in self._after_joiner(end, self.lex.joiner_tens_units):
                     found += [(j + 1, digits.add(value, unit.value))
                               for unit in self._readings(j, "unit") if unit.value != "0" and (not only or unit.value in only)
@@ -1018,6 +1019,12 @@ class Grammar:
                 if entry.weak_alone and not self.starts_number(i + 1):
                     continue
                 noun = role == "scale_noun"
+                # eo "miliono unu": a noun that holds its count of one stands after no number that could count it
+                if noun and entry.count == "1" and (self._after_vague(i) or i > 0 and (self.tokens[i - 1].is_digits or any(
+                        self._readings(i - 1, r) for r in ("unit", "ten", "hundred", "scale_numeral", "ordinal"))
+                        # "kvarono de miliono": a part of a million, not a second number
+                        or i > 1 and self._readings(i - 2, "denominator") and not self._is_word(i - 1, self.lex.joiners))):
+                    continue
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):
                     needs_count = False
@@ -1631,11 +1638,18 @@ class Grammar:
         round_count = end - i > 1 and numerator.endswith("00")
         return [Parse(p.end, Rational(numerator, _whole(p.value)),
                       parts=count + _piece(Role.DENOMINATOR, end, p.end, Rational(_whole(p.value))),
-                      ambiguous=round_count or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
+                      # "εκατοστά δεύτερα" is also centimetres and then "second"
+                      ambiguous=round_count or p.end - end > 1 and any(e.ambiguous for e in self._readings(end, "denominator"))
+                      or any(e.ambiguous for e in self._readings(p.end - 1, "ordinal"))
                       and not self._is_word(p.end, self.lex.fraction_of_words))
                 for p in self.ordinals(end)
                 if p.value.is_whole() and not p.ambiguous and self._part_ordinal(p.end - 1, numerator)
-                and _above_ten(_whole(p.value))]
+                and _above_ten(_whole(p.value)) and not self._ten_takes_no_unit(end, p.end)]
+
+    def _ten_takes_no_unit(self, i: int, end: int) -> bool:
+        """A ten ordinal with ``takes_units`` stands before another unit: el «δέκατα πρώτα» is no 11th part."""
+        return any(t.takes_units and not any(u.value in t.takes_units for u in self._readings(k + 1, "ordinal"))
+                   for k in range(i, end - 1) for t in self._readings(k, "ordinal"))
 
     def _thousands(self, i: int, counted: bool = True) -> list[tuple[int, str]]:
         """(end, value) of each cardinal of a thousand or more from ``i``, where a denominator particle can

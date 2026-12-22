@@ -179,6 +179,21 @@ Indonesian keeps "titik" for the same reason. CLDR spells a point decimal with i
 
 > CLDR 48 RBNF (ICU 78) id %spellout-cardinal: "x.x: << titik >>;"
 
+## Indonesian and Malay mixed fractions
+
+A teen is a unit and "belas", so "sepuluh satu" is not 11: "sepuluh" takes no unit. Before a fraction, "sepuluh" is the whole part. After a round thousand or a larger scale word, a half reads as half of that word: "seribu setengah" is 1500. The writer therefore spells 2001/2 with the part word. It gives no spelling for a fraction with the denominator 1, for example 3/1. Malay reads "koma" as a decimal mark, and the writer says "perpuluhan".
+
+```python
+>>> read('sepuluh satu pertiga', 'id'), read('seribu setengah', 'ms')
+([('sepuluh satu pertiga', '31/3')], [('seribu setengah', '1500')])
+>>> spell('2001/2', 'id')[0].text
+'seribu satu perdua'
+>>> read('dua koma lima', 'ms')
+[('dua koma lima', '2.5')]
+```
+
+> ms.wikipedia, «All Nippon Airways»: "sembilan koma lima peratus"
+
 ## Basque part words
 
 A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure. The formal decimal writes "unitate eta" after the whole part and a fraction after it: "hogeita lau unitate eta bost hamarren" is 24.5, and "zero unitate eta hogeita zazpi ehunen" is 0.27 (Araua 203). "unitate" is also a common noun, so "hiru unitate eta bi ordu" stays the numbers 3 and 2.
