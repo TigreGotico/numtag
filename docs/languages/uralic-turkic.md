@@ -125,6 +125,15 @@ Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" a
 
 The Yazım Kılavuzu writes "birkaç" as one word. The split spelling "bir kaç" is a `number_name` and a vague phrase, so it also names no number.
 
+A count in words before "binlerce" or "milyonlarca", and a count in words after "birkaç", belong to the vague quantity: "yüz binlerce" and "birkaç on bin" name no number. Digits beside these words are a number of their own.
+
+```python
+>>> read("yüz binlerce kişi", "tr")
+[]
+>>> read("birkaç 2020 model", "tr")
+[('2020', '2020')]
+```
+
 ```python
 >>> read("Bir kaç milyon kişi geldi.", "tr")
 []

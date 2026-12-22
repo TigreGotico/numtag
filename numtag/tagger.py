@@ -372,6 +372,12 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                             for p in lexicon.denominator_first_particles if len(p) <= start)):
             i += 1
             continue
+        # "birkaç on bin", "yüz binlerce": a count in words is part of a vague quantity.
+        # Digits there are another number ("2020 binlerce kişi").
+        if not negative and not run[start].is_digits and (i > 0 and run[i - 1].norm in lexicon.vague_before_count
+                             or best.end < len(run) and run[best.end].norm in lexicon.vague_after_count):
+            i = best.end
+            continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)
                              or _not_a_single(lexicon, run, start, best)
                              # "öt hét" is five weeks: right after a sure cardinal, a word

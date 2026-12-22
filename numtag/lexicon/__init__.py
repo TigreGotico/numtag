@@ -292,6 +292,10 @@ class Lexicon:
     range_cues: frozenset[str]
     # "yüzde" in "yüzde yüz": a percent word before the number, which then is the amount, never a homograph.
     percent_before: frozenset[str]
+    # "birkaç" in "birkaç on bin": a vague word whose count after it is part of the vague quantity.
+    vague_before_count: frozenset[str]
+    # "binlerce" in "yüz binlerce": a vague word whose count before it is part of the vague quantity.
+    vague_after_count: frozenset[str]
     # "zum" in "zum 1000. Mal": a word before digits that makes their period an ordinal mark.
     period_ordinal_before: frozenset[str]
     # "ein" in "Er lud mich ein.": an article that alone at the end of a
@@ -763,6 +767,8 @@ DEFAULT_WORDS = {
     "unspaced_cued_word": [],
     "cued_number": [],
     "whole_part_noun": [],
+    "vague_before_count": [],
+    "vague_after_count": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -1250,6 +1256,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         and_a_half=frozenset(w.casefold() for w in words["and_a_half"]),
         range_cues=frozenset(words["range_cue"]),
         percent_before=frozenset(words["percent_before"]),
+        vague_before_count=frozenset(words["vague_before_count"]),
+        vague_after_count=frozenset(words["vague_after_count"]),
         period_ordinal_before=frozenset(w.casefold() for w in words["period_ordinal_before"]),
         article_needs_noun=frozenset(words["article_needs_noun"]),
         partitives=frozenset(words["partitive"]),
