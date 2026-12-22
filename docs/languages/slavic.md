@@ -184,6 +184,37 @@ Serbian, long scale:
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Slovene numbers with no noun
+
+The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`](../writing-numbers.md) writes the feminine, the form of a number that stands alone, as a menu number, a digit of a telephone number or a term of a sum: "ena, dve, tri, štiri". For a number that counts something, pass the gender of the noun.
+
+| The number | `gender` | 1, 2, 3, 4 |
+|---|---|---|
+| stands alone | none | ena, dve, tri, štiri |
+| counts a masculine noun: "evro" (euro) | `"masculine"` | en, dva, trije, štirje |
+| counts a feminine noun: "ura" (hour) | `"feminine"` | ena, dve, tri, štiri |
+| counts a neuter noun: "mesto" (town) | `"neuter"` | eno, dve, tri, štiri |
+
+Many speakers count "ena, dva, tri". The dictionary SSKJ and the spelling manual SP name the number "dve", and other grammars accept "dva" too. A call with no `gender` gives "dva" as the second spelling. `variant="dva"` picks it, and works only with no `gender`.
+
+```python
+>>> from numtag import spell
+>>> [spelling.text for spelling in spell("2", "sl")]
+['dve', 'dva']
+>>> [spell(n, "sl", first=True)[0].text for n in ("1", "2", "3", "102")]
+['ena', 'dve', 'tri', 'sto dve']
+>>> [spell(n, "sl", gender="masculine", first=True)[0].text for n in ("1", "2", "3", "102")]
+['en', 'dva', 'trije', 'sto dva']
+>>> [spell(n, "sl", variant="dva", first=True)[0].text for n in ("1", "2", "3", "102")]
+['ena', 'dva', 'tri', 'sto dva']
+```
+
+Some words fix the form of 2 inside a number, and no `gender` changes it: "dvaindvajset" (22), "dvesto" (200), "dva tisoč" (2000) and "dva milijona" (2000000).
+
+> Lektorsko društvo Slovenije, «Količine in števniki» (https://www.lektorsko-drustvo.si/wp-content/uploads/2022/02/19-jp-Kolicine-in-stevniki1.pdf): "Pravopis uči, da so števke ženskega spola, zato zborno pravilno štejemo: nič, ena, dve, tri, štiri …", "Če upoštevamo pravopisno priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]"
+
+> «Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf): "SSKJ in SP pa ponujata samo obliko ‘dve’", "trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’"
+
 ## Croatian "jedna stotina"
 
 Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.

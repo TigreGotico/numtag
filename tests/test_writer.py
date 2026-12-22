@@ -4150,16 +4150,21 @@ class TestSlovenian(unittest.TestCase):
         return self.say(value, SpokenForm.ORDINAL, **options)
 
     def test_0_to_20(self):
-        words = ["nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",
+        words = ["nič", "ena", "dve", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",
                  "trinajst", "štirinajst", "petnajst", "šestnajst", "sedemnajst", "osemnajst", "devetnajst", "dvajset"]
         self.assertEqual([self.say(n)[0] for n in range(21)], words)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="numtag#937")
     def test_a_number_with_no_noun_takes_the_feminine_dve(self):
         # Lektorsko društvo Slovenije, «Količine in števniki»: «zborno pravilno štejemo: nič, ena, dve, tri, štiri»,
-        # «leto 2002 pravilno samo kot [dva tisoč dve]»
+        # «Če upoštevamo pravopisno priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]»
         self.assertEqual([self.say(n)[0] for n in (1, 2, 3, 4, 102, 2002)],
                          ["ena", "dve", "tri", "štiri", "sto dve", "dva tisoč dve"])
+
+    def test_the_spoken_count_dva_is_a_named_variant(self):
+        # Lektorsko društvo Slovenije, «Količine in števniki»: «pogovorno štetje nič/nula, ena, dva, tri, štiri»
+        self.assertEqual([self.say(n) for n in (1, 2, 3, 102)], [["ena"], ["dve", "dva"], ["tri"], ["sto dve", "sto dva"]])
+        self.assertEqual([self.say(n, variant="dva", first=True) for n in (1, 2, 3, 102)],
+                         [["ena"], ["dva"], ["tri"], ["sto dva"]])
 
     def test_the_joined_ten_and_the_count_of_a_scale_word_keep_dva(self):
         # sl.wikipedia: «22 (dváindvájset)»; Fran, «dva»: «dva tisoč»; Fran, «milijon»: «dva milijona in pol»
