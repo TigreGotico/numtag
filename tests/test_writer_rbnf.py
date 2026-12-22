@@ -295,7 +295,6 @@ class TestReadBack(unittest.TestCase):
         # eo.xml "0: =%spellout-cardinal=a;" gives «du milionoja» for 2 x 10^6
         self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
         # «erbaʼ mija u erbaʼ elf», «erbaʼ miljuni u ħames mija u tlieta u tmenin elf»
         self.assertTrue(reads_back("mt", "404000") and reads_back("mt", "4583000"))

@@ -172,12 +172,6 @@ def _issue_898(lang: str, text: str) -> bool:
     return lang == "eo" and bool(re.search(r"\b(?:miliono|miliardo|biliono)\b", text))
 
 
-def _issue_899(lang: str, text: str) -> bool:
-    """https://github.com/TigreGotico/numtag/issues/899: the mt reader reads a unit with U+02BC ("sebaʼ") only alone,
-    so the unit before "u" or a scale word starts no number."""
-    return lang == "mt" and bool(re.search(r"ʼ (?:u|elf|elef|miljuni?|biljuni?|triljuni?|kvadriljuni?)\b", text))
-
-
 def _issue_901(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/901: the eo ordinal of a round scale number ("du milionoja")."""
     return lang == "eo" and bool(re.search(r"(?:ilion|iliard)oj?a$", text))
@@ -186,7 +180,6 @@ def _issue_901(lang: str, text: str) -> bool:
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
     "eo": (_issue_898,),
-    "mt": (_issue_899,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -198,7 +191,6 @@ UNREAD_WORD_SKIPS = {
     "fr": (_issue_325,),
     "kab": (_issue_373,),
     "lt": (_lt_stem,),
-    "mt": (_issue_899,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
