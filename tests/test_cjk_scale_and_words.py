@@ -128,3 +128,13 @@ def test_ja_ordinals_stop_below_kei():
     assert [m.value for m in tag_numbers(text, "ja")] == ["9999999999999999"]
     with pytest.raises(OutOfRangeError):
         spell("10000000000000000", "ja", form=SpokenForm.ORDINAL)
+
+
+# a full-width negative or percentage reads no number; a range keeps both numbers
+@pytest.mark.parametrize("lang", ["zh", "ja"])
+@pytest.mark.parametrize("text, values", [
+    ("－５", []), ("－５度", []), ("−５", []), ("-５", []), ("－１．５", []), ("５％", []), ("５%", []),
+    ("５０％オフ", []), ("５－１０人", ["5", "10"]), ("２０１９－２０２０年", ["2019", "2020"]),
+])
+def test_full_width_sign_and_percent(lang, text, values):
+    assert [v for _, v in read(text, lang)] == values

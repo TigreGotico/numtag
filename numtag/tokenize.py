@@ -6,8 +6,8 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 
 _LONE_MARK = re.compile(r"[.,][0-9]+")
-# full-width digits joined by "，" or "．", and a "，" there that could group three of them
-_WIDE_RUN = re.compile(r"[０-９]+(?:[，．][０-９]+)+")
+# a run of full-width digits, and a "，" in it that could group three of them
+_WIDE_RUN = re.compile(r"[０-９]+(?:[，．,.][０-９]+)*")
 _WIDE_GROUP = re.compile(r"，[０-９]{3}(?![０-９])")
 _EXPONENT = re.compile(r"[eE][+-]?[0-9]+(?![^\W_])")
 _TRAILING_MARK = re.compile(r"\D+$")
@@ -122,6 +122,16 @@ class Script:
 
 
 DEFAULT_SCRIPT = Script()
+
+
+def _silent_wide_run(run: re.Match) -> str:
+    """Blank a full-width run that gives no number (structural): a grouped number or a
+    list ("１，２３４"), a negative ("－５", but not the range "５－１０") or a percentage."""
+    before, after = run.string[:run.start()], run.string[run.end():]
+    signed = before.endswith(("－", "−", "-")) and not before[-2:-1].isdigit()
+    if signed or after.startswith(("％", "%")) or _WIDE_GROUP.search(run[0]):
+        return "、" * len(run[0])
+    return run[0]
 
 
 @cache
@@ -305,8 +315,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     scan = text
     if script.bidi_controls:
         scan = text.translate({ord(c): " " for c in BIDI_CONTROLS})
-    # "１，２３４" is a grouped number or a list, so its run reads as no number (structural)
-    scan = _WIDE_RUN.sub(lambda m: "、" * len(m[0]) if _WIDE_GROUP.search(m[0]) else m[0], scan)
+    scan = _WIDE_RUN.sub(_silent_wide_run, scan)
     table = script.digit_table
     tokens: list[Token] = []
     previous_end = 0

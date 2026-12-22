@@ -22,7 +22,7 @@ The `zh` lexicon reads Chinese numbers written in Han numerals and in digits. Ch
 | Minus | "负" | CLDR 47 RBNF `zh`: `-x: 负→→;` |
 | Twenty | "廿": "廿一" is 21 | CLDR 47 RBNF `zh`: `21: 廿→→;` |
 | Financial numerals | "壹" to "玖", "拾", "佰" and "仟", inside a number or before "元": "壹佰" is 100 | CLDR 47 RBNF `zh`, `%spellout-cardinal-financial` |
-| Full-width digits | "１２" is 12, "１．５" is 1.5. "１，２３４" is a grouped number or a list, so it reads no number | Unicode Character Database |
+| Full-width digits | "１２" is 12, "１．５" is 1.5. "１，２３４" is a grouped number or a list, so it reads no number. A negative ("－５") and a percentage ("５％") in full-width digits read no number | Unicode Character Database |
 
 ```python
 >>> from numtag import tag_numbers
