@@ -233,6 +233,14 @@ class TestAraua203Fractions(unittest.TestCase):
         ("berrogeita bosten bat", "1/45", F),
         ("hiru milaren bat", "1/3000", F),  # the same rule: bat after a denominator of 3000
         ("ehun eta hogeita hamarren bat", "1/130", F),
+        ("hamarretik zazpi", "0.7", F),  # 7/10, p. 27
+        ("hamarretatik zazpi", "0.7", F),
+        ("hamarretarik zazpi", "0.7", F),
+        ("hamarreko zazpi", "0.7", F),
+        ("bostetik bi", "0.4", F),  # 2/5
+        ("bostetatik bi", "0.4", F),
+        ("bostetarik bi", "0.4", F),
+        ("bosteko bi", "0.4", F),
     ]
 
     def test_each_fraction_of_the_norm(self):
@@ -273,6 +281,28 @@ class TestAraua203Fractions(unittest.TestCase):
         self.assertEqual(eu("hiru unitate eta bi ordu"), [("hiru", "3", C), ("bi", "2", C)])
         self.assertEqual(eu("hiru unitate"), [("hiru", "3", C)])
 
+    def test_the_ablative_denominator_needs_a_count_after_it(self):
+        # Araua 35 uses the same ablative in clock phrases: "hirurak eta bostetik" is five past three
+        self.assertEqual(eu("hirurak eta bostetik"), [])
+        self.assertEqual(eu("hirurak eta hogeita hamarretik"), [])
+        self.assertEqual(eu("hamabostetik"), [])
+
+    def test_the_count_after_an_ablative_denominator_is_below_it(self):
+        self.assertEqual(eu("bostetik hamar"), [("hamar", "10", C)])
+        self.assertEqual(eu("bostetik bost"), [("bost", "5", C)])
+
+    def test_a_number_before_the_ablative_word_is_part_of_the_denominator(self):
+        # "hogeita bostetik bi" is 2/25 and "mila eta bostetik bi" 2/1005, never 2/5 of something: the reader
+        # holds no denominator of several words, so it gives no 0.4
+        for text in ("hogeita bostetik bi", "mila eta bostetik bi"):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, k in eu(text) if k == F], [])
+
+    def test_the_ko_form_has_the_low_confidence(self):
+        # "bosteko" also means "of five": "bosteko bi talde" may be two groups of five
+        self.assertEqual(confidence("bosteko bi", "eu"), [("bosteko bi", 0.4)])
+        self.assertEqual(confidence("bostetik bi", "eu"), [("bostetik bi", 1.0)])
+
     def test_the_genitive_ren_alone_is_no_number(self):
         # "bosten artean" is "among five": the -(r)en word reads only with a count or "bat"
         self.assertEqual(eu("bosten artean"), [])
@@ -282,15 +312,12 @@ class TestAraua203Gaps(unittest.TestCase):
     # Rows of 203. araua that numtag does not read yet. Each test fails until
     # its issue is fixed; the expected value is the norm's, worked out by hand.
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/94")
     def test_the_denominator_in_the_ablative_before_the_count(self):
         self.assertEqual(eu("hamarretik zazpi"), [("hamarretik zazpi", "0.7", F)])  # 7/10
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/94")
     def test_the_denominator_in_the_plain_ablative(self):
         self.assertEqual(eu("bostetik bi"), [("bostetik bi", "0.4", F)])  # 2/5
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/94")
     def test_the_denominator_with_ko_before_the_count(self):
         self.assertEqual(eu("bosteko bi"), [("bosteko bi", "0.4", F)])  # 2/5
 

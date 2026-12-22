@@ -213,5 +213,18 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 
 > Euskaltzaindiaren Hiztegia, "laurden": "Lau zati berdinetan banatu den zerbaiten zati bakoitza."; "final laurden": "Finalerdien aurretik jokatzen diren lau partida edo norgehiagoketako bakoitza."; "heren": "Hiru zati berdinetan banatu den zerbaiten zati bakoitza.", "Hirugarrena. Heren egunean piztu zen".
 
+## Basque denominators in the ablative
+
+The denominator can also come first, in the ablative, with the count after it: "hamarretik zazpi" is 7/10 and "bostetik bi" is 2/5. The count is below the denominator. The same ablative with no count after it stands in clock phrases ("hirurak eta bostetik") and reads no number. A number before the word belongs to the denominator, so "hogeita bostetik bi" reads no 2/5. The -ko form also means "of five", so it has the confidence 0.4.
+
+> Euskaltzaindia, 203. araua, EBO (VI), "Zenbakizko adierazpenak", 6: "7/10 zenbakia adierazteko zazpi hamarren da ohiko moldea, baina honela ere adieraz daiteke: hamarretik zazpi, hamarretatik zazpi, hamarretarik zazpi, hamarreko zazpi."
+
+```python
+>>> read("hamarretik zazpi", "eu")
+[('hamarretik zazpi', '0.7')]
+>>> read("hirurak eta bostetik", "eu")
+[]
+```
+
 ---
 [← French](fr.md) · [Home](../index.md) · [Germanic languages →](germanic.md)

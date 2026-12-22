@@ -232,6 +232,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `collective` | value | A group: "dúzia" is "12". |
 | `article_collective` | value | A collective that only the article counts (en "a couple", never "one couple"). |
 | `denominator` | value or scale_of | A part word: "terço" is "3". |
+| `ablative_denominator` | value | A denominator in the ablative, with the count after it: eu "hamarretik zazpi" is 7/10. |
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |
 | `decimal_zero` | value | The word for zero after a decimal marker. |

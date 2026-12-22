@@ -67,7 +67,7 @@ class TensOrder(str, Enum):
 # article counts ("a couple", never "one couple"); a "prefix_addend" adds its
 # signed fraction to the number below a hundred after it ("साढ़े तीन" is 7/2).
 VALUE_ROLES = ("unit", "ten", "hundred", "collective", "article_collective", "denominator", "ordinal", "fraction",
-               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix", "prefix_addend")
+               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix", "prefix_addend", "ablative_denominator")
 # Roles whose value is a power of ten. A "ten_multiplier" counts tens
 # ("kaksi" "kymmentä" is 20), as a hundred multiplier counts hundreds.
 SCALE_ROLES = ("hundred_multiplier", "scale_numeral", "scale_noun", "ten_multiplier")
@@ -605,7 +605,7 @@ class Lexicon:
         per-hundred fraction closes with a ``fraction_part`` word, so its
         other words ("में", "से") need no place here."""
         return frozenset(w for w, entries in self.readings.items()
-                         if any(e.role in ("denominator", "denominator_prefix") for e in entries)) \
+                         if any(e.role in ("denominator", "denominator_prefix", "ablative_denominator") for e in entries)) \
             | self.denominator_particles | self.part_nouns | self.fraction_part \
             | {word for phrase in (*self.fraction_over, *self.fraction_over_one, *self.fraction_over_two) for word in phrase}
 

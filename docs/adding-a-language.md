@@ -102,6 +102,7 @@ Each entry has a `word`, a `role` and a `source`. The role decides the other key
 | `collective` | the digit string of the group | "dúzia" is "12" |
 | `article_collective` | the digit string of the group, read only after the indefinite article. A count before the word reads alone | en "couple" is "2" in "a couple", and "one couple" is 1 |
 | `denominator` | the digit string of the denominator, or `scale_of`, a scale word whose power of ten is the denominator | "terço" is "3", and "billionth" has `scale_of` "billion" |
+| `ablative_denominator` | the digit string of the denominator; the count follows the word | eu "hamarretik" is "10", so "hamarretik zazpi" is 7/10 |
 | `ordinal` | the digit string of the position | "primeiro" is "1" |
 | `hundred_multiplier`, `scale_numeral`, `scale_noun` | a power of ten, as an integer | "mil" is 3 |
 | `scale_noun` of the -illion series | no `value`. `rank` gives the place in the series | "milhão" is rank 1, "bilião" rank 2 |

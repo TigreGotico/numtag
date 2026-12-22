@@ -1436,6 +1436,7 @@ class Grammar:
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
+        found += self._denominator_first(i)
         if self._is_word(i, self.lex.articles):
             numerators.append((i + 1, "1"))
         one_is_fraction = bool(self.lex.ordinal_articles) and self.lex.one_before_ordinal_scale_is_fraction \
@@ -1591,6 +1592,24 @@ class Grammar:
                           for run in Grammar(self.lex, words).cardinals(i)
                           if run[-1].end == k + 1 and not run[-1].decimal and _sum(run).is_whole()
                           and _whole(_sum(run)) != "0"]
+        return found
+
+    def _denominator_first(self, i: int) -> list[Parse]:
+        """A denominator in the ablative and the count after it: eu
+        "hamarretik zazpi" is 7/10. The count is smaller than the
+        denominator. With no count after it the word is no number, as in the
+        clock phrase "hirurak eta bostetik"."""
+        found = []
+        # "hogeita bostetik bi" is 2/25: a number before the word belongs to the denominator
+        number_words = self.lex.number_words
+        if i and (self.tokens[i - 1].is_digits or self.tokens[i - 1].norm in number_words):
+            return found
+        for entry in self._readings(i, "ablative_denominator"):
+            denominator = Rational(entry.value)
+            found += [Parse(end, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
+                            parts=_piece(Role.DENOMINATOR, i, i + 1, denominator)
+                            + _piece(Role.COUNT, i + 1, end, Rational(numerator)))
+                      for end, numerator in self.small(i + 1, nonzero=True) if _less(Rational(numerator), denominator)]
         return found
 
     def _over_fractions(self, i: int) -> list[Parse]:
