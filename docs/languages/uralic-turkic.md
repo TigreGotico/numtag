@@ -106,12 +106,21 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk), a count of zero, or a count from 1000 to below 1000000 in words, joins the part word after it. These counts stay apart:
+With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+
+These counts stay apart:
 
 - A count in digits.
+- A zero right after a number word, which is a result ("tri nula").
 - A count with a joiner word in it, which leaves the mixed number.
-- A count before a part word that is also an ordinal form.
-- A count of 1000 or more before a part word that is also a common noun, as "század" (century).
+- A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
+- A count before a part word after punctuation.
+- A count of 1000 or more before a part word that is also a common noun, as "század" (century) or "desetina".
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", et "aastal", sk "roku", hr "od", "u", "godine").
+
+Not all part words of a language join a count of zero. Hungarian "nulla tizenegyed", Finnish "nolla kahdeskymmenesosaa" and Croatian "nula desetina" read the zero alone.
+
+The nominative of a part word can be the genitive plural too, so a text can have two readings. numtag reads Croatian "Bilo je tisuću trećina" as 1000/3.
 
 ```python
 >>> read("nolla viidesosaa", "fi")
@@ -122,6 +131,10 @@ With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk
 [('ezeregy harmad', '1001/3')]
 >>> read("ezer század", "hu")
 [('ezer', '1000')]
+>>> read("tuhannesta neljännestä", "fi")
+[('tuhannesta neljännestä', '1004')]
+>>> read("vuonna kaksituhatta kolmasosaa", "fi")
+[('kaksituhatta', '2000')]
 ```
 
 ## Hungarian day of the month

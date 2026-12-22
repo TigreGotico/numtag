@@ -343,11 +343,21 @@ class Grammar:
                 return True, i
         before = end - 1
         # "nekoliko sto tisuća": the vague word counts the hundred before the scale word
-        if self._is_word(before, self.lex.vague_hundreds) and self._vague_step(before)[0]:
+        if self._counted_hundred(before):
             return True, i
         if any(e.role in AMOUNT_ROLES for e in self._entries(before)):
             return None, before
         return False, i
+
+    def _counted_hundred(self, i: int) -> bool:
+        """A hundred word right after a word of ``vague_hundred_counters``, or
+        with one clitic between: the word counts the hundred."""
+        if not self.lex.vague_hundred_counters or not any(e.value == "100" for e in self._readings(i, "hundred")):
+            return False
+        k = i - 1
+        if k > 0 and self._is_word(k, self.lex.vague_clitics) and self.tokens[i].links_to_previous():
+            i, k = k, k - 1
+        return k >= 0 and self.tokens[i].links_to_previous() and self._is_word(k, self.lex.vague_hundred_counters)
 
     def _plural_scale(self, i: int) -> bool:
         """"milhões": a plural scale word or collective. With a count before it
@@ -599,7 +609,7 @@ class Grammar:
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
-                 if e.value != "100" or self._goes_on(i, e) and not self._is_word(i, self.lex.vague_hundreds)
+                 if e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
                  or not self._vague_step(i)[0]]
         if not multiplied:
             return found
@@ -1520,14 +1530,21 @@ class Grammar:
         """A count of zero, or from a thousand to below a million, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
         1000/3. A count with a joiner stays a mixed number. A part word that
-        is also an ordinal form is left to the ordinal ("две тысячи пятых" is
-        2005th)."""
-        counts = [(end, value) for end, value in self.tens_units(i) if value == "0"] \
-            + [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
+        is also an ordinal form is left to the ordinal ("tuhannesta
+        neljännestä" is 1004th), and a part word after punctuation starts a new
+        phrase. After a partitive cue in the clause, a count of a thousand or
+        more is the whole that the part is taken of."""
+        start = i
+        while start and self.tokens[start].links_to_previous():
+            start -= 1
+        partitive = any(self._is_word(k, self.lex.partitive_cues) for k in range(start, i))
+        score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
+        counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
+        if not partitive:
+            counts += [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
         found = []
         for end, numerator in counts:
-            if end >= len(self.tokens) or self.tokens[end].glued \
-                    or self._readings(end, "ordinal") or self._readings(end, "ordinal_scale") \
+            if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
                     or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
                 continue
             denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
@@ -1541,7 +1558,8 @@ class Grammar:
                             parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
                       for stop, value, ambiguous in denominators
                       # a common noun takes a thousand things, not a thousand parts
-                      if not ambiguous or numerator == "0" and not self.lex.fraction_agreement]
+                      if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
         return found
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:

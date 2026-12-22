@@ -457,8 +457,10 @@ class Lexicon:
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
-    # "sto" in "nekoliko sto tisuća": a hundred word that a vague word right before it counts.
-    vague_hundreds: frozenset[str] = frozenset()
+    # "nekoliko" in "nekoliko sto tisuća": a vague word that counts the hundred after it.
+    vague_hundred_counters: frozenset[str] = frozenset()
+    # "od" in "od pet tisuća trećina": after it in a clause, a thousands count takes no part word.
+    partitive_cues: frozenset[str] = frozenset()
     # "a" in "a noua": the word before an ordinal that needs an article.
     ordinal_articles: frozenset[str] = frozenset()
     # The article follows its noun ("etxe bat"), so it is weak after a word.
@@ -753,7 +755,8 @@ DEFAULT_WORDS = {
     "count_of": [],
     "one_after_noun": [],
     "vague_clitic": [],
-    "vague_hundred": [],
+    "vague_hundred_counter": [],
+    "partitive_cue": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -1312,7 +1315,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
-        vague_hundreds=frozenset(fold(w) for w in words["vague_hundred"]),
+        vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),
+        partitive_cues=frozenset(fold(w) for w in words["partitive_cue"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],
         fraction_after_scale=settings["fraction_after_scale"],

@@ -577,6 +577,29 @@ class TestCountsBeforePartWords(unittest.TestCase):
         self.assertEqual(read("egy egész ötszázhatvannyolc", "hu"), [("egy egész ötszázhatvannyolc", "1.568", D)])
 
 
+class TestOrdinalsBeforeAPartLikeWord(unittest.TestCase):
+    def test_a_finnish_elative_ordinal_after_a_thousand_stays_an_ordinal(self):
+        # "tuhannesta neljännestä" is the elative of the 1004th, and so on
+        for text, value in (("Se kerrottiin tuhannesta neljännestä osallistujasta.", "1004"),
+                            ("kahdestatuhannesta neljännestä kävijästä", "2004"),
+                            ("Kirjoitan kahdestatuhannesta viidennestä päivästä.", "2005"),
+                            ("Hän puhui kahdestatuhannesta kolmannesta asiakkaasta.", "2003")):
+            with self.subTest(text=text):
+                self.assertEqual([(m.value, m.kind.value) for m in tag_numbers(text, "fi")], [(value, O)])
+
+    def test_a_finnish_zero_before_an_elative_ordinal(self):
+        self.assertEqual(read("nolla kolmannesta", "fi"), [("nolla", "0", C), ("kolmannesta", "3", O)])
+
+
+class TestAYearBeforeAPartWord(unittest.TestCase):
+    def test_a_thousands_count_after_the_word_for_year_stays_apart(self):
+        # "in the year 2000, a third of the population"
+        for text, lang in (("Vuonna kaksituhatta kolmasosaa väestöstä pidettiin köyhänä.", "fi"),
+                           ("Aastal kaks tuhat kolmandikku peeti vaeseks.", "et")):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, lang)], ["2000"])
+
+
 class TestPossessiveDay(unittest.TestCase):
     def test_the_back_vowel_forms(self):
         # AkH 12, 298 writes the digit forms «28-a»; Wiktionary «másodika»: the second day of a month
