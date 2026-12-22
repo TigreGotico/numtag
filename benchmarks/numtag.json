@@ -1,0 +1,66 @@
+{
+ "lib": "numtag",
+ "rss_kib_start": 18612,
+ "import_s": 0.04896062699845061,
+ "rss_kib_after_import": 25992,
+ "first_call_s": {
+  "pt-PT": 0.11154167301720008,
+  "pt-BR": 0.06547350197797641,
+  "en": 0.05866712299757637
+ },
+ "tracemalloc_peak_first_calls_kib": 3757,
+ "accuracy": {
+  "pt-PT": {
+   "rows": 479,
+   "rows_right": 474,
+   "gold_mentions": 530,
+   "mentions_found": 528,
+   "predicted_mentions": 533
+  },
+  "pt-BR": {
+   "rows": 470,
+   "rows_right": 465,
+   "gold_mentions": 513,
+   "mentions_found": 511,
+   "predicted_mentions": 516
+  },
+  "en": {
+   "rows": 444,
+   "rows_right": 442,
+   "gold_mentions": 486,
+   "mentions_found": 485,
+   "predicted_mentions": 486
+  }
+ },
+ "latency_per_sentence": {
+  "pt-PT": {
+   "calls": 2395,
+   "median_ms": 0.37346300086937845,
+   "p95_ms": 1.1230290110688657,
+   "max_ms": 30.65791798871942
+  },
+  "pt-BR": {
+   "calls": 2350,
+   "median_ms": 0.30834501376375556,
+   "p95_ms": 0.7222490094136447,
+   "max_ms": 1.8349279998801649
+  },
+  "en": {
+   "calls": 2220,
+   "median_ms": 0.286983500700444,
+   "p95_ms": 0.6474760011769831,
+   "max_ms": 1.8034740060102195
+  }
+ },
+ "short_command_median_ms": {
+  "pt-PT": 0.5306185048539191,
+  "pt-BR": 0.4842524940613657,
+  "en": 0.44179150427225977
+ },
+ "long_text_pt_2000_words": {
+  "words": 2000,
+  "best_s": 0.08665610197931528,
+  "mentions": 306
+ },
+ "rss_kib_end": 33580
+}

@@ -1,0 +1,4 @@
+[
+{"lang": "km", "fn": "number", "arg": 1000000000000, "err": "ValueError", "source": "CLDR RBNF km.xml (CLDR version 44): the first digit fallback rule (\"=#,##0=\") of the rule sets of the form starts above the maximum 999999999999, so from there the rules write digits, not words. numtag raises OutOfRangeError, a ValueError; ovos-number-parser writes the digits, or raises NotImplementedError for an ordinal that holds digits."},
+{"lang": "km", "fn": "ordinal", "arg": 1000000000000, "err": "ValueError", "source": "CLDR RBNF km.xml (CLDR version 44): the first digit fallback rule (\"=#,##0=\") of the rule sets of the form starts above the maximum 999999999999, so from there the rules write digits, not words. numtag raises OutOfRangeError, a ValueError; ovos-number-parser writes the digits, or raises NotImplementedError for an ordinal that holds digits."}
+]

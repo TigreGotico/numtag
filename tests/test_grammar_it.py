@@ -2,10 +2,12 @@
 comment beside it; sources are in numtag/lexicon/it.json."""
 import unittest
 
+import pytest
 from helpers import read
 from numtag import tag_numbers
+from numtag.writer import spell
 
-C, O = "cardinal", "ordinal"
+C, O, F = "cardinal", "ordinal", "fraction"
 
 
 def it(text: str) -> list[tuple[str, str, str]]:
@@ -14,6 +16,15 @@ def it(text: str) -> list[tuple[str, str, str]]:
 
 def confidence(text: str, lang: str) -> list[tuple[str, float]]:
     return [(m.text, m.confidence) for m in tag_numbers(text, lang)]
+
+
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issue #537: the article before "mezzo" is the count of one half, as "un terzo" is one third.
+    def test_un_mezzo_is_one_half(self):
+        self.assertEqual(it("un mezzo"), [("un mezzo", "0.5", F)])
+        self.assertEqual(it("Aggiungi un mezzo di zucchero."), [("un mezzo", "0.5", F)])
+        self.assertEqual(it("mezzo"), [("mezzo", "0.5", F)])
+        self.assertEqual(it("un mezzogiorno"), [("un", "1", C)])
 
 
 class TestCompoundWords(unittest.TestCase):
@@ -51,6 +62,35 @@ class TestOrdinalEnding(unittest.TestCase):
         self.assertEqual(it("ventitreesimo"), [("ventitreesimo", "23", O)])
         self.assertEqual(it("trentottesimo"), [("trentottesimo", "38", O)])
         self.assertEqual(it("centesimo"), [("centesimo", "100", O)])
+
+    def test_11th_has_three_spellings(self):
+        # Treccani, ordinale: "undicesimo o undecimo o decimoprimo"; 10 + 1 = 11
+        for text in ("undicesimo", "undecimo", "decimoprimo"):
+            with self.subTest(text=text):
+                self.assertEqual(it(f"È il {text} capitolo."), [(text, "11", O)])
+        self.assertEqual(it("un decimo"), [("un decimo", "0.1", "fraction")])
+
+    def test_spell_offers_the_11th_variants_after_the_canonical(self):
+        texts = [(s.text, s.reason.value) for s in spell("11", "it", form="ordinal")]
+        self.assertEqual(texts, [("undicesimo", "standard"), ("decimoprimo", "variant_spelling"),
+                                 ("undecimo", "variant_spelling")])
+        self.assertEqual([s.text for s in spell("12", "it", form="ordinal")], ["dodicesimo"])
+
+    def test_a_latin_unit_ordinal_ends_no_longer_ordinal(self):
+        # 22nd is "ventiduesimo" and 103rd "centotreesimo": "dieci secondi"
+        # is 10 and the time unit, never 12
+        for text, count in [("cento terzo", "100"), ("venti primi", "20")]:
+            with self.subTest(text=text):
+                found = it(text)
+                self.assertEqual(found[0][1:], (count, C))
+                self.assertEqual(len(found), 2)
+                self.assertEqual(found[1][2], O)
+        # after a cardinal the plural "secondi" is the time unit and no ordinal
+        for text, count in [("tra dieci secondi", "10"), ("trenta secondi", "30")]:
+            with self.subTest(text=text):
+                self.assertEqual([f[1:] for f in it(text)], [(count, C)])
+        # "decimo" ends "centodecimo", so 100 + 10 = 110 still reads
+        self.assertEqual(it("cento decimo"), [("cento decimo", "110", O)])
 
 
 class TestScaleNouns(unittest.TestCase):
@@ -111,5 +151,156 @@ class TestHomographs(unittest.TestCase):
         self.assertEqual(confidence("seimila", "it"), [("seimila", 1.0)])
 
 
+class TestMinusIdioms(unittest.TestCase):
+    def test_quanto_meno_is_no_sign(self):
+        self.assertEqual(read("Ci vogliono quanto meno tre ore.", "it"), [("tre", "3", C)])
+        self.assertEqual(read("quanto meno 3 ore", "it"), [("3", "3", C)])
+
+    def test_meno_before_a_number_still_signs(self):
+        self.assertEqual(read("Fuori ci sono meno tre gradi.", "it"), [("meno tre", "-3", C)])
+
+    def test_a_point_before_the_first_digit_marks_decimals(self):
+        self.assertEqual(read("-.5", "it"), [("-.5", "-0.5", "decimal")])
+
+
+class TestOrdinalDenominators(unittest.TestCase):
+    # Serianni via Crusca: "tre ventesimi, otto quinti"; 27/45 is "ventisette quarantacinquesimi"
+    def test_a_count_before_a_plural_ordinal_is_one_fraction(self):
+        # 3/20 = 0.15; 27/45 = 3/5 = 0.6; 8/5 = 1.6; 5/12 stays 5/12
+        self.assertEqual(it("tre ventesimi"), [("tre ventesimi", "0.15", F)])
+        self.assertEqual(it("ventisette quarantacinquesimi"), [("ventisette quarantacinquesimi", "0.6", F)])
+        self.assertEqual(it("otto quinti"), [("otto quinti", "1.6", F)])
+        self.assertEqual(it("cinque dodicesimi della torta"), [("cinque dodicesimi", "5/12", F)])
+
+    def test_every_unit_after_a_ten_makes_a_denominator(self):
+        # 3/(10 t + u) for each ten t in 20..90 and unit u in 1..9, from the words typed by hand
+        tens = {"vent": "i", "trent": "a", "quarant": "a", "cinquant": "a", "sessant": "a", "settant": "a",
+                "ottant": "a", "novant": "a"}
+        units = {"unesimi": 1, "duesimi": 2, "treesimi": 3, "quattresimi": 4, "cinquesimi": 5, "seiesimi": 6,
+                 "settesimi": 7, "ottesimi": 8, "novesimi": 9}
+        for ten, vowel in tens.items():
+            for unit, n in units.items():
+                glue = "" if unit in ("unesimi", "ottesimi") else vowel
+                text = f"tre {ten}{glue}{unit}"
+                with self.subTest(text=text):
+                    got = tag_numbers(text, "it")
+                    self.assertEqual([(m.kind.value, m.char_span) for m in got], [(F, (0, len(text)))])
+
+    def test_a_plural_ordinal_is_no_fraction_without_a_count_or_with_a_singular(self):
+        self.assertEqual(it("il tre ventesimo"), [("tre", "3", C), ("ventesimo", "20", O)])
+        self.assertEqual(it("tre cinquesimi"), [("tre", "3", C)])
+
+    def test_a_bare_plural_ordinal_stays_an_ordinal(self):
+        # 30 + 2, 60 + 4, 20, 40 + 5, 20, 20
+        for text, word, value in [("Ai trentaduesimi di finale", "trentaduesimi", "32"),
+                                  ("Ai sessantaquattresimi", "sessantaquattresimi", "64"),
+                                  ("Ventesimi anniversari", "Ventesimi", "20"),
+                                  ("i quarantacinquesimi", "quarantacinquesimi", "45"),
+                                  ("ventesimi", "ventesimi", "20"),
+                                  ("Ai ventesimi", "ventesimi", "20"),
+                                  ("sedicesimi", "sedicesimi", "16")]:
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [(word, value, O)])
+                self.assertEqual(tag_numbers(text, "it")[0].gender, "masculine")
+
+    def test_the_time_unit_and_the_quarters_read_as_before(self):
+        # "secondi" is the time unit and the plural ordinal: no 2/2
+        self.assertEqual(it("due secondi"), [("due", "2", C)])
+        self.assertEqual(it("i primi tre secondi"), [("primi", "1", O), ("tre", "3", C)])
+        self.assertEqual(it("tre quarti d'ora"), [("tre quarti", "0.75", F)])
+        self.assertEqual(it("due terzi"), [("due terzi", "2/3", F)])
+
+
+class TestLatinateOrdinals(unittest.TestCase):
+    # Treccani, ordinale: "undecimo, duodecimo, vigesimo (= 20°), e quindi vigesimoprimo, vigesimosecondo,
+    # ecc., trigesimo, sessagesimo, settuagesimo, nonagesimo"; Crusca: "diciannovesimo o decimonono",
+    # "quarantesimo o quadragesimo"
+    def test_a_latinate_ordinal_reads_with_its_agreement(self):
+        for text, value in [("vigesimo", "20"), ("vigesima", "20"), ("vigesimi", "20"), ("vigesime", "20"),
+                            ("trigesimo", "30"), ("quadragesimo", "40"), ("sessagesimo", "60"),
+                            ("settuagesimo", "70"), ("nonagesimo", "90"), ("duodecimo", "12"),
+                            ("undecima", "11"), ("decimonono", "19"), ("decimanona", "19")]:
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [(text, value, O)])
+
+    def test_a_decade_and_a_unit_ordinal_join_in_one_word(self):
+        # Treccani: "decimoprimo, decimosecondo, ... decimonono, ventesimoprimo, trentesimosecondo,
+        # quarantesimoterzo, centesimoprimo"; 10 + 2, 20 + 1, 30 + 2, 40 + 3, 100 + 1, 20 + 5 (vigesimo)
+        for text, value in [("decimosecondo", "12"), ("ventesimoprimo", "21"), ("trentesimosecondo", "32"),
+                            ("quarantesimoterzo", "43"), ("centesimoprimo", "101"),
+                            ("vigesimoquinto", "25"), ("novantesimonono", "99"),
+                            ("ventesimaprima", "21"), ("decimiterzi", "13")]:
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [(text, value, O)])
+
+    def test_dugento_and_secento_read_as_cardinals(self):
+        # Crusca: "200: duecento, ma in Toscana si incontrano anche dugento"; "600: seicento, arcaico e non usato secento"
+        self.assertEqual(it("dugento poltrone"), [("dugento", "200", C)])
+        self.assertEqual(it("nel secento"), [("secento", "600", C)])
+
+    def test_the_writer_keeps_its_standard_forms(self):
+        self.assertEqual([s.text for s in spell("20", "it", form="ordinal")], ["ventesimo"])
+        self.assertEqual([s.text for s in spell("200", "it")], ["duecento"])
+        self.assertEqual([s.text for s in spell("600", "it")], ["seicento"])
+
+
+class TestCountBeforePluralOrdinalDenominator(unittest.TestCase):
+    # issue #625: a count before "centesimi" or "millesimi" is one fraction, as "tre decimi" is 3/10.
+    # Treccani, virgola: "21,51 vuol dire 21 unità più 51 centesimi di unità".
+    def test_a_count_before_centesimi_is_a_fraction(self):
+        self.assertEqual(it("cinquanta centesimi"), [("cinquanta centesimi", "0.5", F)])  # 50/100
+        self.assertEqual(it("Cinque centesimi di sconto"), [("Cinque centesimi", "0.05", F)])  # 5/100
+        self.assertEqual(it("venticinque centesimi di millimetro"), [("venticinque centesimi", "0.25", F)])  # 25/100
+        self.assertEqual(it("un centesimo di millimetro"), [("un centesimo", "0.01", F)])  # 1/100
+
+    def test_money_keeps_the_euro_count_apart(self):
+        self.assertEqual(it("due euro e venti centesimi"), [("due", "2", C), ("venti centesimi", "0.2", F)])  # 20/100
+
+    def test_a_count_before_millesimi_is_a_fraction(self):
+        self.assertEqual(it("Dieci millesimi di millimetro"), [("Dieci millesimi", "0.01", F)])  # 10/1000
+        self.assertEqual(it("120 millesimi"), [("120 millesimi", "0.12", F)])  # 120/1000
+        self.assertEqual(it("tre millesimi di secondo"), [("tre millesimi", "0.003", F), ("secondo", "2", O)])  # 3/1000
+        self.assertEqual(it("un millesimo"), [("un millesimo", "0.001", F)])  # 1/1000
+
+    def test_a_count_before_the_larger_denominators_is_a_fraction(self):
+        self.assertEqual(it("dieci decimillesimi"), [("dieci decimillesimi", "0.001", F)])  # 10/10000
+        self.assertEqual(it("dieci centomillesimi"), [("dieci centomillesimi", "0.0001", F)])  # 10/100000
+        self.assertEqual(it("dieci milionesimi"), [("dieci milionesimi", "0.00001", F)])  # 10/1000000
+
+    def test_the_ordinals_stay_ordinals(self):
+        self.assertEqual(it("duecentesimo"), [("duecentesimo", "200", O)])
+        self.assertEqual(it("tremillesimo"), [("tremillesimo", "3000", O)])
+        self.assertEqual(it("il millesimo cliente"), [("millesimo", "1000", O)])
+        self.assertEqual(it("la millesima volta"), [("millesima", "1000", O)])
+        self.assertEqual(it("il centesimo anniversario"), [("centesimo", "100", O)])
+        self.assertEqual(it("centesimi"), [("centesimi", "100", O)])
+        self.assertEqual(it("due secondi"), [("due", "2", C)])
+        self.assertEqual(it("tre ventesimi"), [("tre ventesimi", "0.15", F)])  # 3/20
+        self.assertEqual(it("tre decimi"), [("tre decimi", "0.3", F)])
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
+@pytest.mark.parametrize("text, expected", [
+    ('novecentonovantanove sistiliardi', [('novecentonovantanove sistiliardi', '999000000000000000000000000000000000000000', C)]),
+])
+def test_it_sistiliardi_is_10_to_the_39(text, expected):
+    # sistiliardo is 10^39; 999 x 10^39
+    assert read(text, "it") == expected
+
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mille venticinquesimi", "it", "40"),  # 1000/25
+    ("tremilacento ventunesimi", "it", "3100/21"),  # 3100/21
+    ("tremilacento venticinquesimi", "it", "124"),  # 3100/25
+    ("tremilacento trentaduesimi", "it", "96.875"),  # 3100/32
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]

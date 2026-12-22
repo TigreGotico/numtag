@@ -8,6 +8,25 @@ def words(text: str, suffixes=frozenset()) -> list[tuple[str, int, int]]:
 
 
 class TestTokenize(unittest.TestCase):
+    def test_unspaced_text_cuts_at_number_words_and_listed_words(self):
+        number_words = frozenset({"一", "二", "十", "五"})
+        tokens = tokenize("我们二十五天，一共3天", number_words=number_words, unspaced=frozenset({"一共"}))
+        self.assertEqual([(t.text, t.start, t.end, t.links_to_previous()) for t in tokens],
+                         [("我", 0, 1, False), ("们", 1, 2, True), ("二", 2, 3, True), ("十", 3, 4, True),
+                          ("五", 4, 5, True), ("天", 5, 6, True), ("一共", 7, 9, False), ("3", 9, 10, True),
+                          ("天", 10, 11, True)])
+
+    def test_spaced_text_drops_digits_glued_to_a_word(self):
+        self.assertEqual([t.text for t in tokenize("mp3 3天", number_words=frozenset())], ["mp", "3", "天"])
+
+    def test_a_last_part_ends_a_compound(self):
+        parts = frozenset({"ien", "ienen", "en", "tweintich"})
+        split = tokenize("ienentweintich", compound_words=parts, compound_inner=frozenset({"en"}))
+        self.assertEqual([t.text for t in split], ["ienen", "tweintich"])
+        split = tokenize("ienentweintich", compound_words=parts, compound_inner=frozenset({"en"}),
+                         compound_last=frozenset({"ienen"}))
+        self.assertEqual([t.text for t in split], ["ien", "en", "tweintich"])
+
     def test_a_word_before_an_apostrophe_and_a_word_notes_the_noun(self):
         tokens = tokenize("di un'ora", number_words=frozenset({"un"}))
         self.assertEqual([(t.text, t.noun_after) for t in tokens], [("di", False), ("un", True), ("ora", False)])
@@ -131,6 +150,21 @@ class TestTokenize(unittest.TestCase):
     def test_fold_gives_the_lexicon_letters(self):
         tokens = tokenize("Şase", script=Script(letter_folds=(("ş", "ș"),)))
         self.assertEqual([(t.text, t.norm) for t in tokens], [("Şase", "șase")])
+
+
+class TestGroupMarkForms(unittest.TestCase):
+    """Each character of ``group_forms`` groups digits as the group mark does, whatever the mark."""
+
+    def test_a_form_joins_a_group_of_three_for_every_mark(self):
+        for mark in ("'", ",", ".", " "):
+            with self.subTest(mark=mark):
+                [token] = tokenize("1’234", group_mark=mark, group_forms="’")
+                self.assertEqual((token.text, token.latin), ("1’234", f"1{mark}234"))
+
+    def test_a_form_before_no_group_of_three_separates_the_digits(self):
+        for mark in ("'", ",", " "):
+            with self.subTest(mark=mark):
+                self.assertEqual([t.text for t in tokenize("9’58", group_mark=mark, group_forms="’")], ["9", "58"])
 
 
 if __name__ == "__main__":

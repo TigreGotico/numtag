@@ -3,6 +3,8 @@ and Mirandese. Each expected value is worked out by hand in the comment
 beside it; sources are in numtag/lexicon/<lang>.json."""
 import unittest
 
+import pytest
+
 from helpers import read, sure
 from numtag import Scale, tag_numbers
 
@@ -20,6 +22,13 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual(sure("un", "es"), [("un", "1", 0.3)])
         # the counting form "uno" is a numeral there
         self.assertEqual(sure("quedó uno", "es"), [("uno", "1", 1.0)])
+
+    def test_an_ordinal_before_parte_is_the_fraction(self):
+        # issue #522, DPD «fraccionarios» §1: "la tercera parte de los presentes"; "1/3 tercio tercera (parte)"
+        self.assertEqual(read("Votó una tercera parte de la sala.", "es-CO"), [("una tercera parte", "1/3", F)])
+        self.assertEqual(read("dos quintas partes", "es"), [("dos quintas partes", "0.4", F)])
+        # the half is "media", so the second part is an ordinal
+        self.assertEqual(read("Es la segunda parte de la saga.", "es"), [("segunda", "2", O)])
 
     def test_veintiuno_is_one_word_in_its_three_forms(self):
         for text in ("veintiuno", "veintiún", "veintiuna"):
@@ -198,6 +207,28 @@ class TestSpanish(unittest.TestCase):
         self.assertEqual(read("1.234,5 kilos", "es"), [("1.234,5", "1234.5", D)])
 
 
+class TestArticleBeforeAHalf(unittest.TestCase):
+    # issues #537 and #342: the article before the half word is the count of one half, as "un cuarto" is one quarter.
+    def test_spanish_un_medio(self):
+        self.assertEqual(read("un medio", "es"), [("un medio", "0.5", F)])
+        self.assertEqual(read("Añade un medio de azúcar.", "es"), [("un medio", "0.5", F)])
+        self.assertEqual(read("medio", "es"), [("medio", "0.5", F)])
+        self.assertEqual(read("un mediodía", "es"), [("un", "1", C)])
+
+    def test_galician_un_medio(self):
+        self.assertEqual(read("un medio", "gl"), [("un medio", "0.5", F)])
+        self.assertEqual(read("medio", "gl"), [("medio", "0.5", F)])
+        self.assertEqual(read("un mediodía", "gl"), [("un", "1", C)])
+
+    def test_catalan_and_valencian_un_mig(self):
+        for lang in ("ca", "ca-ES-valencia"):
+            with self.subTest(lang=lang):
+                self.assertEqual(read("un mig", lang), [("un mig", "0.5", F)])
+                self.assertEqual(read("Afegeix un mig de sucre.", lang), [("un mig", "0.5", F)])
+                self.assertEqual(read("mig", lang), [("mig", "0.5", F)])
+                self.assertEqual(read("mig dia", lang), [("mig", "0.5", F)])
+
+
 class TestGalician(unittest.TestCase):
     def test_e_joins_tens_and_units_and_cento_takes_no_e(self):
         # 200 + 30 + 4 = 234; 100 + 1 = 101
@@ -373,6 +404,18 @@ class TestCatalan(unittest.TestCase):
         # 100 + 10 = 110 and "segon"; 112th is "cent dotzè"
         self.assertEqual(read("cent deu segons", "ca")[0], ("cent deu", "110", C))
 
+    def test_the_first_four_ordinals_end_no_longer_ordinal(self):
+        # 22nd is "vint-i-dosè" and 101st "cent unè": "vint segons" is 20
+        # and the time unit, never 22
+        for text, count, unit in [("trenta primers", "30", "1"), ("cent tercer", "100", "3")]:
+            with self.subTest(text=text):
+                self.assertEqual([(value, kind) for _, value, kind in read(text, "ca")], [(count, C), (unit, O)])
+        # after a cardinal the plural "segons" is the time unit and no ordinal
+        self.assertEqual(read("vint segons", "ca"), [("vint", "20", C)])
+        self.assertEqual(read("vint-i-dosè", "ca"), [("vint-i-dosè", "22", O)])
+        # ICU 78 wrote 22nd with a hyphen: 20 + 2 = 22
+        self.assertEqual(read("el vint-i-segon", "ca"), [("vint-i-segon", "22", O)])
+
     def test_menys_in_an_idiom_holds_no_sign(self):
         for text in ("al menys tres dies", "més o menys tres dies", "ni més ni menys tres dies"):
             with self.subTest(text=text):
@@ -459,6 +502,11 @@ class TestOccitan(unittest.TestCase):
         # 20 + 1 = 21; 30 + 2 = 32
         self.assertEqual(read("vint e un", "oc"), [("vint e un", "21", C)])
         self.assertEqual(read("trenta doas", "oc"), [("trenta doas", "32", C)])
+
+    def test_segond_ends_no_longer_ordinal(self):
+        # the compound unit is "dosen": "vint segondas" is 20 and 2nd, never 22
+        self.assertEqual([(value, kind) for _, value, kind in read("vint segondas", "oc")], [("20", C), ("2", O)])
+        self.assertEqual([(value, kind) for _, value, kind in read("cent primièr", "oc")], [("100", C), ("1", O)])
 
     def test_cent_and_cents_after_a_count(self):
         # 2 x 100 = 200; 2 x 100 + 20 = 220
@@ -561,5 +609,152 @@ class TestRanges(unittest.TestCase):
                 self.assertEqual(read(text, lang), [(low, "20", C), (high, "30", C)])
 
 
+class TestOpenIssues(unittest.TestCase):
+    # Rows each open issue lists. The expected value is the issue's, worked out by hand.
+
+    def test_asturian_millionth(self):
+        self.assertEqual(read("millonésima", "ast"), [("millonésima", "1000000", O)])
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/342")
+@pytest.mark.parametrize("text, lang, expected", [
+    ("un dissetè", "ca", [("un dissetè", "1/17", F)]),
+    ("un desseté", "ca-ES-valencia", [("un desseté", "1/17", F)]),
+])
+def test_an_article_before_a_denominator_above_ten_is_one_fraction(text, lang, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/108")
+@pytest.mark.parametrize("text, expected", [
+    ('cien por cien y cinco por ciento', [('cien', '100', C), ('cinco', '5', C)]),
+])
+def test_es_a_number_after_a_percent_phrase_starts_a_new_number(text, expected):
+    # "cien por cien" is 100 and "cinco por ciento" is 5, so "cien y cinco" does not join across them
+    assert read(text, "es") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/111")
+@pytest.mark.parametrize("text, expected", [
+    ('Llegó a casa a las mil y quinientas.', []),
+])
+def test_es_las_mil_y_quinientas_is_an_idiom_with_no_number(text, expected):
+    # DLE gives "las mil y quinientas" as "Hora demasiado tardía"
+    assert read(text, "es") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/111")
+@pytest.mark.parametrize("text, expected", [
+    ('entre los mil y quinientos euros', [('mil', '1000', C), ('quinientos', '500', C)]),
+])
+def test_es_the_range_guard_skips_an_article_after_entre(text, expected):
+    # "entre mil y quinientos" reads two numbers; an article between "entre" and "mil" changes nothing
+    assert read(text, "es") == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/139")
+@pytest.mark.parametrize("text, expected", [
+    ('el decimonono mes', [('decimonono', '19', O)]),
+    ('el decimonona mes', [('decimonona', '19', O)]),
+    ('el vigesimotercer mes', [('vigesimotercer', '23', O)]),
+    ('el trigesimoprimero mes', [('trigesimoprimero', '31', O)]),
+    ('el trigesimoprimera mes', [('trigesimoprimera', '31', O)]),
+    ('el trigesimoprimer mes', [('trigesimoprimer', '31', O)]),
+    ('el trigesimosegundo mes', [('trigesimosegundo', '32', O)]),
+    ('el trigesimosegunda mes', [('trigesimosegunda', '32', O)]),
+    ('el trigesimotercero mes', [('trigesimotercero', '33', O)]),
+    ('el trigesimotercera mes', [('trigesimotercera', '33', O)]),
+    ('el trigesimotercer mes', [('trigesimotercer', '33', O)]),
+    ('el trigesimocuarto mes', [('trigesimocuarto', '34', O)]),
+    ('el trigesimocuarta mes', [('trigesimocuarta', '34', O)]),
+    ('el trigesimoquinto mes', [('trigesimoquinto', '35', O)]),
+    ('el trigesimoquinta mes', [('trigesimoquinta', '35', O)]),
+    ('el trigesimosexto mes', [('trigesimosexto', '36', O)]),
+    ('el trigesimosexta mes', [('trigesimosexta', '36', O)]),
+    ('el trigesimoséptimo mes', [('trigesimoséptimo', '37', O)]),
+    ('el trigesimoséptima mes', [('trigesimoséptima', '37', O)]),
+    ('el trigesimoctavo mes', [('trigesimoctavo', '38', O)]),
+    ('el trigesimoctava mes', [('trigesimoctava', '38', O)]),
+    ('el trigesimonoveno mes', [('trigesimonoveno', '39', O)]),
+    ('el trigesimonovena mes', [('trigesimonovena', '39', O)]),
+])
+def test_es_the_fused_ordinals_of_19_23_and_31_to_39(text, expected):
+    assert read(text, "es") == expected
+
+
+# 3/40 = 0.075, 3/32 = 0.09375, 3/2000 = 0.0015, 3/200 = 0.015; the other values have no finite decimal
+@pytest.mark.parametrize("text, lang, expected", [
+    # DPD «fraccionarios»: the -avo words are "una sola palabra: treceava, catorceava, cientounava"
+    ("Le toca tres cuarentavos del total.", "es", [("tres cuarentavos", "0.075", F)]),
+    ("un cuarentavo", "es", [("un cuarentavo", "0.025", F)]),
+    ("tres treintaidosavos", "es", [("tres treintaidosavos", "0.09375", F)]),
+    ("cinco veintidosavos", "es", [("cinco veintidosavos", "5/22", F)]),
+    ("dos cientounavos", "es", [("dos cientounavos", "2/101", F)]),
+    ("tres doscientosavos", "es", [("tres doscientosavos", "0.015", F)]),
+    ("tres milunavos", "es", [("tres milunavos", "3/1001", F)]),
+    ("tres dosmilavos", "es", [("tres dosmilavos", "0.0015", F)]),
+    # 2345 = 5 x 7 x 67
+    ("cuatro dosmiltrescientoscuarentaicincoavos", "es", [("cuatro dosmiltrescientoscuarentaicincoavos", "4/2345", F)]),
+    # RAG Normas §16.4: "(1/16) un dezaseisavo, (2/29) dous vinte e noveavos"
+    ("dous vinte e noveavos", "gl", [("dous vinte e noveavos", "2/29", F)]),
+    ("tres trintaavos", "gl", [("tres trintaavos", "0.1", F)]),
+    ("cinco cento onceavos", "gl", [("cinco cento onceavos", "5/111", F)]),
+    ("tres dous milavos", "gl", [("tres dous milavos", "0.0015", F)]),
+    # Gramática de la llingua asturiana p. 135: "ventiunavu", "trentavu"
+    ("un trentaiunavu", "ast", [("un trentaiunavu", "1/31", F)]),
+    ("tres trentaiunavos", "ast", [("tres trentaiunavos", "3/31", F)]),
+    ("dos cientuventiunavos", "ast", [("dos cientuventiunavos", "2/121", F)]),
+    ("tres dosmilavos", "ast", [("tres dosmilavos", "0.0015", F)]),
+    ("un millonavu", "ast", [("un millonavu", "0.000001", F)]),
+])
+def test_issues_315_640_a_cardinal_with_a_denominator_suffix_in_one_word_is_a_fraction(text, lang, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    # no cardinal before the suffix
+    ("dos centavos y tres pavos bravos", "es", [("dos", "2", C), ("tres", "3", C)]),
+    ("los esclavos", "es", []),
+    # the suffix is no word of its own in Galician and Asturian
+    ("tres trinta avos", "gl", [("tres", "3", C), ("trinta", "30", C)]),
+    ("tres trenta avos", "ast", [("tres", "3", C), ("trenta", "30", C)]),
+    # a unit with the suffix is no fraction, and the unit inside the word is no number
+    ("tres seisavos", "es", [("tres", "3", C)]),
+    ("dos diezavos", "es", [("dos", "2", C)]),
+    ("dos unavos", "gl", []),
+    ("seisavo", "es", []),
+    # no count before the scale word: no fraction, and no million that stops inside the word
+    ("un millonavo", "es", []),
+    # a word of the lexicon keeps its reading
+    ("tres octavos", "es", [("tres octavos", "0.375", F)]),
+    ("tres onceavos", "gl", [("tres onceavos", "3/11", F)]),
+])
+def test_a_word_that_is_no_cardinal_with_a_suffix_does_not_split(text, lang, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    ("tres dos mil avos", "es", [("tres dos mil avos", "0.0015", F)]),
+    ("tres mil un avos", "es", [("tres mil un avos", "3/1001", F)]),
+    ("um mil e um avos", "pt-PT", [("um mil e um avos", "1/1001", F)]),
+    ("três dois mil avos", "pt-PT", [("três dois mil avos", "0.0015", F)]),
+])
+def test_the_particle_follows_a_denominator_of_a_thousand_or_more(text, lang, expected):
+    assert read(text, lang) == expected
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+# A count of a thousand or more before a plural ordinal names parts, and the words also read as one
+# plural ordinal, so the reading is a homograph (0.4). A whole value reads as a cardinal.
+@pytest.mark.parametrize("text, lang, expected", [
+    ("mil centésimos", "es", "10"),  # 1000/100
+    ("mil centésimos", "gl", "10"),  # 1000/100
+    ("mil vint-i-cinquens", "ca", "40"),  # 1000/25
+    ("mila vint-e-cinquens", "oc", "40"),  # 1000/25
+])
+def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
+    from helpers import sure
+    assert sure(text, lang) == [(text, expected, 0.4)]

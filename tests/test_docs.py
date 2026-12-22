@@ -13,12 +13,15 @@ import contextlib
 import doctest
 import io
 import json
+import os
 import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-FILES = [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]
+#: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
+FILES = ([ROOT / name for name in os.environ["DOCS_FILES"].split()] if os.environ.get("DOCS_FILES")
+         else [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))])
 FENCE = re.compile(r"^```(\w*)\n(.*?)^```\n?", re.M | re.S)
 QUOTE = re.compile(r'"([^"]+)"')
 PARSER = doctest.DocTestParser()
@@ -121,10 +124,22 @@ class TestDocExamples(unittest.TestCase):
 
     def test_every_quote_comes_from_a_source_field(self):
         corpus = normalise("\n".join(source_fields()))
-        for path in FILES[1:]:
+        for path in (path for path in FILES if path.parent != ROOT):
             for piece in quotes(path):
                 with self.subTest(file=path.name, quote=piece):
                     self.assertIn(normalise(piece), corpus)
+
+
+class TestGoldCounts(unittest.TestCase):
+    def test_each_language_page_gives_the_gold_score(self):
+        from test_gold import score_file
+        row = re.compile(r"lexicon/([\w-]+)\.json` \| \w+ \| (\d+) \| (\d+) \|")
+        for path in sorted((ROOT / "docs" / "languages").glob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            for lang, rows, correct in row.findall(text):
+                with self.subTest(page=path.name, lang=lang):
+                    score = score_file(ROOT / "tests" / "gold" / f"{lang}.jsonl")
+                    self.assertEqual((int(rows), int(correct)), (score.rows, score.correct))
 
 
 if __name__ == "__main__":

@@ -15,21 +15,24 @@ SLAVIC = ("ru", "uk", "bg", "pl", "cs", "sk", "sl", "hr")
 
 ROOT = Path(__file__).parent.parent
 LEXICONS = sorted((ROOT / "numtag" / "lexicon").glob("*.json"))
-#: each language's word for a million
-MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "nl": "miljoen",
+# The lexicons that read numbers, without the writer-only lexicons.
+READERS = [path for path in LEXICONS if lexicon_module.is_reader(path.stem)]
+#: each language's word for a million (hi has none, and lists lākh, 10^5)
+MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "million", "de-CH": "million", "de-LI": "million", "nl": "miljoen",
            "fy": "miljoen", "da": "million", "sv": "miljon", "nb": "million", "nn": "million",
            "fi": "miljoona", "et": "miljon", "hu": "millió", "tr": "milyon", "az": "milyon",
-           "ar": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",
+           "ar": "مليون", "apc": "مليون", "arz": "مليون", "acw": "مليون", "afb": "مليون", "ars": "مليون",
+           "ary": "مليون", "aeb": "مليون", "arq": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",
            "ru": "миллион", "uk": "мільйон", "bg": "милион", "pl": "milion", "cs": "milión", "sk": "milión",
-           "sl": "milijon", "hr": "milijun", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
-           "fr-FR": "million", "id": "juta", "it": "milione", "ro": "milion",
-           "es": "millón", "gl": "millón", "ca": "milió", "ast": "millón", "an": "millón",
-           "oc": "milion", "mwl": "milhon"}
+           "sl": "milijon", "hr": "milijun", "bn": "লাখ", "hi": "लाख", "ne": "लाख", "mwr": "लाख", "sq": "milion", "sr": "milion", "sr-Latn": "milion", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
+           "fr-FR": "million", "id": "juta", "ms": "juta", "it": "milione", "mt": "miljun", "ro": "milion",
+           "eo": "miliono", "es": "millón", "gl": "millón", "ca": "milió", "ca-ES-valencia": "milió", "en-US": "million", "ast": "millón", "an": "millón",
+           "oc": "milion", "mwl": "milhon", "lt": "milijonas", "zh": "万", "ja": "万"}
 
 
 class TestLexiconFiles(unittest.TestCase):
     def test_every_language_is_there(self):
-        self.assertEqual([p.stem for p in LEXICONS], sorted(MILLION))
+        self.assertEqual(sorted(p.stem for p in READERS), sorted(MILLION))  # "en-US.json" sorts before "en.json"
 
     def test_package_data_ships_every_lexicon(self):
         pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -45,7 +48,7 @@ class TestLexiconFiles(unittest.TestCase):
             items = list(data.get("settings", {}).values()) + list(data.get("words", {}).values())
             items += data.get("entries", []) + list(data.get("inflection", {}).values())
             with self.subTest(file=path.name):
-                self.assertGreater(len(items), 0)
+                self.assertTrue(items or data.get("writer"))  # en-US changes only the writer
                 self.assertEqual([i for i in items if not i.get("source", "").strip()], [])
 
     def test_every_source_quotes_a_page_or_says_it_is_structural(self):
@@ -65,7 +68,7 @@ class TestLexiconFiles(unittest.TestCase):
         self.assertEqual(unquoted, [])
 
     def test_every_lexicon_loads_in_both_scales(self):
-        for path in LEXICONS:
+        for path in READERS:
             for scale in ("short", "long"):
                 with self.subTest(file=path.name, scale=scale):
                     lexicon = load(path.stem, scale)
@@ -89,7 +92,7 @@ class TestLexiconFiles(unittest.TestCase):
     def test_ukrainian_apostrophes_are_one_letter(self):
         lexicon = load("uk")
         self.assertIn("п'ять", lexicon.readings)
-        self.assertEqual(lexicon.word_apostrophes, frozenset({"'", "\u2019"}))
+        self.assertEqual(lexicon.word_apostrophes, frozenset({"'", "\u2019", "\u02bc"}))
 
     def test_the_round_hundred_after_the_thousands_joiner_is_per_language(self):
         langs = ("az", "en", "et", "eu", "fi", "fr-FR", "hu", "id", "it", "pt-BR", "pt-PT", "ro", "tr")
@@ -97,24 +100,22 @@ class TestLexiconFiles(unittest.TestCase):
                          {"az": False, "en": False, "et": False, "eu": True, "fi": False, "fr-FR": False,
                           "hu": False, "id": False, "it": True, "pt-BR": True, "pt-PT": True, "ro": False,
                           "tr": False})
-    def test_fr_be_extends_fr_fr_with_septante_and_nonante(self):
-        base, belgian = load("fr-FR").readings, load("fr-BE").readings
-        self.assertLessEqual(base.keys(), belgian.keys())
-        self.assertEqual(set(belgian) - set(base),
-                         {"septante", "septantième", "septantièmes", "nonante", "nonantième", "nonantièmes"})
-        self.assertEqual(load("fr-BE").of("septante", "ten")[0].value, "70")
+    def test_fr_fr_reads_the_regional_tens(self):
+        french = load("fr-FR")
+        self.assertEqual({word: french.of(word, "ten")[0].value
+                          for word in ("septante", "huitante", "octante", "nonante")},
+                         {"septante": "70", "huitante": "80", "octante": "80", "nonante": "90"})
 
-    def test_fr_ch_extends_fr_be_with_huitante(self):
-        belgian, swiss = load("fr-BE").readings, load("fr-CH").readings
-        self.assertEqual(set(swiss) - set(belgian), {"huitante", "huitantième", "huitantièmes"})
-        self.assertEqual(load("fr-CH").of("huitante", "ten")[0].value, "80")
+    def test_fr_be_and_fr_ch_read_the_words_of_fr_fr(self):
+        base, belgian, swiss = load("fr-FR").readings, load("fr-BE").readings, load("fr-CH").readings
+        self.assertEqual(set(belgian), set(base))
+        self.assertEqual(set(swiss), set(base))
 
     def test_a_vague_quantifier_of_several_words_keeps_its_words_and_its_flag(self):
         data = deepcopy(lexicon_module._read("hr"))
         data["entries"] += [{"word": "jako puno", "role": "vague_quantifier", "source": "test entry"},
                             {"word": "Više", "role": "vague_quantifier", "ambiguous": True, "source": "test entry"}]
-        with mock.patch.object(lexicon_module, "_read", lambda lang: data), \
-                mock.patch.object(lexicon_module, "exists", lambda lang: True):
+        with mock.patch.object(lexicon_module, "_read", lambda lang: data):
             phrases = lexicon_module.load("hr-test").vague_quantifiers
             lexicon_module.load.cache_clear()
         self.assertEqual(phrases[("jako", "puno")], False)
@@ -125,8 +126,7 @@ class TestLexiconFiles(unittest.TestCase):
         data = deepcopy(lexicon_module._read("hr"))
         data["entries"] = [e for e in data["entries"] if e["role"] != "vague_quantifier"] + [
             {"word": "jako puno", "role": "vague_quantifier", "source": "test entry"}]
-        with mock.patch.object(lexicon_module, "_read", lambda lang: data), \
-                mock.patch.object(lexicon_module, "exists", lambda lang: True):
+        with mock.patch.object(lexicon_module, "_read", lambda lang: data):
             lexicon_module.load.cache_clear()
             vague = [(m.text, m.value) for m in tag_numbers("jako puno tisuća", "hr")]
             alone = [(m.text, m.value) for m in tag_numbers("puno tisuća", "hr")]
