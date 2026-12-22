@@ -236,11 +236,9 @@ class TestAraua203Fractions(unittest.TestCase):
         ("hamarretik zazpi", "0.7", F),  # 7/10, p. 27
         ("hamarretatik zazpi", "0.7", F),
         ("hamarretarik zazpi", "0.7", F),
-        ("hamarreko zazpi", "0.7", F),
         ("bostetik bi", "0.4", F),  # 2/5
         ("bostetatik bi", "0.4", F),
         ("bostetarik bi", "0.4", F),
-        ("bosteko bi", "0.4", F),
     ]
 
     def test_each_fraction_of_the_norm(self):
@@ -298,10 +296,17 @@ class TestAraua203Fractions(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual([v for _, v, k in eu(text) if k == F], [])
 
-    def test_the_ko_form_has_the_low_confidence(self):
-        # "bosteko" also means "of five": "bosteko bi talde" may be two groups of five
-        self.assertEqual(confidence("bosteko bi", "eu"), [("bosteko bi", 0.4)])
-        self.assertEqual(confidence("bostetik bi", "eu"), [("bostetik bi", 1.0)])
+    def test_the_ko_form_before_a_count_is_of_n(self):
+        # eu.wikipedia: "seiko bi taldetan" is "in two groups of six"
+        for text, count in (
+                ("Hamabi talde seiko bi taldetan banatzen dira.", "2"),
+                ("24 talde zortziko hiru multzotan banatuta", "3"),
+                ("hamaikako sei zutabetan diseinatua zegoen", "6"),
+                ("hogeiko lau ilaratan banatuta", "4"),
+                ("Hamarreko bost ahapaldiz osatzen den poesia da", "5"),
+                ("hamarreko bi billete ditut", "2")):
+            with self.subTest(text=text):
+                self.assertEqual(eu(text)[-1][1:], (count, C))
 
     def test_the_genitive_ren_alone_is_no_number(self):
         # "bosten artean" is "among five": the -(r)en word reads only with a count or "bat"
@@ -318,6 +323,7 @@ class TestAraua203Gaps(unittest.TestCase):
     def test_the_denominator_in_the_plain_ablative(self):
         self.assertEqual(eu("bostetik bi"), [("bostetik bi", "0.4", F)])  # 2/5
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/94")
     def test_the_denominator_with_ko_before_the_count(self):
         self.assertEqual(eu("bosteko bi"), [("bosteko bi", "0.4", F)])  # 2/5
 

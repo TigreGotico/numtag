@@ -821,10 +821,25 @@ class TestGermanGluedUndBeforeOne(unittest.TestCase):
 
 class TestDecimalCountOfParts(unittest.TestCase):
     def test_a_decimal_counts_the_parts_of_a_part_word(self):
-        # 2.5 x 1/3 = 5/6; Dutch and German part words have one form
-        self.assertEqual(read("2,5 derde", "nl"), [("2,5 derde", "5/6", F)])
-        self.assertEqual(read("twee komma vijf derde", "nl"), [("twee komma vijf derde", "5/6", F)])
+        # 2.5 x 1/3 = 5/6
         self.assertEqual(read("2,5 Drittel", "de"), [("2,5 Drittel", "5/6", F)])
+
+    def test_a_part_word_that_is_an_ordinal_is_a_rank_after_a_decimal(self):
+        for text, lang, values in (
+                ("Zij werd in 12,48 vierde", "nl", ["12.48", "4"]),
+                ("Zij eindigde in 58,12 derde", "nl", ["58.12", "3"]),
+                ("winst 1,9 miljard vierde kwartaal", "nl", ["1900000000", "4"]),
+                ("twa komma fiif tredde plak", "fy", ["2.5", "3"]),
+                ("температура 37,5 трети ден", "bg", ["37.5", "3"]),
+                ("земетресение 3,5 пети май", "bg", ["3.5", "5"])):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, _ in read(text, lang)], values)
+
+    def test_a_first_one_after_the_marker_is_a_decimal_before_a_half(self):
+        for text, lang in (("die Inflation war zwei Komma eins halb so hoch wie erwartet", "de"),
+                           ("de inflatie was twee komma een half jaar geleden", "nl")):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, _ in read(text, lang)], ["2.1", "0.5"])
 
 
 class TestFrisianPrintedForms(unittest.TestCase):
