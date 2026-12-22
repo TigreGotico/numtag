@@ -4353,9 +4353,14 @@ class TestBulgarian(unittest.TestCase):
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "bg", form=form, **options)]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal is masculine")
-    def test_the_whole_part_of_a_decimal_agrees_with_tsyalo(self):
-        self.assertEqual(self.say("2.25")[0], "две цяло и двайсет и пет")
+    def test_the_whole_part_of_a_decimal_with_no_gender_agrees_with_tsyalo(self):
+        # CLDR bg.xml, %spellout-cardinal-neuter «x.x: << цяло и >>;»
+        self.assertEqual([self.say(n)[0] for n in ("2.25", "-1.5")],
+                         ["две цяло и двайсет и пет", "минус едно цяло и пет"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal takes the gender of the call")
+    def test_the_whole_part_of_a_masculine_decimal_agrees_with_tsyalo(self):
+        self.assertEqual(self.say("2.25", gender="masculine")[0], "две цяло и двайсет и пет")
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#746: a bare scale ordinal reads as an ordinal")
     def test_a_bare_scale_ordinal_is_an_adjective(self):
@@ -4377,7 +4382,7 @@ class TestBulgarian(unittest.TestCase):
 
     def test_0_to_10(self):
         self.assertEqual([self.say(n)[0] for n in range(11)],
-                         ["нула", "един", "два", "три", "четири", "пет", "шест", "седем", "осем", "девет", "десет"])
+                         ["нула", "едно", "две", "три", "четири", "пет", "шест", "седем", "осем", "девет", "десет"])
 
     def test_the_joiner_stands_before_the_last_element(self):
         # bg.wikipedia: «тридесет и три, сто тридесет и три, хиляда сто тридесет и три»
@@ -4388,7 +4393,7 @@ class TestBulgarian(unittest.TestCase):
 
     def test_the_count_of_a_thousand_is_feminine(self):
         # ИБЕ: «осемдесет и една хиляди триста и два лева»
-        self.assertEqual(self.say(81302)[0], "осемдесет и една хиляди триста и два")
+        self.assertEqual(self.say(81302, gender="masculine")[0], "осемдесет и една хиляди триста и два")
         self.assertEqual([self.say(n)[0] for n in (1000, 2000, 3000)], ["хиляда", "две хиляди", "три хиляди"])
 
     def test_the_hundreds(self):
@@ -4404,10 +4409,10 @@ class TestBulgarian(unittest.TestCase):
         self.assertEqual([self.say(n, gender=g)[0] for g in ("masculine", "feminine", "neuter") for n in (1, 2)],
                          ["един", "два", "една", "две", "едно", "две"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="numtag#936")
     def test_a_number_with_no_noun_is_neuter(self):
         # bg.wikipedia, «Число в българския език»: «Две и две прави четири», «Осем минус едно е равно на седем»;
-        # CLDR bg.xml, %spellout-numbering «0: =%spellout-cardinal-neuter=;». 21 and 102 are inferred from that rule.
+        # CLDR bg.xml, %spellout-numbering «0: =%spellout-cardinal-neuter=;», from which 102 is inferred;
+        # ИБЕ БАН, «Не една и две грешки»: «двайсет и едно» is «просто названието на числото»
         self.assertEqual([self.say(n)[0] for n in (1, 2, 21, 102)],
                          ["едно", "две", "двайсет и едно", "сто и две"])
 

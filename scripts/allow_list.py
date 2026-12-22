@@ -1379,7 +1379,7 @@ BG_CLDR = "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/c
 BG_PAPERS = "Papers/Languages/Slavic/Bulgarian/"
 SRC.update({
  "bg_doublet": "ИБЕ БАН, Езикови справки, «Числителни имена», page 2 (" + BG_PAPERS + "ibl_ezikovi_spravki_chislitelni_p2.txt): \"Формите шестнайсет и шестнадесет са дублетни, т.е. и двата варианта са правилни. Официалният правописен речник препоръчва употребата на по-кратката форма: шестнайсет.\"; the same institute, page 1: \"посочва като препоръчителен по-краткия вариант шейсет\", and page 2: \"Правилно е четиресетте разбойници.\". numtag writes the short form first and the long form as a variant spelling; ovos-number-parser writes the long form (двадесет, четиридесет, шестдесет, -надесет).",
- "bg_masculine_default": "numtag/lexicon/bg.json, the writer block: the default cardinal is the masculine counting form (\"един\", \"два\"; Wiktionary (en), Bulgarian, «един» (" + BG_PAPERS + "enwikt_bg_edin.txt): \"еди́н • (edín) m (feminine една́, neuter едно́)\"); ovos-number-parser writes the neuter form of 1 or 2 (\"едно\", \"две\") where numtag writes the masculine one, for a call with no gender and for some calls with gender=\"masculine\" (\"хиляда и едно\").",
+ "bg_masculine": "Wiktionary (en), Bulgarian, «един» (" + BG_PAPERS + "enwikt_bg_edin.txt): \"еди́н • (edín) m (feminine една́, neuter едно́)\"; numtag writes the masculine form of 1 or 2 for a call with gender=\"masculine\"; ovos-number-parser writes the neuter form after a scale word in some of these calls (\"хиляда и едно\").",
  "bg_feminine": "Wiktionary (en), Bulgarian, «един» (" + BG_PAPERS + "enwikt_bg_edin.txt): \"еди́н • (edín) m (feminine една́, neuter едно́)\"; ovos-number-parser writes another gender form of 1 or 2 for a call with gender=\"feminine\" or \"neutral\".",
  "bg_ordinal_gender": BG_CLDR + ", %spellout-ordinal-feminine \"1: първа;\" and %spellout-ordinal-neuter \"1: първо;\": the ordinal ends in -а, -о (-на, -но) for the feminine and the neuter; ovos-number-parser writes the masculine ordinal for gender=\"feminine\" and \"neutral\".",
  "bg_ordinal_written": "numtag/lexicon/bg.json, the writer block: numtag writes this ordinal (\"двустотен\": Wiktionary (en), Bulgarian, «двеста» (" + BG_PAPERS + "enwikt_bg_dvesta.txt): \"Ordinal: двусто́тен\"; \"хиляден\", \"милионен\": «хиляда», «милион»: \"Ordinal: хи́ляден\", \"Ordinal: милио́нен\"), and the reader reads the words back as the same ordinal; ovos-number-parser raises ValueError.",
@@ -1459,7 +1459,7 @@ def category_bg(row, got):
         if a == b: continue
         if not ordinal or i < len(A) - 1:
             if {a, b} <= {"един", "една", "едно", "два", "две"}:
-                reasons.append("bg_feminine" if kw.get("gender") in ("feminine", "neutral") else "bg_masculine_default")
+                reasons.append("bg_feminine" if kw.get("gender") in ("feminine", "neutral") else "bg_masculine")
             else: return None
         elif kw.get("gender") in ("feminine", "neutral") and bg_ord_gender(a, b): reasons.append("bg_ordinal_gender")
         else: return None

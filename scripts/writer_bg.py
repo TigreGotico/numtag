@@ -2,10 +2,11 @@
 
 usage: python scripts/writer_bg.py [--check]
 
-The default cardinal is the masculine counting form with the short forms that the Официален правописен речник (2012)
-recommends: единайсет, двайсет, четиресет, шейсет (the default rule sets of CLDR RBNF bg). The long doublets
-(единадесет, двадесет, четиридесет, шестдесет) are a variant spelling. A gender call gives един/една/едно and
-два/две/две. "и" stands before the last element: двайсет и един, сто и един, сто двайсет и един, хиляда сто и двайсет.
+The default cardinal is the neuter, the form of a number that counts no noun: едно, две, двайсет и едно. It takes the
+short forms that the Официален правописен речник (2012) recommends: единайсет, двайсет, четиресет, шейсет (the default
+rule sets of CLDR RBNF bg). The long doublets (единадесет, двадесет, четиридесет, шестдесет) are a variant spelling. A
+gender call gives един/една/едно and два/две/две. "и" stands before the last element: двайсет и един, сто и един, сто
+двайсет и един, хиляда сто и двайсет.
 An ordinal changes only its last word: двайсет и първи.
 """
 import sys
@@ -19,7 +20,10 @@ PAPERS = "Papers/Languages/Slavic/Bulgarian/"
 CLDR = "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml)"
 IBL1 = ("ИБЕ БАН, Езикови справки, «Числителни имена» (" + PAPERS + "ibl_ezikovi_spravki_chislitelni_p1.txt)")
 IBL2 = ("ИБЕ БАН, Езикови справки, «Числителни имена», page 2 (" + PAPERS + "ibl_ezikovi_spravki_chislitelni_p2.txt)")
+IBL_NAME = ("Ванина Сумрова, ИБЕ БАН, «Не една и две грешки» (в. «Аз-буки», бр. 2, 2025; "
+            "https://ibl.bas.bg/pishi_pravilno/ne-edna-i-dve-greshki/)")
 BGWIKI = "bg.wikipedia, «Числително име» (" + PAPERS + "bgwiki_chislitelno_ime.txt)"
+BGWIKI_NUMBER = "bg.wikipedia, «Число в българския език» (https://bg.wikipedia.org/wiki/Число_в_българския_език)"
 WIKT = "Wiktionary (en), Bulgarian, «{}» (" + PAPERS + "enwikt_bg_{}.txt)"
 
 DOUBLETS = (IBL2 + ": \"Формите шестнайсет и шестнадесет са дублетни, т.е. и двата варианта са правилни. Официалният "
@@ -33,7 +37,15 @@ LONG = ("The long doublets are correct forms too (" + IBL2 + ": \"и двата 
         "\"30: <<десет[ и >>];\" (четиридесет, шестдесет); " + BGWIKI + ": \"тридесет и три\"")
 GENDER = (WIKT.format("един", "edin") + ": \"еди́н • (edín) m (feminine една́, neuter едно́)\"; " + WIKT.format("два", "dva")
           + ": \"два • (dva) (feminine/neuter две)\"; " + CLDR + ", %spellout-cardinal-feminine \"1: една;\", \"2: две;\", "
-          "%spellout-cardinal-neuter \"1: едно;\", \"2: две;\". The default is the masculine counting form")
+          "%spellout-cardinal-neuter \"1: едно;\", \"2: две;\"")
+NEUTER = ("The default is the neuter, the form of a number that counts no noun: " + CLDR + ", %spellout-numbering \"0: "
+          "=%spellout-cardinal-neuter=;\"; " + BGWIKI_NUMBER + ": \"Формата за среден род две изразява и съответното "
+          "математическо понятие: Две и две прави четири.\", \"Осем минус едно е равно на седем.\"; " + IBL_NAME
+          + ": of \"петдесет и едно\" and \"двайсет и едно\", which it corrects where a noun is meant: \"се изговаря просто "
+          "названието на числото, вместо да се има предвид броят на предметите, и числителното да се съгласува с рода на "
+          "съществителното, което ги назовава\": the neuter is the name of the number, and "
+          "a number whose noun is only meant takes the gender of that noun. SILVER: \"сто и две\" and the other compounds "
+          "above 99 follow CLDR")
 JOINER = (BGWIKI + ": \"тридесет и три, сто тридесет и три, хиляда сто тридесет и три\"; " + IBL1 + ": \"осемдесет и една "
           "хиляди триста и два лева\"; " + CLDR + ", %%spellout-cardinal-masculine-and \"0: и =%spellout-cardinal-masculine=;\", "
           "\"21: <%spellout-cardinal-masculine<йсет >>;\", \"100: =%spellout-cardinal-masculine=;\": \"и\" stands before the "
@@ -71,10 +83,11 @@ PART_NOTE = ("A denominator has a word from 2 to 20, for 30, 40, 50, 60, 70, 80,
 PART_SILVER = ("SILVER: no saved text prints a part from 11 to 20 or of a round ten up to 90 (\"една единайсета\", \"три двайсети\"); the lexicon "
                "lists these as denominators. The part follows \"пет осми\"; the short doublet comes first (" + IBL2 + ": "
                "\"препоръчва употребата на по-кратката форма: шестнайсет\") and the long one is a variant (\"и двата варианта са правилни\")")
-DECIMAL = (CLDR + ", %spellout-cardinal-masculine \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
-           "The whole part takes the masculine count of that rule set and the decimals read as one number after a zero "
-           "word for each leading zero (\"два цяло и двайсет и пет\", \"два цяло и нула пет\"). SILVER: no saved text "
-           "prints a decimal in words; «цяло» is neuter, so the agreeing count (\"две цяло\") is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
+DECIMAL = (CLDR + ", %spellout-cardinal-neuter \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
+           "The whole part takes the neuter count of that rule set, which agrees with the neuter «цяло», and the decimals "
+           "read as one number after a zero word for each leading zero (\"две цяло и двайсет и пет\", \"две цяло и нула "
+           "пет\"). SILVER: no saved text prints a decimal in words. A call with a gender writes the whole part in that "
+           "gender (\"два цяло\"), as the rule set of each gender does in CLDR; the agreeing count is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
 NEGATIVE = CLDR + ", %spellout-cardinal-masculine \"-x: минус >>;\" and %spellout-ordinal-masculine \"-x: минус >>;\""
 ZERO = (CLDR + ", %spellout-cardinal-masculine \"0: нула;\". CLDR %spellout-ordinal-masculine writes the cardinal "
         "\"нула\" for 0 and no source gives an ordinal of 0, so the ordinal form starts at 1")
@@ -184,7 +197,7 @@ def ruleset_source(name):
         return FRACTION + ". " + PART_NOTE + (". The long doublets are a variant spelling: " + LONG if "-long" in name else "")
     if name.startswith("ordinal"):
         return ORDINAL + ". " + ORD_ROUND
-    return (LONG if "-long" in name else DOUBLETS) + ". " + GENDER + ". " + SCALE + ". " + JOINER
+    return (LONG if "-long" in name else DOUBLETS) + ". " + GENDER + ". " + NEUTER + ". " + SCALE + ". " + JOINER
 
 
 def standard(name):
@@ -197,7 +210,7 @@ block = {
               "10^9, «трилион» for 10^12, «квадрилион» for 10^15.",
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
     "forms": {
-        "cardinal": {"variants": standard("cardinal-m"),
+        "cardinal": {"variants": standard("cardinal-n"),
                      "gender": {"masculine": standard("cardinal-m"), "feminine": standard("cardinal-f"),
                                 "neuter": standard("cardinal-n")}, "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}],
