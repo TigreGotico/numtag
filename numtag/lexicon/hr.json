@@ -2,6 +2,7 @@
   "format_version": 34,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF hr renders 10^9 as \"jedna milijarda\" and 10^12 as \"jedan bilijun\": Croatian counts in the long scale."},
+    "whole_count_before_part": {"value": true, "source": "numtag issues 748 and 885: \"nula petina\" is 0/5 and \"pet tisuća devetina\" 5000/9, as \"tri petine\" is 3/5."},
     "group_mark": {"value": ".", "source": "CLDR common/main/hr.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/hr.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},
     "space_groups": {"value": false, "source": "CLDR common/main/hr.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot, not a space, so a space between digit strings separates two numbers."},

@@ -577,15 +577,12 @@ class TestOpenIssues(unittest.TestCase):
     def test_croatian_plural_hundreds_noun_without_count_before_thousand(self):
         self.assertEqual(read("stotine tisuća ljudi", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_tisuca(self):
         self.assertEqual(read("nekoliko sto tisuća ljudi", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_milijuna(self):
         self.assertEqual(read("nekoliko sto milijuna eura", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_tisuca_after_a_verb(self):
         self.assertEqual(read("Nekoliko je sto tisuća ljudi", "hr"), [])
 
@@ -593,11 +590,9 @@ class TestOpenIssues(unittest.TestCase):
     def test_polish_a_quarter_before_a_scale_word(self):
         self.assertEqual(read("ćwierć miliona", "pl"), [("ćwierć miliona", "250000", C)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
     def test_croatian_par_before_a_scale_word(self):
         self.assertEqual(read("par milijuna", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
     def test_croatian_desetak_before_a_scale_word(self):
         self.assertEqual(read("desetak milijuna", "hr"), [])
 

@@ -106,7 +106,7 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-A count of zero, or a count from 1000 to below 1000000 in words, joins the part word after it. These counts stay apart:
+With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk), a count of zero, or a count from 1000 to below 1000000 in words, joins the part word after it. These counts stay apart:
 
 - A count in digits.
 - A count with a joiner word in it, which leaves the mixed number.

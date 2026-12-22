@@ -75,6 +75,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
+| `whole_count_before_part` | boolean | `false` | A count of zero, or from 1000 to below 1000000, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). | fi, et, hu, hr, sk: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
 | `fraction_words_kept` | boolean | `false` | `numbers_to_digits` writes the counts of a fraction in digits and keeps its fraction words ("dois e meio" is "2 e meio"). With `false` it writes the value ("one third" is "0.3333333333333333"). | pt-PT: `true` |

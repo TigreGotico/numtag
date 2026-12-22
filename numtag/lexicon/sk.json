@@ -2,6 +2,7 @@
   "format_version": 34,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sk renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Slovak counts in the long scale."},
+    "whole_count_before_part": {"value": true, "source": "numtag issue 753: \"nula pätín\" is 0/5, as \"päť pätín\" is 5/5. A count of a thousand or more reads the same way."},
     "group_mark": {"value": " ", "source": "CLDR common/main/sk.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. Pravidlá slovenského pravopisu (2000), Písanie čísloviek: \"jednotlivé skupiny sa oddeľujú medzerou, napr. 5 328, 28 565\". No dot groups digits."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/sk.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},
     "space_groups": {"value": true, "source": "Pravidlá slovenského pravopisu (2000), Písanie čísloviek: \"jednotlivé skupiny sa oddeľujú medzerou, napr. 5 328, 28 565\"."},

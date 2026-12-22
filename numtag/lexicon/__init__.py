@@ -316,6 +316,8 @@ class Lexicon:
     # A denominator after a numerator above one takes its plural form
     # ("dois terços"); False where it keeps one form ("két harmad").
     fraction_agreement: bool = True
+    # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
+    whole_count_before_part: bool = False
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
     fraction_one_ending_is_singular: bool = False
@@ -674,6 +676,7 @@ DEFAULT_SETTINGS = {
     "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
+    "whole_count_before_part": False,
     "fraction_one_ending_is_singular": False,
     "ordinal_composes_by_place": False,
     "decimal_fraction": False,
@@ -1259,6 +1262,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         dotted_i=settings["dotted_i"],
         fraction_agreement=settings["fraction_agreement"],
+        whole_count_before_part=settings["whole_count_before_part"],
         fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
         ordinal_composes_by_place=settings["ordinal_composes_by_place"],
         decimal_fraction=settings["decimal_fraction"],

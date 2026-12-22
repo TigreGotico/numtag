@@ -1514,7 +1514,7 @@ class Grammar:
                 if end < len(self.tokens) and self.tokens[end].glued:
                     continue  # "tremila|cento": the count ends with its word
                 found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
-        return found + later + self._zero_and_thousand_parts(i)
+        return found + later + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
 
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
         """A count of zero, or from a thousand to below a million, written in
@@ -1533,8 +1533,9 @@ class Grammar:
             denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
                             if not self.lex.fraction_agreement or e.invariant
                             or e.plural != self._singular_count(numerator)]
-            denominators += self._glued_denominators(end, plural=True)
-            denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
+            if numerator != "0":  # "nulla kétszázad" stays two readings
+                denominators += self._glued_denominators(end, plural=True)
+                denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
             count = _piece(Role.COUNT, i, end, Rational(numerator))
             found += [Parse(stop, Rational(numerator, value), ambiguous=ambiguous,
                             parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
