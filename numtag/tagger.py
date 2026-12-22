@@ -447,18 +447,27 @@ def _not_a_single(lexicon: Lexicon, run: list[Token], start: int, parse: Parse) 
 
 
 def _percent_word(lexicon: Lexicon, run: list[Token], start: int, parse: Parse, number_end: int) -> bool:
-    """True when the one word at ``start`` ends a percent phrase after a
-    number ("vint per cent", "20 per cent"), after a slot that holds a
-    number ("{brightness} per cent de brillantor"), or alone ("per cent", a
-    line of a vocabulary file). "Ho he venut per cent." (for a hundred) and
-    "per cent vint" (for 120) keep their number."""
-    if parse.end != start + 1 or run[start].is_digits:
+    """True when the word at ``start`` ends a percent phrase after a number
+    ("vint per cent", "20 per cent"), after a slot that holds a number
+    ("{brightness} per cent de brillantor"), or alone ("per cent", a line of
+    a vocabulary file). After a number the word may be followed by a joiner
+    ("por ciento y cinco"): the words after the joiner are a new number.
+    "Ho he venut per cent." (for a hundred) and "per cent vint" (for 120)
+    keep their number."""
+    if run[start].is_digits:
+        return False
+    one_word = parse.end == start + 1
+    if not one_word and run[start + 1].norm not in lexicon.joiners:
         return False
     for phrase in lexicon.percent_phrases:
         head = start - len(phrase) + 1
         if head >= 0 and tuple(t.norm for t in run[head:start + 1]) == phrase \
-                and (number_end == head or lexicon.percent_phrase_is_no_number
-                     or head == 0 and (run[0].gap.rstrip().endswith("}") or parse.end == len(run))):
+                and (number_end == head
+                     # "cien por cien y cinco": the number "cien" opens the phrase "cien por cien"
+                     or number_end == head + 1 and not one_word
+                     or one_word and (
+                    lexicon.percent_phrase_is_no_number
+                    or head == 0 and (run[0].gap.rstrip().endswith("}") or parse.end == len(run)))):
             return True
     return False
 
