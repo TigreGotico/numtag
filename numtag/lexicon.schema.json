@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 35
+      "const": 34
     },
     "extends": {
       "type": "string"
