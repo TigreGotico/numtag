@@ -18,7 +18,7 @@ numtag reads Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirand
 | Asturian | every `ast` tag | `numtag/lexicon/ast.json` | long | 176 | 175 |
 | Aragonese | every `an` tag | `numtag/lexicon/an.json` | long | 153 | 153 |
 | Occitan | every `oc` tag | `numtag/lexicon/oc.json` | long | 174 | 174 |
-| Mirandese | every `mwl` tag | `numtag/lexicon/mwl.json` | long | 162 | 162 |
+| Mirandese | every `mwl` tag | `numtag/lexicon/mwl.json` | long | 173 | 173 |
 
 `ca-ES-valencia.json` extends `ca.json` with the main forms of the AVL Diccionari normatiu valencià ("huit", "dèsset", "desseté", "un quint"). It has no gold file.
 
@@ -217,6 +217,24 @@ Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco"
 > RAE-ASALE, Diccionario panhispánico de dudas, 2.ª edición, "punto": "En algunas áreas hispanohablantes, separa la parte entera de la parte decimal en los números escritos con cifras: π = 3.1416… En España y amplias zonas de América se usa para ello la coma (→ coma2, 5): π = 3,1416… Ambas opciones son válidas de acuerdo con la normativa internacional."
 
 > Sociedad Española de Astronomía, "¿Punto o coma?": "hasta 2010 recomendaban la coma (Diccionario panhispánico de dudas, 2005) mientras que ahora recomiendan el punto".
+
+## Mirandese ordinals and fractions
+
+Mirandese uses the ordinals 1 to 10. Past ten, the cardinal stands in their place, so `spell` writes the ordinals 1 to 10 and raises `OutOfRangeError` above 10. The reader also reads the forms in "-eno" ("onzeno", "binteno"). A fraction is the cardinal and the part word: "meio", "tércio", and the ordinal from 4 to 10. Over more than 10, the part word is the cardinal and "abos". "ua quarta parte" also reads as 1/4.
+
+```python
+>>> from numtag import spell
+>>> [s.text for s in spell('8', 'mwl', form='ordinal')]
+['uitabo', 'outabo']
+>>> [s.text for s in spell('3/4', 'mwl')]
+['trés quartos', 'trés quartas partes']
+>>> read('Quedou cun trés quartas partes.', 'mwl')
+[('trés quartas partes', '0.75')]
+```
+
+> Amadeu Ferreira, "Ls numarales" (2008), II.1: "Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion"; IV: "Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal".
+
+> J. Leite de Vasconcellos, Estudos de Philologia Mirandesa I (1900), §190, p. 351: "prumeiro", "treceiro, terceiro", "sétimo ou sétemo", "nono"; "O povo faz pouco uso dos ordinaes."
 
 ---
 [← Portuguese](pt.md) · [Home](../index.md) · [French →](fr.md)
