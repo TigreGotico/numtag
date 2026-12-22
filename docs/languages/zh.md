@@ -41,10 +41,10 @@ A word that holds a numeral and names no number reads nothing. The lexicon lists
 ## Limits
 
 - A lone digit after a place word of 100 or more takes the next lower place: "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. With "零" the digit is units: "一百零五" is 105.
-- "点" is also the hour word, so numtag reads no decimal: "三点五" is 3 and 5.
-- numtag reads no "兆" (10^12) and no "京" (10^16). The writer writes numbers below 10^12.
-- The financial numerals ("壹", "贰", "拾", "佰", "仟") read no number.
+- The writer writes numbers below 10^12.
 - The words of `unspaced_word` are glosses after CC-CEDICT, with no saved copy quoted. They are marked SILVER in the lexicon.
+
+[../known-defects.md](../known-defects.md) lists each Chinese reading that numtag gets wrong today, with its issue.
 
 ---
 [← Slavic languages](slavic.md) · [Home](../index.md) · [Japanese →](ja.md)

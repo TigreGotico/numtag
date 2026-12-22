@@ -1,0 +1,270 @@
+"""Write docs/known-defects.md from the strict xfails of tests/.
+
+usage: python scripts/known_defects.py [--check | --collect]
+
+The script runs only the xfail tests of tests/. While a test runs, it records each outermost call of a public reader
+or writer function, and the comparison that fails. A row of the page holds the issue numbers of the xfail reason,
+the language and input of the last call before the failure, the expected value and the value the test got.
+``--check`` writes nothing and exits 1 when the page differs. ``--collect`` runs no test: it lists each xfail that is
+not strict or names no issue, and exits 1 when there is one. Every run prints the count of xfail tests in and of
+rows out.
+"""
+import argparse
+import contextlib
+import functools
+import io
+import os
+import re
+import sys
+import unittest
+from enum import Enum
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import numtag  # noqa: E402
+import numtag.tagger  # noqa: E402
+import numtag.vague  # noqa: E402
+import numtag.writer  # noqa: E402
+
+PAGE = ROOT / "docs" / "known-defects.md"
+ISSUE = re.compile(r"(?:#|/issues/)(\d+)\b")
+REPO = "https://github.com/TigreGotico/numtag/issues/"
+WIDTH = 160
+# The functions whose calls give the input of a row, by module.
+TRACED = {numtag: ("tag_numbers", "spell", "tag_vague_quantities", "tag_digit_runs", "tag_mixed_measures"),
+          numtag.tagger: ("tag_numbers", "tag_digit_runs", "tag_mixed_measures"),
+          numtag.writer: ("spell",), numtag.vague: ("tag_vague_quantities",)}
+CHECKS = ("assertEqual", "assertIn", "assertNotIn", "assertTrue", "assertFalse", "assertIsNone", "assertCountEqual")
+
+HEAD = """# Known defects
+
+<!-- agent-hint
+covers: Each reading or spelling that numtag gets wrong today, with its open issue, input, expected and actual value.
+source: the strict xfails of tests/, scripts/known_defects.py
+generated: yes, the whole page, by scripts/known_defects.py
+verify: python scripts/known_defects.py --check
+see: round-trip.md, rulings.md
+-->
+
+This page lists each known defect of numtag: a reading or a spelling that is wrong today. Each row is a strict xfail \
+of `tests/`. A strict xfail fails when the defect is fixed, so the fix also removes its xfail, and this page loses \
+the row.
+
+The input is the last call of `tag_numbers`, `spell` or another public function before the check fails. For \
+`tag_numbers` the input is the text. "Expected" is the value that the test asserts, and "Actual" is the value that \
+numtag gives. A test that makes more than one call says how many calls it made.
+
+To add a defect, write a test that fails today and mark it with \
+`pytest.mark.xfail(strict=True, reason="#<issue>: <what is wrong>")`. The reason names the open issue. Then run \
+`python scripts/known_defects.py`. `tests/test_docs.py` checks that each xfail is strict, that it names an issue, \
+and that this page lists it.
+
+"""
+FOOT = "\n---\n[← Round trip](round-trip.md) · [Home](index.md)\n"
+
+
+def plain(value):
+    """A value with the enums, fractions, mentions and spellings replaced by the plain parts that a reader compares."""
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, Fraction):
+        return str(value)
+    if isinstance(value, numtag.NumberMention):
+        return value.text, value.value
+    if isinstance(value, numtag.Spelling):
+        return value.text
+    if isinstance(value, numtag.VagueQuantity):
+        return value.text, value.kind.value
+    if isinstance(value, (numtag.DigitRun, numtag.MixedMeasure)):
+        return value.text
+    if isinstance(value, dict):
+        return {plain(k): plain(v) for k, v in value.items()}
+    if isinstance(value, (set, frozenset)):
+        return sorted((plain(v) for v in value), key=repr)
+    if isinstance(value, (list, tuple)):
+        return type(value)(plain(v) for v in value)
+    return value
+
+
+def cell(text: str) -> str:
+    text = " ".join(str(text).split())
+    text = text if len(text) <= WIDTH else text[:WIDTH] + " …"
+    return "`" + text.replace("`", "'").replace("|", "\\|") + "`"
+
+
+def shown(value) -> str:
+    return repr(plain(value))
+
+
+class Recorder:
+    """A pytest plugin that keeps the xfail tests, runs them, and records one row for each."""
+
+    def __init__(self, run: bool):
+        self.run = run
+        self.items: list[tuple[str, bool, str]] = []
+        self.rows: list[dict] = []
+        self.xpassed: list[str] = []
+        self.calls: list[tuple] = []
+        self.failure: tuple | None = None
+        self.depth = 0
+
+    def trace(self, name, function):
+        @functools.wraps(function)
+        def traced(*args, **kwargs):
+            self.depth += 1
+            try:
+                result = function(*args, **kwargs)
+            except Exception as error:
+                result = error
+                raise
+            finally:
+                self.depth -= 1
+                if not self.depth:
+                    self.calls.append((name, args, kwargs, result))
+            return result
+        return traced
+
+    def check(self, name, method):
+        @functools.wraps(method)
+        def checked(case, *args, **kwargs):
+            try:
+                return method(case, *args, **kwargs)
+            except AssertionError:
+                if self.failure is None:
+                    self.failure = (name, args)
+                raise
+        return checked
+
+    def pytest_configure(self, config):
+        if not self.run:
+            return
+        for module, names in TRACED.items():
+            for name in names:
+                setattr(module, name, self.trace(name, getattr(module, name)))
+        for name in CHECKS:
+            setattr(unittest.TestCase, name, self.check(name, getattr(unittest.TestCase, name)))
+
+    def pytest_collection_modifyitems(self, config, items):
+        kept = []
+        for item in items:
+            mark = item.get_closest_marker("xfail")
+            if mark:
+                kept.append(item)
+                self.items.append((item.nodeid, mark.kwargs.get("strict") is True, mark.kwargs.get("reason", "")))
+        config.hook.pytest_deselected(items=[i for i in items if i not in kept])
+        items[:] = kept if self.run else []
+
+    def pytest_assertrepr_compare(self, config, op, left, right):
+        if self.failure is None:
+            self.failure = (op, (left, right))
+
+    def pytest_runtest_setup(self, item):
+        self.calls, self.failure = [], None
+
+    def pytest_runtest_makereport(self, item, call):
+        if call.when != "call":
+            return
+        if call.excinfo is None:
+            self.xpassed.append(item.nodeid)
+            return
+        reason = item.get_closest_marker("xfail").kwargs.get("reason", "")
+        issues = sorted({int(n) for n in ISSUE.findall(reason)})
+        self.rows.append({"test": item.nodeid.partition("[")[0], "issues": issues,
+                          **self.describe(call.excinfo.value)})
+
+    def describe(self, error) -> dict:
+        lang, given = "", "no call"
+        if self.calls:
+            name, args, kwargs, _ = self.calls[-1]
+            lang = str(args[1] if len(args) > 1 else kwargs.get("lang", ""))
+            options = "".join(f", {k}={shown(v)}" for k, v in sorted(kwargs.items())
+                              if k != "lang" and v is not None)
+            given = str(args[0]) if name == "tag_numbers" and not options else \
+                f"{name}({shown(args[0]) if args else ''}{options})"
+            distinct = len({(c[0], repr(c[1]), repr(c[2])) for c in self.calls})
+            if distinct > 1:
+                given += f" (the last of {distinct} calls)"
+        expected, actual = self.values(error)
+        return {"lang": lang, "input": given, "expected": expected, "actual": actual}
+
+    def values(self, error) -> tuple[str, str]:
+        if not isinstance(error, AssertionError):
+            return "no error", f"{type(error).__name__}: {error}"
+        if self.failure is None:
+            return "a true assertion", str(error).splitlines()[0] if str(error) else "false"
+        op, args = self.failure
+        if op in ("==", "assertEqual", "assertCountEqual"):
+            return shown(args[1]), shown(args[0])
+        if op in ("in", "assertIn"):
+            return f"holds {shown(args[0])}", shown(args[1])
+        if op in ("not in", "assertNotIn"):
+            return f"does not hold {shown(args[0])}", shown(args[1])
+        if op in ("assertTrue", "assertFalse"):
+            return str(op == "assertTrue"), shown(args[0])
+        if op == "assertIsNone":
+            return "None", shown(args[0])
+        return f"{op} {shown(args[1])}", shown(args[0])
+
+
+def collect(run: bool) -> Recorder:
+    """Run or only collect the xfail tests. Print the pytest output only when pytest reports an error."""
+    import pytest
+    recorder = Recorder(run)
+    flags = ["-q", "-p", "no:cacheprovider", "--no-header", "-rN"] + ([] if run else ["--collect-only"])
+    # No third-party plugin (pytest-randomly, xdist) may change which tests run or their order.
+    os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        code = pytest.main([*flags, str(ROOT / "tests")], plugins=[recorder])
+    if code not in (pytest.ExitCode.OK, pytest.ExitCode.TESTS_FAILED, pytest.ExitCode.NO_TESTS_COLLECTED):
+        print(output.getvalue())
+        sys.exit(f"pytest exit code {code}")
+    return recorder
+
+
+def page(rows: list[dict]) -> str:
+    issues = {n for row in rows for n in row["issues"]}
+    lines = [HEAD, f"{len(rows)} strict xfails name {len(issues)} open issues.\n",
+             "| Issue | Language | Input | Expected | Actual | Test |", "|---|---|---|---|---|---|"]
+    for row in sorted(rows, key=lambda r: (r["issues"], r["test"], r["lang"], r["input"], r["expected"], r["actual"])):
+        links = ", ".join(f"[#{n}]({REPO}{n})" for n in row["issues"])
+        lines.append(f"| {links} | {row['lang'] or '-'} | {cell(row['input'])} | {cell(row['expected'])} "
+                     f"| {cell(row['actual'])} | {cell(row['test'])} |")
+    return "\n".join(lines) + "\n" + FOOT
+
+
+def bad_items(recorder: Recorder) -> list[str]:
+    return [f"{nodeid}: " + ("not strict" if not strict else "names no issue")
+            for nodeid, strict, reason in recorder.items if not strict or not ISSUE.search(reason)]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--check", action="store_true", help="change nothing; exit 1 when the page differs")
+    parser.add_argument("--collect", action="store_true", help="run no test; list each xfail that is not strict or "
+                                                                 "names no issue")
+    args = parser.parse_args()
+    recorder = collect(run=not args.collect)
+    bad = bad_items(recorder) + [f"{nodeid}: passes" for nodeid in recorder.xpassed]
+    if args.collect:
+        for nodeid, _, _ in recorder.items:
+            print(f"XFAIL {nodeid}")
+    for line in bad:
+        print(f"BAD {line}")
+    print(f"{len(recorder.items)} xfail tests in, {len(recorder.rows)} rows out")
+    if bad or args.collect:
+        return int(bool(bad))
+    text = page(recorder.rows)
+    if args.check:
+        if PAGE.read_text(encoding="utf-8") != text:
+            print(f"STALE {PAGE.relative_to(ROOT)}")
+            return 1
+        return 0
+    PAGE.write_text(text, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

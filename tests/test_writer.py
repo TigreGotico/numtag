@@ -411,7 +411,7 @@ class TestHindi(unittest.TestCase):
         self.assertEqual(every("2500")[:2], ["दो हज़ार पाँच सौ", "दो हजार पाँच सौ"])
         self.assertEqual(every("999"), ["नौ सौ निन्यानवे"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the place word of a scale fraction comes from the first cardinal "
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#531: the place word of a scale fraction comes from the first cardinal "
                        "rule set; no format 15 key gives it a variant spelling, so साढ़े तीन हजार is not offered")
     def test_hajar_after_a_scale_fraction(self):
         self.assertIn("साढ़े तीन हजार", [s.text for s in spell("3500", "hi")])
@@ -3752,22 +3752,20 @@ class TestRussian(unittest.TestCase):
             self.assertEqual(mention.char_span, (0, len(words)), value)
             self.assertEqual(Fraction(mention.value), Fraction(value), value)
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
                        reason="#848: a thousands word in the numerator of a decimal fraction reads as a second number")
     def test_a_decimal_with_a_thousands_word_in_the_numerator_reads_back(self):
         for value, places in (("3.8685", 4), ("3.03802", 5), ("3.881169", 6), ("0.99999", 5)):
             words = self.say(value, places=places)
-            mention, = tag_numbers(words, "ru")
-            self.assertEqual(Fraction(mention.value), Fraction(value), words)
+            self.assertEqual([Fraction(m.value) for m in tag_numbers(words, "ru")], [Fraction(value)], words)
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
                        reason="#849: a decimal in the dative or the instrumental reads back as a cardinal and a fraction")
     def test_a_decimal_in_the_dative_and_the_instrumental_reads_back(self):
         for value in ("0.1", "2.5"):
             for case in ("dative", "instrumental"):
                 words = self.say(value, case=case, gender="masculine")
-                mention, = tag_numbers(words, "ru")
-                self.assertEqual(Fraction(mention.value), Fraction(value), words)
+                self.assertEqual([Fraction(m.value) for m in tag_numbers(words, "ru")], [Fraction(value)], words)
 
     def test_a_decimal_past_seventeen_places_reads_digit_by_digit(self):
         words = self.say("0.000000000000000000000007")
@@ -5465,10 +5463,13 @@ class TestPersian(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value) for m in tag_numbers(text, "fa")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#776: «دو هزارم» reads as the fraction 2/1000")
     def test_the_ordinal_of_a_round_thousand_reads_back(self):
-        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("دو هزارم", "fa")],
-                         [("دو هزارم", "2000", Kind.ORDINAL)])
+        # Academy p. 66: «دوهزار و ششصدمین» (-مین after a count of thousands); «دو هزارم» is the fraction 2/1000
+        for text, value in (("دو هزارمین", 2000), ("سه هزارمین", 3000), ("پنج هزارمین", 5000)):
+            self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers(text, "fa")],
+                             [(text, Fraction(value), Kind.ORDINAL)])
+        self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers("دو هزارم", "fa")],
+                         [("دو هزارم", Fraction(2, 1000), Kind.FRACTION)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#777: «هزار هزار میلیارد» reads as two numbers")
     def test_a_count_of_thousands_before_the_scale_word_reads_back(self):
