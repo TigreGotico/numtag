@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.32.3a1](https://github.com/TigreGotico/numtag/tree/4.32.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.2a1...4.32.3a1)
+
+**Merged pull requests:**
+
+- fix: declare the Unicode-3.0 licence of the CLDR rules in the package metadata [\#932](https://github.com/TigreGotico/numtag/pull/932) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.32.2a1](https://github.com/TigreGotico/numtag/tree/4.32.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.1a1...4.32.2a1)
@@ -743,10 +751,6 @@
 ## [1.6.0a1](https://github.com/TigreGotico/numtag/tree/1.6.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.5.0a1...1.6.0a1)
-
-**Merged pull requests:**
-
-- feat: a spelling carries the names of its variants \(Arabic one-word hundreds\) [\#627](https://github.com/TigreGotico/numtag/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.5.0a1](https://github.com/TigreGotico/numtag/tree/1.5.0a1) (2026-12-04)
 
