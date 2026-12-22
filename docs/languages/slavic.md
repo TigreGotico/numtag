@@ -184,6 +184,19 @@ Serbian, long scale:
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Croatian "jedna stotina"
+
+Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("Na skupu je bila jedna stotina ljudi.", "hr")]
+[('jedna stotina', '100', 0.4)]
+>>> read("Na skupu je bilo pet stotina ljudi.", "hr")
+[('pet stotina', '500')]
+```
+
+> Hrvatski jezični portal, "stȍtina": "100 izbrojanih jedinica čega uzetih kao cjelina"; "stotìna": "stoti dio jednog cijelog, ob. u zn. maleni dio čega". Hrvatski pravopis, 5.4.2. Višerječnice: "jedna stotina (1/100)".
+
 ## Slovene numbers with no noun
 
 The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`](../writing-numbers.md) writes the feminine, the form of a number that stands alone, as a menu number, a digit of a telephone number or a term of a sum: "ena, dve, tri, štiri". For a number that counts something, pass the gender of the noun.
@@ -214,19 +227,6 @@ Some words fix the form of 2 inside a number, and no `gender` changes it: "dvain
 > Lektorsko društvo Slovenije, «Količine in števniki» (https://www.lektorsko-drustvo.si/wp-content/uploads/2022/02/19-jp-Kolicine-in-stevniki1.pdf): "Pravopis uči, da so števke ženskega spola, zato zborno pravilno štejemo: nič, ena, dve, tri, štiri …", "Če upoštevamo pravopisno priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]"
 
 > «Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf): "SSKJ in SP pa ponujata samo obliko ‘dve’", "trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’"
-
-## Croatian "jedna stotina"
-
-Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.
-
-```python
->>> [(m.text, m.value, m.confidence) for m in tag_numbers("Na skupu je bila jedna stotina ljudi.", "hr")]
-[('jedna stotina', '100', 0.4)]
->>> read("Na skupu je bilo pet stotina ljudi.", "hr")
-[('pet stotina', '500')]
-```
-
-> Hrvatski jezični portal, "stȍtina": "100 izbrojanih jedinica čega uzetih kao cjelina"; "stotìna": "stoti dio jednog cijelog, ob. u zn. maleni dio čega". Hrvatski pravopis, 5.4.2. Višerječnice: "jedna stotina (1/100)".
 
 ## Decimal digits before a part word
 
