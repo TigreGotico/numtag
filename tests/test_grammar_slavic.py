@@ -750,6 +750,8 @@ class TestCountBeforeAPartWordAfterAMarker(unittest.TestCase):
     ("dve celé päť desatín", "sk", ["2.5"]),
     # the part word after a sk decimal stays outside the mention
     ("dve čiarka päť desatín", "sk", ["2.5"]),
+    ("zero przecinek pięć dziesiątych", "pl", ["0.5", "10"]),
+    ("trzy przecinek dwie dziesiąte procenta", "pl", ["3.2", "10"]),
 ])
 def test_a_part_word_after_a_marker_of_the_whole_part_names_the_place(text, lang, values):
     # 2 whole and 5 tenths: 2.5, never 2.5 x 1/10 = 0.25

@@ -37,7 +37,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 ## Defects
 
-339 strict xfails name 167 open issues.
+340 strict xfails name 168 open issues.
 
 ### ar
 
@@ -223,6 +223,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#94](https://github.com/TigreGotico/numtag/issues/94) | eu | `bosteko bi` | `[('bosteko bi', '0.4', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_the_denominator_with_ko_before_the_count` |
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `bi herenak` | `[('bi herenak', '2/3', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_herenak` |
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `hiru laurdenek` | `[('hiru laurdenek', '0.75', 'fraction')]` | `[('hiru', '3', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_laurdenek` |
 | [#232](https://github.com/TigreGotico/numtag/issues/232) | eu | `hiruretan` | `[('hiruretan', '3', 'cardinal')]` | `[]` | `tests/test_grammar_eu.py::TestOpenIssues::test_clock_hour_in_the_inessive` |

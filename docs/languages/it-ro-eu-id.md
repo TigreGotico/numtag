@@ -215,7 +215,7 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 
 ## Basque denominators in the ablative
 
-The denominator can also come first, in the ablative, with the count after it: "hamarretik zazpi" is 7/10 and "bostetik bi" is 2/5. The count is below the denominator. The same ablative with no count after it stands in clock phrases ("hirurak eta bostetik") and reads no number. A number before the word belongs to the denominator, so "hogeita bostetik bi" reads no 2/5. The -ko form also means "of five", so it has the confidence 0.4.
+The denominator can also come first, in the ablative, with the count after it: "hamarretik zazpi" is 7/10 and "bostetik bi" is 2/5. The count is below the denominator. The same ablative with no count after it stands in clock phrases ("hirurak eta bostetik") and reads no number. A number before the word belongs to the denominator, so "hogeita bostetik bi" reads no 2/5. The -ko form reads no fraction, because before a count it mostly means "of five": "seiko bi taldetan" is "in two groups of six".
 
 > Euskaltzaindia, 203. araua, EBO (VI), "Zenbakizko adierazpenak", 6: "7/10 zenbakia adierazteko zazpi hamarren da ohiko moldea, baina honela ere adieraz daiteke: hamarretik zazpi, hamarretatik zazpi, hamarretarik zazpi, hamarreko zazpi."
 

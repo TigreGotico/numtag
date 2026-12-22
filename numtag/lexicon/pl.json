@@ -24,6 +24,7 @@
   "words": {
     "joiner": {"value": ["i"], "source": "Wiktionary (en), \"pół\" gives the half; \"i\" joins a half to a whole: a paraphrase, the usage example is not on that page."},
     "decimal_marker": {"value": ["przecinek"], "source": "CLDR RBNF pl: \"x.x: <%spellout-cardinal-masculine< przecinek >%%spellout-fraction>;\"."},
+    "whole_marker": {"value": ["przecinek"], "source": "Structural: no saved source shows that a part word after \"przecinek\" counts tenths, so a decimal after it counts no parts (SILVER)."},
     "minus": {"value": ["minus"], "source": "CLDR RBNF pl: \"-x: minus >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Polish idiom that puts \"minus\" before a positive number."},
     "negative_particle": {"value": ["ani"], "source": "Wiktionary, \"ani\", Polish particle: \"nary, not a, not even one\", \"Nie było ani jednego ciasteczka.\" (There wasn't even a single cookie.) After \"ani\" the word for one counts nothing."},

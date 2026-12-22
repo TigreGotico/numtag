@@ -809,6 +809,12 @@ class TestDecimalBeforeAPart(unittest.TestCase):
         # 3 + 1/10 = 3.1
         self.assertEqual(read("three point one", "en"), [("three point one", "3.1", D)])
 
+    def test_a_first_one_after_the_point_is_a_decimal_before_a_half(self):
+        self.assertEqual([v for _, v, _ in read("the rate stood at two point one half a year ago", "en")],
+                         ["2.1", "0.5"])
+        self.assertEqual([v for _, v, _ in read("prices rose zero point one half on half", "en")],
+                         ["0.1", "0.5", "0.5"])
+
     def test_the_one_before_a_part_that_is_no_half_stays_a_decimal_digit(self):
         # growth of 0.1 per cent, one quarter compared with the quarter before: 0 + 1/10 = 0.1
         self.assertEqual(read("GDP grew zero point one quarter on quarter", "en"),

@@ -737,7 +737,8 @@ class Grammar:
                 continue
             digit_ends.update(end for end, _ in digits_after)
             for end, chunk in self.small(position, multiplied=False) + zeros + digits_after:
-                if parts and len(chunk) == 3 or self._counts_next(end, chunk):
+                # a first "one" is the decimal: "two point one half a year ago" is 2.1
+                if parts and len(chunk) == 3 or (parts or chunk != "1") and self._counts_next(end, chunk):
                     continue
                 # a count before a part word that is no power of ten is a numerator,
                 # no decimal digit: "две целых три пятых" is 2 3/5
@@ -1306,7 +1307,9 @@ class Grammar:
     def decimal_count_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"dois vírgula cinco centésimas" is 2.5 hundredths, 0.025: a decimal
         counts the parts of a plural part word after it. A part word that is
-        also a common noun takes no decimal: "2,5 quartos" are rooms. Where a
+        also a common noun takes no decimal: "2,5 quartos" are rooms. Nor does
+        one that is also a singular ordinal, tenths apart: nl "in 12,48 vierde" is a
+        time and a rank. Where a
         part word after a decimal marker names the place of the decimals
         ("три целых шесть седьмых" is 3 6/7), or the marker names the whole
         part (bg "две цяло пет десети" is 2.5), no decimal counts parts. A
@@ -1318,7 +1321,7 @@ class Grammar:
         if any(self._is_word(k, self.lex.whole_markers) for k in range(run[0].start, end)):
             return found
         for e in self._readings(end, "denominator"):
-            if e.plural and not e.ambiguous:
+            if e.plural and not e.ambiguous and (e.value.rstrip("0") == "1" or all(o.plural for o in self._part_ordinals(end))):
                 value = _sum(run) * Rational("1", e.value)
                 found.append(Parse(end + 1, value, decimal="/" not in value.canonical(),
                                    parts=_run_parts(run) + _piece(Role.DENOMINATOR, end, end + 1, Rational(e.value))))
