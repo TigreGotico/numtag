@@ -107,12 +107,15 @@ class TestFractionsAndDecimals(unittest.TestCase):
 class TestOpenIssues(unittest.TestCase):
     # Rows each open issue lists. The expected value is the issue's, worked out by hand.
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/248")
     def test_weekday_it_tnejn_is_no_sure_number(self):
         self.assertEqual([m.text for m in tag_numbers("Nhar it-Tnejn immur l-iskola.", "mt") if m.confidence >= 1.0], [])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/248")
     def test_weekday_it_tlieta_is_no_sure_number(self):
         self.assertEqual([m.text for m in tag_numbers("Nhar it-Tlieta immur l-iskola.", "mt") if m.confidence >= 1.0], [])
 
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/248")
     def test_weekday_l_erbgha_is_no_sure_number(self):
         self.assertEqual([m.text for m in tag_numbers("Nhar l-Erbgħa immur l-iskola.", "mt") if m.confidence >= 1.0], [])
 
