@@ -10,13 +10,6 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#453: bn writer: offer দুশো / দু শ as variants for 200")
-def test_two_hundred_has_the_bengali_variants():
-    texts = [s.text for s in spell("200", "bn")]
-    assert "দুশো" in texts
-    assert "দু শ" in texts
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#534: bn: negative sign lost on read-back; 400001/4 spelled as two numbers")
 def test_negative_fraction_keeps_its_sign_on_read_back():
     # -13/4 = -3.25

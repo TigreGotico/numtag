@@ -282,7 +282,7 @@ def test_a_value_that_is_no_number_raises_invalid_number_error(value, message):
     ("-3", "eu", {"case": "absolutive"}, "sign", r"^eu: case 'absolutive' has no form for -3$"),
     ("-3", "ar", {"form": "ordinal"}, "sign", r"^ordinals must be whole numbers from 1$"),
     ("2.5", "ar", {"form": "ordinal"}, "decimal", r"^ordinals must be whole numbers from 1$"),
-    ("0.5", "zh", {}, "decimal", r"^zh: no decimal word; a number with decimals has no reading$"),
+    ("0.5", "kk", {}, "decimal", r"^kk: no decimal word; a number with decimals has no reading$"),
     ("2.5", "en", {"decimals": "fraction"}, "decimal", r"^en: no fraction reading of decimals$"),
     ("1500", "zh", {"scientific": True}, "scientific", r"^zh: no scientific form$"),
 ])

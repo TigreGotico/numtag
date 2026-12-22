@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-370 strict xfails name 167 open issues.
+369 strict xfails name 166 open issues.
 
 ### ar
 
@@ -77,7 +77,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#453](https://github.com/TigreGotico/numtag/issues/453) | bn | `spell('200')` | `holds 'দু শ'` | `['দুশো', 'দুইশো']` | `tests/test_open_issues_bn.py::test_two_hundred_has_the_bengali_variants` |
 | [#455](https://github.com/TigreGotico/numtag/issues/455) | bn | `তাপমাত্রা ঋণ পাঁচ ডিগ্রি` | `[('ঋণ পাঁচ', '-5', 'cardinal')]` | `[('পাঁচ', '5', 'cardinal')]` | `tests/test_grammar_bn.py::TestOrdinalsAndHalf::test_a_negative_takes_rin` |
 | [#534](https://github.com/TigreGotico/numtag/issues/534) | bn | `spell('400001/4')` | `does not hold 'চার লাখ এক-চতুর্থাংশ'` | `['চার লাখ এক-চতুর্থাংশ', 'চার লক্ষ এক-চতুর্থাংশ']` | `tests/test_open_issues_bn.py::test_fraction_above_one_is_spelled_as_one_value` |
 | [#534](https://github.com/TigreGotico/numtag/issues/534) | bn | `ঋণ সওয়া তিন (the last of 2 calls)` | `['-3.25']` | `['3.25'] from [('সওয়া তিন', '3.25')]` | `tests/test_open_issues_bn.py::test_negative_fraction_keeps_its_sign_on_read_back` |
