@@ -653,8 +653,9 @@ class Grammar:
                 found.append((j + 1, digits.add(hundreds, "1")))
         # a prefix addend before a word for whole hundreds adds that part of a hundred: "সাড়ে তিনশো" is 350
         for e in self._readings(i, "prefix_addend"):
-            found += [(i + 2, (Rational(h.value) + _rational(e.value.removeprefix("-"))
-                               * Rational("-100" if e.value.startswith("-") else "100")).canonical())
+            part = _rational(e.value.removeprefix("-")) * Rational("100")
+            part = -part if e.value.startswith("-") else part
+            found += [(i + 2, (Rational(h.value) + part).canonical())
                       for h in self._readings(i + 1, "hundred") if h.value.endswith("00")]
         return found
 

@@ -122,7 +122,6 @@ first = [R(i + 1, w) for i, w in enumerate(FIRST)]
 ordinal = [*first, R(11, "=%ordinal-count=তম")]
 ordinal_kuri = [*first, R(11, "=%ordinal-count-kuri=তম")]
 ordinal_lakkho = [*first, R(11, "=%ordinal-count=তম"), R(10 ** 5, "=%cardinal-lakkho=তম"), R(10 ** 7, "=%ordinal-count=তম")]
-du_sho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(200, "দু শ[ →%cardinal→]"), R(300, "=%cardinal=")]
 
 maximum = "9" * 12  # bn.json has no scale word above কোটি
 block = {
@@ -137,14 +136,12 @@ block = {
                  "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count},
                  "ordinal-kuri": {"source": TWENTY + ": the ordinal with কুড়ি for 20", "rules": ordinal_kuri},
                  "ordinal-count-kuri": {"source": ORDINAL_COUNT + ". " + TWENTY, "rules": ordinal_count_kuri},
-                 "ordinal-lakkho": {"source": LAKKHO + "; " + WIKT + ", row 100,000, Ordinal: লক্ষতম", "rules": ordinal_lakkho},
-                 "cardinal-du-sho": {"source": THOMPSON + ": \"200 du $6\" (du so), in roman script only: the spaced Bengali spelling দু শ is SILVER", "rules": du_sho}},
+                 "ordinal-lakkho": {"source": LAKKHO + "; " + WIKT + ", row 100,000, Ordinal: লক্ষতম", "rules": ordinal_lakkho}},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"},
                                   {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-later", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-du-sho", "reason": "variant_spelling"}],
+                                  {"ruleset": "cardinal-later", "reason": "variant_spelling"}],
                      "maximum": maximum},
         "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"},
                                  {"ruleset": "ordinal-kuri", "reason": "variant_spelling"},
