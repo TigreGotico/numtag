@@ -2,7 +2,9 @@
 import re
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Union
+
+from numtag.digits import compare
 
 
 class Kind(str, Enum):
@@ -39,6 +41,7 @@ _CANONICAL = re.compile(
     rf"|-?(?:0|[1-9][0-9]*)\.[0-9]*[1-9]"  # decimal, no trailing zero
     rf"|-?[1-9][0-9]*/[1-9][0-9]*")       # fraction
 _NEGATIVE_ZERO = re.compile(r"-0(?:\.0*)?$")
+_POSITIVE_WHOLE = re.compile(r"[1-9][0-9]*")
 
 
 def is_canonical_value(value: str) -> bool:
@@ -128,6 +131,37 @@ class NumberMention:
     number_scale: Optional[Scale] = field(default=None, kw_only=True)
     reasons: frozenset[Reason] = field(default=frozenset(), compare=False, kw_only=True)
     parts: Tuple[Part, ...] = field(default=(), compare=False, kw_only=True)
+    lang: Optional[str] = field(default=None, compare=False, repr=False, kw_only=True)
+
+    @property
+    def number(self) -> Optional[Union[int, float]]:
+        """The value as an ``int`` or a ``float``, for a caller that does arithmetic; it is no field, so equality
+        ignores it. A whole value is an ``int``. A fraction mention whose ``float`` is a whole number of 1 or more is
+        an ``int`` too. Any other value is the nearest ``float``. Where a ``float`` cannot hold the value (it is
+        infinite, or it has no fraction as a ``float``) a decimal rounds half up to an ``int``. It is None for a
+        number with more digits than ``sys.get_int_max_str_digits()`` allows ``str`` to write."""
+        from numtag.pynumber import to_number
+        return to_number(self.value, self.kind is Kind.FRACTION)
+
+    def spoken(self, lang: Optional[str] = None, *, form=None, gender: Optional[str] = None,
+               case: Optional[str] = None, scale=None, places: Optional[int] = None) -> tuple:
+        """The value as words, as a tuple of ``Spelling`` objects, best first.
+
+        ``lang`` is the language tag of the words, by default the one that
+        ``tag_numbers`` read. ``form`` is the ordinal for an ordinal mention
+        and the cardinal for every other kind. ``gender`` is the gender of the
+        mention. A fraction mention speaks as a fraction in lowest terms, also
+        when its value is a finite decimal ("setengah" has the value 0.5).
+        Read ``numtag.spell``.
+        """
+        from numtag.writer import SpokenForm, as_fraction, spell
+        lang = lang or self.lang
+        if lang is None:
+            raise ValueError("this mention has no language: pass lang")
+        form = form or (SpokenForm.ORDINAL if self.kind is Kind.ORDINAL else SpokenForm.CARDINAL)
+        value = as_fraction(self.value) if self.kind is Kind.FRACTION else self.value
+        return spell(value, lang, form=form, gender=gender or self.gender, case=case, scale=scale,
+                     places=places)
 
     def __post_init__(self):
         start, end = self.char_span
@@ -168,6 +202,8 @@ class VagueQuantity:
     has a ``scale``, the canonical digit string of its scale word
     ("1000000" for "millions"), and a ``lower_bound`` when the scale word is
     plural: two of the scale ("2000000"). An AMOUNT has neither.
+    The scale is a positive whole digit string, the lower bound is not below
+    it, and the confidence lies from 0 to 1.
     ``confidence`` and the keyword-only ``reasons`` work as in
     ``NumberMention`` and are left out of equality.
     """
@@ -190,7 +226,44 @@ class VagueQuantity:
         if self.kind is VagueKind.MAGNITUDE and self.scale is None:
             raise ValueError("a magnitude takes a scale")
         for value in (self.scale, self.lower_bound):
-            if value is not None and not is_canonical_value(value):
-                raise ValueError(f"value {value!r} is not a canonical digit string")
+            if value is not None and not _POSITIVE_WHOLE.fullmatch(value):
+                raise ValueError(f"value {value!r} is not a positive whole digit string")
+        if self.lower_bound is not None and compare(self.lower_bound, self.scale) < 0:
+            raise ValueError(f"lower_bound {self.lower_bound!r} is below the scale {self.scale!r}")
+        if isinstance(self.confidence, bool) or not isinstance(self.confidence, (int, float)) \
+                or not 0 <= self.confidence <= 1:
+            raise ValueError(f"confidence {self.confidence!r} is not a number from 0 to 1")
         if not isinstance(self.reasons, frozenset) or not all(isinstance(r, Reason) for r in self.reasons):
             raise ValueError(f"reasons {self.reasons!r} is not a frozenset of Reason")
+
+
+@dataclass(frozen=True)
+class DigitRun:
+    """Spoken digits said one after the other: "zero sei zero sette".
+
+    ``digits`` keeps each digit in order, leading zeros included ("0607"), so it
+    is a string of digits and not a canonical value. ``mentions`` are the
+    mentions of ``tag_numbers`` that the run joins. How to group the digits (a
+    date, a telephone number) is the caller's rule.
+    """
+    char_span: Tuple[int, int]
+    text: str
+    digits: str
+    mentions: Tuple[NumberMention, ...] = field(compare=False)
+
+
+@dataclass(frozen=True)
+class MixedMeasure:
+    """A whole number, one unit word and a fraction below one: "due centimetri e mezzo".
+
+    ``value`` is the canonical sum ("2.5"). ``unit`` and ``unit_span`` give the
+    word between the number and the joiner. ``mentions`` are the two mentions
+    of ``tag_numbers`` that the measure joins.
+    """
+    char_span: Tuple[int, int]
+    text: str
+    value: str
+    unit: str
+    unit_span: Tuple[int, int]
+    mentions: Tuple[NumberMention, NumberMention] = field(compare=False)
+

@@ -1,0 +1,44 @@
+{
+  "format_version": 34,
+  "settings": {
+    "scale": {"value": "long", "source": "CLDR RBNF hy.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←← միլիար[ →→];\", \"1000000000000: ←← բիլիօն[ →→];\": «միլիար» is 10^9 and «բիլիօն» 10^12, the long scale."},
+    "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/hy.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
+    "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/hy.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF hy.xml (CLDR version 44) (scripts/cldr/hy.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF hy.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "հանած →→;"},
+        {"value": "0", "text": "զրո;"},
+        {"value": "1", "text": "մեկ;"},
+        {"value": "2", "text": "երկու;"},
+        {"value": "3", "text": "երեք;"},
+        {"value": "4", "text": "չորս;"},
+        {"value": "5", "text": "հինգ;"},
+        {"value": "6", "text": "վեց;"},
+        {"value": "7", "text": "յոթ;"},
+        {"value": "8", "text": "ութ;"},
+        {"value": "9", "text": "ինը;"},
+        {"value": "10", "text": "տասն[­→→];"},
+        {"value": "20", "text": "քսան[­→→];"},
+        {"value": "30", "text": "երեսուն[­→→];"},
+        {"value": "40", "text": "քառասուն[­→→];"},
+        {"value": "50", "text": "հիսուն[­→→];"},
+        {"value": "60", "text": "վաթսուն[­→→];"},
+        {"value": "70", "text": "յոթանասուն[­→→];"},
+        {"value": "80", "text": "ութսուն[­→→];"},
+        {"value": "90", "text": "իննասուն[­→→];"},
+        {"value": "100", "text": "←←­հարյուր[ →→];"},
+        {"value": "1000", "text": "←← հազար[ →→];"},
+        {"value": "1000000", "text": "←← միլիօն[ →→];"},
+        {"value": "1000000000", "text": "←← միլիար[ →→];"},
+        {"value": "1000000000000", "text": "←← բիլիօն[ →→];"},
+        {"value": "1000000000000000", "text": "←← բիլիար[ →→];"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF hy.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "ստորակել", "places": 3, "read": "digits", "source": "CLDR RBNF hy.xml (CLDR version 44), %spellout-cardinal \"x.x: ←← ստորակել →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
+}

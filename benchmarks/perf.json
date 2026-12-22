@@ -1,0 +1,30 @@
+{
+  "ar": {
+    "default_us": 173.1,
+    "first_us": 34.3
+  },
+  "en": {
+    "default_us": 70.1,
+    "first_us": 34.4
+  },
+  "pt-PT": {
+    "default_us": 88.1,
+    "first_us": 40.3
+  },
+  "de": {
+    "default_us": 49.2,
+    "first_us": 32.2
+  },
+  "hi": {
+    "default_us": 80.8,
+    "first_us": 30.1
+  },
+  "bn": {
+    "default_us": 91.7,
+    "first_us": 30.7
+  },
+  "ru": {
+    "default_us": 254.3,
+    "first_us": 53.5
+  }
+}

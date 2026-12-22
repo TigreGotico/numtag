@@ -1,21 +1,41 @@
 # Getting started
 
-This guide shows the first call to numtag and the tasks that most callers need. Every example on this page runs as a test, so the output shown is the output that numtag gives.
+<!-- agent-hint
+covers: A walk-through from the first call to the common tasks: read a mention, filter weak mentions, replace numbers with digits, convert values, choose a scale, pass a language tag.
+source: numtag/tagger.py:tag_numbers, numtag/mention.py
+generated: no
+verify: sed '/^\x60\x60\x60/d' docs/getting-started.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin
+see: api.md, values.md, number-scale.md
+-->
 
-## Install
+This walk-through starts with one call and its output, then adds one task per step. Every example on this page runs as a test, so each output is the output that numtag gives.
 
-numtag needs Python 3.11 or later. It has no dependencies.
+## The first call
+
+Give `tag_numbers` a text and a language tag. It returns a list of mentions in reading order, and the mentions never overlap.
+
+```python
+>>> from numtag import tag_numbers
+>>> mention = tag_numbers("The tower is one hundred and twenty-five point five metres tall.", "en")[0]
+>>> mention.text, mention.char_span, mention.value
+('one hundred and twenty-five point five', (13, 51), '125.5')
+>>> mention.kind, mention.form
+(<Kind.DECIMAL: 'decimal'>, <Form.WORDS: 'words'>)
+```
+
+The span slices the original text, so `text[start:end]` is always `mention.text`. Use the span to replace or mark the number in place.
+
+To run this example, install numtag first. It needs Python 3.11 or later. Its one dependency is linguatag, which reads language tags.
 
 ```bash
 uv pip install --prerelease=allow numtag
 ```
 
-## The first call
+## Read a full mention
 
-Give `tag_numbers` a text and a language tag. It returns a list of mentions in reading order.
+A mention also holds the gender of the words, a confidence score, the scale and the parts of the number.
 
 ```python
->>> from numtag import tag_numbers
 >>> mentions = tag_numbers("A viagem custou mil e duzentos euros.", "pt-PT")
 >>> mentions
 [NumberMention(char_span=(16, 30), text='mil e duzentos', value='1200', kind=<Kind.CARDINAL: 'cardinal'>, form=<Form.WORDS: 'words'>, gender='masculine', confidence=1.0, number_scale=None, reasons=frozenset(), parts=(Part(role=<Role.SCALE: 'scale'>, char_span=(16, 19), text='mil', value='1000'), Part(role=<Role.JOINER: 'joiner'>, char_span=(20, 21), text='e', value=None), Part(role=<Role.COUNT: 'count'>, char_span=(22, 30), text='duzentos', value='200')))]
@@ -57,7 +77,7 @@ Read [confidence-and-homographs.md](confidence-and-homographs.md) for the full r
 
 ## Replace number words with digits
 
-The span of each mention slices the original text. Build a new text from the pieces between the spans.
+The span of each mention slices the original text. Build the output text from the pieces between the spans.
 
 ```python
 >>> def to_digits(text, lang):
@@ -104,17 +124,33 @@ Each language has a default scale. Pass `scale` to read the large scale words in
 
 Read [number-scale.md](number-scale.md).
 
+## Write a number as words
+
+`spell` goes the other way. It takes a value and a language tag, and returns the spellings of the number, best first. A language with no `writer` block in its lexicon raises `UnsupportedLanguageError`.
+
+```python
+>>> from numtag import SpokenForm, spell
+>>> [s.text for s in spell("1234", "pt-PT")]
+['mil duzentos e trinta e quatro']
+>>> spell("3", "pt-PT", form=SpokenForm.ORDINAL, gender="feminine")[0].text
+'terceira'
+>>> spell("2.5", "en")[0].text
+'two point five'
+```
+
+Read [writing-numbers.md](writing-numbers.md) for the arguments and [languages/index.md](languages/index.md) for the languages that have a writer.
+
 ## Language tags
 
-numtag reads `pt-BR` as Brazilian Portuguese and every other `pt` tag as European Portuguese. Every other tag reads the lexicon of its primary subtag. `fr-BE` and `fr-CH` have their own lexicons, and `no` reads Norwegian Bokmål. The README lists the lexicons. A tag may use `-` or `_`, in any case. A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`.
+numtag reads `pt-BR` as Brazilian Portuguese and every other `pt` tag as European Portuguese. Every other tag reads the lexicon of its primary subtag. `fr-BE`, `fr-CH`, `en-US`, `ca-ES-valencia` and `sr-Latn` have their own lexicons, and `no` reads Norwegian Bokmål. The [support table](languages/index.md) lists the lexicons. A tag may use `-` or `_`, in any case. A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`.
 
 ```python
 >>> [m.value for m in tag_numbers("dois", "pt_AO")]
 ['2']
->>> tag_numbers("二", "ja")
+>>> tag_numbers("둘", "ko")
 Traceback (most recent call last):
   ...
-numtag.lexicon.UnsupportedLanguageError: no lexicon for language 'ja'
+numtag.lexicon.UnsupportedLanguageError: no lexicon for language 'ko'
 ```
 
 ## What numtag does not read

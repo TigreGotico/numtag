@@ -1,0 +1,44 @@
+{
+  "format_version": 34,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF th.xml (CLDR version 44), %spellout-cardinal: the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/th.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
+    "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/th.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF th.xml (CLDR version 44) (scripts/cldr/th.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF th.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "ลบ​→→;"},
+        {"value": "0", "text": "ศูนย์;"},
+        {"value": "1", "text": "หนึ่ง;"},
+        {"value": "2", "text": "สอง;"},
+        {"value": "3", "text": "สาม;"},
+        {"value": "4", "text": "สี่;"},
+        {"value": "5", "text": "ห้า;"},
+        {"value": "6", "text": "หก;"},
+        {"value": "7", "text": "เจ็ด;"},
+        {"value": "8", "text": "แปด;"},
+        {"value": "9", "text": "เก้า;"},
+        {"value": "10", "text": "สิบ[​→%alt-ones→];"},
+        {"value": "20", "text": "ยี่​สิบ[​→%alt-ones→];"},
+        {"value": "30", "text": "←←​สิบ[​→%alt-ones→];"},
+        {"value": "100", "text": "←←​ร้อย[​→→];"},
+        {"value": "1000", "text": "←←​พัน[​→→];"},
+        {"value": "10000", "text": "←←​หมื่น[​→→];"},
+        {"value": "100000", "text": "←←​แสน[​→→];"},
+        {"value": "1000000", "text": "←←​ล้าน[​→→];"}
+      ]},
+      "alt-ones": {"source": "CLDR RBNF th.xml (CLDR version 44), %alt-ones, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "เอ็ด;"},
+        {"value": "2", "text": "=%spellout-cardinal=;"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF th.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "ที่​=%spellout-cardinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF th.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF th.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "จุด", "places": 3, "read": "digits", "source": "CLDR RBNF th.xml (CLDR version 44), %spellout-cardinal \"x.x: ←←​จุด​→→→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; the rule joins them with U+200B."},
+    "fraction": null
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format_version": 34,
+  "settings": {
+    "scale": {"value": "long", "source": "CLDR RBNF af.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←← miljard[ →→];\", \"1000000000000: ←← biljoen[ →→];\": «miljard» is 10^9 and «biljoen» 10^12, the long scale."},
+    "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/af.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
+    "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/af.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF af.xml (CLDR version 44) (scripts/cldr/af.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-numbering": {"source": "CLDR RBNF af.xml (CLDR version 44), %spellout-numbering, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "=%spellout-cardinal=;"}
+      ]},
+      "spellout-cardinal": {"source": "CLDR RBNF af.xml (CLDR version 44), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "nul;"},
+        {"value": "1", "text": "een;"},
+        {"value": "2", "text": "twee;"},
+        {"value": "3", "text": "drie;"},
+        {"value": "4", "text": "vier;"},
+        {"value": "5", "text": "vyf;"},
+        {"value": "6", "text": "ses;"},
+        {"value": "7", "text": "sewe;"},
+        {"value": "8", "text": "agt;"},
+        {"value": "9", "text": "nege;"},
+        {"value": "10", "text": "tien;"},
+        {"value": "11", "text": "elf;"},
+        {"value": "12", "text": "twaalf;"},
+        {"value": "13", "text": "dertien;"},
+        {"value": "14", "text": "veertien;"},
+        {"value": "15", "text": "vyftien;"},
+        {"value": "16", "text": "sestien;"},
+        {"value": "17", "text": "sewentien;"},
+        {"value": "18", "text": "agttien;"},
+        {"value": "19", "text": "negentien;"},
+        {"value": "20", "text": "[→→-en-]twintig;"},
+        {"value": "30", "text": "[→→-en-]dertig;"},
+        {"value": "40", "text": "[→→-en-]veertig;"},
+        {"value": "50", "text": "[→→-en-]vyftig;"},
+        {"value": "60", "text": "[→→-en-]sestig;"},
+        {"value": "70", "text": "[→→-en-]sewentig;"},
+        {"value": "80", "text": "[→→-en-]tagtig;"},
+        {"value": "90", "text": "[→→-en-]negentig;"},
+        {"value": "100", "text": "honderd[ →→];"},
+        {"value": "200", "text": "←←honderd[ →→];"},
+        {"value": "1000", "text": "duisend[ →→];"},
+        {"value": "2000", "text": "←←­duisend[ →→];"},
+        {"value": "21000", "text": "←← duisend[ →→];", "radix": 1000},
+        {"value": "1000000", "text": "←← miljoen[ →→];"},
+        {"value": "1000000000", "text": "←← miljard[ →→];"},
+        {"value": "1000000000000", "text": "←← biljoen[ →→];"},
+        {"value": "1000000000000000", "text": "←← biljard[ →→];"}
+      ]},
+      "ord-ste": {"source": "CLDR RBNF af.xml (CLDR version 44), %ord-ste, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "ste;"},
+        {"value": "1", "text": " en =%spellout-ordinal=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "2", "text": " =%spellout-ordinal=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF af.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "nulste;"},
+        {"value": "1", "text": "eerste;"},
+        {"value": "2", "text": "tweede;"},
+        {"value": "3", "text": "derde;"},
+        {"value": "4", "text": "=%spellout-numbering=de;"},
+        {"value": "20", "text": "=%spellout-numbering=ste;"},
+        {"value": "102", "text": "←%spellout-numbering← honderd→%ord-ste→;", "round": "=%spellout-numbering=ste;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If that rule has two substitutions, its base value is not an even multiple of its divisor, and the number is an even multiple of the rule's divisor, use the rule that precedes it in the rule list.\""},
+        {"value": "1000", "text": "←%spellout-numbering← duisend→%ord-ste→;"},
+        {"value": "1000000", "text": "←%spellout-numbering← miljoen→%ord-ste→;"},
+        {"value": "1000000000", "text": "←%spellout-numbering← miljard→%ord-ste→;"},
+        {"value": "1000000000000", "text": "←%spellout-numbering← biljoen→%ord-ste→;"},
+        {"value": "1000000000000000", "text": "←%spellout-numbering← biljard→%ord-ste→;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF af.xml (CLDR version 44), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF af.xml (CLDR version 44), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "komma", "places": 3, "read": "digits", "source": "CLDR RBNF af.xml (CLDR version 44), %spellout-cardinal \"x.x: ←← komma →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
+}

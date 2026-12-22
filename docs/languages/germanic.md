@@ -1,16 +1,26 @@
 # Germanic languages
 
+<!-- agent-hint
+covers: What numtag reads in German, Dutch, West Frisian, Danish, Swedish, Norwegian Bokmål and Nynorsk.
+source: numtag/lexicon/{de,nl,fy,da,sv,nb,nn}.json, the same names under tests/gold/*.jsonl
+generated: no
+verify: sed '/^\x60\x60\x60/d' docs/languages/germanic.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin && PYTHONPATH=tests python -c $'import re,sys\nfrom pathlib import Path\nfrom test_gold import score_file\nrows=re.findall(r"lexicon/([\\w-]+)\\.json\\x60 \\| \\w+ \\| (\\d+) \\| (\\d+) \\|",Path(sys.argv[1]).read_text())\ngot=[(r[0],str(s.rows),str(s.correct)) for r in rows for s in [score_file(Path("tests/gold/"+r[0]+".jsonl"))]]\nbad=[r for r,g in zip(rows,got) if r!=g]\nn=len(re.findall(r"^\\|.*lexicon/",Path(sys.argv[1]).read_text(),re.M))\nprint(len(rows),"rows",n,"table rows",len(bad),"wrong",bad)\nsys.exit(1 if bad or not rows or n!=len(rows) else 0)' docs/languages/germanic.md
+see: ../rulings.md, ../adding-a-language.md
+-->
+
 numtag reads German, Dutch, West Frisian, Danish, Swedish and the two written forms of Norwegian. German, Dutch, West Frisian and Danish say the unit before the ten: German "einundzwanzig" is 21. Swedish says the ten first, and Norwegian has both orders. German writes a number below a million as one word.
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| German | every `de` tag | `numtag/lexicon/de.json` | long | 191 | 191 |
-| Dutch | every `nl` tag | `numtag/lexicon/nl.json` | long | 186 | 186 |
-| West Frisian | every `fy` tag | `numtag/lexicon/fy.json` | long | 150 | 150 |
+| German | every `de` tag but `de-CH` and `de-LI` | `numtag/lexicon/de.json` | long | 200 | 200 |
+| Dutch | every `nl` tag | `numtag/lexicon/nl.json` | long | 187 | 187 |
+| West Frisian | every `fy` tag | `numtag/lexicon/fy.json` | long | 156 | 156 |
 | Danish | every `da` tag | `numtag/lexicon/da.json` | long | 181 | 181 |
 | Swedish | every `sv` tag | `numtag/lexicon/sv.json` | long | 176 | 176 |
-| Norwegian Bokmål | `nb`, `no` | `numtag/lexicon/nb.json` | long | 176 | 176 |
-| Norwegian Nynorsk | every `nn` tag | `numtag/lexicon/nn.json` | long | 154 | 154 |
+| Norwegian Bokmål | `nb`, `no` | `numtag/lexicon/nb.json` | long | 178 | 178 |
+| Norwegian Nynorsk | every `nn` tag | `numtag/lexicon/nn.json` | long | 157 | 157 |
+
+The tag `de-CH` has its own lexicon, `numtag/lexicon/de-CH.json`. It reads as `de` does. Its writer spells "ss" for each "ß", as the Amtliches Regelwerk (2024), § 25 E2, allows in Switzerland and Liechtenstein: `de` writes "dreißig" and `de-CH` writes "dreissig". The tag `de-LI` has its own lexicon, `numtag/lexicon/de-LI.json`, which extends `de-CH` and spells as Switzerland does. Every other `de` tag reads and writes the `de` lexicon.
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -32,6 +42,44 @@ The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, th
 [('enogtyve', '21')]
 >>> read('Det kostet tusen og to kroner.', 'no')
 [('tusen og to', '1002')]
+```
+
+## "und" glued before a one
+
+German writes "und" inside one word between a hundred or a thousand and a one. Duden gives the digits of "hundertundein" and "tausendundein":
+
+> "Schreibung in Ziffern 101"
+
+> "Schreibung in Ziffern 1001"
+
+The joiner and the one close the word, and the one takes the case ending of its noun. The lexicon setting `joiner_glued_one` turns this reading on, and only the German lexicon sets it. With spaces, "und" joins no part of the number, and "und" before another number is no part of the word.
+
+```python
+>>> read('Er las tausendundeine Nacht.', 'de')
+[('tausendundeine', '1001')]
+>>> read('Sie las hundertundeinen Krimi.', 'de')
+[('hundertundeinen', '101')]
+>>> read('Sie las hundert und einen Krimi.', 'de')
+[('hundert', '100'), ('einen', '1')]
+>>> read('Sie las hundertundzwei Krimis.', 'de')
+[]
+```
+
+## A fraction in the same word as the whole
+
+German writes a whole number and a quarter as one word. The fraction keeps its own count, so "zweieinviertel" is 2 + 1/4. Duden gives the digits of "eindreiviertel":
+
+> "Schreibung in Ziffern 1 ¾"
+
+A count and a part with no whole before them stay one fraction: "zweidrittel" is 2/3. The lexicon setting `part_glued_to_whole` turns this reading on, and only the German lexicon sets it.
+
+```python
+>>> read('Die Züge brausen in zweieinviertel Stunden von der Spree an die Elbe.', 'de')
+[('zweieinviertel', '2.25')]
+>>> read('In eindreiviertel Stunden dreht sich das Restaurant.', 'de')
+[('eindreiviertel', '1.75')]
+>>> read('Das Glas ist zweidrittel voll.', 'de')
+[('zweidrittel', '2/3')]
 ```
 
 ## Examples from the gold rows
@@ -67,22 +115,48 @@ The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, th
 [('tredje', '3')]
 ```
 
-## Halves and vague phrases
+## German "halb" before an hour
+
+German "halb" before an hour names the half hour before that hour, so "um halb drei" is 2:30. The hour is the number, and "halb" is no half of it. The `clock_half` setting holds this rule. A half with no number after it is still a weak half.
+
+```python
+>>> from numtag import tag_numbers
+>>> [(m.text, m.value) for m in tag_numbers('weck mich um halb drei', 'de')]
+[('drei', '3')]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers('halb so viel', 'de')]
+[('halb', '0.5', 0.4)]
+```
+
+> DWDS, "halb", 1c: "es ist halb zwölf Uhr (= elf Uhr dreißig)", "das Essen auf halb eins ansetzen"
+
+## West Frisian clock hours
+
+After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (quarter to), West Frisian names the hour with an inflected form: "fiven" for 5, "tolven" for 12. Such a form reads as a sure number only after "healwei", "oer" or "foar". Elsewhere it may be a plural noun, so it gets the score of a homograph. The form ends the number, so it is never the first part of a compound word: "achtenfjirtich" stays 48.
+
+```python
+>>> read('Yn de Greidhoeke begûn men tusken 4 oere en healwei fiven.', 'fy')
+[('4', '4'), ('fiven', '5')]
+>>> read('Koelstra waard om kertier foar trijen moarns eksekutearre.', 'fy')
+[('trijen', '3')]
+>>> read('Hy wie achtenfjirtich jier.', 'fy')
+[('achtenfjirtich', '48')]
+>>> [m.confidence for m in tag_numbers('de achten', 'fy')]
+[0.4]
+```
+
+> Wikipedia (fy), "Haadstjoertiid" (knowledge/wiki/audits/numtag/issue-fixes/fy-143/sources/Haadstjoertiid.wikitext): "fan healwei sânen oant sân oere jûns"
+
+## Halves after a decimal, and half of a part
+
+A word for one before a half counts that half, so it is no decimal digit: "drei Komma fünf ein halb" is 3.5 and a half. A word for one before another part word stays a decimal digit, because the part word may be a period, as in "zero point one quarter on quarter". In the same way, a unit that a hyphen joins to a hundreds word counts the hundreds, and it is no decimal digit: Catalan "un coma vint i dos-cents" is 1.2 and 200.
 
 A half before a part word halves that part. German "ein halbes Viertel" is a half of a quarter, so it reads 1/8. The rule follows Duden, "halb": "die Hälfte von etwas umfassend".
 
 ```python
+>>> read('drei Komma fünf ein halb', 'de')
+[('drei Komma fünf', '3.5'), ('ein halb', '0.5')]
 >>> read('Er trank ein halbes Viertel Wein.', 'de')
 [('ein halbes Viertel', '0.125')]
-```
-
-Dutch "een paar" before a noun is an indefinite pronoun: "meerdere, maar niet heel veel" (nl.wiktionary, "paar"). So a scale word after the phrase names no exact number. "een" keeps its reading as an article, a weak 1, so a reader that knows the phrase can join the two words.
-
-```python
->>> read('Neem jij een paar appels mee?', 'nl')
-[('een', '1')]
->>> read('Er kwamen een paar honderd mensen.', 'nl')
-[('een', '1')]
 ```
 
 ## The scale
@@ -118,3 +192,96 @@ Norwegian Nynorsk, long scale:
 > Norwegian Nynorsk uses the long scale: CLDR RBNF nn (unicode-rbnf 2.4.1 data, nn.xml), %spellout-cardinal-reale: "1000000000: éin milliard[ →→]", "1000000000000: éin billion[ →→]"
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+
+```python
+>>> from numtag import tag_vague_quantities
+```
+
+## Danish «og» after a scale word
+
+Danish writes «og» before a final group below 100 after «million», «milliard» and the larger scale words. A remainder of 100 or more takes no «og» after the scale word.
+
+The sources give the cardinal. Dansk Sprognævn, svarbase SV00017853 ([source](https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/SV00017853/)), gives «en million og en». andlo confirmed on [TigreGotico/numtag#726](https://github.com/TigreGotico/numtag/issues/726) that the rule holds for any final group below 100.
+
+The ordinal is inferred, and the lexicon marks it SILVER. It follows the cardinal and the «og» that an ordinal takes after «hundrede» and «tusind». No saved source prints an ordinal after a scale word. CLDR RBNF da disagrees: its ordinal rule for «million» has no «og».
+
+```python
+>>> from numtag import SpokenForm, spell
+>>> [spell(n, "da")[0].text for n in ("1000001", "2000024", "1000000005")]
+['en million og en', 'to millioner og fireogtyve', 'en milliard og fem']
+>>> [spell(n, "da", form=SpokenForm.ORDINAL)[0].text for n in ("1000001", "2000024")]
+['en million og første', 'to millioner og fireogtyvende']
+>>> [spell(n, "da")[0].text for n in ("1000100", "1000101")]
+['en million hundrede', 'en million hundrede og en']
+```
+
+## German part words with a glued count
+
+In German a count written in one word with a part word is part of the denominator: "Zweihundertstel" is the 200th part, 1/200, as "zehntausendstel" is 1/10000. A count written apart is the numerator. So "zwei Hundertstel" is 2/100, and "drei Zweihundertstel" is 3/200. A value with no finite decimal form stays a fraction: "ein Dreitausendstel" is "1/3000". A number in digits is the numerator too, so "3 Zweihundertstel" is 3/200.
+
+Three counts have no reading that folds them into the glued word: a decimal in words, "ein halbes" and a count of a thousand or more. The word stays unread.
+
+A glued part word with no count before it can be a plural with no determiner, as in "wertvolle Hundertstel". So it scores as a homograph.
+
+```python
+>>> read("Aber der Grundstoff für Bier mache gerade mal ein Zweihundertstel des Endpreises aus.", "de")
+[('ein Zweihundertstel', '0.005')]
+>>> read("ein Dreitausendstel", "de")
+[('ein Dreitausendstel', '1/3000')]
+>>> read("zwei Hundertstel", "de")
+[('zwei Hundertstel', '0.02')]
+>>> read("3 Zweihundertstel", "de")
+[('3 Zweihundertstel', '0.015')]
+```
+
+> Wiktionary de, "Zehntausendstel": "der zehntausendste Teil von etwas", "Als Bruchzahl ist ein ''Zehntausendstel'' <sup>1</sup>/<sub>10000</sub> und als Kommazahl 0,0001."; DWDS, "Zehntausendstel": "das sind fünf Zehntausendstel Millimeter".
+
+## Norwegian part words after a cardinal
+
+The last count of a cardinal counts the parts of a part word after it. So "ett tusen to hundredeler" is 1000 and 2/100, not 1002 and a part word with no number. A count never ends inside a word that is one compound denominator: in nb "trettifiredeler" is the part of 34, so "tre og trettifiredeler" has no mixed reading. This rule is structural, with no outside source.
+
+```python
+>>> read("ett tusen to hundredeler", "nb")
+[('ett tusen', '1000'), ('to hundredeler', '0.02')]
+>>> read("tre og trettifiredeler", "nb")
+[('tre', '3')]
+```
+
+## English denominators of several words
+
+An English denominator above twenty is an ordinal of several words, with a hyphen before its last word. After a count above one, the plural of that ordinal gives the parts: "twenty-one thirty-seconds" is 21/32. The plural reads only after a hyphen and never alone, so "twenty seconds" stays 20 and "fifths" alone is no number. After "one" or "a", the singular ordinal gives one part only when the words end there or punctuation follows, as "one hundredth" does. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. Before a noun or "of" the ordinal stays: "a twenty-first birthday" is the 21st, and "one twenty-first of May" is the hour 1 and the 21st.
+
+```python
+>>> read("twenty-one thirty-seconds", "en")
+[('twenty-one thirty-seconds', '0.65625')]
+>>> read("one twenty-first", "en")
+[('one twenty-first', '1/21')]
+>>> read("a twenty-first birthday", "en")
+[('twenty-first', '21')]
+>>> read("one twenty-first of May", "en")
+[('one', '1'), ('twenty-first', '21')]
+```
+
+> U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf), 6.38: "twenty-three thirtieths", "twenty-one thirty-seconds"
+
+## "een paar" and "ein paar"
+
+In Dutch and German, "een paar" and "ein paar" are an amount with no value. The phrase is an indefinite numeral, as "enkele" and "einige" are, and it can name more than two. The article in the phrase is no count of one, so `tag_numbers` gives no number. `tag_vague_quantities` gives an amount at the low score with `Reason.HOMOGRAPH`, because the noun "paar" also names a pair. numtag folds case. So German "ein Paar Schuhe" (a pair of shoes) gives the same amount. That reading is wrong: the capital "Paar" is the noun, and the article counts one pair (issue #249). A count before "paar" keeps its number. Before a scale word the phrase gives a magnitude.
+
+```python
+>>> read("Foto in een paar seconden.", "nl")
+[]
+>>> [(q.text, q.kind.value, q.confidence) for q in tag_vague_quantities("Foto in een paar seconden.", "nl")]
+[('een paar', 'amount', 0.4)]
+>>> read("In ein paar Sekunden.", "de")
+[]
+>>> read("Twee paar schoenen.", "nl")
+[('Twee', '2')]
+>>> [(q.text, q.scale) for q in tag_vague_quantities("een paar honderd mensen", "nl")]
+[('een paar honderd', '100')]
+```
+
+> Onze Taal 72 (2003), "De verandering van een telwoord": "Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele." De Nieuwe Taalgids 57 (1964), "Twee en een paar": "dat het laatste ook wel meer dan twee kan zijn". DWDS, "ein paar": "bezeichnet eine unbestimmte Anzahl, eine Reihe von Personen oder Sachen einer Gattung".
+
+---
+[← Italian, Romanian, Basque, Indonesian and Malay](it-ro-eu-id.md) · [Home](../index.md) · [Greek, Arabic, Hebrew, Persian, Kabyle and Maltese →](el-ar-he-fa-kab.md)

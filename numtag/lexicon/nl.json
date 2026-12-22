@@ -1,4 +1,5 @@
 {
+  "format_version": 34,
  "settings": {
   "scale": {
    "value": "long",
@@ -54,7 +55,7 @@
   },
   "joiner_before_round_hundred": {
    "value": false,
-   "source": "The joiner after \"duizend\" is shown only before a group below a hundred (\"1001: duizend en een\"): Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\"). No source shows it before a round hundred."
+   "source": "The joiner after \"duizend\" is shown only before a group below a hundred (\"1001: duizend en een\"): Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\"). No source shows it before a round hundred. e-ANS 7.1.1.1.2: no -en- between combined multiples of miljard, miljoen, duizend, honderd (e.g. \"drie miljoen vierhonderdduizend\"). The same page says -en- before a unit group is optional (\"duizend vijf, duizend en vijf\"). Papers/Languages/Germanic/Dutch/number-words/ans-7.1.1.1.2-complexe-hoofdtelwoorden.txt: \"wordt er geen -en- ingevoegd tussen deze telwoorden\""
   },
   "bare_hundred_after_scale": {
    "value": true,
@@ -92,6 +93,19 @@
   }
  },
  "words": {
+  "clock_before": {
+   "value": [
+    "om"
+   ],
+   "source": "nl.wikipedia \"Tijdnotatie\": \"Men zegt bijvoorbeeld \\\"3 uur\\\" en schrijft \\\"15.00\\\"\", \"vijf uur 's middags worden geschreven als \\\"17.00 uur\\\", maar ook als \\\"17 u.\\\"\". The word \"om\" has no quoted source. An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
+  },
+  "clock_after": {
+   "value": [
+    "uur",
+    "u"
+   ],
+   "source": "nl.wikipedia \"Tijdnotatie\": \"Men zegt bijvoorbeeld \\\"3 uur\\\" en schrijft \\\"15.00\\\"\", \"vijf uur 's middags worden geschreven als \\\"17.00 uur\\\", maar ook als \\\"17 u.\\\"\". An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
+  },
   "joiner": {
    "value": [
     "en",
@@ -123,6 +137,7 @@
    ],
    "source": "\"een\" is the indefinite article and the numeral 1; \"één\" with accents is only the numeral (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
+  "number_name": {"value": ["een paar"], "source": "Onze Taal 72 (2003), \"De verandering van een telwoord\" (knowledge/wiki/audits/numtag/issue-fixes/couple/sources/dbnl-2003-paar.txt): \"Als we spreken over ‘een paar schoenen’ (twee bijeenhorende schoenen, een linker- en een rechterschoen), is paar nog steeds een zelfstandig naamwoord. Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele.\" De Nieuwe Taalgids 57 (1964), \"Twee en een paar\" (dbnl-1964-paar.txt): \"dat het laatste ook wel meer dan twee kan zijn\". nl.wiktionary, \"paar\" (nlwikt-paar.txt), onbepaald voornaamwoord: \"meerdere, maar niet heel veel\"; \"Neem jij een paar appels mee?\" With the word for one before it, \"paar\" names two or a small number, never one, so the article is no count. The phrase is a vague quantity."},
   "of": {
    "value": [],
    "source": "Dutch has no such word in its numbers."
@@ -177,7 +192,7 @@
    "word": "één",
    "role": "unit",
    "value": "1",
-   "source": "\"één\" is the numeral 1, written with accents to tell it from the article (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.2.1 Rangtelwoorden, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt: \"Alleen één en beide zijn hierop een uitzondering: met één correspondeert het rangtelwoord eerste\""
   },
   {
    "word": "twee",
@@ -364,7 +379,7 @@
    "role": "scale_noun",
    "rank": 1,
    "plural": true,
-   "source": "plural of \"miljoen\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "ANW «miljoen», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-miljoen.txt: \"Meervoud miljoenen mil.joe.nen\""
   },
   {
    "word": "miljard",
@@ -377,7 +392,7 @@
    "role": "scale_noun",
    "value": 9,
    "plural": true,
-   "source": "plural of \"miljard\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "ANW «miljard», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-miljard.txt: \"Meervoud miljarden mil.jar.den\""
   },
   {
    "word": "biljoen",
@@ -390,7 +405,7 @@
    "role": "scale_noun",
    "rank": 2,
    "plural": true,
-   "source": "plural of \"biljoen\" (not checked against a dictionary page)"
+   "source": "ANW «biljoen», Spelling en flexie. Papers/Languages/Germanic/Dutch/number-words/anw-biljoen.txt: \"Meervoud biljoenen bil.joe.nen\""
   },
   {
    "word": "biljard",
@@ -402,7 +417,7 @@
    "word": "triljoen",
    "role": "scale_noun",
    "rank": 3,
-   "source": "Long scale: \"triljoen\" is 10^18, a million \"biljoen\" (not checked against a dictionary page)"
+   "source": "ANW «triljoen», betekenis 1; also Onze Taal «Biljoen, triljoen»: \"Een biljard heeft vijftien nullen en een triljoen achttien.\". Papers/Languages/Germanic/Dutch/number-words/anw-triljoen.txt: \"een miljard keer een miljard; waarvan de rekenkundige waarde wordt uitgedrukt door het cijfer 1 gevolgd door achttien nullen; tien tot de macht achttien\""
   },
   {
    "word": "triljard",
@@ -427,31 +442,31 @@
    "word": "half",
    "role": "half",
    "ambiguous": true,
-   "source": "\"half\": one of two equal parts (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "WNT «half» I.1. Papers/Languages/Germanic/Dutch/number-words/wnt-half-I.txt: \"De grootte hebbende van een der stukken van het middendoor gedeelde geheel\""
   },
   {
    "word": "halve",
    "role": "half",
    "ambiguous": true,
-   "source": "\"half\": one of two equal parts (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "WNT «half» I.1.1. Papers/Languages/Germanic/Dutch/number-words/wnt-half-I.txt: \"Een halve appel.\""
   },
   {
    "word": "half",
    "role": "denominator",
    "value": "2",
-   "source": "\"een half\", \"een halve liter\" is 1/2 (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\""
   },
   {
    "word": "halve",
    "role": "denominator",
    "value": "2",
-   "source": "\"een half\", \"een halve liter\" is 1/2 (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\""
   },
   {
    "word": "anderhalf",
    "role": "fraction",
    "value": "3/2",
-   "source": "\"anderhalf\": one and a half (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"1 1/2 wordt gelezen als anderhalf.\""
   },
   {
    "word": "anderhalve",
@@ -463,53 +478,53 @@
    "word": "kwart",
    "role": "denominator",
    "value": "4",
-   "source": "\"kwart\": a fourth part (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"voor één vierde (1/4) een kwart (en twee kwart (2/4), drie kwart (3/4))\""
   },
   {
    "word": "kwart",
    "role": "denominator",
    "value": "4",
    "plural": true,
-   "source": "\"drie kwart\" (Van Dale; its free dictionary has closed, so not checked against the page)"
+   "source": "e-ANS 7.3 Breukgetallen, intro. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"voor één vierde (1/4) een kwart (en twee kwart (2/4), drie kwart (3/4))\""
   },
   {
    "word": "derde",
    "role": "denominator",
    "value": "3",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
   },
   {
    "word": "derde",
    "role": "denominator",
    "value": "3",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
   },
   {
    "word": "vierde",
    "role": "denominator",
    "value": "4",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
   },
   {
    "word": "vierde",
    "role": "denominator",
    "value": "4",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
   },
   {
    "word": "vijfde",
    "role": "denominator",
    "value": "5",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
   },
   {
    "word": "vijfde",
    "role": "denominator",
    "value": "5",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
   },
   {
    "word": "zesde",
@@ -541,14 +556,14 @@
    "word": "achtste",
    "role": "denominator",
    "value": "8",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
   },
   {
    "word": "achtste",
    "role": "denominator",
    "value": "8",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
   },
   {
    "word": "negende",
@@ -567,14 +582,14 @@
    "word": "tiende",
    "role": "denominator",
    "value": "10",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
   },
   {
    "word": "tiende",
    "role": "denominator",
    "value": "10",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
   },
   {
    "word": "twintigste",
@@ -808,6 +823,24 @@
    "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 100 → \"honderdste\", 1000 → \"duizendste\", 1000000 → \"eenmiljoenste\", 1000000000 → \"eenmiljardste\""
   },
   {
+   "word": "biljoenste",
+   "role": "ordinal_scale",
+   "value": "biljoen",
+   "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)»: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\" (\"vier miljoenste\"); the -ste ordinals of the scale words of this lexicon"
+  },
+  {
+   "word": "biljardste",
+   "role": "ordinal_scale",
+   "value": "biljard",
+   "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)»: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\" (\"vier miljoenste\"); the -ste ordinals of the scale words of this lexicon"
+  },
+  {
+   "word": "triljoenste",
+   "role": "ordinal_scale",
+   "value": "triljoen",
+   "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)»: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\" (\"vier miljoenste\"); the -ste ordinals of the scale words of this lexicon"
+  },
+  {
    "word": "triljardste",
    "role": "ordinal_scale",
    "value": "triljard",
@@ -816,22 +849,299 @@
   {
    "word": "e",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "ste",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "de",
    "role": "ordinal_suffix",
-   "source": "\"1e\", \"1ste\", \"2de\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page); CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %digits-ordinal: \"0: =#,##0=e\""
+   "source": "Taaladvies «Aaneenschrijven van telwoorden (algemeen)», Rangtelwoorden. Papers/Languages/Germanic/Dutch/number-words/taaladvies-aaneenschrijven-telwoorden.txt: \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord.\""
   },
   {
    "word": "een paar",
    "role": "vague_quantifier",
-   "source": "nl.wiktionary, \"paar\" (knowledge/wiki/audits/numtag/issue-fixes/166/sources/nl-wiktionary-paar.txt), onbepaald voornaamwoord: \"meerdere, maar niet heel veel\"; \"Neem jij een paar appels mee?\". The noun sense \"twee personen of zaken die bij elkaar horen\" names a pair, not a count of the noun after it."
+   "ambiguous": true,
+   "source": "Onze Taal 72 (2003), \"De verandering van een telwoord\" (knowledge/wiki/audits/numtag/issue-fixes/couple/sources/dbnl-2003-paar.txt): \"Als we spreken over ‘een paar schoenen’ (twee bijeenhorende schoenen, een linker- en een rechterschoen), is paar nog steeds een zelfstandig naamwoord. Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele.\" De Nieuwe Taalgids 57 (1964), \"Twee en een paar\" (dbnl-1964-paar.txt): \"dat het laatste ook wel meer dan twee kan zijn\". nl.wiktionary, \"paar\" (nlwikt-paar.txt), onbepaald voornaamwoord: \"meerdere, maar niet heel veel\"; \"Neem jij een paar appels mee?\" The noun \"paar\" also names a pair, two that belong together, which numtag cannot tell from the text."
   }
- ]
+ ],
+  "writer": {
+    "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1). Dutch counts in the long scale of this lexicon: Onze Taal 70 (2001), «Een miljard of een biljoen?»: \"Een miljoen miljoen is een biljoen … duizend miljoen is een miljard\".",
+    "rulesets": {
+      "cardinal": {"source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal, with the scale words of this lexicon. Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Hoofdtelwoorden worden aaneengeschreven tot en met het woord duizend.\", \"Na het woord duizend (en samenstellingen hiermee, zoals vierduizend) staat een spatie.\" (\"zesduizend achtentwintig\") and \"Miljoen en miljard zijn altijd aparte woorden.\" (\"vijf miljard tweehonderd miljoen\"); 101 \"honderdeen of honderdeneen\", the first form. CLDR nl writes \"duizendachtentwintig\"; the writer follows the Taalunie", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "nul;"},
+        {"value": "1", "text": "een;"},
+        {"value": "2", "text": "twee;"},
+        {"value": "3", "text": "drie;"},
+        {"value": "4", "text": "vier;"},
+        {"value": "5", "text": "vijf;"},
+        {"value": "6", "text": "zes;"},
+        {"value": "7", "text": "zeven;"},
+        {"value": "8", "text": "acht;"},
+        {"value": "9", "text": "negen;"},
+        {"value": "10", "text": "tien;"},
+        {"value": "11", "text": "elf;"},
+        {"value": "12", "text": "twaalf;"},
+        {"value": "13", "text": "dertien;"},
+        {"value": "14", "text": "veertien;"},
+        {"value": "15", "text": "vijftien;"},
+        {"value": "16", "text": "zestien;"},
+        {"value": "17", "text": "zeventien;"},
+        {"value": "18", "text": "achttien;"},
+        {"value": "19", "text": "negentien;"},
+        {"value": "20", "text": "twintig;"},
+        {"value": "21", "text": "eenentwintig;"},
+        {"value": "22", "text": "tweeëntwintig;"},
+        {"value": "23", "text": "drieëntwintig;"},
+        {"value": "24", "text": "vierentwintig;"},
+        {"value": "25", "text": "vijfentwintig;"},
+        {"value": "26", "text": "zesentwintig;"},
+        {"value": "27", "text": "zevenentwintig;"},
+        {"value": "28", "text": "achtentwintig;"},
+        {"value": "29", "text": "negenentwintig;"},
+        {"value": "30", "text": "dertig;"},
+        {"value": "31", "text": "eenendertig;"},
+        {"value": "32", "text": "tweeëndertig;"},
+        {"value": "33", "text": "drieëndertig;"},
+        {"value": "34", "text": "vierendertig;"},
+        {"value": "35", "text": "vijfendertig;"},
+        {"value": "36", "text": "zesendertig;"},
+        {"value": "37", "text": "zevenendertig;"},
+        {"value": "38", "text": "achtendertig;"},
+        {"value": "39", "text": "negenendertig;"},
+        {"value": "40", "text": "veertig;"},
+        {"value": "41", "text": "eenenveertig;"},
+        {"value": "42", "text": "tweeënveertig;"},
+        {"value": "43", "text": "drieënveertig;"},
+        {"value": "44", "text": "vierenveertig;"},
+        {"value": "45", "text": "vijfenveertig;"},
+        {"value": "46", "text": "zesenveertig;"},
+        {"value": "47", "text": "zevenenveertig;"},
+        {"value": "48", "text": "achtenveertig;"},
+        {"value": "49", "text": "negenenveertig;"},
+        {"value": "50", "text": "vijftig;"},
+        {"value": "51", "text": "eenenvijftig;"},
+        {"value": "52", "text": "tweeënvijftig;"},
+        {"value": "53", "text": "drieënvijftig;"},
+        {"value": "54", "text": "vierenvijftig;"},
+        {"value": "55", "text": "vijfenvijftig;"},
+        {"value": "56", "text": "zesenvijftig;"},
+        {"value": "57", "text": "zevenenvijftig;"},
+        {"value": "58", "text": "achtenvijftig;"},
+        {"value": "59", "text": "negenenvijftig;"},
+        {"value": "60", "text": "zestig;"},
+        {"value": "61", "text": "eenenzestig;"},
+        {"value": "62", "text": "tweeënzestig;"},
+        {"value": "63", "text": "drieënzestig;"},
+        {"value": "64", "text": "vierenzestig;"},
+        {"value": "65", "text": "vijfenzestig;"},
+        {"value": "66", "text": "zesenzestig;"},
+        {"value": "67", "text": "zevenenzestig;"},
+        {"value": "68", "text": "achtenzestig;"},
+        {"value": "69", "text": "negenenzestig;"},
+        {"value": "70", "text": "zeventig;"},
+        {"value": "71", "text": "eenenzeventig;"},
+        {"value": "72", "text": "tweeënzeventig;"},
+        {"value": "73", "text": "drieënzeventig;"},
+        {"value": "74", "text": "vierenzeventig;"},
+        {"value": "75", "text": "vijfenzeventig;"},
+        {"value": "76", "text": "zesenzeventig;"},
+        {"value": "77", "text": "zevenenzeventig;"},
+        {"value": "78", "text": "achtenzeventig;"},
+        {"value": "79", "text": "negenenzeventig;"},
+        {"value": "80", "text": "tachtig;"},
+        {"value": "81", "text": "eenentachtig;"},
+        {"value": "82", "text": "tweeëntachtig;"},
+        {"value": "83", "text": "drieëntachtig;"},
+        {"value": "84", "text": "vierentachtig;"},
+        {"value": "85", "text": "vijfentachtig;"},
+        {"value": "86", "text": "zesentachtig;"},
+        {"value": "87", "text": "zevenentachtig;"},
+        {"value": "88", "text": "achtentachtig;"},
+        {"value": "89", "text": "negenentachtig;"},
+        {"value": "90", "text": "negentig;"},
+        {"value": "91", "text": "eenennegentig;"},
+        {"value": "92", "text": "tweeënnegentig;"},
+        {"value": "93", "text": "drieënnegentig;"},
+        {"value": "94", "text": "vierennegentig;"},
+        {"value": "95", "text": "vijfennegentig;"},
+        {"value": "96", "text": "zesennegentig;"},
+        {"value": "97", "text": "zevenennegentig;"},
+        {"value": "98", "text": "achtennegentig;"},
+        {"value": "99", "text": "negenennegentig;"},
+        {"value": "100", "text": "honderd[→→];", "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Hoofdtelwoorden worden aaneengeschreven tot en met het woord duizend.\", \"Na het woord duizend (en samenstellingen hiermee, zoals vierduizend) staat een spatie.\" (\"zesduizend achtentwintig\") and \"Miljoen en miljard zijn altijd aparte woorden.\" (\"vijf miljard tweehonderd miljoen\"); 101 \"honderdeen of honderdeneen\", the first form. CLDR nl writes \"duizendachtentwintig\"; the writer follows the Taalunie"},
+        {"value": "200", "text": "←←honderd[→→];"},
+        {"value": "1000", "text": "duizend[ →→];"},
+        {"value": "2000", "text": "←←duizend[ →→];"},
+        {"value": "1000000", "text": "←← miljoen[ →→];"},
+        {"value": "1000000000", "text": "←← miljard[ →→];"},
+        {"value": "1000000000000", "text": "←← biljoen[ →→];"},
+        {"value": "1000000000000000", "text": "←← biljard[ →→];"},
+        {"value": "1000000000000000000", "text": "←← triljoen[ →→];"},
+        {"value": "1000000000000000000000", "text": "←← triljard[ →→];"}
+      ]},
+      "stressed": {"source": "Taaladvies.net, «Eén / een van de» (Papers/Languages/Germanic/Dutch/taaladvies-een-of-een-van-de.html): \"komen er bijvoorbeeld uitspraaktekens op een als men een precies aantal bedoelt: Hij heeft nog één rekening (en geen twee rekeningen) te betalen\"; a lone 1 and the count of a scale word are a precise number (\"één\", \"één miljoen\"); inside a word 1 stays \"een\" (\"eenentwintig\", \"honderdeen\")", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%cardinal=;"},
+        {"value": "1", "text": "één;", "source": "Taaladvies.net, «Eén / een van de» (Papers/Languages/Germanic/Dutch/taaladvies-een-of-een-van-de.html): \"komen er bijvoorbeeld uitspraaktekens op een als men een precies aantal bedoelt: Hij heeft nog één rekening (en geen twee rekeningen) te betalen\"; a lone 1 and the count of a scale word are a precise number (\"één\", \"één miljoen\"); inside a word 1 stays \"een\" (\"eenentwintig\", \"honderdeen\")"},
+        {"value": "2", "text": "=%cardinal=;"},
+        {"value": "100", "text": "=%cardinal=;"},
+        {"value": "1000", "text": "duizend[ →%stressed→];"},
+        {"value": "2000", "text": "←%cardinal←duizend[ →%stressed→];"},
+        {"value": "1000000", "text": "←%stressed← miljoen[ →%stressed→];"},
+        {"value": "1000000000", "text": "←%stressed← miljard[ →%stressed→];"},
+        {"value": "1000000000000", "text": "←%stressed← biljoen[ →%stressed→];"},
+        {"value": "1000000000000000", "text": "←%stressed← biljard[ →%stressed→];"},
+        {"value": "1000000000000000000", "text": "←%stressed← triljoen[ →%stressed→];"},
+        {"value": "1000000000000000000000", "text": "←%stressed← triljard[ →%stressed→];"}
+      ]},
+      "hundreds-year": {"source": "Taaladvies, «Uitspraak 2020» (Papers/Languages/Germanic/Dutch/taaladvies-uitspraak-2020-twintig-twintig-of-tweeduizend-twintig.html): \"Jaartallen uit de twaalfde tot en met de twintigste eeuw worden vrijwel altijd uitgesproken als een honderdtal: 1250 als ’twaalfhonderdvijftig’, 1694 als ‘zestienhonderdvierennegentig’, 1914 als ‘negentienhonderdveertien’\"; Taaladvies, «Jaartallen voluit» (Papers/Languages/Germanic/Dutch/taaladvies-jaartallen-voluit.html): \"negentienhonderddrieënnegentig\"", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%stressed=;"},
+        {"value": "1100", "text": "←%cardinal←honderd[→%cardinal→];", "radix": 100},
+        {"value": "2000", "text": "=%stressed=;"}
+      ]},
+      "ordinal": {"source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal. Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord. Met de hoofdtelwoorden een en drie corresponderen evenwel de rangtelwoorden eerste en derde. Voor het overige worden de rangtelwoorden op dezelfde wijze gespeld als de hoofdtelwoorden waarvan ze zijn afgeleid.\" Examples: \"honderdentweede\", \"drieduizend tweehonderdtwintigste\", \"vier miljoenste\", \"vier miljoen vierhonderdduizendste\". The writer joins no \"en\" after honderd (\"honderdtweede\"), as the first form of the cardinal \"honderdeen of honderdeneen\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"vier miljoenste\", \"vier miljoen vierhonderdduizendste\"; SILVER: a lone scale ordinal has no count (\"miljoenste\"), as \"honderdste\" and \"duizendste\", and keeps it before a rest (\"één miljoen eerste\")", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "nulste;", "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -ste, de of -e aan het overeenkomstige hoofdtelwoord. Met de hoofdtelwoorden een en drie corresponderen evenwel de rangtelwoorden eerste en derde. Voor het overige worden de rangtelwoorden op dezelfde wijze gespeld als de hoofdtelwoorden waarvan ze zijn afgeleid.\" Examples: \"honderdentweede\", \"drieduizend tweehonderdtwintigste\", \"vier miljoenste\", \"vier miljoen vierhonderdduizendste\". The writer joins no \"en\" after honderd (\"honderdtweede\"), as the first form of the cardinal \"honderdeen of honderdeneen\""},
+        {"value": "1", "text": "eerste;"},
+        {"value": "2", "text": "tweede;"},
+        {"value": "3", "text": "derde;"},
+        {"value": "4", "text": "vierde;"},
+        {"value": "5", "text": "vijfde;"},
+        {"value": "6", "text": "zesde;"},
+        {"value": "7", "text": "zevende;"},
+        {"value": "8", "text": "achtste;"},
+        {"value": "9", "text": "negende;"},
+        {"value": "10", "text": "tiende;"},
+        {"value": "11", "text": "elfde;"},
+        {"value": "12", "text": "twaalfde;"},
+        {"value": "13", "text": "dertiende;"},
+        {"value": "14", "text": "veertiende;"},
+        {"value": "15", "text": "vijftiende;"},
+        {"value": "16", "text": "zestiende;"},
+        {"value": "17", "text": "zeventiende;"},
+        {"value": "18", "text": "achttiende;"},
+        {"value": "19", "text": "negentiende;"},
+        {"value": "20", "text": "twintigste;"},
+        {"value": "21", "text": "eenentwintigste;"},
+        {"value": "22", "text": "tweeëntwintigste;"},
+        {"value": "23", "text": "drieëntwintigste;"},
+        {"value": "24", "text": "vierentwintigste;"},
+        {"value": "25", "text": "vijfentwintigste;"},
+        {"value": "26", "text": "zesentwintigste;"},
+        {"value": "27", "text": "zevenentwintigste;"},
+        {"value": "28", "text": "achtentwintigste;"},
+        {"value": "29", "text": "negenentwintigste;"},
+        {"value": "30", "text": "dertigste;"},
+        {"value": "31", "text": "eenendertigste;"},
+        {"value": "32", "text": "tweeëndertigste;"},
+        {"value": "33", "text": "drieëndertigste;"},
+        {"value": "34", "text": "vierendertigste;"},
+        {"value": "35", "text": "vijfendertigste;"},
+        {"value": "36", "text": "zesendertigste;"},
+        {"value": "37", "text": "zevenendertigste;"},
+        {"value": "38", "text": "achtendertigste;"},
+        {"value": "39", "text": "negenendertigste;"},
+        {"value": "40", "text": "veertigste;"},
+        {"value": "41", "text": "eenenveertigste;"},
+        {"value": "42", "text": "tweeënveertigste;"},
+        {"value": "43", "text": "drieënveertigste;"},
+        {"value": "44", "text": "vierenveertigste;"},
+        {"value": "45", "text": "vijfenveertigste;"},
+        {"value": "46", "text": "zesenveertigste;"},
+        {"value": "47", "text": "zevenenveertigste;"},
+        {"value": "48", "text": "achtenveertigste;"},
+        {"value": "49", "text": "negenenveertigste;"},
+        {"value": "50", "text": "vijftigste;"},
+        {"value": "51", "text": "eenenvijftigste;"},
+        {"value": "52", "text": "tweeënvijftigste;"},
+        {"value": "53", "text": "drieënvijftigste;"},
+        {"value": "54", "text": "vierenvijftigste;"},
+        {"value": "55", "text": "vijfenvijftigste;"},
+        {"value": "56", "text": "zesenvijftigste;"},
+        {"value": "57", "text": "zevenenvijftigste;"},
+        {"value": "58", "text": "achtenvijftigste;"},
+        {"value": "59", "text": "negenenvijftigste;"},
+        {"value": "60", "text": "zestigste;"},
+        {"value": "61", "text": "eenenzestigste;"},
+        {"value": "62", "text": "tweeënzestigste;"},
+        {"value": "63", "text": "drieënzestigste;"},
+        {"value": "64", "text": "vierenzestigste;"},
+        {"value": "65", "text": "vijfenzestigste;"},
+        {"value": "66", "text": "zesenzestigste;"},
+        {"value": "67", "text": "zevenenzestigste;"},
+        {"value": "68", "text": "achtenzestigste;"},
+        {"value": "69", "text": "negenenzestigste;"},
+        {"value": "70", "text": "zeventigste;"},
+        {"value": "71", "text": "eenenzeventigste;"},
+        {"value": "72", "text": "tweeënzeventigste;"},
+        {"value": "73", "text": "drieënzeventigste;"},
+        {"value": "74", "text": "vierenzeventigste;"},
+        {"value": "75", "text": "vijfenzeventigste;"},
+        {"value": "76", "text": "zesenzeventigste;"},
+        {"value": "77", "text": "zevenenzeventigste;"},
+        {"value": "78", "text": "achtenzeventigste;"},
+        {"value": "79", "text": "negenenzeventigste;"},
+        {"value": "80", "text": "tachtigste;"},
+        {"value": "81", "text": "eenentachtigste;"},
+        {"value": "82", "text": "tweeëntachtigste;"},
+        {"value": "83", "text": "drieëntachtigste;"},
+        {"value": "84", "text": "vierentachtigste;"},
+        {"value": "85", "text": "vijfentachtigste;"},
+        {"value": "86", "text": "zesentachtigste;"},
+        {"value": "87", "text": "zevenentachtigste;"},
+        {"value": "88", "text": "achtentachtigste;"},
+        {"value": "89", "text": "negenentachtigste;"},
+        {"value": "90", "text": "negentigste;"},
+        {"value": "91", "text": "eenennegentigste;"},
+        {"value": "92", "text": "tweeënnegentigste;"},
+        {"value": "93", "text": "drieënnegentigste;"},
+        {"value": "94", "text": "vierennegentigste;"},
+        {"value": "95", "text": "vijfennegentigste;"},
+        {"value": "96", "text": "zesennegentigste;"},
+        {"value": "97", "text": "zevenennegentigste;"},
+        {"value": "98", "text": "achtennegentigste;"},
+        {"value": "99", "text": "negenennegentigste;"},
+        {"value": "100", "text": "honderd→%ordinal-hundred→;"},
+        {"value": "200", "text": "←%cardinal←honderd→%ordinal-hundred→;"},
+        {"value": "1000", "text": "duizend→%ordinal-thousand→;"},
+        {"value": "2000", "text": "←%cardinal←duizend→%ordinal-thousand→;"},
+        {"value": "1000000", "text": "[één ]miljoen→%ordinal-thousand→;", "source": "Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"vier miljoenste\", \"vier miljoen vierhonderdduizendste\"; SILVER: a lone scale ordinal has no count (\"miljoenste\"), as \"honderdste\" and \"duizendste\", and keeps it before a rest (\"één miljoen eerste\")"},
+        {"value": "2000000", "text": "←%cardinal← miljoen→%ordinal-thousand→;"},
+        {"value": "1000000000", "text": "[één ]miljard→%ordinal-thousand→;"},
+        {"value": "2000000000", "text": "←%cardinal← miljard→%ordinal-thousand→;"},
+        {"value": "1000000000000", "text": "[één ]biljoen→%ordinal-thousand→;"},
+        {"value": "2000000000000", "text": "←%cardinal← biljoen→%ordinal-thousand→;"},
+        {"value": "1000000000000000", "text": "[één ]biljard→%ordinal-thousand→;"},
+        {"value": "2000000000000000", "text": "←%cardinal← biljard→%ordinal-thousand→;"},
+        {"value": "1000000000000000000", "text": "[één ]triljoen→%ordinal-thousand→;"},
+        {"value": "2000000000000000000", "text": "←%cardinal← triljoen→%ordinal-thousand→;"},
+        {"value": "1000000000000000000000", "text": "[één ]triljard→%ordinal-thousand→;"},
+        {"value": "2000000000000000000000", "text": "←%cardinal← triljard→%ordinal-thousand→;"}
+      ]},
+      "hundreds-ordinal": {"source": "e-ANS 7.1.1.1.2, complexe hoofdtelwoorden (Papers/Languages/Germanic/Dutch/number-words/ans-7.1.1.1.2-complexe-hoofdtelwoorden.txt): \"Voor jaartallen geldt dat ze tot 2000 enkel als een veelvoud van honderd worden gerealiseerd\", and \"Veelvouden van 100 tussen 1000 en 2000 worden meestal uitgedrukt zonder de vorm duizend, dus elfhonderd, twaalfhonderd\"; the ordinal adds the ending of the last word; e-ANS 7.2.1, rangtelwoorden (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt): \"De bepaalde rangtelwoorden worden gevormd door toevoeging van het achtervoegsel -de of -ste aan een bepaald hoofdtelwoord.\" SILVER: no saved source prints an ordinal such as \"elfhonderdzesennegentigste\"", "rules": [
+        {"value": "-x", "text": "min →→;"},
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1100", "text": "←%cardinal←honderd→%ordinal-hundred→;", "radix": 100},
+        {"value": "2000", "text": "=%ordinal=;"}
+      ]},
+      "ordinal-hundred": {"source": "a part of ordinal", "rules": [
+        {"value": "0", "text": "ste;"},
+        {"value": "1", "text": "=%ordinal=;"}
+      ]},
+      "ordinal-thousand": {"source": "a part of ordinal", "rules": [
+        {"value": "0", "text": "ste;"},
+        {"value": "1", "text": " =%ordinal=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "hundreds-ordinal", "reason": "variant_spelling"}], "minimum": "0", "maximum": "999999999999999999999999"}},
+    "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal x.x: \"←← komma →→\"."},
+    "scientific": {"times": "maal tien tot de macht", "source": "SILVER: no saved grammar or dictionary prints the phrase."},
+    "fraction": {"mixed": false, "limit": 10, "single": "een {denominator}", "plural": {"half": "halve"}, "named": {"2": "half", "1000000": "miljoenste", "1000000000": "miljardste", "1000000000000": "biljoenste", "1000000000000000": "biljardste", "1000000000000000000": "triljoenste", "1000000000000000000000": "triljardste"}, "denominator": "{cardinal}ste", "ruleset": "ordinal", "numerator": "cardinal", "variant_words": {"/4": ["{num} kwart"]}, "source": "e-ANS § 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"voor één vierde ( 1 / 4 ) een kwart (en twee kwart ( 2 / 4 ), drie kwart ( 3 / 4 ))\". Taaladvies.net, «Aaneenschrijven van telwoorden (algemeen)» (Papers/Languages/Germanic/Dutch/): \"Bij breuken is de teller een hoofdtelwoord en de noemer een rangtelwoord.\", \"Teller en noemer worden los van elkaar geschreven.\" (\"twee derde\", \"zevenenveertig tienduizendste\"), and \"Het rangtelwoord in de noemer krijgt meestal geen meervouds-n.\". e-ANS 7.3, breukgetallen (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): \"Voor de vorm één tweede (1/2) wordt meestal de uitdrukking een half/halve gebruikt\". SILVER: n/2 reads \"halve\"; no saved rule."}
+  }
 }
