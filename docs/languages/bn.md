@@ -35,14 +35,19 @@ The `bn` lexicon reads Bengali numbers in the Bengali script and in Bengali digi
 [('চারশো বিরাশিটি', '482')]
 ```
 
+## Contexts
+
+- "একটা" and "একটি" also mark an indefinite noun ("a"). Alone, each reads as 1 with the confidence 0.4. After a time of day, or before a clock word, a measure word, a time word or "করে", it reads with the full confidence. "ছটা" (6, also "glow") follows the same rule.
+- The last "ভাগ" can take the emphatic "ই" and the locative "এ": "তিন ভাগের এক ভাগই" is 1/3.
+- "লক্ষ" before a form of "করা" or "রাখা" is the verb "to notice" and gives no number.
+
 ## Limits
 
-- "একটা" and "একটি" also mark an indefinite noun ("a"), but they read as the number 1.
 - The reader does not read "ঋণ" as minus, because "ঋণ" also means "loan": "ঋণ পাঁচ" reads as 5. The writer writes -5 as "ঋণ পাঁচ" (CLDR RBNF `bn`: `-x: ঋণ >>;`).
 - The writer writes ordinals past 10 only with "তম". It reads the Sanskrit ordinals but does not write them.
 - No saved Bengali source spells the digits after "দশমিক". The writer reads each digit as one cardinal.
 - The writer writes 1/2 as "আধা", a fraction of 3 or 4 with the named part ("দুই-তৃতীয়াংশ"), and every other fraction with "ভাগের" ("একশো ভাগের ছয় ভাগ"). It does not write "শতকরা".
-- A suffix on the last "ভাগ" ("ভাগই", "ভাগে") stops the fraction reading.
+- "সাড়ে", "সওয়া" and "পৌনে" also stand before a word for whole hundreds: "সাড়ে তিনশো" is 350.
 
 ---
 [← Hindi](hi.md) · [Home](../index.md) · [English →](en.md)

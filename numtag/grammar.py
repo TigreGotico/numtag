@@ -651,6 +651,11 @@ class Grammar:
                 found += self._hundred_and_one(end, hundreds)
             if self.lex.joiner_glued_one and (j := self._glued_one(end)) is not None:
                 found.append((j + 1, digits.add(hundreds, "1")))
+        # a prefix addend before a word for whole hundreds adds that part of a hundred: "সাড়ে তিনশো" is 350
+        for e in self._readings(i, "prefix_addend"):
+            found += [(i + 2, (Rational(h.value) + _rational(e.value.removeprefix("-"))
+                               * Rational("-100" if e.value.startswith("-") else "100")).canonical())
+                      for h in self._readings(i + 1, "hundred") if h.value.endswith("00")]
         return found
 
     def _glued_one(self, end: int) -> int | None:

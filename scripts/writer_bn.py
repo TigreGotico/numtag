@@ -33,7 +33,8 @@ TWENTY = WIKT + ", row 20, Cardinal: \"বিশ (biś), কুড়ি (kuṛi
 LATER_SOURCE = ("Samsad Bengali-English Dictionary (DSAL)" + ", p. 106 (Papers/Languages/Indo-Aryan/Bengali/samsad_dsal_atasha.html): \"আটাশ, আঠাশ\"; p. 174 "
                 "(samsad_dsal_una_long.html): \"ঊন\"; p. 159 (samsad_dsal_una_short.html): \"উন una alt. spell. of ঊন\"; p. 925 "
                 "(samsad_dsal_lakha_coll.html): \"লাখ lākha coll. var. of লক্ষ2\"; p. 371 (samsad_dsal_choddo.html): "
-                "\"coll. variants of চৌদ্দ\"; the forms তিপান্ন and ছাপান্ন are in neither dictionary (SILVER); Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf227_deroshoo_crop300dpi.png, page image): the headword দেড়শো; the count of hundreds with দুইশো is SILVER (CLDR only)")
+                "\"coll. variants of চৌদ্দ\"; the forms তিপান্ন and ছাপান্ন are in neither dictionary (SILVER); " 
+                "p. 461 (samsad_dsal_tirish.html) calls তিরিশ the colloquial form of ত্রিশ; Paschimbanga Bangla Akademi, Akademi Banan Abhidhan (2005; Papers/Languages/Indo-Aryan/Bengali/akademi_banan2005_pdf227_deroshoo_crop300dpi.png, page image): the headword দেড়শো; the count of hundreds with দুইশো is SILVER (CLDR only)")
 FUSED_HUNDRED = (CLDR + ", %spellout-cardinal: \"100: <<শো[ >>];\"; Bangla Academy, Adhunik Bangla Abhidhan (2016; "
                  "Papers/Languages/Indo-Aryan/Bengali/ba_adhunik2016_ia_djvu.txt, OCR): \"চারশো /চার্শো/ [বা.] বি. বিণ. "
                  "“চারশত'র কথ্য\"")
@@ -67,7 +68,7 @@ for e in lexicon["entries"]:
         UNITS.setdefault(e["value"], []).append(e["word"])
 # The later spellings, each with its word before it in WORDS: all together in one rule set.
 LATER = {14: "চৌদ্দ", 19: "ঊনিশ", 28: "আঠাশ", 29: "ঊনত্রিশ", 39: "ঊনচল্লিশ", 49: "ঊনপঞ্চাশ", 53: "তিপান্ন", 56: "ছাপান্ন",
-         59: "ঊনষাট", 69: "ঊনসত্তর", 79: "ঊনআশি", 89: "ঊননব্বই"}
+         30: "তিরিশ", 59: "ঊনষাট", 69: "ঊনসত্তর", 79: "ঊনআশি", 89: "ঊননব্বই"}
 WORDS = [[w for w in UNITS[str(i)] if w != LATER.get(i)][-1] for i in range(100)]
 WORDS[29] = UNITS["29"][0]  # উনত্রিশ (Bangla Academy, CLDR) before উনতিরিশ (Wiktionary only)
 ORDINALS = {}
@@ -115,7 +116,13 @@ cardinal_lakkho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(10 ** 5, "�
 ordinal_count = [R(i, w) for i, w in enumerate(WORDS)]
 ordinal_count += [R(100, "←%hundreds←[ →→]")]
 ordinal_count += [R(10 ** e, f"←← {w}[ →→]") for e, w in SCALES]
-ordinal = [R(i + 1, w) for i, w in enumerate(FIRST)] + [R(11, "=%ordinal-count=তম")]
+ordinal_count_kuri = list(ordinal_count)
+ordinal_count[20] = R(20, "বিশ", TWENTY + ": বিশ first, as in the cardinal")
+first = [R(i + 1, w) for i, w in enumerate(FIRST)]
+ordinal = [*first, R(11, "=%ordinal-count=তম")]
+ordinal_kuri = [*first, R(11, "=%ordinal-count-kuri=তম")]
+ordinal_lakkho = [*first, R(11, "=%ordinal-count=তম"), R(10 ** 5, "=%cardinal-lakkho=তম"), R(10 ** 7, "=%ordinal-count=তম")]
+du_sho = [R("-x", "ঋণ →→"), R(0, "=%cardinal="), R(200, "দু শ[ →%cardinal→]"), R(300, "=%cardinal=")]
 
 maximum = "9" * 12  # bn.json has no scale word above কোটি
 block = {
@@ -127,14 +134,21 @@ block = {
                  "cardinal-later": {"source": LATER_SOURCE + ": the cardinal with every later spelling together", "rules": cardinal_later},
                  "cardinal-kuri": {"source": TWENTY + ": the cardinal with কুড়ি for 20", "rules": cardinal_kuri},
                  "ordinal": {"source": ORDINAL, "rules": ordinal},
-                 "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count}},
+                 "ordinal-count": {"source": ORDINAL_COUNT + ". " + SCALE, "rules": ordinal_count},
+                 "ordinal-kuri": {"source": TWENTY + ": the ordinal with কুড়ি for 20", "rules": ordinal_kuri},
+                 "ordinal-count-kuri": {"source": ORDINAL_COUNT + ". " + TWENTY, "rules": ordinal_count_kuri},
+                 "ordinal-lakkho": {"source": LAKKHO + "; " + WIKT + ", row 100,000, Ordinal: লক্ষতম", "rules": ordinal_lakkho},
+                 "cardinal-du-sho": {"source": THOMPSON + ": \"200 du $6\" (du so), in roman script only: the spaced Bengali spelling দু শ is SILVER", "rules": du_sho}},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
                                   {"ruleset": "cardinal-lakkho", "reason": "variant_spelling"},
                                   {"ruleset": "cardinal-kuri", "reason": "variant_spelling"},
-                                  {"ruleset": "cardinal-later", "reason": "variant_spelling"}],
+                                  {"ruleset": "cardinal-later", "reason": "variant_spelling"},
+                                  {"ruleset": "cardinal-du-sho", "reason": "variant_spelling"}],
                      "maximum": maximum},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}], "minimum": "1", "maximum": maximum},
+        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"},
+                                 {"ruleset": "ordinal-kuri", "reason": "variant_spelling"},
+                                 {"ruleset": "ordinal-lakkho", "reason": "variant_spelling"}], "minimum": "1", "maximum": maximum},
     },
     "decimal": {"word": "দশমিক", "places": 3, "source": DECIMAL},
     "fraction": {"mixed": False, "limit": 2, "ordinal": False, "joiner": "-", "plural": "", "single": "",
