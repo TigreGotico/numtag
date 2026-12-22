@@ -976,7 +976,8 @@ class Grammar:
                     continue
                 noun = role == "scale_noun"
                 # eo "miliono unu": a noun that holds its count of one stands after no number that could count it
-                if noun and entry.count == "1" and any(self._readings(i - 1, r) for r in ("unit", "ten", "hundred")):
+                if noun and entry.count == "1" and (self._after_vague(i) or i > 0 and (self.tokens[i - 1].is_digits or any(
+                        self._readings(i - 1, r) for r in ("unit", "ten", "hundred", "scale_numeral", "ordinal")))):
                     continue
                 needs_count = not entry.count and (noun or (entry.plural and self.lex.plural_scale_needs_count))
                 if starts and noun and not entry.plural and self._is_word(i + 1, self.lex.of_words):

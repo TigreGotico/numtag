@@ -2,6 +2,8 @@
 comment beside it; sources are in numtag/lexicon/eo.json."""
 import unittest
 
+import pytest
+
 from helpers import read
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
@@ -158,3 +160,19 @@ class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
         self.assertEqual(eo("milionoa"), [("milionoa", "1000000", O)])
         self.assertEqual(eo("du milionoja"), [("du milionoja", "2000000", O)])
         self.assertEqual(eo("miliardoa"), [("miliardoa", "1000000000", O)])
+
+    def test_the_ordinal_in_a_after_pmeg(self):
+        # PMEG 23.4: «Nia miliona kliento»
+        self.assertEqual(eo("la miliona vizitanto"), [("miliona", "1000000", O)])
+        self.assertEqual(eo("miliarda"), [("miliarda", "1000000000", O)])
+        self.assertEqual(eo("biliona"), [("biliona", "1000000000000", O)])
+
+    def test_a_noun_after_a_count_gives_no_second_number(self):
+        self.assertEqual(eo("5 miliono"), [("5", "5", C)])
+        self.assertEqual(eo("mil miliono"), [("mil", "1000", C)])
+        self.assertEqual(eo("unu kaj duona miliono"), [("unu", "1", C)])
+        self.assertEqual(eo("duona miliono"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the reader reads no «duona» before a scale noun")
+    def test_one_and_a_half_million(self):
+        self.assertEqual(eo("unu kaj duona miliono"), [("unu kaj duona miliono", "1500000", C)])

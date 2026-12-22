@@ -875,7 +875,7 @@ def _fraction(writer: Writer, ruleset: str, value: str, maximum: str | None) -> 
         if "mixed_for_ordinals" in spec and _reads_as_ordinal(top, bottom):
             text = _mixed_for_ordinals(writer, ruleset, spec, whole, rest, bottom)
     elif spec and bottom == "1" and spec.get("over_one") is False:
-        raise UnsupportedFormError(f"{writer.name}: a fraction over 1 has no spelling: {value}", "form")
+        raise UnsupportedFormError(f"{writer.name}: a fraction with the denominator 1 has no spelling: {value}", "form")
     elif spec and rest != "0" and digits.compare("2", bottom) <= 0 and digits.compare(bottom, str(spec["limit"])) <= 0:
         text = _mixed(writer, ruleset, spec, whole, rest, bottom)
     if text is None:

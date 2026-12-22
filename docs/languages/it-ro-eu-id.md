@@ -181,7 +181,7 @@ Indonesian keeps "titik" for the same reason. CLDR spells a point decimal with i
 
 ## Indonesian and Malay mixed fractions
 
-A teen is a unit and "belas", so "sepuluh satu" is not 11: "sepuluh" takes no unit. Before a fraction, "sepuluh" is the whole part. After a round thousand or a larger scale word, a half reads as half of that word: "seribu setengah" is 1500. The writer therefore spells 2001/2 with the part word. It gives no spelling for a fraction over 1. Malay reads "koma" as a decimal mark, and the writer says "perpuluhan".
+A teen is a unit and "belas", so "sepuluh satu" is not 11: "sepuluh" takes no unit. Before a fraction, "sepuluh" is the whole part. After a round thousand or a larger scale word, a half reads as half of that word: "seribu setengah" is 1500. The writer therefore spells 2001/2 with the part word. It gives no spelling for a fraction with the denominator 1, for example 3/1. Malay reads "koma" as a decimal mark, and the writer says "perpuluhan".
 
 ```python
 >>> read('sepuluh satu pertiga', 'id'), read('seribu setengah', 'ms')

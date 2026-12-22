@@ -1253,6 +1253,13 @@
    },
    "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Se oni aldonas la finaĵon A al nombra vorteto, oni kreas A-vorton, kiu montras pozicion en vicordo.\"; \"unua = en pozicio numero unu en vicordo\""
   },
+  {"word": "miliona", "role": "ordinal_scale", "value": "miliono", "stems": {"miliona": ["eo.a"]}, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Nia miliona kliento ricevos specialan donacon. Vicorda signifo.\""},
+  {"word": "miliarda", "role": "ordinal_scale", "value": "miliardo", "stems": {"miliarda": ["eo.a"]}, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\""},
+  {"word": "biliona", "role": "ordinal_scale", "value": "biliono", "stems": {"biliona": ["eo.a"]}, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\""},
+  {"word": "duona", "role": "vague_quantifier", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; \"duona miliono\" is a part of a million, so the noun alone is not one million"},
+  {"word": "triona", "role": "vague_quantifier", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; \"duona miliono\" is a part of a million, so the noun alone is not one million"},
+  {"word": "kvarona", "role": "vague_quantifier", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; \"duona miliono\" is a part of a million, so the noun alone is not one million"},
+  {"word": "centona", "role": "vague_quantifier", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; \"duona miliono\" is a part of a million, so the noun alone is not one million"},
   {
    "word": "milionoa",
    "role": "ordinal_scale",

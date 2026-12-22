@@ -17,9 +17,10 @@ def test_sepuluh_takes_no_unit_so_it_is_the_whole_part(lang):
 
 
 @pytest.mark.parametrize("lang", ["id", "ms"])
-def test_a_fraction_over_one_has_no_spelling(lang):
+def test_a_fraction_with_the_denominator_one_has_no_spelling(lang):
     with pytest.raises(UnsupportedFormError):
         spell("3/1", lang)
+    assert spell("3/2", lang)[0].text == "satu setengah"
 
 
 @pytest.mark.parametrize("lang", ["id", "ms"])
