@@ -90,8 +90,8 @@ DECIMAL = (CLDR + ", %spellout-cardinal-neuter \"x.x: << цяло и >>;\": the 
            "The whole part takes the neuter count of that rule set, which agrees with the neuter «цяло», and the decimals "
            "read as one number: " + KANCHEVA + ": \"1.25 - едно цяло и двадесет и пет\", \"2.365 - две цяло и триста "
            "шестдесет и пет\". SILVER: a zero word stands for each leading zero (\"две цяло и нула пет\"), and a last 1 "
-           "or 2 of the decimals is neuter as in CLDR (\"нула цяло и едно\"). A call with gender=\"masculine\" writes "
-           "\"два цяло\", as the masculine rule set of CLDR does; the agreeing count is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
+           "or 2 of the decimals is neuter as in CLDR (\"нула цяло и едно\"). A call with gender=\"masculine\" or "
+           "\"feminine\" writes \"два цяло\" or \"една цяло\", as the rule set of that gender in CLDR does; the agreeing count is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
 NEGATIVE = CLDR + ", %spellout-cardinal-masculine \"-x: минус >>;\" and %spellout-ordinal-masculine \"-x: минус >>;\""
 ZERO = (CLDR + ", %spellout-cardinal-masculine \"0: нула;\". CLDR %spellout-ordinal-masculine writes the cardinal "
         "\"нула\" for 0 and no source gives an ordinal of 0, so the ordinal form starts at 1")

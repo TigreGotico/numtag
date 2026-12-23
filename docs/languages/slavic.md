@@ -218,14 +218,14 @@ The Bulgarian words for 1 and 2 change with the gender: "един", "една", 
 
 The words "хиляда" (thousand) and "милион" (million) set the gender of their own count: "две хиляди" and "два милиона", with any `gender`. The `gender` of the call changes only the last word: 2002 with `gender="masculine"` is "две хиляди и два".
 
-Pass no `gender` for a value that reads with "цяло" (whole), also before a noun. The whole part counts the neuter "цяло", so the number of "2,5 лева", `"2.5"` for `spell`, is "две цяло и пет". With `gender="masculine"` the whole part is wrong, "два цяло и пет" ([#745](https://github.com/TigreGotico/numtag/issues/745)). A value such as `"2.00"` reads as the whole number 2, so it takes the gender of the noun.
+Pass no `gender` for a value that reads with "цяло" (whole), also before a noun. The whole part counts the neuter "цяло", so the number of "2,5 лева", `"2.5"` for `spell`, is "две цяло и пет". A masculine or a feminine `gender` gives a wrong whole part, "два цяло и пет" for 2.5 and "една цяло и пет" for 1.5 ([#745](https://github.com/TigreGotico/numtag/issues/745)). A value such as `"2.00"` reads as the whole number 2, so it takes the gender of the noun.
 
 ```python
 >>> spell("2.5", "bg", first=True)[0].text
 'две цяло и пет'
 ```
 
-SILVER: no source prints the neuter for each number above 99. The sources give 1001 and 62 892, and "сто и две" (102) follows the CLDR rule. The neuter of a last 1 or 2 in the decimals, as in "нула цяло и едно" (0.1), also follows CLDR.
+Some of these forms follow only the CLDR rule, and the lexicon marks them SILVER. Above 99, the sources print the neuter of 1001 and 62 892, but not "сто и две" (102). They also do not print a last 1 or 2 in the decimals, as in "нула цяло и едно" (0.1).
 
 > Ванина Сумрова, ИБЕ БАН, «Не една и две грешки» (в. «Аз-буки», бр. 2, 2025; https://ibl.bas.bg/pishi_pravilno/ne-edna-i-dve-greshki/): of "петдесет и едно" and "двайсет и едно", which it corrects where a noun is meant: "се изговаря просто названието на числото, вместо да се има предвид броят на предметите, и числителното да се съгласува с рода на съществителното, което ги назовава"
 
