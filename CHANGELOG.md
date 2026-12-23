@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a2...4.33.3a1)
+
+**Merged pull requests:**
+
+- test: cover the examples of issues that read right [\#965](https://github.com/TigreGotico/numtag/pull/965) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: wrong readings and writer forms in 26 languages [\#957](https://github.com/TigreGotico/numtag/pull/957) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a1...4.33.2a2)
@@ -690,7 +699,6 @@
 
 - feat\(nb,ms\): second spellings for the Bokmål numeral 1 and the Malay zero and minus [\#658](https://github.com/TigreGotico/numtag/pull/658) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - ci: run the chronologia benchmark floors as a consumer check [\#654](https://github.com/TigreGotico/numtag/pull/654) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: written trailing zeros are read, and it and fr offer the decimals as one number [\#653](https://github.com/TigreGotico/numtag/pull/653) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.13.0a5](https://github.com/TigreGotico/numtag/tree/1.13.0a5) (2026-12-04)
 
@@ -704,10 +712,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a3...1.13.0a4)
 
-**Merged pull requests:**
-
-- docs\(nl,da\): quoted sources for the Dutch and Danish number words [\#650](https://github.com/TigreGotico/numtag/pull/650) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.13.0a3](https://github.com/TigreGotico/numtag/tree/1.13.0a3) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a2...1.13.0a3)
@@ -716,50 +720,25 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a1...1.13.0a2)
 
-**Merged pull requests:**
-
-- docs\(de\): quoted sources for the German fraction words, siebente and zwischen [\#649](https://github.com/TigreGotico/numtag/pull/649) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: strict xfails for issues 646 and 647 [\#648](https://github.com/TigreGotico/numtag/pull/648) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.13.0a1](https://github.com/TigreGotico/numtag/tree/1.13.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.12.0a1...1.13.0a1)
-
-**Merged pull requests:**
-
-- feat\(oc\): Occitan ordinals and fractions, written and read [\#643](https://github.com/TigreGotico/numtag/pull/643) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.12.0a1](https://github.com/TigreGotico/numtag/tree/1.12.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.1a1...1.12.0a1)
 
-**Merged pull requests:**
-
-- feat: a year form for German and a named quatre-vingts spelling for fr-CH [\#645](https://github.com/TigreGotico/numtag/pull/645) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.11.1a1](https://github.com/TigreGotico/numtag/tree/1.11.1a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.11.0a1...1.11.1a1)
-
-**Merged pull requests:**
-
-- fix\(es\): each -avo denominator names its own value [\#644](https://github.com/TigreGotico/numtag/pull/644) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.11.0a1](https://github.com/TigreGotico/numtag/tree/1.11.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.10.0a1...1.11.0a1)
 
-**Merged pull requests:**
-
-- feat\(ast\): Asturian ordinals to 199 and fractions, written and read [\#641](https://github.com/TigreGotico/numtag/pull/641) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.10.0a1](https://github.com/TigreGotico/numtag/tree/1.10.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.9.0a1...1.10.0a1)
-
-**Merged pull requests:**
-
-- feat: languages, writer\_languages and capabilities say what a language writes [\#639](https://github.com/TigreGotico/numtag/pull/639) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.9.0a1](https://github.com/TigreGotico/numtag/tree/1.9.0a1) (2026-12-04)
 
