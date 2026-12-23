@@ -123,7 +123,7 @@ class TestReasons(unittest.TestCase):
                                  ("Ces nombres sont premiers.", "fr-FR", "premiers"),
                                  ("Le premier jour.", "fr-FR", "premier"),
                                  ("Il sette è un numero primo.", "it", "primo"),
-                                 ("Chiamami prima di cena.", "it", "prima")):
+                                 ("La prima volta.", "it", "prima")):
             with self.subTest(text=text):
                 self.assertEqual([(m.text, m.value, m.reasons) for m in tag_numbers(text, lang) if m.text == word],
                                  [(word, "1", frozenset({Reason.HOMOGRAPH}))])

@@ -64,5 +64,7 @@ Lithuanian counts in the short scale: "trilijonas" is 10^12. Pass `scale="long"`
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+[../known-defects.md](../known-defects.md) lists wrong Lithuanian readings and spellings, with their issues. The list is not complete.
+
 ---
 [← Uralic and Turkic languages](uralic-turkic.md) · [Home](../index.md) · [Nepali →](ne.md)

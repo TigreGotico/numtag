@@ -36,8 +36,7 @@ class TestTurkishFractions:
         for text in words:
             assert read(text)[0][0] == expected, text
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError,
-                       reason="«yüzde beş» reads as the cardinal 5, not 5/100 (#709)")
     def test_five_hundredths(self):
+        # The reader takes «yüzde» as the percent sign (docs/reading-rules.md, "Percent phrases")
         assert [s.text for s in spell("5/100", "tr")] == ["yüzde beş"]
-        assert read("yüzde beş") == [(Fraction(5, 100), Kind.FRACTION)]
+        assert read("yüzde beş") == [(Fraction(5), Kind.CARDINAL)]

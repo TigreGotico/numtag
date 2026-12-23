@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `34`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `35`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -64,6 +64,8 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 |---|---|---|---|
 | `joiner` | The word that joins parts of a number | "e" | "and" |
 | `decimal_marker` | The words that start the fraction part | "vírgula" | "point" |
+| `whole_part_noun` | A noun that ends the whole part before a joiner and a fraction (eu "unitate"): the whole number and the fraction make one decimal when the denominator is a power of ten | empty | empty |
+| `whole_marker` | The decimal markers after which a part word can name a place, so a decimal counts no parts (bg "цяло", "запетая") | empty | empty |
 | `minus` | The words that make a number negative | "menos" | "minus", "negative" |
 | `minus_idioms` | Phrases where a minus word is no sign | "pelo menos" | empty |
 | `percent_phrase` | Phrases whose last word is the percent sign after a number | empty | empty |
@@ -71,6 +73,9 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `negative_particle` | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного") | empty | empty |
 | `number_noun` | Nouns that name a number, so the article word after them is the number ("o número um") | "número" | empty |
 | `number_name` | Names and set phrases that start with a number word and hold no number (fa "سه شنبه" for Tuesday, ru "одно и то же" for the same) | empty | empty |
+| `vague_before_count` | Vague words that take a word of `vague_count`, with an optional scale word, after them into the vague quantity (tr "birkaç on bin") | empty | empty |
+| `vague_after_count` | Vague words that take a word of `vague_count` before them into the vague quantity (tr "yüz binlerce") | empty | empty |
+| `vague_count` | The number words that the two lists above take (tr "on", "yüz") | empty | empty |
 | `article_one` | Articles that also mean one | "um", "uma" | "a", "an" |
 | `of` | The word after which a plural noun multiplies a scale noun | "de" | empty |
 | `fraction_of` | The word between a fraction and a collective | "de" | "of" |
@@ -78,6 +83,7 @@ Two optional settings tune Roman numerals. `roman_pronoun_letters` (default fals
 | `fraction_over`, `fraction_over_one`, `fraction_over_two` | A word or phrase between two cardinals that reads "a/b" aloud (eu "zati", ar "أجزاء من"); a phrase that stands for a numerator of 1 or 2 (ar "جزء من") | empty | empty |
 | `fraction_parts_of`, `fraction_part`, `fraction_per_hundred` | The words of a fraction that names the denominator first (bn "তিন ভাগের দুই ভাগ", "শতকরা দশ ভাগ") | empty | empty |
 | `class_noun` | A singular noun that names a class after a collective | "milhar" | empty |
+| `vague_of` | The word that joins a plural scale word to the scale word it counts, in `tag_vague_quantities` | "de", "of" | empty |
 | `half_unit` | Units of measure that a half before them halves | "quilo", "hora" | empty |
 | `abbreviation` | Number words that a period makes an abbreviation | "dez" | empty |
 | `lone_decimal_mark` | Marks that make the digits after them decimals at the start of a number | ",", "." | "." |
@@ -97,6 +103,7 @@ Each entry has a `word`, a `role` and a `source`. The role decides the other key
 | `collective` | the digit string of the group | "dúzia" is "12" |
 | `article_collective` | the digit string of the group, read only after the indefinite article. A count before the word reads alone | en "couple" is "2" in "a couple", and "one couple" is 1 |
 | `denominator` | the digit string of the denominator, or `scale_of`, a scale word whose power of ten is the denominator | "terço" is "3", and "billionth" has `scale_of` "billion" |
+| `ablative_denominator` | the digit string of the denominator; the count follows the word | eu "hamarretik" is "10", so "hamarretik zazpi" is 7/10 |
 | `ordinal` | the digit string of the position | "primeiro" is "1" |
 | `hundred_multiplier`, `scale_numeral`, `scale_noun` | a power of ten, as an integer | "mil" is 3 |
 | `scale_noun` of the -illion series | no `value`. `rank` gives the place in the series | "milhão" is rank 1, "bilião" rank 2 |
@@ -113,7 +120,7 @@ The effect carries through a chain of scale words ("nekoliko stotina tisuća"). 
 
 A number word before the vague word cancels it: "milijun više milijun" is two numbers, as "više" there means "plus". A digit string before it does not, except before a plural scale word. "3 milhões" is a count and a scale, so "3 milhões mil" is two numbers. A group that a joiner adds after the scale words keeps the number: "alguns mil e duzentos" is 1200, and "muitos mil milhões e duzentos mil" is 1000200000.
 
-The same entries feed `tag_vague_quantities` (read [api.md](api.md)). An entry whose word is a plural scale word or collective of the lexicon ("millions", "dezenas") gives a magnitude with the scale of that word. Every other entry gives an amount ("several", "muitos"). The flag `"ambiguous": true` gives the result a low confidence and `Reason.HOMOGRAPH`.
+The same entries feed `tag_vague_quantities` (read [api.md](api.md)). An entry whose word is a plural scale word or collective of the lexicon ("millions", "dezenas") gives a magnitude with the scale of that word. Every other entry gives an amount ("several", "muitos"). The flag `"ambiguous": true` gives the result a low confidence and `Reason.HOMOGRAPH`, and so does an ambiguous scale word in it ("several scores"). A vague word that stands before a scale word loses its own flag, because the scale word makes the quantity reading clear. The optional list `"not_after"` of an entry holds the words that make the entry no vague quantity when they stand right before it: en "many" lists "how". A plural scale word and the scale word after a `vague_of` word make one magnitude with the product of both scales: "milhares de milhões" is 10^9.
 
 These optional keys hold facts that the word form shows:
 

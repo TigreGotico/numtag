@@ -1383,14 +1383,8 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [],
-     "text": "vigesimotercer",
-     "value": "23"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 42
   }
@@ -2266,8 +2260,8 @@
   "fraction": {
    "examples": [],
    "failures": 0,
-   "not_written": 82,
-   "spellings": 0
+   "not_written": 0,
+   "spellings": 85
   },
   "negative": {
    "examples": [],
@@ -2278,8 +2272,8 @@
   "ordinal": {
    "examples": [],
    "failures": 0,
-   "not_written": 34,
-   "spellings": 0
+   "not_written": 24,
+   "spellings": 16
   }
  },
  "mwr": {

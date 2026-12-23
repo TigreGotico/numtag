@@ -118,6 +118,14 @@ class TestScaleNounsAboveATrillion(unittest.TestCase):
         # a half of 10^24 = 5 x 10^23, written as 5 and 23 zeros
         self.assertEqual(it("mezzo quadrilione"), [("mezzo quadrilione", "500000000000000000000000", C)])
 
+    def test_the_iardi_and_illioni_up_to_sistiliardo(self):
+        # long scale: triliardo 10^21, quintilione 10^30, sistilione 10^36, sistiliardo 10^39
+        for text, value in (("sette triliardi", "7" + "0" * 21), ("un quintilione", "1" + "0" * 30),
+                            ("un sistilione", "1" + "0" * 36),
+                            ("novecentonovantanove sistiliardi", "999" + "0" * 39)):
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [(text, value, C)])
+
 
 class TestMinus(unittest.TestCase):
     def test_meno_after_a_is_a_minus(self):
@@ -142,6 +150,14 @@ class TestHomographs(unittest.TestCase):
         self.assertEqual(read("20 per cento", "it"), [("20", "20", "cardinal")])
         # "per cento euro" is for a hundred euros
         self.assertEqual(read("l'ho venduto per cento euro", "it"), [("cento", "100", "cardinal")])
+
+    def test_a_number_that_starts_with_cento_after_per_stays_whole(self):
+        # 10 per 100 x 1000 = 100000 inhabitants; two for 100 + 20 = 120 euros
+        self.assertEqual(read("dieci per centomila abitanti", "it"),
+                         [("dieci", "10", "cardinal"), ("centomila", "100000", "cardinal")])
+        self.assertEqual(confidence("due per cento venti euro", "it"), [("due", 1.0), ("cento venti", 1.0)])
+        self.assertEqual(read("due per cento venti euro", "it"),
+                         [("due", "2", "cardinal"), ("cento venti", "120", "cardinal")])
 
     def test_sei_and_venti_alone_may_be_words(self):
         # "sei" may be "you are", "venti" "winds"
@@ -279,7 +295,6 @@ class TestCountBeforePluralOrdinalDenominator(unittest.TestCase):
         self.assertEqual(it("tre decimi"), [("tre decimi", "0.3", F)])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
 @pytest.mark.parametrize("text, expected", [
     ('novecentonovantanove sistiliardi', [('novecentonovantanove sistiliardi', '999000000000000000000000000000000000000000', C)]),
 ])
@@ -304,3 +319,10 @@ if __name__ == "__main__":
 def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
     from helpers import sure
     assert sure(text, lang) == [(text, expected, 0.4)]
+
+
+class TestDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/3 = 5/6
+        self.assertEqual(it("2,5 terzi"), [("2,5 terzi", "5/6", "fraction")])
+        self.assertEqual(it("due virgola cinque terzi"), [("due virgola cinque terzi", "5/6", "fraction")])

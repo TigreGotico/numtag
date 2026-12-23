@@ -32,11 +32,11 @@ uv pip install --prerelease=allow numtag
 
 `img/plot_benchmark_floors.py` makes this figure from `tests/hf_benchmark_floor.json`. The public dataset [TigreGotico/numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) holds sentences with their numbers, at the revision that the file pins. A gold row cites a source. An LLM wrote and checked each silver row. The benchmark has 1611 gold rows and 3252 silver rows for reading. Each bar is the row-weighted mean of the floors of its kinds. A floor is the lowest share of rows of one kind that CI accepts, so the true score is equal to the floor or higher. The label of each language gives its count of gold rows: a gold bar of 100 % on a few rows is weak evidence. The rules were tuned on these rows too, so the floors are in-sample and not held-out.
 
-Of 23576 spellings that `spell` writes in the 67 languages that numtag also reads, 22926 (97.2 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language and the known causes of each failure.
+Of 23677 spellings that `spell` writes in the 67 languages that numtag also reads, 23028 (97.3 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language, and [known-defects.md](known-defects.md) lists the defects that a strict xfail holds, with their issues.
 
 These limits apply:
 
-- 2357 source fields in 34 of the 77 lexicons are SILVER: no saved source gives the word or rule. A further 2164 source fields in 57 lexicons cite a source and mark one part SILVER.
+- 2357 source fields in 34 of the 77 lexicons are SILVER: no saved source gives the word or rule. A further 2169 source fields in 57 lexicons cite a source and mark one part SILVER.
 - 10 lexicons have no reader: af, am, fil, hy, ka, kk, km, lo, my, th. They are writer-only lexicons from CLDR RBNF ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `tag_numbers` raises `UnsupportedLanguageError` for them, and `capabilities` gives `reader` False.
 
 ## Scope
@@ -86,7 +86,8 @@ Read the pages in this order.
 |---|---|
 | [design.md](design.md) | Principles, tokenizer, lexicon, grammar, string arithmetic and determinism |
 | [benchmarks.md](benchmarks.md) | Accuracy against ovos-number-parser, with the commands |
-| [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back, per language and category, with the known causes |
+| [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back, per language and category |
+| [known-defects.md](known-defects.md) | Wrong readings and spellings, each with its open issue, from the strict xfails of the tests |
 
 ## Terms
 

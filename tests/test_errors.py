@@ -189,15 +189,20 @@ def test_a_form_that_the_writer_lacks_raises_unsupported_form_error():
         numtag.spell("3", "an", form=numtag.SpokenForm.ORDINAL)
 
 
-@pytest.mark.parametrize("lang", ["an", "mwl"])
-def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error(lang):
-    with pytest.raises(numtag.UnsupportedFormError, match=f"^{lang}: no fraction form$"):
-        numtag.spell("3/4", lang)
+def test_a_fraction_in_a_language_with_no_ordinal_raises_unsupported_form_error():
+    with pytest.raises(numtag.UnsupportedFormError, match="^an: no fraction form$"):
+        numtag.spell("3/4", "an")
 
 
 def test_a_language_with_no_fraction_words_raises_unsupported_form_error():
-    with pytest.raises(numtag.UnsupportedFormError, match="^mwl: no fraction form$"):
-        numtag.spell("3/4", "mwl")
+    with pytest.raises(numtag.UnsupportedFormError, match="^eo: no fraction form$"):
+        numtag.spell("3/4", "eo")
+
+
+def test_an_ordinal_past_the_maximum_of_the_form_raises_out_of_range_error():
+    """Ferreira, "Ls numarales" (2008), II.1: past ten the cardinal stands in place of the ordinal."""
+    with pytest.raises(numtag.OutOfRangeError, match="^mwl: no words name a number above 10$"):
+        numtag.spell("11", "mwl", form=numtag.SpokenForm.ORDINAL)
 
 
 def test_a_language_with_no_scientific_reading_raises_unsupported_form_error():
@@ -277,7 +282,7 @@ def test_a_value_that_is_no_number_raises_invalid_number_error(value, message):
     ("-3", "eu", {"case": "absolutive"}, "sign", r"^eu: case 'absolutive' has no form for -3$"),
     ("-3", "ar", {"form": "ordinal"}, "sign", r"^ordinals must be whole numbers from 1$"),
     ("2.5", "ar", {"form": "ordinal"}, "decimal", r"^ordinals must be whole numbers from 1$"),
-    ("0.5", "zh", {}, "decimal", r"^zh: no decimal word; a number with decimals has no reading$"),
+    ("0.5", "kk", {}, "decimal", r"^kk: no decimal word; a number with decimals has no reading$"),
     ("2.5", "en", {"decimals": "fraction"}, "decimal", r"^en: no fraction reading of decimals$"),
     ("1500", "zh", {"scientific": True}, "scientific", r"^zh: no scientific form$"),
 ])

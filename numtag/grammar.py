@@ -737,7 +737,14 @@ class Grammar:
                 continue
             digit_ends.update(end for end, _ in digits_after)
             for end, chunk in self.small(position, multiplied=False) + zeros + digits_after:
-                if parts and len(chunk) == 3:
+                # a first "one" is the decimal: "two point one half a year ago" is 2.1
+                if parts and len(chunk) == 3 or (parts or chunk != "1") and self._counts_next(end, chunk):
+                    continue
+                # a count before a part word that is no power of ten is a numerator,
+                # no decimal digit: "две целых три пятых" is 2 3/5
+                if self.lex.decimal_fractions and any(
+                        not e.ambiguous and e.value != digits.shift("1", len(e.value) - 1)
+                        for e in self._readings(end, "denominator")):
                     continue
                 if end not in best or parts + 1 < best[end][0]:
                     best[end] = (parts + 1, written + chunk, origin)
@@ -749,6 +756,19 @@ class Grammar:
             for start in starts:
                 found += [(start, end, written) for end, written in self._decimal_fraction(start)]
         return found
+
+    def _counts_next(self, end: int, chunk: str) -> bool:
+        """The words before ``end`` count the word at ``end``, so they are no
+        decimal digits: the one before a half ("drei Komma fünf ein halb" is
+        3.5 and 1/2; "zero point one quarter on quarter" stays 0.1), and a unit
+        that a hyphen joins to a hundreds word ("un coma vint i dos-cents" is
+        1.2 and 200)."""
+        if end >= len(self.tokens):
+            return False
+        if chunk == "1" and any(e.value == "2" and not e.plural and not e.ambiguous
+                                for e in self._readings(end, "denominator")):
+            return True
+        return self.tokens[end].gap == "-" and bool(self._readings(end, "hundred_multiplier"))
 
     def _plain_digits(self, i: int) -> str | None:
         """The ASCII digits of a digit string at ``i`` with no mark, suffix
@@ -1284,6 +1304,29 @@ class Grammar:
                       parts=_run_parts(run) + self._decimal_parts(last.end, start, end, fraction))
                 for start, end, fraction in self.decimal_digits(last.end)]
 
+    def decimal_count_tail(self, run: tuple[Group, ...]) -> list[Parse]:
+        """"dois vírgula cinco centésimas" is 2.5 hundredths, 0.025: a decimal
+        counts the parts of a plural part word after it. A part word that is
+        also a common noun takes no decimal: "2,5 quartos" are rooms. Nor does
+        one that is also a singular ordinal, tenths apart: nl "in 12,48 vierde" is a
+        time and a rank. Where a
+        part word after a decimal marker names the place of the decimals
+        ("три целых шесть седьмых" is 3 6/7), or the marker names the whole
+        part (bg "две цяло пет десети" is 2.5), no decimal counts parts. A
+        product with no finite decimal form is a fraction: 2.5 thirds is 5/6."""
+        if self.lex.decimal_fractions or not any(g.decimal for g in run):
+            return []
+        end = run[-1].end
+        found = []
+        if any(self._is_word(k, self.lex.whole_markers) for k in range(run[0].start, end)):
+            return found
+        for e in self._readings(end, "denominator"):
+            if e.plural and not e.ambiguous and (e.value.rstrip("0") == "1" or all(o.plural for o in self._part_ordinals(end))):
+                value = _sum(run) * Rational("1", e.value)
+                found.append(Parse(end + 1, value, decimal="/" not in value.canonical(),
+                                   parts=_run_parts(run) + _piece(Role.DENOMINATOR, end, end + 1, Rational(e.value))))
+        return found
+
     def fraction_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"dois e um terço" is 7/3, and "tiga dua-pertiga" 11/3 where the
         language puts no joiner before a part. Digits take no part without
@@ -1295,6 +1338,10 @@ class Grammar:
         starts = self._after_joiner(last.end, self.lex.joiner_before_half)
         if self.lex.joiner_after_decimal_marker != Joiner.NEVER and self._is_word(last.end, self.lex.decimal_markers):
             # "три целых и шесть седьмых": the whole part, its marker, a joiner and a fraction
+            starts += self._after_joiner(last.end + 1, self.lex.joiner_after_decimal_marker)
+        # "hogeita lau unitate eta bost hamarren": a noun for the whole part, a joiner and a fraction
+        whole_noun = self._is_word(last.end, self.lex.whole_part_nouns)
+        if whole_noun:
             starts += self._after_joiner(last.end + 1, Joiner.REQUIRED)
         for j in starts:
             # digits take no part without the joiner ("tiga dua-pertiga" is 11/3)
@@ -1305,11 +1352,15 @@ class Grammar:
                 continue
             # "três e um quarto"; "три целых и шесть седьмых" has the marker before the joiner
             parts = _run_parts(run) + tuple(
-                (Role.DECIMAL_MARK if self._is_word(k, self.lex.decimal_markers) else Role.JOINER, k, k + 1, None)
+                (Role.DECIMAL_MARK if self._is_word(k, self.lex.decimal_markers | self.lex.whole_part_nouns)
+                 else Role.JOINER, k, k + 1, None)
                 for k in range(last.end, j))
             # the whole part before the joiner makes the fraction clear: "três e um quarto"
             lone = self._lone_glued_denominator(j)
-            found += [replace(f, value=_sum(run) + f.value, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts)
+            found += [replace(f, value=_sum(run) + f.value, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
+                              # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
+                              decimal=f.decimal or whole_noun and j > last.end + 1
+                              and f.value.denominator.rstrip("0") == "1")
                       for f in self.fractions(j)]
             # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
             # also keeps "meio quilo" apart from the whole
@@ -1422,6 +1473,7 @@ class Grammar:
         found += self._lone_glued_denominator(i) + self._lone_denominator(i)
         found += self._over_fractions(i) + self._parts_of_fractions(i)
         found += self._compound_denominators(i)
+        found += self._denominator_first(i)
         if self._is_word(i, self.lex.articles):
             numerators.append((i + 1, "1"))
         one_is_fraction = bool(self.lex.ordinal_articles) and self.lex.one_before_ordinal_scale_is_fraction \
@@ -1465,6 +1517,12 @@ class Grammar:
                     continue
                 found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
                                    parts=count + below(end, end + 1, entry.value)))
+                # "ein halbes Viertel": the half of a part is one eighth
+                if self._readings(end, "half"):
+                    found += [Parse(end + 2, Rational(numerator, digits.multiply(entry.value, part.value)),
+                                    parts=count + below(end, end + 2, digits.multiply(entry.value, part.value)))
+                              for part in self._readings(end + 1, "denominator")
+                              if not part.plural and not part.ambiguous]
             found += [Parse(stop, Rational(numerator, value), parts=count + below(end, stop, value))
                       for stop, value in self._glued_compound_denominators(end)]
             # "tres vint-e-unens": a count above one and a plural ordinal of
@@ -1577,6 +1635,24 @@ class Grammar:
                           for run in Grammar(self.lex, words).cardinals(i)
                           if run[-1].end == k + 1 and not run[-1].decimal and _sum(run).is_whole()
                           and _whole(_sum(run)) != "0"]
+        return found
+
+    def _denominator_first(self, i: int) -> list[Parse]:
+        """A denominator in the ablative and the count after it: eu
+        "hamarretik zazpi" is 7/10. The count is smaller than the
+        denominator. With no count after it the word is no number, as in the
+        clock phrase "hirurak eta bostetik"."""
+        found = []
+        # "hogeita bostetik bi" is 2/25: a number before the word belongs to the denominator
+        number_words = self.lex.number_words
+        if i and (self.tokens[i - 1].is_digits or self.tokens[i - 1].norm in number_words):
+            return found
+        for entry in self._readings(i, "ablative_denominator"):
+            denominator = Rational(entry.value)
+            found += [Parse(end, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
+                            parts=_piece(Role.DENOMINATOR, i, i + 1, denominator)
+                            + _piece(Role.COUNT, i + 1, end, Rational(numerator)))
+                      for end, numerator in self.small(i + 1, nonzero=True) if _less(Rational(numerator), denominator)]
         return found
 
     def _over_fractions(self, i: int) -> list[Parse]:
@@ -1937,11 +2013,26 @@ class Grammar:
         return found
 
     def digit_ordinal(self, i: int) -> list[Parse]:
-        token = self.tokens[i]
-        if not (token.is_digits and (token.suffix or token.period_ordinal)) or not token.digits.isdigit():
+        """An ordinal in digits ("2e", "17."). The suffix on the last group
+        marks the whole number: "10 000e" is the ten-thousandth, also with
+        the locale's group mark, and with a space where the locale groups
+        digits with one."""
+        head, j = "", i
+        if self.lex.space_groups and re.fullmatch(r"[1-9][0-9]{0,2}", self._plain_digits(i) or ""):
+            head, j = self.tokens[i].latin, i + 1
+            while j < len(self.tokens) and self._space_group(j) and self._plain_digits(j):
+                head, j = head + self.tokens[j].latin, j + 1
+        token = self.tokens[j] if j < len(self.tokens) else None
+        if token is None or not (token.is_digits and (token.suffix or token.period_ordinal)):
             return []
-        value = Rational(digits.normalise(token.digits))
-        return [Parse(i + 1, value, Kind.ORDINAL, parts=_piece(Role.COUNT, i, i + 1, value))]
+        written = token.digits
+        if not head and re.fullmatch(rf"[1-9][0-9]{{0,2}}(?:{re.escape(self.lex.group_mark)}[0-9]{{3}})+", written):
+            written = written.replace(self.lex.group_mark, "")
+        if not written.isdigit() or head and not (
+                len(written) == 3 and token.gap.isspace() and len(token.gap) == 1):
+            return []
+        value = Rational(digits.normalise(head + written))
+        return [Parse(j + 1, value, Kind.ORDINAL, parts=_piece(Role.COUNT, i, j + 1, value))]
 
     # The whole number -------------------------------------------------
 
@@ -2156,6 +2247,7 @@ class Grammar:
                                parts=_run_parts(run)))
             found += self.collective_tail(run) + self.of_tail(run) + self.half_tail(run)
             found += self.decimal_tail(run) + self.fraction_tail(run) + self.half_collective_tail(run)
+            found += self.decimal_count_tail(run)
             found += self.case_fraction_tail(run)
             found += self.denominator_first_tail(run)
         # "jedna stotina" is also 1/100: the word for one rests on the homograph, as an article does

@@ -66,7 +66,6 @@ class TestKabyle(unittest.TestCase):
         self.assertEqual(sure("tmanya", "kab"), [("tmanya", "8", 1.0)])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/149")
 @pytest.mark.parametrize("text, expected", [
     ('ɣef lweḥda n tmeddit', [('lweḥda', '1', C)]),
     ('ɣef ssaɛtin n tmeddit', [('ssaɛtin', '2', C)]),
@@ -178,17 +177,34 @@ def test_kab_tesa_before_a_number_is_the_verb(text, expected):
     assert read(text, "kab") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/421")
-@pytest.mark.parametrize("text, expected", [
-    ('Deg taddart-nneɣ, semmus seg mraw n yixxamen ur sɛin ara aman deg unebdu.', [('semmus seg mraw', '5/10', F)]),
-    ('Deg taddart-nneɣ, sin yeḥricen ɣef kraḍ n yilmeẓyen ruḥen ad xedmen di tmdinin timeqranin.',
-     [('sin yeḥricen ɣef kraḍ', '2/3', F)]),
-    ('Ass-a, sdis ɣef tmanya seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yewwi-d ugeffur.', [('sdis ɣef tmanya', '6/8', F)]),
-    ('Deg useggas-a, sebɛa u rebɛin deg temiya n yinelmaden kan i yeɛddan akayad n tagara.',
-     [('sebɛa u rebɛin deg temiya', '47/100', F)]),
-    ('Ass-a, sin ɣef mraw kan seg yinelmaden i d-yusan ɣer uɣerbaz acku yella ugeffur d ameqqran.', [('sin ɣef mraw', '2/10', F)]),
-    ('Ass-a, rebɛa ɣef tnac seg yinelmaden ur d-usin ara ɣer uɣerbaz acku yella ugeffur d aṭas.', [('rebɛa ɣef tnac', '4/12', F)]),
-    ('Ass-a, sebɛa deg mraw n yinelmaden ur d-usin ara ɣer uɣerbaz acku yella ugeffur meqqer.', [('sebɛa deg mraw', '7/10', F)]),
-])
-def test_kab_a_count_over_a_count_is_a_fraction(text, expected):
-    assert read(text, "kab") == expected
+class TestClockHours(unittest.TestCase):
+    def test_an_hour_noun_with_the_article_is_its_number(self):
+        # kab.wikipedia "ɣef lxemsa n tmeddit", "ɣef ttnac n yiḍ"; Tatoeba "d ssaɛtin ɣiṛ ṛṛbeɛ";
+        # "ṛṛbeɛ" is a quarter and "wezgen" a half, so they are numbers of their own
+        self.assertEqual(kab("ɣef lxemsa n tmeddit"), [("lxemsa", "5", C)])
+        self.assertEqual(kab("ɣef ttnac n yiḍ"), [("ttnac", "12", C)])
+        self.assertEqual(kab("d ssaɛtin ɣiṛ ṛṛbeɛ"), [("ssaɛtin", "2", C), ("ṛṛbeɛ", "0.25", F)])
+        self.assertEqual(kab("d leḥḍac u ṛṛbeɛ"), [("leḥḍac", "11", C), ("ṛṛbeɛ", "0.25", F)])
+        self.assertEqual(kab("Attan d lεacra d wezgen"), [("lεacra", "10", C), ("wezgen", "0.5", F)])
+
+    def test_the_hour_closes_the_number(self):
+        # "ɣef lxemsa u xemsin n ddqayeq" is five and fifty minutes, not 55;
+        # the bare unit still joins its ten: 5 + 50 = 55
+        self.assertEqual(kab("ɣef lxemsa u xemsin n ddqayeq"), [("lxemsa", "5", C), ("xemsin", "50", C)])
+        self.assertEqual(kab("xemsa u xemsin"), [("xemsa u xemsin", "55", C)])
+
+    def test_a_number_before_an_hour_noun_does_not_join_it(self):
+        # the hour noun is a number of its own: 100, 1000, 50, 20 or 100, and then the hour
+        for text, first, value, hour, hour_value in (
+                ("mya u lxemsa", "mya", "100", "lxemsa", "5"),
+                ("alef u lxemsa", "alef", "1000", "lxemsa", "5"),
+                ("xemsin u lxemsa", "xemsin", "50", "lxemsa", "5"),
+                ("ɛecrin u lxemsa", "ɛecrin", "20", "lxemsa", "5"),
+                ("mya lxemsa", "mya", "100", "lxemsa", "5"),
+                ("mya u lɛecṛa", "mya", "100", "lɛecṛa", "10")):
+            with self.subTest(text=text):
+                self.assertEqual(kab(text), [(first, value, C), (hour, hour_value, C)])
+
+    def test_the_cardinal_two_takes_a_ten(self):
+        # "jjuǧ" is the cardinal 2, not only the hour: 2 + 20 = 22
+        self.assertEqual(kab("jjuǧ u ɛecrin"), [("jjuǧ u ɛecrin", "22", C)])

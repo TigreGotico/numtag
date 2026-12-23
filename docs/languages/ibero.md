@@ -12,13 +12,13 @@ numtag reads Spanish, Galician, Catalan, Asturian, Aragonese, Occitan and Mirand
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 237 | 235 |
+| Spanish | every `es` tag | `numtag/lexicon/es.json` | long | 243 | 241 |
 | Galician | every `gl` tag | `numtag/lexicon/gl.json` | long | 186 | 186 |
 | Catalan | every `ca` tag except `ca-ES-valencia` | `numtag/lexicon/ca.json` | long | 228 | 226 |
 | Asturian | every `ast` tag | `numtag/lexicon/ast.json` | long | 176 | 175 |
 | Aragonese | every `an` tag | `numtag/lexicon/an.json` | long | 153 | 153 |
 | Occitan | every `oc` tag | `numtag/lexicon/oc.json` | long | 174 | 174 |
-| Mirandese | every `mwl` tag | `numtag/lexicon/mwl.json` | long | 162 | 162 |
+| Mirandese | every `mwl` tag | `numtag/lexicon/mwl.json` | long | 173 | 173 |
 
 `ca-ES-valencia.json` extends `ca.json` with the main forms of the AVL Diccionari normatiu valencià ("huit", "dèsset", "desseté", "un quint"). It has no gold file.
 
@@ -72,7 +72,7 @@ The old spelling "diez y seis" is 16, and so are "diez y siete" to "diez y nueve
 
 > DPD "cardinales" §2: "Las grafías pluriverbales" "diez y seis" "son anticuadas y deben evitarse"
 
-Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un ciento" and "ciento por ciento" are 100. After a number, "por ciento" is the percent sign, and with no number before it ("tanto por ciento") it holds no number. "cien por cien" is also 100, because "por cien" is the percent sign after "cien". After any other number, "por cien" keeps its hundred, because the DPD accepts that form only for the whole: "el noventa por cien" is 90 and 100.
+Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un ciento" and "ciento por ciento" are 100. After a number, "por ciento" is the percent sign, and with no number before it ("tanto por ciento") it holds no number. "cien por cien" is also 100, because "por cien" is the percent sign after "cien". After any other number, "por cien" keeps its hundred, because the DPD accepts that form only for the whole: "el noventa por cien" is 90 and 100. The words after a percent phrase start a new number: "diez por ciento y cinco por ciento" is 10 and 5.
 
 ```python
 >>> [(m.text, m.value, m.confidence) for m in tag_numbers('Éramos ciento y la madre.', 'es')]
@@ -89,11 +89,41 @@ Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un c
 [('cien', '100')]
 >>> read('el noventa por cien', 'es')
 [('noventa', '90'), ('cien', '100')]
+>>> read('cien por cien y cinco por ciento', 'es')
+[('cien', '100'), ('cinco', '5')]
 ```
 
 > DPD "ciento" §2: "Quien hace un cesto hace ciento"
 
 > DPD "ciento" §3: "cuando el porcentaje expresa totalidad son igualmente válidas las expresiones ciento por ciento (preferida en América), cien por ciento y cien por cien (preferida en España)"
+
+## Spanish ordinals in one word
+
+A Spanish ordinal above the tenth is one word or two: "vigesimoprimero" and "vigésimo primero" are both 21. From the thirties, the two-word form is the usual one, and the DPD also accepts the one-word form:
+
+> "se consideran también válidas las grafías unitarias por la tendencia de estos ordinales a la cohesión prosódica y morfológica: trigesimoprimero(s)"
+
+The lexicon holds the one-word form of every ordinal from 11 to 99, in the masculine, the feminine, the plural and the apocope ("trigesimoprimer").
+
+```python
+>>> read('Boleros es el trigesimoprimer álbum de estudio del cantautor mexicano Juan Gabriel.', 'es')
+[('trigesimoprimer', '31')]
+>>> read('El corredor llegó en el puesto decimonono.', 'es')
+[('decimonono', '19')]
+```
+
+## A decimal count of parts
+
+A decimal before a plural part word counts its parts, as a whole count does: "dos punto cinco décimas" is 2.5 x 1/10 = 0.25. A product with no finite decimal form is a fraction, so "2,5 terços" is 5/6. A part word that the lexicon marks as a common noun takes no decimal ("2,5 quartos" are rooms), and neither does a word other than a tenth, a hundredth or a thousandth that is also a singular ordinal (nl "in 12,48 vierde" is a time and a rank). A word with no such mark does: en "2.5 quarters" is 0.625, as "2 quarters" is 0.5. No decimal counts parts in a language where a part word names the place of the decimals, after a marker that names the whole part (bg "цяло", sk "celé", hu "egész"), or after the comma word of bg ("запетая") and sk ("čiarka").
+
+```python
+>>> read('dos punto cinco décimas', 'es')
+[('dos punto cinco décimas', '0.25')]
+>>> read('2,5 terços', 'pt-PT')
+[('2,5 terços', '5/6')]
+>>> read('две цяло и пет десети', 'bg')
+[('две цяло и пет десети', '2.5')]
+```
 
 ## Examples from the gold rows
 
@@ -217,6 +247,26 @@ Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco"
 > RAE-ASALE, Diccionario panhispánico de dudas, 2.ª edición, "punto": "En algunas áreas hispanohablantes, separa la parte entera de la parte decimal en los números escritos con cifras: π = 3.1416… En España y amplias zonas de América se usa para ello la coma (→ coma2, 5): π = 3,1416… Ambas opciones son válidas de acuerdo con la normativa internacional."
 
 > Sociedad Española de Astronomía, "¿Punto o coma?": "hasta 2010 recomendaban la coma (Diccionario panhispánico de dudas, 2005) mientras que ahora recomiendan el punto".
+
+## Mirandese ordinals and fractions
+
+Mirandese uses the ordinals 1 to 10. Past ten, the cardinal stands in their place, so `spell` writes the ordinals 1 to 10 and raises `OutOfRangeError` above 10. The reader also reads the forms in "-eno" ("onzeno", "binteno"). A fraction is the cardinal and the part word: "meio", "tércio", and the ordinal from 4 to 10. Over more than 10, the part word is the cardinal and "abos". "ua quarta parte" also reads as 1/4.
+
+```python
+>>> from numtag import spell
+>>> [s.text for s in spell('8', 'mwl', form='ordinal')]
+['uitabo', 'outabo']
+>>> [s.text for s in spell('3/4', 'mwl')]
+['trés quartos', 'trés quartas partes']
+>>> read('Quedou cun trés quartas partes.', 'mwl')
+[('trés quartas partes', '0.75')]
+```
+
+> Amadeu Ferreira, "Ls numarales" (2008), II.1: "Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula mesma funcion"; IV: "Tirando metade, meio i tércio, ls numarales fracionários formán-se acrecentando la palabra parte al númaro ourdinal".
+
+> J. Leite de Vasconcellos, Estudos de Philologia Mirandesa I (1900), §190, p. 351: "prumeiro", "treceiro, terceiro", "sétimo ou sétemo", "nono"; "O povo faz pouco uso dos ordinaes."
+
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
 ---
 [← Portuguese](pt.md) · [Home](../index.md) · [French →](fr.md)

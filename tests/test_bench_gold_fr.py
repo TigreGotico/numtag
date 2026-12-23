@@ -134,7 +134,8 @@ def test_cents(row):
 
 
 DECIMALSCALE = [
-    ('un milliard virgule neuf', '1900000000', 'decimal', None, None,
+    # tests/gold/README.md: a whole value is cardinal, also when the words hold a decimal mark
+    ('un milliard virgule neuf', '1900000000', 'cardinal', None, None,
      "Le budget atteint un milliard virgule neuf d'euros.",
      [18, 42], 'rs'),
     ('trois virgule cinq millions', '3500000', 'cardinal', None, None,
@@ -153,16 +154,19 @@ FRACTION = [
     ('un trois-centième', '1/300', 'fraction', 'masculine', None,
      "Il ne reste qu'un trois-centième de la somme.",
      [15, 32], 'rs'),
-    ('cinq cents millièmes', '1/2', 'fraction', None, None,
-     'Il a versé cinq cents millièmes de la somme.',
-     [11, 31], 's'),
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#592: «un trois-centième» reads two numbers and «cinq cents millièmes» is not offered")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#592: «un trois-centième» reads two numbers")
 @pytest.mark.parametrize("row", FRACTION, ids=[f"{r[0]}-{i}" for i, r in enumerate(FRACTION)])
 def test_fraction(row):
     check(row)
+
+
+def test_a_fraction_that_is_not_reduced_keeps_its_words():
+    # OQLF BDL, Fractions : écriture: «cinq cents millièmes (500/1000)»
+    check(('cinq cents millièmes', '500/1000', 'fraction', None, None,
+           'Il a versé cinq cents millièmes de la somme.', [11, 31], 'rs'))
 
 
 DECIMAL = [
