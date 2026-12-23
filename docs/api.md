@@ -548,7 +548,7 @@ It returns every accepted spelling of `value` in the language, best first. The f
 
 | Argument | Meaning |
 |---|---|
-| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero") |
+| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero". A fraction "n/m" reads as a fraction) |
 | `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none reads the default. Any other value raises `ValueError` |
 | `case` | A case name that the lexicon lists. Any other case raises `ValueError` |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it |
@@ -624,6 +624,7 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 | `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
+| `spell("1.00", "ja", form=SpokenForm.DIGITS)`, written decimals in a language with no decimal word | `UnsupportedFormError`, `missing="decimal"` | `ja: no decimal word; a number with decimals has no reading` |
 | `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError`, `missing="scientific"` | `zh: no scientific form` |
 | `spell("-1", "kab")`, a language with no minus word | `UnsupportedFormError`, `missing="sign"` | `rule set 'cardinal' has no rule for negative numbers` |
 | `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |

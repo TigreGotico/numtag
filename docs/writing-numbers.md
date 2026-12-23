@@ -19,7 +19,7 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 
 | Argument | Meaning |
 |---|---|
-| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero") |
+| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero". A fraction "n/m" reads as a fraction) |
 | `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none reads the default. Any other value raises `ValueError` |
 | `case` | A case name that the lexicon lists. Any other case raises `ValueError` |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it |

@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,10 +85,20 @@ STEPS = [
 ]
 
 
+def content(path: Path) -> bytes:
+    """The bytes to compare. A .gz file gives its unpacked bytes: the packed ones depend on the Python version.
+    A damaged one gives its packed bytes, which no fresh build equals."""
+    packed = path.read_bytes()
+    if path.suffix != ".gz":
+        return packed
+    try:
+        return gzip.decompress(packed)
+    except (OSError, EOFError, zlib.error):
+        return packed
+
+
 def files(root: Path, patterns: list[str]) -> dict[str, bytes]:
-    """The content of each file. A .gz file gives its unpacked bytes: the packed ones depend on the Python version."""
-    return {str(p.relative_to(root)): gzip.decompress(p.read_bytes()) if p.suffix == ".gz" else p.read_bytes()
-            for pattern in patterns for p in sorted(root.glob(pattern))}
+    return {str(p.relative_to(root)): content(p) for pattern in patterns for p in sorted(root.glob(pattern))}
 
 
 def run(commands: list[list[str]], cwd: Path, env: dict) -> int:
