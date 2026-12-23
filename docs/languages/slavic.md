@@ -197,6 +197,42 @@ Ukrainian and Czech also name the higher powers. A name in "-ильйон" or "-
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
+## Bulgarian numbers with no noun
+
+The Bulgarian words for 1 and 2 change with the gender: "един", "една", "едно" and "два", "две", "две". With no `gender`, [`spell`](../writing-numbers.md) writes the neuter, the form of a number that counts nothing. For a number that counts something, pass the gender of the noun, also when the text leaves the noun out.
+
+| The number | `gender` | 21 |
+|---|---|---|
+| stands alone, as the number of a menu item or in a sum | none | двайсет и едно |
+| counts a masculine noun: "лева" | `"masculine"` | двайсет и един |
+| counts a feminine noun: "минути", also in the time "шест и двайсет и една" | `"feminine"` | двайсет и една |
+| counts a neuter noun: "евро" | `"neuter"` | двайсет и едно |
+
+```python
+>>> from numtag import spell
+>>> [spell(n, "bg", first=True)[0].text for n in ("1", "2", "21")]
+['едно', 'две', 'двайсет и едно']
+>>> [spell("21", "bg", gender=gender, first=True)[0].text for gender in ("masculine", "feminine", "neuter")]
+['двайсет и един', 'двайсет и една', 'двайсет и едно']
+```
+
+The words "хиляда" (thousand) and "милион" (million) set the gender of their own count: "две хиляди" and "два милиона", with any `gender`. The `gender` of the call changes only the last word: 2002 with `gender="masculine"` is "две хиляди и два".
+
+Pass no `gender` for a value that reads with "цяло" (whole), also before a noun. The whole part counts the neuter "цяло", so the number of "2,5 лева", `"2.5"` for `spell`, is "две цяло и пет". A masculine or a feminine `gender` gives a wrong whole part, "два цяло и пет" for 2.5 and "една цяло и пет" for 1.5 ([#745](https://github.com/TigreGotico/numtag/issues/745)). A value such as `"2.00"` reads as the whole number 2, so it takes the gender of the noun.
+
+```python
+>>> spell("2.5", "bg", first=True)[0].text
+'две цяло и пет'
+```
+
+Some of these forms follow only the CLDR rule, and the lexicon marks them SILVER. Above 99, the sources print the neuter of 1001 and 62 892, but not "сто и две" (102). They also do not print a last 1 or 2 in the decimals, as in "нула цяло и едно" (0.1).
+
+> Ванина Сумрова, ИБЕ БАН, «Не една и две грешки» (в. «Аз-буки», бр. 2, 2025; https://ibl.bas.bg/pishi_pravilno/ne-edna-i-dve-greshki/): of "петдесет и едно" and "двайсет и едно", which it corrects where a noun is meant: "се изговаря просто названието на числото, вместо да се има предвид броят на предметите, и числителното да се съгласува с рода на съществителното, което ги назовава"
+
+> CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %spellout-numbering "0: =%spellout-cardinal-neuter=;"
+
+> P. Kancheva, «Числително име», Medical University Sofia, 2016 (https://deos.mu-sofia.bg/sector_bulgarian_programs/materiali/grammar/7%20numerale.pdf): "1001 хиляда и едно", "62 892 шестдесет и две хиляди осемстотин деветдесет и две", "1.25 - едно цяло и двадесет и пет", "2.365 - две цяло и триста шестдесет и пет"
+
 ## Croatian "jedna stotina"
 
 Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hundred, and "stotìna" is the hundredth part, so "jedna stotina" is 100 or 1/100. The phrase reads the frequent count 100 at the score of a homograph, as "A score" does in English. A count above one keeps the sure reading.

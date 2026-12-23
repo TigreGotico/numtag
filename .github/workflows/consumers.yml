@@ -18,6 +18,11 @@ on:
       - 'numtag/lexicon/**'
       - 'numtag/*.py'
 
+# A newer push cancels the older run of the same pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   consumer:
     name: ${{ matrix.repo }}

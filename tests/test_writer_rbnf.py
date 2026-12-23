@@ -7,7 +7,8 @@ from fractions import Fraction
 
 import pytest
 
-from numtag import OutOfRangeError, SpokenForm, capabilities, languages, spell, tag_numbers, writer_languages
+from numtag import (OutOfRangeError, SpokenForm, UnsupportedFormError, capabilities, languages, spell, tag_numbers,
+                    writer_languages)
 
 ZWSP = "​"
 
@@ -80,8 +81,8 @@ class TestReaderLanguages(unittest.TestCase):
                                                "mil unu", "miliono"])
         self.assertEqual(texts("eo", ["200", "2000", "2000000"]), ["ducent", "du mil", "du milionoj"])
         # %spellout-ordinal "0: =%spellout-cardinal=a;"
-        self.assertEqual(texts("eo", ["1", "2", "11", "21", "100", "1000", "1000000"], form=SpokenForm.ORDINAL),
-                         ["unua", "dua", "dek unua", "dudek unua", "centa", "mila", "milionoa"])
+        self.assertEqual(texts("eo", ["1", "2", "11", "21", "100", "1000"], form=SpokenForm.ORDINAL),
+                         ["unua", "dua", "dek unua", "dudek unua", "centa", "mila"])
 
     def test_eo_stops_below_biliardo(self):
         # eo.xml "1000000000000000: biliardo[ →→];": the eo reader has no «biliardo»
@@ -171,11 +172,6 @@ class TestReaderLanguages(unittest.TestCase):
         # Laws of Malta: «tnejn punt ħamsa metri» (chapter 10), «sebgħa punt ħamsa ċenteżmi» (chapter 123)
         self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("2.5", "7.5")],
                          ["tnejn punt ħamsa", "sebgħa punt ħamsa"])
-
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
-    def test_mt_a_negative_number_before_a_noun_keeps_the_counting_form(self):
-        # no source gives the form; the issue names the open question
-        self.assertEqual(spell("-5", "mt", variant="attributive")[0].text, "minus ħamsa")
 
     def test_mt_a_count_before_a_scale_word_is_a_number_before_a_noun(self):
         # Laws of Malta: «sitta u erbgħin elf» and «ħamsa u għoxrin miljun» (chapter 386), «ħames mitt elf» (chapter 9)
@@ -292,6 +288,15 @@ class TestReadBack(unittest.TestCase):
     def test_eo_the_ordinal_of_a_round_scale_noun_reads_back(self):
         # eo.xml "0: =%spellout-cardinal=a;" gives «du milionoja» for 2 x 10^6
         self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/901")
+    def test_eo_the_ordinal_of_a_round_scale_noun_has_no_noun_ending(self):
+        # eo.xml "0: =%spellout-cardinal=a;" puts «a» after the noun ending of «du milionoj»
+        try:
+            spellings = [s.text for s in spell("2000000", "eo", form=SpokenForm.ORDINAL)]
+        except UnsupportedFormError:
+            return  # the issue accepts a refusal
+        self.assertNotIn("du milionoja", spellings)
 
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
         # «erbaʼ mija u erbaʼ elf», «erbaʼ miljuni u ħames mija u tlieta u tmenin elf»

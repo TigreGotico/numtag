@@ -7,11 +7,11 @@ on:
     branches: [dev]
   workflow_dispatch:
 
-# A push run is keyed by branch, so a newer push cancels the older one.
-# Every other run gets its own group and is never cancelled.
+# A newer push cancels the older run of the same pull request or branch.
+# A manual run gets its own group and is never cancelled.
 concurrency:
-  group: build-tests-${{ github.event_name == 'push' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  group: build-tests-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   build:

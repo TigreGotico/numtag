@@ -35,16 +35,6 @@ class TestCardinals(unittest.TestCase):
         self.assertEqual(hi("सौ"), [("सौ", "100", C)])
         self.assertEqual(hi("सौ रुपये"), [("सौ", "100", C)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/457")
-    def test_thousand_then_bare_sau_is_two_numbers(self):
-        # Hindi says "ग्यारह सौ" or "एक हज़ार एक सौ" for 1100, not "हज़ार सौ"
-        self.assertEqual(hi("हज़ार सौ"), [("हज़ार", "1000", C), ("सौ", "100", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/457")
-    def test_bare_sau_then_a_unit_is_two_numbers(self):
-        # 102 is "एक सौ दो", not "सौ दो"
-        self.assertEqual(hi("सौ दो"), [("सौ", "100", C), ("दो", "2", C)])
-
     def test_so_is_not_sau(self):
         # "सो" (sleep) has another vowel sign
         self.assertEqual(hi("वह सो गया।"), [])

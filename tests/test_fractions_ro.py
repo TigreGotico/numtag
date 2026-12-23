@@ -97,7 +97,7 @@ DE = "#548: the reader does not take \"de\" between a count of 20 or more and a 
 def writer_rows():
     for denominator in [*range(2, 21), 100, 1000, 1000000]:
         for numerator in dict.fromkeys([1, 2, 3, denominator - 1]):
-            if numerator == denominator:
+            if numerator == denominator or numerator == 999999:  # 999999: the writer test below
                 continue
             reason = None
             if denominator == 2:
@@ -112,6 +112,11 @@ def writer_rows():
 def test_the_reader_reads_the_fraction_that_the_writer_writes(numerator, denominator):
     words = spell(f"{numerator}/{denominator}", "ro")[0].text
     assert fractions(words) == [((0, len(words)), Fraction(numerator, denominator), Kind.FRACTION)], words
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#548: the writer drops «de mii» from a numerator of six digits")
+def test_the_writer_spells_a_numerator_of_six_digits_as_the_cardinal():
+    assert spell("999999/1000000", "ro")[0].text == "nouă sute nouăzeci și nouă de mii nouă sute nouăzeci și nouă de milionimi"
 
 
 @pytest.mark.parametrize("numerator,denominator,words", [

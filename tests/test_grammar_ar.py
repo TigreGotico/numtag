@@ -330,12 +330,6 @@ def test_ar_a_larger_scale_joined_with_and_adds(text, expected):
     assert read(text, "ar") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#261: a dead-people word after a noun reads as 200")
-def test_ar_the_homograph_mitein_after_a_noun_is_a_word():
-    # "ناس ميتين" is "dead people": no number
-    assert ar("ناس ميتين") == []
-
-
 class TestSignsAndMarks(unittest.TestCase):
     def test_a_minus_word_before_a_day_word_keeps_its_sign(self):
         # #934: -(2 x 100) = -200

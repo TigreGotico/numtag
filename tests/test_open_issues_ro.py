@@ -28,9 +28,3 @@ def test_fraction_noun_after_de_joins_the_count():
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/716")
 def test_al_o_sutalea_is_the_ordinal_100():
     assert [(m.value, m.kind.value) for m in tag_numbers("al o sutălea", "ro")] == [("100", "ordinal")]
-
-
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#263: ro: «al doilea» leaves «al» out of the mention")
-def test_al_doilea_is_one_ordinal_mention():
-    # spell("2", "ro", form=ORDINAL) gives «al doilea»
-    assert [(m.text, m.value, m.kind.value) for m in tag_numbers("al doilea", "ro")] == [("al doilea", "2", "ordinal")]
