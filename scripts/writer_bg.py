@@ -22,6 +22,8 @@ IBL1 = ("ИБЕ БАН, Езикови справки, «Числителни и
 IBL2 = ("ИБЕ БАН, Езикови справки, «Числителни имена», page 2 (" + PAPERS + "ibl_ezikovi_spravki_chislitelni_p2.txt)")
 IBL_NAME = ("Ванина Сумрова, ИБЕ БАН, «Не една и две грешки» (в. «Аз-буки», бр. 2, 2025; "
             "https://ibl.bas.bg/pishi_pravilno/ne-edna-i-dve-greshki/)")
+KANCHEVA = ("P. Kancheva, «Числително име», Medical University Sofia, 2016 (https://deos.mu-sofia.bg/"
+            "sector_bulgarian_programs/materiali/grammar/7%20numerale.pdf)")
 BGWIKI = "bg.wikipedia, «Числително име» (" + PAPERS + "bgwiki_chislitelno_ime.txt)"
 BGWIKI_NUMBER = "bg.wikipedia, «Число в българския език» (https://bg.wikipedia.org/wiki/Число_в_българския_език)"
 WIKT = "Wiktionary (en), Bulgarian, «{}» (" + PAPERS + "enwikt_bg_{}.txt)"
@@ -44,8 +46,9 @@ NEUTER = ("The default is the neuter, the form of a number that counts no noun: 
           + ": of \"петдесет и едно\" and \"двайсет и едно\", which it corrects where a noun is meant: \"се изговаря просто "
           "названието на числото, вместо да се има предвид броят на предметите, и числителното да се съгласува с рода на "
           "съществителното, което ги назовава\": the neuter is the name of the number, and "
-          "a number whose noun is only meant takes the gender of that noun. SILVER: \"сто и две\" and the other compounds "
-          "above 99 follow CLDR")
+          "a number whose noun is only meant takes the gender of that noun; " + KANCHEVA + ": \"1001 хиляда и едно\", "
+          "\"62 892 шестдесет и две хиляди осемстотин деветдесет и две\". SILVER: \"сто и две\" and the other "
+          "compounds above 99 follow CLDR")
 JOINER = (BGWIKI + ": \"тридесет и три, сто тридесет и три, хиляда сто тридесет и три\"; " + IBL1 + ": \"осемдесет и една "
           "хиляди триста и два лева\"; " + CLDR + ", %%spellout-cardinal-masculine-and \"0: и =%spellout-cardinal-masculine=;\", "
           "\"21: <%spellout-cardinal-masculine<йсет >>;\", \"100: =%spellout-cardinal-masculine=;\": \"и\" stands before the "
@@ -85,9 +88,10 @@ PART_SILVER = ("SILVER: no saved text prints a part from 11 to 20 or of a round 
                "\"препоръчва употребата на по-кратката форма: шестнайсет\") and the long one is a variant (\"и двата варианта са правилни\")")
 DECIMAL = (CLDR + ", %spellout-cardinal-neuter \"x.x: << цяло и >>;\": the whole part, \"цяло и\", then the decimals. "
            "The whole part takes the neuter count of that rule set, which agrees with the neuter «цяло», and the decimals "
-           "read as one number after a zero word for each leading zero (\"две цяло и двайсет и пет\", \"две цяло и нула "
-           "пет\"). SILVER: no saved text prints a decimal in words. A call with a gender writes the whole part in that "
-           "gender (\"два цяло\"), as the rule set of each gender does in CLDR; the agreeing count is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
+           "read as one number: " + KANCHEVA + ": \"1.25 - едно цяло и двадесет и пет\", \"2.365 - две цяло и триста "
+           "шестдесет и пет\". SILVER: a zero word stands for each leading zero (\"две цяло и нула пет\"), and a last 1 "
+           "or 2 of the decimals is neuter as in CLDR (\"нула цяло и едно\"). A call with gender=\"masculine\" writes "
+           "\"два цяло\", as the masculine rule set of CLDR does; the agreeing count is issue #745. ICU reads the digits after \"x.x\" one by one; the writer reads them as one number, which the reader of this lexicon reads")
 NEGATIVE = CLDR + ", %spellout-cardinal-masculine \"-x: минус >>;\" and %spellout-ordinal-masculine \"-x: минус >>;\""
 ZERO = (CLDR + ", %spellout-cardinal-masculine \"0: нула;\". CLDR %spellout-ordinal-masculine writes the cardinal "
         "\"нула\" for 0 and no source gives an ordinal of 0, so the ordinal form starts at 1")

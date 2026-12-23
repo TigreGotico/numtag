@@ -216,11 +216,22 @@ The Bulgarian words for 1 and 2 change with the gender: "един", "една", 
 ['двайсет и един', 'двайсет и една', 'двайсет и едно']
 ```
 
-The words "хиляда" (thousand) and "милион" (million) set the gender of their own count: "две хиляди" and "два милиона", with any `gender`.
+The words "хиляда" (thousand) and "милион" (million) set the gender of their own count: "две хиляди" and "два милиона", with any `gender`. The `gender` of the call changes only the last word: 2002 with `gender="masculine"` is "две хиляди и два".
+
+Pass no `gender` for a decimal, also before a noun. Its whole part counts the neuter "цяло" (whole), so "2,5 лева" is "две цяло и пет лева". With `gender="masculine"` the whole part is wrong, "два цяло и пет" ([#745](https://github.com/TigreGotico/numtag/issues/745)).
+
+```python
+>>> spell("2.5", "bg", first=True)[0].text
+'две цяло и пет'
+```
+
+SILVER: no source prints the neuter for each number above 99. The sources give 1001 and 62 892, and "сто и две" (102) follows the CLDR rule. The neuter of a last 1 or 2 in the decimals, as in "нула цяло и едно" (0.1), also follows CLDR.
 
 > Ванина Сумрова, ИБЕ БАН, «Не една и две грешки» (в. «Аз-буки», бр. 2, 2025; https://ibl.bas.bg/pishi_pravilno/ne-edna-i-dve-greshki/): of "петдесет и едно" and "двайсет и едно", which it corrects where a noun is meant: "се изговаря просто названието на числото, вместо да се има предвид броят на предметите, и числителното да се съгласува с рода на съществителното, което ги назовава"
 
 > CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml), %spellout-numbering "0: =%spellout-cardinal-neuter=;"
+
+> P. Kancheva, «Числително име», Medical University Sofia, 2016 (https://deos.mu-sofia.bg/sector_bulgarian_programs/materiali/grammar/7%20numerale.pdf): "1001 хиляда и едно", "62 892 шестдесет и две хиляди осемстотин деветдесет и две", "1.25 - едно цяло и двадесет и пет", "2.365 - две цяло и триста шестдесет и пет"
 
 ## Croatian "jedna stotina"
 
