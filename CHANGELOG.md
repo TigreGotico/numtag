@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a1...4.33.2a2)
+
+**Merged pull requests:**
+
+- ci: a new push cancels the older runs of its pull request [\#959](https://github.com/TigreGotico/numtag/pull/959) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.33.2a1](https://github.com/TigreGotico/numtag/tree/4.33.2a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a2...4.33.2a1)
@@ -756,10 +764,6 @@
 ## [1.9.0a1](https://github.com/TigreGotico/numtag/tree/1.9.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a2...1.9.0a1)
-
-**Merged pull requests:**
-
-- feat: tag\_mixed\_measures joins a whole number, a unit and a fraction [\#638](https://github.com/TigreGotico/numtag/pull/638) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.8.0a2](https://github.com/TigreGotico/numtag/tree/1.8.0a2) (2026-12-04)
 
