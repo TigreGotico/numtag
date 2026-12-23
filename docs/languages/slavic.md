@@ -248,7 +248,7 @@ Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hun
 
 ## Slovene numbers with no noun
 
-The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`](../writing-numbers.md) writes the feminine, the form of a number that stands alone, as a digit of a telephone number, a term of a sum or a year: "ena, dve, tri, štiri". For a number that counts something, pass the gender of the noun. `spell` writes only the number, and the caller adds the noun.
+The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`](../writing-numbers.md) writes the feminine, the form of a number that stands alone, as when you count aloud, read a sum or name a year: "ena, dve, tri, štiri". For a number that counts something, pass the gender of the noun. `spell` writes only the number, and the caller adds the noun: "dve" and "uri" for 2 hours, "trije" and "evri" for 3 euros.
 
 | The number | `gender` | 1, 2, 3, 4 |
 |---|---|---|
@@ -257,7 +257,7 @@ The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`]
 | counts a feminine noun: "ura" (hour) | `"feminine"` | ena, dve, tri, štiri |
 | counts a neuter noun: "mesto" (town) | `"neuter"` | eno, dve, tri, štiri |
 
-Many speakers count "ena, dva, tri". The dictionary SSKJ and the spelling manual SP name the number "dve", and three other reference works give both "dve" and "dva". A call with no `gender` gives "dva" as the second spelling. `variant="dva"` picks it, and works only with no `gender`.
+Many speakers count "ena, dva, tri". The dictionary SSKJ and the spelling manual SP name the number "dve", and three other reference works give both "dve" and "dva". A call with no `gender` gives "dva" as the second spelling. `variant="dva"` picks it, and works only with no `gender`. In the example, `first=True` keeps only the first spelling.
 
 ```python
 >>> from numtag import spell
@@ -277,7 +277,7 @@ Some words fix the form of 2 inside a number, and no `gender` changes it: "dvain
 
 > «Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf): "SSKJ in SP pa ponujata samo obliko ‘dve’", "trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’"
 
-> CLDR RBNF sl, %spellout-cardinal-feminine-accusative: "2: dve;", "100: sto[ >>];", "1000: tisoč[ >>];". The two guides print 2 and 2002. The forms of 102, "sto dve", and 1002, "tisoč dve", come from these rules.
+> CLDR RBNF sl, %spellout-cardinal-feminine-accusative: "2: dve;", "100: sto[ >>];", "1000: tisoč[ >>];". The guide of Lektorsko društvo prints the words for 2 and 2002. The forms of 102, "sto dve", and 1002, "tisoč dve", come from these rules.
 
 ## Decimal digits before a part word
 
