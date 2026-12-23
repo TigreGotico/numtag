@@ -1,8 +1,20 @@
 # Changelog
 
+## [4.33.1a2](https://github.com/TigreGotico/numtag/tree/4.33.1a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
+
+**Merged pull requests:**
+
+- docs: known defects list results that the issue, the gold and the rulings support [\#923](https://github.com/TigreGotico/numtag/pull/923) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.33.1a1](https://github.com/TigreGotico/numtag/tree/4.33.1a1) (2026-12-23)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a1...4.33.1a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a2...4.33.1a1)
+
+## [4.33.0a2](https://github.com/TigreGotico/numtag/tree/4.33.0a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a1...4.33.0a2)
 
 **Merged pull requests:**
 
@@ -752,10 +764,6 @@
 ## [1.8.0a1](https://github.com/TigreGotico/numtag/tree/1.8.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.7.0a1...1.8.0a1)
-
-**Merged pull requests:**
-
-- feat: tag\_digit\_runs reads a run of spoken digits with its leading zeros [\#635](https://github.com/TigreGotico/numtag/pull/635) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.7.0a1](https://github.com/TigreGotico/numtag/tree/1.7.0a1) (2026-12-04)
 
