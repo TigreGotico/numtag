@@ -627,7 +627,7 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 | `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |
 | `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `UnsupportedFormError`, `missing="form"` | `ordinals must be whole numbers from 1` |
 | `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: no words name a number above 999999999999999999999999999999999` |
-| `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999` |
+| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999999` |
 | `spell("1/0", "en")` | `InvalidNumberError` | `denominator is zero: 1/0` |
 | `spell("+5", "en")` | `InvalidNumberError` | `'+5' is not a digit string` |
 | `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |

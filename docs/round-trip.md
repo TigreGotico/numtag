@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 29 of 67 languages every spelling reads back. The lowest are ro at 78.5 %, el at 85.0 %, kab at 85.1 %.](img/roundtrip.png)
+![In 31 of 67 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -57,8 +57,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | none (4 not written) | none (5 not written) |
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
-| bn | 235/235 (1 not written) | 34/34 | 94/94 | 6/6 | 0/5 |
-| mwr | 310/310 | 112/112 | 85/85 | 20/20 | 9/9 |
+| bn | 237/237 (1 not written) | 35/35 | 96/96 | 6/6 | 0/5 |
+| mwr | 316/316 | 112/112 | 86/86 | 20/20 | 9/9 |
 | acw | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | aeb | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
 | af | no reader | | | | |
@@ -79,10 +79,10 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | de-CH | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | de-LI | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
-| el | 207/207 | 34/34 | 32/82 | 5/5 | 5/5 |
+| el | 207/207 | 34/34 | 57/82 | 5/5 | 5/5 |
 | en | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
-| eo | 204/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
+| eo | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
 | et | 312/312 | 34/34 | 49/49 (36 not written) | 6/6 | 6/6 |
 | eu | 207/207 | 34/34 | 63/82 | 4/4 | 5/5 |
 | fa | 310/310 | 69/69 | 22/22 (60 not written) | 10/10 | 7/7 |
@@ -97,7 +97,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hu | 207/207 | 34/34 | 82/82 | 10/10 | 6/6 |
 | hy | no reader | | | | |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
-| ja | 206/206 (1 not written) | 34/34 | 82/82 | none (4 not written) | 0/4 (1 not written) |
+| ja | 207/207 | 34/34 | 82/82 | none (4 not written) | 4/4 (1 not written) |
 | ka | no reader | | | | |
 | kk | no reader | | | | |
 | km | no reader | | | | |

@@ -71,6 +71,7 @@
   }
  },
  "words": {
+  "ordinal_article": {"value": ["la", "mia", "mian", "via", "vian", "cia", "cian", "lia", "lian", "ŝia", "ŝian", "ĝia", "ĝian", "nia", "nian", "ilia", "ilian", "onia", "onian", "sia", "sian"], "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Nia miliona kliento ricevos specialan donacon. Vicorda signifo.\" The same page reads an A-word of a great number as a quantity elsewhere (\"centbilionaj monbiletoj\"), so the ordinal needs «la» or a possessive before it"},
   "joiner": {
    "value": [],
    "source": "PMEG 23.1.2 Nombraj vortetoj – uzado (bertilow.com/pmeg/gramatiko/nombroj/vortetoj/uzado.html): \"Kvin kaj sep faras dek du.\": \"kaj\" joins two numbers and no part of one."
@@ -338,6 +339,14 @@
    "word": "miliono",
    "role": "scale_noun",
    "rank": 1,
+   "count": "1",
+   "stems": {"miliono": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
+  },
+  {
+   "word": "miliono",
+   "role": "scale_noun",
+   "rank": 1,
    "stems": {
     "miliono": [
      "eo.o"
@@ -356,6 +365,14 @@
     ]
    },
    "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): \"miliono 1 000 000 (ses nuloj)\"; \"La valoroj de la vortoj biliono, triliono k.t.p. montrataj ĉi-antaŭe sekvas la tiel nomatan “longan skalon”\""
+  },
+  {
+   "word": "biliono",
+   "role": "scale_noun",
+   "rank": 2,
+   "count": "1",
+   "stems": {"biliono": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
   },
   {
    "word": "biliono",
@@ -563,6 +580,14 @@
     ]
    },
    "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): \"deciliono° (60 nuloj)\"; \"La valoroj de la vortoj biliono, triliono k.t.p. montrataj ĉi-antaŭe sekvas la tiel nomatan “longan skalon”\""
+  },
+  {
+   "word": "miliardo",
+   "role": "scale_noun",
+   "value": 9,
+   "count": "1",
+   "stems": {"miliardo": ["eo.o"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-cardinal: \"1000000: miliono[ →→];\", \"1000000000: miliardo[ →→];\", \"1000000000000: biliono[ →→];\" write the singular noun with no count"
   },
   {
    "word": "miliardo",
@@ -1228,6 +1253,102 @@
     ]
    },
    "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Se oni aldonas la finaĵon A al nombra vorteto, oni kreas A-vorton, kiu montras pozicion en vicordo.\"; \"unua = en pozicio numero unu en vicordo\""
+  },
+  {"word": "miliona", "role": "ordinal_scale", "value": "miliono", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Nia miliona kliento ricevos specialan donacon. Vicorda signifo.\"", "after_article": true},
+  {"word": "milionan", "role": "ordinal_scale", "value": "miliono", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"Nia miliona kliento ricevos specialan donacon. Vicorda signifo.\"", "after_article": true},
+  {"word": "miliarda", "role": "ordinal_scale", "value": "miliardo", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\"", "after_article": true},
+  {"word": "miliardan", "role": "ordinal_scale", "value": "miliardo", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\"", "after_article": true},
+  {"word": "biliona", "role": "ordinal_scale", "value": "biliono", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\"", "after_article": true},
+  {"word": "bilionan", "role": "ordinal_scale", "value": "biliono", "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"nombrovortoj kiel miliono, miliardo, biliono k.t.p. povas ricevi A-finaĵon\"", "after_article": true},
+  {"word": "duona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "duonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "duonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "duonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "triona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "trionan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "trionaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "trionajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvarona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvaronan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvaronaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvaronajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvinona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvinonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvinonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kvinonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "sesona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "sesonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "sesonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "sesonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "sepona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "seponan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "seponaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "seponajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "okona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "okonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "okonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "okonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "naŭona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "naŭonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "naŭonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "naŭonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "dekona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "dekonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "dekonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "dekonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "centona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "centonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "centonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "centonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "milona", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "milonan", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "milonaj", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "milonajn", "role": "vague_quantifier", "silent": true, "source": "PMEG 23.4 A-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/a-vortoj.html): \"ON-vortoj kun A-finaĵo estas ordinaraj A-vortoj\"; before «miliono» the word names a part of a million"},
+  {"word": "kelka", "role": "vague_quantifier", "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "kelkan", "role": "vague_quantifier", "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "kelkaj", "role": "vague_quantifier", "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "kelkajn", "role": "vague_quantifier", "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "kelke", "role": "vague_quantifier", "ambiguous": true, "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "multe", "role": "vague_quantifier", "ambiguous": true, "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {"word": "iom", "role": "vague_quantifier", "ambiguous": true, "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): a noun as «miliono» takes a quantity word as other nouns do, and then the noun alone is not one million"},
+  {
+   "word": "milionoa",
+   "role": "ordinal_scale",
+   "value": "miliono",
+   "stems": {"milionoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "milionoja",
+   "role": "ordinal_scale",
+   "value": "miliono",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "miliardoa",
+   "role": "ordinal_scale",
+   "value": "miliardo",
+   "stems": {"miliardoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "miliardoja",
+   "role": "ordinal_scale",
+   "value": "miliardo",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "bilionoa",
+   "role": "ordinal_scale",
+   "value": "biliono",
+   "stems": {"bilionoa": ["eo.a"]},
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun. SILVER: no saved grammar prints this form"
+  },
+  {
+   "word": "bilionoja",
+   "role": "ordinal_scale",
+   "value": "biliono",
+   "source": "CLDR RBNF eo (unicode-org/cldr release-49, common/rbnf/eo.xml), %spellout-ordinal: \"0: =%spellout-cardinal=a;\" puts «a» after the noun, and a count above one takes the plural noun. SILVER: no saved grammar prints this form"
   },
   {
    "word": "mila",

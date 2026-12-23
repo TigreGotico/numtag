@@ -356,7 +356,8 @@ SRC.update({
  "nn_groups": NN_CLDR + ", %spellout-cardinal-reale: \"1000: ←%spellout-cardinal-neuter← tusen[ og →→];\": \"og\" after \"tusen\" before every rest; ovos-number-parser drops it before a rest of 100 or more, or puts \"og\" after a scale word.",
  "nn_decimal": "numtag docs/values.md: a value is a canonical digit string, so 2.25 has two decimals; ovos-number-parser pads the decimals with \"null\".",
  "nn_fraction": NN_SR + ": \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\"; " + NN_NO + ", «tredel»: plural \"tredelar\"; the writer takes the cardinal form; ovos-number-parser writes the ordinal form.",
- "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
+ "nn_trilliard": "numtag/lexicon/nn.json, the nn writer: «trilliard» is 10^21 (nn.wikipedia, «Trilliard»; wiki tier; the ordinal is SILVER); ovos-number-parser returns the digits or raises NotImplementedError.",
+ "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilliard), and outside it raises ValueError.",
  "nn_negative": "numtag/lexicon/nn.json, the nn writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nn_tusende": NN_NO + ", «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «tusande»; ovos-number-parser writes \"tusande\".",
  "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more, and writes \"tusande\" for «tusende».",
@@ -374,6 +375,7 @@ def category_nn(row, got):
     if row["fn"] == "fraction" and row["arg"].split("/")[1].lstrip("-") == "0":
         return "zero_denominator" if got == {"err": "ValueError"} else None
     if "ti opphøgd i" in mine or got == {"err": "ValueError"}: return "nn_range"
+    if "trilliard" in mine and out in (str(row["arg"]), "NotImplementedError"): return "nn_trilliard"
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nn_negative"
     if out.replace("tusande", "tusende") == mine: return "nn_tusende"
     out = out.replace("tusande", "tusende")
@@ -514,7 +516,8 @@ SRC.update({
  "nb_accent": NB_BM + ", «million»: \"én million\"; " + NB_CLDR + ", %spellout-cardinal-reale: \"1000000: én million[ →→];\"; ovos-number-parser writes \"en million\" or no count.",
  "nb_groups": NB_CLDR + ", %spellout-cardinal-reale: \"2000000: ←← millioner[ →→];\" and %%and-small: \"100: =%%spellout-cardinal-reale=;\": \"og\" comes only after \"hundre\" and before a last group below 100 after \"tusen\"; ovos-number-parser writes \"og\" before every group.",
  "nb_fraction": NB_SR + ": \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\", \"en tredel eller en tredjedel\"; ovos-number-parser writes the ordinal (\"ni tredje\", \"en åttendedel\").",
- "nb_range": "numtag/lexicon/nb.json, the nb writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
+ "nb_trilliard": "numtag/lexicon/nb.json, the nb writer: «trilliard» is 10^21 (no.wikipedia, «Trilliard»; wiki tier; the ordinal is SILVER); ovos-number-parser returns the digits or raises NotImplementedError.",
+ "nb_range": "numtag/lexicon/nb.json, the nb writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilliard), and outside it raises ValueError.",
  "nb_gender": NB_CLDR + ", %spellout-cardinal-feminine: \"100: hundre[ og →→];\" with \"1: ei;\", and %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\": a compound after \"hundre og\" ends in the 1 of its gender (\"hundre og ei\"), and after a ten the 1 is \"en\" in each gender (\"tjueen\"); ovos-number-parser writes \"en\" after \"hundre og\".",
  "nb_negative": "numtag/lexicon/nb.json, the nb writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nb_zero": NB_CLDR + ", %spellout-ordinal-masculine: \"0: nullte;\"; ovos-number-parser writes \"nulte\".",
@@ -535,6 +538,7 @@ def category_nb(row, got):
     if row["fn"] in ("ordinal", "number") and str(row["arg"]).startswith("-") and re.fullmatch(r"-\d+", out): return "nb_negative"
     if out == "nulte" and mine == "nullte": return "nb_zero"
     if "ti opphøyd i" in mine or got == {"err": "ValueError"}: return "nb_range"
+    if "trilliard" in mine and out in (str(row["arg"]), "NotImplementedError"): return "nb_trilliard"
     if row["fn"] == "fraction":  # the numerator agrees, and the part is the cardinal and "del": "to tredeler"
         top, bottom = (int(x.lstrip("-")) for x in row["arg"].split("/"))
         theirs = out.removeprefix("minus ").split(" og ")[0] if top < bottom else out.removeprefix("minus ")
@@ -556,7 +560,7 @@ SRC.update({
  "da_fraction": DA_ART + ": \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; Den Danske Ordbog, «tredjedel»: \"fx to tredjedele = 2/3\"; ovos-number-parser drops \"del\" or writes \"trediedele\".",
  "da_decimal": "numtag docs/values.md: a value is a canonical digit string, so 2.25 has two decimals; ovos-number-parser pads the decimals with \"nul\".",
  "da_negative": "numtag/lexicon/da.json, the da writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
- "da_range": "numtag/lexicon/da.json, the da writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (trillion), and outside it raises ValueError.",
+ "da_range": "numtag/lexicon/da.json, the da writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilliard), and outside it raises ValueError.",
  "da_neuter": "CLDR RBNF da, %spellout-cardinal-common: \"2000: ←%spellout-cardinal-neuter← tusinde[ →%%and-small→];\" and %spellout-cardinal-neuter: \"1: et;\", \"100: hundrede[ og →→];\": the count of tusind and a neuter number end in \"et\"; ovos-number-parser writes \"en\".",
  "da_ordinals": "numtag/lexicon/da.json, the da writer: ordinals=True reads the ordinal (\"første\", Den Danske Ordbog «anden»: \"som er nr. 2 i en rækkefølge\"); ovos-number-parser returns the cardinal.",
  "da_short": "numtag/lexicon/da.json, the setting scale: Danish counts in the long scale (Den Danske Ordbog, «billion»: \"(an)tallet 10 12\"); the writer has no short-scale reading.",
@@ -677,7 +681,7 @@ SRC.update({
  "sv_scale_one": "Språkrådet, Myndigheternas skrivregler, 8th ed. (Papers/Languages/Germanic/Swedish/myndigheternas-skrivregler-8-uppl.pdf), §12.1.2: \"en miljon\": a scale word is common gender, so a count that ends in 1 takes \"en\" (" + SV_CLDR + ", %spellout-numbering \"2000000: ←%spellout-cardinal-reale← miljoner[ →→];\", reale \"1: en;\"); ovos-number-parser writes \"tjugoett miljoner\".",
  "sv_improper": "numtag/lexicon/sv.json, the sv writer: a fraction above 1 reads the numerator and the plural part (\"fyra tredjedelar\"); ovos-number-parser reads a mixed number (\"ett och en tredjedel\"), another valid reading with the same part word.",
  "sv_fraction_scale": "SILVER: a denominator from 10^6 is the scale ordinal and \"del\" (\"en miljontedel\"), by the -del rule of en.wikipedia «Swedish grammar», rev. 1385083823; the same page says \"There is no ordinal for miljard\", so no source writes these parts; ovos-number-parser writes the bare ordinal.",
- "sv_range": "numtag/lexicon/sv.json, the sv writer: a number goes up to 10^21 - 1, the last scale word of this lexicon (triljon), and outside it raises ValueError.",
+ "sv_range": "numtag/lexicon/sv.json, the sv writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (triljard), and outside it raises ValueError.",
  "sv_negative": "numtag/lexicon/sv.json, the sv writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "sv_short": "numtag/lexicon/sv.json, the setting scale: Swedish counts in the long scale (" + SV_CLDR + ", %spellout-numbering \"1000000000: en miljard[ →→];\"); the writer has no short-scale reading.",
 })
@@ -1604,7 +1608,6 @@ SRC.update({
  "sk_fraction_one": SK_PSP + ", p. 66: \"1/3 , 2/5 (jedna tretina, dve pätiny)\": numtag writes the count «jedna» before the part; ovos-number-parser writes the bare part noun. The reader reads both.",
  "sk_fraction_part": SK_PSP + ", p. 66: \"(jedna tretina, dve pätiny)\"; " + SK_MSJ.format(316) + ": \"dve šestiny a tri šestiny je päť šestín\": numtag writes a feminine count and the part noun («tretina», «stotina», «tisícina») in the nominative singular after 1, the nominative plural after 2 to 4 and the genitive plural after any other count; ovos-number-parser writes the count and the masculine ordinal (\"tri tretí\", \"jeden stý\"). SILVER: the plural of every part but «šestina» follows «šestiny» and «šestín».",
  "sk_fraction_denominator": "numtag/lexicon/sk.json, the fraction block: the writer has a part noun for a denominator from 2 to 10, for 100 and for 1000, the parts that the reader reads; «polovica» only after the count 1, as the reader reads «polovice» as a singular and no saved text prints the genitive plural «polovíc». For any other fraction spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes a part word for it (\"jedenástina\", \"dvadsatina\"), an ordinal (\"jeden tridsiaty\", \"dva druhý\"), a whole part and «a polovica» (\"jedna a polovica\"), or raises NotImplementedError.",
- "sk_fraction_zero": "numtag/lexicon/sk.json, the fraction block: numtag writes the count «nula» and the part noun in the genitive plural (\"nula pätín\"), and the reader reads only «nula» (numtag issue 753); ovos-number-parser writes «nula» and the masculine ordinal (\"nula piaty\").",
  "sk_above_maximum": "numtag/lexicon/sk.json, the writer block: the last scale word is «biliarda» (10^15), so spell raises ValueError for a whole number or an ordinal above 999999999999999999; ovos-number-parser writes such a number with a scale word that the writer does not use («trilión», «triliarda»), as a power of ten, or raises NotImplementedError.",
 })
 def sk_reads(row, mine, kind):
@@ -1637,7 +1640,6 @@ def category_sk(row, got):
             written = bottom in (*range(3, 11), 100, 1000) or bottom == 2 and top == 1
             return None if written else "sk_fraction_denominator"
         if out is None or mine is None: return None
-        if top == 0: return "sk_fraction_zero" if out.startswith("nula ") and mine.startswith("nula ") and not sk_reads(row, mine, "FRACTION") else None
         if not sk_reads(row, mine, "FRACTION"): return None
         if mine.replace("jedna ", "", 1) == out: return "sk_fraction_one"
         if top > bottom and " a " in out: return "sk_fraction_improper"
@@ -1703,10 +1705,8 @@ SRC.update({
  "hu_ordinals_flag": "ovos-number-parser numbers_hu.py, pronounce_number_hu: \"TODO short_scale, scientific and ordinals\", \"currently ignored\": the row is the cardinal; numtag writes the ordinal that ordinals=True asks for.",
  "hu_fraction_part": "ovos-number-parser writes the ordinal as the part of a fraction («egy ezredik», «három harmadik»); numtag writes the part word with no -ik, as " + AKH_HU + ", point 293: \"egy negyed, két harmad\".",
  "hu_fraction_improper": "ovos-number-parser writes a fraction above 1 as a whole part, «egész» and the rest («egy egész egy harmad»); numtag writes the count and the part word («négy harmad»), as " + AKH_HU + ", point 293, writes a count before the part word: \"két harmad\".",
- "hu_fraction_zero": "numtag/lexicon/hu.json, the fraction block: numtag writes «nulla» and the part word («nulla ötöd»), which the reader reads as the cardinal 0 only (numtag issue 761); ovos-number-parser writes «nulla» and the ordinal («nulla ötödik»).",
  "hu_fraction_denominator": "numtag/lexicon/hu.json, the fraction block: the part word of a denominator with a hyphen group after «ezer» or a scale word («egymilliárd-egymilliomod») has no rule, as the reader does not read a part word with a hyphen (numtag issue 237). A denominator of 2 has no part word either: «fél» is written for 1/2 only. For these fractions spell raises UnsupportedFormError, a ValueError; ovos-number-parser writes an ordinal as the part («egy egymilliárd-egymilliomodik», «hat második»).",
  "hu_fraction_scale": "ovos-number-parser writes the ordinal of the scale word with its count as the part («egy egymilliomodik»); numtag writes the part word of the scale word alone, as English Wiktionary, Module:number list/data/hu (Papers/Languages/Uralic/Hungarian/wiktionary_module_number_list_data_hu.lua): fractional = \"milliomod\", fractional = \"milliárdod\", as it writes «ezred» for 1000.",
- "hu_fraction_numerator": "numtag writes the count and the part word («ezeregy harmincad»), as " + AKH_HU + ", point 293, writes a count before the part word: \"két harmad\"; the reader reads no count of 1000 or more before a part word (numtag issue 808); ovos-number-parser writes the ordinal as the part («ezeregy harmincadik»).",
  "hu_fraction_ket": "ovos-number-parser writes «kettő» before the part word («kettő huszonegyedik»); numtag writes the counter form «két» before a part word, as " + AKH_HU + ", point 293: \"két harmad\" (SILVER: the part word of 21 is not printed there; Singer 1882, p. 29, footnote: \"Kettő if standing by itself, and két if followed by a substantive\").",
  "hu_decimal": "ovos-number-parser numbers_hu.py, pronounce_number_hu, writes the decimals as a count of the last place of the call («nulla egész ötszáz ezred» for 0.5) and ignores `digits`; numtag writes the decimals over their own power of ten, as " + AKH_HU + ", point 274: \"38,6 (= harmincnyolc egész hat tized); 1,23 (= egy egész huszonhárom század)\", or digit by digit or as one number when `digits` asks for it.",
  "hu_fraction_half": "numtag/lexicon/hu.json, the fraction block: the writer gives the whole part, «és» and «fél» for a whole part below 100 only, so spell raises UnsupportedFormError, a ValueError, for a half above that; ovos-number-parser writes the whole part, «és» and «fél» for any whole part.",
@@ -1743,8 +1743,7 @@ def category_hu(row, got):
         if bottom == 2 and top % 2 and mine.endswith(("másfél", " és fél")):
             if mine.endswith("másfél") and out == mine.removesuffix("másfél") + "egy és fél": return "hu_half_masfel"
             if out == mine.replace("kettő és fél", "két és fél"): return "hu_half_kettő"
-        if top == 0: return "hu_fraction_zero" if out == mine + "ik" and not hu_reads(row, mine, "FRACTION") else None
-        if not hu_reads(row, mine, "FRACTION"): return "hu_fraction_numerator" if top > 999 and out == mine + "ik" else None
+        if not hu_reads(row, mine, "FRACTION"): return None
         words, ours_last = out.split(), mine.split()[-1]
         count = words[-2].removesuffix("kettő") + "két" if words[-2].endswith("kettő") else words[-2]
         if words[-1] == "egy" + ours_last + "ik" and words[:-1] == mine.split()[:-1]:

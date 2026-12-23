@@ -37,7 +37,6 @@ def test_drei_halbe_is_three_halves(lang):
     assert words("drei Halbe", lang) == [("drei Halbe", "1.5")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#916: ja: the minus word «マイナス» is lost")
 def test_ja_mainasu_ichi_is_minus_one():
     # spell("-1", "ja") gives «マイナス一»
     assert words("マイナス一", "ja") == [("マイナス一", "-1")]
@@ -54,12 +53,10 @@ def test_the_fraction_spelling_reads_back_as_one_fraction(text, lang, value):
     assert words(text, lang) == [(text, value)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#898: eo: a singular scale noun with no count reads no number")
 def test_eo_miliono_is_a_million():
     assert words("miliono", "eo") == [("miliono", "1000000")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#899: mt: a unit with U+02BC does not join the scale word after it")
 def test_mt_a_unit_with_an_apostrophe_counts_a_scale_word():
     # 7 x 10^6
     assert words("sebaʼ miljuni", "mt") == [("sebaʼ miljuni", "7000000")]

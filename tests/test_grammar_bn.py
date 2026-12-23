@@ -146,8 +146,8 @@ class TestClassifierCases(unittest.TestCase):
         self.assertEqual(sure("রূপের ছটা দেখো", "bn"), [("ছটা", "6", 0.4)])
         # নটি is the formal count of 9; its sense নটী "actress" has no source
         self.assertEqual(sure("নটি আপেল", "bn"), [("নটি", "9", 1.0)])
-        # a count noun gives no lift yet: #514 (count-noun or clock cue)
-        self.assertEqual(sure("ছটা আপেল", "bn"), [("ছটা", "6", 0.4)])
+        # a listed count noun or clock word gives the full score
+        self.assertEqual(sure("ছটা আপেল", "bn"), [("ছটা", "6", 1.0)])
         # the case forms have no other sense: 9, 6, 2
         self.assertEqual(sure("নটার সময়", "bn"), [("নটার", "9", 1.0)])
         self.assertEqual(sure("ছটায়", "bn"), [("ছটায়", "6", 1.0)])

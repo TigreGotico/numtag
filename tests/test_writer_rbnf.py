@@ -281,22 +281,23 @@ class TestReadBack(unittest.TestCase):
                 values = [str(n) for n in range(1, top + 1)]
                 self.assertEqual([v for v in values if not reads_back(lang, v, form=SpokenForm.ORDINAL)], [])
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/898")
     def test_eo_a_bare_scale_noun_reads_back(self):
         # «miliono kvincent sepdek ok mil sesdek sep», «biliono»
         self.assertTrue(reads_back("eo", "1578067") and reads_back("eo", "1000000000000"))
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/901")
     def test_eo_the_ordinal_of_a_round_scale_noun_reads_back(self):
+        # eo.xml "0: =%spellout-cardinal=a;" gives «du milionoja» for 2 x 10^6
+        self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/901")
+    def test_eo_the_ordinal_of_a_round_scale_noun_has_no_noun_ending(self):
         # eo.xml "0: =%spellout-cardinal=a;" puts «a» after the noun ending of «du milionoj»
         try:
             spellings = [s.text for s in spell("2000000", "eo", form=SpokenForm.ORDINAL)]
         except UnsupportedFormError:
             return  # the issue accepts a refusal
         self.assertNotIn("du milionoja", spellings)
-        self.assertTrue(reads_back("eo", "2000000", form=SpokenForm.ORDINAL))
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/899")
     def test_mt_a_unit_with_an_apostrophe_reads_back_inside_a_number(self):
         # «erbaʼ mija u erbaʼ elf», «erbaʼ miljuni u ħames mija u tlieta u tmenin elf»
         self.assertTrue(reads_back("mt", "404000") and reads_back("mt", "4583000"))

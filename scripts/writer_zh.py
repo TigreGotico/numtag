@@ -4,8 +4,8 @@ usage: python scripts/writer_zh.py zh [--check]
 
 scripts/cldr/<lang>.xml is common/rbnf/<lang>.xml of the CLDR release-47 tag. The
 rule sets are copied rule by rule, without the decimal rules and the digit
-fallback. The lexicon reads no word above 億/亿 (10^8), so the forms stop
-below 兆 (10^12).
+fallback. The ja forms stop below 10^20 and the zh forms below 兆 (10^12), which
+zh reads only beside a currency word or a lower group.
 """
 import re
 import sys
@@ -31,12 +31,15 @@ FRACTION = {
            "mext2017_shogakko_gakushu_shido_yoryo_kaisetsu_sansu.pdf), printed page 106: \"は「二分の一」と読む\". "
            "The same pattern for other fractions is SILVER: no saved source shows another."),
 }
-MAXIMUM = "9" * 12
+# zh reads 兆 only beside a currency word or a lower group, so its forms stop below it
+MAXIMUM = {"ja": "9" * 20, "zh": "9" * 12}
+# "第" is no cue for 京, so a ja ordinal stops below it
+ORDINAL_MAXIMUM = {"ja": "9" * 16, "zh": "9" * 12}
 WIKI = "English Wikipedia, Chinese numerals, revision 1382475013"
 
 
-def form(name: str) -> dict:
-    return {"variants": [{"ruleset": name, "reason": "standard"}], "maximum": MAXIMUM}
+def form(name: str, maximum: str) -> dict:
+    return {"variants": [{"ruleset": name, "reason": "standard"}], "maximum": maximum}
 
 
 def write(lang: str, check: bool) -> None:
@@ -53,7 +56,7 @@ def write(lang: str, check: bool) -> None:
             rules.append({"value": value, "text": re.sub(r"%%?([\w-]+)", r"%\1", text)})
         rulesets[name] = {"source": f"{cldr} %{name}, without the decimal rules and the digit fallback", "rules": rules}
 
-    forms = {"cardinal": form("spellout-cardinal"), "ordinal": form("spellout-ordinal")}
+    forms = {"cardinal": form("spellout-cardinal", MAXIMUM[lang]), "ordinal": form("spellout-ordinal", ORDINAL_MAXIMUM[lang])}
     if lang == "zh":
         rulesets["spellout-ordinal-zero"] = {
             "source": f"{WIKI}, line 37: \"Usually 零 is preferred, but in some areas, 〇 may be a more common informal "
@@ -69,7 +72,7 @@ def write(lang: str, check: bool) -> None:
              "source": f"{cldr} %spellout-ordinal \"0: 第=%spellout-numbering=;\", %number2 (line 68): "
                        "\"1: 〇=%spellout-numbering=;\""}]
     forms["ordinal"]["minimum"] = "0"
-    block = {"source": cldr + ". The forms stop below 10^12: the lexicon reads no 兆 or 京.",
+    block = {"source": cldr + ". The forms stop below " + ("10^20" if lang == "ja" else "10^12") + ".",
              "rulesets": rulesets, "forms": forms,
              "decimal": {"word": None, "places": 3,
                          "source": f"{cldr}, x.x: \"←←点→→→\" (zh) and \"←←・→→→\" (ja). The lexicon reads no decimal "

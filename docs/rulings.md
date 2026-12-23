@@ -46,6 +46,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Decimal digits before a part word | [languages/slavic.md](languages/slavic.md#decimal-digits-before-a-part-word) |
 | Plural part words that are also ordinals | [languages/slavic.md](languages/slavic.md#plural-part-words-that-are-also-ordinals) |
 | Croatian vague quantities before a scale word | [languages/slavic.md](languages/slavic.md#croatian-vague-quantities-before-a-scale-word) |
+| West Frisian fractions and ordinals | [languages/germanic.md](languages/germanic.md#west-frisian-fractions-and-ordinals) |
 | German part words with a glued count | [languages/germanic.md](languages/germanic.md#german-part-words-with-a-glued-count) |
 | Norwegian part words after a cardinal | [languages/germanic.md](languages/germanic.md#norwegian-part-words-after-a-cardinal) |
 | Danish «og» after a scale word | [languages/germanic.md](languages/germanic.md#danish-og-after-a-scale-word) |
@@ -53,8 +54,12 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | German grouped digit ordinals | [languages/germanic.md](languages/germanic.md#german-grouped-digit-ordinals) |
 | "een paar" and "ein paar" | [languages/germanic.md](languages/germanic.md#een-paar-and-ein-paar) |
 | Hungarian part words of a hundred or more | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-part-words-of-a-hundred-or-more) |
+| A count of zero or of a thousand before a part word | [languages/uralic-turkic.md](languages/uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word) |
+| Hungarian day of the month | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-day-of-the-month) |
+| Hungarian decimals with a hundred | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-decimals-with-a-hundred) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
 | Indonesian "titik" | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-titik) |
+| Indonesian and Malay mixed fractions | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-and-malay-mixed-fractions) |
 | Basque part words | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#basque-part-words) |
 | A count before a larger scale noun | [number-scale.md](number-scale.md#a-count-before-a-larger-scale-noun) |
 | A scale noun agrees with its count | [number-scale.md](number-scale.md#a-scale-noun-agrees-with-its-count) |

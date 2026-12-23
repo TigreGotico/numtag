@@ -12,6 +12,7 @@ from math import gcd
 from pathlib import Path
 
 from numtag import is_canonical_value
+from numtag.lexicon import load
 
 GOLD_DIR = Path(__file__).parent
 KINDS = {"cardinal", "ordinal", "fraction", "decimal"}
@@ -61,6 +62,19 @@ def _has_finite_decimal(denominator: int) -> bool:
     return denominator == 1
 
 
+#: the one-letter prefixes written joined to the next word
+PREFIXES = {"ar": "وفبلك", "he": "והבלמכש"}
+
+
+def _is_lexicon_word(text: str, start: int, lang: str) -> bool:
+    """The whole word from ``start`` is a word of the lexicon: "واحد" is not "و" and "احد"."""
+    end = start + 1
+    while end < len(text) and _same_run(text[end - 1], text[end]):
+        end += 1
+    lexicon = load(lang)
+    return lexicon.script.fold(text[start:end]) in lexicon.number_words
+
+
 def check_value(value, kind) -> None:
     assert isinstance(value, str) and is_canonical_value(value), f"value {value!r} is not canonical"
     assert kind in KINDS, f"kind {kind!r} is not one of {sorted(KINDS)}"
@@ -104,7 +118,12 @@ def check_row(row, lang: str = "") -> None:
         # a unit may touch digits ("3,5kg"); a letter run or a digit run may not go on,
         # except in scripts that write no spaces between words
         unspaced = lang in UNSPACED and not span[0].isdigit()
-        assert unspaced or start == 0 or not _same_run(text[start - 1], span[0]), f"span {span!r} starts inside a word"
+        # a one-letter prefix that the language writes joined to the word stands before a span
+        prefixed = start and text[start - 1] in PREFIXES.get(lang, "") \
+            and (start == 1 or not _same_run(text[start - 2], text[start - 1])) \
+            and not _is_lexicon_word(text, start - 1, lang)
+        assert unspaced or start == 0 or prefixed or not _same_run(text[start - 1], span[0]), \
+            f"span {span!r} starts inside a word"
         assert unspaced or end == len(text) or not _same_run(span[-1], text[end]), f"span {span!r} ends inside a word"
         assert not (span[-1].isdigit() and text[end:end + 1] in (",", ".")
                     and text[end + 1:end + 2].isdigit()), f"span {span!r} stops before a digit mark"

@@ -149,7 +149,7 @@
  "el": {
   "cardinal": 0,
   "decimal": 0,
-  "fraction": 50,
+  "fraction": 25,
   "negative": 0,
   "ordinal": 0
  },
@@ -168,7 +168,7 @@
   "ordinal": 0
  },
  "eo": {
-  "cardinal": 3,
+  "cardinal": 0,
   "decimal": 0,
   "fraction": 0,
   "negative": 0,
@@ -290,7 +290,7 @@
   "cardinal": 0,
   "decimal": 0,
   "fraction": 0,
-  "negative": 4,
+  "negative": 0,
   "ordinal": 0
  },
  "kab": {

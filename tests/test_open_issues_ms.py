@@ -10,6 +10,5 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#518: ms: reader does not read 'koma' as a decimal mark")
 def test_koma_is_a_decimal_mark():
     assert values("dua koma lima", "ms") == ["2.5"]

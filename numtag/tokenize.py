@@ -6,6 +6,9 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 
 _LONE_MARK = re.compile(r"[.,][0-9]+")
+# a run of full-width digits, and a "，" in it that could group three of them
+_WIDE_RUN = re.compile(r"[０-９]+(?:[，．,.][０-９]+)*")
+_WIDE_GROUP = re.compile(r"，[０-９]{3}(?![０-９])")
 _EXPONENT = re.compile(r"[eE][+-]?[0-9]+(?![^\W_])")
 _TRAILING_MARK = re.compile(r"\D+$")
 _WORD = re.compile(r"[^\W\d_]+")
@@ -125,6 +128,16 @@ class Script:
 DEFAULT_SCRIPT = Script()
 
 
+def _silent_wide_run(run: re.Match) -> str:
+    """Blank a full-width run that gives no number (structural): a grouped number or a
+    list ("１，２３４"), a negative ("－５", but not the range "５－１０") or a percentage."""
+    before, after = run.string[:run.start()], run.string[run.end():]
+    signed = before.endswith(("－", "−", "-")) and not before[-2:-1].isdigit()
+    if signed or after.startswith(("％", "%")) or _WIDE_GROUP.search(run[0]):
+        return "、" * len(run[0])
+    return run[0]
+
+
 @cache
 def _token_pattern(script: Script, apostrophes: frozenset[str] = frozenset(), group_mark: str = ".",
                    apostrophe_ends_word: bool = False, group_forms: str = "") -> re.Pattern:
@@ -194,6 +207,8 @@ class Token:
     glued: bool = False
     # The lower-case form where the language folds case in its own way.
     folded: str = ""
+    # A digit string next to a percent or currency sign.
+    measured: bool = False
     # A digit string that a period makes an ordinal ("3" in "am 3. Mai").
     period_ordinal: bool = False
     # A piece of a word that the tokenizer split ("venti" and "tré" in
@@ -255,7 +270,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              unspaced: frozenset[str] | None = None, unspaced_cues: dict | None = None,
              cued_numbers: frozenset[str] = frozenset(), denominator_suffixes: frozenset[str] = frozenset(),
              suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", ""),
-             halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset()) -> list[Token]:
+             halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset(),
+             split_marks: str = "") -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -296,7 +312,9 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     numbers are ordinals, and the digit string reads no number.
 
     The words of each phrase in ``phrases`` become one token
-    ("quatre-vingts"). ``group_mark`` joins digits as "." and "," do
+    ("quatre-vingts"). A word that holds one of ``split_marks`` and is no
+    number word becomes one token per piece when each piece is a number
+    word; the tagger keeps the pieces only when they make one number. ``group_mark`` joins digits as "." and "," do
     ("1'234"), and so does each character of ``group_forms`` ("1’234"). An
     ordinal suffix listed with a hyphen ("-lea") follows a hyphen ("2-lea"). The words of each listed compound in ``compounds``
     become one token ("dètz-e-sèt", "bint'i un"). Given ``suffix_fits``, a
@@ -306,6 +324,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     scan = text
     if script.bidi_controls:
         scan = text.translate({ord(c): " " for c in BIDI_CONTROLS})
+    scan = _WIDE_RUN.sub(_silent_wide_run, scan)
     table = script.digit_table
     tokens: list[Token] = []
     previous_end = 0
@@ -335,7 +354,12 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         # that is a joiner prefix alone: "و500" is "و" and "500"
         glued_to_word = is_digits and gap == "" and tokens and not tokens[-1].is_digits
         after_joiner = bool(glued_to_word) and (unspaced is not None
-                                                or script.fold(tokens[-1].text) in script.joiner_prefixes)
+                                                or script.fold(tokens[-1].text) in script.joiner_prefixes
+                                                # "fl-1964": an article with its hyphen
+                                                or tokens[-1].text[-1] in script.word_chars
+                                                and script.fold(tokens[-1].text) in script.clitic_prefixes
+                                                # "IT-3" is a code, not "it-3"
+                                                and not (len(tokens[-1].text) > 2 and tokens[-1].text.isupper()))
         if glued_to_word and not after_joiner:
             previous_end = match.end()
             continue
@@ -387,6 +411,30 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
             if lookup in number_words and not (tokens and gap.isspace() and tokens[-1].norm in number_words
                                                and all(lookup[a:b] == norm for a, b, norm in fused[:-1])):
                 fused = []
+        if not is_digits and any(mark in letters for mark in split_marks) and len(letters) == len(offsets) \
+                and script.fold(letters) not in number_words:
+            pieces = list(re.finditer(f"[^{re.escape(split_marks)}]+", letters))
+            spans, k = [], 0
+            while k < len(pieces):
+                a, last = pieces[k].start(), None
+                for n in range(len(pieces), k, -1):  # the longest listed run: "یک‌صد" is one word
+                    if script.fold(letters[a:pieces[n - 1].end()]) in number_words:
+                        last = n
+                        break
+                if last:
+                    spans.append((a, pieces[last - 1].end(), script.fold(letters[a:pieces[last - 1].end()])))
+                    k = last
+                    continue
+                word, b = pieces[k].group(), pieces[k].end()
+                joiner = next((j for j in compound_inner  # "ویکم" is "و" and "یکم"
+                               if word.startswith(j) and script.fold(word[len(j):]) in number_words), None)
+                if joiner is None:
+                    spans = []
+                    break
+                spans += [(a, a + len(joiner), joiner), (a + len(joiner), b, script.fold(word[len(joiner):]))]
+                k += 1
+            if len(spans) > 1:
+                fused = spans
         if parts:
             for n, (a, b) in enumerate(parts):
                 first, last = offsets[a], offsets[b - 1] + 1
@@ -410,7 +458,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
                 or (day_month and is_digits and not suffix and _DAY_MONTH.fullmatch(latin) is not None
                     and _DAY_MONTH_END.match(text, end) is not None)
             tokens.append(Token(word, start, end, is_digits, gap, suffix, key=key, folded=folded,
-                                attached=after_joiner, period_ordinal=period))
+                                attached=after_joiner, period_ordinal=period,
+                                measured=is_digits and _measured(text, start, end)))
         previous_end = end
     if compounds:
         tokens = _join_compounds(text, tokens, compounds)
@@ -423,7 +472,26 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         tokens = _split_prefixes(tokens, number_words, script)
     if phrases:
         tokens = _merge_phrases(text, tokens, phrases)
-    return _note_elisions(_drop_compound_nouns(text, tokens, number_words, halves, half_units))
+    return _link_apostrophes(_note_elisions(_drop_compound_nouns(text, tokens, number_words, halves, half_units)),
+                             number_words, script)
+
+
+def _link_apostrophes(tokens: list[Token], number_words: frozenset[str], script: Script) -> list[Token]:
+    """An apostrophe that ends a number word that the lexicon lists with it
+    ("seba'") does not part it from the next word."""
+    found = list(tokens)
+    for k in range(1, len(tokens)):
+        gap = tokens[k].gap.translate(_APOSTROPHES)
+        if gap[:1] == "'" and gap[1:].isspace() and script.fold(tokens[k - 1].text + "'") in number_words:
+            found[k] = replace(tokens[k], gap=gap[1:])
+    return found
+
+
+def _measured(text: str, start: int, end: int) -> bool:
+    """A percent sign follows the digits, or a currency sign stands beside them."""
+    before, after = text[:start].rstrip()[-1:], text[end:].lstrip()[:1]
+    return after != "" and (after in "%٪‰" or unicodedata.category(after) == "Sc") \
+        or before != "" and unicodedata.category(before) == "Sc"
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.
@@ -434,7 +502,7 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
                     script: Script, cues: dict, cued_numbers: frozenset[str] = frozenset()) -> list[Token]:
     """Each word cut into the longest number word or unspaced word at each
     letter, or the letter alone where none starts. An unspaced word right after
-    a number word is not cut, so "万一" stays out of "一万一千", and neither is
+    a number word is not cut where it starts with a number word, so "万一" stays out of "一万一千", and neither is
     a cued word whose first matching cue says "number". A cued number word
     with no "number" cue reads as a word.
     Each piece after the
@@ -445,15 +513,18 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
     found: list[Token] = []
 
     def cut_whole(key: str, word: str, end: int, index: int, linked: bool) -> bool:
-        prev = found[-1].norm if found and linked else None
         before = script.fold(word[:end - len(key)])
         rest = script.fold(word[end:])
         if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "" and not tokens[index + 1].is_digits:
             rest = script.fold(tokens[index + 1].text)
+        # across a space a cue sees the word before only for a word that ends there: "一 百", not "五 百姓"
+        prev = found[-1].norm if found and (linked or spaced and not rest) else None
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
-                    and (cue.next is None or any(_starts(rest, w) for w in cue.next))):
+                    and (cue.next is None or any(_starts(rest, w) for w in cue.next)
+                         # "@end": the numeral and this word are the whole text
+                         or "@end" in cue.next and not rest and len(tokens) == 1 and all(c in cue.prev for c in before))):
                 return cue.then != "number"
         return True
 
@@ -462,11 +533,12 @@ def _split_unspaced(tokens: list[Token], number_words: frozenset[str], unspaced:
             found.append(token)
             continue
         word, k, after_number = token.text, 0, False
+        spaced = token.gap.isspace()
         linked = token.attached or (token.gap == "" and bool(found))
         while k < len(word):
             size = next((n for n in range(min(longest, len(word) - k), 1, -1)
                          if (key := script.fold(word[k:k + n])) in number_words
-                         or (key in unspaced and not after_number
+                         or (key in unspaced and (not after_number or key not in cues and key[0] not in number_words)
                              and cut_whole(key, word, k + n, index, linked or k > 0))), 1)
             piece = word[k:k + size]
             key = script.fold(piece)

@@ -105,7 +105,7 @@ InvalidNumberError | - | '+5' is not a digit string
 ValueError | - | en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'
 ```
 
-For `OutOfRangeError`, the script prints the count of digits of `maximum`. A negative ordinal above the maximum raises `OutOfRangeError` too: `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)` gives `da: no words name a number above 999999999999999999999`.
+For `OutOfRangeError`, the script prints the count of digits of `maximum`. A negative ordinal above the maximum raises `OutOfRangeError` too: `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)` gives `da: no words name a number above 999999999999999999999999`.
 
 A `gender` that the language does not use for the form reads the default. A fraction reads each term as a cardinal, so a numerator or a denominator above the maximum of the cardinal raises as a whole number does.
 

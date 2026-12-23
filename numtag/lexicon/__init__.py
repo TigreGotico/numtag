@@ -243,6 +243,14 @@ class Lexicon:
     compound_words: bool
     # Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen").
     compound_shared_letter: bool
+    # A word that holds a character of ``word_chars`` and whose pieces are all
+    # number words reads as those words.
+    compound_at_word_chars: bool
+    # A part word after zero is a fraction of value 0.
+    zero_counts_parts: bool
+    # A second decimal mark, read where one or two digits follow it and a
+    # scale word, a percent or a currency sign marks the number ("55,5 مليار").
+    alternative_decimal_mark: str
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
     # period_ordinal_lowercase any lower-case word after it ("17. mai"), or
@@ -278,6 +286,9 @@ class Lexicon:
     # fa "سه شنبه" (Tuesday): a name whose first word is a number word, and
     # that names no number.
     number_names: tuple[tuple[str, ...], ...]
+    # Words as written that are ordinals where they stand alone and counts
+    # inside a longer number (he "השני").
+    lone_ordinals: frozenset[str]
     articles: frozenset[str]
     of_words: frozenset[str]
     denominator_particles: frozenset[str]
@@ -328,12 +339,17 @@ class Lexicon:
     # A denominator after a numerator above one takes its plural form
     # ("dois terços"); False where it keeps one form ("két harmad").
     fraction_agreement: bool = True
+    # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
+    whole_count_before_part: bool = False
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
     fraction_one_ending_is_singular: bool = False
     # A plural ordinal that the count and the ordinal word compose stays the
     # ordinal, not the fraction ("двадцать третьих" is the 23rd, "десять третьих" is 10/3).
     ordinal_composes_by_place: bool = False
+    # A count below a thousand that a space sets apart from a part word is its numerator, not a part
+    # of one ordinal (fy "trije hûndertste" is 3/100, "trijehûndertste" 300th).
+    spaced_count_names_parts: bool = False
     # After a decimal marker a numerator and a power-of-ten denominator
     # give the decimals ("öt egész két tized" is 5.2).
     decimal_fraction: bool = False
@@ -467,12 +483,19 @@ class Lexicon:
     # "how" in "how many": the folded words that, right before a vague phrase,
     # make it no vague quantity.
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
+    # "duona" in "duona miliono": the phrases that take the place of a count, as
+    # every vague phrase does, but state an exact part, so they are no result.
+    vague_silent: frozenset[tuple[str, ...]] = frozenset()
     # "of" in "thousands of millions": a word that joins a plural scale word to
     # the scale word that it counts.
     vague_of: frozenset[str] = frozenset()
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
+    # "nekoliko" in "nekoliko sto tisuća": a vague word that counts the hundred after it.
+    vague_hundred_counters: frozenset[str] = frozenset()
+    # "od" in "od pet tisuća trećina": after it in a clause, a thousands count takes no part word.
+    partitive_cues: frozenset[str] = frozenset()
     # "a" in "a noua": the word before an ordinal that needs an article.
     ordinal_articles: frozenset[str] = frozenset()
     # The article follows its noun ("etxe bat"), so it is weak after a word.
@@ -593,6 +616,11 @@ class Lexicon:
         return frozenset(self.readings) | self.joiners | self.and_a_half
 
     @cached_property
+    def teens_by_suffix(self) -> bool:
+        """A teen is a unit and a suffix word ("dua belas"), so "sepuluh" takes no unit."""
+        return any(e.role == "teen_suffix" for entries in self.readings.values() for e in entries)
+
+    @cached_property
     def half_words(self) -> frozenset[str]:
         return frozenset(w for w, entries in self.readings.items() if any(e.role == "half" for e in entries))
 
@@ -682,6 +710,9 @@ DEFAULT_SETTINGS = {
     "hundred_counts_below_thousand": False,
     "compound_words": False,
     "compound_shared_letter": False,
+    "compound_at_word_chars": False,
+    "zero_counts_parts": False,
+    "alternative_decimal_mark": "",
     "period_ordinals": False,
     "period_ordinal_lowercase": False,
     "period_ordinal_free_digits": 0,
@@ -695,8 +726,10 @@ DEFAULT_SETTINGS = {
     "cardinal_count_top": 3,
     "dotted_i": False,
     "fraction_agreement": True,
+    "whole_count_before_part": False,
     "fraction_one_ending_is_singular": False,
     "ordinal_composes_by_place": False,
+    "spaced_count_names_parts": False,
     "decimal_fraction": False,
     "glued_denominators": False,
     "spaced_denominator_counts": False,
@@ -753,6 +786,7 @@ DEFAULT_WORDS = {
     "denominator_suffix": [],
     "denominator_first_particle": [],
     "number_name": [],
+    "lone_ordinal": [],
     "percent_before": [],
     "digit_suffix_mark": [],
     "date_month": [],
@@ -772,6 +806,8 @@ DEFAULT_WORDS = {
     "one_after_noun": [],
     "vague_clitic": [],
     "vague_of": [],
+    "vague_hundred_counter": [],
+    "partitive_cue": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -824,6 +860,7 @@ FRACTION_KEYS = frozenset((
     "mixed_words_below",
     "numerator_by_denominator",
     "mixed_words_not_after",
+    "over_one",
     "mixed_named",
     "denominator",
     "single",
@@ -861,7 +898,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after")),
+    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
 
@@ -1150,6 +1187,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
+    vague_silent: set[tuple[str, ...]] = set()
 
     def put(spec: dict, entry: Entry) -> None:
         ambiguous = {w.casefold() for w in spec.get("ambiguous_forms", [])}
@@ -1219,6 +1257,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
+            if spec.get("silent", False):
+                vague_silent.add(phrase)
             if "not_after" in spec:
                 vague_not_after[phrase] = frozenset(fold(w) for w in spec["not_after"])
         else:
@@ -1250,6 +1290,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         hundred_counts_below_thousand=settings["hundred_counts_below_thousand"],
         compound_words=settings["compound_words"],
         compound_shared_letter=settings["compound_shared_letter"],
+        compound_at_word_chars=settings["compound_at_word_chars"],
+        zero_counts_parts=settings["zero_counts_parts"],
+        alternative_decimal_mark=settings["alternative_decimal_mark"],
         period_ordinals=settings["period_ordinals"],
         period_ordinal_lowercase=settings["period_ordinal_lowercase"],
         period_ordinal_free_digits=settings["period_ordinal_free_digits"],
@@ -1265,6 +1308,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
         negative_particles=frozenset(words["negative_particle"]),
         number_nouns=frozenset(words["number_noun"]),
+        lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),
@@ -1295,8 +1339,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         dotted_i=settings["dotted_i"],
         fraction_agreement=settings["fraction_agreement"],
+        whole_count_before_part=settings["whole_count_before_part"],
         fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
         ordinal_composes_by_place=settings["ordinal_composes_by_place"],
+        spaced_count_names_parts=settings["spaced_count_names_parts"],
         decimal_fraction=settings["decimal_fraction"],
         glued_denominators=settings["glued_denominators"],
         spaced_denominator_counts=settings["spaced_denominator_counts"],
@@ -1344,8 +1390,11 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
         vague_not_after=vague_not_after,
+        vague_silent=frozenset(vague_silent),
         vague_of=frozenset(fold(w) for w in words["vague_of"]),
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
+        vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),
+        partitive_cues=frozenset(fold(w) for w in words["partitive_cue"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],
         fraction_after_scale=settings["fraction_after_scale"],

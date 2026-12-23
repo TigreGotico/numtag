@@ -57,7 +57,7 @@ FIRST = ("nulte første andre tredje fjerde femte sjette sjuande åttande niande
          "femtande sekstande syttande attande nittande").split()
 # 10^exponent, singular, plural: the scale_noun entries of nn.json (long scale).
 SCALES = [(6, "million", "millionar"), (9, "milliard", "milliardar"), (12, "billion", "billionar"),
-          (15, "billiard", "billiardar"), (18, "trillion", "trillionar")]
+          (15, "billiard", "billiardar"), (18, "trillion", "trillionar"), (21, "trilliard", "trilliardar")]
 
 
 def R(value, text, source=None):
@@ -159,7 +159,7 @@ SOURCES = {
 }
 rulesets = {name: {"source": SOURCES.get(name) or "a part of " + name.rsplit("-", 1)[0], "rules": rules}
             for name, rules in sets}
-maximum = "9" * 21
+maximum = "9" * 24
 
 
 def pair(name):

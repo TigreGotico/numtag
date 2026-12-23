@@ -38,7 +38,7 @@ def tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]:
         while i < len(run):
             phrase = _phrase(lexicon, run, i, longest)
             end = i + len(phrase)
-            if not phrase or not all(free(t) for t in run[i:end]):
+            if not phrase or phrase in lexicon.vague_silent or not all(free(t) for t in run[i:end]):
                 i += 1
                 continue
             if i and not run[i - 1].is_digits and run[i - 1].norm in lexicon.vague_not_after.get(phrase, ()):
