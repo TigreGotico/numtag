@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `35`. Required. |
+| `format_version` | The integer `36`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 35. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 36. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -172,6 +172,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). An item may hold several words with spaces between them (hi "भागों में से"). | bn: `["ভাগের"]` |
 | `fraction_part` | no | The word after the numerator of a `fraction_parts_of` or `fraction_per_hundred` fraction. The fraction needs it. | bn: `["ভাগ"]` |
 | `fraction_per_hundred` | no | A word for a denominator of 100 before the numerator cardinal and a `fraction_part` word ("শতকরা দশ ভাগ" is 10/100). | bn: `["শতকরা"]` |
+| `half_hour` | no | A word or a phrase that names the half hour after an hour. A fraction that ends in one keeps its fraction words in `numbers_to_digits` ("ás cinco e media" is "ás 5 e media"), so a date reader finds the half hour. | fr-FR: `["demie", "midi et demi", "minuit et demi"]` |
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |
 | `joiner` | yes | The word that joins parts of a number ("e", "and"). | pt-PT: `["e"]` |
 | `joiner_prefix` | no | A prefix glued to a number word that is the joiner (ar "و" in "وعشرون"). | ar: `["و"]` |

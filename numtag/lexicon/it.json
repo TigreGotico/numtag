@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
   "settings": {
     "scale": {"value": "long", "source": "CLDR 48 RBNF (ICU 78) it %spellout-cardinal-masculine: \"1000000000: un miliardo;\", \"1000000000000: un bilione;\": Italian counts in the long scale.; Treccani, \"bilione\": \"corrispondente a un milione di milioni, cioè a mille miliardi\"."},
     "group_mark": {"value": ".", "source": "CLDR 48 it number symbols (ICU 78 formats 1234567.5 as \"1.234.567,5\"): the dot groups digits."},
@@ -18,6 +18,7 @@
     "compound_words": {"value": true, "source": "CLDR 48 RBNF (ICU 78) it %spellout-cardinal-masculine: \"2001: <%%msc-no-final<­mila­>%spellout-cardinal-masculine>;\": the words of a number below a million are one word (\"duemilacinquecento\"), so a word splits into number words.; Treccani, \"mille\": \"milleuno, milledue... millecento [...] millecentouno, millecentocinquanta\"."}
   },
   "words": {
+    "half_hour": {"value": ["mezza", "mezzo"], "source": "Treccani, Vocabolario, \"mezzo\": \"sono le dieci e mezza\" (Papers/Languages/Romance/Italian/numerals/treccani_vocabolario_mezzo1.txt). Accademia della Crusca, consulenza 48: \"le tre e mezza, sottintendendo ora\", and \"le tre e mezzo\" (Papers/Languages/Romance/Italian/dates-times/crusca_48.txt)."},
     "cue_determiner": {"value": ["il", "lo", "la", "i", "gli", "le", "l", "un", "uno", "una", "questo", "questa", "questi", "queste", "quel", "quello", "quella", "quei", "quegli", "quelle"], "source": "Structural, no external source: the word lists of the articles, contractions and demonstratives."},
     "cue_before_ordinal": {"value": ["il", "lo", "la", "l", "un", "uno", "una", "del", "dello", "della", "al", "allo", "alla", "nel", "nello", "nella", "dal", "dallo", "dalla", "sul", "sulla", "questo", "questa", "quel", "quello", "quella", "suo", "sua", "mio", "mia", "nostro", "nostra"], "source": "Structural, no external source: the word lists of the articles, contractions and demonstratives."},
     "cue_pronoun": {"value": ["me", "te", "lui", "lei", "noi", "voi", "loro", "esso", "essa", "essi", "esse"], "source": "Structural: the stressed personal pronouns that follow a preposition; Treccani, Vocabolario, \"secóndo²\" sense 1 a gives «s. me , s. lui , s. noi e sim.» and «s. te»."},
