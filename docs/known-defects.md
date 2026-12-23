@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-236 strict xfails name 117 open issues.
+242 strict xfails name 120 open issues.
 
 ### ar
 
@@ -332,6 +332,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#601](https://github.com/TigreGotico/numtag/issues/601) | it | `spell('40', form='ordinal', gender='masculine')` | `holds 'quadragesimo'` | `['quarantesimo']` | `tests/test_bench_gold_it.py::test_latinate_speak` |
 | [#602](https://github.com/TigreGotico/numtag/issues/602) | it | `spell('1/2', form='cardinal', gender='feminine')` | `holds 'mezza'` | `['un mezzo']` | `tests/test_bench_gold_it.py::test_mezzo` |
 | [#602](https://github.com/TigreGotico/numtag/issues/602) | it | `spell('1/2', form='cardinal', gender='masculine')` | `holds 'mezzo'` | `['un mezzo']` | `tests/test_bench_gold_it.py::test_mezzo` |
+| [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `È prima della classe.` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_a_verb_is_an_ordinal` |
+| [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la grande prima di stasera` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_an_adjective_is_an_ordinal` |
+| [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la loro prima di campionato` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_loro_is_an_ordinal` |
 
 ### ja
 
@@ -443,6 +446,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#910](https://github.com/TigreGotico/numtag/issues/910) | pt-PT | `O apartamento tem três quartos e uma sala.` | `[('três', '3'), ('uma', '1')]` | `[('três quartos', '0.75'), ('uma', '1')]` | `tests/test_open_issues_pt.py::test_three_rooms_is_the_count_three` |
 | [#913](https://github.com/TigreGotico/numtag/issues/913) | pt-PT | `Em 3.5.2025, às 15h30 a turma saiu.` | `['3', '5', '2025', '15', '30']` | `['15']` | `tests/test_open_issues_pt.py::test_each_digit_run_of_a_date_and_a_clock_time_is_one_integer` |
 | [#921](https://github.com/TigreGotico/numtag/issues/921) | pt-PT | `Ele tem menos dois anos do que eu.` | `[('dois', '2')]` | `[('menos dois', '-2')]` | `tests/test_open_issues_pt.py::test_menos_that_compares_keeps_the_count` |
+| [#977](https://github.com/TigreGotico/numtag/issues/977) | pt-PT | `dois googols` | `[('dois googols', '20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000')]` | `[('dois', '2')]` | `tests/test_open_issues_pt.py::test_two_googols_is_one_number` |
 
 ### ro
 
@@ -507,6 +511,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#853](https://github.com/TigreGotico/numtag/issues/853) | uk | `триста тисячних` | `['0.3']` | `['300000'] from [('триста тисячних', '300000')]` | `tests/test_open_issues_misc.py::test_uk_three_hundred_thousandths_is_a_fraction` |
+| [#975](https://github.com/TigreGotico/numtag/issues/975) | uk | `Він грає в більярд.` | `[]` | `[('більярд', '1000000000000000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_ukrainian_bilyard_is_a_game` |
+| [#975](https://github.com/TigreGotico/numtag/issues/975) | uk | `більярдний стіл` | `[]` | `[('більярдний', '1000000000000000', 'ordinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_ukrainian_bilyard_table_is_no_ordinal` |
 
 ### zh
 
