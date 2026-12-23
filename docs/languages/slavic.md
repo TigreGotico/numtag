@@ -277,7 +277,7 @@ Some words fix the form of 2 inside a number, and no `gender` changes it: "dvain
 
 > «Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf): "SSKJ in SP pa ponujata samo obliko ‘dve’", "trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’"
 
-> CLDR RBNF sl, %spellout-cardinal-feminine-accusative: "2: dve;", "100: sto[ >>];", "1000: tisoč[ >>];". The guide of Lektorsko društvo prints the words for 2 and 2002. The forms of 102, "sto dve", and 1002, "tisoč dve", come from these rules.
+> CLDR RBNF sl, %spellout-cardinal-feminine-accusative: "2: dve;", "100: sto[ >>];", "1000: tisoč[ >>];". The guide of Lektorsko društvo prints the words for 2 and 2002. The forms of 102, "sto dve", and 1002, "tisoč dve", come from these rules. The article «102 (število)» of sl.wikipedia prints "stó dvá", the form of the second spelling.
 
 ## Decimal digits before a part word
 
