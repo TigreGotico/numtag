@@ -4216,6 +4216,20 @@ class TestSlovenian(unittest.TestCase):
         self.assertEqual([self.say(n, variant="dva", first=True) for n in (1, 2, 3, 102)],
                          [["ena"], ["dva"], ["tri"], ["sto dva"]])
 
+    def test_a_gender_gives_one_spelling(self):
+        # Lektorsko društvo Slovenije, «Količine in števniki»: «en stol, dva stola, trije stoli», «eno kolo, dve kolesi»;
+        # «Spletna jezikovna svetovalnica», p. 91: «dva fanta, dve punci, dve mesti»
+        self.assertEqual({gender: [self.say(n, gender=gender) for n in (1, 2, 3, 102)]
+                          for gender in ("masculine", "feminine", "neuter")},
+                         {"masculine": [["en"], ["dva"], ["trije"], ["sto dva"]],
+                          "feminine": [["ena"], ["dve"], ["tri"], ["sto dve"]],
+                          "neuter": [["eno"], ["dve"], ["tri"], ["sto dve"]]})
+
+    def test_a_digit_takes_the_feminine_dve(self):
+        # Lektorsko društvo Slovenije, «Količine in števniki»: «Pravopis uči, da so števke ženskega spola»
+        self.assertEqual([self.say(n, SpokenForm.DIGITS) for n in (20, 102)],
+                         [["dve nič", "dva nič"], ["ena nič dve", "ena nič dva"]])
+
     def test_the_joined_ten_and_the_count_of_a_scale_word_keep_dva(self):
         # sl.wikipedia: «22 (dváindvájset)»; Fran, «dva»: «dva tisoč»; Fran, «milijon»: «dva milijona in pol»
         self.assertEqual([self.say(n)[0] for n in (22, 122, 2000, 2 * 10 ** 6)],
