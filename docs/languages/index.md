@@ -14,7 +14,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-![36 of 54 gold sets score 100 %. The lowest are mt at 98.4 %, it at 98.5 %, pt-BR at 98.9 %.](../img/share.png)
+![36 of 54 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, it at 99.0 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
