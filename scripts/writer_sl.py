@@ -49,7 +49,8 @@ COUNTING = (WP + ": \"1 (êna)\", \"3 (trí)\", \"4 (štíri)\"; " + wikt("ena")
 DVE = ("The default is the feminine, the form of a number that counts no noun: " + LD + ": \"Pravopis uči, da so števke "
        "ženskega spola, zato zborno pravilno štejemo: nič, ena, dve, tri, štiri …\", \"Če upoštevamo pravopisno "
        "priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]\"; " + SVET + ": \"SSKJ in SP pa ponujata samo obliko ‘dve’\"; " + CLDR + ", %spellout-numbering \"0: "
-       "=%spellout-cardinal-feminine-accusative=;\", and in that set \"2: dve;\"; the count takes the nominative \"ena\" of "
+       "=%spellout-cardinal-feminine-accusative=;\", and in that set \"2: dve;\", \"100: sto[ >>];\" and "
+       "\"1000: tisoč[ >>];\", which give \"sto dve\" and \"tisoč dve\" (the two guides print 2 and 2002, not 102 or 1002); the count takes the nominative \"ena\" of "
        "the other sources, not the \"eno\" of that set. The "
        "count before \"tisoč\" and the unit of a joined ten keep \"dva\": " + SVET + ": \"tako SSKJ kot SP navajata ‘dva "
        "tisoč’\", and of \"dvaintrideset\": \"možna samo oblika ‘dva’, ne pa ‘dve’\"")
