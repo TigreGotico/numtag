@@ -97,10 +97,6 @@ Such a word gives 0.4 when the number rests on it. That means the word alone, a 
 ```python
 >>> read("Chegou em segundo lugar.", "pt-PT")
 [('segundo', '2', 0.4)]
->>> read("Wait a second.", "en")
-[('second', '2', 0.4)]
->>> read("Chiamami prima di cena.", "it")
-[('prima', '1', 0.4)]
 >>> read("Comeu três quartos do bolo.", "pt-PT")
 [('três quartos', '0.75', 0.4)]
 >>> read("A score of people came.", "en")
@@ -159,11 +155,11 @@ A whole number before the joiner and a minus word also make the reading clear.
 [('miinus viis', '-5', 1.0)]
 ```
 
-The score does not tell which meaning is right. In "Chegou em segundo lugar" the word is the ordinal. In "Dormiu no quarto" it is the room. Both get 0.4, and the caller decides from the context. Where the next word decides, a lexicon cue removes the mention: in "Segundo o jornal", "segundo" means "according to".
+The score does not tell which meaning is right. It tells only that no cue of the lexicon decided the word, so the caller decides from the context. Where the next word decides, a lexicon cue removes the mention: in "Segundo o jornal", "segundo" means "according to".
 
-## Readings that a low score marks
+## Words that are no number
 
-The gold corpus holds sentences where the word is not a number. numtag tags the word in most of them at 0.4. A threshold of 0.5 drops these mentions. A collective with no count, as "score" in "The final score was seven.", gives no mention.
+A cue of the lexicon removes the mention where the words next to a homograph show that it is no number. A collective with no count, as "score" in "The final score was seven.", gives no mention.
 
 ```python
 >>> read("The final score was seven.", "en")
@@ -173,26 +169,13 @@ The gold corpus holds sentences where the word is not a number. numtag tags the 
 ```python
 >>> read("Segundo o jornal, choveu muito.", "pt-PT")
 []
->>> read("Dormiu no quarto dos fundos.", "pt-PT")
-[('quarto', '4', 0.4)]
->>> read("Está no meio da sala.", "pt-PT")
-[('meio', '0.5', 0.4)]
->>> read("The error was one hundredth of a second.", "en")
-[('one hundredth', '0.01', 1.0), ('second', '2', 0.4)]
 ```
 
-A threshold also drops a real number when the weak word joins it. In "O apartamento tem três quartos e uma sala", "três quartos" means three bedrooms. numtag reads the fraction 0.75 at 0.4. A threshold of 0.5 loses the count three.
+Digits before a denominator count its parts: "3 quarters" is 0.75 and "2 terços" is 2/3. An ambiguous denominator takes no digits, because a fraction in digits is written "3/4". So "3 quartos" keeps the count three.
 
 ```python
->>> read("O apartamento tem três quartos e uma sala.", "pt-PT")
-[('três quartos', '0.75', 0.4), ('uma', '1', 0.3)]
-```
-
-Digits before a denominator count its parts: "3 quarters" is 0.75 and "2 terços" is 2/3. An ambiguous denominator takes no digits, because a fraction in digits is written "3/4". So "3 quartos" keeps the count three, and "quartos" stands alone at 0.4.
-
-```python
->>> read("O apartamento tem 3 quartos e uma sala.", "pt-PT")
-[('3', '3', 1.0), ('quartos', '4', 0.4), ('uma', '1', 0.3)]
+>>> read("O apartamento tem 3 quartos e uma sala.", "pt-PT")[0]
+('3', '3', 1.0)
 >>> read("Comeu 2 terços do bolo.", "pt-PT")
 [('2 terços', '2/3', 1.0)]
 ```
@@ -219,7 +202,6 @@ numtag gives one reading per stretch of words, its first choice. At a few points
 |---|---|---|
 | "três e meia" | 3.5 | 3 and a half, as a clock time |
 | "cinco mil e sessenta e sete milhões" | 5067000000 | 5000 and 67000000, as two limits of a range |
-| "a million billion" | 1000000, and "billion" reads no number | 10^15 |
 | "dois mil meio" | 2000 and 0.5 | 2000.5, which no source gives |
 
 ```python
@@ -227,20 +209,11 @@ numtag gives one reading per stretch of words, its first choice. At a few points
 [('três e meia', '3.5')]
 >>> [(m.text, m.value) for m in tag_numbers("O custo foi de cinco mil e sessenta e sete milhões.", "pt-PT")]
 [('cinco mil e sessenta e sete milhões', '5067000000')]
->>> [(m.text, m.value) for m in tag_numbers("a million billion", "en")]
-[('a million', '1000000')]
 >>> [(m.text, m.value) for m in tag_numbers("dois mil meio", "pt-PT")]
 [('dois mil', '2000'), ('meio', '0.5')]
 ```
 
-A named number has no lexicon entry, so numtag reads only the article before "googol". A date or a time in digits with a period or an "h" gives no mention for its date part:
-
-```python
->>> [(m.text, m.value, m.confidence) for m in tag_numbers("um googol", "pt-PT")]
-[('um', '1', 0.3)]
->>> [(m.text, m.value) for m in tag_numbers("Em 3.5.2025, às 15h30 a turma saiu.", "pt-PT")]
-[('15', '15')]
-```
+[known-defects.md](known-defects.md) lists wrong readings of a homograph or an article, with their issues. The list is not complete.
 
 ## Sources
 

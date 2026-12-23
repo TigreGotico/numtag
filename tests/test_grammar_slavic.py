@@ -39,6 +39,35 @@ class TestScales(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(read(text, "ru"), [(text, value, C)])
 
+    def test_ukrainian_illions_count_in_the_chosen_scale(self):
+        # short scale: rank n is 10^(3n + 3); long scale: 10^(6n)
+        for text, rank in (("сім квадрильйонів", 4), ("дванадцять квінтильйонів", 5), ("одним децильйоном", 10),
+                           ("два вігінтильйони", 20)):
+            count = {"сім": "7", "дванадцять": "12", "одним": "1", "два": "2"}[text.split()[0]]
+            for scale, exponent in ((Scale.SHORT, 3 * rank + 3), (Scale.LONG, 6 * rank)):
+                with self.subTest(text=text, scale=scale):
+                    self.assertEqual(read(text, "uk", scale=scale), [(text, count + "0" * exponent, C)])
+
+    def test_ukrainian_illiards_are_long_scale_only(self):
+        # трильярд 10^21, децильярд 10^63, вігінтильярд 10^123, under either scale
+        for text, value in (("сім трильярдів", "7" + "0" * 21), ("три децильярди", "3" + "0" * 63),
+                            ("один вігінтильярд", "1" + "0" * 123)):
+            for scale in (Scale.SHORT, Scale.LONG):
+                with self.subTest(text=text, scale=scale):
+                    self.assertEqual(read(text, "uk", scale=scale), [(text, value, C)])
+        # 12 x 10^18 + 345 in the default short scale
+        self.assertEqual(read("дванадцять квінтильйонів триста сорок пʼять", "uk"),
+                         [("дванадцять квінтильйонів триста сорок пʼять", "12" + "0" * 15 + "345", C)])
+
+    def test_czech_long_scale_names(self):
+        # trilion 10^18 (+1); kvadrilion 10^24; sexdecilion 10^96; triliarda 10^21; sexdeciliarda 10^99
+        for text, value in (("jeden trilion jedna", "1" + "0" * 17 + "1"),
+                            ("dvanáct trilionů tři sta čtyřicet pět", "12" + "0" * 15 + "345"),
+                            ("sedm kvadrilionů", "7" + "0" * 24), ("dva sexdeciliony", "2" + "0" * 96),
+                            ("dvě triliardy", "2" + "0" * 21), ("sedm sexdeciliard", "7" + "0" * 99)):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "cs"), [(text, value, C)])
+
     def test_croatian_trilijun_is_ten_to_the_eighteenth(self):
         # long scale: 6 x 3 = 18. 12 x 10^18 + 345 = 12000000000000000000 + 345
         self.assertEqual(read("dvanaest trilijuna tristo četrdeset pet", "hr"),
@@ -601,7 +630,6 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual(read("miliónty", "sk"), [("miliónty", "1000000", O)])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/97")
 @pytest.mark.parametrize("text, expected", [
     ('две целых три пятых', [('две целых три пятых', '2.6', F)]),
     ('две целых одна треть', [('две целых одна треть', '7/3', F)]),
@@ -611,7 +639,17 @@ def test_ru_a_count_before_a_part_word_after_tselykh_adds_the_whole_part(text, e
     assert read(text, "ru") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
+def test_bg_a_count_before_a_part_word_after_the_marker_needs_no_joiner():
+    # 2 + 3/5 = 2.6
+    assert read("две цяло три пети", "bg") == [("две цяло три пети", "2.6", F)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/97")
+def test_sk_a_count_before_a_part_word_after_cele_adds_the_whole_part():
+    # 2 + 3/5 = 2.6
+    assert read("dve celé tri pätiny", "sk") == [("dve celé tri pätiny", "2.6", F)]
+
+
 @pytest.mark.parametrize("text, expected", [
     ('dvanáct trilionů tři sta čtyřicet pět', [('dvanáct trilionů tři sta čtyřicet pět', '12000000000000000345', C)]),
     ('jeden trilion jedna', [('jeden trilion jedna', '1000000000000000001', C)]),
@@ -676,10 +714,48 @@ def test_pl_dwie_tysieczne_is_two_thousandths():
     assert read("dwie tysięczne", "pl") == [("dwie tysięczne", "0.002", F)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#520: a whole count with a fraction word reads 1.75")
 def test_ru_a_whole_one_with_three_quarters_is_one_point_seven_five():
     # 1 + 3/4 = 1.75
     assert read("одна целая три четверти", "ru") == [("одна целая три четверти", "1.75", F)]
+
+
+class TestCountBeforeAPartWordAfterAMarker(unittest.TestCase):
+    def test_a_count_before_a_part_that_is_no_power_of_ten_is_no_decimal_digit(self):
+        # the whole part and a fraction add: 2 + 3/5 = 13/5 = 2.6, and 2 + 1/3 = 7/3
+        self.assertEqual(read("две целых три пятых", "ru"), [("две целых три пятых", "2.6", F)])
+        self.assertEqual(read("две целых одна треть", "ru"), [("две целых одна треть", "7/3", F)])
+        self.assertEqual(read("три целых и шесть седьмых", "ru"), [("три целых и шесть седьмых", "27/7", F)])
+
+    def test_a_power_of_ten_part_still_names_the_decimal_place(self):
+        # 2 + 5/100 = 2.05, 2 + 25/100 = 2.25, 2 + 5/10 = 2.5
+        self.assertEqual(read("две целых пять сотых", "ru"), [("две целых пять сотых", "2.05", D)])
+        self.assertEqual(read("две целых двадцать пять сотых", "ru"), [("две целых двадцать пять сотых", "2.25", D)])
+        self.assertEqual(read("dvě celé pět desetin", "cs"), [("dvě celé pět desetin", "2.5", D)])
+        self.assertEqual(read("dva cijela pet stotinki", "hr"), [("dva cijela pet stotinki", "2.05", D)])
+
+    def test_without_a_source_for_a_mixed_number_the_whole_and_the_fraction_are_two_numbers(self):
+        # 3 fifths are 3/5 = 0.6; no source shows a whole part before a fifth in these languages
+        for lang, text, whole, part in (("uk", "дві цілих три п'ятих", "дві", "три п'ятих"),
+                                        ("cs", "dvě celé tři pětiny", "dvě", "tři pětiny"),
+                                        ("hr", "dva cijela tri petine", "dva", "tri petine"),
+                                        ("sl", "dve celi tri petine", "dve", "tri petine")):
+            with self.subTest(lang=lang):
+                self.assertEqual(read(text, lang), [(whole, "2", C), (part, "0.6", F)])
+
+
+@pytest.mark.parametrize("text, lang, values", [
+    ("две цяло пет десети", "bg", ["2.5"]),
+    ("две цяло и пет десети", "bg", ["2.5"]),
+    ("две запетая пет десети", "bg", ["2.5"]),
+    ("dve celé päť desatín", "sk", ["2.5"]),
+    # the part word after a sk decimal stays outside the mention
+    ("dve čiarka päť desatín", "sk", ["2.5"]),
+    ("zero przecinek pięć dziesiątych", "pl", ["0.5", "10"]),
+    ("trzy przecinek dwie dziesiąte procenta", "pl", ["3.2", "10"]),
+])
+def test_a_part_word_after_a_marker_of_the_whole_part_names_the_place(text, lang, values):
+    # 2 whole and 5 tenths: 2.5, never 2.5 x 1/10 = 0.25
+    assert [value for _, value, _ in read(text, lang)] == values
 
 
 if __name__ == "__main__":

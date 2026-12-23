@@ -13,7 +13,7 @@ from numtag.writer import spell
 LANG = "de"
 
 
-def check(row):
+def check(row, form=None):
     surface, value, kind, gender, case, text, span, halves = row
     if "r" in halves:
         mentions = tag_numbers(text, LANG)
@@ -21,7 +21,7 @@ def check(row):
             (span, kind, Fraction(value))
         ]
     if "s" in halves:
-        form = SpokenForm.ORDINAL if kind == "ordinal" else SpokenForm.CARDINAL
+        form = form or (SpokenForm.ORDINAL if kind == "ordinal" else SpokenForm.CARDINAL)
         spellings = {x.text.casefold() for x in spell(value, LANG, form=form, gender=gender, case=case)}
         assert surface.casefold() in spellings
 
@@ -88,10 +88,10 @@ YEARS = [
 ]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#593: the year form «neunzehnhundert...» is not offered by the writer")
 @pytest.mark.parametrize("row", YEARS, ids=[f"{r[0]}-{i}" for i, r in enumerate(YEARS)])
 def test_years(row):
-    check(row)
+    # each row is the number of a year, which SpokenForm.YEAR counts in hundreds
+    check(row, SpokenForm.YEAR)
 
 
 HALB = [

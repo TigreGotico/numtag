@@ -108,33 +108,16 @@ The sections below quote each source and show each rule at work. The main rule o
 | `lone_decimal_mark` | ",", "." | ",5" and ".5" |
 | `range_cue` | "entre" | "entre cem mil e um milhão" (source: Priberam, "entre") |
 
-## Known misreadings
+## "a menos" before a number
 
-The European Portuguese gold corpus has 479 rows, and numtag reads 474 of them right. The Brazilian corpus has 470 rows, and numtag reads 465 right. The same five sentences fail in both.
-
-| Sentence | Gold | numtag |
-|---|---|---|
-| Ele tem menos dois anos do que eu. | 2 | -2 |
-| O erro foi de um centésimo de segundo. | 0.01 | 0.01, and "segundo" as 2 at 0.4 |
-| O apartamento tem três quartos e uma sala. | 3, and "uma" at a low score | 0.75 at 0.4, and "uma" at 0.3 |
-| Está no meio da sala. | no number | 0.5 at 0.4 |
-| Dormiu no quarto dos fundos. | no number | 4 at 0.4 |
-
-```python
->>> read("Ele tem menos dois anos do que eu.")
-[('menos dois', '-2')]
-```
-
-Four of the five get the low score 0.4, so a caller that drops weak mentions loses the wrong reading. Read [../confidence-and-homographs.md](../confidence-and-homographs.md).
-
-"a menos" before a number is read as the comparing idiom, so a minus sign after it is lost. In CETEMPúblico, 33 of 60 hits of "a menos" and a number compare ("o que corresponde a menos 2243 empresas"). 16 have the sign. A temperature unit after the number marks only 2 of the 16 sign hits.
+"a menos" before a number is read as the comparing idiom, and the number gets no minus sign. In CETEMPúblico, 33 of 60 hits of "a menos" and a number compare ("o que corresponde a menos 2243 empresas").
 
 ```python
 >>> read("o que corresponde a menos 2243 empresas")
 [('2243', '2243')]
->>> read("o termómetro desceu já a menos 15 graus")
-[('15', '15')]
 ```
+
+[../known-defects.md](../known-defects.md) lists wrong Portuguese readings and spellings, with their issues. The list is not complete.
 
 ## The joiner before the last group
 

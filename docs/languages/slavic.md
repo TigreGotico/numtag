@@ -12,7 +12,7 @@ numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croa
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 227 | 226 |
+| Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 229 | 228 |
 | Ukrainian | every `uk` tag | `numtag/lexicon/uk.json` | short | 184 | 184 |
 | Bulgarian | every `bg` tag | `numtag/lexicon/bg.json` | short | 163 | 163 |
 | Polish | every `pl` tag | `numtag/lexicon/pl.json` | long | 167 | 167 |
@@ -181,6 +181,19 @@ Croatian, long scale:
 Serbian, long scale:
 
 > Vikipedija (sr), "Билион": "Билион је назив за позитиван природан број који се записује као 1.000.000.000.000".
+Ukrainian and Czech also name the higher powers. A name in "-ильйон" or "-ilion" counts in the chosen scale, as "трильйон" does. A name in "-ильярд" or "-iarda" exists only in the long scale, so it has one value under either scale.
+
+```python
+>>> from numtag import tag_numbers
+>>> [(m.text, m.value) for m in tag_numbers('сім квадрильйонів', 'uk')]
+[('сім квадрильйонів', '7000000000000000')]
+>>> [(m.text, m.value) for m in tag_numbers('сім квадрильйонів', 'uk', scale='long')]
+[('сім квадрильйонів', '7000000000000000000000000')]
+>>> [(m.text, m.value) for m in tag_numbers('сім трильярдів', 'uk')]
+[('сім трильярдів', '7000000000000000000000')]
+>>> [(m.text, m.value) for m in tag_numbers('jeden trilion jedna', 'cs')]
+[('jeden trilion jedna', '1000000000000000001')]
+```
 
 Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
 
@@ -209,6 +222,17 @@ Digits after a decimal marker are the decimal digits only when no part word foll
 ```
 
 > Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
+
+Words follow the same rule. A count before a part word that is no power of ten is the numerator of that part, never a decimal digit. In Russian the whole part, "целых" and the fraction add, with or without "и": "две целых три пятых" is 2 3/5. No source here gives Ukrainian a whole part before such a fraction, so in "дві цілих три п'ятих" the whole part and the fraction are two numbers.
+
+```python
+>>> read("Ответ: две целых три пятых.", "ru")
+[('две целых три пятых', '2.6')]
+>>> read("Відповідь: дві цілих три п'ятих.", "uk")
+[('дві', '2'), ("три п'ятих", '0.6')]
+```
+
+> Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
 
 ## Plural part words that are also ordinals
 
@@ -279,6 +303,8 @@ A joiner and a number after the scale words of a vague amount keep those words i
 ```
 
 Source: maintainer ruling.
+
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
 ---
 [← Nepali](ne.md) · [Home](../index.md) · [Chinese →](zh.md)

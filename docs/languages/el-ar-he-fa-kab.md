@@ -16,7 +16,7 @@ numtag reads Greek, Arabic, Hebrew, Persian, Kabyle and Maltese. Arabic and Pers
 | Arabic | every `ar` tag | `numtag/lexicon/ar.json` | short | 157 | 156 |
 | Hebrew | every `he` tag | `numtag/lexicon/he.json` | long | 160 | 157 |
 | Persian | every `fa` tag | `numtag/lexicon/fa.json` | short | 153 | 153 |
-| Kabyle | every `kab` tag | `numtag/lexicon/kab.json` | short | 199 | 199 |
+| Kabyle | every `kab` tag | `numtag/lexicon/kab.json` | short | 204 | 204 |
 | Maltese | every `mt` tag | `numtag/lexicon/mt.json` | short | 185 | 177 |
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
@@ -125,6 +125,21 @@ In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has
 [('2025', '2025')]
 >>> read('D azgen.', 'kab')
 [('azgen', '0.5')]
+```
+
+## Kabyle clock hours
+
+Kabyle tells the time with Arabic hour nouns that carry the article: "lxemsa" is five o'clock, and "ttnac" is twelve o'clock. Each hour noun reads as its number. The hour noun opens and closes its number. A number before it does not join it, and the minutes after "u" are a number of their own. kab.wikipedia, "Tafsut n Yimaziɣen", writes "ɣef lxemsa u xemsin n ddqayeq", at five and fifty minutes.
+
+```python
+>>> read('ɣef lxemsa n tmeddit', 'kab')
+[('lxemsa', '5')]
+>>> read('ɣef lxemsa u xemsin n ddqayeq', 'kab')
+[('lxemsa', '5'), ('xemsin', '50')]
+>>> read('mya u lxemsa', 'kab')
+[('mya', '100'), ('lxemsa', '5')]
+>>> read('xemsa u xemsin', 'kab')
+[('xemsa u xemsin', '55')]
 ```
 
 ## The scale
@@ -287,6 +302,8 @@ A fraction with a denominator above ten reads the numerator, "חלקי" and the 
 ```
 
 > he.wikipedia "שמות מספרים" (revision 44323581): "ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)"; "יש 15 אפסים לפי השיטה האמריקנית"; "בישראל ובעברית נהוגה כיום שיטה המבוססת על השיטה האמריקאית בהבדל אחד": the quadrillion is 10^15.
+
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
 ---
 [← Germanic languages](germanic.md) · [Home](../index.md) · [Hindi →](hi.md)

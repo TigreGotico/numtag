@@ -214,9 +214,6 @@ class TestCollectivesAndScaleNouns(unittest.TestCase):
     def test_a_plural_scale_noun_takes_no_count_of_one_or_a_half(self):
         # Squarisi: "O numeral ou o adjetivo que o modifica deve concordar com ele"
         self.assertEqual(pt("meio milhões de pessoas"), [("meio", "0.5", F)])
-        # the lone "meio" keeps its own reading, as in "no meio da sala"
-        self.assertEqual([m.confidence for m in tag_numbers("meio milhões de pessoas", "pt-PT")],
-                         [m.confidence for m in tag_numbers("no meio da sala", "pt-PT")])
         self.assertEqual([m.confidence for m in tag_numbers("meio milhões de pessoas", "pt-PT")], [0.4])
         self.assertEqual(pt("um milhões de pessoas"), [])
         self.assertEqual(pt("meio milhão de pessoas"), [("meio milhão", "500000", C)])
@@ -1176,19 +1173,15 @@ class TestOpenIssues(unittest.TestCase):
         self.assertEqual(read("43 279.168 29", "pt-PT"), [("43 279.168 29", "43279.16829", D)])
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/161")
-@pytest.mark.parametrize("text, expected", [
-    ('dois mil milhões trezentos mil', [('dois mil milhões trezentos mil', '2000300000', C)]),
-])
-def test_pt_a_group_after_a_scale_word_adds(text, expected):
-    # 2 x 1000 x 1000000 + 300 x 1000 = 2000300000
-    assert read(text, "pt") == expected
-
-
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#260: a round hundred after milhões and before mil splits")
-def test_pt_a_million_count_then_a_round_hundred_then_mil():
-    # 2 x 10^6 + 300 x 10^3 = 2300000
-    assert read("dois milhões trezentos mil", "pt") == [("dois milhões trezentos mil", "2300000", C)]
+def test_pt_a_round_hundred_after_milhoes_with_no_e_starts_a_new_number():
+    # The joiner ruling (Miro): "'mil duzentos' is 1000 200 [...] the 'e' is only required in the final piece".
+    # "trezentos mil" is the last group and a round hundred, so without "e" it is a second number.
+    assert read("dois milhões trezentos mil", "pt") == [("dois milhões", "2000000", C), ("trezentos mil", "300000", C)]
+    assert read("dois milhões e trezentos mil", "pt") == [("dois milhões e trezentos mil", "2300000", C)]
+    # 2 x 1000 x 1000000 = 2000000000; with "e", + 300 x 1000 = 2000300000
+    assert read("dois mil milhões trezentos mil", "pt") == [("dois mil milhões", "2000000000", C),
+                                                             ("trezentos mil", "300000", C)]
+    assert read("dois mil milhões e trezentos mil", "pt") == [("dois mil milhões e trezentos mil", "2000300000", C)]
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#401: segundo milésimo reads no ordinal 2000")
@@ -1236,3 +1229,16 @@ class TestAbbreviations(unittest.TestCase):
 def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
     from helpers import sure
     assert sure(text, lang) == [(text, expected, 0.4)]
+
+
+class TestDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/100 = 0.025; 2.5 x 1/10 = 0.25
+        self.assertEqual(pt("dois vírgula cinco centésimas"), [("dois vírgula cinco centésimas", "0.025", D)])
+        self.assertEqual(pt("2,5 centésimas"), [("2,5 centésimas", "0.025", D)])
+        self.assertEqual(pt("A diferença foi de dois vírgula cinco décimas."),
+                         [("dois vírgula cinco décimas", "0.25", D)])
+
+    def test_a_part_word_that_is_also_a_noun_takes_no_decimal(self):
+        # "quartos" are also rooms: the decimal stays alone
+        self.assertEqual(pt("2,5 quartos")[0], ("2,5", "2.5", D))

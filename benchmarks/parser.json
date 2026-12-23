@@ -11,11 +11,11 @@
  "tracemalloc_peak_first_calls_kib": 64,
  "accuracy": {
   "pt-PT": {
-   "rows": 479,
+   "rows": 480,
    "rows_right": 388,
-   "gold_mentions": 530,
+   "gold_mentions": 531,
    "mentions_found": 414,
-   "predicted_mentions": 494
+   "predicted_mentions": 496
   },
   "pt-BR": {
    "rows": 470,
@@ -25,11 +25,11 @@
    "predicted_mentions": 472
   },
   "en": {
-   "rows": 444,
+   "rows": 445,
    "rows_right": 358,
-   "gold_mentions": 486,
+   "gold_mentions": 487,
    "mentions_found": 400,
-   "predicted_mentions": 501
+   "predicted_mentions": 503
   }
  },
  "latency_per_sentence": {

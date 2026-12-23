@@ -13,7 +13,7 @@ French has three lexicons. They read the same words: every French tag reads "sep
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| French (France) | `fr`, `fr-FR` and every other `fr` tag | `numtag/lexicon/fr-FR.json` | long | 205 | 203 |
+| French (France) | `fr`, `fr-FR` and every other `fr` tag | `numtag/lexicon/fr-FR.json` | long | 206 | 204 |
 | French (Belgium) | `fr-BE` | `numtag/lexicon/fr-BE.json` | long | 22 | 22 |
 | French (Switzerland) | `fr-CH` | `numtag/lexicon/fr-CH.json` | long | 20 | 20 |
 
@@ -143,6 +143,21 @@ A suffix that abbreviates one ordinal follows only its number. French "er" and "
 
 > Office québécois de la langue française, Banque de dépannage linguistique, "Abréviation de l’adjectif ordinal": "Lorsque l’énoncé est écrit entièrement en capitales (par exemple dans un sous-titre) : la ou les lettres supérieures restent en minuscules.": the suffix of second is lower case, so "2D" (two dimensions) is no ordinal.
 
+## Grouped digit ordinals
+
+A digit ordinal takes its suffix on the last group, and the suffix marks the whole number. "10 000e" is the ten-thousandth, with a space, a no-break space or the group mark of the locale between the groups. A group of other than three digits starts another number. The rule is the same in every language with an ordinal suffix, such as Russian "-й".
+
+```python
+>>> read("le 10 000e visiteur", "fr-FR")
+[('10 000e', '10000')]
+>>> read("10 000-й посетитель", "ru")
+[('10 000-й', '10000')]
+>>> read("page 10 2e ligne", "fr-FR")
+[('10', '10'), ('2e', '2')]
+```
+
+> Vikidia, "Vikidia:10 000e article": "c'est donc bien Fusée qui est le 10 000ème article".
+
 ## Roman numerals with a suffix
 
 French writes the same suffixes after a Roman numeral (setting `roman_ordinal_suffix`). The numeral is in upper case and the suffix in lower case, and the word is one ordinal with the gender of its suffix. The suffix keeps its limits, so "Vers" and "Ver" (V and "er") are no ordinal. A single letter is I, V or X, so "Le", "De" and "Me" are no ordinal either.
@@ -254,6 +269,8 @@ A French denominator above ten is the ordinal. After a count above one, the plur
 The three French lexicons use the long scale. Pass `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).
 
 > [...] TLFi, BILLION: "B. — Un million de millions (10^12)." [...]
+
+[../known-defects.md](../known-defects.md) lists wrong French readings and spellings, with their issues. The list is not complete.
 
 ---
 [← Iberian languages and Occitan](ibero.md) · [Home](../index.md) · [Italian, Romanian, Basque, Indonesian and Malay →](it-ro-eu-id.md)
