@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 34
+FORMAT_VERSION = 35
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -67,7 +67,7 @@ class TensOrder(str, Enum):
 # article counts ("a couple", never "one couple"); a "prefix_addend" adds its
 # signed fraction to the number below a hundred after it ("साढ़े तीन" is 7/2).
 VALUE_ROLES = ("unit", "ten", "hundred", "collective", "article_collective", "denominator", "ordinal", "fraction",
-               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix", "prefix_addend")
+               "teen", "decimal_zero", "value_word", "unit_and_half", "rational", "teen_suffix", "prefix_addend", "ablative_denominator")
 # Roles whose value is a power of ten. A "ten_multiplier" counts tens
 # ("kaksi" "kymmentä" is 20), as a hundred multiplier counts hundreds.
 SCALE_ROLES = ("hundred_multiplier", "scale_numeral", "scale_noun", "ten_multiplier")
@@ -139,6 +139,8 @@ class Entry:
     # A case ending or a suffix closes the number ("beşte", "ötöt"): no
     # word of the number follows the form.
     final: bool = False
+    # No number word and no joiner before the form joins it (kab "lxemsa", an hour noun).
+    initial: bool = False
     # A ten that takes a unit after it although it is not a round ten from
     # twenty up ("on beş", "tizenöt").
     takes_unit: bool = False
@@ -254,8 +256,12 @@ class Lexicon:
     readings: dict[str, tuple[Entry, ...]]
     joiners: frozenset[str]
     decimal_markers: frozenset[str]
+    # "цяло" in "две цяло и пет десети": a decimal marker that names the whole part.
+    whole_markers: frozenset[str]
     # "deux unités et quinze centièmes": a word that joins a whole number to a decimal fraction only.
     decimal_unit_words: frozenset[str]
+    # "unitate" in "hogeita lau unitate eta bost hamarren": a noun that ends the whole part before a fraction.
+    whole_part_nouns: frozenset[str]
     minus_words: frozenset[str]
     minus_idioms: tuple[tuple[str, ...], ...]
     # Clitic prefixes that are the definite article, not a preposition.
@@ -290,6 +296,12 @@ class Lexicon:
     range_cues: frozenset[str]
     # "yüzde" in "yüzde yüz": a percent word before the number, which then is the amount, never a homograph.
     percent_before: frozenset[str]
+    # "birkaç" in "birkaç on bin": a vague word whose count after it is part of the vague quantity.
+    vague_before_count: frozenset[str]
+    # "binlerce" in "yüz binlerce": a vague word whose count before it is part of the vague quantity.
+    vague_after_count: frozenset[str]
+    # "on" in "on binlerce": the first word of a count that a vague word takes.
+    vague_count: frozenset[str]
     # "zum" in "zum 1000. Mal": a word before digits that makes their period an ordinal mark.
     period_ordinal_before: frozenset[str]
     # "ein" in "Er lud mich ein.": an article that alone at the end of a
@@ -452,6 +464,12 @@ class Lexicon:
     # folded words of each phrase, and whether the phrase is also an ordinary
     # noun or adverb.
     vague_quantifiers: dict[tuple[str, ...], bool] = field(default_factory=dict)
+    # "how" in "how many": the folded words that, right before a vague phrase,
+    # make it no vague quantity.
+    vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
+    # "of" in "thousands of millions": a word that joins a plural scale word to
+    # the scale word that it counts.
+    vague_of: frozenset[str] = frozenset()
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
     vague_clitics: frozenset[str] = frozenset()
@@ -589,7 +607,7 @@ class Lexicon:
         per-hundred fraction closes with a ``fraction_part`` word, so its
         other words ("में", "से") need no place here."""
         return frozenset(w for w, entries in self.readings.items()
-                         if any(e.role in ("denominator", "denominator_prefix") for e in entries)) \
+                         if any(e.role in ("denominator", "denominator_prefix", "ablative_denominator") for e in entries)) \
             | self.denominator_particles | self.part_nouns | self.fraction_part \
             | {word for phrase in (*self.fraction_over, *self.fraction_over_one, *self.fraction_over_two) for word in phrase}
 
@@ -623,6 +641,11 @@ class Lexicon:
                 if e.role in CARDINAL_ROLES and not (e.bound or e.part or e.ordinal or e.count):
                     found.setdefault(e.value or "1" + "0" * e.exponent, []).append(word)
         return {value: tuple(dict.fromkeys(words)) for value, words in found.items()}
+
+    @cached_property
+    def initial_words(self) -> frozenset[str]:
+        """The words that open a number."""
+        return frozenset(w for w, entries in self.readings.items() if all(e.initial for e in entries))
 
     @cached_property
     def compound_last_parts(self) -> frozenset[str]:
@@ -748,6 +771,7 @@ DEFAULT_WORDS = {
     "count_of": [],
     "one_after_noun": [],
     "vague_clitic": [],
+    "vague_of": [],
     "ordinal_article": [],
     "roman_series_noun": [],
     "roman_title": [],
@@ -760,6 +784,11 @@ DEFAULT_WORDS = {
     "unspaced_word": [],
     "unspaced_cued_word": [],
     "cued_number": [],
+    "whole_part_noun": [],
+    "vague_before_count": [],
+    "vague_after_count": [],
+    "vague_count": [],
+    "whole_marker": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset((
@@ -822,7 +851,7 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
 _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
                             "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
                             "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone",
-                            "number_after", "context"}
+                            "number_after", "context", "initial"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
@@ -832,7 +861,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous")),
+    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after")),
 }
 
 
@@ -1120,6 +1149,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         return tuple(found)
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
+    vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
 
     def put(spec: dict, entry: Entry) -> None:
         ambiguous = {w.casefold() for w in spec.get("ambiguous_forms", [])}
@@ -1148,7 +1178,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             **facts))
         elif role in VALUE_ROLES:
             put(spec, Entry(role, spec["value"], addend=spec.get("addend", False),
-                            bound=spec.get("bound", False), takes_unit=spec.get("takes_unit", False),
+                            bound=spec.get("bound", False), initial=spec.get("initial", False),
+                            takes_unit=spec.get("takes_unit", False),
                             takes_units=frozenset(spec.get("takes_units", ())),
                             case=frozenset(spec.get("case", ())),
                             ordinal_unit=spec.get("ordinal_unit", False), numerator=spec.get("numerator", ""),
@@ -1186,7 +1217,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             if spec.get("cased", False):
                 suffix_cased[fold(spec["word"])] = spec["word"]
         elif role == "vague_quantifier":
-            vague_quantifiers[tuple(fold(w) for w in spec["word"].split())] = spec.get("ambiguous", False)
+            phrase = tuple(fold(w) for w in spec["word"].split())
+            vague_quantifiers[phrase] = spec.get("ambiguous", False)
+            if "not_after" in spec:
+                vague_not_after[phrase] = frozenset(fold(w) for w in spec["not_after"])
         else:
             raise ValueError(f"{lang}: unknown role {role!r} for {spec['word']!r}")
 
@@ -1223,7 +1257,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         readings={w: tuple(e) for w, e in readings.items()},
         joiners=frozenset(words["joiner"]),
         decimal_markers=frozenset(words["decimal_marker"]),
+        whole_markers=frozenset(words["whole_marker"]),
         decimal_unit_words=frozenset(fold(w) for w in words["decimal_unit_word"]),
+        whole_part_nouns=frozenset(words["whole_part_noun"]),
         minus_words=frozenset(words["minus"]),
         minus_idioms=tuple(tuple(p.split()) for p in words["minus_idioms"]),
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
@@ -1246,6 +1282,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         and_a_half=frozenset(w.casefold() for w in words["and_a_half"]),
         range_cues=frozenset(words["range_cue"]),
         percent_before=frozenset(words["percent_before"]),
+        vague_before_count=frozenset(words["vague_before_count"]),
+        vague_after_count=frozenset(words["vague_after_count"]),
+        vague_count=frozenset(words["vague_count"]),
         period_ordinal_before=frozenset(w.casefold() for w in words["period_ordinal_before"]),
         article_needs_noun=frozenset(words["article_needs_noun"]),
         partitives=frozenset(words["partitive"]),
@@ -1304,6 +1343,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         count_of=frozenset(words["count_of"]),
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
+        vague_not_after=vague_not_after,
+        vague_of=frozenset(fold(w) for w in words["vague_of"]),
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
         article_after_noun=settings["article_after_noun"],

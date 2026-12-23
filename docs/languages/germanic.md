@@ -12,7 +12,7 @@ numtag reads German, Dutch, West Frisian, Danish, Swedish and the two written fo
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| German | every `de` tag but `de-CH` and `de-LI` | `numtag/lexicon/de.json` | long | 200 | 200 |
+| German | every `de` tag but `de-CH` and `de-LI` | `numtag/lexicon/de.json` | long | 208 | 208 |
 | Dutch | every `nl` tag | `numtag/lexicon/nl.json` | long | 187 | 187 |
 | West Frisian | every `fy` tag | `numtag/lexicon/fy.json` | long | 156 | 156 |
 | Danish | every `da` tag | `numtag/lexicon/da.json` | long | 181 | 181 |
@@ -82,6 +82,28 @@ A count and a part with no whole before them stay one fraction: "zweidrittel" is
 [('zweidrittel', '2/3')]
 ```
 
+## Umlauts written as ae, oe and ue
+
+Text typed with no umlaut key writes "ä", "ö" and "ü" as "ae", "oe" and "ue". The German lexicon reads both spellings, so "fuenf" is 5. Wikipedia (de), "Umlaut":
+
+> "Umschreibungen (ae, oe, ue)"
+
+```python
+>>> read('Der Zug braucht zwoelf Minuten bis Berlin.', 'de')
+[('zwoelf', '12')]
+>>> read('Im Saal sitzen sechsundfuenfzig Gaeste.', 'de')
+[('sechsundfuenfzig', '56')]
+```
+
+## German grouped digit ordinals
+
+A period after the digits marks an ordinal only with a cue, and a number of more than three digits needs a word before it. With space groups that word stands before the first group: "der 10 000. Besucher" is an ordinal, and "Es waren 10 000. Danach" ends a sentence.
+
+```python
+>>> read("der 10 000. Besucher", "de")
+[('10 000', '10000')]
+```
+
 ## Examples from the gold rows
 
 ```python
@@ -145,6 +167,19 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 ```
 
 > Wikipedia (fy), "Haadstjoertiid" (knowledge/wiki/audits/numtag/issue-fixes/fy-143/sources/Haadstjoertiid.wikitext): "fan healwei sânen oant sân oere jûns"
+
+## Halves after a decimal, and half of a part
+
+A word for one before a half counts that half, so it is no decimal digit: "drei Komma fünf ein halb" is 3.5 and a half. A word for one before another part word stays a decimal digit, because the part word may be a period, as in "zero point one quarter on quarter". In the same way, a unit that a hyphen joins to a hundreds word counts the hundreds, and it is no decimal digit: Catalan "un coma vint i dos-cents" is 1.2 and 200.
+
+A half before a part word halves that part. German "ein halbes Viertel" is a half of a quarter, so it reads 1/8. The rule follows Duden, "halb": "die Hälfte von etwas umfassend".
+
+```python
+>>> read('drei Komma fünf ein halb', 'de')
+[('drei Komma fünf', '3.5'), ('ein halb', '0.5')]
+>>> read('Er trank ein halbes Viertel Wein.', 'de')
+[('ein halbes Viertel', '0.125')]
+```
 
 ## The scale
 
@@ -236,7 +271,7 @@ The last count of a cardinal counts the parts of a part word after it. So "ett t
 
 ## English denominators of several words
 
-An English denominator above twenty is an ordinal of several words, with a hyphen before its last word. After a count above one, the plural of that ordinal gives the parts: "twenty-one thirty-seconds" is 21/32. The plural reads only after a hyphen and never alone, so "twenty seconds" stays 20 and "fifths" alone is no number. After "one" or "a", the singular ordinal gives one part only when the words end there or punctuation follows, as "one hundredth" does. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. Before a noun or "of" the ordinal stays: "a twenty-first birthday" is the 21st, and "one twenty-first of May" is the hour 1 and the 21st.
+An English denominator above twenty is an ordinal of several words, with a hyphen before its last word. After a count above one, the plural of that ordinal gives the parts: "twenty-one thirty-seconds" is 21/32. The plural reads only after a hyphen and never alone, so "twenty seconds" stays 20 and "fifths" alone is no number. After "one" or "a", the singular ordinal gives one part only when the words end there or punctuation follows, as "one hundredth" does. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. Before a noun, or before "of" and a month, the ordinal stays: "a twenty-first birthday" is the 21st, and "one twenty-first of May" is the hour 1 and the 21st.
 
 ```python
 >>> read("twenty-one thirty-seconds", "en")
@@ -269,6 +304,8 @@ In Dutch and German, "een paar" and "ein paar" are an amount with no value. The 
 ```
 
 > Onze Taal 72 (2003), "De verandering van een telwoord": "Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele." De Nieuwe Taalgids 57 (1964), "Twee en een paar": "dat het laatste ook wel meer dan twee kan zijn". DWDS, "ein paar": "bezeichnet eine unbestimmte Anzahl, eine Reihe von Personen oder Sachen einer Gattung".
+
+[../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
 ---
 [← Italian, Romanian, Basque, Indonesian and Malay](it-ro-eu-id.md) · [Home](../index.md) · [Greek, Arabic, Hebrew, Persian, Kabyle and Maltese →](el-ar-he-fa-kab.md)

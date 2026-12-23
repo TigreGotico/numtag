@@ -37,15 +37,15 @@
   },
   {
    "lang": "fr-FR",
-   "rows": 205,
-   "rows_right": 203,
+   "rows": 206,
+   "rows_right": 204,
    "share": 99.0,
    "leader": true
   },
   {
    "lang": "pt-PT",
-   "rows": 479,
-   "rows_right": 474,
+   "rows": 480,
+   "rows_right": 475,
    "share": 99.0,
    "leader": true
   },
@@ -58,8 +58,8 @@
   },
   {
    "lang": "es",
-   "rows": 237,
-   "rows_right": 235,
+   "rows": 243,
+   "rows_right": 241,
    "share": 99.2,
    "leader": true
   },
@@ -113,16 +113,16 @@
    "leader": false
   },
   {
-   "lang": "en",
-   "rows": 444,
-   "rows_right": 442,
-   "share": 99.5,
+   "lang": "ru",
+   "rows": 229,
+   "rows_right": 228,
+   "share": 99.6,
    "leader": false
   },
   {
-   "lang": "ru",
-   "rows": 227,
-   "rows_right": 226,
+   "lang": "en",
+   "rows": 445,
+   "rows_right": 443,
    "share": 99.6,
    "leader": false
   },
@@ -218,13 +218,6 @@
    "leader": false
   },
   {
-   "lang": "mwl",
-   "rows": 162,
-   "rows_right": 162,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "bg",
    "rows": 163,
    "rows_right": 163,
@@ -277,6 +270,13 @@
    "lang": "sq",
    "rows": 170,
    "rows_right": 170,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "mwl",
+   "rows": 173,
+   "rows_right": 173,
    "share": 100.0,
    "leader": false
   },
@@ -345,22 +345,22 @@
   },
   {
    "lang": "tr",
-   "rows": 189,
-   "rows_right": 189,
+   "rows": 192,
+   "rows_right": 192,
    "share": 100.0,
    "leader": false
   },
   {
    "lang": "kab",
-   "rows": 199,
-   "rows_right": 199,
+   "rows": 204,
+   "rows_right": 204,
    "share": 100.0,
    "leader": true
   },
   {
    "lang": "de",
-   "rows": 200,
-   "rows_right": 200,
+   "rows": 208,
+   "rows_right": 208,
    "share": 100.0,
    "leader": true
   },

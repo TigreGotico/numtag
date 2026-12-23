@@ -118,6 +118,47 @@ class TestVagueQuantity(unittest.TestCase):
         self.assertEqual(sure("yüz", "tr"), [("yüz", "100", 0.4)])
         self.assertEqual(sure("Yüzü güzel.", "tr"), [("Yüzü", "100", 0.4)])
 
+
+    def test_a_count_before_a_vague_word_with_lerce_is_part_of_it(self):
+        # TDK "binlerce" lists the compounds "on binlerce, yüz binlerce": tens and hundreds of thousands
+        for text in ("yüz binlerce kişi", "on binlerce kişi", "yüz milyonlarca dolar", "Yüz binlerce kişi geldi."):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "tr"), [])
+        # a plain count keeps its number
+        self.assertEqual(read("yüz bin kişi", "tr"), [("yüz bin", "100000", C)])
+        self.assertEqual(read("on bin kişi", "tr"), [("on bin", "10000", C)])
+
+    def test_a_count_and_a_scale_word_after_birkac_are_part_of_it(self):
+        # tr.wikipedia "Gezegenimsi bulutsu": "birkaç on bin yıl yaşayan"; "Yıldız kümesi": "birkaç on milyon yıl"
+        for text in ("birkaç on bin kişi", "birkaç on milyon yıl", "birkaç on kişi"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "tr"), [])
+        # a number after a clause break is a number
+        self.assertEqual(read("birkaç kişi geldi, on bin lira verdi.", "tr"), [("on bin", "10000", C)])
+
+    def test_digits_beside_a_vague_word_stay_a_number(self):
+        # a year in digits counts no thousands: the date and the model year are 10, 2020 and 2020
+        self.assertEqual(read("10 Mayıs 2020 binlerce kişi", "tr"), [("10", "10", C), ("2020", "2020", C)])
+        self.assertEqual(read("birkaç 2020 model", "tr"), [("2020", "2020", C)])
+
+    def test_a_number_outside_the_sourced_shape_keeps_its_reading(self):
+        # only a bare "on" or "yüz" joins "binlerce", and "on" or "yüz" with a scale word follows "birkaç"
+        for text, expected in (
+                ("Bin dokuz yüz doksan dokuzda binlerce ev yıkıldı.", [("Bin dokuz yüz doksan dokuzda", "1999", C)]),
+                ("iki bin yirmide binlerce insan öldü", [("iki bin yirmide", "2020", C)]),
+                ("Akşam saat yedide binlerce taraftar stada geldi.", [("yedide", "7", C)]),
+                ("Saat beşte binlerce kişi toplandı.", [("beşte", "5", C)]),
+                ("Nüfusun yüzde yirmisi binlerce lira borçlu.", [("yirmisi", "20", C)]),
+                ("Birkaç beş yıldızlı otelde kaldık.", [("beş", "5", C)]),
+                ("Şehirde birkaç dört yıldızlı otel var.", [("dört", "4", C)]),
+                ("Birkaç üçüncü sınıf öğrencisi geldi.", [("üçüncü", "3", O)]),
+                ("Birkaç ikinci el telefon aldım.", [("ikinci", "2", O)]),
+                ("Birkaç iki kişilik oda kaldı.", [("iki", "2", C)]),
+                ("Birkaç bir buçuk litrelik şişe aldım.", [("bir buçuk", "1.5", F)]),
+                ("Her üç kişiden biri binlerce lira ödüyor.", [("üç", "3", C), ("biri", "1", C)])):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "tr"), expected)
+
     def test_the_vague_words_that_are_also_other_words_are_ambiguous(self):
         # TDK lists "onlarca" also as the adverb "Onlara göre" and "kaç" also as the verb "kaçmak";
         # "birkaç" has one sense only
@@ -600,7 +641,6 @@ class TestOpenIssues(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/235")
     def test_turkish_a_quarter_before_a_scale_word(self):
         self.assertEqual(read("çeyrek milyon", "tr"), [("çeyrek milyon", "250000", C)])
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/101")
 @pytest.mark.parametrize("text, expected", [
     ('yüz binlerce kişi', []),
     ('on binlerce kişi', []),

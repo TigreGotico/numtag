@@ -8,8 +8,8 @@ from linguatag import closest_lang, default_region, likely_script, standardize_l
 from numtag import digits
 from numtag.digits import Rational
 from numtag.grammar import Grammar, Parse, Pieces
-from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, Lexicon, Scale, UnsupportedLanguageError, is_reader, load,
-                            writer_block)
+from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, SCALE_ROLES, Lexicon, Scale, UnsupportedLanguageError,
+                            is_reader, load, writer_block)
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
@@ -74,7 +74,7 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     dotted_i=lexicon.dotted_i, apostrophes=lexicon.word_apostrophes,
                     suffix_marks=lexicon.ordinal_suffix_marks, digit_suffix_marks=lexicon.digit_suffix_marks,
                     period_ordinals=PeriodCues(lexicon.period_ordinal_before, lexicon.period_ordinal_lowercase,
-                                               lexicon.period_ordinal_free_digits)
+                                               lexicon.period_ordinal_free_digits, lexicon.space_groups)
                     if lexicon.period_ordinals else None,
                     dot_ordinal=lexicon.dot_ordinal, date_months=lexicon.date_months,
                     phrases=lexicon.phrases, group_mark=lexicon.group_mark,
@@ -294,13 +294,20 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     duzentos e trinta e seis mil" is one number."""
     runs: list[list[Token]] = []
     for token in tokens:
-        if runs and (token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+        if runs and not _opens_number(lexicon, runs[-1][-1], token) and (
+                token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
                      or _minus_before_clitic(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
         else:
             runs.append([token])
     return runs
+
+
+def _opens_number(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+    """A word that opens a number does not join a number or a joiner before it: kab "mya u lxemsa" is 100 and 5."""
+    return token.norm in lexicon.initial_words and (previous.norm in lexicon.joiners
+                                                    or previous.norm in lexicon.readings)
 
 
 def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:
@@ -371,6 +378,16 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                      or any(number_grammar.particle_end(start - len(p)) == start
                             for p in lexicon.denominator_first_particles if len(p) <= start)):
             i += 1
+            continue
+        # "yüz binlerce", "birkaç on bin": a count word, or after the vague word a count word
+        # and a scale word, is part of the vague quantity
+        count = run[i:best.end]
+        if count[0].norm in lexicon.vague_count and (
+                len(count) == 1 and best.end < len(run) and run[best.end].norm in lexicon.vague_after_count
+                or i > 0 and run[i - 1].norm in lexicon.vague_before_count
+                and (len(count) == 1 or len(count) == 2 and any(
+                    e.role in SCALE_ROLES for e in lexicon.readings.get(count[1].norm, ())))):
+            i = best.end
             continue
         if not negative and (_percent_word(lexicon, run, start, best, number_end)
                              or _not_a_single(lexicon, run, start, best)
@@ -447,18 +464,27 @@ def _not_a_single(lexicon: Lexicon, run: list[Token], start: int, parse: Parse) 
 
 
 def _percent_word(lexicon: Lexicon, run: list[Token], start: int, parse: Parse, number_end: int) -> bool:
-    """True when the one word at ``start`` ends a percent phrase after a
-    number ("vint per cent", "20 per cent"), after a slot that holds a
-    number ("{brightness} per cent de brillantor"), or alone ("per cent", a
-    line of a vocabulary file). "Ho he venut per cent." (for a hundred) and
-    "per cent vint" (for 120) keep their number."""
-    if parse.end != start + 1 or run[start].is_digits:
+    """True when the word at ``start`` ends a percent phrase after a number
+    ("vint per cent", "20 per cent"), after a slot that holds a number
+    ("{brightness} per cent de brillantor"), or alone ("per cent", a line of
+    a vocabulary file). After a number the word may be followed by a joiner
+    ("por ciento y cinco"): the words after the joiner are a new number.
+    "Ho he venut per cent." (for a hundred) and "per cent vint" (for 120)
+    keep their number."""
+    if run[start].is_digits:
+        return False
+    one_word = parse.end == start + 1
+    if not one_word and run[start + 1].norm not in lexicon.joiners:
         return False
     for phrase in lexicon.percent_phrases:
         head = start - len(phrase) + 1
         if head >= 0 and tuple(t.norm for t in run[head:start + 1]) == phrase \
-                and (number_end == head or lexicon.percent_phrase_is_no_number
-                     or head == 0 and (run[0].gap.rstrip().endswith("}") or parse.end == len(run))):
+                and (number_end == head
+                     # "cien por cien y cinco": the number "cien" opens the phrase "cien por cien"
+                     or number_end == head + 1 and not one_word
+                     or one_word and (
+                    lexicon.percent_phrase_is_no_number
+                    or head == 0 and (run[0].gap.rstrip().endswith("}") or parse.end == len(run)))):
             return True
     return False
 

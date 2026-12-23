@@ -1,5 +1,50 @@
 # Changelog
 
+## [4.33.2a1](https://github.com/TigreGotico/numtag/tree/4.33.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a2...4.33.2a1)
+
+**Merged pull requests:**
+
+- fix\(bg\): write a number that counts no noun in the neuter [\#938](https://github.com/TigreGotico/numtag/pull/938) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.33.1a2](https://github.com/TigreGotico/numtag/tree/4.33.1a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
+
+**Merged pull requests:**
+
+- docs: known defects list results that the issue, the gold and the rulings support [\#923](https://github.com/TigreGotico/numtag/pull/923) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.33.1a1](https://github.com/TigreGotico/numtag/tree/4.33.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a2...4.33.1a1)
+
+## [4.33.0a2](https://github.com/TigreGotico/numtag/tree/4.33.0a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a1...4.33.0a2)
+
+**Merged pull requests:**
+
+- ci: test two Python versions on a pull request, four on dev [\#956](https://github.com/TigreGotico/numtag/pull/956) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: join the ported number-reading fixes with the vague, Basque, decimal and known-defects work [\#935](https://github.com/TigreGotico/numtag/pull/935) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.3a1...4.33.0a1)
+
+**Merged pull requests:**
+
+- feat\(mwl\): ordinals 1 to 10 and fractions from Ferreira's lesson [\#931](https://github.com/TigreGotico/numtag/pull/931) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.32.3a1](https://github.com/TigreGotico/numtag/tree/4.32.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.2a1...4.32.3a1)
+
+**Merged pull requests:**
+
+- fix: declare the Unicode-3.0 licence of the CLDR rules in the package metadata [\#932](https://github.com/TigreGotico/numtag/pull/932) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.32.2a1](https://github.com/TigreGotico/numtag/tree/4.32.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.1a1...4.32.2a1)
@@ -720,33 +765,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a1...1.8.0a2)
 
-**Merged pull requests:**
-
-- test: pin Italian compounds that are split, unaccented or unelided [\#637](https://github.com/TigreGotico/numtag/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.8.0a1](https://github.com/TigreGotico/numtag/tree/1.8.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.7.0a1...1.8.0a1)
-
-**Merged pull requests:**
-
-- feat: tag\_digit\_runs reads a run of spoken digits with its leading zeros [\#635](https://github.com/TigreGotico/numtag/pull/635) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.7.0a1](https://github.com/TigreGotico/numtag/tree/1.7.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.6.0a1...1.7.0a1)
 
-**Merged pull requests:**
-
-- feat\(de-LI\): Liechtenstein German follows the Swiss spelling [\#634](https://github.com/TigreGotico/numtag/pull/634) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.6.0a1](https://github.com/TigreGotico/numtag/tree/1.6.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.5.0a1...1.6.0a1)
-
-**Merged pull requests:**
-
-- feat: a spelling carries the names of its variants \(Arabic one-word hundreds\) [\#627](https://github.com/TigreGotico/numtag/pull/627) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.5.0a1](https://github.com/TigreGotico/numtag/tree/1.5.0a1) (2026-12-04)
 
@@ -756,17 +785,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a2...1.4.2a1)
 
-**Merged pull requests:**
-
-- fix\(it\): a count before «centesimi» or «millesimi» is a fraction [\#630](https://github.com/TigreGotico/numtag/pull/630) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.4.1a2](https://github.com/TigreGotico/numtag/tree/1.4.1a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a1...1.4.1a2)
-
-**Merged pull requests:**
-
-- test: the cs case range test expects the range message [\#631](https://github.com/TigreGotico/numtag/pull/631) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.1a1](https://github.com/TigreGotico/numtag/tree/1.4.1a1) (2026-12-04)
 

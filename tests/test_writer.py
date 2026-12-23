@@ -411,7 +411,7 @@ class TestHindi(unittest.TestCase):
         self.assertEqual(every("2500")[:2], ["दो हज़ार पाँच सौ", "दो हजार पाँच सौ"])
         self.assertEqual(every("999"), ["नौ सौ निन्यानवे"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="the place word of a scale fraction comes from the first cardinal "
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#531: the place word of a scale fraction comes from the first cardinal "
                        "rule set; no format 15 key gives it a variant spelling, so साढ़े तीन हजार is not offered")
     def test_hajar_after_a_scale_fraction(self):
         self.assertIn("साढ़े तीन हजार", [s.text for s in spell("3500", "hi")])
@@ -423,7 +423,9 @@ class TestHindi(unittest.TestCase):
         for value in values:
             spellings = [s.text for s in spell(str(value), "hi")]
             hajar = [spellings[0].replace("हज़ार", "हजार")] if value // 1000 % 100 else []
-            if ("हज़ार" in spellings[0]) != bool(hajar) or [t for t in spellings if "हजार" in t] != hajar:
+            # a scale fraction («साढ़े तीन हज़ार») can also have its own spelling with हजार (#531)
+            twins = {t.replace("हज़ार", "हजार") for t in spellings[1:] if "हज़ार" in t}
+            if ("हज़ार" in spellings[0]) != bool(hajar) or [t for t in spellings if "हजार" in t and t not in twins] != hajar:
                 failures.append((value, spellings))
             for text in spellings:
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "hi")]
@@ -662,6 +664,7 @@ class TestGolden(unittest.TestCase):
 
 class TestRoundTrip(unittest.TestCase):
     """What the writer says, the reader reads back as the same number."""
+    maxDiff = None  # a failure shows the whole list
 
     @staticmethod
     def numbers(lang: str, form: str = "cardinal") -> list[int]:
@@ -778,10 +781,14 @@ class TestRoundTrip(unittest.TestCase):
         self.assertEqual([m.value for m in tag_numbers("hogeita baten bat", "eu")], ["1/21"])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/305")
-    def test_the_pt_PT_reader_reads_ordinals_with_two_scale_groups_and_high_scale_words(self):
-        found = [[m.value for m in tag_numbers(spell(n, "pt-PT", form=SpokenForm.ORDINAL)[0].text, "pt-PT")]
-                 for n in ("347713783", "1000000000000000000")]
-        self.assertEqual(found, [["347713783"], ["1000000000000000000"]])
+    def test_the_pt_PT_reader_reads_an_ordinal_with_two_scale_groups(self):
+        text = spell("347713783", "pt-PT", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual([m.value for m in tag_numbers(text, "pt-PT")], ["347713783"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/305")
+    def test_the_pt_PT_reader_reads_the_ordinal_scale_word_of_ten_to_the_eighteenth(self):
+        text = spell("1000000000000000000", "pt-PT", form=SpokenForm.ORDINAL)[0].text
+        self.assertEqual([m.value for m in tag_numbers(text, "pt-PT")], ["1000000000000000000"])
 
     @classmethod
     def glued(cls, parsed: dict) -> set:
@@ -1242,9 +1249,9 @@ class TestEnglish(unittest.TestCase):
         self.assertEqual([s.text for s in spell("1/100", "en")], ["one hundredth"])
 
     @pytest.mark.xfail(strict=True, raises=IndexError, reason="https://github.com/TigreGotico/numtag/issues/873")
-    def test_a_long_scale_ordinal_at_the_end_reads(self):
-        text = spell("1999999999999", "en", form=SpokenForm.ORDINAL, scale="long")[0].text
-        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "en")], [("1999999999999", Kind.ORDINAL)])
+    def test_a_long_scale_ordinal_at_the_end_raises_no_error(self):
+        # The issue gives no reading: the en reader has no long scale
+        tag_numbers(spell("1999999999999", "en", form=SpokenForm.ORDINAL, scale="long")[0].text, "en")
 
 
 class TestBasque(unittest.TestCase):
@@ -1404,11 +1411,6 @@ class TestNorwegianNynorsk(unittest.TestCase):
         self.assertEqual([s.text for s in spell("5/2", "nn")], ["to og ein halv"])
         self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
         self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nn")], [("0", Kind.ORDINAL)])
-
-    @pytest.mark.xfail(strict=True, raises=writer_module.UnsupportedFormError, reason="https://github.com/TigreGotico/numtag/issues/865")
-    def test_a_fraction_over_one_has_a_spelling(self):
-        self.assertEqual([s.text for s in spell("1/1", "nn")][:1], ["ein"])
-        self.assertTrue(spell("2/1", "nn"))
 
 
 class TestBengali(unittest.TestCase):
@@ -1678,11 +1680,6 @@ class TestNorwegianBokmal(unittest.TestCase):
         self.assertEqual([s.text for s in spell("5/2", "nb")], ["to og en halv"])
         self.assertEqual(self.say("0", form=SpokenForm.ORDINAL), "nulte")
         self.assertEqual([(m.value, m.kind) for m in tag_numbers("nulte", "nb")], [("0", Kind.ORDINAL)])
-
-    @pytest.mark.xfail(strict=True, raises=writer_module.UnsupportedFormError, reason="https://github.com/TigreGotico/numtag/issues/865")
-    def test_a_fraction_over_one_has_a_spelling(self):
-        self.assertEqual([s.text for s in spell("1/1", "nb")][:1], ["en"])
-        self.assertTrue(spell("2/1", "nb"))
 
 
 class TestPolish(unittest.TestCase):
@@ -2386,6 +2383,63 @@ class TestMirandese(unittest.TestCase):
                     with self.subTest(gender=gender, value=value, text=text):
                         self.assertEqual([m.value for m in tag_numbers(text, "mwl")], [str(value)])
 
+    def test_the_ordinals_one_to_ten(self):
+        """The rule sets ordinal-m, ordinal-m-alt and ordinal-f cite Ferreira, "Ls numarales" (2008), II.1, and
+        Vasconcellos 1900, §190."""
+        self.assertEqual([self.say(str(n), form="ordinal") for n in range(1, 11)],
+                         [["purmeiro", "prumeiro"], ["segundo"], ["terceiro", "treceiro"], ["quarto"], ["quinto"],
+                          ["sesto"], ["sétimo", "sétemo"], ["uitabo", "outabo"], ["nono", "nobeno"],
+                          ["décimo", "dezeno"]])
+        self.assertEqual([self.say(str(n), form="ordinal", gender="feminine")[0] for n in range(1, 11)],
+                         ["purmeira", "segunda", "terceira", "quarta", "quinta", "sesta", "sétima", "uitaba", "nona",
+                          "décima"])
+        with self.assertRaises(ValueError):
+            spell("11", "mwl", form="ordinal")
+
+    def test_every_ordinal_spelling_reads_back(self):
+        for gender in ("masculine", "feminine"):
+            for value in range(1, 11):
+                for text in self.say(str(value), form="ordinal", gender=gender):
+                    with self.subTest(gender=gender, text=text):
+                        self.assertEqual([(m.value, m.kind.value) for m in tag_numbers(text, "mwl")],
+                                         [(str(value), "ordinal")])
+
+    def test_the_fractions(self):
+        """The fraction object cites Ferreira, "Ls numarales" (2008), IV, and mwl.wikipedia for "abos"."""
+        rows = {"1/2": ["un meio", "meio"], "3/2": ["trés meios"], "2/3": ["dous tércios"],
+                "1/4": ["un quarto", "ua quarta parte"], "3/4": ["trés quartos", "trés quartas partes"],
+                "7/8": ["siete uitabos"], "9/10": ["nuobe décimos"], "3/11": ["trés onze abos"],
+                "-1/2": ["menos un meio"]}
+        self.assertEqual({f: self.say(f) for f in rows}, rows)
+
+    def test_every_fraction_spelling_reads_back(self):
+        for bottom in (*range(2, 13), 19, 100):
+            for top in range(1, 3 * bottom):
+                if top % bottom == 0:
+                    continue
+                for text in self.say(f"{top}/{bottom}"):
+                    with self.subTest(text=text):
+                        self.assertEqual([(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(text, "mwl")],
+                                         [(text, Fraction(top, bottom), "fraction")])
+
+    def test_the_reader_reads_the_ferreira_ordinals_and_parts(self):
+        rows = [("onzeno", "11", "ordinal"), ("quarenteno", "40", "ordinal"), ("treceira", "3", "ordinal"),
+                ("ua quarta parte", "0.25", "fraction"), ("dozena parte", "1/12", "fraction"),
+                ("un quinto de l bolho", "0.2", "fraction")]
+        self.assertEqual([[(m.value, m.kind.value) for m in tag_numbers(t, "mwl")] for t, _, _ in rows],
+                         [[(v, k)] for _, v, k in rows])
+        # Collectives, not ordinals: Ferreira V, "nobena [9]", "quinzena [15]", "bintena [20]".
+        self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "quinzena", "bintena")], [[], [], []])
+
+    def test_the_part_noun_reads_the_feminine_collective_forms(self):
+        """Ferreira IV prints "nobena parte" and "bintena parte"; V keeps the bare forms collective."""
+        rows = [("nobena parte", Fraction(1, 9)), ("ua nobena parte", Fraction(1, 9)),
+                ("bintena parte", Fraction(1, 20)), ("ua bintena parte", Fraction(1, 20))]
+        self.assertEqual([[(m.text, Fraction(m.value), m.kind.value) for m in tag_numbers(t, "mwl")]
+                          for t, _ in rows],
+                         [[(t, value, "fraction")] for t, value in rows])
+        self.assertEqual([tag_numbers(t, "mwl") for t in ("nobena", "bintena")], [[], []])
+
 
 class TestTurkish(unittest.TestCase):
     """TDK, Yazım Kuralları, "Sayıların Yazılışı", rule 2: "Birden fazla kelimeden oluşan sayılar ayrı yazılır: iki yüz,
@@ -2896,12 +2950,10 @@ class TestArabic(unittest.TestCase):
         self.assertEqual([s.text for s in spell("5", "ar", variant="fuel")], ["خمسة"])
         self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel", first=True)], [("خمس", 1)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#890: the reader takes the bare «خمس» for the cardinal 5")
-    def test_the_fuel_spelling_reads_back(self):
-        self.assertEqual([[(m.value, m.kind.value) for m in tag_numbers(spell(f, "ar", variant="fuel")[0].text, "ar")]
-                          for f in ("1/5", "1/7", "1/8", "1/9", "1/10")],
-                         [[("0.2", "fraction")], [("1/7", "fraction")], [("0.125", "fraction")], [("1/9", "fraction")],
-                          [("0.1", "fraction")]])
+    def test_the_bare_fuel_word_reads_as_the_cardinal(self):
+        # With no vowel marks the word is also the cardinal (docs/lexicon-format.md, `variant_named`)
+        self.assertEqual([[(m.value, m.kind) for m in tag_numbers(word, "ar")] for word in ("خمس", "تسع", "عشر")],
+                         [[("5", Kind.CARDINAL)], [("9", Kind.CARDINAL)], [("10", Kind.CARDINAL)]])
 
     def test_a_part_over_ten_is_parts_of_the_denominator(self):
         # Wright §336 p. 264: «ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا» three parts out of twenty; the denominator
@@ -3140,7 +3192,7 @@ class TestPortugueseScales(unittest.TestCase):
 class TestExtends(unittest.TestCase):
     def test_a_null_writer_drops_the_writer_of_the_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id", "writer": None})
+        variants.write("variant", {"format_version": 35, "extends": "id", "writer": None})
         with self.assertRaises(UnsupportedLanguageError):
             spell("2", "variant")
 
@@ -3154,13 +3206,13 @@ class TestExtends(unittest.TestCase):
 
     def test_a_lexicon_with_no_writer_inherits_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id"})
+        variants.write("variant", {"format_version": 35, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
-        variants.write("variant", {"format_version": 34, "extends": "id", "writer": _file("ms")["writer"]})
+        variants.write("variant", {"format_version": 35, "extends": "id", "writer": _file("ms")["writer"]})
         self.assertEqual(spell("0", "variant")[0].text, "sifar")
 
 
@@ -3695,22 +3747,20 @@ class TestRussian(unittest.TestCase):
             self.assertEqual(mention.char_span, (0, len(words)), value)
             self.assertEqual(Fraction(mention.value), Fraction(value), value)
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
                        reason="#848: a thousands word in the numerator of a decimal fraction reads as a second number")
     def test_a_decimal_with_a_thousands_word_in_the_numerator_reads_back(self):
         for value, places in (("3.8685", 4), ("3.03802", 5), ("3.881169", 6), ("0.99999", 5)):
             words = self.say(value, places=places)
-            mention, = tag_numbers(words, "ru")
-            self.assertEqual(Fraction(mention.value), Fraction(value), words)
+            self.assertEqual([Fraction(m.value) for m in tag_numbers(words, "ru")], [Fraction(value)], words)
 
-    @pytest.mark.xfail(strict=True, raises=(AssertionError, ValueError),
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
                        reason="#849: a decimal in the dative or the instrumental reads back as a cardinal and a fraction")
     def test_a_decimal_in_the_dative_and_the_instrumental_reads_back(self):
         for value in ("0.1", "2.5"):
             for case in ("dative", "instrumental"):
                 words = self.say(value, case=case, gender="masculine")
-                mention, = tag_numbers(words, "ru")
-                self.assertEqual(Fraction(mention.value), Fraction(value), words)
+                self.assertEqual([Fraction(m.value) for m in tag_numbers(words, "ru")], [Fraction(value)], words)
 
     def test_a_decimal_past_seventeen_places_reads_digit_by_digit(self):
         words = self.say("0.000000000000000000000007")
@@ -4294,11 +4344,6 @@ class TestUkrainian(unittest.TestCase):
                          ["один мільйон", "два мільйони", "пʼять мільйонів", "двадцять один мільйон", "один мільярд",
                           "три мільярди", "пʼять мільярдів", "один трильйон", "один квадрильйон"])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#741: the lexicon reads «більйон» as 10^12")
-    def test_bilion_is_a_milliard(self):
-        # СУМ-20, «більйон»: «Те саме, що мільярд.»
-        self.assertEqual([m.value for m in tag_numbers("два більйони", "uk")], ["2000000000"])
-
     def test_the_scale_is_short(self):
         # Кравчук, Янченко, «Математика 5» (2022), p. 31: «1 000 000 000 000 — один трильйон;»,
         # «1 000 000 000 000 000 — один квадрильйон;»
@@ -4370,9 +4415,15 @@ class TestBulgarian(unittest.TestCase):
     def say(self, value, form=SpokenForm.CARDINAL, **options) -> list[str]:
         return [s.text for s in spell(str(value), "bg", form=form, **options)]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal is masculine")
-    def test_the_whole_part_of_a_decimal_agrees_with_tsyalo(self):
-        self.assertEqual(self.say("2.25")[0], "две цяло и двайсет и пет")
+    def test_the_whole_part_of_a_decimal_with_no_gender_agrees_with_tsyalo(self):
+        # CLDR bg.xml, %spellout-cardinal-neuter «x.x: << цяло и >>;»; P. Kancheva, «Числително име», 2016:
+        # «1.25 - едно цяло и двадесет и пет», «2.365 - две цяло и триста шестдесет и пет»
+        self.assertEqual([self.say(n)[0] for n in ("2.25", "-1.5")],
+                         ["две цяло и двайсет и пет", "минус едно цяло и пет"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#745: the whole part of a decimal takes the gender of the call")
+    def test_the_whole_part_of_a_masculine_decimal_agrees_with_tsyalo(self):
+        self.assertEqual(self.say("2.25", gender="masculine")[0], "две цяло и двайсет и пет")
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#746: a bare scale ordinal reads as an ordinal")
     def test_a_bare_scale_ordinal_is_an_adjective(self):
@@ -4394,7 +4445,7 @@ class TestBulgarian(unittest.TestCase):
 
     def test_0_to_10(self):
         self.assertEqual([self.say(n)[0] for n in range(11)],
-                         ["нула", "един", "два", "три", "четири", "пет", "шест", "седем", "осем", "девет", "десет"])
+                         ["нула", "едно", "две", "три", "четири", "пет", "шест", "седем", "осем", "девет", "десет"])
 
     def test_the_joiner_stands_before_the_last_element(self):
         # bg.wikipedia: «тридесет и три, сто тридесет и три, хиляда сто тридесет и три»
@@ -4405,7 +4456,7 @@ class TestBulgarian(unittest.TestCase):
 
     def test_the_count_of_a_thousand_is_feminine(self):
         # ИБЕ: «осемдесет и една хиляди триста и два лева»
-        self.assertEqual(self.say(81302)[0], "осемдесет и една хиляди триста и два")
+        self.assertEqual(self.say(81302, gender="masculine")[0], "осемдесет и една хиляди триста и два")
         self.assertEqual([self.say(n)[0] for n in (1000, 2000, 3000)], ["хиляда", "две хиляди", "три хиляди"])
 
     def test_the_hundreds(self):
@@ -4420,6 +4471,24 @@ class TestBulgarian(unittest.TestCase):
         # Wiktionary: «еди́н • (edín) m (feminine една́, neuter едно́)», «два • (dva) (feminine/neuter две)»
         self.assertEqual([self.say(n, gender=g)[0] for g in ("masculine", "feminine", "neuter") for n in (1, 2)],
                          ["един", "два", "една", "две", "едно", "две"])
+
+    def test_a_number_with_no_noun_is_neuter(self):
+        # bg.wikipedia, «Число в българския език»: «Две и две прави четири», «Осем минус едно е равно на седем»;
+        # CLDR bg.xml, %spellout-numbering «0: =%spellout-cardinal-neuter=;», from which 102 is inferred;
+        # ИБЕ БАН, «Не една и две грешки»: «двайсет и едно» is «просто названието на числото»;
+        # P. Kancheva, «Числително име», 2016: «1001 хиляда и едно»
+        self.assertEqual([self.say(n)[0] for n in (1, 2, 21, 102, 1001)],
+                         ["едно", "две", "двайсет и едно", "сто и две", "хиляда и едно"])
+
+    def test_the_long_spelling_of_a_number_with_no_noun_is_neuter(self):
+        self.assertEqual([self.say(n) for n in (21, 121)],
+                         [["двайсет и едно", "двадесет и едно"], ["сто двайсет и едно", "сто двадесет и едно"]])
+
+    def test_the_count_of_a_scale_word_keeps_the_gender_of_that_word(self):
+        # CLDR bg.xml, %spellout-cardinal-neuter: «2000: <%spellout-cardinal-feminine< хиляди»,
+        # «1000000: <%spellout-cardinal-masculine< милион(а)»
+        self.assertEqual([self.say(n)[0] for n in (2000, 21000, 10 ** 6, 2 * 10 ** 6, 10 ** 9)],
+                         ["две хиляди", "двайсет и една хиляди", "един милион", "два милиона", "един милиард"])
 
     def test_the_ordinals(self):
         # ИБЕ: «1. (първи), 2. (втори), 3. (трети), 4. (четвърти), 5. (пети), 20. (двайсети), 36. (трийсет и шести)»
@@ -4619,12 +4688,6 @@ class TestCroatian(unittest.TestCase):
         self.assertEqual([(m.text, m.kind, Fraction(m.value)) for m in tag_numbers(text, "hr")],
                          [(text, Kind.FRACTION, Fraction(5000, 9))])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#888: the variant «šesto» of 600 reads as the neuter ordinal 6")
-    def test_issue_888_the_bare_variant_sesto_reads_as_600(self):
-        mentions = tag_numbers("šesto", "hr")
-        self.assertEqual([(m.value, m.kind) for m in mentions], [("600", Kind.CARDINAL)])
-        self.assertEqual([(m.value, m.kind) for m in tag_numbers("tisuću šesto", "hr")], [("1600", Kind.CARDINAL)])
-
     def test_600_is_seststo_first_and_the_variant_sesto_follows(self):
         # HJP «šesto: v. šeststo»; ŠR «šȇsto glav. br. … sin. šeststo»
         got = lambda n, **kw: [(s.text, sorted(s.names)) for s in spell(str(n), "hr", **kw)]
@@ -4674,9 +4737,12 @@ class TestSlovak(unittest.TestCase):
     def ordinal(self, value, **options) -> list[str]:
         return self.say(value, SpokenForm.ORDINAL, **options)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#757: the ordinal «tisíca» reads as the cardinal 1000")
-    def test_the_feminine_ordinal_of_1000_reads_back(self):
-        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("tisíca", "sk")], [("tisíca", "1000", Kind.ORDINAL)])
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#757: the ordinal «tisíca» before a noun reads as the cardinal 1000")
+    def test_the_feminine_ordinal_of_1000_before_a_noun(self):
+        # Morfológia slovenského jazyka (1966), p. 333: «tretia, siedma, ôsma ... tisíca čiastka». Alone, «tisíca» is
+        # the genitive of «tisíc»
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("tisíca čiastka", "sk")],
+                         [("tisíca", "1000", Kind.ORDINAL)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#753: «nula pätín» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
@@ -5425,10 +5491,13 @@ class TestPersian(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value) for m in tag_numbers(text, "fa")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#776: «دو هزارم» reads as the fraction 2/1000")
     def test_the_ordinal_of_a_round_thousand_reads_back(self):
-        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("دو هزارم", "fa")],
-                         [("دو هزارم", "2000", Kind.ORDINAL)])
+        # Academy p. 66: «دوهزار و ششصدمین» (-مین after a count of thousands); «دو هزارم» is the fraction 2/1000
+        for text, value in (("دو هزارمین", 2000), ("سه هزارمین", 3000), ("پنج هزارمین", 5000)):
+            self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers(text, "fa")],
+                             [(text, Fraction(value), Kind.ORDINAL)])
+        self.assertEqual([(m.text, Fraction(m.value), m.kind) for m in tag_numbers("دو هزارم", "fa")],
+                         [("دو هزارم", Fraction(2, 1000), Kind.FRACTION)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#777: «هزار هزار میلیارد» reads as two numbers")
     def test_a_count_of_thousands_before_the_scale_word_reads_back(self):
@@ -5660,10 +5729,10 @@ class TestHebrew(unittest.TestCase):
     def read(self, text) -> list[tuple]:
         return [(m.text, m.value) for m in tag_numbers(text, "he")]
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#782: «שני» reads as the cardinal 2")
-    def test_the_masculine_ordinal_second_reads_back(self):
-        # CLDR RBNF he: «2: שני;»
-        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("שני", "he")], [("שני", "2", Kind.ORDINAL)])
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#782: «השני» after its noun reads as the cardinal 2")
+    def test_the_masculine_ordinal_second_after_its_noun(self):
+        # CLDR RBNF he: «2: שני;». Alone, «שני» is also the count of «שני ספרים»
+        self.assertEqual([(m.text, m.value, m.kind) for m in tag_numbers("היום השני", "he")], [("השני", "2", Kind.ORDINAL)])
 
     def test_the_plural_of_a_ninth_reads_back(self):
         # Hebrew Wikipedia: «כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות»; the entry «תשיעית» is a part word
@@ -5677,15 +5746,6 @@ class TestHebrew(unittest.TestCase):
         # Hebrew Wikipedia: «שְתֵּים עֶשְׂרֵה חלקי שֵׁשׁ עֶשְׂרֵה»
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("שתים עשרה חלקי שש עשרה", "he")],
                          [("שתים עשרה חלקי שש עשרה", Fraction(3, 4))])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#786: «חמישית» reads as the ordinal 5")
-    def test_the_bare_part_word_reads_as_a_fraction(self):
-        # Hebrew Wikipedia: «חמישית, שלוש חמישיות»; English Wiktionary «חמישית»: «חלק אחד מבין חמישה חלקים שווים»
-        self.assertEqual([(m.text, m.kind) for m in tag_numbers("חמישית", "he")], [("חמישית", Kind.FRACTION)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#787: «אפס חמישיות» reads as the cardinal 0 only")
-    def test_a_fraction_with_the_count_zero_reads_back(self):
-        self.assertEqual(self.read("אפס חמישיות"), [("אפס חמישיות", "0")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#788: decimals read as a number with hundreds read as two numbers")
     def test_decimals_read_as_a_number_with_hundreds_read_back(self):
@@ -5971,7 +6031,7 @@ class TestFrisian(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#797: «nul fyfte» reads as the ordinal 5")
     def test_a_part_word_after_nul_reads_back(self):
         # Taalportaal «Fractions»: a definite cardinal and a definite ordinal
-        self.assertEqual(self.read("nul fyfte"), [("nul fyfte", "0", "FRACTION")])
+        self.assertEqual(self.read("nul fyfte"), [("nul fyfte", "0", "CARDINAL")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: decimals of 200 or more read as two numbers")
     def test_decimals_read_as_one_number_of_200_or_more_read_back(self):

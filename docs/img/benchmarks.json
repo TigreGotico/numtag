@@ -7,11 +7,11 @@
  "accuracy": {
   "numtag": {
    "pt-PT": {
-    "rows": 479,
-    "rows_right": 474,
-    "gold_mentions": 530,
-    "mentions_found": 528,
-    "predicted_mentions": 533
+    "rows": 480,
+    "rows_right": 475,
+    "gold_mentions": 531,
+    "mentions_found": 529,
+    "predicted_mentions": 534
    },
    "pt-BR": {
     "rows": 470,
@@ -21,20 +21,20 @@
     "predicted_mentions": 516
    },
    "en": {
-    "rows": 444,
-    "rows_right": 442,
-    "gold_mentions": 486,
-    "mentions_found": 485,
-    "predicted_mentions": 486
+    "rows": 445,
+    "rows_right": 443,
+    "gold_mentions": 487,
+    "mentions_found": 486,
+    "predicted_mentions": 487
    }
   },
   "parser": {
    "pt-PT": {
-    "rows": 479,
+    "rows": 480,
     "rows_right": 388,
-    "gold_mentions": 530,
+    "gold_mentions": 531,
     "mentions_found": 414,
-    "predicted_mentions": 494
+    "predicted_mentions": 496
    },
    "pt-BR": {
     "rows": 470,
@@ -44,11 +44,11 @@
     "predicted_mentions": 472
    },
    "en": {
-    "rows": 444,
+    "rows": 445,
     "rows_right": 358,
-    "gold_mentions": 486,
+    "gold_mentions": 487,
     "mentions_found": 400,
-    "predicted_mentions": 501
+    "predicted_mentions": 503
    }
   }
  },
@@ -56,12 +56,12 @@
   "numtag": {
    "pt-PT": 99.0,
    "pt-BR": 98.9,
-   "en": 99.5
+   "en": 99.6
   },
   "parser": {
-   "pt-PT": 81.0,
+   "pt-PT": 80.8,
    "pt-BR": 83.0,
-   "en": 80.6
+   "en": 80.4
   }
  }
 }

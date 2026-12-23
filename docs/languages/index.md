@@ -22,15 +22,15 @@ The leader languages come first, each named by its full tag and the lexicon that
 
 | Language | Cardinals | Ordinals | Fractions | Writer | Gold rows | Rows right | Share | Page |
 |---|---|---|---|---|---|---|---|---|
-| `pt-PT` | yes | yes | yes | yes | 479 | 474 | 99.0% | [pt.md](pt.md) |
+| `pt-PT` | yes | yes | yes | yes | 480 | 475 | 99.0% | [pt.md](pt.md) |
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
-| `es-CO` (resolves to `es`) | yes | yes | yes | yes | 237 | 235 | 99.2% | [ibero.md](ibero.md) |
-| `fr-FR` | yes | yes | yes | yes | 205 | 203 | 99.0% | [fr.md](fr.md) |
+| `es-CO` (resolves to `es`) | yes | yes | yes | yes | 243 | 241 | 99.2% | [ibero.md](ibero.md) |
+| `fr-FR` | yes | yes | yes | yes | 206 | 204 | 99.0% | [fr.md](fr.md) |
 | `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `de-DE` (resolves to `de`) | yes | yes | yes | yes | 200 | 200 | 100.0% | [germanic.md](germanic.md) |
+| `de-DE` (resolves to `de`) | yes | yes | yes | yes | 208 | 208 | 100.0% | [germanic.md](germanic.md) |
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |
 | `da-DK` (resolves to `da`) | yes | yes | yes | yes | 181 | 181 | 100.0% | [germanic.md](germanic.md) |
-| `kab` | yes | yes | yes | yes | 199 | 199 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `kab` | yes | yes | yes | yes | 204 | 204 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `hi-IN` (resolves to `hi`) | yes | yes | yes | yes | 284 | 284 | 100.0% | [hi.md](hi.md) |
 | `bn-IN` (resolves to `bn`) | yes | yes | yes | yes | 75 | 75 | 100.0%[^bn] | [bn.md](bn.md) |
 | `mwr` | yes | yes | yes | yes | 26 | 26 | 100.0%[^mwr] |  |
@@ -55,7 +55,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `de-CH` | yes | yes | yes | yes | - | - | - | [germanic.md](germanic.md) |
 | `de-LI` | yes | yes | yes | yes | - | - | - | [germanic.md](germanic.md) |
 | `el` | yes | yes | yes | yes | 161 | 161 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `en` | yes | yes | yes | yes | 444 | 442 | 99.5% | [en.md](en.md) |
+| `en` | yes | yes | yes | yes | 445 | 443 | 99.6% | [en.md](en.md) |
 | `en-US` | yes | yes | yes | yes | - | - | - | [en.md](en.md) |
 | `eo` | yes | yes | yes | yes | 213 | 213 | 100.0% |  |
 | `et` | yes | yes | yes | yes | 170 | 170 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
@@ -80,7 +80,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `lt` | yes | yes | yes | yes | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
 | `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `mt` | yes | yes | yes | yes | 185 | 177 | 95.7% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `mwl` | yes | yes | yes | yes | 162 | 162 | 100.0% | [ibero.md](ibero.md) |
+| `mwl` | yes | yes | yes | yes | 173 | 173 | 100.0% | [ibero.md](ibero.md) |
 | `my` | no reader | no | no | yes | - | - | - |  |
 | `nb` | yes | yes | yes | yes | 178 | 178 | 100.0% | [germanic.md](germanic.md) |
 | `ne` | yes | yes | yes | yes | 159 | 158 | 99.4% | [ne.md](ne.md) |
@@ -88,7 +88,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `oc` | yes | yes | yes | yes | 174 | 174 | 100.0% | [ibero.md](ibero.md) |
 | `pl` | yes | yes | yes | yes | 167 | 167 | 100.0% | [slavic.md](slavic.md) |
 | `ro` | yes | yes | yes | yes | 164 | 164 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `ru` | yes | yes | yes | yes | 227 | 226 | 99.6% | [slavic.md](slavic.md) |
+| `ru` | yes | yes | yes | yes | 229 | 228 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | yes | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | yes | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
 | `sq` | yes | no | no | yes | 170 | 170 | 100.0% |  |
@@ -96,7 +96,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
 | `th` | no reader | no | no | yes | - | - | - |  |
-| `tr` | yes | yes | yes | yes | 189 | 189 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
+| `tr` | yes | yes | yes | yes | 192 | 192 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |
 | `zh` | yes | yes | no | yes | 152 | 152 | 100.0% | [zh.md](zh.md) |
 
