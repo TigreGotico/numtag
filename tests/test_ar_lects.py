@@ -2,8 +2,8 @@
 (origin/dev f3f56a0), which cites the grammar of each lect: arz Dirr 1904, acw Omar 1975, afb Qafisheh 1970, ars
 Ingham 1994 and Van Wagoner 1977, ary Wiktionary, aeb Wikipedia, arq Ben Sedira 1882, apc English Wikipedia
 "Levantine Arabic grammar" and Wikibooks "Levantine Arabic/Numbers". The acw words are typed from the Arabic column
-of Omar 1975, printed pp. 59, 68 and 69 (PDF pp. 76, 85, 86). The apc count before a million is not in that
-table: it is typed from Haddad & Albright 1927."""
+of Omar 1975, printed pp. 59, 68 and 69 (PDF pp. 76, 85, 86), and the emphatic acw teens from the transliteration
+of p. 68. The apc count before a million is not in that table: it is typed from Haddad & Albright 1927."""
 import pytest
 
 from numtag import capabilities, spell, tag_numbers
@@ -62,6 +62,39 @@ def test_hijazi_reads_the_spellings_of_the_transliteration(word, value):
     # Omar 1975 transliterates itneen, talaata, tamanya, itna9š, talaṭa9š ... tamanmiyya; ovos-number-parser spells
     # these with the letters of the transliteration.
     assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", "acw")] == [(word, value)]
+
+
+@pytest.mark.parametrize(("value", "word"), [
+    (13, "تلطعش"), (14, "اربعطعش"), (15, "خمسطعش"), (16, "سطعش"), (17, "سبعطعش"), (18, "تمنطعش"), (19, "تسعطعش"),
+])
+def test_hijazi_names_the_teens_of_the_transliteration_emphatic(value, word):
+    # Omar 1975, p. 68: talaṭa9š, arba9ṭa9š, xamasṭa9š, siṭṭa9š, saba9ṭa9š, tamanṭa9š, tisa9ṭa9š, beside an Arabic
+    # column with «ت». P. xiv writes ṭ as «ط» (ṭiin «طين»). Each word is the consonants of the transliteration.
+    column = TABLES["acw"][value]
+    assert [(s.text, sorted(s.names)) for s in spell(str(value), "acw")] == [(column, []), (word, ["emphatic"])]
+    assert [s.text for s in spell(str(value), "acw", variant="emphatic")] == [word]
+    assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", "acw")] == [(word, str(value))]
+
+
+@pytest.mark.parametrize(("value", "options", "words"), [
+    ("115", {}, "مية وخمسطعش"),
+    ("2015", {}, "ألفين وخمسطعش"),
+    ("2015", {"case": "nominative"}, "ألفان وخمسطعش"),
+    ("15000", {}, "خمسطعش ألف"),
+    ("13013", {}, "تلطعش ألف وتلطعش"),
+    ("15000", {"gender": "feminine"}, "خمسطعش ألف"),
+    ("-17", {}, "ناقص سبعطعش"),
+    ("19.5", {}, "تسعطعش فاصل خمسة"),
+])
+def test_the_emphatic_teen_stands_in_a_longer_hijazi_number(value, options, words):
+    assert spell(value, "acw", variant="emphatic", first=True, **options)[0].text == words
+
+
+def test_only_a_hijazi_number_with_a_teen_has_an_emphatic_spelling():
+    assert [(s.text, sorted(s.names)) for s in spell("20", "acw", variant="emphatic")] == [("عشرين", [])]
+    assert [(s.text, sorted(s.names)) for s in spell("15", "acw", gender="feminine")] == [("خمس عشرة", [])]
+    names = {lect: capabilities(lect)["forms"]["cardinal"]["names"] for lect in ("ar", *TABLES)}
+    assert [lect for lect in names if "emphatic" in names[lect]] == ["acw"]
 
 
 @pytest.mark.parametrize(("word", "value"), [("تنين", "2"), ("ربعة", "4")])

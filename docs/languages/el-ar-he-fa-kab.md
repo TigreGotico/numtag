@@ -89,6 +89,27 @@ A spoken lect writes the oblique case: its `default_case` setting gives the card
 [('ربعين', '40')]
 ```
 
+Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت», and the transliteration of the same line has the velarized ṭ, which the book writes «ط» in other words. The spelling with «ط» is the variant `emphatic`: it writes the consonants of the transliteration. No source that was read prints it in Arabic letters, so it comes after the spelling of the column. A number with no teen has no such spelling, and the lexicon reads both spellings.
+
+| Number | Arabic column | `emphatic` | Transliteration |
+| ---: | :--- | :--- | :--- |
+| 13 | ثلثعش | تلطعش | talaṭa9š |
+| 14 | اربعتعش | اربعطعش | arba9ṭa9š |
+| 15 | خمستعش | خمسطعش | xamasṭa9š |
+| 16 | ستّعش | سطعش | siṭṭa9š |
+| 17 | سبعتعش | سبعطعش | saba9ṭa9š |
+| 18 | ثمنتعش | تمنطعش | tamanṭa9š |
+| 19 | تسعتعش | تسعطعش | tisa9ṭa9š |
+
+```python
+>>> [(s.text, sorted(s.names)) for s in spell('15', 'acw')]
+[('خمستعش', []), ('خمسطعش', ['emphatic'])]
+>>> [spell(n, 'acw', variant='emphatic')[0].text for n in ('13', '115', '15000')]
+['تلطعش', 'مية وخمسطعش', 'خمسطعش ألف']
+>>> read('عندي خمسطعش كتاب', 'acw')
+[('خمسطعش', '15')]
+```
+
 In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
 
 ```python
