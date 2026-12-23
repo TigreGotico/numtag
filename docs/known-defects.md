@@ -37,7 +37,7 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 
 ## Defects
 
-281 strict xfails name 131 open issues.
+280 strict xfails name 130 open issues.
 
 ### ar
 
@@ -181,7 +181,6 @@ To add a defect, write a test that fails in the `tests/` file of the language an
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `thirty-three and seventy-five one-hundredths shares` | `['33.75']` | `['33', '75', '1'] from [('thirty-three', '33'), ('seventy-five', '75'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#678](https://github.com/TigreGotico/numtag/issues/678) | en | `one twenty-fifth of the cake` | `['0.04']` | `['1', '25'] from [('one', '1'), ('twenty-fifth', '25')]` | `tests/test_open_issues_en.py::test_one_compound_part_before_of` |
-| [#873](https://github.com/TigreGotico/numtag/issues/873) | en | `one billion nine hundred and ninety-nine thousand nine hundred and ninety-nine million nine hundred and ninety-nine thousand nine hundred and ninety-ninth (the last of 2 calls)` | `[('1999999999999', 'ordinal')]` | `[('1000999990', 'cardinal'), ('9999999', 'ordinal')] from [('one billion nine hundred and ninety-nine thousand nine hundred and ninety', '1000999990'), ('nine m …` | `tests/test_writer.py::TestEnglish::test_a_long_scale_ordinal_at_the_end_reads` |
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `The error was one hundredth of a second.` | `[('one hundredth', '0.01')]` | `[('one hundredth', '0.01'), ('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `Wait a second.` | `[]` | `[('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#922](https://github.com/TigreGotico/numtag/issues/922) | en | `Pope Pius X (Italian: Pio X; born Giuseppe Melchiorre Sarto; 2 June 1835 – 20 August 1914) was head of the Catholic Church from 4 August 1903 until his death in August 1914.` | `[('X', '10'), ('X', '10')]` | `[('X', '10'), ('2', '2')] from [('X', '10'), ('2', '2'), ('1835', '1835'), ('20', '20'), ('1914', '1914'), ('4', '4'), ('1903', '1903'), ('1914', '1914')]` | `tests/test_open_issues_en.py::test_the_regnal_number_after_pio` |
