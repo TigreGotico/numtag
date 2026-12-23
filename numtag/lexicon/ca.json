@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -59,6 +59,12 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "mitja"
+   ],
+   "source": "AVL, Gramàtica normativa valenciana: \"Les quatre i mitja\" (Papers/Languages/Iberian/Catalan/avl_gramatica_normativa_valenciana.txt)."
+  },
   "clock_before": {
    "value": [
     "les",

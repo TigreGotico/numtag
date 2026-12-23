@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -55,6 +55,12 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "meya"
+   ],
+   "source": "Aragonese Wikipedia prose: \"d'as doce y meya\" (Papers/Languages/Iberian/Aragonese/anwiki_clock_attestations.md)."
+  },
   "joiner": {
    "value": [
     "y"

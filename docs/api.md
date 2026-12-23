@@ -137,7 +137,7 @@ numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale 
 
 `numbers_to_digits` returns `text` with each number that is written in words put in digits. Digits stay as written ("Version 2.0", "007"), and the Eastern digits become Western digits. The Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5". A sign word gives the signed value. An ordinal stays, unless `ordinals` is true. A fraction is its decimal value. A number that `NumberMention.number` cannot give stays as written. `lang` and `scale` are as in `tag_numbers`; `lang` raises `UnsupportedLanguageError` for a language with no lexicon.
 
-Two language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
+Three language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. A fraction that ends in a word of `half_hour` (es, ca, it, ast, an, oc, fr, gl) keeps its words in the same way, so a clock time keeps its half hour. A count with the same word has the same form: "cinco y media tazas" is "5 y media tazas". The word alone also stays: "media hora" does not change. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
 
 ```python
 >>> from numtag import numbers_to_digits
@@ -149,6 +149,8 @@ Two language rules come from the lexicon. With `fraction_words_kept` (pt), the c
 '0.3333333333333333 of the cake'
 >>> numbers_to_digits("dois e meio, doze vinte e cinco avos", "pt")
 '2 e meio, 12 25 avos'
+>>> numbers_to_digits("à cinq heures et demie", "fr")
+'à 5 heures et demie'
 >>> numbers_to_digits("um 13.30 Uhr", "de")
 'um 13:30 Uhr'
 ```

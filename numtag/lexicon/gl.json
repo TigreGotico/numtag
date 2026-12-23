@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -63,6 +63,12 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "media"
+   ],
+   "source": "IES Salvador de Madariaga (edu.xunta.gal), \"Horas oficiais\", p. 1: \"As sete e media da tarde\" (Papers/Languages/Iberian/Galician/Galician.md)."
+  },
   "clock_before": {
    "value": [
     "ás",
