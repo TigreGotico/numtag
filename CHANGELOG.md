@@ -1,6 +1,15 @@
 # Changelog
 
-## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-23)
+## [4.33.0a2](https://github.com/TigreGotico/numtag/tree/4.33.0a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a1...4.33.0a2)
+
+**Merged pull requests:**
+
+- ci: test two Python versions on a pull request, four on dev [\#956](https://github.com/TigreGotico/numtag/pull/956) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: join the ported number-reading fixes with the vague, Basque, decimal and known-defects work [\#935](https://github.com/TigreGotico/numtag/pull/935) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.3a1...4.33.0a1)
 
@@ -752,10 +761,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.6.0a1...1.7.0a1)
 
-**Merged pull requests:**
-
-- feat\(de-LI\): Liechtenstein German follows the Swiss spelling [\#634](https://github.com/TigreGotico/numtag/pull/634) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.6.0a1](https://github.com/TigreGotico/numtag/tree/1.6.0a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.5.0a1...1.6.0a1)
@@ -771,10 +776,6 @@
 ## [1.4.1a2](https://github.com/TigreGotico/numtag/tree/1.4.1a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a1...1.4.1a2)
-
-**Merged pull requests:**
-
-- test: the cs case range test expects the range message [\#631](https://github.com/TigreGotico/numtag/pull/631) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.1a1](https://github.com/TigreGotico/numtag/tree/1.4.1a1) (2026-12-04)
 
