@@ -10,17 +10,6 @@ def values(text, lang):
 
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#276: en, pt-BR: a spoken digit sequence reads as separate numbers and the informal digit words read no digit")
-@pytest.mark.parametrize("text, lang, expected", [
-    ("nine six three", "en", ["963"]),
-    ("nineteen oh five", "en", ["1905"]),
-    ("nought point five", "en", ["0.5"]),
-    ("três meia dois", "pt-BR", ["362"]),
-])
-def test_spoken_digit_sequence_reads_as_one_number(text, lang, expected):
-    assert values(text, lang) == expected
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#853: uk: «триста тисячних» reads 300000")
 def test_uk_three_hundred_thousandths_is_a_fraction():
     assert values("триста тисячних", "uk") == ["0.3"]
@@ -32,6 +21,7 @@ def words(text, lang):
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#911: it: «prima di» (before) reads the ordinal 1")
 def test_prima_di_is_no_number():
+    # Treccani, «prima» 1, 1.b: «Seguito dalla prep. di, acquista funzione di locuz. prepositiva e introduce complementi di tempo»
     assert words("Chiamami prima di cena.", "it") == []
 
 
@@ -57,7 +47,6 @@ def test_ja_mainasu_ichi_is_minus_one():
                                                               "word as denominator, reads two numbers or one")
 @pytest.mark.parametrize("text, lang, value", [
     ("un onzè", "ca", "1/11"), ("un undicesimo", "it", "1/11"), ("een elfde", "nl", "1/11"),
-    ("satu kedua puluh satu", "id", "1/21"), ("satu kedua puluh satu", "ms", "1/21"), ("yiwen wis xemsa", "kab", "0.2"),
     ("un vint-e-unen", "oc", "1/21"), ("um quadragésimo", "pt-PT", "0.025"), ("hogeita baten bat", "eu", "1/21"),
     ("jedna dwudziesta pierwsza", "pl", "1/21"),
 ])
@@ -70,6 +59,7 @@ def test_eo_miliono_is_a_million():
     assert words("miliono", "eo") == [("miliono", "1000000")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#899: mt: the span of a unit stops before U+02BC")
-def test_mt_the_apostrophe_is_part_of_the_unit():
-    assert words("erbaʼ", "mt") == [("erbaʼ", "4")]
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#899: mt: a unit with U+02BC does not join the scale word after it")
+def test_mt_a_unit_with_an_apostrophe_counts_a_scale_word():
+    # 7 x 10^6
+    assert words("sebaʼ miljuni", "mt") == [("sebaʼ miljuni", "7000000")]
