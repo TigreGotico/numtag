@@ -926,6 +926,15 @@ class TestFrisianPrintedForms(unittest.TestCase):
         # one before a part word is a fraction, after an article too
         self.assertEqual(read("de ien hûndertste", "fy"), [("ien hûndertste", "0.01", F)])
 
+    def test_a_spaced_ordinal_after_a_short_article_or_a_pronoun_stays_the_ordinal(self):
+        for text, mention, value in (("op 'e hûndert tredde dei", "hûndert tredde", "103"),
+                                     ("yn 'e tweintich fjirde wike", "tweintich fjirde", "24"),
+                                     ("yn 't hûndert tredde jier", "hûndert tredde", "103"),
+                                     ("jins hûndert fjirde", "hûndert fjirde", "104")):
+            with self.subTest(text):
+                self.assertEqual(read(text, "fy"), [(mention, value, O)])
+        self.assertEqual(read("myn trije fjirde", "fy"), [("trije fjirde", "0.75", F)])
+
     def test_a_joiner_and_an_ordinal_after_a_thousand_at_the_end_of_the_text(self):
         # the reader asks for an ordinal past the last word here
         for text in ("tûzen en earste", "de tûzen tredde", "it tûzen", "trije tûzen en de"):

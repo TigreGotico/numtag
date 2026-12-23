@@ -254,7 +254,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `half` | none | The word for a half ("meio"). |
 | `ordinal_ending`, `ordinal_prefix`, `denominator_prefix` | none | A piece that makes the cardinal before it an ordinal, the cardinal after it an ordinal, or the cardinal after it a denominator. |
 | `ordinal_suffix` | none | A suffix after digits ("º", "st"). It reads only `word`, `role`, `source`, `gender`, `after` and `cased`. |
-| `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source`, `ambiguous` and `not_after`. |
+| `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source`, `ambiguous`, `not_after` and `silent`. |
 
 The loader reads an entry that holds `scale_of` after all other entries, because it takes its power of ten from that scale word. It reads `ordinal_scale` entries after all other entries for the same reason.
 
@@ -304,6 +304,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `after` | list of digit strings | none | On an `ordinal_suffix`: the only numbers that the suffix follows. fr "er" lists "1", so "1er" is the 1st and "3er" is 3 and a word. Without it, the suffix follows any number. | fr-FR: `{"word": "er", "role": "ordinal_suffix", "after": ["1"]}` |
 | `cased` | boolean | `false` | On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
 | `not_after` | list of strings | none | On a `vague_quantifier`: a word that, right before the phrase, makes it no vague quantity. en "many" after "how" asks for a number. |
+| `silent` | boolean | `false` | On a `vague_quantifier`: the word takes the place of a count before a scale word, but `tag_vague_quantities` does not report it, because it states an exact amount. eo "duona" is a half. |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
 
 A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and `weak_alone`. `half` reads `bound`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.

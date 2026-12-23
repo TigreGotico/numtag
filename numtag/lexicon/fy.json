@@ -87,7 +87,7 @@
   }
  },
  "words": {
-  "ordinal_article": {"value": ["de", "it", "dy", "dizze", "dit", "dat", "myn", "dyn", "syn", "har", "ús", "jim"], "source": "Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt): \"yn it tredde hûs\", \"de hûndertste kear\"; en.wiktionary \"dy\", West Frisian determiner \"that, those\" (Papers/Languages/Germanic/Frisian/wiktionary_fy_dy.wikitext). The demonstratives \"dizze\", \"dit\" and \"dat\" and the possessives \"myn\", \"dyn\", \"syn\", \"har\", \"ús\" and \"jim\" stand in the same place: SILVER, with no saved page for them. After one of these words a spaced ordinal stays the ordinal."},
+  "ordinal_article": {"value": ["de", "it", "dy", "dizze", "dit", "dat", "myn", "dyn", "syn", "har", "ús", "jim", "harren", "jimme", "jins", "e", "t"], "source": "Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt): \"yn it tredde hûs\", \"de hûndertste kear\"; en.wiktionary \"dy\", West Frisian determiner \"that, those\" (Papers/Languages/Germanic/Frisian/wiktionary_fy_dy.wikitext). The demonstratives \"dizze\", \"dit\" and \"dat\" and the possessives \"myn\", \"dyn\", \"syn\", \"har\", \"ús\" and \"jim\" stand in the same place, and so do \"harren\", \"jimme\", \"jins\" and the short articles \"'e\" and \"'t\", which the tokenizer reads as \"e\" and \"t\": SILVER, with no saved page for them. After one of these words a spaced ordinal stays the ordinal."},
   "joiner": {
    "value": [
     "en"

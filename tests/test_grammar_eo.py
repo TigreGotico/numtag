@@ -5,6 +5,7 @@ import unittest
 import pytest
 
 from helpers import read
+from numtag import tag_vague_quantities
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 
@@ -191,3 +192,23 @@ class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#955: the reader reads no «duona» before a scale noun")
     def test_one_and_a_half_million(self):
         self.assertEqual(eo("unu kaj duona miliono"), [("unu kaj duona miliono", "1500000", C)])
+
+
+class TestVagueWords(unittest.TestCase):
+    def vague(self, text: str) -> list[tuple[str, float]]:
+        return [(q.text, q.confidence) for q in tag_vague_quantities(text, "eo")]
+
+    def test_a_vague_word_that_is_also_a_degree_adverb_has_a_low_confidence(self):
+        # "multe dankas" thanks much, "atendu iom" waits a bit: no amount is sure
+        for text, words in (("Mi multe dankas vin", ["multe"]),
+                            ("Atendu iom!", ["iom"]),
+                            ("Iom post iom li lernis", ["Iom", "iom"]),
+                            ("Sed multe pli ofte oni uzas la skribon 1-a de Majo.", ["multe"])):
+            with self.subTest(text):
+                self.assertEqual(self.vague(text), [(word, 0.4) for word in words])
+
+    def test_an_exact_part_word_is_no_vague_amount(self):
+        # «duona» is a half and «kvarona» a quarter, both exact
+        for text in ("Post duona horo", "La kvarona parto de la urbo", "duona miliono"):
+            with self.subTest(text):
+                self.assertEqual(self.vague(text), [])

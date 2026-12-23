@@ -483,6 +483,9 @@ class Lexicon:
     # "how" in "how many": the folded words that, right before a vague phrase,
     # make it no vague quantity.
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
+    # "duona" in "duona miliono": the phrases that take the place of a count, as
+    # every vague phrase does, but state an exact part, so they are no result.
+    vague_silent: frozenset[tuple[str, ...]] = frozenset()
     # "of" in "thousands of millions": a word that joins a plural scale word to
     # the scale word that it counts.
     vague_of: frozenset[str] = frozenset()
@@ -895,7 +898,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after")),
+    "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
 
@@ -1184,6 +1187,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
+    vague_silent: set[tuple[str, ...]] = set()
 
     def put(spec: dict, entry: Entry) -> None:
         ambiguous = {w.casefold() for w in spec.get("ambiguous_forms", [])}
@@ -1253,6 +1257,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
+            if spec.get("silent", False):
+                vague_silent.add(phrase)
             if "not_after" in spec:
                 vague_not_after[phrase] = frozenset(fold(w) for w in spec["not_after"])
         else:
@@ -1384,6 +1390,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
         vague_not_after=vague_not_after,
+        vague_silent=frozenset(vague_silent),
         vague_of=frozenset(fold(w) for w in words["vague_of"]),
         vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
         vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),

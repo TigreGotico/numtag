@@ -15,7 +15,7 @@ This page shows how to find the words that state an amount but no exact number, 
 tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]
 ```
 
-`tag_vague_quantities` returns the words of `text` that state an amount but no exact number. The list is in reading order, and no two results overlap. `lang` works as in `tag_numbers`, and a language with no lexicon raises `UnsupportedLanguageError`. A language with no `vague_quantifier` entries returns an empty list. English, Portuguese, Croatian, Turkish, Dutch and German have entries.
+`tag_vague_quantities` returns the words of `text` that state an amount but no exact number. The list is in reading order, and no two results overlap. `lang` works as in `tag_numbers`, and a language with no lexicon raises `UnsupportedLanguageError`. A language with no `vague_quantifier` entries returns an empty list.
 
 A vague word never becomes a digit, so `tag_numbers` gives no mention for it. A count before a plural scale word makes an ordinary number, and no vague quantity: "three million" is 3000000.
 
@@ -54,7 +54,7 @@ A word that is also an ordinary noun, adjective or adverb gets a low confidence 
 [('bastante', 0.4, [<Reason.HOMOGRAPH: 'homograph'>])]
 ```
 
-"many" after "how" is no vague quantity, because "how many" asks for a number. Fixed counts are no vague quantity. "half a dozen" and "meia dúzia" have a value, so `tag_numbers` reads them.
+"many" after "how" is no vague quantity, because "how many" asks for a number. Fixed counts are no vague quantity. "half a dozen" and "meia dúzia" have a value, so `tag_numbers` reads them. An exact part word before a scale word is no vague quantity, but it stops the scale word: eo "duona miliono" gives no result in `tag_vague_quantities` and no number.
 
 ## A scale word of a scale word
 
