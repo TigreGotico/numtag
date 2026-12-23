@@ -218,7 +218,7 @@ The Bulgarian words for 1 and 2 change with the gender: "един", "една", 
 
 The words "хиляда" (thousand) and "милион" (million) set the gender of their own count: "две хиляди" and "два милиона", with any `gender`. The `gender` of the call changes only the last word: 2002 with `gender="masculine"` is "две хиляди и два".
 
-Pass no `gender` for a decimal, also before a noun. Its whole part counts the neuter "цяло" (whole), so "2,5 лева" is "две цяло и пет лева". With `gender="masculine"` the whole part is wrong, "два цяло и пет" ([#745](https://github.com/TigreGotico/numtag/issues/745)).
+Pass no `gender` for a value that reads with "цяло" (whole), also before a noun. The whole part counts the neuter "цяло", so the number of "2,5 лева", `"2.5"` for `spell`, is "две цяло и пет". With `gender="masculine"` the whole part is wrong, "два цяло и пет" ([#745](https://github.com/TigreGotico/numtag/issues/745)). A value such as `"2.00"` reads as the whole number 2, so it takes the gender of the noun.
 
 ```python
 >>> spell("2.5", "bg", first=True)[0].text
