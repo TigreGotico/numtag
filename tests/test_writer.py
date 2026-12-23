@@ -2259,10 +2259,10 @@ class TestMirandese(unittest.TestCase):
     "7 - Siête", "9 - Nuôbe", "21 - Bint'i un, Bint'i ũa", "28 - Bint' uito", "100 - Cien", "200 - Duziêntos",
     "400 - Quatro ciêntos", "500 - Cinco ciêntos / Quenhiêntos", "1 000 - Mil", "1 000 000 - Milhon". The forms
     "ciento i un" and "mil duzientos i trinta i quatro" come from a test that a native speaker reviewed. The
-    feminine of a hundred and the scale words past "milhon" are SILVER. The block writes the spelling of the Adenda,
+    scale words past "milhon" are SILVER. The block writes the spelling of the Adenda,
     with no circumflex on "ie" and "uo": M. B. Ferreira, "Resposta a uma recensão crítica", Revista de Filoloxía
     Asturiana 3-4 (2003), printed page 341: "foi criada uma Adenda que eliminava o acento circunflexo dos ditongos iê
-    e uô". The one word "nuobecientos" is SILVER."""
+    e uô". The hundreds in one word, and "i" after "mil", come from Amadeu Ferreira, "Ls numarales" (2008), I.1."""
 
     def say(self, value: str, **kw) -> list[str]:
         return [s.text for s in spell(value, "mwl", **kw)]
@@ -2278,18 +2278,41 @@ class TestMirandese(unittest.TestCase):
         self.assertEqual([self.say(n)[0] for n in ("40", "50", "60", "70", "80", "90", "100")],
                          ["quarenta", "cinquenta", "sessenta", "setenta", "uitenta", "nobenta", "cien"])
         self.assertEqual([self.say(n)[0] for n in ("200", "300", "400", "500", "600", "700", "800", "900")],
-                         ["duzientos", "trezientos", "quatrocientos", "quenhientos", "seicientos",
-                          "sietecientos", "uitocientos", "nuobecientos"])
+                         ["duzientos", "trezientos", "quatro cientos", "cinco cientos", "seis cientos",
+                          "siete cientos", "uito cientos", "nuobe cientos"])
         self.assertEqual([self.say(n) for n in ("1000", "1000000")], [["mil"], ["un milhon"]])
 
-    def test_the_hundreds_from_400_are_one_word(self):
-        rows = {"400": "quatrocientos", "434": "quatrocientos i trinta i quatro", "500": "quenhientos",
-                "600": "seicientos", "607": "seicientos i siete", "700": "sietecientos", "777": "sietecientos i setenta i siete",
-                "800": "uitocientos", "828": "uitocientos i bint' uito", "1500": "mil quenhientos",
-                "2600000": "dous milhones i seicientos mil"}
-        self.assertEqual({n: self.say(n) for n in rows}, {n: [t] for n, t in rows.items()})
-        self.assertEqual([self.say(n, gender="feminine")[0] for n in ("300", "400", "500", "600", "700", "800")],
-                         ["trezientas", "quatrocientas", "quenhientas", "seicientas", "sietecientas", "uitocientas"])
+    def test_a_round_hundred_from_400_is_two_words_and_one_word_before_tens_or_units(self):
+        """Convenção: "600 - Seis ciêntos"; Ferreira, I.1.ii: «seis cientos [600]», «seicientos i trinta i siete [637]»;
+        I.1: «uitecientos / uito cientos»."""
+        rows = {"400": ["quatro cientos", "quatrocientos"], "500": ["cinco cientos", "quenhientos"],
+                "600": ["seis cientos", "seicientos"], "700": ["siete cientos", "sietecientos"],
+                "800": ["uito cientos", "uitecientos"], "900": ["nuobe cientos", "nuobecientos"],
+                "200": ["duzientos"], "300": ["trezientos"], "434": ["quatrocientos i trinta i quatro"],
+                "637": ["seicientos i trinta i siete"], "828": ["uitecientos i bint' uito"],
+                "2000500": ["dous milhones i cinco cientos", "dous milhones i quenhientos"]}
+        self.assertEqual({n: self.say(n) for n in rows}, rows)
+        self.assertEqual([self.say(n, gender="feminine") for n in ("300", "400", "800", "850")],
+                         [["trezientas"], ["quatro cientas", "quatrocientas"], ["uito cientas", "uitecientas"],
+                          ["uitecientas i cinquenta"]])
+
+    def test_the_count_of_a_scale_word_takes_the_one_word(self):
+        """Ferreira, I.1.iv: «dous milhones uitecientos mil i nobenta i siete»."""
+        self.assertEqual([self.say(n) for n in ("800000", "600000000")], [["uitecientos mil"], ["seicientos milhones"]])
+
+    def test_i_stands_between_mil_and_a_round_hundred(self):
+        """Ferreira, I.1.iv: «mil duzientos i trinta i trés; quatro mil seicientos i binte dous. [Mas yá se diç: mil i
+        duzientos, porque nun hai ounidades a seguir als cientos]»."""
+        rows = {"1200": ["mil i duzientos"], "1233": ["mil duzientos i trinta i trés"],
+                "4622": ["quatro mil seicientos i bint'i dous"], "1900": ["mil i nuobe cientos", "mil i nuobecientos"],
+                "1892": ["mil uitecientos i nobenta i dous"], "1100": ["mil i cien"], "1101": ["mil ciento i un"],
+                "3500": ["trés mil i cinco cientos", "trés mil i quenhientos"]}
+        self.assertEqual({n: self.say(n) for n in rows}, rows)
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#963: mwl: the writer puts «i» between «milhones» and «mil»")
+    def test_no_i_stands_between_milhones_and_mil(self):
+        """Ferreira, I.1.iv: «nun se usa antre ls milhones i ls miles: dous milhones uitecientos mil i nobenta i siete»."""
+        self.assertEqual(self.say("2800097")[0], "dous milhones uitecientos mil i nobenta i siete")
 
     def test_the_masculine_and_the_feminine(self):
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22")],
@@ -2300,7 +2323,7 @@ class TestMirandese(unittest.TestCase):
         self.assertEqual(self.say("200", gender="feminine"), ["duzientas"])
 
     def test_the_feminine_hundreds_200_and_300_are_one_word(self):
-        """SILVER: unattested in the corpora checked; by analogy with duzientos, trezientos and nuobecientas."""
+        """Ferreira, I.2.ii: «duzientos/duzientas, trezientos/trezientas»."""
         rows = {"200": "duzientas", "300": "trezientas", "250": "duzientas i cinquenta", "312": "trezientas i doze"}
         self.assertEqual({n: self.say(n, gender="feminine")[0] for n in rows}, rows)
         for n, text in rows.items():
@@ -2311,10 +2334,10 @@ class TestMirandese(unittest.TestCase):
                 self.assertEqual([(m.text, m.value) for m in tag_numbers(text, "mwl")], [(text, n)])
 
     def test_the_adenda_spelling_has_no_circumflex(self):
-        rows = {"9": "nuobe", "19": "dezanuobe", "29": "bint'i nuobe", "900": "nuobecientos",
+        rows = {"9": "nuobe", "19": "dezanuobe", "29": "bint'i nuobe", "900": "nuobe cientos",
                 "909": "nuobecientos i nuobe"}
         self.assertEqual({n: self.say(n)[0] for n in rows}, rows)
-        self.assertEqual(self.say("900", gender="feminine"), ["nuobecientas"])
+        self.assertEqual(self.say("900", gender="feminine"), ["nuobe cientas", "nuobecientas"])
 
     def test_the_1999_and_the_adenda_forms_both_read(self):
         for old, new, value in (("nuôbe", "nuobe", "9"), ("dezanuôbe", "dezanuobe", "19"),
@@ -2333,7 +2356,7 @@ class TestMirandese(unittest.TestCase):
     def test_the_joiner(self):
         self.assertEqual([self.say(n)[0] for n in ("34", "101", "234", "1001", "1234", "2000500")],
                          ["trinta i quatro", "ciento i un", "duzientos i trinta i quatro", "mil i un",
-                          "mil duzientos i trinta i quatro", "dous milhones i quenhientos"])
+                          "mil duzientos i trinta i quatro", "dous milhones i cinco cientos"])
 
     def test_the_long_scale(self):
         self.assertEqual([self.say(n)[0] for n in ("2000000", "1000000000", "1000000000000", "2000000000000")],

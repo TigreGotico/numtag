@@ -90,7 +90,7 @@ German and Spanish count with a form that is not the article: "eins" and "uno". 
 
 ## Words with a second meaning
 
-A lexicon entry can carry `"ambiguous": true`. In Portuguese these are "meio", "meia", and "quarto" and "quartos" as a fraction. The ordinals "segundo", "quarto", "quinto" and "sexto" are ambiguous in every gender and number. In English they are "half", "second" and "score". In French, "premier" is also "prime" and "original" in every gender and number. In Italian, "primo" is also "prime", and "prima" is also "before".
+A lexicon entry can carry `"ambiguous": true`. In Portuguese these are "meio", "meia", and "quarto" and "quartos" as a fraction. The ordinals "segundo", "quarto", "quinto" and "sexto" are ambiguous in every gender and number. In English they are "half", "second" and "score". In French, "premier" is also "prime" and "original" in every gender and number. In Italian, "primo" is also "prime", and "prima" is also "before". "prima di" is always "before", so there "prima" holds no number, but after a determiner ("la prima di tre") it is the ordinal.
 
 Such a word gives 0.4 when the number rests on it. That means the word alone, a fraction with it as the denominator, or an article or the word for one with it as the collective. When other number words make the reading clear, the number gets 1.0.
 

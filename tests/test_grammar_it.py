@@ -166,6 +166,22 @@ class TestHomographs(unittest.TestCase):
         self.assertEqual(confidence("ventisei", "it"), [("ventisei", 1.0)])
         self.assertEqual(confidence("seimila", "it"), [("seimila", 1.0)])
 
+    def test_prima_with_di_is_before(self):
+        # De Mauro, "prima", "prima di": «loc.prep., indica anteriorità nel tempo»; "prima di tutto": «anzitutto»
+        for text in ("Il lavoro sarà pronto prima di domani.", "Rispondi prima degli altri.",
+                     "La casa è prima dell'incrocio.", "La casa è prima dell’incrocio.", "Rifletti prima di parlare.",
+                     "Prima di tutto pensiamo al lavoro."):
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [])
+        self.assertEqual(it("Arriva prima delle otto."), [("otto", "8", C)])
+
+    def test_the_ordinal_prima_stays_a_number(self):
+        for text in ("La prima domenica di maggio.", "È la prima di tre sorelle.", "Arrivò per prima di tutti.",
+                     "Una prima del genere.", "prima domenica"):
+            with self.subTest(text=text):
+                prima = next(m for m in tag_numbers(text, "it") if m.text.lower() == "prima")
+                self.assertEqual((prima.value, prima.kind.value), ("1", O))
+
 
 class TestMinusIdioms(unittest.TestCase):
     def test_quanto_meno_is_no_sign(self):

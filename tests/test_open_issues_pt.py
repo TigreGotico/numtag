@@ -48,7 +48,6 @@ def test_three_rooms_is_the_count_three(lang):
     assert words("O apartamento tem três quartos e uma sala.", lang) == [("três", "3"), ("uma", "1")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#912: pt: «um googol» reads only the article 1")
 @pytest.mark.parametrize("lang", ["pt-PT", "pt-BR"])
 def test_a_googol_is_ten_to_the_hundredth(lang):
     assert words("um googol", lang) == [("um googol", "1" + "0" * 100)]

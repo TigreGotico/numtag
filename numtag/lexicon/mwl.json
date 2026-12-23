@@ -565,7 +565,19 @@
    "word": "quatrocientos",
    "role": "hundred",
    "value": "400",
-   "source": "Omniglot, \"Numbers in Mirandese\": \"7 siete\", \"9 nuobe\", \"12 duoze\", \"16 dezasseis, zasseis\", \"17 dezassiete, zassiete\", \"18 dezuito, zuio\", \"19 dezanuobe, zanuobe\", \"21 bint'i un\", \"200 duzientos\", \"400 quatrocientos\", \"500 quinhentos\", \"700 sietecientos\"; ordinals \"purmerio\", \"segundo\", \"terceiro\", \"sesto\", \"uitabo\", \"nono\", \"décimo\", \"undécimo\", \"duodécimo\", \"décimo terceiro\", \"bigésimo\", \"trigésimo\", \"quadragésimo\", \"quinquagésimo\", \"sessagésimo\", \"setuagésimo\", \"uctogésimo\", \"nonagésimo\", \"centésimo\", \"ducentésimo\", \"tricentésimo\", \"quadringentésimo\", \"quingentésimo\", \"seiscentésimo\", \"setingentésimo\", \"uctingentésimo\", \"noningentésimo\", \"milésimo\", \"un milhon\""
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), printed page 348 (Papers/Languages/Iberian/Mirandese/nm_vasconcelos1900_v1_p348_pdf372_centenas.png, read from the page image): \"quatrocientos, -as\" (phonetic letters simplified); Omniglot, \"Numbers in Mirandese\": \"400 quatrocientos\""
+  },
+  {
+   "word": "quatrecientos",
+   "role": "hundred",
+   "value": "400",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1: \"quatrecientos / quatecientos / quatro cientos\""
+  },
+  {
+   "word": "quatecientos",
+   "role": "hundred",
+   "value": "400",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1: \"quatrecientos / quatecientos / quatro cientos\""
   },
   {
    "word": "quenhiêntos",
@@ -607,7 +619,13 @@
    "word": "uitocientos",
    "role": "hundred",
    "value": "800",
-   "source": "Omniglot, \"Numbers in Mirandese\": \"7 siete\", \"9 nuobe\", \"12 duoze\", \"16 dezasseis, zasseis\", \"17 dezassiete, zassiete\", \"18 dezuito, zuio\", \"19 dezanuobe, zanuobe\", \"21 bint'i un\", \"200 duzientos\", \"400 quatrocientos\", \"500 quinhentos\", \"700 sietecientos\"; ordinals \"purmerio\", \"segundo\", \"terceiro\", \"sesto\", \"uitabo\", \"nono\", \"décimo\", \"undécimo\", \"duodécimo\", \"décimo terceiro\", \"bigésimo\", \"trigésimo\", \"quadragésimo\", \"quinquagésimo\", \"sessagésimo\", \"setuagésimo\", \"uctogésimo\", \"nonagésimo\", \"centésimo\", \"ducentésimo\", \"tricentésimo\", \"quadringentésimo\", \"quingentésimo\", \"seiscentésimo\", \"setingentésimo\", \"uctingentésimo\", \"noningentésimo\", \"milésimo\", \"un milhon\""
+   "source": "SILVER: \"uitocientos\" occurs once in TigreGotico/pt2mirandese at commit 8fd8c5f8862fc77f32a316abc2d80148e1b48f0a (`git grep -o -i` over gold/wikipedia_backtranslated.tsv and gold/wikipedia_mined.tsv). No printed source that was read gives it: Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1, gives \"uitecientos / uito cientos\". The reader accepts it"
+  },
+  {
+   "word": "uitecientos",
+   "role": "hundred",
+   "value": "800",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1: \"uitecientos / uito cientos\""
   },
   {
    "word": "nuobecientos",
@@ -637,7 +655,19 @@
    "word": "quatrocientas",
    "role": "hundred",
    "value": "400",
-   "source": "SILVER: the occurrences counted with `git grep -o -i <form>` in TigreGotico/pt2mirandese at commit 8fd8c5f8862fc77f32a316abc2d80148e1b48f0a, over gold/wikipedia_backtranslated.tsv and gold/wikipedia_mined.tsv together: \"duzientos\" 36 against 0 for \"dous cientos\", \"trezientos\" 26 against 2 for \"trés cientos\", \"quatrocientos\" 8 against 1 for \"quatro cientos\", \"quenhientos\" 13 against 0 for \"cinco cientos\", \"seicientos\" 7 against 0 for \"seis cientos\", \"sietecientos\" 4 against 0 for \"siete cientos\", \"uitocientos\" 1 against 0 for \"uito cientos\", \"nuobecientos\" 7 against 1 for \"nuobe cientos\". No printed rule gives the one word. \"quatrocientas\" is the feminine of \"quatrocientos\", as \"cientas\" of \"cientos\"."
+   "source": "J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), printed page 348 (Papers/Languages/Iberian/Mirandese/nm_vasconcelos1900_v1_p348_pdf372_centenas.png, read from the page image): \"quatrocientos, -as\" (phonetic letters simplified)"
+  },
+  {
+   "word": "quatrecientas",
+   "role": "hundred",
+   "value": "400",
+   "source": "SILVER: the feminine of \"quatrecientos\": Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1: \"quatrecientos / quatecientos / quatro cientos\"; I.2.ii: the hundreds \"barían an género\", \"uitecientos/uitecientas\""
+  },
+  {
+   "word": "quatecientas",
+   "role": "hundred",
+   "value": "400",
+   "source": "SILVER: the feminine of \"quatecientos\": Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1: \"quatrecientos / quatecientos / quatro cientos\"; I.2.ii: the hundreds \"barían an género\", \"uitecientos/uitecientas\""
   },
   {
    "word": "quenhientas",
@@ -661,7 +691,13 @@
    "word": "uitocientas",
    "role": "hundred",
    "value": "800",
-   "source": "SILVER: the occurrences counted with `git grep -o -i <form>` in TigreGotico/pt2mirandese at commit 8fd8c5f8862fc77f32a316abc2d80148e1b48f0a, over gold/wikipedia_backtranslated.tsv and gold/wikipedia_mined.tsv together: \"duzientos\" 36 against 0 for \"dous cientos\", \"trezientos\" 26 against 2 for \"trés cientos\", \"quatrocientos\" 8 against 1 for \"quatro cientos\", \"quenhientos\" 13 against 0 for \"cinco cientos\", \"seicientos\" 7 against 0 for \"seis cientos\", \"sietecientos\" 4 against 0 for \"siete cientos\", \"uitocientos\" 1 against 0 for \"uito cientos\", \"nuobecientos\" 7 against 1 for \"nuobe cientos\". No printed rule gives the one word. \"uitocientas\" is the feminine of \"uitocientos\", as \"cientas\" of \"cientos\"."
+   "source": "SILVER: \"uitocientos\" occurs once in TigreGotico/pt2mirandese at commit 8fd8c5f8862fc77f32a316abc2d80148e1b48f0a (`git grep -o -i` over gold/wikipedia_backtranslated.tsv and gold/wikipedia_mined.tsv). No printed source that was read gives it: Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.1, gives \"uitecientos / uito cientos\". The reader accepts it. The feminine follows Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.2.ii"
+  },
+  {
+   "word": "uitecientas",
+   "role": "hundred",
+   "value": "800",
+   "source": "Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md), I.2.ii: \"uitecientos/uitecientas\""
   },
   {
    "word": "mil",

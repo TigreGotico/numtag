@@ -72,7 +72,7 @@ The old spelling "diez y seis" is 16, and so are "diez y siete" to "diez y nueve
 
 > DPD "cardinales" §2: "Las grafías pluriverbales" "diez y seis" "son anticuadas y deben evitarse"
 
-Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un ciento" and "ciento por ciento" are 100. After a number, "por ciento" is the percent sign, and with no number before it ("tanto por ciento") it holds no number. "cien por cien" is also 100, because "por cien" is the percent sign after "cien". After any other number, "por cien" keeps its hundred, because the DPD accepts that form only for the whole: "el noventa por cien" is 90 and 100. The words after a percent phrase start a new number: "diez por ciento y cinco por ciento" is 10 and 5.
+Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un ciento" and "ciento por ciento" are 100. After a number, "por ciento" is the percent sign, and with no number before it ("tanto por ciento") it holds no number. "cien por cien" is also 100, because "por cien" is the percent sign after "cien". "100 por cien" is one 100 too. The words after a percent phrase start a new number: "diez por ciento y cinco por ciento" is 10 and 5.
 
 ```python
 >>> [(m.text, m.value, m.confidence) for m in tag_numbers('Éramos ciento y la madre.', 'es')]
@@ -87,15 +87,15 @@ Alone, "ciento" is the noun for a hundred, so it gets the homograph score. "un c
 []
 >>> read('Al cien por cien.', 'es')
 [('cien', '100')]
->>> read('el noventa por cien', 'es')
-[('noventa', '90'), ('cien', '100')]
+>>> read('el 100 por cien', 'es')
+[('100', '100')]
 >>> read('cien por cien y cinco por ciento', 'es')
 [('cien', '100'), ('cinco', '5')]
 ```
 
 > DPD "ciento" §2: "Quien hace un cesto hace ciento"
 
-> DPD "ciento" §3: "cuando el porcentaje expresa totalidad son igualmente válidas las expresiones ciento por ciento (preferida en América), cien por ciento y cien por cien (preferida en España)"
+> DPD "ciento" §3: "Cuando el porcentaje expresa totalidad alternan en todo el ámbito hispánico ciento por ciento (preferida en América), cien por ciento y cien por cien (preferida en España)"
 
 ## Spanish ordinals in one word
 
@@ -247,6 +247,22 @@ Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco"
 > RAE-ASALE, Diccionario panhispánico de dudas, 2.ª edición, "punto": "En algunas áreas hispanohablantes, separa la parte entera de la parte decimal en los números escritos con cifras: π = 3.1416… En España y amplias zonas de América se usa para ello la coma (→ coma2, 5): π = 3,1416… Ambas opciones son válidas de acuerdo con la normativa internacional."
 
 > Sociedad Española de Astronomía, "¿Punto o coma?": "hasta 2010 recomendaban la coma (Diccionario panhispánico de dudas, 2005) mientras que ahora recomiendan el punto".
+
+## Mirandese hundreds
+
+A round hundred from 400 to 900 is two words, as the Convenção Ortográfica prints it: "seis cientos". `spell` gives the one word "seicientos" as the second spelling. Before tens or units, before "mil" and before "milhones" the hundred is one word. An "i" stands between "mil" and a round hundred, and no "i" when tens or units follow. The reader accepts every form.
+
+```python
+>>> from numtag import spell
+>>> [s.text for s in spell('600', 'mwl')]
+['seis cientos', 'seicientos']
+>>> [spell(n, 'mwl')[0].text for n in ('637', '1200', '1233')]
+['seicientos i trinta i siete', 'mil i duzientos', 'mil duzientos i trinta i trés']
+>>> read('mil i uitecientos', 'mwl')
+[('mil i uitecientos', '1800')]
+```
+
+> Amadeu Ferreira, "Ls numarales": "solo se úsan quando se quier andicar un númaro cierto an cientos, mas yá nun se úsan se metir tamien dezenas i ounidades"; "nun se usa antre ls miles i ls cientos, mas solo se tubir ounidades a seguir: mil duzientos i trinta i trés; quatro mil seicientos i binte dous. [Mas yá se diç: mil i duzientos, porque nun hai ounidades a seguir als cientos]"
 
 ## Mirandese ordinals and fractions
 
