@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.33.2a1](https://github.com/TigreGotico/numtag/tree/4.33.2a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a2...4.33.2a1)
+
+**Merged pull requests:**
+
+- fix\(bg\): write a number that counts no noun in the neuter [\#938](https://github.com/TigreGotico/numtag/pull/938) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.33.1a2](https://github.com/TigreGotico/numtag/tree/4.33.1a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
@@ -756,10 +764,6 @@
 ## [1.8.0a2](https://github.com/TigreGotico/numtag/tree/1.8.0a2) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.8.0a1...1.8.0a2)
-
-**Merged pull requests:**
-
-- test: pin Italian compounds that are split, unaccented or unelided [\#637](https://github.com/TigreGotico/numtag/pull/637) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.8.0a1](https://github.com/TigreGotico/numtag/tree/1.8.0a1) (2026-12-04)
 
