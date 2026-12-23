@@ -134,7 +134,8 @@ def test_cents(row):
 
 
 DECIMALSCALE = [
-    ('un milliard virgule neuf', '1900000000', 'decimal', None, None,
+    # tests/gold/README.md: a whole value is cardinal, also when the words hold a decimal mark
+    ('un milliard virgule neuf', '1900000000', 'cardinal', None, None,
      "Le budget atteint un milliard virgule neuf d'euros.",
      [18, 42], 'rs'),
     ('trois virgule cinq millions', '3500000', 'cardinal', None, None,

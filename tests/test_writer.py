@@ -423,7 +423,9 @@ class TestHindi(unittest.TestCase):
         for value in values:
             spellings = [s.text for s in spell(str(value), "hi")]
             hajar = [spellings[0].replace("हज़ार", "हजार")] if value // 1000 % 100 else []
-            if ("हज़ार" in spellings[0]) != bool(hajar) or [t for t in spellings if "हजार" in t] != hajar:
+            # a scale fraction («साढ़े तीन हज़ार») can also have its own spelling with हजार (#531)
+            twins = {t.replace("हज़ार", "हजार") for t in spellings[1:] if "हज़ार" in t}
+            if ("हज़ार" in spellings[0]) != bool(hajar) or [t for t in spellings if "हजार" in t and t not in twins] != hajar:
                 failures.append((value, spellings))
             for text in spellings:
                 found = [(m.text, m.value, m.kind) for m in tag_numbers(text, "hi")]
@@ -5988,7 +5990,7 @@ class TestFrisian(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#797: «nul fyfte» reads as the ordinal 5")
     def test_a_part_word_after_nul_reads_back(self):
         # Taalportaal «Fractions»: a definite cardinal and a definite ordinal
-        self.assertEqual([(m.text, m.value) for m in tag_numbers("nul fyfte", "fy")], [("nul fyfte", "0")])
+        self.assertEqual(self.read("nul fyfte"), [("nul fyfte", "0", "CARDINAL")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: decimals of 200 or more read as two numbers")
     def test_decimals_read_as_one_number_of_200_or_more_read_back(self):

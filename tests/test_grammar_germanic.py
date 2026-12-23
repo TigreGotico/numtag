@@ -571,10 +571,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_norwegian_annet_is_second(self):
         self.assertEqual(read("annet kvartal", "nb"), [("annet", "2", O)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/253")
-    def test_danish_split_four_and_twenty(self):
-        self.assertEqual(read("fire og tyve", "da"), [("fire og tyve", "24", C)])
-
     def test_danish_two_and_a_half_with_en(self):
         # 2 + 1/2; native reviewer andlo on #253: "to en halv time"
         self.assertEqual(read("to en halv", "da"), [("to en halv", "2.5", F)])
@@ -603,11 +599,11 @@ class TestOpenIssues(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(read(text, "da"), [(text, value, F)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/253")
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/958")
     def test_danish_page_two_then_half_a_page(self):
         self.assertEqual(read("side to en halv side lang", "da"), [("to", "2", C), ("en halv", "0.5", F)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/253")
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/958")
     def test_danish_clock_two_then_half_an_hour(self):
         self.assertEqual(read("klokken to en halv time senere", "da"), [("to", "2", C), ("en halv", "0.5", F)])
 

@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-298 strict xfails name 155 open issues.
+297 strict xfails name 155 open issues.
 
 ### ar
 
@@ -114,10 +114,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | da | `minus fem og tyve` | `[('minus fem og tyve', '-25', 'cardinal')]` | `[('minus fem', '-5', 'cardinal'), ('tyve', '20', 'cardinal')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_minus_before_units_and_tens` |
-| [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `klokken to en halv time senere` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_clock_two_then_half_an_hour` |
-| [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `side to en halv side lang` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_page_two_then_half_a_page` |
-| [#253](https://github.com/TigreGotico/numtag/issues/253) | da | `fire og tyve` | `[('fire og tyve', '24', 'cardinal')]` | `[('fire', '4', 'cardinal'), ('tyve', '20', 'cardinal')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_split_four_and_twenty` |
 | [#479](https://github.com/TigreGotico/numtag/issues/479) | da | `to halve priser` | `[('to', '2', 'cardinal')]` | `[('to halve', '1', 'cardinal')]` | `tests/test_grammar_germanic.py::TestNordicFractions::test_halve_before_a_noun_is_an_adjective` |
+| [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `klokken to en halv time senere` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_clock_two_then_half_an_hour` |
+| [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `side to en halv side lang` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_page_two_then_half_a_page` |
 
 ### de
 
@@ -271,7 +270,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#596](https://github.com/TigreGotico/numtag/issues/596) | fr | `spell('1555000000', form='cardinal')` | `holds 'mille cinq cent cinquante-cinq millions'` | `['un milliard cinq cent cinquante-cinq millions', 'un-milliard-cinq-cent-cinquante-cinq-millions']` | `tests/test_bench_gold_fr.py::test_cents` |
 | [#596](https://github.com/TigreGotico/numtag/issues/596) | fr | `spell('1600', form='cardinal')` | `holds 'seize cents'` | `['mille six cents', 'mille-six-cents']` | `tests/test_bench_gold_fr.py::test_cents` |
 | [#596](https://github.com/TigreGotico/numtag/issues/596) | fr | `spell('1635', form='cardinal')` | `holds 'seize cent trente-cinq'` | `['mille six cent trente-cinq', 'mille-six-cent-trente-cinq']` | `tests/test_bench_gold_fr.py::test_cents` |
-| [#597](https://github.com/TigreGotico/numtag/issues/597) | fr | `Le budget atteint un milliard virgule neuf d'euros.` | `[([18, 42], 'decimal', '1900000000')]` | `[([18, 42], 'decimal', '10000000009/10')] from [('un milliard virgule neuf', '1000000000.9')]` | `tests/test_bench_gold_fr.py::test_decimalscale` |
+| [#597](https://github.com/TigreGotico/numtag/issues/597) | fr | `Le budget atteint un milliard virgule neuf d'euros.` | `[([18, 42], 'cardinal', '1900000000')]` | `[([18, 42], 'decimal', '10000000009/10')] from [('un milliard virgule neuf', '1000000000.9')]` | `tests/test_bench_gold_fr.py::test_decimalscale` |
 | [#597](https://github.com/TigreGotico/numtag/issues/597) | fr | `spell('3500000', form='cardinal')` | `holds 'trois virgule cinq millions'` | `['trois millions cinq cent mille', 'trois-millions-cinq-cent-mille']` | `tests/test_bench_gold_fr.py::test_decimalscale` |
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr-FR | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
@@ -288,7 +287,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#794](https://github.com/TigreGotico/numtag/issues/794) | fy | `hûndert en earste` | `[('hûndert en earste', '101', 'ORDINAL')]` | `[('hûndert', '100', 'CARDINAL'), ('earste', '1', 'ORDINAL')]` | `tests/test_writer.py::TestFrisian::test_the_conjunction_after_a_hundred_reads_back` |
 | [#795](https://github.com/TigreGotico/numtag/issues/795) | fy | `ien komma twahûndertien` | `[('ien komma twahûndertien', '1.201', 'DECIMAL')]` | `[('ien', '1', 'CARDINAL'), ('twahûndertien', '201', 'CARDINAL')]` | `tests/test_writer.py::TestFrisian::test_decimals_read_as_one_number_of_200_or_more_read_back` |
 | [#796](https://github.com/TigreGotico/numtag/issues/796) | fy | `tweintich tredde` | `[('tweintich tredde', '20/3', 'FRACTION')]` | `[('tweintich tredde', '23', 'ORDINAL')]` | `tests/test_writer.py::TestFrisian::test_a_round_numerator_before_a_part_word_reads_back` |
-| [#797](https://github.com/TigreGotico/numtag/issues/797) | fy | `nul fyfte` | `[('nul fyfte', '0')]` | `[('nul fyfte', '5')]` | `tests/test_writer.py::TestFrisian::test_a_part_word_after_nul_reads_back` |
+| [#797](https://github.com/TigreGotico/numtag/issues/797) | fy | `nul fyfte` | `[('nul fyfte', '0', 'CARDINAL')]` | `[('nul fyfte', '5', 'ORDINAL')]` | `tests/test_writer.py::TestFrisian::test_a_part_word_after_nul_reads_back` |
 
 ### gl
 
