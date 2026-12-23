@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.3a1...4.33.0a1)
+
+**Merged pull requests:**
+
+- feat\(mwl\): ordinals 1 to 10 and fractions from Ferreira's lesson [\#931](https://github.com/TigreGotico/numtag/pull/931) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.32.3a1](https://github.com/TigreGotico/numtag/tree/4.32.3a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.2a1...4.32.3a1)
@@ -759,10 +767,6 @@
 ## [1.4.2a1](https://github.com/TigreGotico/numtag/tree/1.4.2a1) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.4.1a2...1.4.2a1)
-
-**Merged pull requests:**
-
-- fix\(it\): a count before «centesimi» or «millesimi» is a fraction [\#630](https://github.com/TigreGotico/numtag/pull/630) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.4.1a2](https://github.com/TigreGotico/numtag/tree/1.4.1a2) (2026-12-04)
 
