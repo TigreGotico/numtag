@@ -53,6 +53,11 @@ def test_a_googol_is_ten_to_the_hundredth(lang):
     assert words("um googol", lang) == [("um googol", "1" + "0" * 100)]
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#977: pt: «dois googols» reads only 2")
+def test_two_googols_is_one_number():
+    assert words("dois googols", "pt-PT") == [("dois googols", "2" + "0" * 100)]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#913: pt: a digit date and clock time read only 15")
 def test_each_digit_run_of_a_date_and_a_clock_time_is_one_integer():
     assert values("Em 3.5.2025, às 15h30 a turma saiu.", "pt-PT") == ["3", "5", "2025", "15", "30"]

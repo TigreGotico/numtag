@@ -56,9 +56,13 @@ VASC_400 = ("J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (
             "Iberian/Mirandese/nm_vasconcelos1900_v1_p348_pdf372_centenas.png, read from the page image): \"duzientos, "
             "-as\", \"trezientos, -as\", \"quatrocientos, -as\" (phonetic letters simplified)")
 HUNDRED_SOURCE = ("A round hundred from 400 is two words, as the Convenção prints it, and one word before tens or units: "
-                  + F_HUNDREDS + ". The one word is the second spelling of a round hundred. A count of thousands or of a "
+                  + F_HUNDREDS + ". The one word is the second spelling of a round hundred. CONFLICT: the "
+                  + CORPUS + " have the one word for the round hundreds too: \"quatrocientos\" 8 against \"quatro cientos\" 1, "
+                  "\"quenhientos\" 13 against \"cinco cientos\" 0, \"seicientos\" 7 against \"seis cientos\" 0, "
+                  "\"sietecientos\" 4 against \"siete cientos\" 0, \"uitecientos\" 8 against \"uito cientos\" 0, "
+                  "\"nuobecientos\" 7 against \"nuobe cientos\" 1. A count of thousands or of a "
                   "scale noun takes the one word: Ferreira, I.1.iv: \"dous milhones uitecientos mil i nobenta i siete\". The "
-                  "one word for 400 is \"quatrocientos\": " + VASC_400 + " and the " + CORPUS + " (8). The reader also "
+                  "one word for 400 is \"quatrocientos\": " + VASC_400 + " and the same corpus. The reader also "
                   "reads \"quatrecientos\", \"quatecientos\" and \"uitocientos\"")
 FEMININE_SOURCE = (FERREIRA + ", I.2.ii: \"Barían an género\" the hundreds from 200: \"duzientos/duzientas, "
                    "trezientos/trezientas\", \"quenhientos/quenhientas\", \"sietecientos/sietecientas, "
