@@ -13,7 +13,7 @@ from unittest import mock
 import pytest
 
 import numtag
-from numtag import Kind, OutOfRangeError, capabilities, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
+from numtag import Scale, Kind, OutOfRangeError, capabilities, SpokenForm, SpellingReason, UnsupportedLanguageError, spell, tag_numbers
 from numtag.lexicon import load
 from numtag import lexicon as lexicon_module
 from numtag import tagger as tagger_module
@@ -510,7 +510,7 @@ class TestMarwari(unittest.TestCase):
 
     def test_the_variants_of_one_and_a_half_and_three_and_a_half(self):
         """Bahal 1964 §5.2.2 p. 60: "डोड, डोडौ 1½", "साढौ तीन~साढा तीन 3½"."""
-        cases = (("3/2", ["डोढ", "डोडौ"]), ("7/2", ["सूटौ", "साढौ तीन", "साढा तीन"]))
+        cases = (("3/2", ["डोढ", "डोडौ", "डोड"]), ("7/2", ["सूटौ", "साढौ तीन", "साढा तीन"]))
         self.assertEqual([[s.text for s in spell(v, "mwr")] for v, _ in cases], [texts for _, texts in cases])
         self.assertEqual([[(m.text, m.value) for t in texts for m in tag_numbers(t, "mwr")] for _, texts in cases],
                          [[(t, "1.5") for t in cases[0][1]], [(t, "3.5") for t in cases[1][1]]])
@@ -519,7 +519,9 @@ class TestMarwari(unittest.TestCase):
         """Bahal 1964 §5.2.2 p. 60: "साढौ तीन ... ३५०"; no other form of 3½ before सौ."""
         self.assertEqual([s.text for s in spell("350", "mwr")], ["तीन सौ पच्चास", "तीन सौ पचास", "साढौ तीन सौ"])
         self.assertEqual([(m.text, m.value) for m in tag_numbers("साढौ तीन सौ", "mwr")], [("साढौ तीन सौ", "350")])
-        self.assertEqual([s.text for s in spell("450", "mwr")], ["च्यार सौ पच्चास", "चार सौ पचास"])
+        texts = [s.text for s in spell("450", "mwr")]
+        self.assertEqual(texts, ["च्यार सौ पच्चास", "चार सौ पचास", "च्यार सौ पचास", "साढौ च्यार सौ"])
+        self.assertEqual([[m.value for m in tag_numbers(t, "mwr")] for t in texts], [["450"]] * 4)
 
     @pytest.mark.xfail(strict=True, reason="#531: पूण, Bahal's ¾ before सौ, has no place in the fraction block")
     def test_the_three_quarter_hundred_of_bahal(self):
@@ -1224,10 +1226,11 @@ class TestEnglish(unittest.TestCase):
                 self.assertEqual([(m.value, m.kind) for m in tag_numbers(got(v)[0], lang)], [(v, Kind.ORDINAL)])
         self.assertEqual([s.text for s in spell("1/100", "en")], ["one hundredth"])
 
-    @pytest.mark.xfail(strict=True, raises=IndexError, reason="https://github.com/TigreGotico/numtag/issues/873")
     def test_a_long_scale_ordinal_at_the_end_reads(self):
         text = spell("1999999999999", "en", form=SpokenForm.ORDINAL, scale="long")[0].text
-        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "en")], [("1999999999999", Kind.ORDINAL)])
+        tag_numbers(text, "en")  # the short scale reads two mentions and does not raise
+        self.assertEqual([(m.value, m.kind) for m in tag_numbers(text, "en", scale=Scale.LONG)],
+                         [("1999999999999", Kind.ORDINAL)])
 
 
 class TestBasque(unittest.TestCase):
