@@ -36,24 +36,24 @@
   "rows_right": 181
  },
  "de": {
-  "rows": 200,
-  "rows_right": 200
+  "rows": 208,
+  "rows_right": 208
  },
  "el": {
   "rows": 161,
   "rows_right": 161
  },
  "en": {
-  "rows": 444,
-  "rows_right": 442
+  "rows": 445,
+  "rows_right": 443
  },
  "eo": {
   "rows": 213,
   "rows_right": 213
  },
  "es": {
-  "rows": 237,
-  "rows_right": 235
+  "rows": 243,
+  "rows_right": 241
  },
  "et": {
   "rows": 170,
@@ -80,8 +80,8 @@
   "rows_right": 20
  },
  "fr-FR": {
-  "rows": 205,
-  "rows_right": 203
+  "rows": 206,
+  "rows_right": 204
  },
  "fy": {
   "rows": 156,
@@ -120,8 +120,8 @@
   "rows_right": 152
  },
  "kab": {
-  "rows": 199,
-  "rows_right": 199
+  "rows": 204,
+  "rows_right": 204
  },
  "lt": {
   "rows": 167,
@@ -172,16 +172,16 @@
   "rows_right": 465
  },
  "pt-PT": {
-  "rows": 479,
-  "rows_right": 474
+  "rows": 480,
+  "rows_right": 475
  },
  "ro": {
   "rows": 164,
   "rows_right": 164
  },
  "ru": {
-  "rows": 227,
-  "rows_right": 226
+  "rows": 229,
+  "rows_right": 228
  },
  "sk": {
   "rows": 154,
@@ -204,8 +204,8 @@
   "rows_right": 176
  },
  "tr": {
-  "rows": 189,
-  "rows_right": 189
+  "rows": 192,
+  "rows_right": 192
  },
  "uk": {
   "rows": 184,

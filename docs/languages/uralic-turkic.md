@@ -15,7 +15,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
 | Estonian | every `et` tag | `numtag/lexicon/et.json` | long | 170 | 170 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
-| Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 189 | 189 |
+| Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
 
 The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
@@ -124,6 +124,19 @@ Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" a
 > TDK Güncel Türkçe Sözlük, "birkaç": "Çok olmayan, az sayıda".
 
 The Yazım Kılavuzu writes "birkaç" as one word. The split spelling "bir kaç" is a `number_name` and a vague phrase, so it also names no number.
+
+"on" or "yüz", with no suffix, before "binlerce" or "milyonlarca" belongs to the vague quantity: "yüz binlerce" names no number. "on" or "yüz" after "birkaç", alone or with a scale word, belongs to it too: "birkaç on bin" names no number. Every other number beside these words keeps its reading.
+
+```python
+>>> read("yüz binlerce kişi", "tr")
+[]
+>>> read("birkaç 2020 model", "tr")
+[('2020', '2020')]
+>>> read("Saat beşte binlerce kişi toplandı.", "tr")
+[('beşte', '5')]
+>>> read("Birkaç beş yıldızlı otelde kaldık.", "tr")
+[('beş', '5')]
+```
 
 ```python
 >>> read("Bir kaç milyon kişi geldi.", "tr")

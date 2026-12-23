@@ -49,6 +49,21 @@ class TestCompoundWords(unittest.TestCase):
         self.assertEqual(read(text, "de"), [("dreiunddreißig", "33", C)])
 
 
+class TestAsciiUmlauts(unittest.TestCase):
+    def test_ae_oe_ue_stand_for_the_umlaut(self):
+        # "fuenf" is "fünf": 5, 12, 15, 50, 51 and the ordinals 5 and 12
+        self.assertEqual(read("in fuenf Tagen", "de"), [("fuenf", "5", C)])
+        self.assertEqual(read("zwoelf", "de"), [("zwoelf", "12", C)])
+        self.assertEqual(read("fuenfzehn", "de"), [("fuenfzehn", "15", C)])
+        self.assertEqual(read("fuenfzig", "de"), [("fuenfzig", "50", C)])
+        self.assertEqual(read("einundfuenfzig", "de"), [("einundfuenfzig", "51", C)])
+        self.assertEqual(read("der fuenfte Mai", "de"), [("fuenfte", "5", O)])
+        self.assertEqual(read("der zwoelfte Tag", "de"), [("zwoelfte", "12", O)])
+        # the umlaut spelling still reads, in a compound word too: 6 + 50 = 56
+        self.assertEqual(read("in fünf Tagen", "de"), [("fünf", "5", C)])
+        self.assertEqual(read("sechsundfünfzig Gäste", "de"), [("sechsundfünfzig", "56", C)])
+
+
 class TestUnitBeforeTen(unittest.TestCase):
     def test_the_unit_and_the_joiner_go_before_the_ten(self):
         # 1 + 20 = 21; 5 + 50 = 55
@@ -454,7 +469,7 @@ class TestScaleNamesAboveABillion(unittest.TestCase):
         # nl.wiktionary "triljard": 602 x 10^21 + 214 x 10^18 = 602214 x 10^18
         self.assertEqual(read("bij benadering zeshonderdtwee triljard tweehonderdveertien triljoen moleculen", "nl"),
                          [("zeshonderdtwee triljard tweehonderdveertien triljoen", "602214000000000000000000", C)])
-        self.assertEqual(read("triljardste", "nl"), [("triljardste", "1000000000000000000000", "ordinal")])
+        self.assertEqual(read("triljardste", "nl"), [("triljardste", "1000000000000000000000", O)])
 
 
 class TestArticles(unittest.TestCase):
@@ -640,7 +655,6 @@ def test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction(text, expe
     assert read(text, "nl") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/148")
 @pytest.mark.parametrize("text, expected", [
     ('in fuenf Tagen', [('fuenf', '5', C)]),
     ('in zwoelf Tagen', [('zwoelf', '12', C)]),
@@ -745,6 +759,30 @@ class TestNordicFractions(unittest.TestCase):
         self.assertEqual(spell("1/250000", "nb")[0].text, "en tohundreogfemtitusendel")
 
 
+class TestDecimalBeforeAPart(unittest.TestCase):
+    def test_the_one_before_a_part_word_is_no_decimal_digit(self):
+        # "ein halb" is 1/2 = 0.5, so the decimal ends at "fünf": 3 + 5/10 = 3.5
+        self.assertEqual(read("drei Komma fünf ein halb", "de"), [("drei Komma fünf", "3.5", D), ("ein halb", "0.5", F)])
+        self.assertEqual(read("tre komma fem en halv", "da"), [("tre komma fem", "3.5", D), ("en halv", "0.5", F)])
+
+    def test_the_one_before_no_part_word_stays_a_decimal_digit(self):
+        # 3 + 5/10 + 1/100 = 3.51
+        self.assertEqual(read("drei Komma fünf eins", "de"), [("drei Komma fünf eins", "3.51", D)])
+        self.assertEqual(read("tre komma fem en", "da"), [("tre komma fem en", "3.51", D)])
+        # 3 + 1/10 + 4/100 = 3.14
+        self.assertEqual(read("tre komma en fire", "da"), [("tre komma en fire", "3.14", D)])
+
+
+class TestHalfOfAPart(unittest.TestCase):
+    def test_a_half_before_a_part_word_halves_the_part(self):
+        # half of a quarter: 1/2 x 1/4 = 1/8 = 0.125
+        self.assertEqual(read("ein halbes Viertel", "de"), [("ein halbes Viertel", "0.125", F)])
+        self.assertEqual(read("Ein halbes Viertel Liter", "de"), [("Ein halbes Viertel", "0.125", F)])
+
+    def test_a_half_before_a_noun_stays_a_half(self):
+        self.assertEqual(read("ein halbes Brot", "de"), [("ein halbes", "0.5", F)])
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -780,3 +818,26 @@ class TestGermanGluedUndBeforeOne(unittest.TestCase):
         # Duden gives "hundertundein" only: "und" before a two is no part of the number
         self.assertEqual(read("hundertundzwei", "de"), [])
         self.assertEqual(read("tausendundzwei", "de"), [])
+
+
+class TestDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_part_word(self):
+        # 2.5 x 1/3 = 5/6
+        self.assertEqual(read("2,5 Drittel", "de"), [("2,5 Drittel", "5/6", F)])
+
+    def test_a_part_word_that_is_an_ordinal_is_a_rank_after_a_decimal(self):
+        for text, lang, values in (
+                ("Zij werd in 12,48 vierde", "nl", ["12.48", "4"]),
+                ("Zij eindigde in 58,12 derde", "nl", ["58.12", "3"]),
+                ("winst 1,9 miljard vierde kwartaal", "nl", ["1900000000", "4"]),
+                ("twa komma fiif tredde plak", "fy", ["2.5", "3"]),
+                ("температура 37,5 трети ден", "bg", ["37.5", "3"]),
+                ("земетресение 3,5 пети май", "bg", ["3.5", "5"])):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, _ in read(text, lang)], values)
+
+    def test_a_first_one_after_the_marker_is_a_decimal_before_a_half(self):
+        for text, lang in (("die Inflation war zwei Komma eins halb so hoch wie erwartet", "de"),
+                           ("de inflatie was twee komma een half jaar geleden", "nl")):
+            with self.subTest(text=text):
+                self.assertEqual([v for _, v, _ in read(text, lang)], ["2.1", "0.5"])

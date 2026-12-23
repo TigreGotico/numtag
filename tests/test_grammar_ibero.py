@@ -79,6 +79,14 @@ class TestSpanish(unittest.TestCase):
                          [((ochenta, ochenta + 7), "80", 1.0), ((un, un + 2), "1", 0.3),
                           ((cien, cien + 4), "100", 1.0), ((diez, diez + 2), "10", 1.0)])
 
+    def test_a_number_after_a_percent_phrase_is_a_new_number(self):
+        # "diez por ciento y cinco por ciento" is two percentages, 10 and 5, not 105
+        self.assertEqual(sure("diez por ciento y cinco por ciento", "es"), [("diez", "10", 1.0), ("cinco", "5", 1.0)])
+
+    def test_mil_cien_por_cien_is_one_number(self):
+        # "mil cien por cien" is 1100 per cent, so "por cien" adds no 100
+        self.assertEqual(sure("mil cien por cien", "es"), [("mil cien", "1100", 1.0)])
+
     def test_por_cien_after_another_number_keeps_its_hundred(self):
         # DPD "ciento" §3 rejects "el noventa por cien": "por cien" is the sign only after "cien"
         self.assertEqual(read("el noventa por cien", "es"), [("noventa", "90", C), ("cien", "100", C)])
@@ -229,6 +237,24 @@ class TestArticleBeforeAHalf(unittest.TestCase):
                 self.assertEqual(read("mig dia", lang), [("mig", "0.5", F)])
 
 
+class TestSpanishFusedOrdinals(unittest.TestCase):
+    def test_every_fused_ordinal_from_the_thirties(self):
+        # ten + unit, in the four forms and the apocope of 1 and 3
+        for word, value in (("trigesimoprimero", "31"), ("trigesimoprimera", "31"), ("trigesimoprimer", "31"),
+                            ("trigesimosegundo", "32"), ("trigesimotercer", "33"), ("trigesimocuarta", "34"),
+                            ("trigesimoquinto", "35"), ("trigesimosexta", "36"), ("trigesimoséptimo", "37"),
+                            ("trigesimoctavo", "38"), ("trigesimonovena", "39"), ("cuadragesimosegundas", "42"),
+                            ("nonagesimonoveno", "99")):
+            with self.subTest(word=word):
+                self.assertEqual(read(f"el {word} mes", "es"), [(word, value, O)])
+
+    def test_the_teens_and_twenties_that_lacked_a_form(self):
+        # "decimonono" is "decimonoveno"; "vigesimotercer" before a masculine noun
+        self.assertEqual(read("el decimonono mes", "es"), [("decimonono", "19", O)])
+        self.assertEqual(read("la decimonona", "es"), [("decimonona", "19", O)])
+        self.assertEqual(read("el vigesimotercer mes", "es"), [("vigesimotercer", "23", O)])
+
+
 class TestGalician(unittest.TestCase):
     def test_e_joins_tens_and_units_and_cento_takes_no_e(self):
         # 200 + 30 + 4 = 234; 100 + 1 = 101
@@ -279,6 +305,12 @@ class TestGalician(unittest.TestCase):
 
 
 class TestCatalan(unittest.TestCase):
+
+    def test_a_number_that_starts_with_cent_after_per_stays_whole(self):
+        # two for 100 + 20 = 120 euros; 1 per 100 x 1000 = 100000
+        self.assertEqual(read("dos per cent vint euros", "ca"), [("dos", "2", C), ("cent vint", "120", C)])
+        self.assertEqual(read("u per cent mil", "ca"), [("u", "1", C), ("cent mil", "100000", C)])
+
     def test_cent_after_per_and_a_number_is_the_percent_sign(self):
         # "per cent" is the percent sign: 50, not 50 and 100
         self.assertEqual(read("posa el volum al cinquanta per cent", "ca"), [("cinquanta", "50", C)])
@@ -492,6 +524,11 @@ class TestOccitan(unittest.TestCase):
     def test_cent_after_per_and_a_number_is_the_percent_sign(self):
         self.assertEqual(read("vint per cent", "oc"), [("vint", "20", C)])
 
+    def test_a_number_that_starts_with_cent_after_per_stays_whole(self):
+        # 20 per 100 x 1000 = 100000; two for 100 + 20 = 120 euros
+        self.assertEqual(read("vint per cent mila", "oc"), [("vint", "20", C), ("cent mila", "100000", C)])
+        self.assertEqual(read("dos per cent vint euros", "oc"), [("dos", "2", C), ("cent vint", "120", C)])
+
     def test_detz_e_set_reads_with_hyphens_or_spaces(self):
         for text, value in (("dètz-e-sèt", "17"), ("dètz e sèt", "17"), ("dètz-e-uèch", "18"),
                             ("dètz e nòu", "19")):
@@ -625,7 +662,6 @@ def test_an_article_before_a_denominator_above_ten_is_one_fraction(text, lang, e
     assert read(text, lang) == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/108")
 @pytest.mark.parametrize("text, expected", [
     ('cien por cien y cinco por ciento', [('cien', '100', C), ('cinco', '5', C)]),
 ])
@@ -652,7 +688,6 @@ def test_es_the_range_guard_skips_an_article_after_entre(text, expected):
     assert read(text, "es") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/139")
 @pytest.mark.parametrize("text, expected", [
     ('el decimonono mes', [('decimonono', '19', O)]),
     ('el decimonona mes', [('decimonona', '19', O)]),
@@ -743,6 +778,17 @@ def test_the_particle_follows_a_denominator_of_a_thousand_or_more(text, lang, ex
     assert read(text, lang) == expected
 
 
+class TestHyphenatedHundredsAfterADecimal(unittest.TestCase):
+    def test_a_unit_that_a_hyphen_joins_to_the_hundreds_counts_them(self):
+        # "dos-cents" is 2 x 100 = 200, so the decimal is 1 + 2/10 = 1.2
+        self.assertEqual(read("entre un coma vint i dos-cents euros", "ca"),
+                         [("un coma vint", "1.2", D), ("dos-cents", "200", C)])
+
+    def test_a_hyphenated_tens_and_unit_stay_decimal_digits(self):
+        # 1 + 22/100 = 1.22
+        self.assertEqual(read("un coma vint-i-dos", "ca"), [("un coma vint-i-dos", "1.22", D)])
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -758,3 +804,10 @@ if __name__ == "__main__":
 def test_a_count_of_a_thousand_before_a_plural_ordinal_is_a_homograph_fraction(text, lang, expected):
     from helpers import sure
     assert sure(text, lang) == [(text, expected, 0.4)]
+
+
+class TestSpanishDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/10 = 0.25
+        self.assertEqual(read("dos punto cinco décimas", "es"), [("dos punto cinco décimas", "0.25", D)])
+        self.assertEqual(read("La diferencia fue de 2,5 décimas.", "es"), [("2,5 décimas", "0.25", D)])

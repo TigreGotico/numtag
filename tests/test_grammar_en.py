@@ -343,10 +343,10 @@ class TestFractions(unittest.TestCase):
         self.assertEqual(en("1.5 sixth"), [("1.5", "1.5", D), ("sixth", "6", O)])
         self.assertEqual(en("0 sixths"), [("0", "0", C)])
 
-    def test_a_decimal_is_no_count_of_parts(self):
-        # 2.5 is no whole count: "2.5 sixths" must not read the digits 25 over 6
-        self.assertEqual(en("2.5 sixths"), [("2.5", "2.5", D)])
-        self.assertEqual(read("2,5 terços", "pt-PT"), [("2,5", "2.5", D)])
+    def test_a_decimal_counts_the_parts_as_a_product(self):
+        # 2.5 x 1/6 = 5/12, never the digits 25 over 6; 2.5 x 1/3 = 5/6
+        self.assertEqual(en("2.5 sixths"), [("2.5 sixths", "5/12", F)])
+        self.assertEqual(read("2,5 terços", "pt-PT"), [("2,5 terços", "5/6", F)])
 
     def test_digits_before_a_denominator_that_is_also_a_noun_stay_a_count(self):
         # "quartos" and "cuartos" are also rooms: three bedrooms, not 3/4
@@ -514,6 +514,16 @@ class TestCompoundDenominators(unittest.TestCase):
         self.assertEqual(sure("five thirty-seconds of an inch", "en"),
                          [("five thirty-seconds", "0.15625", 1.0)])
         self.assertEqual(sure("three twenty-fifths", "en"), [("three twenty-fifths", "0.12", 1.0)])
+
+
+class TestDecimalCountOfParts(unittest.TestCase):
+    def test_a_decimal_counts_the_parts_of_a_plural_part_word(self):
+        # 2.5 x 1/3 = 5/6, a fraction; 2.5 x 1/100 = 0.025, a decimal
+        self.assertEqual(en("two point five thirds"), [("two point five thirds", "5/6", F)])
+        self.assertEqual(en("The gap was 2.5 hundredths."), [("2.5 hundredths", "0.025", D)])
+
+    def test_a_word_that_is_no_part_word_leaves_the_decimal(self):
+        self.assertEqual(en("1.5 seconds"), [("1.5", "1.5", D)])
 
 
 class TestFractionOfAScale(unittest.TestCase):
@@ -787,6 +797,26 @@ def test_en_a_group_after_a_decimal_scale_adds(text, expected):
     # 2.5 x 1000000 + 300 = 2500300; 1.5 x 1000000 + 2000 = 1502000
     assert read(text, "en") == expected
 
+
+
+class TestDecimalBeforeAPart(unittest.TestCase):
+    def test_the_one_before_a_part_word_is_no_decimal_digit(self):
+        # "one half" is 1/2 = 0.5, so the decimal is 3 + 5/10 = 3.5
+        self.assertEqual(read("three point five one half", "en"),
+                         [("three point five", "3.5", D), ("one half", "0.5", F)])
+        # 3 + 1/10 = 3.1
+        self.assertEqual(read("three point one", "en"), [("three point one", "3.1", D)])
+
+    def test_a_first_one_after_the_point_is_a_decimal_before_a_half(self):
+        self.assertEqual([v for _, v, _ in read("the rate stood at two point one half a year ago", "en")],
+                         ["2.1", "0.5"])
+        self.assertEqual([v for _, v, _ in read("prices rose zero point one half on half", "en")],
+                         ["0.1", "0.5", "0.5"])
+
+    def test_the_one_before_a_part_that_is_no_half_stays_a_decimal_digit(self):
+        # growth of 0.1 per cent, one quarter compared with the quarter before: 0 + 1/10 = 0.1
+        self.assertEqual(read("GDP grew zero point one quarter on quarter", "en"),
+                         [("zero point one", "0.1", D)])
 
 
 if __name__ == "__main__":

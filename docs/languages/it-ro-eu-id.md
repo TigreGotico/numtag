@@ -181,7 +181,7 @@ Indonesian keeps "titik" for the same reason. CLDR spells a point decimal with i
 
 ## Basque part words
 
-A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure.
+A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a tenth and "milaren" a thousandth. "erdi", "heren" and "laurden" are the irregular forms for 2, 3 and 4. A count before the word gives the parts, and "bat" after it gives one part. "zati" between two cardinals reads "a/b" aloud. After "milioi", the part word makes one compound noun with it, so "milioi erdi" is half a million with or without "bat". The -(r)en word alone is also a genitive ("bosten artean", among five), so it reads no number with no count and no "bat". A denominator of several words takes the ending on its last word, so the words before it belong to the denominator: "hogeita hamarren bat" is 1/30 and "hamar milaren bat" is 1/10000 (Araua 203, table of fractions with the numerator 1). "-(r)en bat" is also "about N" ("ehunen bat film", about a hundred films). So the reading of an -(r)en word with "bat" has the confidence 0.4. "heren bat" and "laurden bat" have no such sense and stay sure. The formal decimal writes "unitate eta" after the whole part and a fraction after it: "hogeita lau unitate eta bost hamarren" is 24.5, and "zero unitate eta hogeita zazpi ehunen" is 0.27 (Araua 203). "unitate" is also a common noun, so "hiru unitate eta bi ordu" stays the numbers 3 and 2.
 
 ```python
 >>> read("Zortzi hamarren falta dira.", "eu")
@@ -192,6 +192,12 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 [('Milioi erdi', '500000')]
 >>> read("Hogeita hamarren bat falta da.", "eu")
 [('Hogeita hamarren bat', '1/30')]
+>>> read("hogeita lau unitate eta bost hamarren", "eu")
+[('hogeita lau unitate eta bost hamarren', '24.5')]
+>>> read("zero unitate eta hogeita zazpi ehunen", "eu")
+[('zero unitate eta hogeita zazpi ehunen', '0.27')]
+>>> read("hiru unitate eta bi ordu", "eu")
+[('hiru', '3'), ('bi', '2')]
 ```
 
 > Euskaltzaindia, 203. araua, EBO (VI), "Zenbakizko adierazpenak", 6: "Zenbakitzailea bat zenbakia denean (a = 1 denean) eratzen diren zenbakiak izendatzeko, -(r)en eransten zaio zenbaki kardinalari"; "7/8: zazpi zortziren", "8/10: zortzi hamarren", "2/100: bi ehunen"; footnote 22: "3/2 = hiru erdi (hiru *biren)"; "(egokia) 3/4 hiru zati lau (edo hiru laurden)"; note 28: "Izendatzailea milioi bat denean, milioi izena erabiltzen da, ondoren bat erantsi gabe, eta izen-izen erako hitz-elkarte arrunta eratzen da (ordu(-)laurden, final(-)laurden hitzetan bezala)".
@@ -206,6 +212,19 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 ```
 
 > Euskaltzaindiaren Hiztegia, "laurden": "Lau zati berdinetan banatu den zerbaiten zati bakoitza."; "final laurden": "Finalerdien aurretik jokatzen diren lau partida edo norgehiagoketako bakoitza."; "heren": "Hiru zati berdinetan banatu den zerbaiten zati bakoitza.", "Hirugarrena. Heren egunean piztu zen".
+
+## Basque denominators in the ablative
+
+The denominator can also come first, in the ablative, with the count after it: "hamarretik zazpi" is 7/10 and "bostetik bi" is 2/5. The count is below the denominator. The same ablative with no count after it stands in clock phrases ("hirurak eta bostetik") and reads no number. A number before the word belongs to the denominator, so "hogeita bostetik bi" reads no 2/5. The -ko form reads no fraction, because before a count it mostly means "of five": "seiko bi taldetan" is "in two groups of six".
+
+> Euskaltzaindia, 203. araua, EBO (VI), "Zenbakizko adierazpenak", 6: "7/10 zenbakia adierazteko zazpi hamarren da ohiko moldea, baina honela ere adieraz daiteke: hamarretik zazpi, hamarretatik zazpi, hamarretarik zazpi, hamarreko zazpi."
+
+```python
+>>> read("hamarretik zazpi", "eu")
+[('hamarretik zazpi', '0.7')]
+>>> read("hirurak eta bostetik", "eu")
+[]
+```
 
 [../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
