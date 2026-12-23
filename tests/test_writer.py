@@ -3446,6 +3446,29 @@ class TestSpell(unittest.TestCase):
         self.assertEqual(spell("-3", "id", form=SpokenForm.DIGITS)[0].text, "minus tiga")
         self.assertEqual(spell("30.5", "id", form=SpokenForm.DIGITS)[0].text, "tiga nol koma lima")
 
+    def test_the_digit_form_reads_every_written_zero(self):
+        for lang, value, text in (
+                ("en", "031", "zero three one"), ("en", "007", "zero zero seven"), ("en", "0", "zero"),
+                ("en", "00", "zero zero"), ("en", "000123", "zero zero zero one two three"),
+                ("en", "301", "three zero one"), ("en", "-07", "minus zero seven"),
+                ("en", "0.50", "zero point five zero"), ("en", "1.50", "one point five zero"),
+                ("en", "1.00", "one point zero zero"), ("en", "00.5", "zero zero point five"),
+                ("en", 7, "seven"), ("en", 1.0, "one"), ("en", Decimal("1.50"), "one point five"),
+                ("sl", "031", "nič tri ena"), ("pt-PT", "031", "zero três um"), ("de", "031", "null drei eins"),
+                ("fr", "075", "zéro sept cinq")):
+            with self.subTest(lang=lang, value=value):
+                self.assertEqual(spell(value, lang, form=SpokenForm.DIGITS)[0].text, text)
+
+    def test_the_digit_form_refuses_what_it_cannot_read(self):
+        for value in ("+351912", "٠٣١", "०३१", "", "5.", ".5"):
+            with self.subTest(value=value), self.assertRaises(numtag.InvalidNumberError):
+                spell(value, "en", form=SpokenForm.DIGITS)
+
+    def test_the_other_forms_read_the_number_and_not_its_zeros(self):
+        self.assertEqual(spell("031", "en")[0].text, "thirty-one")
+        self.assertEqual(spell("031", "en", form=SpokenForm.ORDINAL)[0].text, "thirty-first")
+        self.assertEqual(spell("3.00", "en")[0].text, "three")
+
     def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
         with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
