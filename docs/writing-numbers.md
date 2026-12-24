@@ -19,13 +19,13 @@ spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL
 
 | Argument | Meaning |
 |---|---|
-| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone) |
+| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero". A fraction "n/m" reads as a fraction) |
 | `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none reads the default. Any other value raises `ValueError` |
 | `case` | A case name that the lexicon lists. Any other case raises `ValueError` |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it |
 | `places` | The count of decimals read, rounded half away from zero. The default is the lexicon's |
 | `scientific` | Read a large or small value as a mantissa and an exponent. A lexicon with no words for it raises `UnsupportedFormError` |
-| `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"). Both keep the trailing zeros as written: "1.80" reads "um vírgula oito zero" and "um vírgula oitenta". Decimals that are all zeros are not read: "3.00" reads "três". `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written: "2.50" reads "две целых пятьдесят сотых" and "2.5" reads "две целых пять десятых", also with `places=2`. `places` rounds, and a rounded value keeps its last zeros: "2.504" with `places=2` reads "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
+| `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"). Both keep the trailing zeros as written: "1.80" reads "um vírgula oito zero" and "um vírgula oitenta". Decimals that are all zeros are not read, except in the form `DIGITS`: "3.00" reads "três". `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written: "2.50" reads "две целых пятьдесят сотых" and "2.5" reads "две целых пять десятых", also with `places=2`. `places` rounds, and a rounded value keeps its last zeros: "2.504" with `places=2` reads "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
 | `first` | `True` returns only the first spelling, and `spell` renders no other |
 | `variant` | A variant name, or a tuple of names. `spell` returns only the spellings whose `names` hold it. See [Spelling](#spelling) |
 | `decimal_word` | The word between the whole part and the decimals: one of the decimal words of the lexicon. Any other word raises `UnsupportedFormError`, and the message lists the words of the lexicon |
@@ -40,6 +40,8 @@ spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL
 ('kedua', 'pertama')
 >>> spell("21", "id", form=SpokenForm.DIGITS)[0].text
 'dua satu'
+>>> spell("031", "en", form=SpokenForm.DIGITS)[0].text, spell("031", "en")[0].text
+('zero three one', 'thirty-one')
 >>> spell("2/3", "id")[0].text, spell("-1/4", "id")[0].text
 ('dua pertiga', 'minus seperempat')
 >>> spell("1500000000", "ms", scientific=True)[0].text

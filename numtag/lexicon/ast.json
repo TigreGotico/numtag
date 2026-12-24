@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -63,6 +63,12 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "media"
+   ],
+   "source": "Asturian Wikipedia prose: \"A les ocho y media\" (Papers/Languages/Iberian/Asturian/astwiki_clock_attestations.md)."
+  },
   "joiner": {
    "value": [
     "y"

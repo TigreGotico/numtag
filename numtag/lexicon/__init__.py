@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 35
+FORMAT_VERSION = 36
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -416,6 +416,8 @@ class Lexicon:
     fraction_words_kept: bool = False
     # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
     clock_colon_after: tuple[str, ...] = ()
+    # "e media" after "ás cinco": a word or phrase that names the half hour, which numbers_to_digits keeps.
+    half_hour: tuple[str, ...] = ()
     script: Script = Script()
     # "petindvajset", "pětadvacet": a unit, then the joiner as this policy
     # says, then a round ten, all parts of one compound word.
@@ -794,6 +796,7 @@ DEFAULT_WORDS = {
     "clock_abbreviation": [],
     "clock_after": [],
     "clock_colon_after": [],
+    "half_hour": [],
     "ordinal_particle": [],
     "fraction_over": [],
     "fraction_over_one": [],
@@ -1369,6 +1372,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         clock_half=settings["clock_half"],
         fraction_words_kept=settings["fraction_words_kept"],
         clock_colon_after=tuple(words["clock_colon_after"]),
+        half_hour=tuple(words["half_hour"]),
         script=script,
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
         compound_parts_by_role=settings["compound_parts_by_role"],

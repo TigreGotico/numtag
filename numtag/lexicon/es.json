@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -79,6 +79,12 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "media"
+   ],
+   "source": "RAE, DPD, \"hora\": \"cuatro y media de la mañana o de la madrugada\" (Papers/Languages/Iberian/Spanish/spoken-date-time/rae_dpd_hora.txt)."
+  },
   "clock_before": {
    "value": [
     "las",

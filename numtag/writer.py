@@ -392,13 +392,19 @@ def _variant_lists(spec: dict):
         yield from [by_gender] if isinstance(by_gender, list) else by_gender.values()
 
 
-def _split(value: str) -> tuple[bool, str, str]:
-    """The sign, whole digits and fraction digits of a decimal digit string. Written decimals that are not all
-    zeros keep their trailing zeros: "1.80" reads "eight zero" or "eighty"."""
+def _written(value: str) -> tuple[bool, str, str]:
+    """The sign, whole digits and fraction digits of a decimal digit string, with every zero as written."""
     negative = value.startswith("-")
     whole, point, fraction = value.removeprefix("-").partition(".")
     if not _is_digits(whole) or point and not _is_digits(fraction):
         raise InvalidNumberError(f"{value!r} is not a digit string")
+    return negative, whole, fraction
+
+
+def _split(value: str) -> tuple[bool, str, str]:
+    """The parts of ``_written`` as a number: no leading zeros, and no decimals that are all zeros. Other decimals
+    keep their trailing zeros: "1.80" reads "eight zero" or "eighty"."""
+    negative, whole, fraction = _written(value)
     return negative, digits.normalise(whole), fraction if fraction.strip("0") else ""
 
 
@@ -424,6 +430,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     """Every accepted spelling of ``value`` in the language, best first.
 
     ``value`` is a canonical digit string ("21", "-2.5") or a fraction "n/m".
+    The form ``DIGITS`` reads every digit of a string, zeros included: "007", "1.50".
     An ``int``, a ``float`` or a ``Decimal`` is the digit string of its decimal value, with no
     exponent and no trailing zeros: 1e-05 is "0.00001", 2.0 is "2", and a ``float`` that is not
     finite raises ``InvalidNumberError``.
@@ -690,13 +697,13 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
            alt: dict | None = None) -> str:
     if "/" in value:
         return _fraction(writer, ruleset, value, maximum)
+    if form is SpokenForm.DIGITS:
+        return _each_digit(writer, ruleset, *_written(value), word)
     negative, whole, fraction = _split(value)
     pad = places if decimals == "fraction" and places is not None and len(fraction) > places else None
     places = writer.decimal["places"] if places is None else places
     if form is SpokenForm.ORDINAL:
         return _ordinal(writer, ruleset, negative, whole, fraction, spec)
-    if form is SpokenForm.DIGITS:
-        return _each_digit(writer, ruleset, negative, whole, fraction, word)
     if scientific and (text := _exponent(writer, ruleset, negative, whole, fraction, places, decimals, word, alt)):
         return text
     _check_maximum(writer, whole, spec.get("maximum"))

@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-250 strict xfails name 117 open issues.
+252 strict xfails name 118 open issues.
 
 ### apc
 
@@ -321,6 +321,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#237](https://github.com/TigreGotico/numtag/issues/237) | hu | `kétezer-ötszázad` | `[('kétezer-ötszázad', '0.0004', 'fraction')]` | `[('kétezer', '2000', 'cardinal'), ('ötszázad', '0.05', 'fraction')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_hyphen_inside_a_part_word` |
 | [#237](https://github.com/TigreGotico/numtag/issues/237) | hu | `egy négyezer-hatszázötöd` | `[('egy négyezer-hatszázötöd', '1/4605')]` | `[('egy', '1'), ('négyezer', '4000'), ('hatszázötöd', '120')]` | `tests/test_writer.py::TestHungarian::test_a_part_word_with_a_hyphen_reads_back` |
+| [#808](https://github.com/TigreGotico/numtag/issues/808) | hu | `ezeregy negyed` | `[('ezeregy negyed', '250.25')]` | `[('ezeregy', '1001')]` | `tests/test_open_issues_misc.py::test_hu_a_count_of_a_thousand_or_more_counts_quarters` |
+| [#808](https://github.com/TigreGotico/numtag/issues/808) | hu | `ezerhárom negyed` | `[('ezerhárom negyed', '250.75')]` | `[('ezerhárom', '1003')]` | `tests/test_open_issues_misc.py::test_hu_a_count_of_a_thousand_or_more_counts_quarters` |
 | [#920](https://github.com/TigreGotico/numtag/issues/920) | hu | `Egy hét múlva jövök.` | `['Egy', 'hét']` | `['Egy']` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 
 ### id
