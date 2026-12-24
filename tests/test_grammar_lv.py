@@ -118,6 +118,35 @@ class TestLargerNumbers(unittest.TestCase):
     def test_a_plural_scale_noun_with_no_count_is_no_number(self):
         self.assertEqual(lv("Viņu taču ir tik daudz – vairāki tūkstoši, bet jūs – tikai četri."), [("četri", "4", C)])
 
+    def test_an_unknown_count_of_a_scale_noun_is_no_number(self):
+        # "several hundred", "a few million", "tens of thousands": no exact number
+        for text in ("vairāku simtu cilvēku", "dažu simtu eiro", "pāris simtu", "vairāku miljonu eiro vērtībā", "daudzu miljonu",
+                     "vairāku miljardu eiro", "desmitiem miljonu", "simtiem triljonu", "miljonu", "vairākos miljonos", "simtos",
+                     "tūkstošos", "tūkstotī", "vairāku desmitu", "vairākos desmitos", "desmitiem"):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [])
+
+    def test_a_count_before_a_genitive_a_locative_or_an_accusative(self):
+        for text, value in (("vienu miljonu", 1_000_000), ("divu simtu", 200), ("piecu miljonu", 5_000_000),
+                            ("divos simtos", 200), ("piecos miljonos", 5_000_000), ("divos tūkstošos", 2000),
+                            ("vienā miljonā", 1_000_000), ("vienā tūkstotī", 1000), ("trijos miljardos", 3 * 10 ** 9)):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(text, str(value), C)])
+
+    def test_a_count_before_desmiti(self):
+        # 2 x 10; 3 x 10; 2 x 10 of the genitive; 5 x 10 + 3
+        for text, value in (("divi desmiti", 20), ("trīs desmiti", 30), ("divu desmitu", 20), ("pieci desmiti trīs", 53)):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(text, str(value), C)])
+
+    def test_the_part_nouns(self):
+        # 1/6; 5/8; 5/6; 3/4 in the locative; 1/4 in the accusative; 2/100
+        for text, value in (("viena sestdaļa", "1/6"), ("piecas astotdaļas", "0.625"), ("piecas sestdaļas", "5/6"),
+                            ("trijās ceturtdaļās", "0.75"), ("vienu ceturtdaļu", "0.25"), ("divas simtdaļas", "0.02"),
+                            ("divu septītdaļu", "2/7")):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(text, value, F)])
+
     def test_digits_decimals_and_the_minus_word(self):
         self.assertEqual(lv("gandrīz 10 000 sociālā riska ģimeņu"), [("10 000", "10000", C)])
         self.assertEqual(lv("Skaitlis 0,75"), [("0,75", "0.75", D)])
@@ -146,6 +175,7 @@ class TestOrdinals(unittest.TestCase):
         self.assertEqual(lv("deviņdesmitais gads"), [("deviņdesmitais", "90", O)])
         self.assertEqual(lv("simtais"), [("simtais", "100", O)])
         self.assertEqual(lv("tūkstošais apmeklētājs"), [("tūkstošais", "1000", O)])
+        self.assertEqual(lv("simtā diena"), [("simtā", "100", O)])
 
     def test_a_period_after_digits_makes_an_ordinal(self):
         self.assertEqual(lv("3. klase, 16. janvāris"), [("3", "3", O), ("16", "16", O)])
@@ -168,6 +198,8 @@ class TestWordsNearANumber(unittest.TestCase):
     def test_viens_pats_is_alone(self):
         # «viens pats» is «alone»: the word is not sure
         self.assertEqual(sure("Viņš dzīvo viens pats.", "lv"), [("viens", "1", 0.4)])
+        self.assertEqual(sure("viena pati", "lv"), [("viena", "1", 0.4)])
+        self.assertEqual(sure("vienam pašam", "lv"), [("vienam", "1", 0.4)])
         self.assertEqual(sure("Man ir viens gads.", "lv"), [("viens", "1", 1.0)])
 
     def test_otrs_is_second_and_other(self):
@@ -191,6 +223,16 @@ class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
     def test_a_half_with_ar_pus(self):
         # 2 + 1/2
         self.assertEqual(lv("divi ar pus"), [("divi ar pus", "2.5", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_a_half_with_ar_pusi(self):
+        # 6 + 1/2
+        self.assertEqual(lv("sešus ar pusi gadus"), [("sešus ar pusi", "6.5", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_one_and_a_half_hundred(self):
+        # 1.5 x 100
+        self.assertEqual(lv("pusotrs simts"), [("pusotrs simts", "150", C)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
     def test_the_ordinal_of_a_compound_thousand(self):

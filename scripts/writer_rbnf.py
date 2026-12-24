@@ -93,8 +93,8 @@ LV_TRILLION = (f"Tēzaurs.lv, \"triljons\" ({LV_PAGES}/tezaurs_triljons.txt): \"
                "two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»")
 LV_QUADRILLION = (f"Tēzaurs.lv, \"kvadriljons\" ({LV_PAGES}/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem "
                   "(1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas "
-                  f"sistēmā.\" Tēzaurs.lv, \"biljards\" ({LV_PAGES}/tezaurs_biljards.txt) gives «biljards» one sense, the game: "
-                  "\"Spēle ar bumbiņām uz speciāla galda\"")
+                  f"sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game ({LV_PAGES}/tezaurs_biljards.txt), and "
+                  f"\"novecojis Dažreiz tā sauc triljonu.\" ({LV_PAGES}/tezaurs_biljards2.txt), an obsolete word for 10^12")
 MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
                   "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
                   "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")

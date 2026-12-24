@@ -199,50 +199,69 @@
    "word": "viens",
    "role": "unit",
    "value": "1",
-   "gender": "masculine",
    "weak_before": [
     "pats"
    ],
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viens ‘one’\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\". «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\"."
+   "gender": "masculine",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viens ‘one’\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\". «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vienam",
    "role": "unit",
    "value": "1",
+   "weak_before": [
+    "pašam"
+   ],
    "gender": "masculine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the masculine dative."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the masculine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "viena",
    "role": "unit",
    "value": "1",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vien-s ‘one’ (M NOM SG), vien-a (F NOM SG)\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the form is the feminine nominative and the masculine genitive, so the entry names no gender."
+   "weak_before": [
+    "pati",
+    "paša"
+   ],
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vien-s ‘one’ (M NOM SG), vien-a (F NOM SG)\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the form is the feminine nominative and the masculine genitive, so the entry names no gender. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vienu",
    "role": "unit",
    "value": "1",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the accusative of both genders."
+   "weak_before": [
+    "pašu"
+   ],
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the accusative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vienā",
    "role": "unit",
    "value": "1",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the locative of both genders."
+   "weak_before": [
+    "pašā"
+   ],
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the locative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vienas",
    "role": "unit",
    "value": "1",
+   "weak_before": [
+    "pašas"
+   ],
    "gender": "feminine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine genitive."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine genitive. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vienai",
    "role": "unit",
    "value": "1",
+   "weak_before": [
+    "pašai"
+   ],
    "gender": "feminine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine dative."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
   },
   {
    "word": "vieni",
@@ -644,6 +663,36 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņpadsmit ‘nineteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"19 deviņpadsmit\"."
   },
   {
+   "word": "desmiti",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divdesmit // divi desmiti\", ‘twenty’: a count multiplies the noun «desmits». Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\": the nominative plural has the same ending."
+  },
+  {
+   "word": "desmitu",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divdesmit // divi desmiti\", ‘twenty’: a count multiplies the noun «desmits». Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\": the genitive plural has the same ending."
+  },
+  {
+   "word": "desmitiem",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divdesmit // divi desmiti\", ‘twenty’: a count multiplies the noun «desmits». Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\": the dative plural has the same ending."
+  },
+  {
+   "word": "desmitus",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divdesmit // divi desmiti\", ‘twenty’: a count multiplies the noun «desmits». Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\": the accusative plural has the same ending."
+  },
+  {
+   "word": "desmitos",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divdesmit // divi desmiti\", ‘twenty’: a count multiplies the noun «desmits». Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\": the locative plural has the same ending."
+  },
+  {
    "word": "divdesmit",
    "role": "ten",
    "value": "20",
@@ -718,8 +767,9 @@
   {
    "word": "simtu",
    "role": "hundred",
+   "bound": true,
    "value": "100",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simtu viens ‘one hundred one’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the accusative singular."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simtu viens ‘one hundred one’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the accusative singular. Alone the form is also the genitive plural, as in «vairāku simtu», so it reads only before the rest of the number."
   },
   {
    "word": "simti",
@@ -744,6 +794,12 @@
    "role": "hundred_multiplier",
    "value": 2,
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divsimt // divi simti\", glossed \"two.nom.pl.m hundred.nom.pl.m\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the accusative plural."
+  },
+  {
+   "word": "simtos",
+   "role": "hundred_multiplier",
+   "value": 2,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divsimt // divi simti\", glossed \"two.nom.pl.m hundred.nom.pl.m\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the locative plural."
   },
   {
    "word": "divsimt",
@@ -852,6 +908,19 @@
    "source": "Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši Ģen. tūkstoša tūkstošu Dat. tūkstotim tūkstošiem Akuz. tūkstoti tūkstošus Lok. tūkstotī tūkstošos\": the accusative plural."
   },
   {
+   "word": "tūkstošos",
+   "role": "scale_numeral",
+   "value": 3,
+   "plural": true,
+   "source": "Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši Ģen. tūkstoša tūkstošu Dat. tūkstotim tūkstošiem Akuz. tūkstoti tūkstošus Lok. tūkstotī tūkstošos\": the locative plural."
+  },
+  {
+   "word": "tūkstotī",
+   "role": "scale_noun",
+   "value": 3,
+   "source": "Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši Ģen. tūkstoša tūkstošu Dat. tūkstotim tūkstošiem Akuz. tūkstoti tūkstošus Lok. tūkstotī tūkstošos\": the locative singular, which reads after a count of one."
+  },
+  {
    "word": "divtūkstoš",
    "role": "scale_numeral",
    "value": 3,
@@ -917,40 +986,54 @@
    "word": "miljona",
    "role": "scale_numeral",
    "rank": 1,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljonam",
    "role": "scale_numeral",
    "rank": 1,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljonu",
    "role": "scale_numeral",
    "rank": 1,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "miljonā",
+   "role": "scale_noun",
+   "rank": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the locative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It reads after a count of one; alone «miljonā» is also an ordinal."
   },
   {
    "word": "miljoni",
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljoniem",
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljonus",
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
+  },
+  {
+   "word": "miljonos",
+   "role": "scale_numeral",
+   "rank": 1,
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the locative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljards",
@@ -962,40 +1045,54 @@
    "word": "miljarda",
    "role": "scale_numeral",
    "value": 9,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljardam",
    "role": "scale_numeral",
    "value": 9,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljardu",
    "role": "scale_numeral",
    "value": 9,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "miljardā",
+   "role": "scale_noun",
+   "value": 9,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the locative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It reads after a count of one; alone «miljonā» is also an ordinal."
   },
   {
    "word": "miljardi",
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljardiem",
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "miljardus",
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
+  },
+  {
+   "word": "miljardos",
+   "role": "scale_numeral",
+   "value": 9,
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the locative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "triljons",
@@ -1007,40 +1104,54 @@
    "word": "triljona",
    "role": "scale_numeral",
    "rank": 3,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "triljonam",
    "role": "scale_numeral",
    "rank": 3,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "triljonu",
    "role": "scale_numeral",
    "rank": 3,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "plural": true,
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "triljonā",
+   "role": "scale_noun",
+   "rank": 3,
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the locative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It reads after a count of one; alone «miljonā» is also an ordinal."
   },
   {
    "word": "triljoni",
    "role": "scale_numeral",
    "rank": 3,
    "plural": true,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "triljoniem",
    "role": "scale_numeral",
    "rank": 3,
    "plural": true,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "triljonus",
    "role": "scale_numeral",
    "rank": 3,
    "plural": true,
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
+  },
+  {
+   "word": "triljonos",
+   "role": "scale_numeral",
+   "rank": 3,
+   "plural": true,
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the locative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "biljons",
@@ -1052,40 +1163,54 @@
    "word": "biljona",
    "role": "scale_numeral",
    "rank": 2,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "biljonam",
    "role": "scale_numeral",
    "rank": 2,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "biljonu",
    "role": "scale_numeral",
    "rank": 2,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "plural": true,
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "biljonā",
+   "role": "scale_noun",
+   "rank": 2,
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the locative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It reads after a count of one; alone «miljonā» is also an ordinal."
   },
   {
    "word": "biljoni",
    "role": "scale_numeral",
    "rank": 2,
    "plural": true,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "biljoniem",
    "role": "scale_numeral",
    "rank": 2,
    "plural": true,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "biljonus",
    "role": "scale_numeral",
    "rank": 2,
    "plural": true,
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
+  },
+  {
+   "word": "biljonos",
+   "role": "scale_numeral",
+   "rank": 2,
+   "plural": true,
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the locative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "kvadriljons",
@@ -1097,40 +1222,54 @@
    "word": "kvadriljona",
    "role": "scale_numeral",
    "rank": 4,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the genitive: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "kvadriljonam",
    "role": "scale_numeral",
    "rank": 4,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the dative: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "kvadriljonu",
    "role": "scale_numeral",
    "rank": 4,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "plural": true,
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "kvadriljonā",
+   "role": "scale_noun",
+   "rank": 4,
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the locative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It reads after a count of one; alone «miljonā» is also an ordinal."
   },
   {
    "word": "kvadriljoni",
    "role": "scale_numeral",
    "rank": 4,
    "plural": true,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the nominative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "kvadriljoniem",
    "role": "scale_numeral",
    "rank": 4,
    "plural": true,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the dative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "kvadriljonus",
    "role": "scale_numeral",
    "rank": 4,
    "plural": true,
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus\"."
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
+  },
+  {
+   "word": "kvadriljonos",
+   "role": "scale_numeral",
+   "rank": 4,
+   "plural": true,
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the locative plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\"."
   },
   {
    "word": "pirmais",
@@ -1253,6 +1392,9 @@
      "lv.ordinal"
     ]
    },
+   "excluded_forms": [
+    "desmitos"
+   ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmitais,-ā ‘the tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"10. \", \"desmitais\"."
   },
   {
@@ -1451,6 +1593,9 @@
      "lv.ordinal"
     ]
    },
+   "excluded_forms": [
+    "simtos"
+   ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simtais,-ā ‘the hundredth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"100. \", \"simtais\"."
   },
   {
@@ -1473,6 +1618,9 @@
      "lv.ordinal"
     ]
    },
+   "excluded_forms": [
+    "tūkstošos"
+   ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"tūkstošais,-ā ‘the thousandth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"1000. \", \"tūkstošais\"."
   },
   {
@@ -1484,6 +1632,9 @@
      "lv.ordinal"
     ]
    },
+   "excluded_forms": [
+    "miljonos"
+   ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljonais,-ā ‘the millionth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"miljonais\"."
   },
   {
@@ -1493,6 +1644,24 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
   },
   {
+   "word": "trešdaļai",
+   "role": "denominator",
+   "value": "3",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "trešdaļu",
+   "role": "denominator",
+   "value": "3",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "trešdaļā",
+   "role": "denominator",
+   "value": "3",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
    "word": "trešdaļas",
    "role": "denominator",
    "value": "3",
@@ -1500,10 +1669,49 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
   },
   {
+   "word": "trešdaļām",
+   "role": "denominator",
+   "value": "3",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "trešdaļās",
+   "role": "denominator",
+   "value": "3",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "trešdaļu",
+   "role": "denominator",
+   "value": "3",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"treš-daļ-a ‘one-third’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
    "word": "desmitdaļa",
    "role": "denominator",
    "value": "10",
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "desmitdaļai",
+   "role": "denominator",
+   "value": "10",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "desmitdaļu",
+   "role": "denominator",
+   "value": "10",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "desmitdaļā",
+   "role": "denominator",
+   "value": "10",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
   },
   {
    "word": "desmitdaļas",
@@ -1513,10 +1721,49 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
   },
   {
+   "word": "desmitdaļām",
+   "role": "denominator",
+   "value": "10",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "desmitdaļās",
+   "role": "denominator",
+   "value": "10",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "desmitdaļu",
+   "role": "denominator",
+   "value": "10",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 145 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p145_tresdala.txt): \"desmit-daļ-a ‘one-tenth’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
    "word": "ceturtdaļa",
    "role": "denominator",
    "value": "4",
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "ceturtdaļai",
+   "role": "denominator",
+   "value": "4",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "ceturtdaļu",
+   "role": "denominator",
+   "value": "4",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "ceturtdaļā",
+   "role": "denominator",
+   "value": "4",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
   },
   {
    "word": "ceturtdaļas",
@@ -1526,10 +1773,49 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
   },
   {
+   "word": "ceturtdaļām",
+   "role": "denominator",
+   "value": "4",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "ceturtdaļās",
+   "role": "denominator",
+   "value": "4",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "ceturtdaļu",
+   "role": "denominator",
+   "value": "4",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viena ceturtdaļa\", glossed \"‘one-quarter’\", and \"trīs ceturtdaļas\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
    "word": "piektdaļa",
    "role": "denominator",
    "value": "5",
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "piektdaļai",
+   "role": "denominator",
+   "value": "5",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "piektdaļu",
+   "role": "denominator",
+   "value": "5",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "piektdaļā",
+   "role": "denominator",
+   "value": "5",
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
   },
   {
    "word": "piektdaļas",
@@ -1539,10 +1825,49 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
   },
   {
+   "word": "piektdaļām",
+   "role": "denominator",
+   "value": "5",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "piektdaļās",
+   "role": "denominator",
+   "value": "5",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "piektdaļu",
+   "role": "denominator",
+   "value": "5",
+   "plural": true,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divas piektdaļas\", glossed \"‘two-fifths’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
    "word": "septītdaļa",
    "role": "denominator",
    "value": "7",
    "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "septītdaļai",
+   "role": "denominator",
+   "value": "7",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "septītdaļu",
+   "role": "denominator",
+   "value": "7",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "septītdaļā",
+   "role": "denominator",
+   "value": "7",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
   },
   {
    "word": "septītdaļas",
@@ -1550,6 +1875,287 @@
    "value": "7",
    "plural": true,
    "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "septītdaļām",
+   "role": "denominator",
+   "value": "7",
+   "plural": true,
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "septītdaļās",
+   "role": "denominator",
+   "value": "7",
+   "plural": true,
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "septītdaļu",
+   "role": "denominator",
+   "value": "7",
+   "plural": true,
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «divas septītdaļas» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-7d.txt): \"N. divas septītdaļas Ģ. divu septītdaļu\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "sestdaļa",
+   "role": "denominator",
+   "value": "6",
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "sestdaļai",
+   "role": "denominator",
+   "value": "6",
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "sestdaļu",
+   "role": "denominator",
+   "value": "6",
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "sestdaļā",
+   "role": "denominator",
+   "value": "6",
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "sestdaļas",
+   "role": "denominator",
+   "value": "6",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "sestdaļām",
+   "role": "denominator",
+   "value": "6",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "sestdaļās",
+   "role": "denominator",
+   "value": "6",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "sestdaļu",
+   "role": "denominator",
+   "value": "6",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines."
+  },
+  {
+   "word": "astotdaļa",
+   "role": "denominator",
+   "value": "8",
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "astotdaļai",
+   "role": "denominator",
+   "value": "8",
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "astotdaļu",
+   "role": "denominator",
+   "value": "8",
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "astotdaļā",
+   "role": "denominator",
+   "value": "8",
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "astotdaļas",
+   "role": "denominator",
+   "value": "8",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "astotdaļām",
+   "role": "denominator",
+   "value": "8",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "astotdaļās",
+   "role": "denominator",
+   "value": "8",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "astotdaļu",
+   "role": "denominator",
+   "value": "8",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"astotdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astotdaļa.txt): \"Nom. astotdaļa astotdaļas Ģen. astotdaļas astotdaļu Dat. astotdaļai astotdaļām Akuz. astotdaļu astotdaļas Lok. astotdaļā astotdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļa",
+   "role": "denominator",
+   "value": "9",
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "devītdaļai",
+   "role": "denominator",
+   "value": "9",
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļu",
+   "role": "denominator",
+   "value": "9",
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļā",
+   "role": "denominator",
+   "value": "9",
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļas",
+   "role": "denominator",
+   "value": "9",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "devītdaļām",
+   "role": "denominator",
+   "value": "9",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļās",
+   "role": "denominator",
+   "value": "9",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "devītdaļu",
+   "role": "denominator",
+   "value": "9",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"devītdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_devītdaļa.txt): \"Nom. devītdaļa devītdaļas Ģen. devītdaļas devītdaļu Dat. devītdaļai devītdaļām Akuz. devītdaļu devītdaļas Lok. devītdaļā devītdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļa",
+   "role": "denominator",
+   "value": "100",
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "simtdaļai",
+   "role": "denominator",
+   "value": "100",
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļu",
+   "role": "denominator",
+   "value": "100",
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļā",
+   "role": "denominator",
+   "value": "100",
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļas",
+   "role": "denominator",
+   "value": "100",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "simtdaļām",
+   "role": "denominator",
+   "value": "100",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļās",
+   "role": "denominator",
+   "value": "100",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "simtdaļu",
+   "role": "denominator",
+   "value": "100",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"simtdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simtdaļa.txt): \"Nom. simtdaļa simtdaļas Ģen. simtdaļas simtdaļu Dat. simtdaļai simtdaļām Akuz. simtdaļu simtdaļas Lok. simtdaļā simtdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļa",
+   "role": "denominator",
+   "value": "1000",
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\"."
+  },
+  {
+   "word": "tūkstošdaļai",
+   "role": "denominator",
+   "value": "1000",
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļu",
+   "role": "denominator",
+   "value": "1000",
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļā",
+   "role": "denominator",
+   "value": "1000",
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļas",
+   "role": "denominator",
+   "value": "1000",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The form is the plural."
+  },
+  {
+   "word": "tūkstošdaļām",
+   "role": "denominator",
+   "value": "1000",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļās",
+   "role": "denominator",
+   "value": "1000",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "tūkstošdaļu",
+   "role": "denominator",
+   "value": "1000",
+   "plural": true,
+   "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
   },
   {
    "word": "puse",
@@ -1596,7 +2202,7 @@
         {"value": "8", "text": "astoņ;"},
         {"value": "9", "text": "deviņ;"}
       ]},
-      "spellout-cardinal-masculine": {"source": "CLDR RBNF lv.xml (CLDR version 47), %spellout-cardinal-masculine, without the decimal rule, the special rules and the digit fallback. «tūkstoši» is «$(cardinal,one{tūkstotis}other{tūkstoši})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljoni» is «$(cardinal,one{miljons}other{miljoni})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljardi» is «$(cardinal,one{miljards}other{miljardi})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «biljoni» is «$(cardinal,one{triljons}other{triljoni})$»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljons» is «triljons»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljardi» is «$(cardinal,one{kvadriljons}other{kvadriljoni})$»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv, \"biljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt) gives «biljards» one sense, the game: \"Spēle ar bumbiņām uz speciāla galda\"; «biljards» is «kvadriljons»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv, \"biljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt) gives «biljards» one sense, the game: \"Spēle ar bumbiņām uz speciāla galda\"", "rules": [
+      "spellout-cardinal-masculine": {"source": "CLDR RBNF lv.xml (CLDR version 47), %spellout-cardinal-masculine, without the decimal rule, the special rules and the digit fallback. «tūkstoši» is «$(cardinal,one{tūkstotis}other{tūkstoši})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljoni» is «$(cardinal,one{miljons}other{miljoni})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljardi» is «$(cardinal,one{miljards}other{miljardi})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «biljoni» is «$(cardinal,one{triljons}other{triljoni})$»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljons» is «triljons»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljardi» is «$(cardinal,one{kvadriljons}other{kvadriljoni})$»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt), and \"novecojis Dažreiz tā sauc triljonu.\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards2.txt), an obsolete word for 10^12; «biljards» is «kvadriljons»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt), and \"novecojis Dažreiz tā sauc triljonu.\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards2.txt), an obsolete word for 10^12", "rules": [
         {"value": "-x", "text": "mīnus →→;"},
         {"value": "0", "text": "nulle;"},
         {"value": "1", "text": "viens;"},
@@ -1625,7 +2231,7 @@
         {"value": "1000000000000000", "text": "viens kvadriljons[ →→];"},
         {"value": "2000000000000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{kvadriljons}other{kvadriljoni})$[ →→];"}
       ]},
-      "spellout-cardinal-feminine": {"source": "CLDR RBNF lv.xml (CLDR version 47), %spellout-cardinal-feminine, without the decimal rule, the special rules and the digit fallback. «tūkstoši» is «$(cardinal,one{tūkstotis}other{tūkstoši})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljoni» is «$(cardinal,one{miljons}other{miljoni})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljardi» is «$(cardinal,one{miljards}other{miljardi})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «biljoni» is «$(cardinal,one{triljons}other{triljoni})$»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljons» is «triljons»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljardi» is «$(cardinal,one{kvadriljons}other{kvadriljoni})$»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv, \"biljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt) gives «biljards» one sense, the game: \"Spēle ar bumbiņām uz speciāla galda\"; «biljards» is «kvadriljons»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv, \"biljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt) gives «biljards» one sense, the game: \"Spēle ar bumbiņām uz speciāla galda\"", "rules": [
+      "spellout-cardinal-feminine": {"source": "CLDR RBNF lv.xml (CLDR version 47), %spellout-cardinal-feminine, without the decimal rule, the special rules and the digit fallback. «tūkstoši» is «$(cardinal,one{tūkstotis}other{tūkstoši})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljoni» is «$(cardinal,one{miljons}other{miljoni})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «miljardi» is «$(cardinal,one{miljards}other{miljardi})$»: a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the plural after every count from 2: «divdesmit viens tūkstoši»; «biljoni» is «$(cardinal,one{triljons}other{triljoni})$»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljons» is «triljons»: Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»; «biljardi» is «$(cardinal,one{kvadriljons}other{kvadriljoni})$»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt), and \"novecojis Dažreiz tā sauc triljonu.\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards2.txt), an obsolete word for 10^12; «biljards» is «kvadriljons»: Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards.txt), and \"novecojis Dažreiz tā sauc triljonu.\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljards2.txt), an obsolete word for 10^12", "rules": [
         {"value": "-x", "text": "mīnus →→;"},
         {"value": "0", "text": "nulle;"},
         {"value": "1", "text": "viena;"},

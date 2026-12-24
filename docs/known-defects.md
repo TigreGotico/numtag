@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-244 strict xfails name 119 open issues.
+246 strict xfails name 119 open issues.
 
 ### ar
 
@@ -356,7 +356,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divi ar pus` | `[('divi ar pus', '2.5', 'fraction')]` | `[('divi', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pus` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `sešus ar pusi gadus` | `[('sešus ar pusi', '6.5', 'fraction')]` | `[('sešus', '6', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pusi` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `viens vesels un trīs ceturtdaļas` | `[('viens vesels un trīs ceturtdaļas', '1.75', 'fraction')]` | `[('viens', '1', 'cardinal'), ('trīs ceturtdaļas', '0.75', 'fraction')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_mixed_number_with_vesels` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `pusotrs simts` | `[('pusotrs simts', '150', 'cardinal')]` | `[('pusotrs', '1.5', 'fraction'), ('simts', '100', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_one_and_a_half_hundred` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `spell('1', first=True, form='ordinal')` | `no error` | `UnsupportedFormError: lv: no ordinal form` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_spell_writes_an_ordinal` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divtūkstošais` | `[('divtūkstošais', '2000', 'ordinal')]` | `[]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_the_ordinal_of_a_compound_thousand` |
 
