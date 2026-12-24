@@ -246,6 +246,39 @@ Croatian "jedna stotina" is a homograph. The noun "stȍtina" is a group of a hun
 
 > Hrvatski jezični portal, "stȍtina": "100 izbrojanih jedinica čega uzetih kao cjelina"; "stotìna": "stoti dio jednog cijelog, ob. u zn. maleni dio čega". Hrvatski pravopis, 5.4.2. Višerječnice: "jedna stotina (1/100)".
 
+## Slovene numbers with no noun
+
+The Slovene words for 1 to 4 change with the gender. With no `gender`, [`spell`](../writing-numbers.md) writes the feminine, the form of a number that stands alone, as when you count aloud, read a sum or name a year: "ena, dve, tri, štiri". For a number that counts something, pass the gender of the noun. `spell` writes only the number, and the caller adds the noun: "dve" and "uri" for 2 hours, "trije" and "evri" for 3 euros.
+
+| The number | `gender` | 1, 2, 3, 4 |
+|---|---|---|
+| stands alone | none | ena, dve, tri, štiri |
+| counts a masculine noun: "evro" (euro) | `"masculine"` | en, dva, trije, štirje |
+| counts a feminine noun: "ura" (hour) | `"feminine"` | ena, dve, tri, štiri |
+| counts a neuter noun: "mesto" (town) | `"neuter"` | eno, dve, tri, štiri |
+
+Many speakers count "ena, dva, tri". The dictionary SSKJ and the spelling manual SP name the number "dve", and three other reference works give both "dve" and "dva". A call with no `gender` gives "dva" as the second spelling. `variant="dva"` picks it, and works only with no `gender`. In the example, `first=True` keeps only the first spelling.
+
+```python
+>>> from numtag import spell
+>>> [spelling.text for spelling in spell("2", "sl")]
+['dve', 'dva']
+>>> [spell(n, "sl", first=True)[0].text for n in ("1", "2", "3", "102", "2002")]
+['ena', 'dve', 'tri', 'sto dve', 'dva tisoč dve']
+>>> [spell(n, "sl", gender="masculine", first=True)[0].text for n in ("1", "2", "3", "102")]
+['en', 'dva', 'trije', 'sto dva']
+>>> [spell(n, "sl", variant="dva", first=True)[0].text for n in ("1", "2", "3", "102")]
+['ena', 'dva', 'tri', 'sto dva']
+```
+
+Some words fix the form of 2 inside a number, and no `gender` changes it: "dvaindvajset" (22), "dvesto" (200), "dva tisoč" (2000) and "dva milijona" (2000000).
+
+> Lektorsko društvo Slovenije, «Količine in števniki» (https://www.lektorsko-drustvo.si/wp-content/uploads/2022/02/19-jp-Kolicine-in-stevniki1.pdf): "Pravopis uči, da so števke ženskega spola, zato zborno pravilno štejemo: nič, ena, dve, tri, štiri …", "Če upoštevamo pravopisno priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]", "1 + 1 = 2 [ena plus ena je dve]"
+
+> «Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf): "SSKJ in SP pa ponujata samo obliko ‘dve’", "trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’"
+
+> CLDR RBNF sl, %spellout-cardinal-feminine-accusative: "2: dve;", "100: sto[ >>];", "1000: tisoč[ >>];". The guide of Lektorsko društvo prints the words for 2 and 2002. The forms of 102, "sto dve", and 1002, "tisoč dve", come from these rules. The article «102 (število)» of sl.wikipedia prints "stó dvá", the form of the second spelling.
+
 ## Decimal digits before a part word
 
 Digits after a decimal marker are the decimal digits only when no part word follows them. Before a power of ten they are its numerator, as words are: Russian "2 целых 5 сотых", Czech "2 celé 5 setin", Slovene "2 celi 5 stotink" and Croatian "2 cijela 5 stotinki" are 2.05. Before any other part word they are no decimal digits, so "2 целых 3 пятых" is no 2.3.

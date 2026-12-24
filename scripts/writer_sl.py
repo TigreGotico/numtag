@@ -3,7 +3,8 @@ articles, the Fran entries of SSKJ² and Slovenski pravopis, the Wiktionary Slov
 
 usage: python scripts/writer_sl.py [sl] [--check]
 
-The default cardinal is the masculine counting form: ena, dva, tri, štiri. A gender call gives en, dva, trije, štirje
+The default cardinal is the feminine, the form of a number that counts no noun: ena, dve, tri, štiri. The spoken count
+with "dva" is a variant spelling with the name "dva". A gender call gives en, dva, trije, štirje
 (masculine), ena, dve, tri, štiri (feminine) and eno, dve, tri, štiri (neuter). A scale word of 10^6 and above takes the
 plural category of its count: dva milijona, trije milijoni, pet milijonov. An ordinal is one word: stoprvi,
 dvatisočprvi, dvamilijonaprvi.
@@ -19,6 +20,7 @@ PAPERS = "Papers/Languages/Slavic/Slovene/numerals/"
 CLDR = ("CLDR RBNF sl (common/rbnf/sl.xml, unicode-org/cldr c0b65ae; knowledge/wiki/audits/numtag/issue-fixes/"
         "review-batch-195-213-evidence/sources/sl/cldr-sl.xml)")
 WP = f"sl.wikipedia, «N (število)» ({PAPERS}sl-wikipedia-number-articles.txt)"
+WP102 = "sl.wikipedia, «102 (število)» (https://sl.wikipedia.org/wiki/102_(število))"
 WPT = f"sl.wikipedia, «Števnik» ({PAPERS}sl-wikipedia-stevnik.wikitext)"
 FRAN = "Fran (SSKJ², Slovenski pravopis), «<word>» (" + PAPERS + "fran-<word>.txt)"
 WIKT = "Wiktionary (en), «<word>», Slovene (" + PAPERS + "wikt-sl-<word>.wikitext)"
@@ -34,11 +36,25 @@ def wikt(word):
     return WIKT.replace("<word>", word)
 
 
-COUNTING = (WP + ": \"1 (êna)\", \"2 (dvá)\", \"3 (trí)\", \"4 (štíri)\"; " + wikt("ena") + ": \"This is the usual form "
+LD = ("Lektorsko društvo Slovenije, «Količine in števniki» (https://www.lektorsko-drustvo.si/wp-content/uploads/2022/02/"
+      "19-jp-Kolicine-in-stevniki1.pdf)")
+SVET = ("«Spletna jezikovna svetovalnica za slovenski jezik», «Uporaba ‘dva’ in ‘dve’», p. 91 to 95 (https://ung.si/documents/"
+        "714/SPLETNA_JEZIKOVNA_SVETOVALNICA_ZA_SLOVENSKI_JEZIK.pdf)")
+DVA = (LD + ": \"v vsakdanjem življenju verjetno tudi sami uporabljamo pogovorno štetje nič/nula, ena, dva, tri, štiri …\"; "
+       + WP + ": \"2 (dvá)\"; " + SVET + ": \"trije drugi priročniki pa navajajo tako ‘dve’ kot ‘dva’\". The spelling has the name "
+       "\"dva\"")
+COUNTING = (WP + ": \"1 (êna)\", \"3 (trí)\", \"4 (štíri)\"; " + wikt("ena") + ": \"This is the usual form "
             "used when counting or reciting numbers.\"; " + wikt("dva") + ": \"When counting or reciting numbers, the "
             "feminine form dvé is formally used.\"; " + wikt("trije") + ": \"When counting or reciting numbers, the "
-            "feminine form trí is normally used.\". The default is the masculine counting form: the Wikipedia articles "
-            "print \"dvá\". The feminine \"dve\" is the form of gender \"feminine\" and of CLDR %spellout-numbering")
+            "feminine form trí is normally used.\"")
+DVE = ("The default is the feminine, the form of a number that counts no noun: " + LD + ": \"Pravopis uči, da so števke "
+       "ženskega spola, zato zborno pravilno štejemo: nič, ena, dve, tri, štiri …\", \"Če upoštevamo pravopisno "
+       "priporočilo o spolu števk, je npr. leto 2002 pravilno samo kot [dva tisoč dve]\", \"1 + 1 = 2 [ena plus ena je dve]\"; " + SVET + ": \"SSKJ in SP pa ponujata samo obliko ‘dve’\"; " + CLDR + ", %spellout-numbering \"0: "
+       "=%spellout-cardinal-feminine-accusative=;\", and in that set \"2: dve;\", \"100: sto[ >>];\" and "
+       "\"1000: tisoč[ >>];\", which give \"sto dve\" and \"tisoč dve\" (neither guide prints the words for 102 or 1002; " + WP102 + " prints \"stó dvá\", the form of the second spelling); the count takes the nominative \"ena\" of "
+       "the other sources, not the \"eno\" of that set. The "
+       "count before \"tisoč\" and the unit of a joined ten keep \"dva\": " + SVET + ": \"tako SSKJ kot SP navajata ‘dva "
+       "tisoč’\", and of \"dvaintrideset\": \"možna samo oblika ‘dva’, ne pa ‘dve’\"")
 GENDER = (wikt("en") + ": \"The form eden is used when the word does not modify a noun directly, but stands in predicate "
           "position. When counting or reciting numbers, the feminine form éna is normally used\"; " + wikt("dva")
           + ": \"The neuter nominative/accusative/vocative form dvȃ is a consequence of common loss of dual of neuter "
@@ -228,7 +244,7 @@ sets = ([inner()] + [cardinal(f"cardinal-{g}", g) for g in ("c", *"mfn")] + [car
 SOURCES = {
     "no-part": "A rule set with no rule: a denominator that has no word raises. " + FRACTION,
     "inner": INNER, "solid": "The cardinal 2 to 999 with no space, the count that a round ordinal joins: " + ORD_THOUSAND,
-    "cardinal-c": COUNTING, "cardinal-m": GENDER, "cardinal-f": GENDER, "cardinal-n": GENDER,
+    "cardinal-c": COUNTING + ". " + DVA, "cardinal-m": GENDER, "cardinal-f": GENDER + ". " + DVE, "cardinal-n": GENDER,
     "ordinal-m": ORD_STEMS, "ordinal-f": ORD_STEMS, "ordinal-n": ORD_STEMS,
 }
 SOURCES.update({f"decimal-{c}": DECIMAL for c in CATEGORIES})
@@ -246,7 +262,8 @@ block = {
               "\"bilijon\" for 10^12, up to \"bilijarda\".",
     "rulesets": rulesets,
     "forms": {
-        "cardinal": {"variants": standard("cardinal-c"),
+        "cardinal": {"variants": [*standard("cardinal-f"),
+                                  {"ruleset": "cardinal-c", "reason": "variant_spelling", "names": ["dva"], "source": DVA}],
                      "gender": {"masculine": standard("cardinal-m"), "feminine": standard("cardinal-f"),
                                 "neuter": standard("cardinal-n")}, "maximum": maximum},
         "ordinal": {"variants": standard("ordinal-m"),
