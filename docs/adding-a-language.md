@@ -245,4 +245,4 @@ It runs the steps in this order, and prints the number of changed files and the 
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
 
 ---
-[← Japanese](languages/ja.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)
+[← Vietnamese](languages/vi.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

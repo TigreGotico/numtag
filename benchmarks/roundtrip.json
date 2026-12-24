@@ -3026,6 +3026,88 @@
    "spellings": 34
   }
  },
+ "vi": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "không",
+     "value": "0"
+    },
+    {
+     "read": [],
+     "text": "năm",
+     "value": "5"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 237
+  },
+  "decimal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "không phẩy năm",
+     "value": "0.5"
+    },
+    {
+     "read": [
+      "cardinal 2"
+     ],
+     "text": "hai phẩy không năm",
+     "value": "2.05"
+    },
+    {
+     "read": [
+      "cardinal 1"
+     ],
+     "text": "một phẩy năm không",
+     "value": "1.50"
+    }
+   ],
+   "failures": 3,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [
+    {
+     "read": [],
+     "text": "âm năm",
+     "value": "-5"
+    },
+    {
+     "read": [
+      "cardinal -3"
+     ],
+     "text": "âm ba phẩy năm",
+     "value": "-3.5"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "thứ năm",
+     "value": "5"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
  "zh": {
   "cardinal": {
    "examples": [],

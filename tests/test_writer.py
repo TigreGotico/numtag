@@ -166,8 +166,20 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+def _issue_983(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/983: the vi reader reads "không" and "năm" only inside a longer
+    number, and so the words "mốt", "tư", "lăm", "nhất" and "nhì" that no number holds alone."""
+    return lang == "vi" and text in ("không", "năm", "thứ năm", "mốt", "tư", "lăm", "nhất", "nhì")
+
+
+def _vi_thu(lang: str, text: str) -> bool:
+    """vi "thứ" makes the cardinal after it an ordinal, and alone it is the noun "kind"."""
+    return lang == "vi" and text == "thứ"
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
+    "vi": (_issue_983,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -182,6 +194,7 @@ UNREAD_WORD_SKIPS = {
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "vi": (_issue_983, _vi_thu),
     "sv": (_sv_fused,),
 }
 
@@ -195,6 +208,7 @@ ORDINAL_SKIPS = {
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "vi": (_issue_983,),
 }
 
 

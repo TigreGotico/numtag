@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+248 strict xfails name 119 open issues.
 
 ### ar
 
@@ -505,6 +505,20 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#853](https://github.com/TigreGotico/numtag/issues/853) | uk | `триста тисячних` | `['0.3']` | `['300000'] from [('триста тисячних', '300000')]` | `tests/test_open_issues_misc.py::test_uk_three_hundred_thousandths_is_a_fraction` |
+
+### vi
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba tôi đi làm` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `vườn cam chín đỏ` | `[]` | `[('chín', '9', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba trăm bảy` | `['370']` | `['307'] from [('ba trăm bảy', '307')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không phẩy hai` | `['0.2']` | `['2'] from [('hai', '2')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một phẩy năm` | `['1.5']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một vạn` | `['10000']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `thứ năm` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `âm năm` | `['-5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 
 ### zh
 

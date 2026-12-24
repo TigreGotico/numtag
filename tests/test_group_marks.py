@@ -6,6 +6,7 @@ pt-BR reads the "pt" file, fr-FR the "fr" file and en-US the "en" file.
 zh and ja come from CLDR 47 common/main: zh.xml lines 8280-8282 and ja.xml lines
 7213-7215 give the latn decimal and group as "↑↑↑", which inherits root.xml
 lines 3455-3457 (decimal ".", group ",").
+vi comes from CLDR 47 common/main/vi.xml: "<decimal>,</decimal>" and "<group>.</group>".
 """
 import itertools
 import unittest
@@ -26,7 +27,7 @@ CLDR = {
     "nl": (".", ","), "nn": (" ", ","), "oc": (" ", ","), "pl": (" ", ","), "pt-BR": (".", ","),
     "pt-PT": (" ", ","), "ro": (".", ","), "ru": (" ", ","), "sk": (" ", ","),
     "sl": (".", ","), "sq": ("\xa0", ","), "sr": (".", ","), "sr-Latn": (".", ","), "sv": (" ", ","), "tr": (".", ","), "uk": (" ", ","),
-    "ja": (",", "."), "zh": (",", "."),
+    "ja": (",", "."), "zh": (",", "."), "vi": (".", ","),
 }
 #: Written pt and gl text groups digits with a dot ("1.500"), where CLDR gives a no-break space.
 #: Each lexicon keeps the dot; the ruling is in docs/rulings.md.
