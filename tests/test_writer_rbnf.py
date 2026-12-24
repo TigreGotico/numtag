@@ -65,10 +65,10 @@ class TestScriptAndRange(unittest.TestCase):
 
 
 class TestReaderLanguages(unittest.TestCase):
-    """eo, lt, mt, sq and sr: a writer block spliced into a reader lexicon."""
+    """eo, lt, mt, sq, sr and sw: a writer block spliced into a reader lexicon."""
 
-    def test_the_five_read_and_write(self):
-        for lang in ("eo", "lt", "mt", "sq", "sr"):
+    def test_each_reads_and_writes(self):
+        for lang in ("eo", "lt", "mt", "sq", "sr", "sw"):
             with self.subTest(lang=lang):
                 self.assertIn(lang, languages())
                 self.assertIn(lang, writer_languages())
@@ -222,6 +222,36 @@ class TestReaderLanguages(unittest.TestCase):
         with self.assertRaises(OutOfRangeError):
             spell("1000", "sr", form=SpokenForm.ORDINAL)
 
+    def test_sw(self):
+        # CLDR 47 sw.xml %spellout-cardinal "0: sifuri;", "1: moja;", "2: mbili;", "10: kumi[ na →→];",
+        # "20: ishirini[ na →→];", "100: mia ←←[ na →→];", "1000: elfu ←←[, →→];", "1000000: milioni ←←[, →→];"
+        self.assertEqual(texts("sw", VALUES), ["sifuri", "moja", "mbili", "kumi na moja", "ishirini na moja", "mia moja",
+                                               "mia moja na moja", "elfu moja", "elfu moja, moja", "milioni moja"])
+        # "30: thelathini[ na →→];" to "90: tisini[ na →→];", "9: tisa;"
+        self.assertEqual(texts("sw", ["10", "30", "40", "50", "60", "70", "80", "90", "99"]),
+                         ["kumi", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini",
+                          "tisini na tisa"])
+        # the count follows the scale word, and a comma stands before the next class
+        self.assertEqual(texts("sw", ["125", "200", "1234", "21000", "20001", "2000000", "1000000000"]),
+                         ["mia moja na ishirini na tano", "mia mbili", "elfu moja, mia mbili na thelathini na nne",
+                          "elfu ishirini na moja", "elfu ishirini, moja", "milioni mbili", "bilioni moja"])
+
+    def test_sw_ordinal_holds_the_particle_of_one_noun_class(self):
+        # %spellout-ordinal "1: kwanza;", "2: pili;", "3: wa =%spellout-cardinal=;"
+        self.assertEqual(texts("sw", ["1", "2", "3", "21", "100"], form=SpokenForm.ORDINAL),
+                         ["kwanza", "pili", "wa tatu", "wa ishirini na moja", "wa mia moja"])
+
+    def test_sw_a_decimal_and_a_negative_number(self):
+        # "x.x: ←← nukta →→;" and "-x: kasoro →→;"
+        self.assertEqual(first("3.5", "sw"), "tatu nukta tano")
+        self.assertEqual(first("-5", "sw"), "kasoro tano")
+
+    def test_sw_stops_below_its_digit_fallback(self):
+        # "1000000000000000000: =#,##0.#=;"
+        self.assertEqual(capabilities("sw")["forms"]["cardinal"]["maximum"], "999999999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000000", "sw")
+
 
 class TestSerbianLatin(unittest.TestCase):
     """sr-Latn writes the words of sr in Latin letters: љ lj, њ nj, џ dž, and one letter for each other letter."""
@@ -270,7 +300,7 @@ class TestReadBack(unittest.TestCase):
     """The first spelling of each value reads back to the value with tag_numbers."""
 
     def test_every_cardinal_and_gender_from_0_to_1000_reads_back(self):
-        for lang in ("eo", "lt", "mt", "sq", "sr", "sr-Latn"):
+        for lang in ("eo", "lt", "mt", "sq", "sr", "sr-Latn", "sw"):
             for gender in (None, *capabilities(lang)["forms"]["cardinal"]["genders"]):
                 with self.subTest(lang=lang, gender=gender):
                     self.assertEqual([v for v in READ_BACK if not reads_back(lang, v, gender=gender)], [])

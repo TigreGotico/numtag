@@ -2939,6 +2939,56 @@
    "spellings": 34
   }
  },
+ "sw": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [
+      "cardinal 1000",
+      "cardinal 1"
+     ],
+     "text": "elfu moja, moja",
+     "value": "1001"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [
+      "ordinal 1000",
+      "cardinal 1"
+     ],
+     "text": "wa elfu moja, moja",
+     "value": "1001"
+    }
+   ],
+   "failures": 1,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "tr": {
   "cardinal": {
    "examples": [],

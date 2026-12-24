@@ -145,6 +145,12 @@
    "share": 99.1
   },
   {
+   "lang": "sw",
+   "spellings": 250,
+   "failures": 2,
+   "share": 99.2
+  },
+  {
    "lang": "az",
    "spellings": 334,
    "failures": 2,

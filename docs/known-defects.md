@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+249 strict xfails name 119 open issues.
 
 ### ar
 
@@ -491,6 +491,21 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
+
+### sw
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `nyumba ya nne` | `[('ya nne', '4', 'ordinal')]` | `[('nne', '4', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_cardinal_after_ya_and_a_noun_is_an_ordinal` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `elfu mia mbili` | `[('elfu mia mbili', '200000', 'cardinal')]` | `[('mia mbili', '200', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_count_of_hundreds_after_elfu` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `laki sita na nusu` | `[('laki sita na nusu', '650000', 'cardinal')]` | `[('laki sita', '600000', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_half_after_a_scale_word` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `saa moja na nusu asubuhi` | `[('moja na nusu', '1.5', 'fraction')]` | `[('moja', '1', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_half_after_a_unit` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `Ina idadi ya wakazi takriban milioni 31` | `[('milioni 31', '31000000', 'cardinal')]` | `[('31', '31', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_digits_after_a_scale_word` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `Miaka elfu inaitwa milenia` | `[('elfu', '1000', 'cardinal')]` | `[]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_elfu_with_no_count_is_1000` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `kvadrilioni mia tisa na tisini na tisa, trilioni mia tisa na tisini na tisa, bilioni mia tisa na tisini na tisa, milioni mia tisa na tisini na tisa, elfu mia tisa na tisini na tisa, mia tisa na tisini na tisa (the last of 2 calls)` | `[('kvadrilioni mia tisa na tisini na tisa, trilioni mia tisa na tisini na tisa, bilioni mia tisa na tisini na tisa, milioni mia tisa na tisini na tisa, elfu mia …` | `[('mia tisa na tisini na tisa', '999', 'cardinal'), ('mia tisa na tisini na tisa', '999', 'cardinal'), ('mia tisa na tisini na tisa', '999', 'cardinal'), ('mia  …` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_the_largest_number_of_the_writer_reads_back` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `robo tatu` | `[('robo tatu', '0.75', 'fraction')]` | `[('tatu', '3', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_three_quarters` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `usiku wa manane` | `[]` | `[('wa manane', '8', 'ordinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_usiku_wa_manane_is_the_dead_of_night` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `milioni tisa, elfu tisa, tisa (the last of 3 calls)` | `[[('elfu moja, moja', '1001', 'cardinal')], [('elfu tano, tano', '5005', 'cardinal')], [('milioni tisa, elfu tisa, tisa', '9009009', 'cardinal')]]` | `[[('elfu moja', '1000', 'cardinal'), ('moja', '1', 'cardinal')], [('elfu tano', '5000', 'cardinal'), ('tano', '5', 'cardinal')], [('milioni tisa, elfu tisa', '9 …` | `tests/test_grammar_sw.py::TestLargerNumbers::test_a_comma_before_a_last_part_below_100_reads_back` |
 
 ### tr
 

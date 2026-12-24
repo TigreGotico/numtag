@@ -187,6 +187,10 @@ TABLE = {
                       {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": SR_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\".")},
+    "sw": {"cldr": 47, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
+           "note": ("%spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which "
+                    "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
+                    "class")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
 }
 
