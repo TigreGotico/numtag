@@ -274,7 +274,9 @@ class TestDecimalFractionWords(unittest.TestCase):
 
     def test_bn_fraction_words_are_canonical(self):
         # Samsad p. 963 "সওয়া তিন three and a quarter", p. 1002 "সাড়ে দশ ten and a half", p. 515 দেড় 1 1/2
-        for value, text, decimal in (("13/4", "সওয়া তিন", "3.25"), ("21/2", "সাড়ে দশ", "10.5"), ("3/2", "দেড়", "1.5")):
+        # Samsad p. 106 আড়াই "two and a half times"; Thompson, Bengali (2012), p. 374 "two and a half arai"
+        for value, text, decimal in (("13/4", "সওয়া তিন", "3.25"), ("21/2", "সাড়ে দশ", "10.5"), ("3/2", "দেড়", "1.5"),
+                                     ("5/2", "আড়াই", "2.5")):
             with self.subTest(value=value):
                 self.assertEqual(spell(value, "bn")[0].text, text)
                 self.assertEqual([m.value for m in tag_numbers(text, "bn")], [decimal])

@@ -5,7 +5,8 @@ usage: python scripts/writer_ar_lects.py <lect> [--check]
 A lect lexicon holds only the rule sets of ar whose words its table changes. Each such rule set is the rule set of ar
 with the word of the lect for each value that the table gives, and a number that the table does not give keeps the
 literary word. The merged writer keeps the forms, the ordinals and the fractions of ar. A table names masculine
-words: the feminine units and teens stay literary, except where a source gives the gender of the lect.
+words: the feminine units and teens stay literary, except where a source gives the gender of the lect. A lect with a
+second spelling under a variant name holds the forms of ar with that spelling added.
 """
 import json
 import re
@@ -243,6 +244,39 @@ LECTS["acw"].update(name="Hijazi Arabic", silver=(
     "p. 76), p. 68 (PDF p. 85) and p. 69 (PDF p. 86). Each page prints an Arabic column beside the transliteration. The "
     "writer writes that column without its vowel marks and keeps the shadda of «ستّعش». The table spells its words from "
     "the transliteration («اتنين», «تلاطعش»), and the lexicon reads those spellings too"))
+# A second spelling of a lect under a variant name: each value with its word and its citation.
+P68 = "Omar 1975 printed p. 68 (PDF p. 85): transliteration \"{}\", Arabic column «{}»"
+SADA = f"SADA ({AR}sada22_hijazi_rows_with_ta_teens_datasets_server.jsonl), a speaker with the label Hijazi, "
+NO_ROW = ". SILVER: no source that was read prints «{}» for Hijazi"
+LECTS["acw"]["variant"] = {"name": "emphatic", "words": {
+    13: ("تلطعش", P68.format("talaṭa9š", "ثلثعش") + ". The table writes «تلاطعش», with an ا where the page has a short a. "
+         + SADA + "train row 23801 and validation row 2796, has «ثلاثطعشر» for 13 («عمره ثلاثطعشر سنه», «عمري ثلاثطعشر سنة»), "
+         "with «ث», a long vowel and a last «ر» before the noun; the word here keeps the consonants and the short a of "
+         "the page" + NO_ROW.format("تلطعش")),
+    14: ("اربعطعش", P68.format("arba9ṭa9š", "اربعتعش") + "; " + SADA + "validation row 1523: «مول الاربعطعش»"),
+    15: ("خمسطعش", P68.format("xamasṭa9š", "خمستعش") + ". " + SADA + "train row 12699, has the word only with a last «ر» "
+         "before a noun («بخمسطعشر ريال»), and en.wiktionary «خمستعش», revision 91168415, lists «خمسطعش» for South Levantine "
+         "(\"{{alter|ajp|خمسطعش|tr=ḵamsṭaʕš}}\")" + NO_ROW.format("خمسطعش")),
+    16: ("سطعش", P68.format("siṭṭa9š", "ستّعش") + "; " + SADA + "train row 7524: «خمسة وعشرين سطعش». The word does not write "
+         "the doubled ṭ of the transliteration"),
+    17: ("سبعطعش", P68.format("saba9ṭa9š", "سبعتعش") + "; " + SADA + "validation row 1522: «عام الفين وسبعطعش»"),
+    18: ("تمنطعش", P68.format("tamanṭa9š", "ثمنتعش") + NO_ROW.format("تمنطعش")),
+    19: ("تسعطعش", P68.format("tisa9ṭa9š", "تسعتعش") + NO_ROW.format("تسعطعش")),
+}, "source": (
+    "The transliteration has the velarized ṭ in 13 to 19. The Arabic column does not print the spelling with «ط»: it "
+    "has «ت». Omar 1975 printed p. x (PDF p. 10): \"It was decided to write this textbook using a transcription system "
+    "rather than the Arabic alphabet because the alphabet cannot accurately represent the pronunciation of all words "
+    "in the dialect\", and \"The Arabic alphabet has been added, however, as a supplement to the dialogues, drills, "
+    "and some vocabulary lists, and is intended for use by the native-speaking instructor. The spelling of some words "
+    "has been changed to reflect colloquial speech.\" The letter table on printed p. xi (PDF p. 11) has the row «ط», "
+    "ṭ, \"not in English; t pronounced with the back of the tongue raised\", so ṭ is «ط». Printed p. xiv (PDF p. 14), "
+    "\"Contrasts between /t/ and /ṭ/\": tiin «تين», ṭiin «طين»; gatal «قتل», giṭaar «قطار» "
+    f"({AR}omar1975_px_transcription_system_pdf10_110dpi.png, {AR}omar1975_pxi_letter_table_pdf11_110dpi.png, "
+    f"{AR}omar1975_pxiv_velarized_consonants_pdf14_110dpi.png). The spelling writes the consonants of the "
+    "transliteration, ṭ as «ط», and no short vowel. The transcripts of SADA, the public copy MohamedRashad/SADA22 on "
+    "Hugging Face, print «اربعطعش», «سطعش» and «سبعطعش» for speakers with the label Hijazi; the file holds each row "
+    "with that label whose text has «طعش». The spelling of the Arabic column is the first one, because the writer of "
+    "the lect follows that column")}
 LECTS["afb"].update(name="Gulf Arabic", silver=(
     f"The OCR text {AR}qafisheh1970_basic_gulf_arabic_abu_dhabi_eric_djvu.txt holds the glossary lines \"saba°ta°s "
     "seventeen\", \"xamsta® fs fifteen\", \"saba°miya seven hundred\" and \"xamsmiya five hundred\", and the vocabulary of "
@@ -393,10 +427,53 @@ def build(lect: str) -> dict:
         if called := sorted(names[c] for c in calls(rules[name]) if c in names):
             text += ". It calls " + ", ".join(called)
         rulesets[names[name]] = {"source": text, "rules": renamed(rules[name], names)}
-    return {"source": (f"{spec['name']} ({lect}). " + ONP + spec["onp"] + " " + spec["silver"] + ". The block holds the "
-                       "rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar"
-                       + ("" if "decimal" in spec else ", and so is the decimal word")),
-            "rulesets": rulesets, **({"decimal": spec["decimal"]} if "decimal" in spec else {})}
+    block = {"source": (f"{spec['name']} ({lect}). " + ONP + spec["onp"] + " " + spec["silver"] + ". The block holds the "
+                        "rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar"
+                        + ("" if "decimal" in spec else ", and so is the decimal word")),
+             "rulesets": rulesets, **({"decimal": spec["decimal"]} if "decimal" in spec else {})}
+    if "variant" in spec:
+        sets, block["forms"] = variant(lect, spec, {**ar["rulesets"], **rulesets}, ar["forms"])
+        rulesets.update(sets)
+        block["source"] += (f". The spelling named {spec['variant']['name']} has its own rule sets, and the block holds "
+                            "the forms of ar with that spelling as the last one of each list that it changes")
+    return block
+
+
+def variant(lect: str, spec: dict, rulesets: dict, forms: dict) -> tuple[dict, dict]:
+    """The rule sets and the forms of the second spelling of a lect. Only the first rule set of each list of a form
+    gets the spelling. A masculine teen rule set of the lect that such a rule set reaches gets the words of the
+    spelling, and each rule set between the two gets a copy, all under a name with the name of the spelling. The list
+    gets the copy of its first rule set as its last spelling."""
+    label = spec["variant"]["name"]
+    words = {v: w for v, (w, _) in spec["variant"]["words"].items()}
+    cite = "; ".join(f"{v} «{w}» ({c})" for v, (w, c) in spec["variant"]["words"].items())
+    reach, todo = set(), [variants[0]["ruleset"] for form in forms.values() for variants in _lists(form)]
+    while todo:
+        if (name := todo.pop()) not in reach:
+            reach.add(name)
+            todo += calls(rulesets[name]["rules"])
+    made = {name: overridden(rs["rules"], words) for name, rs in rulesets.items()
+            if name in reach and re.match(r"teen-m(-o)?-lect$", name)}
+    while more := [n for n in rulesets if n in reach and n not in made and calls(rulesets[n]["rules"]) & made.keys()]:
+        made.update({name: rulesets[name]["rules"] for name in more})
+    names = {}
+    for name in made:  # teen-m-o-lect is teen-m-emphatic-o
+        stem = name.removesuffix("-lect")
+        names[name] = stem.removesuffix("-o") + f"-{label}" + "-o" * stem.endswith("-o")
+    sets = {}
+    for name, rules in made.items():
+        text = f"{spec['name']} ({lect}): the rule set {name} in the spelling {label}"
+        if called := sorted(names[c] for c in calls(rules) if c in names):
+            text += ". It calls " + ", ".join(called)
+        else:
+            text += f", with the words: {cite}. {spec['variant']['source']}"
+        sets[names[name]] = {"source": text, "rules": renamed(rules, names)}
+    forms = json.loads(json.dumps(forms))
+    for form in forms.values():
+        for variants in _lists(form):
+            if variants[0]["ruleset"] in names:
+                variants.append({"ruleset": names[variants[0]["ruleset"]], "reason": "variant_spelling", "names": [label]})
+    return sets, forms
 
 
 def _lists(form: dict):
