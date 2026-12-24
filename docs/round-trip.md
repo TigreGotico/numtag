@@ -103,6 +103,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | km | no reader | | | | |
 | lo | no reader | | | | |
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
+| lv | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
 | mt | 238/244 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
 | mwl | 207/207 | 16/16 (24 not written) | 85/85 | 4/4 | 5/5 |

@@ -2087,6 +2087,38 @@
    "spellings": 0
   }
  },
+ "lv": {
+  "cardinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 34,
+   "spellings": 0
+  }
+ },
  "ms": {
   "cardinal": {
    "examples": [],

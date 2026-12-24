@@ -1,0 +1,201 @@
+"""Latvian grammar rules. Each expected value is worked out by hand in the comment beside it; sources are in
+numtag/lexicon/lv.json."""
+import unittest
+
+import pytest
+
+from numtag import SpokenForm, UnsupportedFormError, numbers_to_digits, spell
+from helpers import read, sure
+
+C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
+ISSUE_979 = "https://github.com/TigreGotico/numtag/issues/979"
+
+# Kalnača and Lokmane 2021, section 2.3: the cardinals 0 to 20, and the tens with the stem of the unit before «desmit»
+MASCULINE = ["nulle", "viens", "divi", "trīs", "četri", "pieci", "seši", "septiņi", "astoņi", "deviņi"]
+FEMININE = ["nulle", "viena", "divas", "trīs", "četras", "piecas", "sešas", "septiņas", "astoņas", "deviņas"]
+TEENS = ["desmit", "vienpadsmit", "divpadsmit", "trīspadsmit", "četrpadsmit", "piecpadsmit", "sešpadsmit", "septiņpadsmit",
+         "astoņpadsmit", "deviņpadsmit"]
+TENS = ["divdesmit", "trīsdesmit", "četrdesmit", "piecdesmit", "sešdesmit", "septiņdesmit", "astoņdesmit", "deviņdesmit"]
+
+
+def words(number: int, units: list[str] = MASCULINE) -> str:
+    """The words of 0 to 100: the ten, then the unit («divdesmit viens»)."""
+    if number == 100:
+        return "simt"
+    if number < 10:
+        return units[number]
+    if number < 20:
+        return TEENS[number - 10]
+    return TENS[number // 10 - 2] + (" " + units[number % 10] if number % 10 else "")
+
+
+def lv(text: str) -> list[tuple[str, str, str]]:
+    return read(text, "lv")
+
+
+class TestCounting(unittest.TestCase):
+    def test_spell_counts_from_0_to_100_in_the_masculine_nominative(self):
+        self.assertEqual([words(n) for n in (0, 1, 2, 3, 11, 21, 99)],
+                         ["nulle", "viens", "divi", "trīs", "vienpadsmit", "divdesmit viens", "deviņdesmit deviņi"])
+        for number in range(101):
+            with self.subTest(number=number):
+                self.assertEqual(spell(str(number), "lv", first=True)[0].text, words(number))
+
+    def test_every_number_from_0_to_100_reads(self):
+        for number in range(101):
+            for units in (MASCULINE, FEMININE):
+                with self.subTest(text=words(number, units)):
+                    self.assertEqual(lv(words(number, units)), [(words(number, units), str(number), C)])
+
+    def test_the_feminine_is_a_gender_of_spell(self):
+        for number in range(101):
+            with self.subTest(number=number):
+                self.assertEqual(spell(str(number), "lv", gender="feminine", first=True)[0].text, words(number, FEMININE))
+
+    def test_a_spoken_menu_goes_back_to_digits(self):
+        self.assertEqual(numbers_to_digits("viens, pica; divi, makaroni; trīs, zupa", "lv"), "1, pica; 2, makaroni; 3, zupa")
+
+
+class TestLargerNumbers(unittest.TestCase):
+    # (value, the words that spell writes): each text is read by hand from the rules of scripts/cldr/lv.xml
+    WRITTEN = [(101, "simt viens"),                                           # 100 + 1
+               (228, "divsimt divdesmit astoņi"),                             # 200 + 20 + 8
+               (953, "deviņsimt piecdesmit trīs"),                            # 900 + 50 + 3
+               (1001, "tūkstoš viens"),                                       # 1000 + 1
+               (1999, "tūkstoš deviņsimt deviņdesmit deviņi"),                # 1000 + 900 + 90 + 9
+               (2345, "divtūkstoš trīssimt četrdesmit pieci"),                # 2000 + 300 + 40 + 5
+               (8525, "astoņtūkstoš piecsimt divdesmit pieci"),               # 8000 + 500 + 20 + 5
+               (10000, "desmit tūkstoši"),                                    # 10 x 1000
+               (21000, "divdesmit viens tūkstotis"),                          # 21 x 1000
+               (123456, "simt divdesmit trīs tūkstoši četrsimt piecdesmit seši"),  # 123 x 1000 + 400 + 50 + 6
+               (200000, "divsimt tūkstoši"),                                  # 200 x 1000
+               (1000000, "viens miljons"),
+               (2000000, "divi miljoni"),
+               (3500000, "trīs miljoni piecsimt tūkstoši"),                   # 3 x 10^6 + 500 x 1000
+               (21000000, "divdesmit viens miljons"),                         # 21 x 10^6
+               (1000000000, "viens miljards"),
+               (5000000000, "pieci miljardi"),
+               (1000000000000, "viens triljons"),
+               (3000000000000, "trīs triljoni"),
+               (1000000000000000, "viens kvadriljons")]
+    # forms that a grammar prints and the writer does not write
+    READ_ONLY = [(101, "simtu viens"),                                        # Kalnača and Lokmane 2021, p. 177
+                 (215, "divi simti piecpadsmit"),                             # 2 x 100 + 15
+                 (234, "divi simti trīsdesmit četri"),                        # 2 x 100 + 30 + 4
+                 (1999, "tūkstoš deviņi simti deviņdesmit deviņi"),           # 1000 + 9 x 100 + 90 + 9
+                 (5000, "pieci tūkstoši"),                                    # 5 x 1000
+                 (5000, "piectūkstoš"),
+                 (1000, "tūkstotis"),
+                 (100, "simts")]
+
+    def test_spell_writes_twenty_larger_numbers(self):
+        self.assertEqual(len(self.WRITTEN), 20)
+        for value, text in self.WRITTEN:
+            with self.subTest(value=value):
+                self.assertEqual(spell(str(value), "lv", first=True)[0].text, text)
+
+    def test_each_written_number_reads_back(self):
+        for value, text in self.WRITTEN + self.READ_ONLY:
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(text, str(value), C)])
+
+    def test_a_cardinal_reads_in_its_cases(self):
+        # the dative, the accusative and the locative of 4; the genitive of 5; the dative of 3
+        for form, value in (("četriem", "4"), ("četrus", "4"), ("četros", "4"), ("četrām", "4"), ("četrās", "4"),
+                            ("piecu", "5"), ("trim", "3"), ("trijām", "3")):
+            with self.subTest(form=form):
+                self.assertEqual(lv(form), [(form, value, C)])
+        # only the last word of a compound declines: 2 x 100 + 30 + 4
+        self.assertEqual(lv("ar divi simti trīsdesmit četrām"), [("divi simti trīsdesmit četrām", "234", C)])
+
+    def test_a_scale_noun_reads_in_its_cases(self):
+        # 2 x 1000; 200 x 1000; 11 x 1000; 12 x 10^9
+        self.assertEqual(lv("divus tūkstošus"), [("divus tūkstošus", "2000", C)])
+        self.assertEqual(lv("ap divsimt tūkstošiem latviešu"), [("divsimt tūkstošiem", "200000", C)])
+        self.assertEqual(lv("Pirms 11 tūkstošiem gadu"), [("11 tūkstošiem", "11000", C)])
+        self.assertEqual(lv("12 miljardu ASV dolāru"), [("12 miljardu", "12000000000", C)])
+
+    def test_a_plural_scale_noun_with_no_count_is_no_number(self):
+        self.assertEqual(lv("Viņu taču ir tik daudz – vairāki tūkstoši, bet jūs – tikai četri."), [("četri", "4", C)])
+
+    def test_digits_decimals_and_the_minus_word(self):
+        self.assertEqual(lv("gandrīz 10 000 sociālā riska ģimeņu"), [("10 000", "10000", C)])
+        self.assertEqual(lv("Skaitlis 0,75"), [("0,75", "0.75", D)])
+        self.assertEqual(lv("četri komats pieci"), [("četri komats pieci", "4.5", D)])
+        self.assertEqual(lv("mīnus 15 grādi"), [("mīnus 15", "-15", C)])
+        self.assertEqual(lv("mīnus pieci kilogrami"), [("mīnus pieci", "-5", C)])
+
+
+class TestOrdinals(unittest.TestCase):
+    def test_the_definite_ordinals_from_1_to_10(self):
+        stems = ["pirm", "otr", "treš", "ceturt", "piekt", "sest", "septīt", "astot", "devīt", "desmit"]
+        for value, stem in enumerate(stems, 1):
+            for ending in ("ais", "ā", "ajam", "o", "ajā"):
+                with self.subTest(form=stem + ending):
+                    self.assertEqual(lv(stem + ending), [(stem + ending, str(value), O)])
+
+    def test_only_the_last_word_of_an_ordinal_is_ordinal(self):
+        # 30 + 5; 60 + 4; 1000 + 900 + 90 + 9
+        self.assertEqual(lv("trīsdesmit piektais"), [("trīsdesmit piektais", "35", O)])
+        self.assertEqual(lv("sešdesmit ceturtais"), [("sešdesmit ceturtais", "64", O)])
+        self.assertEqual(lv("tūkstoš deviņi simti deviņdesmit devītais"),
+                         [("tūkstoš deviņi simti deviņdesmit devītais", "1999", O)])
+
+    def test_the_round_ordinals(self):
+        self.assertEqual(lv("divdesmitais"), [("divdesmitais", "20", O)])
+        self.assertEqual(lv("deviņdesmitais gads"), [("deviņdesmitais", "90", O)])
+        self.assertEqual(lv("simtais"), [("simtais", "100", O)])
+        self.assertEqual(lv("tūkstošais apmeklētājs"), [("tūkstošais", "1000", O)])
+
+    def test_a_period_after_digits_makes_an_ordinal(self):
+        self.assertEqual(lv("3. klase, 16. janvāris"), [("3", "3", O), ("16", "16", O)])
+        self.assertEqual(lv("5 puķes, 27 galdi"), [("5", "5", C), ("27", "27", C)])
+
+
+class TestWordsNearANumber(unittest.TestCase):
+    def test_pirms_is_before_and_no_ordinal(self):
+        self.assertEqual(lv("spuldzīte izdegusi pirms divām nedēļām"), [("divām", "2", C)])
+        self.assertEqual(lv("piecas dienas pirms pirmizrādes"), [("piecas", "5", C)])
+
+    def test_a_day_name_is_no_ordinal(self):
+        self.assertEqual(lv("Starp pirmdienu un otrdienu gulējām divas stundas."), [("divas", "2", C)])
+
+    def test_a_compound_noun_with_a_number_stem_is_no_number(self):
+        for text in ("simtgade", "Šogad pilsēta svin simtgadi.", "desmitgade", "tūkstošgade", "Simtnieks", "vienība"):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [])
+
+    def test_viens_pats_is_alone(self):
+        # «viens pats» is «alone»: the word is not sure
+        self.assertEqual(sure("Viņš dzīvo viens pats.", "lv"), [("viens", "1", 0.4)])
+        self.assertEqual(sure("Man ir viens gads.", "lv"), [("viens", "1", 1.0)])
+
+    def test_otrs_is_second_and_other(self):
+        # the indefinite form is also «the other»
+        self.assertEqual(sure("otrs cilvēks", "lv"), [("otrs", "2", 0.4)])
+        self.assertEqual(sure("otrā māja", "lv"), [("otrā", "2", 1.0)])
+
+
+class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_a_decimal_with_commas_around_komats(self):
+        # 4 + 5/10
+        self.assertEqual(lv("četri, komats, pieci"), [("četri, komats, pieci", "4.5", D)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_a_mixed_number_with_vesels(self):
+        # 1 + 3/4
+        self.assertEqual(lv("viens vesels un trīs ceturtdaļas"), [("viens vesels un trīs ceturtdaļas", "1.75", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_a_half_with_ar_pus(self):
+        # 2 + 1/2
+        self.assertEqual(lv("divi ar pus"), [("divi ar pus", "2.5", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_the_ordinal_of_a_compound_thousand(self):
+        self.assertEqual(lv("divtūkstošais"), [("divtūkstošais", "2000", O)])
+
+    @pytest.mark.xfail(strict=True, raises=UnsupportedFormError, reason=ISSUE_979)
+    def test_spell_writes_an_ordinal(self):
+        self.assertEqual(spell("1", "lv", form=SpokenForm.ORDINAL, first=True)[0].text, "pirmais")

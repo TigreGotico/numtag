@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+244 strict xfails name 119 open issues.
 
 ### ar
 
@@ -349,6 +349,16 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `dveji metai` | `[('dveji', '2', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_dveji` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `prieš dvejus metus` | `[('dvejus', '2', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_dvejus` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `treji metai` | `[('treji', '3', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_treji` |
+
+### lv
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divi ar pus` | `[('divi ar pus', '2.5', 'fraction')]` | `[('divi', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pus` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `viens vesels un trīs ceturtdaļas` | `[('viens vesels un trīs ceturtdaļas', '1.75', 'fraction')]` | `[('viens', '1', 'cardinal'), ('trīs ceturtdaļas', '0.75', 'fraction')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_mixed_number_with_vesels` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `spell('1', first=True, form='ordinal')` | `no error` | `UnsupportedFormError: lv: no ordinal form` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_spell_writes_an_ordinal` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divtūkstošais` | `[('divtūkstošais', '2000', 'ordinal')]` | `[]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_the_ordinal_of_a_compound_thousand` |
 
 ### mt
 

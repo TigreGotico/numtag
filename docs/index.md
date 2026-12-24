@@ -72,7 +72,7 @@ Read the pages in this order.
 | [languages/bn.md](languages/bn.md) | Bengali |
 | [languages/en.md](languages/en.md) | English |
 | [languages/uralic-turkic.md](languages/uralic-turkic.md) | Finnish, Estonian, Hungarian, Turkish and Azerbaijani |
-| [languages/baltic.md](languages/baltic.md) | Lithuanian |
+| [languages/baltic.md](languages/baltic.md) | Lithuanian and Latvian |
 | [languages/ne.md](languages/ne.md) | Nepali |
 | [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/zh.md](languages/zh.md) | Chinese |
