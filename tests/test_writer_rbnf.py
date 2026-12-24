@@ -293,9 +293,10 @@ class TestWelsh(unittest.TestCase):
 
     def test_the_vigesimal_variant(self):
         # Morris Jones, § 154 i (1); Geiriadur Prifysgol Cymru, «ugain», «deg», «deuddeg», «pymtheg», «deunaw», «hanner»
-        printed = {"5": "pump", "10": "deg", "11": "un ar ddeg", "12": "deuddeg", "13": "tri ar ddeg", "14": "pedwar ar ddeg", "15": "pymtheg",
-                   "16": "un ar bymtheg", "17": "dau ar bymtheg", "18": "deunaw", "19": "pedwar ar bymtheg", "20": "ugain",
-                   "21": "un ar hugain", "30": "deg ar hugain", "31": "un ar ddeg ar hugain", "32": "deuddeg ar hugain",
+        printed = {"5": "pump", "10": "deg", "11": "un ar ddeg", "12": "deuddeg", "13": "tri ar ddeg",
+                   "14": "pedwar ar ddeg", "15": "pymtheg", "16": "un ar bymtheg", "17": "dau ar bymtheg", "18": "deunaw",
+                   "19": "pedwar ar bymtheg", "20": "ugain", "21": "un ar hugain", "30": "deg ar hugain",
+                   "31": "un ar ddeg ar hugain", "32": "deuddeg ar hugain",
                    "35": "pymtheg ar hugain", "38": "deunaw ar hugain", "40": "deugain", "41": "un a deugain",
                    "50": "hanner cant", "52": "deuddeg a deugain", "55": "pymtheg a deugain", "60": "trigain",
                    "61": "un a thrigain", "70": "deg a thrigain", "72": "deuddeg a thrigain", "80": "pedwar ugain",
