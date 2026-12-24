@@ -59,3 +59,22 @@ def test_eo_miliono_is_a_million():
 def test_mt_a_unit_with_an_apostrophe_counts_a_scale_word():
     # 7 x 10^6
     assert words("sebaʼ miljuni", "mt") == [("sebaʼ miljuni", "7000000")]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#808: hu: a count of 1000 or more before «negyed» (quarter) "
+                                                              "reads no fraction")
+@pytest.mark.parametrize("text, value", [
+    ("ezeregy negyed", "250.25"),  # 1001 / 4
+    ("ezerhárom negyed", "250.75"),  # 1003 / 4
+])
+def test_hu_a_count_of_a_thousand_or_more_counts_quarters(text, value):
+    assert words(text, "hu") == [(text, value)]
+
+
+@pytest.mark.parametrize("text, value", [
+    ("huszonegy negyed", "5.25"),  # 21 / 4
+    ("ezeregy harmad", "1001/3"),
+    ("ezeregy tized", "100.1"),
+])
+def test_hu_a_count_before_a_part_word_is_a_fraction(text, value):
+    assert words(text, "hu") == [(text, value)]

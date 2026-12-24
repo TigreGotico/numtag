@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -63,6 +63,15 @@
   }
  },
  "words": {
+  "half_hour": {
+   "value": [
+    "mièja",
+    "mèja",
+    "miègjorn e mièg",
+    "mièjanuèch e mièg"
+   ],
+   "source": "oc.wikipedia prose (Papers: Languages/Romance/Occitan/ocwiki_clock_attestations.md): \"dotze oras e mièja\", \"2 oras e mièja\"; fr.wiktionary (Occitan), \"mièg\": \"Una ora e mièja\". \"miègjorn\" and \"mièjanuèch\" are masculine, so their half is \"mièg\": structural, no quote."
+  },
   "joiner": {
    "value": [
     "e"
