@@ -436,7 +436,7 @@
         {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "cardinal-m": {"source": "Moroccan Arabic (ary): the rule set cardinal-m of ar. It calls below-1000-mm-lect, count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m": {"source": "Moroccan Arabic (ary): the rule set cardinal-m of ar. It calls below-1000-mm-lect, count-lect, trillions-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -459,9 +459,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-joined of ar. It calls below-1000-mm-joined-lect, count-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-joined of ar. It calls below-1000-mm-joined-lect, count-joined-lect, trillions-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-joined-lect=;"},
@@ -484,9 +485,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-cldr-scale of ar. It calls below-1000-mm-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-cldr-scale of ar. It calls below-1000-mm-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -501,9 +503,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia of ar. It calls below-1000-mm-maia-lect, count-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia of ar. It calls below-1000-mm-maia-lect, count-maia-lect, trillions-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
@@ -526,9 +529,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-lect, trillions-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-joined-lect=;"},
@@ -551,9 +555,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-cldr-scale of ar. It calls below-1000-mm-maia-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-cldr-scale of ar. It calls below-1000-mm-maia-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
@@ -568,9 +573,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f": {"source": "Moroccan Arabic (ary): the rule set cardinal-f of ar. It calls below-1000-ff-lect, count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f": {"source": "Moroccan Arabic (ary): the rule set cardinal-f of ar. It calls below-1000-ff-lect, count-lect, trillions-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -593,9 +599,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-joined of ar. It calls below-1000-ff-joined-lect, count-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-joined of ar. It calls below-1000-ff-joined-lect, count-joined-lect, trillions-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-joined-lect=;"},
@@ -618,9 +625,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-scale of ar. It calls below-1000-ff-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-scale of ar. It calls below-1000-ff-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -635,9 +643,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-units": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-units of ar. It calls below-1000-fm-lect, count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-units": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-units of ar. It calls below-1000-fm-lect, count-lect, trillions-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-lect=;"},
@@ -660,9 +669,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-units-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-units-cldr-scale of ar. It calls below-1000-fm-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-units-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-cldr-units-cldr-scale of ar. It calls below-1000-fm-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-lect=;"},
@@ -677,9 +687,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia of ar. It calls below-1000-ff-maia-lect, count-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia of ar. It calls below-1000-ff-maia-lect, count-maia-lect, trillions-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
@@ -702,9 +713,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-lect, trillions-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-joined-lect=;"},
@@ -727,9 +739,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-scale of ar. It calls below-1000-ff-maia-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-scale of ar. It calls below-1000-ff-maia-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
@@ -744,9 +757,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-units": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-units of ar. It calls below-1000-fm-maia-lect, count-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-units": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-units of ar. It calls below-1000-fm-maia-lect, count-maia-lect, trillions-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-maia-lect=;"},
@@ -769,9 +783,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-units-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-units-cldr-scale of ar. It calls below-1000-fm-maia-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-units-cldr-scale": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-cldr-units-cldr-scale of ar. It calls below-1000-fm-maia-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-maia-lect=;"},
@@ -786,9 +801,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-o of ar. It calls below-1000-mm-o-lect, count-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-o of ar. It calls below-1000-mm-o-lect, count-o-lect, trillions-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-o-lect=;"},
@@ -811,9 +827,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-lect, trillions-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-joined-o-lect=;"},
@@ -836,9 +853,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-lect, trillions-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-o-lect=;"},
@@ -861,9 +879,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-lect, trillions-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-joined-o-lect=;"},
@@ -886,9 +905,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-o of ar. It calls below-1000-ff-o-lect, count-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-o of ar. It calls below-1000-ff-o-lect, count-o-lect, trillions-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-o-lect=;"},
@@ -911,9 +931,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-lect, trillions-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-joined-o-lect=;"},
@@ -936,9 +957,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-lect, trillions-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-o-lect=;"},
@@ -961,9 +983,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-lect, trillions-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-joined-o-lect=;"},
@@ -986,9 +1009,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-yaa": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa of ar. It calls below-1000-mm-lect, count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa of ar. It calls below-1000-mm-lect, count-lect, trillions-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -1011,9 +1035,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-yaa": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa of ar. It calls below-1000-ff-lect, count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-joined of ar. It calls below-1000-mm-joined-lect, count-joined-lect, trillions-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-maia of ar. It calls below-1000-mm-maia-lect, count-maia-lect, trillions-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-lect, trillions-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa of ar. It calls below-1000-ff-lect, count-lect, trillions-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -1036,9 +1139,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-yaa-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-o of ar. It calls below-1000-mm-o-lect, count-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-yaa-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-joined of ar. It calls below-1000-ff-joined-lect, count-joined-lect, trillions-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-maia of ar. It calls below-1000-ff-maia-lect, count-maia-lect, trillions-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-joined": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-lect, trillions-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-o of ar. It calls below-1000-mm-o-lect, count-o-lect, trillions-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-o-lect=;"},
@@ -1061,9 +1243,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-yaa-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-o of ar. It calls below-1000-ff-o-lect, count-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-lect, trillions-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-lect, trillions-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-m-yaa-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-lect, trillions-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-o of ar. It calls below-1000-ff-o-lect, count-o-lect, trillions-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-o-lect=;"},
@@ -1086,7 +1347,228 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-lect, trillions-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-lect, trillions-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-joined-o": {"source": "Moroccan Arabic (ary): the rule set cardinal-f-yaa-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-lect, trillions-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "trillions-lect": {"source": "Moroccan Arabic (ary): the rule set trillions of ar. It calls count-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-joined-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-joined of ar. It calls count-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-cldr-scale-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-cldr-scale of ar. It calls count-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "←%count-lect← مليون[ و→→];"},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "←%count-lect← مليار[ و→→];"}
+      ]},
+      "trillions-maia-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-maia of ar. It calls count-maia-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-joined-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-maia-joined of ar. It calls count-maia-joined-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-cldr-scale-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-maia-cldr-scale of ar. It calls count-maia-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "←%count-maia-lect← مليون[ و→→];"},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "←%count-maia-lect← مليار[ و→→];"}
+      ]},
+      "trillions-o-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-o of ar. It calls count-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-o-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-joined-o-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-joined-o of ar. It calls count-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-o-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-maia-o of ar. It calls count-maia-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-joined-o-lect": {"source": "Moroccan Arabic (ary): the rule set trillions-maia-joined-o of ar. It calls count-maia-joined-o-lect, unit-m-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-lect← مليار[ و→→];", "radix": 1000000000}
       ]},
       "unit-m-thousands-lect": {"source": "Moroccan Arabic (ary): the rule set unit-m of ar, with the words of the table: 10000 «عشر آلاف» (ary عشر آلاف {{ary-numeral|tr=ʕašr ʔālāf}})", "rules": [
         {"value": "1", "text": "واحد;"},
