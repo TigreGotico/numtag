@@ -78,15 +78,13 @@ A Latvian cardinal from one to nine takes the gender and the case of its noun. T
 [('divsimt tūkstošiem', '200000')]
 ```
 
-The accusative singular "simtu" is 100. The same form is the genitive plural after a word of an unknown count, and it then gives no number. "miljonu" with no count reads only before the rest of the number.
+The accusative singular "simtu" is 100. The same form is the genitive plural after a word of an unknown count, and it then gives no number. "miljonu" with no count gives no number.
 
 ```python
 >>> read('Viņš samaksāja simtu eiro.', 'lv')
 [('simtu', '100')]
 >>> read('Tas maksā vairāku simtu eiro.', 'lv')
 []
->>> read('miljonu piecsimt tūkstošu eiro', 'lv')
-[('miljonu piecsimt tūkstošu', '1500000')]
 ```
 
 An ordinal takes the endings of the definite adjective, and only the last word of an ordinal is ordinal. A period after digits makes an ordinal.

@@ -203,7 +203,36 @@
     "pats"
    ],
    "gender": "masculine",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viens ‘one’\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\". «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viens ‘one’\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\". «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienam",
@@ -213,7 +242,36 @@
     "pašam"
    ],
    "gender": "masculine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the masculine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the masculine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "viena",
@@ -223,7 +281,36 @@
     "pati",
     "paša"
    ],
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vien-s ‘one’ (M NOM SG), vien-a (F NOM SG)\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the form is the feminine nominative and the masculine genitive, so the entry names no gender. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vien-s ‘one’ (M NOM SG), vien-a (F NOM SG)\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the form is the feminine nominative and the masculine genitive, so the entry names no gender. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienu",
@@ -232,7 +319,36 @@
    "weak_before": [
     "pašu"
    ],
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the accusative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the accusative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienā",
@@ -241,7 +357,36 @@
    "weak_before": [
     "pašā"
    ],
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the locative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the locative of both genders. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienas",
@@ -251,7 +396,36 @@
     "pašas"
    ],
    "gender": "feminine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine genitive. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine genitive. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienai",
@@ -261,49 +435,252 @@
     "pašai"
    ],
    "gender": "feminine",
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vieni",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vieniem",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienus",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienos",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienām",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienās",
    "role": "unit",
    "value": "1",
    "ambiguous": true,
-   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous."
+   "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "divi",
@@ -315,7 +692,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divi ‘two’\". Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divi ‘two’\". Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "divas",
@@ -327,7 +733,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"div-as (F NOM PL)\". Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\": the feminine forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"div-as (F NOM PL)\". Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "divu",
@@ -338,7 +773,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"divi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_divi.txt): \"Nom. divi divas Ģen. divu divu Dat. diviem divām Akuz. divus divas Lok. divos divās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četri",
@@ -350,7 +814,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četri ‘four’\". Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četri ‘four’\". Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četras",
@@ -362,7 +855,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četr-as (F NOM PL)\". Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\": the feminine forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četr-as (F NOM PL)\". Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četru",
@@ -373,7 +895,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"četri\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_četri.txt): \"Nom. četri četras Ģen. četru četru Dat. četriem četrām Akuz. četrus četras Lok. četros četrās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "pieci",
@@ -385,7 +936,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"pieci ‘five’\". Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"pieci ‘five’\". Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "piecas",
@@ -397,7 +977,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\": the feminine forms."
+   "source": "Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "piecu",
@@ -408,7 +1017,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"pieci\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pieci.txt): \"Nom. pieci piecas Ģen. piecu piecu Dat. pieciem piecām Akuz. piecus piecas Lok. piecos piecās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "seši",
@@ -420,7 +1058,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"seši ‘six’\". Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"seši ‘six’\". Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "sešas",
@@ -432,7 +1099,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\": the feminine forms."
+   "source": "Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "sešu",
@@ -443,7 +1139,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"seši\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_seši.txt): \"Nom. seši sešas Ģen. sešu sešu Dat. sešiem sešām Akuz. sešus sešas Lok. sešos sešās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņi",
@@ -455,7 +1180,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"septiņi ‘seven’\". Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"septiņi ‘seven’\". Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņas",
@@ -467,7 +1221,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\": the feminine forms."
+   "source": "Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņu",
@@ -478,7 +1261,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"septiņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_septiņi.txt): \"Nom. septiņi septiņas Ģen. septiņu septiņu Dat. septiņiem septiņām Akuz. septiņus septiņas Lok. septiņos septiņās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņi",
@@ -490,7 +1302,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņi ‘eight’\". Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņi ‘eight’\". Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņas",
@@ -502,7 +1343,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\": the feminine forms."
+   "source": "Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņu",
@@ -513,7 +1383,36 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"astoņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_astoņi.txt): \"Nom. astoņi astoņas Ģen. astoņu astoņu Dat. astoņiem astoņām Akuz. astoņus astoņas Lok. astoņos astoņās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņi",
@@ -525,7 +1424,36 @@
      "lv.cardinal.masculine"
     ]
    },
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņi ‘nine’\". Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņi ‘nine’\". Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņas",
@@ -537,7 +1465,36 @@
      "lv.cardinal.feminine"
     ]
    },
-   "source": "Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\": the feminine forms."
+   "source": "Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\": the feminine forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņu",
@@ -548,59 +1505,320 @@
      "lv.cardinal.genitive"
     ]
    },
-   "source": "Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\": the genitive of both genders."
+   "source": "Tēzaurs.lv, \"deviņi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_deviņi.txt): \"Nom. deviņi deviņas Ģen. deviņu deviņu Dat. deviņiem deviņām Akuz. deviņus deviņas Lok. deviņos deviņās\": the genitive of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trīs",
    "role": "unit",
    "value": "3",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīs ‘three’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīs ‘three’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "triju",
    "role": "unit",
    "value": "3",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the genitive."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the genitive.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trim",
    "role": "unit",
    "value": "3",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the dative of both genders."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the dative of both genders.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trijiem",
    "role": "unit",
    "value": "3",
    "gender": "masculine",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the masculine dative."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the masculine dative.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trijos",
    "role": "unit",
    "value": "3",
    "gender": "masculine",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the masculine locative."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the masculine locative.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trijām",
    "role": "unit",
    "value": "3",
    "gender": "feminine",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the feminine dative."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the feminine dative.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trijās",
    "role": "unit",
    "value": "3",
    "gender": "feminine",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the feminine locative."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt), Table 2.16 \"Declension of the numeral trīs ‘three’\": \"trīs gadi ‘three years’\", \"triju gadu\", \"trim // trijiem gadiem\", \"trim // trijām dienām\", \"trīs // trijos gados\", \"trīs // trijās dienās\": the feminine locative.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "desmit",
    "role": "ten",
    "value": "10",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmits – desmit ‘ten’\": the form with no ending does not decline."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmits – desmit ‘ten’\": the form with no ending does not decline.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "desmits",
@@ -612,61 +1830,351 @@
    "word": "desmits",
    "role": "ten",
    "value": "10",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmits – desmit ‘ten’\": the form that declines."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmits – desmit ‘ten’\": the form that declines.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "vienpadsmit",
    "role": "ten",
    "value": "11",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vienpadsmit ‘eleven’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"11 vienpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vienpadsmit ‘eleven’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"11 vienpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "divpadsmit",
    "role": "ten",
    "value": "12",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divpadsmit ‘twelve’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"12 divpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divpadsmit ‘twelve’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"12 divpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trīspadsmit",
    "role": "ten",
    "value": "13",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīspadsmit ‘thirteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"13 trīspadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīspadsmit ‘thirteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"13 trīspadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četrpadsmit",
    "role": "ten",
    "value": "14",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četrpadsmit ‘fourteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"14 četrpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četrpadsmit ‘fourteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"14 četrpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "piecpadsmit",
    "role": "ten",
    "value": "15",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piecpadsmit ‘fifteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"15 piecpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piecpadsmit ‘fifteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"15 piecpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "sešpadsmit",
    "role": "ten",
    "value": "16",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"sešpadsmit ‘sixteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"16 sešpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"sešpadsmit ‘sixteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"16 sešpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņpadsmit",
    "role": "ten",
    "value": "17",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"septiņpadsmit ‘seventeen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"17 septiņpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"septiņpadsmit ‘seventeen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"17 septiņpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņpadsmit",
    "role": "ten",
    "value": "18",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņpadsmit ‘eighteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"18 astoņpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņpadsmit ‘eighteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"18 astoņpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņpadsmit",
    "role": "ten",
    "value": "19",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņpadsmit ‘nineteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"19 deviņpadsmit\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņpadsmit ‘nineteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"19 deviņpadsmit\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "desmiti",
@@ -702,73 +2210,421 @@
    "word": "divdesmit",
    "role": "ten",
    "value": "20",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"20 divdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"div;\" is the rule 2 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"20 divdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"div;\" is the rule 2 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trīsdesmit",
    "role": "ten",
    "value": "30",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"30 trīsdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"trīs;\" is the rule 3 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"30 trīsdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"trīs;\" is the rule 3 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četrdesmit",
    "role": "ten",
    "value": "40",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"40 četrdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"četr;\" is the rule 4 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"40 četrdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"četr;\" is the rule 4 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "piecdesmit",
    "role": "ten",
    "value": "50",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"50 piecdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"piec;\" is the rule 5 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"50 piecdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"piec;\" is the rule 5 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "sešdesmit",
    "role": "ten",
    "value": "60",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"60 sešdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"seš;\" is the rule 6 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"60 sešdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"seš;\" is the rule 6 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņdesmit",
    "role": "ten",
    "value": "70",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"70 septiņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"septiņ;\" is the rule 7 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"70 septiņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"septiņ;\" is the rule 7 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņdesmit",
    "role": "ten",
    "value": "80",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"80 astoņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"astoņ;\" is the rule 8 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"80 astoņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"astoņ;\" is the rule 8 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņdesmit",
    "role": "ten",
    "value": "90",
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"90 deviņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"deviņ;\" is the rule 9 of the prefixed forms."
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"90 deviņdesmit\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←desmit[ →→];\" is the rule 20, and \"deviņ;\" is the rule 9 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "simt",
    "role": "hundred",
    "value": "100",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt / simts ‘hundred’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt ‘one hundred’, divsimt ‘two hundred’, piecsimt ‘five hundred’\": the form with no ending does not decline."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt / simts ‘hundred’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt ‘one hundred’, divsimt ‘two hundred’, piecsimt ‘five hundred’\": the form with no ending does not decline.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "simts",
    "role": "hundred",
    "value": "100",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt / simts ‘hundred’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\"."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simt / simts ‘hundred’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\".",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "simta",
    "role": "hundred",
    "value": "100",
-   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the genitive singular."
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the genitive singular.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "simtam",
    "role": "hundred",
    "value": "100",
-   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the dative singular."
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the dative singular.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "simtu",
@@ -776,6 +2632,161 @@
    "context": [
     {
      "next": [
+      "vienā",
+      "vienam",
+      "vienai",
+      "vienas",
+      "vieniem",
+      "vienām",
+      "vienos",
+      "vienās",
+      "pirmajā",
+      "pirmajam",
+      "pirmajai",
+      "pirmajiem",
+      "pirmajām",
+      "pirmajos",
+      "pirmajās",
+      "otrajā",
+      "otrajam",
+      "otrajai",
+      "otrajiem",
+      "otrajām",
+      "otrajos",
+      "otrajās",
+      "trešajā",
+      "trešajam",
+      "trešajai",
+      "trešajiem",
+      "trešajām",
+      "trešajos",
+      "trešajās",
+      "ceturtajā",
+      "ceturtajam",
+      "ceturtajai",
+      "ceturtajiem",
+      "ceturtajām",
+      "ceturtajos",
+      "ceturtajās",
+      "piektajā",
+      "piektajam",
+      "piektajai",
+      "piektajiem",
+      "piektajām",
+      "piektajos",
+      "piektajās",
+      "sestajā",
+      "sestajam",
+      "sestajai",
+      "sestajiem",
+      "sestajām",
+      "sestajos",
+      "sestajās",
+      "septītajā",
+      "septītajam",
+      "septītajai",
+      "septītajiem",
+      "septītajām",
+      "septītajos",
+      "septītajās",
+      "astotajā",
+      "astotajam",
+      "astotajai",
+      "astotajiem",
+      "astotajām",
+      "astotajos",
+      "astotajās",
+      "devītajā",
+      "devītajam",
+      "devītajai",
+      "devītajiem",
+      "devītajām",
+      "devītajos",
+      "devītajās",
+      "desmitajā",
+      "desmitajam",
+      "desmitajai",
+      "desmitajiem",
+      "desmitajām",
+      "desmitajos",
+      "desmitajās",
+      "divdesmitajā",
+      "divdesmitajam",
+      "divdesmitajai",
+      "divdesmitajiem",
+      "divdesmitajām",
+      "divdesmitajos",
+      "divdesmitajās",
+      "trīsdesmitajā",
+      "trīsdesmitajam",
+      "trīsdesmitajai",
+      "trīsdesmitajiem",
+      "trīsdesmitajām",
+      "trīsdesmitajos",
+      "trīsdesmitajās",
+      "vienpadsmitajā",
+      "vienpadsmitajam",
+      "vienpadsmitajai",
+      "vienpadsmitajiem",
+      "vienpadsmitajām",
+      "vienpadsmitajos",
+      "vienpadsmitajās",
+      "divpadsmitajā",
+      "divpadsmitajam",
+      "divpadsmitajai",
+      "divpadsmitajiem",
+      "divpadsmitajām",
+      "divpadsmitajos",
+      "divpadsmitajās",
+      "trīspadsmitajā",
+      "trīspadsmitajam",
+      "trīspadsmitajai",
+      "trīspadsmitajiem",
+      "trīspadsmitajām",
+      "trīspadsmitajos",
+      "trīspadsmitajās",
+      "četrpadsmitajā",
+      "četrpadsmitajam",
+      "četrpadsmitajai",
+      "četrpadsmitajiem",
+      "četrpadsmitajām",
+      "četrpadsmitajos",
+      "četrpadsmitajās",
+      "piecpadsmitajā",
+      "piecpadsmitajam",
+      "piecpadsmitajai",
+      "piecpadsmitajiem",
+      "piecpadsmitajām",
+      "piecpadsmitajos",
+      "piecpadsmitajās",
+      "sešpadsmitajā",
+      "sešpadsmitajam",
+      "sešpadsmitajai",
+      "sešpadsmitajiem",
+      "sešpadsmitajām",
+      "sešpadsmitajos",
+      "sešpadsmitajās",
+      "septiņpadsmitajā",
+      "septiņpadsmitajam",
+      "septiņpadsmitajai",
+      "septiņpadsmitajiem",
+      "septiņpadsmitajām",
+      "septiņpadsmitajos",
+      "septiņpadsmitajās",
+      "astoņpadsmitajā",
+      "astoņpadsmitajam",
+      "astoņpadsmitajai",
+      "astoņpadsmitajiem",
+      "astoņpadsmitajām",
+      "astoņpadsmitajos",
+      "astoņpadsmitajās",
+      "deviņpadsmitajā",
+      "deviņpadsmitajam",
+      "deviņpadsmitajai",
+      "deviņpadsmitajiem",
+      "deviņpadsmitajām",
+      "deviņpadsmitajos",
+      "deviņpadsmitajās",
       "divu",
       "triju",
       "trim",
@@ -820,7 +2831,7 @@
      ],
      "then": "word",
      "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit or an ordinal in another case than the accusative belongs to another noun: «simtu vienā dienā» is a hundred in one day."
     },
     {
      "prev": [
@@ -835,6 +2846,33 @@
      ],
      "then": "word",
      "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": after a plural the form is the genitive plural, as in «desmitiem simtu»."
+    },
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
     }
    ],
    "value": "100",
@@ -898,49 +2936,281 @@
    "word": "divsimt",
    "role": "hundred",
    "value": "200",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divsimt ‘two hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"div;\" is the rule 2 of the prefixed forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divsimt ‘two hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"div;\" is the rule 2 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "trīssimt",
    "role": "hundred",
    "value": "300",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīssimt ‘three hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"trīs;\" is the rule 3 of the prefixed forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīssimt ‘three hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"trīs;\" is the rule 3 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "četrsimt",
    "role": "hundred",
    "value": "400",
-   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"četr;\" is the rule 4 of the prefixed forms."
+   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"četr;\" is the rule 4 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "piecsimt",
    "role": "hundred",
    "value": "500",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piecsimt ‘five hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"piec;\" is the rule 5 of the prefixed forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piecsimt ‘five hundred’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"piec;\" is the rule 5 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "sešsimt",
    "role": "hundred",
    "value": "600",
-   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"seš;\" is the rule 6 of the prefixed forms."
+   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"seš;\" is the rule 6 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "septiņsimt",
    "role": "hundred",
    "value": "700",
-   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"septiņ;\" is the rule 7 of the prefixed forms."
+   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"septiņ;\" is the rule 7 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "astoņsimt",
    "role": "hundred",
    "value": "800",
-   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"astoņ;\" is the rule 8 of the prefixed forms."
+   "source": "CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"astoņ;\" is the rule 8 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "deviņsimt",
    "role": "hundred",
    "value": "900",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņsimt piecdesmit trīs ‘nine hundred fifty-three’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"deviņ;\" is the rule 9 of the prefixed forms."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņsimt piecdesmit trīs ‘nine hundred fifty-three’\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"←%%spellout-prefixed←simt[ →→];\" is the rule 200, and \"deviņ;\" is the rule 9 of the prefixed forms.",
+   "context": [
+    {
+     "prev": [
+      "miljonu",
+      "miljardu",
+      "biljonu",
+      "triljonu",
+      "kvadriljonu"
+     ],
+     "next": [
+      "tūkstoši",
+      "tūkstošu",
+      "tūkstošus",
+      "miljonu",
+      "miljonus",
+      "miljardu",
+      "miljardus",
+      "simti",
+      "simtu",
+      "simtus",
+      "desmiti",
+      "desmitu",
+      "desmitus"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\". «miljonu piecsimt tūkstošu» is 1500000, and «piecsimt tūkstošu» is only a part of it."
+    }
+   ]
   },
   {
    "word": "tūkstoš",
@@ -1095,63 +3365,6 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
-   "word": "miljonu",
-   "role": "scale_numeral",
-   "rank": 1,
-   "weak_alone": true,
-   "context": [
-    {
-     "next": [
-      "divu",
-      "triju",
-      "trim",
-      "trijiem",
-      "trijām",
-      "trijos",
-      "trijās",
-      "diviem",
-      "divām",
-      "divos",
-      "divās",
-      "četru",
-      "četriem",
-      "četrām",
-      "četros",
-      "četrās",
-      "piecu",
-      "pieciem",
-      "piecām",
-      "piecos",
-      "piecās",
-      "sešu",
-      "sešiem",
-      "sešām",
-      "sešos",
-      "sešās",
-      "septiņu",
-      "septiņiem",
-      "septiņām",
-      "septiņos",
-      "septiņās",
-      "astoņu",
-      "astoņiem",
-      "astoņām",
-      "astoņos",
-      "astoņās",
-      "deviņu",
-      "deviņiem",
-      "deviņām",
-      "deviņos",
-      "deviņās"
-     ],
-     "then": "word",
-     "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
-    }
-   ],
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
-  },
-  {
    "word": "miljonā",
    "role": "scale_noun",
    "rank": 1,
@@ -1209,63 +3422,6 @@
    "value": 9,
    "plural": true,
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
-  },
-  {
-   "word": "miljardu",
-   "role": "scale_numeral",
-   "value": 9,
-   "weak_alone": true,
-   "context": [
-    {
-     "next": [
-      "divu",
-      "triju",
-      "trim",
-      "trijiem",
-      "trijām",
-      "trijos",
-      "trijās",
-      "diviem",
-      "divām",
-      "divos",
-      "divās",
-      "četru",
-      "četriem",
-      "četrām",
-      "četros",
-      "četrās",
-      "piecu",
-      "pieciem",
-      "piecām",
-      "piecos",
-      "piecās",
-      "sešu",
-      "sešiem",
-      "sešām",
-      "sešos",
-      "sešās",
-      "septiņu",
-      "septiņiem",
-      "septiņām",
-      "septiņos",
-      "septiņās",
-      "astoņu",
-      "astoņiem",
-      "astoņām",
-      "astoņos",
-      "astoņās",
-      "deviņu",
-      "deviņiem",
-      "deviņām",
-      "deviņos",
-      "deviņās"
-     ],
-     "then": "word",
-     "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
-    }
-   ],
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
   },
   {
    "word": "miljardā",
@@ -1327,63 +3483,6 @@
    "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
-   "word": "triljonu",
-   "role": "scale_numeral",
-   "rank": 3,
-   "weak_alone": true,
-   "context": [
-    {
-     "next": [
-      "divu",
-      "triju",
-      "trim",
-      "trijiem",
-      "trijām",
-      "trijos",
-      "trijās",
-      "diviem",
-      "divām",
-      "divos",
-      "divās",
-      "četru",
-      "četriem",
-      "četrām",
-      "četros",
-      "četrās",
-      "piecu",
-      "pieciem",
-      "piecām",
-      "piecos",
-      "piecās",
-      "sešu",
-      "sešiem",
-      "sešām",
-      "sešos",
-      "sešās",
-      "septiņu",
-      "septiņiem",
-      "septiņām",
-      "septiņos",
-      "septiņās",
-      "astoņu",
-      "astoņiem",
-      "astoņām",
-      "astoņos",
-      "astoņās",
-      "deviņu",
-      "deviņiem",
-      "deviņām",
-      "deviņos",
-      "deviņās"
-     ],
-     "then": "word",
-     "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
-    }
-   ],
-   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
-  },
-  {
    "word": "triljonā",
    "role": "scale_noun",
    "rank": 3,
@@ -1443,63 +3542,6 @@
    "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
-   "word": "biljonu",
-   "role": "scale_numeral",
-   "rank": 2,
-   "weak_alone": true,
-   "context": [
-    {
-     "next": [
-      "divu",
-      "triju",
-      "trim",
-      "trijiem",
-      "trijām",
-      "trijos",
-      "trijās",
-      "diviem",
-      "divām",
-      "divos",
-      "divās",
-      "četru",
-      "četriem",
-      "četrām",
-      "četros",
-      "četrās",
-      "piecu",
-      "pieciem",
-      "piecām",
-      "piecos",
-      "piecās",
-      "sešu",
-      "sešiem",
-      "sešām",
-      "sešos",
-      "sešās",
-      "septiņu",
-      "septiņiem",
-      "septiņām",
-      "septiņos",
-      "septiņās",
-      "astoņu",
-      "astoņiem",
-      "astoņām",
-      "astoņos",
-      "astoņās",
-      "deviņu",
-      "deviņiem",
-      "deviņām",
-      "deviņos",
-      "deviņās"
-     ],
-     "then": "word",
-     "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
-    }
-   ],
-   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
-  },
-  {
    "word": "biljonā",
    "role": "scale_noun",
    "rank": 2,
@@ -1557,63 +3599,6 @@
    "rank": 4,
    "plural": true,
    "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
-  },
-  {
-   "word": "kvadriljonu",
-   "role": "scale_numeral",
-   "rank": 4,
-   "weak_alone": true,
-   "context": [
-    {
-     "next": [
-      "divu",
-      "triju",
-      "trim",
-      "trijiem",
-      "trijām",
-      "trijos",
-      "trijās",
-      "diviem",
-      "divām",
-      "divos",
-      "divās",
-      "četru",
-      "četriem",
-      "četrām",
-      "četros",
-      "četrās",
-      "piecu",
-      "pieciem",
-      "piecām",
-      "piecos",
-      "piecās",
-      "sešu",
-      "sešiem",
-      "sešām",
-      "sešos",
-      "sešās",
-      "septiņu",
-      "septiņiem",
-      "septiņām",
-      "septiņos",
-      "septiņās",
-      "astoņu",
-      "astoņiem",
-      "astoņām",
-      "astoņos",
-      "astoņās",
-      "deviņu",
-      "deviņiem",
-      "deviņām",
-      "deviņos",
-      "deviņās"
-     ],
-     "then": "word",
-     "starts": true,
-     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
-    }
-   ],
-   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
   },
   {
    "word": "kvadriljonā",
@@ -2644,6 +4629,11 @@
    "word": "daudzās",
    "role": "vague_quantifier",
    "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudz",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudz\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudz.txt): \"Nenoteiktā, (samērā) lielā daudzumā.\""
   },
   {
    "word": "daži",

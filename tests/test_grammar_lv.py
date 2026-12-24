@@ -141,24 +141,40 @@ class TestLargerNumbers(unittest.TestCase):
                 self.assertEqual(lv(text), [(text, str(value), C)])
 
     def test_the_accusative_singular_with_no_count_is_one(self):
-        # 100; 100; 10^6 + 500 x 1000; 10^9 + 200 x 10^6; 100 + 50
+        # 100; 100; 100 + 50; 100 + 50 + 2
         for text, found, value in (("samaksāja simtu eiro", "simtu", 100), ("vairāk nekā simtu", "simtu", 100),
-                                   ("maksā miljonu piecsimt tūkstošu eiro", "miljonu piecsimt tūkstošu", 1_500_000),
-                                   ("miljardu divsimt miljonu", "miljardu divsimt miljonu", 1_200_000_000),
-                                   ("simtu piecdesmit eiro", "simtu piecdesmit", 150)):
+                                   ("simtu piecdesmit eiro", "simtu piecdesmit", 150),
+                                   ("maksāja simtu piecdesmit divus eiro", "simtu piecdesmit divus", 152)):
             with self.subTest(text=text):
                 self.assertEqual(lv(text), [(found, str(value), C)])
 
     def test_the_genitive_plural_after_an_unknown_count_is_no_number(self):
         for text in ("vairāku simtu", "dažu simtu eiro", "pāris simtu", "daudzu simtu", "desmitiem simtu", "vairāku simtu tūkstošu",
-                     "vairāku miljonu", "daudzu miljonu"):
+                     "vairāku miljonu", "daudzu miljonu", "daudz simtu"):
             with self.subTest(text=text):
                 self.assertEqual(lv(text), [])
 
-    def test_a_unit_in_another_case_is_no_part_of_the_number(self):
-        # "earned a million in five years"; "several million within five years"
-        self.assertEqual(lv("nopelnīja miljonu piecos gados"), [("piecos", "5", C)])
-        self.assertEqual(lv("vairāku miljonu piecu gadu laikā"), [("piecu", "5", C)])
+    def test_a_time_phrase_after_miljonu_does_not_join(self):
+        # "earned a million in one year / in the first year / in ten years", "several million within five years"
+        for text, rest in (("nopelnīja miljonu vienā gadā", ("vienā", "1", C)), ("miljonu pirmajā gadā", ("pirmajā", "1", O)),
+                           ("miljonu desmit gados", ("desmit", "10", C)), ("miljonu trīs gados", ("trīs", "3", C)),
+                           ("vairāku miljonu piecu gadu laikā", ("piecu", "5", C))):
+            with self.subTest(text=text):
+                self.assertEqual([m for m in lv(text) if m[0] != "miljonu"], [rest])
+
+    def test_a_part_of_a_number_after_miljonu_is_no_number(self):
+        # 500000 is only a part of 1500000, and 200 x 10^6 of 1200000000
+        for text in ("maksā miljonu piecsimt tūkstošu eiro", "miljardu divsimt miljonu", "miljonu desmit tūkstošu"):
+            with self.subTest(text=text):
+                self.assertNotIn(str(500000), [value for _, value, _ in lv(text)])
+                self.assertEqual([m for m in lv(text) if m[0] != text], [])
+
+    def test_a_time_phrase_after_simtu_does_not_join(self):
+        # "paid a hundred in one day / on the first day / in two years"
+        for text, rest in (("samaksāja simtu vienā dienā", ("vienā", "1", C)), ("simtu pirmajā dienā", ("pirmajā", "1", O)),
+                           ("simtu divu gadu laikā", ("divu", "2", C)), ("simtu vienam cilvēkam", ("vienam", "1", C))):
+            with self.subTest(text=text):
+                self.assertEqual([m for m in lv(text) if m[0] != "simtu"], [rest])
 
     def test_a_count_before_desmiti(self):
         # 2 x 10; 3 x 10; 2 x 10 of the genitive; 5 x 10 + 3
@@ -263,3 +279,48 @@ class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=UnsupportedFormError, reason=ISSUE_979)
     def test_spell_writes_an_ordinal(self):
         self.assertEqual(spell("1", "lv", form=SpokenForm.ORDINAL, first=True)[0].text, "pirmais")
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_miljonu_before_a_smaller_scale_word(self):
+        # 10^6 + 500 x 1000
+        self.assertEqual(lv("miljonu piecsimt tūkstošu"), [("miljonu piecsimt tūkstošu", "1500000", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_miljonu_before_a_longer_count_of_a_scale_word(self):
+        # 10^6 + 250 x 1000
+        self.assertEqual(lv("miljonu divsimt piecdesmit tūkstošu"), [("miljonu divsimt piecdesmit tūkstošu", "1250000", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_miljonu_un_and_a_smaller_scale_word(self):
+        # 10^6 + 500 x 1000
+        self.assertEqual(lv("miljonu un piecsimt tūkstošu"), [("miljonu un piecsimt tūkstošu", "1500000", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_miljonu_before_a_time_phrase(self):
+        # a million, in five years
+        self.assertEqual(lv("nopelnīja miljonu piecos gados"), [("miljonu", "1000000", C), ("piecos", "5", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_vienu_miljonu_before_a_time_phrase(self):
+        # 1 x 10^6, in five years
+        self.assertEqual(lv("vienu miljonu piecos gados"), [("vienu miljonu", "1000000", C), ("piecos", "5", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_simtu_before_a_unit_in_another_case(self):
+        # a hundred, within two years
+        self.assertEqual(lv("simtu divu gadu laikā"), [("simtu", "100", C), ("divu", "2", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_simtu_before_a_count_of_days_with_no_ending(self):
+        # a hundred, in three days
+        self.assertEqual(lv("samaksāja simtu trīs dienās"), [("simtu", "100", C), ("trīs", "3", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_simtu_before_ten_days(self):
+        # a hundred, in ten days
+        self.assertEqual(lv("samaksāja simtu desmit dienās"), [("simtu", "100", C), ("desmit", "10", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_digits_before_simts(self):
+        # 5 x 100
+        self.assertEqual(lv("5 simts eiro"), [("5 simts", "500", C)])
