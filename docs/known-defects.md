@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-246 strict xfails name 119 open issues.
+247 strict xfails name 119 open issues.
 
 ### ar
 
@@ -354,6 +354,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divdesmit vienā miljonā` | `[('divdesmit vienā miljonā', '21000000', 'cardinal')]` | `[('divdesmit vienā miljonā', '21000000', 'ordinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_compound_count_before_a_locative_singular` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divi ar pus` | `[('divi ar pus', '2.5', 'fraction')]` | `[('divi', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pus` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `sešus ar pusi gadus` | `[('sešus ar pusi', '6.5', 'fraction')]` | `[('sešus', '6', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pusi` |

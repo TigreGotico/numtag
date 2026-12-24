@@ -235,6 +235,11 @@ class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
         self.assertEqual(lv("pusotrs simts"), [("pusotrs simts", "150", C)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
+    def test_a_compound_count_before_a_locative_singular(self):
+        # 21 x 10^6, a cardinal
+        self.assertEqual(lv("divdesmit vienā miljonā"), [("divdesmit vienā miljonā", "21000000", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
     def test_the_ordinal_of_a_compound_thousand(self):
         self.assertEqual(lv("divtūkstošais"), [("divtūkstošais", "2000", O)])
 
