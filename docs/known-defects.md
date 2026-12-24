@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+241 strict xfails name 119 open issues.
 
 ### ar
 
@@ -260,6 +260,13 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr-FR | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#687](https://github.com/TigreGotico/numtag/issues/687) | fr-FR | `un onzième de la somme` | `[('un onzième', '1/11')]` | `[('un', '1'), ('onzième', '11')]` | `tests/test_open_issues_fr.py::test_un_onzieme_de_la_somme_is_one_eleventh` |
 | [#880](https://github.com/TigreGotico/numtag/issues/880) | fr-FR | `trente et un virgule huit cent vingt-deux` | `[('31.822', (0, 41))]` | `[('3180', (0, 30)), ('22', (31, 41))] from [('trente et un virgule huit cent', '3180'), ('vingt-deux', '22')]` | `tests/test_writer.py::TestFrench::test_issue_880_decimals_as_one_number_with_hundreds_read_back` |
+
+### ga
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#980](https://github.com/TigreGotico/numtag/issues/980) | ga | `náid (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'ga': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestIrish::test_0_to_100_reads_back` |
+| [#980](https://github.com/TigreGotico/numtag/issues/980) | ga | `spell('1000')` | `no error` | `OutOfRangeError: ga: no words name a number above 999` | `tests/test_writer_rbnf.py::TestIrish::test_1000_to_999999` |
 
 ### gl
 

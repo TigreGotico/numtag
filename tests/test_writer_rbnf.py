@@ -1,14 +1,15 @@
 """The writers of scripts/writer_rbnf.py spell what the ICU rules of their CLDR RBNF file give.
 
 Each expected text comes from the rule text of scripts/cldr/<lang>.xml, read by hand with the rules of ICU.
+The expected texts of a class that names a grammar come from that grammar.
 """
 import unittest
 from fractions import Fraction
 
 import pytest
 
-from numtag import (OutOfRangeError, SpokenForm, UnsupportedFormError, capabilities, languages, spell, tag_numbers,
-                    writer_languages)
+from numtag import (OutOfRangeError, SpokenForm, UnsupportedFormError, UnsupportedLanguageError, capabilities,
+                    languages, spell, tag_numbers, writer_languages)
 
 ZWSP = "​"
 
@@ -264,6 +265,63 @@ def reads_back(lang: str, value: str, **options) -> bool:
 
 
 READ_BACK = [str(n) for n in [*range(1001), -1, -5, -21, 2000, 21000, 10 ** 6 * 2, 10 ** 9 * 22]]
+
+
+class TestIrish(unittest.TestCase):
+    """The words that Gramadach na Gaeilge: An Caighdeán Oifigiúil (2017) prints for a number with no noun, § 9.2."""
+
+    def test_0_to_19(self):
+        # table 9A, p. 142; "náid" is the first of its two words for 0
+        self.assertEqual(texts("ga", [str(n) for n in range(20)]), [
+            "náid", "a haon", "a dó", "a trí", "a ceathair", "a cúig", "a sé", "a seacht", "a hocht", "a naoi", "a deich",
+            "a haon déag", "a dó dhéag", "a trí déag", "a ceathair déag", "a cúig déag", "a sé déag", "a seacht déag",
+            "a hocht déag", "a naoi déag"])
+
+    def test_20_to_99(self):
+        # table 9B, p. 142: the tens have no particle, and the unit after a ten has it
+        self.assertEqual(texts("ga", [str(n) for n in range(20, 30)]), [
+            "fiche", "fiche a haon", "fiche a dó", "fiche a trí", "fiche a ceathair", "fiche a cúig", "fiche a sé",
+            "fiche a seacht", "fiche a hocht", "fiche a naoi"])
+        printed = {"30": "tríocha", "34": "tríocha a ceathair", "40": "daichead", "47": "daichead a seacht", "50": "caoga",
+                   "51": "caoga a haon", "60": "seasca", "65": "seasca a cúig", "70": "seachtó", "78": "seachtó a hocht",
+                   "80": "ochtó", "82": "ochtó a dó", "90": "nócha", "96": "nócha a sé"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_every_ten_takes_the_unit_of_the_twenties(self):
+        tens = {30: "tríocha", 40: "daichead", 50: "caoga", 60: "seasca", 70: "seachtó", 80: "ochtó", 90: "nócha"}
+        units = ["a haon", "a dó", "a trí", "a ceathair", "a cúig", "a sé", "a seacht", "a hocht", "a naoi"]
+        for ten, word in tens.items():
+            self.assertEqual(texts("ga", [str(ten + n) for n in range(1, 10)]), [f"{word} {unit}" for unit in units])
+
+    def test_100_to_999(self):
+        # tables 9C and 9D, p. 143
+        printed = {"100": "céad", "103": "céad a trí", "115": "céad a cúig déag", "120": "céad fiche",
+                   "181": "céad ochtó a haon", "200": "dhá chéad", "273": "dhá chéad seachtó a trí",
+                   "355": "trí chéad caoga a cúig", "446": "ceithre chéad daichead a sé", "519": "cúig chéad a naoi déag",
+                   "657": "sé chéad caoga a seacht", "734": "seacht gcéad tríocha a ceathair",
+                   "818": "ocht gcéad a hocht déag", "999": "naoi gcéad nócha a naoi"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_a_decimal_reads_ponc_and_each_digit(self):
+        # § 9.7 (a), p. 168
+        self.assertEqual(texts("ga", ["1.7", "22.4", "84.22"]),
+                         ["a haon ponc a seacht", "fiche a dó ponc a ceathair", "ochtó a ceathair ponc a dó a dó"])
+
+    def test_the_cardinal_stops_at_999(self):
+        with self.assertRaises(OutOfRangeError):
+            spell("1000", "ga")
+
+    @pytest.mark.xfail(strict=True, raises=OutOfRangeError, reason="https://github.com/TigreGotico/numtag/issues/980")
+    def test_1000_to_999999(self):
+        # tables 9D and 9E, pp. 143-144; from 20000 the words of the second column, "Córas na Maoluimhreacha"
+        printed = {"1000": "míle", "1001": "míle a haon", "1126": "míle, céad fiche a sé",
+                   "2915": "dhá mhíle, naoi gcéad a cúig déag", "7460": "seacht míle, ceithre chéad seasca",
+                   "38482": "tríocha a hocht míle, ceithre chéad ochtó a dó"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    @pytest.mark.xfail(strict=True, raises=UnsupportedLanguageError, reason="https://github.com/TigreGotico/numtag/issues/980")
+    def test_0_to_100_reads_back(self):
+        self.assertEqual([n for n in range(101) if not reads_back("ga", str(n))], [])
 
 
 class TestReadBack(unittest.TestCase):

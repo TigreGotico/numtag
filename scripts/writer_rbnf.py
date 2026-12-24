@@ -48,7 +48,8 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
+MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"), "ga": ("↑↑↑", "↑↑↑"),
+         "hy": (",", " "),
          "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
@@ -90,6 +91,8 @@ MT_TENS = ("the unit before a ten is the counting form, also before a noun and b
 MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_cardinal = \"[[tliet]] [[mitt]]\", }}', and the same "
                "for 400 to 900. Laws of Malta, chapter 9: «ħames mitt euro», «ħames mitt elf»; ten chapters hold 68 «mitt» and no "
                f"«mija» directly before a noun, «elf» or «miljun» ({MT_LAWS})")
+GA_GRAMMAR = ("Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; "
+              "Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf)")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
@@ -109,6 +112,20 @@ TABLE = {
                            "cardinal does")}},
     "fil": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
             "scale": ("short", "«bilyón» is 10^9 and «trilyón» 10^12, the short scale")},
+    "ga": {"cldr": 47, "cardinal": "spellout-numbering", "ordinal": None,
+           "scale": ("short", "«billiún» is 10^9 and «trilliún» 10^12, the short scale"),
+           "replace": {"a náid": ("náid", GA_GRAMMAR + ", § 9.2.1 (a), p. 142: \"Cuirtear an mhír a roimh uimhreacha ó 1–19\", "
+                                  "and table 9A: \"0–10 náid/neamhní, a haon, a dó, a trí\": the zero takes no particle")},
+           "decimal_text": ("←← ponc →→;", GA_GRAMMAR + ", § 9.7 (a), p. 168: \"1.7 – a haon ponc a seacht; 22.4 – fiche a dó "
+                            "ponc a ceathair; 84.22 – ochtó a ceathair ponc a dó a dó\". CLDR writes «pointe»"),
+           "maximum": {"cardinal": ("999", GA_GRAMMAR + ", tables 9D and 9E, pp. 143-144, print \"1,001 míle a haon\" and "
+                                    "\"38,482 ocht míle is tríocha, ceithre chéad ochtó a dó\", where the CLDR rules write "
+                                    "«míle, a haon» and «tríocha is ocht míle, ceithre chéad ochtó a dó». The cardinal "
+                                    "stops at 999")},
+           "note": ("The rule set is the counting form, the number with no noun: " + GA_GRAMMAR + ", § 9.2, p. 142: \"Tugtar "
+                    "maoluimhir ar uimhir a úsáidtear i gcomhaireamh lom\", \"a haon; a trí déag\". Tables 9A, 9B and 9D print "
+                    "the same words as the CLDR rules from 1 to 999. The numbers before a noun (dhá, ceithre) are no part of "
+                    "the block. The XML has no ordinal rule set")},
     "hy": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
            "scale": ("long", "«միլիար» is 10^9 and «բիլիօն» 10^12, the long scale")},
     "ka": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,

@@ -5,12 +5,12 @@
   "fractions",
   "writer"
  ],
- "lexicons": 77,
+ "lexicons": 78,
  "totals": {
   "cardinals": 67,
   "ordinals": 66,
   "fractions": 64,
-  "writer": 77
+  "writer": 78
  },
  "rows": [
   {
@@ -270,6 +270,13 @@
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "ga",
+   "cardinals": false,
+   "ordinals": false,
+   "fractions": false,
    "writer": true
   },
   {

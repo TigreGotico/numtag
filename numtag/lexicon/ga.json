@@ -1,0 +1,197 @@
+{
+  "format_version": 36,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering \"1000000000: ←%%billions←[, →%spellout-numbering→];\", \"1000000000000: ←%%trillions←[, →%spellout-numbering→];\": «billiún» is 10^9 and «trilliún» 10^12, the short scale."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/ga.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
+    "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/ga.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF ga.xml (CLDR version 47) (scripts/cldr/ga.xml). The rule set is the counting form, the number with no noun: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2, p. 142: \"Tugtar maoluimhir ar uimhir a úsáidtear i gcomhaireamh lom\", \"a haon; a trí déag\". Tables 9A, 9B and 9D print the same words as the CLDR rules from 1 to 999. The numbers before a noun (dhá, ceithre) are no part of the block. The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-numbering": {"source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering, without the decimal rule, the special rules and the digit fallback. «a náid» is «náid»: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.1 (a), p. 142: \"Cuirtear an mhír a roimh uimhreacha ó 1–19\", and table 9A: \"0–10 náid/neamhní, a haon, a dó, a trí\": the zero takes no particle", "rules": [
+        {"value": "-x", "text": "míneas →→;"},
+        {"value": "0", "text": "náid;"},
+        {"value": "1", "text": "a haon;"},
+        {"value": "2", "text": "a dó;"},
+        {"value": "3", "text": "a trí;"},
+        {"value": "4", "text": "a ceathair;"},
+        {"value": "5", "text": "a cúig;"},
+        {"value": "6", "text": "a sé;"},
+        {"value": "7", "text": "a seacht;"},
+        {"value": "8", "text": "a hocht;"},
+        {"value": "9", "text": "a naoi;"},
+        {"value": "10", "text": "a deich;"},
+        {"value": "11", "text": "→→ déag;"},
+        {"value": "12", "text": "→→ dhéag;"},
+        {"value": "13", "text": "→→ déag;"},
+        {"value": "20", "text": "fiche[ →→];"},
+        {"value": "30", "text": "tríocha[ →→];"},
+        {"value": "40", "text": "daichead[ →→];"},
+        {"value": "50", "text": "caoga[ →→];"},
+        {"value": "60", "text": "seasca[ →→];"},
+        {"value": "70", "text": "seachtó[ →→];"},
+        {"value": "80", "text": "ochtó[ →→];"},
+        {"value": "90", "text": "nócha[ →→];"},
+        {"value": "100", "text": "←%hundreds←[→%is-number→];"},
+        {"value": "1000", "text": "←%thousands←[, →%spellout-numbering→];"},
+        {"value": "1000000", "text": "←%millions←[, →%spellout-numbering→];"},
+        {"value": "1000000000", "text": "←%billions←[, →%spellout-numbering→];"},
+        {"value": "1000000000000", "text": "←%trillions←[, →%spellout-numbering→];"},
+        {"value": "1000000000000000", "text": "←%quadrillions←[, →%spellout-numbering→];"}
+      ]},
+      "is-number": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-number, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " is =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]},
+      "is-numberp": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-numberp, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " is =%numberp=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " =%numberp=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]},
+      "numberp": {"source": "CLDR RBNF ga.xml (CLDR version 47), %numberp, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "=%spellout-cardinal-prefixpart=;"},
+        {"value": "12", "text": "dó dhéag;"},
+        {"value": "13", "text": "=%spellout-cardinal-prefixpart= déag;"},
+        {"value": "20", "text": "=%spellout-cardinal-prefixpart=;"}
+      ]},
+      "spellout-cardinal-prefixpart": {"source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-cardinal-prefixpart, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "náid;"},
+        {"value": "1", "text": "aon;"},
+        {"value": "2", "text": "dhá;"},
+        {"value": "3", "text": "trí;"},
+        {"value": "4", "text": "ceithre;"},
+        {"value": "5", "text": "cúig;"},
+        {"value": "6", "text": "sé;"},
+        {"value": "7", "text": "seacht;"},
+        {"value": "8", "text": "ocht;"},
+        {"value": "9", "text": "naoi;"},
+        {"value": "10", "text": "deich;"},
+        {"value": "11", "text": "→→;"},
+        {"value": "20", "text": "fiche[ is →→];"},
+        {"value": "30", "text": "tríocha[ is →→];"},
+        {"value": "40", "text": "daichead[ is →→];"},
+        {"value": "50", "text": "caoga[ is →→];"},
+        {"value": "60", "text": "seasca[ is →→];"},
+        {"value": "70", "text": "seachtó[ is →→];"},
+        {"value": "80", "text": "ochtó[ is →→];"},
+        {"value": "90", "text": "nócha[ is →→];"},
+        {"value": "100", "text": "←%hundreds←[→%is-numberp→];"},
+        {"value": "1000", "text": "←%thousands←[, →%numberp→];"},
+        {"value": "1000000", "text": "←%millions←[, →%numberp→];"},
+        {"value": "1000000000", "text": "←%billions←[, →%numberp→];"},
+        {"value": "1000000000000", "text": "←%trillions←[, →%numberp→];"},
+        {"value": "1000000000000000", "text": "←%quadrillions←[, →%numberp→];"}
+      ]},
+      "is": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " is;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": ";"},
+        {"value": "10", "text": "→→;"}
+      ]},
+      "hundreds": {"source": "CLDR RBNF ga.xml (CLDR version 47), %hundreds, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "céad;"},
+        {"value": "2", "text": "dhá chéad;"},
+        {"value": "3", "text": "trí chéad;"},
+        {"value": "4", "text": "ceithre chéad;"},
+        {"value": "5", "text": "cúig chéad;"},
+        {"value": "6", "text": "sé chéad;"},
+        {"value": "7", "text": "seacht gcéad;"},
+        {"value": "8", "text": "ocht gcéad;"},
+        {"value": "9", "text": "naoi gcéad;"}
+      ]},
+      "thousands": {"source": "CLDR RBNF ga.xml (CLDR version 47), %thousands, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "míle;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%thousandp=;"},
+        {"value": "100", "text": "←%hundreds←→%is-thousands→;"}
+      ]},
+      "thousandp": {"source": "CLDR RBNF ga.xml (CLDR version 47), %thousandp, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "2", "text": "=%thousand=;"},
+        {"value": "11", "text": "=%thousand= dhéag;"},
+        {"value": "20", "text": "=%thousand=;"}
+      ]},
+      "thousand": {"source": "CLDR RBNF ga.xml (CLDR version 47), %thousand, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "míle;"},
+        {"value": "1", "text": "mhíle;"},
+        {"value": "7", "text": "míle;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "is-thousands": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-thousands, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " =%thousand=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " is =%spellout-cardinal-prefixpart= =%thousand=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "11", "text": " is =%thousands=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": "=%is= =%thousands=;"}
+      ]},
+      "millions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %millions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "milliún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%millionsp=;"},
+        {"value": "100", "text": "←%hundreds←→%is-millions→;"}
+      ]},
+      "millionsp": {"source": "CLDR RBNF ga.xml (CLDR version 47), %millionsp, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "2", "text": "=%million=;"},
+        {"value": "11", "text": "=%million= déag;"},
+        {"value": "20", "text": "=%million=;"}
+      ]},
+      "million": {"source": "CLDR RBNF ga.xml (CLDR version 47), %million, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "milliún;"},
+        {"value": "1", "text": "mhilliún;"},
+        {"value": "7", "text": "milliún;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "is-millions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-millions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " =%million=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " is =%spellout-cardinal-prefixpart= =%million=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "11", "text": " is =%millions=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": "=%is= =%millions=;"}
+      ]},
+      "billions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %billions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "billiún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= billiún;"},
+        {"value": "11", "text": "=%spellout-cardinal-prefixpart= billiún déag;"},
+        {"value": "20", "text": "=%spellout-cardinal-prefixpart= billiún;"},
+        {"value": "100", "text": "←%hundreds←→%is-billions→;"}
+      ]},
+      "is-billions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-billions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " billiún;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " is =%spellout-cardinal-prefixpart= billiún;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "11", "text": " is =%billions=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": "=%is= =%billions=;"}
+      ]},
+      "trillions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %trillions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "thrilliún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%trillionsp=;"},
+        {"value": "100", "text": "←%hundreds←→%is-trillions→;"}
+      ]},
+      "trillionsp": {"source": "CLDR RBNF ga.xml (CLDR version 47), %trillionsp, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "2", "text": "=%trillion=;"},
+        {"value": "11", "text": "=%trillion= déag;"},
+        {"value": "20", "text": "=%trillion=;"}
+      ]},
+      "trillion": {"source": "CLDR RBNF ga.xml (CLDR version 47), %trillion, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "dtrilliún;"},
+        {"value": "1", "text": "thrilliún;"},
+        {"value": "7", "text": "dtrilliún;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "is-trillions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-trillions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " =%trillion=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " is =%spellout-cardinal-prefixpart= =%trillion=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "11", "text": " is =%trillions=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": "=%is= =%trillions=;"}
+      ]},
+      "quadrillions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %quadrillions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "quadrilliún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= quadrilliún;"},
+        {"value": "11", "text": "=%spellout-cardinal-prefixpart= quadrilliún déag;"},
+        {"value": "20", "text": "=%spellout-cardinal-prefixpart= quadrilliún;"},
+        {"value": "100", "text": "←%hundreds←→%is-quadrillions→;"}
+      ]},
+      "is-quadrillions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-quadrillions, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " quadrilliún;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " is =%spellout-cardinal-prefixpart= quadrilliún;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "11", "text": " is =%quadrillions=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": "=%is= =%quadrillions=;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-numbering", "reason": "standard", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering. Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), tables 9D and 9E, pp. 143-144, print \"1,001 míle a haon\" and \"38,482 ocht míle is tríocha, ceithre chéad ochtó a dó\", where the CLDR rules write «míle, a haon» and «tríocha is ocht míle, ceithre chéad ochtó a dó». The cardinal stops at 999"}], "maximum": "999"}},
+    "decimal": {"word": "ponc", "places": 3, "read": "digits", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.7 (a), p. 168: \"1.7 – a haon ponc a seacht; 22.4 – fiche a dó ponc a ceathair; 84.22 – ochtó a ceathair ponc a dó a dó\". CLDR writes «pointe» \"x.x: ←← ponc →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
+}
