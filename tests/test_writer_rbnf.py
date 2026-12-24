@@ -285,11 +285,35 @@ class TestWelsh(unittest.TestCase):
         for ten, word in tens.items():
             self.assertEqual(texts("cy", [str(ten + n) for n in range(10)]), [word] + [f"{word} {unit}" for unit in units])
 
-    def test_100_and_the_end(self):
-        # "100, cant, cann"
-        self.assertEqual(texts("cy", ["100"]), ["cant"])
+    def test_100_to_999(self):
+        # "100, cant, cann"; Mathemateg bob dydd 1, section 1.3: the groups of 711 106, 765 228, 7 406 894, 1 655 501,
+        # 3 487 887 and 608 910; "376, tri chant", Morris Jones, § 154 iii (3)
+        printed = {"100": "cant", "106": "un cant a chwech", "228": "dau gant a dau ddeg wyth",
+                   "487": "pedwar cant ac wyth deg saith",
+                   "501": "pum cant ac un", "711": "saith cant ac un deg un", "887": "wyth cant ac wyth deg saith",
+                   "894": "wyth cant a naw deg pedwar", "910": "naw cant a deg", "300": "tri chant", "600": "chwe chant"}
+        self.assertEqual(texts("cy", list(printed)), list(printed.values()))
+
+    def test_the_aspirate_mutation_after_a_hundred(self):
+        # "a phum deg pum" in the course, "a thri ar hugain" and "a phedwar ugain" in the Arddulliadur
+        written = {"103": "un cant a thri", "204": "dau gant a phedwar", "305": "tri chant a phump",
+                   "430": "pedwar cant a thri deg",
+                   "541": "pum cant a phedwar deg un", "655": "chwe chant a phum deg pump", "766": "saith cant a chwe deg chwech",
+                   "870": "wyth cant a saith deg", "902": "naw cant a dau", "918": "naw cant ac un deg wyth"}
+        self.assertEqual(texts("cy", list(written)), list(written.values()))
+        self.assertEqual(texts("cy", ["202", "303", "404", "534"], gender="feminine"),
+                         ["dau gant a dwy", "tri chant a thair", "pedwar cant a phedair", "pum cant a thri deg pedair"])
+
+    def test_the_vigesimal_variant_after_a_hundred(self):
+        # "101, cant ac un", Morris Jones, § 154 i (1); "mil naw cant a phedwar ugain" and "dwy fil a thri ar hugain",
+        # Arddulliadur
+        written = {"101": "cant ac un", "980": "naw cant a phedwar ugain", "223": "dau gant a thri ar hugain",
+                   "120": "cant ac ugain", "150": "cant a hanner cant", "315": "tri chant a phymtheg"}
+        self.assertEqual(texts("cy", list(written), variant="vigesimal"), list(written.values()))
+
+    def test_the_cardinal_stops_at_999(self):
         with self.assertRaises(OutOfRangeError):
-            spell("101", "cy")
+            spell("1000", "cy")
 
     def test_the_vigesimal_variant(self):
         # Morris Jones, § 154 i (1); Geiriadur Prifysgol Cymru, «ugain», «deg», «deuddeg», «pymtheg», «deunaw», «hanner»
@@ -318,10 +342,9 @@ class TestWelsh(unittest.TestCase):
         self.assertEqual(texts("cy", ["20.15"]), ["dau ddeg pwynt un pump"])
 
     @pytest.mark.xfail(strict=True, raises=OutOfRangeError, reason="https://github.com/TigreGotico/numtag/issues/981")
-    def test_the_hundreds_have_a_conjunction_and_mutations(self):
-        # Mathemateg bob dydd 1, section 1.3: the groups of 711 106, 765 228 and 487 887
-        printed = {"106": "un cant a chwech", "228": "dau gant a dau ddeg wyth", "711": "saith cant ac un deg un",
-                   "887": "wyth cant ac wyth deg saith"}
+    def test_1000_to_3000(self):
+        # Morris Jones, § 154 i (1): "1000, mil", "3000, teirmil or tair mil"; "dwy fil", Arddulliadur
+        printed = {"1000": "mil", "2000": "dwy fil", "3000": "tair mil"}
         self.assertEqual(texts("cy", list(printed)), list(printed.values()))
 
     @pytest.mark.xfail(strict=True, raises=UnsupportedLanguageError, reason="https://github.com/TigreGotico/numtag/issues/981")

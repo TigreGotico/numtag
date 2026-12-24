@@ -106,7 +106,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `dim (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'cy': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestWelsh::test_0_to_100_reads_back` |
-| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `spell('106')` | `no error` | `OutOfRangeError: cy: no words name a number above 100` | `tests/test_writer_rbnf.py::TestWelsh::test_the_hundreds_have_a_conjunction_and_mutations` |
+| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `spell('1000')` | `no error` | `OutOfRangeError: cy: no words name a number above 999` | `tests/test_writer_rbnf.py::TestWelsh::test_1000_to_3000` |
 
 ### da
 
