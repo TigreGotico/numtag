@@ -22,8 +22,8 @@
    "source": "Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Viņu taču ir tik daudz – vairāki tūkstoši, bet jūs – tikai četri.\": a plural scale word with no count names no exact number."
   },
   "scale_noun_agrees": {
-   "value": true,
-   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\" Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 178 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piectūkstoš // pieci tūkstoši\": the scale noun takes the number that its count asks for."
+   "value": false,
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\": the singular scale noun also stands after 21, 31 and 101, so its count is not only one."
   },
   "joiner_tens_units": {
    "value": "never",
@@ -604,6 +604,12 @@
   },
   {
    "word": "desmits",
+   "role": "ten_multiplier",
+   "value": 1,
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\": a count stands before the singular too, as in «viens desmits»."
+  },
+  {
+   "word": "desmits",
    "role": "ten",
    "value": "10",
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmit / desmits ‘ten’\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"desmits – desmit ‘ten’\": the form that declines."
@@ -767,9 +773,96 @@
   {
    "word": "simtu",
    "role": "hundred",
-   "bound": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    },
+    {
+     "prev": [
+      "desmiti",
+      "desmitu",
+      "desmitiem",
+      "desmitus",
+      "simti",
+      "simtu",
+      "simtiem",
+      "simtus"
+     ],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": after a plural the form is the genitive plural, as in «desmitiem simtu»."
+    }
+   ],
    "value": "100",
-   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simtu viens ‘one hundred one’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the accusative singular. Alone the form is also the genitive plural, as in «vairāku simtu», so it reads only before the rest of the number."
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"simtu viens ‘one hundred one’\". Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": the accusative singular."
+  },
+  {
+   "word": "simts",
+   "role": "hundred_multiplier",
+   "value": 2,
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": a count stands before the singular too, as in «viens simts» and «pusotrs simts»."
+  },
+  {
+   "word": "simta",
+   "role": "hundred_multiplier",
+   "value": 2,
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": a count stands before the singular too, as in «viens simts» and «pusotrs simts»."
+  },
+  {
+   "word": "simtam",
+   "role": "hundred_multiplier",
+   "value": 2,
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": a count stands before the singular too, as in «viens simts» and «pusotrs simts»."
+  },
+  {
+   "word": "simtā",
+   "role": "hundred_multiplier",
+   "value": 2,
+   "source": "Tēzaurs.lv, \"simts\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_simts.txt): \"Nom. simts simti Ģen. simta simtu Dat. simtam simtiem Akuz. simtu simtus Lok. simtā simtos\": a count stands before the singular too, as in «viens simts» and «pusotrs simts»."
   },
   {
    "word": "simti",
@@ -1002,6 +1095,63 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
+   "word": "miljonu",
+   "role": "scale_numeral",
+   "rank": 1,
+   "weak_alone": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    }
+   ],
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljons ‘million’\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
+  },
+  {
    "word": "miljonā",
    "role": "scale_noun",
    "rank": 1,
@@ -1059,6 +1209,63 @@
    "value": 9,
    "plural": true,
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "miljardu",
+   "role": "scale_numeral",
+   "value": 9,
+   "weak_alone": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    }
+   ],
+   "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"miljards ‘billion’\". Tēzaurs.lv, \"miljards\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_miljards.txt): \"Skaitlis, ciparu kopa 1000000000.\", with the table \"Nom. miljards miljardi Ģen. miljarda miljardu Dat. miljardam miljardiem Akuz. miljardu miljardus\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Skaitļa vārdus desmits, simts, miljons, miljards loka kā 1.deklinācijas lietvārdus\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
   },
   {
    "word": "miljardā",
@@ -1120,6 +1327,63 @@
    "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
+   "word": "triljonu",
+   "role": "scale_numeral",
+   "rank": 3,
+   "weak_alone": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    }
+   ],
+   "source": "Tēzaurs.lv, \"triljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\", with the table \"Nom. triljons triljoni Ģen. triljona triljonu Dat. triljonam triljoniem Akuz. triljonu triljonus\"; \"vīriešu dzimtes 1. deklinācijas lietvārds\". The third sense, \"novecojis Senā vācu skaitīšanas sistēmā skaitlis, kas rakstāms kā 1 ar 18 nullēm\", is the value in the long scale. The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
+  },
+  {
    "word": "triljonā",
    "role": "scale_noun",
    "rank": 3,
@@ -1179,6 +1443,63 @@
    "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
   },
   {
+   "word": "biljonu",
+   "role": "scale_numeral",
+   "rank": 2,
+   "weak_alone": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    }
+   ],
+   "source": "Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"Tūkstoš miljonu\" in the first sense, with the synonym «miljards», and \"Tūkstoš miljardu\" in the second sense, with the synonym «triljons»; the table \"Nom. biljons biljoni Ģen. biljona biljonu Dat. biljonam biljoniem Akuz. biljonu biljonus\". The scale of the call decides between the two senses. The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
+  },
+  {
    "word": "biljonā",
    "role": "scale_noun",
    "rank": 2,
@@ -1236,6 +1557,63 @@
    "rank": 4,
    "plural": true,
    "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular and the genitive plural: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Alone it can be the genitive plural, as in «vairāku miljonu», so it takes a count."
+  },
+  {
+   "word": "kvadriljonu",
+   "role": "scale_numeral",
+   "rank": 4,
+   "weak_alone": true,
+   "context": [
+    {
+     "next": [
+      "divu",
+      "triju",
+      "trim",
+      "trijiem",
+      "trijām",
+      "trijos",
+      "trijās",
+      "diviem",
+      "divām",
+      "divos",
+      "divās",
+      "četru",
+      "četriem",
+      "četrām",
+      "četros",
+      "četrās",
+      "piecu",
+      "pieciem",
+      "piecām",
+      "piecos",
+      "piecās",
+      "sešu",
+      "sešiem",
+      "sešām",
+      "sešos",
+      "sešās",
+      "septiņu",
+      "septiņiem",
+      "septiņām",
+      "septiņos",
+      "septiņās",
+      "astoņu",
+      "astoņiem",
+      "astoņām",
+      "astoņos",
+      "astoņās",
+      "deviņu",
+      "deviņiem",
+      "deviņām",
+      "deviņos",
+      "deviņās"
+     ],
+     "then": "word",
+     "starts": true,
+     "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pieci» and «viens» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-1.txt): \"N. -i pieci -as piecas\", \"D. -iem pieciem -ām piecām\", \"A. -us piecus -as piecas\", \"L. -os piecos -ās piecās\". A unit in another case than the accusative counts another noun: «miljonu piecu gadu laikā» is a million within five years."
+    }
+   ],
+   "source": "Tēzaurs.lv, \"kvadriljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem (1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas sistēmā.\", with the table \"Nom. kvadriljons kvadriljoni Ģen. kvadriljona kvadriljonu Dat. kvadriljonam kvadriljoniem Akuz. kvadriljonu kvadriljonus\". The form is the accusative singular: Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". It counts one before the rest of the number: «miljonu piecsimt tūkstošu»."
   },
   {
    "word": "kvadriljonā",
@@ -2186,6 +2564,132 @@
    "role": "rational",
    "value": "3/2",
    "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Dažus daļskaitļus darina, pirmajā daļā liekot pus -, bet otrajā – kārtas skaitļa vārdu ģenitīvā: pusotra, pustreša.\" Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «pusotrs» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-3p.txt): \"N. pusotrs pusotra pusotri pusotras Ģ. pusotra pusotras pusotru pusotru\"."
+  },
+  {
+   "word": "vairāki",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākas",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairāku",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākiem",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākām",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākus",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākos",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "vairākās",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"vairāki\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vairāki.txt): \"Nom. vairāki vairākas Ģen. vairāku vairāku Dat. vairākiem vairākām Akuz. vairākus vairākas Lok. vairākos vairākās 1. Nenoteiktā, (samērā) nelielā skaitā, kas pārsniedz divus.\""
+  },
+  {
+   "word": "daudzi",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzas",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzu",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudziem",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzām",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzus",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzos",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daudzās",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"daudzi\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_daudzi.txt): \"Nenoteiktā, (samērā) lielā skaitā.\", with the indefinite forms \"daudzi\", \"daudzu\", \"daudziem\", \"daudzus\", \"daudzos\"."
+  },
+  {
+   "word": "daži",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažas",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažu",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažiem",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažām",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažus",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažos",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "dažās",
+   "role": "vague_quantifier",
+   "source": "Tēzaurs.lv, \"dažs\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_dažs.txt): \"Nom. dažs daži Ģen. daža dažu Dat. dažam dažiem Akuz. dažu dažus Lok. dažā dažos\", and \"Nenoteikts, neliels skaits; nedaudz\"."
+  },
+  {
+   "word": "pāris",
+   "role": "vague_quantifier",
+   "ambiguous": true,
+   "source": "Tēzaurs.lv, \"pāris\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pāris2.txt): \"Divi, daži, nedaudzi.\", as in \"pāris lappušu\". The word is also the noun «pair»."
   }
  ],
   "writer": {

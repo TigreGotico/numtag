@@ -133,6 +133,33 @@ class TestLargerNumbers(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(lv(text), [(text, str(value), C)])
 
+    def test_a_count_before_a_singular_noun(self):
+        # 21 x 10^6; 21 x 1000; 1 x 100; 1 x 100; 1.5 x 100; 1000 + 1 x 100
+        for text, value in (("divdesmit vienā miljonā", 21_000_000), ("divdesmit vienā tūkstotī", 21000), ("vienā simtā", 100),
+                            ("viens simts", 100), ("pusotrs simts", 150), ("tūkstotis viens simts", 1100)):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(text, str(value), C)])
+
+    def test_the_accusative_singular_with_no_count_is_one(self):
+        # 100; 100; 10^6 + 500 x 1000; 10^9 + 200 x 10^6; 100 + 50
+        for text, found, value in (("samaksāja simtu eiro", "simtu", 100), ("vairāk nekā simtu", "simtu", 100),
+                                   ("maksā miljonu piecsimt tūkstošu eiro", "miljonu piecsimt tūkstošu", 1_500_000),
+                                   ("miljardu divsimt miljonu", "miljardu divsimt miljonu", 1_200_000_000),
+                                   ("simtu piecdesmit eiro", "simtu piecdesmit", 150)):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [(found, str(value), C)])
+
+    def test_the_genitive_plural_after_an_unknown_count_is_no_number(self):
+        for text in ("vairāku simtu", "dažu simtu eiro", "pāris simtu", "daudzu simtu", "desmitiem simtu", "vairāku simtu tūkstošu",
+                     "vairāku miljonu", "daudzu miljonu"):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [])
+
+    def test_a_unit_in_another_case_is_no_part_of_the_number(self):
+        # "earned a million in five years"; "several million within five years"
+        self.assertEqual(lv("nopelnīja miljonu piecos gados"), [("piecos", "5", C)])
+        self.assertEqual(lv("vairāku miljonu piecu gadu laikā"), [("piecu", "5", C)])
+
     def test_a_count_before_desmiti(self):
         # 2 x 10; 3 x 10; 2 x 10 of the genitive; 5 x 10 + 3
         for text, value in (("divi desmiti", 20), ("trīs desmiti", 30), ("divu desmitu", 20), ("pieci desmiti trīs", 53)):
@@ -228,16 +255,6 @@ class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
     def test_a_half_with_ar_pusi(self):
         # 6 + 1/2
         self.assertEqual(lv("sešus ar pusi gadus"), [("sešus ar pusi", "6.5", F)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
-    def test_one_and_a_half_hundred(self):
-        # 1.5 x 100
-        self.assertEqual(lv("pusotrs simts"), [("pusotrs simts", "150", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
-    def test_a_compound_count_before_a_locative_singular(self):
-        # 21 x 10^6, a cardinal
-        self.assertEqual(lv("divdesmit vienā miljonā"), [("divdesmit vienā miljonā", "21000000", C)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
     def test_the_ordinal_of_a_compound_thousand(self):

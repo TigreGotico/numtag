@@ -13,7 +13,7 @@ numtag reads Lithuanian and Latvian. Lithuanian declines its numbers. A cardinal
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Lithuanian | every `lt` tag | `numtag/lexicon/lt.json` | short | 167 | 167 |
-| Latvian | every `lv` tag | `numtag/lexicon/lv.json` | short | 182 | 180 |
+| Latvian | every `lv` tag | `numtag/lexicon/lv.json` | short | 186 | 184 |
 
 The gold rows are in `tests/gold/lt.jsonl` and `tests/gold/lv.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -76,6 +76,17 @@ A Latvian cardinal from one to nine takes the gender and the case of its noun. T
 [('divtūkstoš trīssimt četrdesmit pieci', '2345')]
 >>> read('Ārzemēs dzīvo ap divsimt tūkstošiem latviešu.', 'lv')
 [('divsimt tūkstošiem', '200000')]
+```
+
+The accusative singular "simtu" is 100. The same form is the genitive plural after a word of an unknown count, and it then gives no number. "miljonu" with no count reads only before the rest of the number.
+
+```python
+>>> read('Viņš samaksāja simtu eiro.', 'lv')
+[('simtu', '100')]
+>>> read('Tas maksā vairāku simtu eiro.', 'lv')
+[]
+>>> read('miljonu piecsimt tūkstošu eiro', 'lv')
+[('miljonu piecsimt tūkstošu', '1500000')]
 ```
 
 An ordinal takes the endings of the definite adjective, and only the last word of an ordinal is ordinal. A period after digits makes an ordinal.
