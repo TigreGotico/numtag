@@ -89,6 +89,29 @@ A spoken lect writes the oblique case: its `default_case` setting gives the card
 [('ربعين', '40')]
 ```
 
+Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت». The transliteration of the same line has the velarized ṭ, and the letter table of the book gives «ط» for ṭ. The spelling with «ط» is the variant `emphatic`. It writes the consonants of the transliteration, but «سطعش» does not write the doubled ṭ of "siṭṭa9š". The spelling of the column comes first. A number with no teen has no `emphatic` spelling, and the lexicon reads both spellings.
+
+The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «سبعطعش» for speakers that the corpus labels Hijazi. For 13 and 15 these transcripts have «ثلاثطعشر» and «خمسطعشر», with a last «ر» before a noun. No source that was read prints «تلطعش», «خمسطعش», «تمنطعش» or «تسعطعش» for Hijazi: these four words rest on the transliteration alone.
+
+| Number | Arabic column | `emphatic` | Transliteration | SADA, Hijazi speakers |
+| ---: | :--- | :--- | :--- | :--- |
+| 13 | ثلثعش | تلطعش | talaṭa9š | ثلاثطعشر, before a noun |
+| 14 | اربعتعش | اربعطعش | arba9ṭa9š | اربعطعش |
+| 15 | خمستعش | خمسطعش | xamasṭa9š | خمسطعشر, before a noun |
+| 16 | ستّعش | سطعش | siṭṭa9š | سطعش |
+| 17 | سبعتعش | سبعطعش | saba9ṭa9š | سبعطعش |
+| 18 | ثمنتعش | تمنطعش | tamanṭa9š | no row |
+| 19 | تسعتعش | تسعطعش | tisa9ṭa9š | no row |
+
+```python
+>>> [(s.text, sorted(s.names)) for s in spell('15', 'acw')]
+[('خمستعش', []), ('خمسطعش', ['emphatic'])]
+>>> [spell(n, 'acw', variant='emphatic')[0].text for n in ('13', '115', '15000')]
+['تلطعش', 'مية وخمسطعش', 'خمسطعش ألف']
+>>> read('عندي خمسطعش كتاب', 'acw')
+[('خمسطعش', '15')]
+```
+
 In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
 
 ```python
