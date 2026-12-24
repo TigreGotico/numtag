@@ -1,0 +1,5 @@
+{
+  "bs": {"lexicon": "hr", "source": "CLDR 49 languageMatching (written-new): bs and hr match at distance 4, in both directions."},
+  "gsw": {"lexicon": "de-CH", "source": "CLDR 49 languageMatching (written-new): a gsw reader takes de at distance 4, one way. de-CH is the German of Switzerland, the default region of gsw."},
+  "zlm": {"lexicon": "ms", "source": "CLDR 49 languageMatching (written-new): a zlm reader takes ms at distance 10, one way. ISO 639-3 names zlm \"Malay (individual language)\", a member of the macrolanguage ms."}
+}
