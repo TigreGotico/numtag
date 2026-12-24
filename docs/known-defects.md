@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-241 strict xfails name 119 open issues.
+240 strict xfails name 119 open issues.
 
 ### ar
 
@@ -266,7 +266,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#980](https://github.com/TigreGotico/numtag/issues/980) | ga | `náid (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'ga': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestIrish::test_0_to_100_reads_back` |
-| [#980](https://github.com/TigreGotico/numtag/issues/980) | ga | `spell('1000')` | `no error` | `OutOfRangeError: ga: no words name a number above 999` | `tests/test_writer_rbnf.py::TestIrish::test_1000_to_999999` |
 
 ### gl
 

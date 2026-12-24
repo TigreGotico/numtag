@@ -307,17 +307,48 @@ class TestIrish(unittest.TestCase):
         self.assertEqual(texts("ga", ["1.7", "22.4", "84.22"]),
                          ["a haon ponc a seacht", "fiche a dó ponc a ceathair", "ochtó a ceathair ponc a dó a dó"])
 
-    def test_the_cardinal_stops_at_999(self):
-        with self.assertRaises(OutOfRangeError):
-            spell("1000", "ga")
-
-    @pytest.mark.xfail(strict=True, raises=OutOfRangeError, reason="https://github.com/TigreGotico/numtag/issues/980")
-    def test_1000_to_999999(self):
-        # tables 9D and 9E, pp. 143-144; from 20000 the words of the second column, "Córas na Maoluimhreacha"
-        printed = {"1000": "míle", "1001": "míle a haon", "1126": "míle, céad fiche a sé",
-                   "2915": "dhá mhíle, naoi gcéad a cúig déag", "7460": "seacht míle, ceithre chéad seasca",
-                   "38482": "tríocha a hocht míle, ceithre chéad ochtó a dó"}
+    def test_1000_to_9999(self):
+        # table 9D, p. 143: a last part below 20 has no comma before it
+        printed = {"1000": "míle", "1001": "míle a haon", "1126": "míle, céad fiche a sé", "1230": "míle, dhá chéad tríocha",
+                   "2915": "dhá mhíle, naoi gcéad a cúig déag", "3824": "trí mhíle, ocht gcéad fiche a ceathair",
+                   "4000": "ceithre mhíle", "4733": "ceithre mhíle, seacht gcéad tríocha a trí",
+                   "5642": "cúig mhíle, sé chéad daichead a dó", "6551": "sé mhíle, cúig chéad caoga a haon",
+                   "7460": "seacht míle, ceithre chéad seasca", "8379": "ocht míle, trí chéad seachtó a naoi",
+                   "9288": "naoi míle, dhá chéad ochtó a hocht", "9999": "naoi míle, naoi gcéad nócha a naoi"}
         self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+        # the words of the table: "míle" 1000, "naoi gcéad" 900, "ochtó" 80, "a ceathair" 4
+        self.assertEqual(texts("ga", ["1984"], form=SpokenForm.YEAR), ["míle, naoi gcéad ochtó a ceathair"])
+
+    def test_10000_to_19999_count_the_thousands_as_a_noun(self):
+        # table 9E, p. 144, the first column; "11 aon bhád déag" and "12 dhá oíche dhéag", table 9F, p. 145
+        printed = {"13452": "trí mhíle dhéag, ceithre chéad caoga a dó", "18901": "ocht míle dhéag, naoi gcéad a haon",
+                   "10000": "deich míle", "11000": "aon mhíle dhéag", "12000": "dhá mhíle dhéag", "19000": "naoi míle dhéag"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_20000_to_999999_take_the_counting_number_and_a_plain_noun(self):
+        # table 9E, p. 144, the second column "Córas na Maoluimhreacha"; § 9.2.2, p. 143; 24,000 in § 9.2.3 (b)
+        printed = {"20000": "fiche míle", "24000": "fiche a ceathair míle",
+                   "38482": "tríocha a hocht míle, ceithre chéad ochtó a dó", "65155": "seasca a cúig míle, céad caoga a cúig",
+                   "74048": "seachtó a ceathair míle, daichead a hocht",
+                   "92827": "nócha a dó míle, ocht gcéad fiche a seacht", "116104": "céad a sé déag míle, céad a ceathair",
+                   "200000": "dhá chéad míle", "520712": "cúig chéad fiche míle, seacht gcéad a dó dhéag",
+                   "974345": "naoi gcéad seachtó a ceathair míle, trí chéad daichead a cúig"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_millions_and_billions(self):
+        # § 9.2.2 (a) and (b) and table 9C, p. 143
+        printed = {"1000000": "milliún", "5000000": "cúig mhilliún", "19000000": "naoi milliún déag",
+                   "30000000": "tríocha milliún", "1000000000": "billiún", "2000000000": "dhá bhilliún",
+                   "8000000000": "ocht mbilliún", "17000000000": "seacht mbilliún déag"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+        # the same comma rule as "1,001 míle a haon" and "74,048 seachtó a ceathair míle, daichead a hocht"
+        self.assertEqual(texts("ga", ["1000001", "2500048"]), ["milliún a haon", "dhá mhilliún, cúig chéad míle, daichead a hocht"])
+
+    def test_the_cardinal_stops_below_10_to_the_12(self):
+        # the grammar names no word above "billiún"
+        self.assertEqual(capabilities("ga")["forms"]["cardinal"]["maximum"], "999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000", "ga")
 
     @pytest.mark.xfail(strict=True, raises=UnsupportedLanguageError, reason="https://github.com/TigreGotico/numtag/issues/980")
     def test_0_to_100_reads_back(self):
