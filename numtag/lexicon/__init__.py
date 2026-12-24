@@ -19,7 +19,9 @@ A class may mark its forms as ordinal or as naming the parts of a fraction
 """
 import hashlib
 import json
+import re
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from functools import cache, cached_property
@@ -30,7 +32,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 36
+FORMAT_VERSION = 37
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -171,6 +173,8 @@ class Entry:
     # An ordinal read only after an ordinal article ("a noua", not "noua
     # clădire").
     after_article: bool = False
+    # An ordinal ending that is also a word of its own after the cardinal: ko "백두 번째" is the 102nd.
+    spaced: bool = False
     # A word with a common meaning that ends a phrase, as an adjective after
     # its noun ("un manteau neuf"): weak when no word follows it.
     weak_at_end: bool = False
@@ -524,6 +528,12 @@ class Lexicon:
     # Number words that read alone only after a "number" cue of
     # ``unspaced_cues`` ("百" in "百余人", not in "百姓").
     cued_numbers: frozenset[str] = frozenset()
+    # ko "3만" is 30000: the scale words that digits take with no space, and the words that start with one
+    # and are no scale word ("5조각" is five pieces).
+    digit_scale_words: frozenset[str] = frozenset()
+    digit_scale_exceptions: frozenset[str] = frozenset()
+    # ko "구조" is 9 x 10^12 and "rescue": the cues of a number in one word that is also a common word.
+    homograph_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
     # is no 105.
     joiner_marks_gap: bool = False
@@ -579,12 +589,12 @@ class Lexicon:
         """The verdict of the first cue of ``entries`` that the words around a
         lone word match ("number", "word" or "homograph"), or None. With
         ``starts``, only the cues of a word that starts a longer number."""
-        for entry in entries:
-            for cue in entry.context:
-                if cue.starts == starts and (cue.prev is None or self._fits(cue.prev, before)) \
-                        and (cue.next is None or self._fits(cue.next, after)):
-                    return cue.then
-        return None
+        return self.verdict((cue for entry in entries for cue in entry.context if cue.starts == starts), before, after)
+
+    def verdict(self, cues: Iterable[Cue], before: Token | None, after: Token | None) -> str | None:
+        """The verdict of the first of ``cues`` that the words around a word match, or None."""
+        return next((cue.then for cue in cues if (cue.prev is None or self._fits(cue.prev, before))
+                     and (cue.next is None or self._fits(cue.next, after))), None)
 
     def _fits(self, words: frozenset[str], token: Token | None) -> bool:
         if token is None:
@@ -616,6 +626,17 @@ class Lexicon:
     def number_words(self) -> frozenset[str]:
         """Every word that may be part of a number."""
         return frozenset(self.readings) | self.joiners | self.and_a_half
+
+    @cached_property
+    def digit_scale_pattern(self) -> re.Pattern | None:
+        """The scale words at the start of a word glued to digits, each with at most one unit word before it:
+        ko "만" in "3만원", "만오천" in "1만오천원". A word of ``digit_scale_exceptions`` holds none."""
+        if not self.digit_scale_words:
+            return None
+        units = "|".join(w for w, entries in self.readings.items() if any(e.role == "unit" and e.part for e in entries))
+        scales, exceptions = ("|".join(map(re.escape, words)) for words in (
+            self.digit_scale_words, self.digit_scale_exceptions))
+        return re.compile(f"(?:(?!{exceptions or '$^'})(?:{scales})|(?:{units})(?={scales}))+")
 
     @cached_property
     def teens_by_suffix(self) -> bool:
@@ -823,6 +844,9 @@ DEFAULT_WORDS = {
     "unspaced_word": [],
     "unspaced_cued_word": [],
     "cued_number": [],
+    "digit_scale_word": [],
+    "digit_scale_exception": [],
+    "homograph_number": [],
     "whole_part_noun": [],
     "vague_before_count": [],
     "vague_after_count": [],
@@ -850,7 +874,7 @@ FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scal
 VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
-                          "fraction_limit", "source"))
+                          "fraction_limit", "joined", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source", "mantissa", "exponent", "after", "variants"))
 SCIENTIFIC_VARIANT_KEYS = frozenset(("names", "exponent", "after", "source"))
 FRACTION_KEYS = frozenset((
@@ -898,6 +922,7 @@ ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
     **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context", "weak_alone"}),
     **dict.fromkeys(MARK_ROLES, _FORM_KEYS),
+    "ordinal_ending": _FORM_KEYS | {"spaced"},
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
@@ -906,7 +931,8 @@ ENTRY_KEYS = {
 
 
 # The word lists whose item holds cues, and the keys of such a cue.
-CUED_WORDS = ("unspaced_cued_word", "cued_number")
+CUED_WORDS = {"unspaced_cued_word": ("number", "word"), "cued_number": ("number", "word"),
+              "homograph_number": ("number", "word", "homograph")}
 CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
 CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts"))
 
@@ -934,9 +960,9 @@ def _check(lang: str, data: dict) -> None:
         _refuse(lang, section, data.get(section, ()), allowed)
         for name, item in data.get(section, {}).items():
             _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in CUED_WORDS else set()))
-    for name in CUED_WORDS:
+    for name, verdicts in CUED_WORDS.items():
         for cue in data.get("words", {}).get(name, {}).get("context", ()):
-            _check_cue(lang, f"a cue of {name!r}", cue, ("number", "word"), CUED_WORD_CUE_KEYS)
+            _check_cue(lang, f"a cue of {name!r}", cue, verdicts, CUED_WORD_CUE_KEYS)
             if unknown := sorted(set(cue.get("words", ())) - set(data["words"][name]["value"])):
                 raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are not in {name!r}")
     for name, item in data.get("inflection", {}).items():
@@ -979,7 +1005,9 @@ def setting(lang: str, key: str):
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
     _refuse(lang, where, cue, keys)
-    if cue.get("then") not in verdicts or "source" not in cue or not ("prev" in cue or "next" in cue):
+    # only a cue of ``homograph_number`` may match every neighbour
+    sided = "prev" in cue or "next" in cue or verdicts == CUED_WORDS["homograph_number"] and keys == CUED_WORD_CUE_KEYS
+    if cue.get("then") not in verdicts or "source" not in cue or not sided:
         raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
                          f"{', '.join(map(repr, verdicts))}")
 
@@ -1188,6 +1216,12 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 found.append(Cue(None, side(spec["weak_before"]), "homograph"))
         return tuple(found)
 
+    def word_cues(name: str) -> dict[str, tuple[Cue, ...]]:
+        """The cues of each word of a list in ``CUED_WORDS``."""
+        return {fold(w): tuple(Cue(side(c.get("prev")), side(c.get("next")), c["then"])
+                               for c in data["words"].get(name, {}).get("context", ()) if w in c.get("words", (w,)))
+                for w in words[name]}
+
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
     vague_silent: set[tuple[str, ...]] = set()
@@ -1243,7 +1277,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         elif role == "half":
             put(spec, Entry(role, "1", bound=spec.get("bound", False), **facts))
         elif role in MARK_ROLES:
-            put(spec, Entry(role, **facts))
+            put(spec, Entry(role, spaced=spec.get("spaced", False), **facts))
         elif role == "ordinal_scale":
             named = readings[fold(script.fold(spec["value"]))]
             cardinal = [e for e in named if e.role in SCALE_ROLES]
@@ -1409,10 +1443,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         last_place_abbreviated=settings["last_place_abbreviated"],
         word_spaces=settings["word_spaces"],
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
-        unspaced_cues={fold(w): tuple(
-            Cue(side(c.get("prev")), side(c.get("next")), c["then"])
-            for c in data["words"].get(name, {}).get("context", ()) if w in c.get("words", (w,)))
-            for name in CUED_WORDS for w in words[name]},
+        unspaced_cues=word_cues("unspaced_cued_word") | word_cues("cued_number"),
+        homograph_cues=word_cues("homograph_number"),
+        digit_scale_words=frozenset(words["digit_scale_word"]),
+        digit_scale_exceptions=frozenset(words["digit_scale_exception"]),
         cued_numbers=frozenset(fold(w) for w in words["cued_number"]),
         roman_series_nouns=frozenset(words["roman_series_noun"]),
         roman_titles=frozenset(words["roman_title"]),

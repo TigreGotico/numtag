@@ -744,7 +744,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             spoken = [writer.render(ruleset, "0")] * zeros + [writer.render(ruleset, fraction[zeros:])]
         else:
             spoken = [writer.render(ruleset, d) for d in fraction]
-        text += " " + " ".join([word, *spoken])
+        space = "" if writer.decimal.get("joined") else " "
+        text += space + space.join([word, *spoken])
     return text
 
 
@@ -777,6 +778,8 @@ def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fracti
                                    "decimal")
     if fraction:
         words += [word, *[writer.render(ruleset, d) for d in fraction]]
+        if writer.decimal.get("joined"):
+            words = ["".join(words)]
     return " ".join(([writer.minus(ruleset)] if negative else []) + words)
 
 

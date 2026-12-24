@@ -271,7 +271,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
              cued_numbers: frozenset[str] = frozenset(), denominator_suffixes: frozenset[str] = frozenset(),
              suffix_cardinals: dict[str, str] | None = None, suffix_joiner: tuple[str, str] = ("", ""),
              halves: frozenset[str] = frozenset(), half_units: frozenset[str] = frozenset(),
-             split_marks: str = "") -> list[Token]:
+             split_marks: str = "", digit_scales: re.Pattern | None = None) -> list[Token]:
     """Words and digit strings of ``text``; punctuation only shows in gaps.
 
     A word glued to a digit string is its ordinal suffix when the language
@@ -319,7 +319,8 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
     ordinal suffix listed with a hyphen ("-lea") follows a hyphen ("2-lea"). The words of each listed compound in ``compounds``
     become one token ("dètz-e-sèt", "bint'i un"). Given ``suffix_fits``, a
     listed suffix is the ordinal suffix only where ``suffix_fits(suffix,
-    digits)`` is true ("1er", not "3er").
+    digits)`` is true ("1er", not "3er"). ``digit_scales`` matches the scale words, of one letter each,
+    that a word glued to digits starts with ("만" in "3만원"): each one is a token that links to the digits.
     """
     scan = text
     if script.bidi_controls:
@@ -355,6 +356,7 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
         glued_to_word = is_digits and gap == "" and tokens and not tokens[-1].is_digits
         after_joiner = bool(glued_to_word) and (unspaced is not None
                                                 or script.fold(tokens[-1].text) in script.joiner_prefixes
+                                                or digit_scales is not None and tokens[-1].attached  # "1만5천"
                                                 # "fl-1964": an article with its hyphen
                                                 or tokens[-1].text[-1] in script.word_chars
                                                 and script.fold(tokens[-1].text) in script.clitic_prefixes
@@ -365,6 +367,11 @@ def tokenize(text: str, ordinal_suffixes: frozenset[str] = frozenset(),
             continue
         if not is_digits and tokens and tokens[-1].is_digits and not tokens[-1].suffix \
                 and gap in digit_suffix_marks and tokens[-1].end == previous_end:
+            if digit_scales and gap == "" and (scales := digit_scales.match(match.group())):
+                # "3만원": the scale word joins the digits, and the rest of the word is dropped
+                for k, char in enumerate(scales.group()):
+                    tokens.append(Token(char, start + k, start + k + 1, False, "", attached=True, part=True))
+                previous_end = start + scales.end()
             continue  # a case ending glued to digits: "5-öt", "5'te"
         if is_digits and (exponent := _EXPONENT.match(scan, match.end())):
             previous_end = skip_until = exponent.end()

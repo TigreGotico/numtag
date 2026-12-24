@@ -86,9 +86,8 @@ def write(check: bool) -> None:
         "rulesets": rulesets,
         "forms": {"cardinal": {"variants": cardinal, "case": {"attributive": attributive}, "maximum": MAXIMUM},
                   "ordinal": {"variants": ordinal, "maximum": MAXIMUM, "minimum": "1"}},
-        "decimal": {"word": None, "places": 3,
-                    "source": f"{CLDR}, %spellout-cardinal-sinokorean: \"x.x: ←←점→→→;\" writes the decimals with no space. "
-                              "The writer puts a space around a decimal word, so a number with decimals has no reading."},
+        "decimal": {"word": "점", "places": 3, "joined": True,
+                    "source": f"{CLDR}, %spellout-cardinal-sinokorean: \"x.x: ←←점→→→;\" writes the decimals with no space."},
         "fraction": None,  # with no key, the writer reads the denominator as an ordinal
     }
     splice(Path("numtag/lexicon/ko.json"), block, check=check)
