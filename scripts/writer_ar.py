@@ -71,12 +71,13 @@ YAA_SCALES = [(e, *(w.replace("ترليون", "تريليون") for w in words))
 FASILA = (f"en.wiktionary \"فاصلة\", revision 92636743 ({AR}wiktionary_en_fasila_decimal_point_oldid92636743.wikitext): the sense "
           "\"decimal point\", with the example \"مِحْرَارٌ يُظْهِرُ مِئَتَيْنِ وَاثْنَتَيْنِ وَثَلَاثِينَ، فَاصِلَةً، ثَمَانِيًا وَسَبْعِينَ دَرَجَةً مِئَوِيَّةً\" "
           "(\"a thermometer with 232.78 °C\")")
-# From 10^18 the number of «تريليون» is the whole part from 10^12 up, so no number holds two scale words above مليار.
+# From 10^18 the count of «تريليون» is the whole part from 10^12 up, so no number holds two scale words above مليار.
 ABOVE = (f"From 10^18 the count before \"تريليون\" is the whole part from 10^12 up, and the rest is below 10^12: ar.wikipedia "
          f"\"كوينتليون\", revision 73540045 ({AR}wikipedia_ar_kwintilyun_rev73540045.wikitext): \"كوينتليون هو عدد يساوي مليون تريليون\", "
          "and the page gives the value \"10^18\". This source is a wiki, and it prints 10^18 only. SILVER: every other count "
          "(\"مليون وألف تريليون\", \"مليار تريليون\") follows the rule of the count before a scale word, with the singular after "
-         "it, and the word has the ي of the quote in every spelling. The limit is 10^24 - 1")
+         "it. A dual at the end of the count stands in the construct (\"مليونا تريليون\"), as in \"مائتا ألف\" of " + WRIGHT + ", §326 p. 259. "
+         "The word has the ي of the quote in every spelling. The limit is 10^24 - 1")
 
 
 WRIGHT_ORD = WRIGHT + ", §328 p. 260"
@@ -164,13 +165,18 @@ def below_1000(g, ug, maia, count, joined, obl):
     return rules + [R(100 * n, f"{unit}{gap}{hundred}{rest}") for n, unit in units.items()]
 
 
-def cardinal(g, ug, maia, cldr_scale, joined, obl, scales=SCALES):
+def cardinal(g, ug, maia, cldr_scale, joined, obl, scales=SCALES, before_noun=False):
+    """The rules of a cardinal, or with ``before_noun`` those of the count before «تريليون», where a final dual is a construct."""
     s = ("-maia" if maia else "") + ("-joined" if joined else "")
     o = "-o" if obl else ""
-    below = f"=%below-1000-{g}{ug}{s}{o}="
     count = f"%count{s}{o}"
-    rules = [R("-x", "ناقص →→"), R(0, "صفر"), R(1, below),
-             R(1000, "ألف[ و→→]"), R(2000, ("ألفين" if obl else "ألفان") + "[ و→→]"),
+
+    def dual(noun):
+        full, construct = (noun + "ين", noun + "ي") if obl else (noun + "ان", noun + "ا")
+        return f"[{full} و→→|{construct}]" if before_noun else f"{full}[ و→→]"
+
+    rules = [] if before_noun else [R("-x", "ناقص →→"), R(0, "صفر")]
+    rules += [R(1, f"={count}=" if before_noun else f"=%below-1000-{g}{ug}{s}{o}="), R(1000, "ألف[ و→→]"), R(2000, dual("ألف")),
              R(3000, "←%unit-m← آلاف[ و→→]"), R(11000, f"←{count}← ألف[ و→→]", radix=1000)]
     for exponent, one, two, many in scales:
         base = 10 ** exponent
@@ -178,11 +184,15 @@ def cardinal(g, ug, maia, cldr_scale, joined, obl, scales=SCALES):
         if cldr_scale:
             rules.append(R(2 * base, f"←{count}← {one}[ و→→]"))
         else:
-            rules += [R(2 * base, (two[:-2] + "ين" if obl else two) + "[ و→→]"), R(3 * base, f"←%unit-m← {many}[ و→→]"),
+            rules += [R(2 * base, dual(two[:-2])), R(3 * base, f"←%unit-m← {many}[ و→→]"),
                       R(11 * base, f"←{count}← {one}[ و→→]", radix=base)]
-    whole = "←←" if g == "m" else f"←%{name('m', 'm', maia, cldr_scale, joined, obl)}←"
-    rules.append(R(10 ** 18, f"{whole} تريليون[ و→→]", radix=10 ** 12))
+    if not before_noun:
+        rules.append(R(10 ** 18, f"←%{trillions(maia, cldr_scale, joined, obl)}← تريليون[ و→→]", radix=10 ** 12))
     return rules
+
+
+def trillions(maia, cldr_scale, joined, obl):
+    return name("m", "m", maia, cldr_scale, joined, obl).replace("cardinal-m", "trillions")
 
 
 def name(g, ug, maia, cldr_scale, joined, obl):
@@ -332,6 +342,9 @@ def build():
         n = name(g, g, maia, False, joined, obl)
         rs[n.replace("cardinal-" + g, "cardinal-" + g + "-yaa")] = {
             "source": rs[n]["source"] + ". " + YAA, "rules": cardinal(g, g, maia, False, joined, obl, YAA_SCALES)}
+    for obl, maia, cs, joined in product((False, True), repeat=4):
+        rs[trillions(maia, cs, joined, obl)] = {
+            "source": ABOVE, "rules": cardinal("m", "m", maia, cs, joined, obl, SCALES[:2], before_noun=True)}
     used = {n for n in rs if n.startswith(("cardinal-", "ordinal-", "fraction-"))}
     while True:
         more = used | {ref for n in used for rule in rs[n]["rules"] for ref in re.findall(r"%([a-z0-9-]+)", rule["text"])}
@@ -401,6 +414,6 @@ block = {
     "forms": forms(rulesets),
     "fraction": fraction_block(),
     "decimal": {"word": "فاصل", "variant_word": ["فاصلة"], "places": 3, "read": "digits",
-                "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\". The second word \"فاصلة\": " + FASILA + ". This source is a wiki. In its example the whole part and the decimals stand in the accusative after the verb (\"مئتين\", \"سبعين\"), so a call with the genitive or the accusative case writes the decimals in the oblique forms of the whole part. SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals one by one, and no grammar that was read states their case"},
+                "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\". The second word \"فاصلة\": " + FASILA + ". This source is a wiki. In its example the whole part and the decimals stand in the accusative after the verb (\"مئتين\", \"سبعين\"), so an accusative call writes the decimals in the oblique forms. SILVER: a genitive call writes the same oblique forms, and no source that was read prints or states the case of the decimals of a genitive. SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals one by one"},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

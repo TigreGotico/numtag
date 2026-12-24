@@ -320,7 +320,7 @@ UNITS = re.compile(r"(unit|teen)-m(-o)?$")
 FEMININE_UNITS = re.compile(r"(unit|teen)-f(-o)?$")
 TENS = re.compile(r"below-100-")
 HUNDREDS = re.compile(r"(below-1000-|count)")
-CARDINAL = re.compile(r"cardinal-")
+CARDINAL = re.compile(r"cardinal-|trillions")
 CALL = re.compile(r"%([a-z0-9-]+)")
 
 
@@ -404,7 +404,7 @@ def build(lect: str) -> dict:
                     calling = {"unit-m": "unit-m-thousands"}
                 elif noun and "%unit-m←" in rule["text"]:
                     calling = {"unit-m": "unit-m-nouns"}
-                elif teen and "radix" in rule:
+                elif teen and ("radix" in rule or name.startswith("trillions")):
                     calling = {c: c + "-attributive" for c in calls([rule]) if c.startswith("count")}
                 rules[name][i] = {**rule, "text": rename(rule["text"], calling)}
     changed = {name for name in rules if name in made or rules[name] != base[name]}

@@ -472,13 +472,14 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
             raise UnsupportedFormError(f"{writer.name}: no decimal word {decimal_word!r}; it has {[w for w in words if w]}",
                                        "decimal")
         words = [decimal_word]
-    if isinstance(variant, tuple):
-        names = sorted({n for v in variants for n in v.get("names", ())})
-        late_names = _late_names(writer) if form is SpokenForm.CARDINAL else ()
-        for name in variant:
+    late_names = _late_names(writer) if form is SpokenForm.CARDINAL else ()  # names of spellings that come after the rule sets
+    if variant is not None:
+        names = {n for v in variants for n in v.get("names", ())}
+        for name in variant if isinstance(variant, tuple) else (variant,):
             if name not in names and name not in late_names:
                 raise UnsupportedFormError(f"{writer.name}: no variant {name!r} of the {form.value} form; "
-                                           f"it has {names}", "form")
+                                           f"it has {sorted(names)}", "form")
+    if isinstance(variant, tuple):
         kept = spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
                      scientific=scientific, decimals=decimals, decimal_word=decimal_word)
         for name in variant:
@@ -488,15 +489,9 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     def alternative(alt: dict) -> str:  # hr "četiri puta deset na jedan": a second reading of the exponent
         return _speak(writer, variants[0]["ruleset"], value, form, places, scientific, reads[0], spec, words[0], case,
                       maximum, alt)
-    late = form is SpokenForm.CARDINAL and variant in _late_names(writer)  # a name of a spelling that comes after the rule sets
-    if variant is not None and not late:
-        named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
-        if not named:
-            names = sorted({n for v in variants for n in v.get("names", ())})
-            raise UnsupportedFormError(f"{writer.name}: no variant {variant!r} of the {form.value} form; "
-                                       f"it has {names}", "form")
-        # the variants after the last named one cannot hide a named spelling
-        variants = variants[:named[-1] + 1]
+    late = variant in late_names
+    if variant is not None and not late:  # the variants after the last named one cannot hide a named spelling
+        variants = variants[:max(k for k, v in enumerate(variants) if variant in v.get("names", ())) + 1]
 
     def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
         if all(text != seen.text for seen in spellings):

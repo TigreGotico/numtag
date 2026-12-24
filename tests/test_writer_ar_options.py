@@ -3,7 +3,8 @@
 Each expected string is typed by hand. The decimal word «فاصلة» and the accusative decimals come from en.wiktionary
 «فاصلة», revision 92636743: «مِحْرَارٌ يُظْهِرُ مِئَتَيْنِ وَاثْنَتَيْنِ وَثَلَاثِينَ، فَاصِلَةً، ثَمَانِيًا وَسَبْعِينَ دَرَجَةً مِئَوِيَّةً» (232.78). The count of
 «تريليون» from 10^18 comes from ar.wikipedia «كوينتليون», revision 73540045: «كوينتليون هو عدد يساوي مليون تريليون». The
-joined hundreds and the spelling «تريليون» are those of the rule sets of ar."""
+construct of a dual before it is that of "مائتا ألف", Wright, vol. 1, §326 p. 259. The joined hundreds and the
+spelling «تريليون» are those of the rule sets of ar."""
 import pytest
 
 from numtag import OutOfRangeError, UnsupportedFormError, spell, tag_numbers
@@ -112,6 +113,11 @@ ABOVE = [
     ("1001000000000000000", "مليون وألف تريليون"),
     ("1500000000000000000", "مليون وخمس مئة ألف تريليون"),
     ("1000000000000000000000", "مليار تريليون"),
+    ("1000200000000000000", "مليون ومئتا تريليون"),
+    ("1002000000000000000", "مليون وألفا تريليون"),
+    ("2000000000000000000", "مليونا تريليون"),
+    ("2000005000000000000", "مليونان وخمسة تريليون"),
+    ("2000000000000000000000", "مليارا تريليون"),
     ("999999999999999999999999", f"{BELOW_TRILLION} تريليون و{BELOW_TRILLION}"),
 ]
 BELOW = [
@@ -129,8 +135,8 @@ def test_ar_counts_the_trillions_from_the_quintillion_and_reads_them_back(value,
 
 @pytest.mark.parametrize(("value", "options", "words"), [
     ("1000000000000000000", {"case": "genitive"}, "مليون تريليون"),
-    ("2000000000000000000", {}, "مليونان تريليون"),
-    ("2000000000000000000", {"case": "accusative"}, "مليونين تريليون"),
+    ("2000000000000000000", {"case": "accusative"}, "مليوني تريليون"),
+    ("2000000000000000002", {"case": "genitive"}, "مليوني تريليون واثنين"),
     ("1000000000000000002", {"gender": "feminine"}, "مليون تريليون واثنتان"),
     ("1000000000000000000", {"variant": "yaa"}, "مليون تريليون"),
     ("1000000000000000300", {"variant": "joined"}, "مليون تريليون وثلاثمئة"),

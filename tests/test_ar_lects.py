@@ -206,9 +206,9 @@ def test_a_negative_levantine_number_keeps_the_form_that_stands_alone():
     assert "attributive" not in capabilities("ar")["forms"]["cardinal"]["names"]
 
 
-@pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/ISSUE")
-@pytest.mark.parametrize("value", ["3.5", "13.4", "3/4"])
-def test_a_levantine_decimal_or_fraction_has_no_attributive_spelling(value):
+@pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
+@pytest.mark.parametrize("value", ["3.5", "13.4"])
+def test_a_levantine_decimal_has_no_attributive_spelling(value):
     assert spell(value, "apc", variant="attributive") == spell(value, "apc")
 
 

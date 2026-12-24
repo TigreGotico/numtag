@@ -123,6 +123,24 @@ In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has
 [('ألف وتسعمية وتلاتين', '1930')]
 ```
 
+Before a noun, 3 to 10 have a construct form: "The cardinal numerals between three and nineteen have special kinds of construct forms." (Cowell 1964, p. 170). The variant `attributive` gives this form for a number from 3 to 10 that stands alone. Any other whole number, and a negative number, has no such spelling, and `spell` then gives the form of the call with no variant. A number with decimals must not use the variant: [issue 906](https://github.com/TigreGotico/numtag/issues/906) tracks its digits, which take the construct form.
+
+```python
+>>> [spell(n, 'apc', variant='attributive', first=True)[0].text for n in ('3', '8', '10', '13')]
+['تلت', 'تمن', 'عشر', 'تلتعش']
+```
+
+## Arabic numbers from 10^18
+
+Below 10^18 the `ar` writer uses the scale words of CLDR, up to «كوادرليون». From 10^18 it counts the whole part from 10^12 up in «تريليون», so no number holds both words. Arabic Wikipedia calls 10^18 «مليون تريليون». The counts of the other numbers follow the rule of the count before a scale word, and no source that was read prints them. `spell` raises `OutOfRangeError` from 10^24. The ordinals stop below 10^18.
+
+```python
+>>> [spell(n, 'ar', first=True)[0].text for n in (10**18 - 10**15, 10**18, 10**18 + 10**15)]
+['تسع مئة وتسعة وتسعون كوادرليون', 'مليون تريليون', 'مليون وألف تريليون']
+>>> spell(2 * 10**18, 'ar', first=True)[0].text
+'مليونا تريليون'
+```
+
 ## Examples from the gold rows
 
 ```python
