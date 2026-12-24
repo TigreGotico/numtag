@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.33.3a2](https://github.com/TigreGotico/numtag/tree/4.33.3a2) (2026-12-24)
+## [4.33.3a2](https://github.com/TigreGotico/numtag/tree/4.33.3a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.3a1...4.33.3a2)
 
