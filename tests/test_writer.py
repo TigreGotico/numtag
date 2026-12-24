@@ -166,6 +166,12 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+def _lv_prefix(lang: str, text: str) -> bool:
+    """The CLDR lv rule set %%spellout-prefixed holds the unit stems that a rule joins to "padsmit", "desmit", "simt" or
+    "tūkstoš" ("div" in "divdesmit"): a stem is no word by itself."""
+    return lang == "lv" and text in ("vien", "div", "četr", "piec", "seš", "septiņ", "astoņ", "deviņ")
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
 }
@@ -179,6 +185,7 @@ UNREAD_WORD_SKIPS = {
     "fr": (_issue_325,),
     "kab": (_issue_373,),
     "lt": (_lt_stem,),
+    "lv": (_lv_prefix,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
