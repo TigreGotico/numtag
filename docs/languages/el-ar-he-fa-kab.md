@@ -89,17 +89,17 @@ A spoken lect writes the oblique case: its `default_case` setting gives the card
 [('ربعين', '40')]
 ```
 
-Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت», and the transliteration of the same line has the velarized ṭ, which the book writes «ط» in other words. The spelling with «ط» is the variant `emphatic`: it writes the consonants of the transliteration. No source that was read prints it in Arabic letters, so it comes after the spelling of the column. A number with no teen has no such spelling, and the lexicon reads both spellings.
+Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت», and it does not print the spelling with «ط». The transliteration of the same line has the velarized ṭ, and the letter table of the book gives «ط» for ṭ. The spelling with «ط» is the variant `emphatic`. It writes the consonants of the transliteration, and «سطعش» does not write the doubled ṭ of "siṭṭa9š". The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «سبعطعش» for speakers that the corpus labels Hijazi. For 13 these transcripts have «ثلاثطعشر», and «تلطعش» follows the short a of "talaṭa9š". No source that was read prints «تلطعش», «خمسطعش», «تمنطعش» or «تسعطعش» for Hijazi. The spelling of the column comes first. A number with no teen has no such spelling, and the lexicon reads both spellings.
 
-| Number | Arabic column | `emphatic` | Transliteration |
-| ---: | :--- | :--- | :--- |
-| 13 | ثلثعش | تلطعش | talaṭa9š |
-| 14 | اربعتعش | اربعطعش | arba9ṭa9š |
-| 15 | خمستعش | خمسطعش | xamasṭa9š |
-| 16 | ستّعش | سطعش | siṭṭa9š |
-| 17 | سبعتعش | سبعطعش | saba9ṭa9š |
-| 18 | ثمنتعش | تمنطعش | tamanṭa9š |
-| 19 | تسعتعش | تسعطعش | tisa9ṭa9š |
+| Number | Arabic column | `emphatic` | Transliteration | SADA, Hijazi speakers |
+| ---: | :--- | :--- | :--- | :--- |
+| 13 | ثلثعش | تلطعش | talaṭa9š | ثلاثطعشر, before a noun |
+| 14 | اربعتعش | اربعطعش | arba9ṭa9š | اربعطعش |
+| 15 | خمستعش | خمسطعش | xamasṭa9š | خمسطعشر, before a noun |
+| 16 | ستّعش | سطعش | siṭṭa9š | سطعش |
+| 17 | سبعتعش | سبعطعش | saba9ṭa9š | سبعطعش |
+| 18 | ثمنتعش | تمنطعش | tamanṭa9š | no row |
+| 19 | تسعتعش | تسعطعش | tisa9ṭa9š | no row |
 
 ```python
 >>> [(s.text, sorted(s.names)) for s in spell('15', 'acw')]

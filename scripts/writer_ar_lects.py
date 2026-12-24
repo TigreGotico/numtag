@@ -246,24 +246,37 @@ LECTS["acw"].update(name="Hijazi Arabic", silver=(
     "the transliteration («اتنين», «تلاطعش»), and the lexicon reads those spellings too"))
 # A second spelling of a lect under a variant name: each value with its word and its citation.
 P68 = "Omar 1975 printed p. 68 (PDF p. 85): transliteration \"{}\", Arabic column «{}»"
+SADA = f"SADA ({AR}sada22_hijazi_rows_with_ta_teens_datasets_server.jsonl), a speaker with the label Hijazi, "
+NO_ROW = ". SILVER: no source that was read prints «{}» for Hijazi"
 LECTS["acw"]["variant"] = {"name": "emphatic", "words": {
-    13: ("تلطعش", P68.format("talaṭa9š", "ثلثعش") + ". The table writes «تلاطعش», with an ا where the page has a short a"),
-    14: ("اربعطعش", P68.format("arba9ṭa9š", "اربعتعش")),
-    15: ("خمسطعش", P68.format("xamasṭa9š", "خمستعش")),
-    16: ("سطعش", P68.format("siṭṭa9š", "ستّعش")),
-    17: ("سبعطعش", P68.format("saba9ṭa9š", "سبعتعش")),
-    18: ("تمنطعش", P68.format("tamanṭa9š", "ثمنتعش")),
-    19: ("تسعطعش", P68.format("tisa9ṭa9š", "تسعتعش")),
+    13: ("تلطعش", P68.format("talaṭa9š", "ثلثعش") + ". The table writes «تلاطعش», with an ا where the page has a short a. "
+         + SADA + "train row 23801 and validation row 2796, has «ثلاثطعشر» for 13 («عمره ثلاثطعشر سنه», «عمري ثلاثطعشر سنة»), "
+         "with «ث», a long vowel and a last «ر» before the noun; the word here keeps the consonants and the short a of "
+         "the page" + NO_ROW.format("تلطعش")),
+    14: ("اربعطعش", P68.format("arba9ṭa9š", "اربعتعش") + "; " + SADA + "validation row 1523: «مول الاربعطعش»"),
+    15: ("خمسطعش", P68.format("xamasṭa9š", "خمستعش") + ". " + SADA + "train row 12699, has the word only with a last «ر» "
+         "before a noun («بخمسطعشر ريال»), and en.wiktionary «خمستعش», revision 91168415, lists «خمسطعش» for South Levantine "
+         "(\"{{alter|ajp|خمسطعش|tr=ḵamsṭaʕš}}\")" + NO_ROW.format("خمسطعش")),
+    16: ("سطعش", P68.format("siṭṭa9š", "ستّعش") + "; " + SADA + "train row 7524: «خمسة وعشرين سطعش». The word does not write "
+         "the doubled ṭ of the transliteration"),
+    17: ("سبعطعش", P68.format("saba9ṭa9š", "سبعتعش") + "; " + SADA + "validation row 1522: «عام الفين وسبعطعش»"),
+    18: ("تمنطعش", P68.format("tamanṭa9š", "ثمنتعش") + NO_ROW.format("تمنطعش")),
+    19: ("تسعطعش", P68.format("tisa9ṭa9š", "تسعتعش") + NO_ROW.format("تسعطعش")),
 }, "source": (
-    "The transliteration has the velarized ṭ in 13 to 19, and the Arabic column has «ت». Omar 1975 printed p. x (PDF "
-    "p. 10): \"It was decided to write this textbook using a transcription system rather than the Arabic alphabet "
-    "because the alphabet cannot accurately represent the pronunciation of all words in the dialect\", and \"The "
-    "Arabic alphabet has been added, however, as a supplement to the dialogues, drills, and some vocabulary lists, and "
-    "is intended for use by the native-speaking instructor.\" Printed p. xiv (PDF p. 14), \"Contrasts between /t/ and "
-    f"/ṭ/\": tiin «تين», ṭiin «طين»; gatal «قتل», giṭaar «قطار» ({AR}omar1975_px_transcription_system_pdf10_110dpi.png, "
+    "The transliteration has the velarized ṭ in 13 to 19. The Arabic column does not print the spelling with «ط»: it "
+    "has «ت». Omar 1975 printed p. x (PDF p. 10): \"It was decided to write this textbook using a transcription system "
+    "rather than the Arabic alphabet because the alphabet cannot accurately represent the pronunciation of all words "
+    "in the dialect\", and \"The Arabic alphabet has been added, however, as a supplement to the dialogues, drills, "
+    "and some vocabulary lists, and is intended for use by the native-speaking instructor. The spelling of some words "
+    "has been changed to reflect colloquial speech.\" The letter table on printed p. xi (PDF p. 11) has the row «ط», "
+    "ṭ, \"not in English; t pronounced with the back of the tongue raised\", so ṭ is «ط». Printed p. xiv (PDF p. 14), "
+    "\"Contrasts between /t/ and /ṭ/\": tiin «تين», ṭiin «طين»; gatal «قتل», giṭaar «قطار» "
+    f"({AR}omar1975_px_transcription_system_pdf10_110dpi.png, {AR}omar1975_pxi_letter_table_pdf11_110dpi.png, "
     f"{AR}omar1975_pxiv_velarized_consonants_pdf14_110dpi.png). The spelling writes the consonants of the "
-    "transliteration, ṭ as «ط», and no short vowel. SILVER: no source that was read prints these words with «ط» in "
-    "Arabic letters for Hijazi, so the spelling of the Arabic column is the first one")}
+    "transliteration, ṭ as «ط», and no short vowel. The transcripts of SADA, the public copy MohamedRashad/SADA22 on "
+    "Hugging Face, print «اربعطعش», «سطعش» and «سبعطعش» for speakers with the label Hijazi; the file holds each row "
+    "with that label whose text has «طعش». The spelling of the Arabic column is the first one, because the writer of "
+    "the lect follows that column")}
 LECTS["afb"].update(name="Gulf Arabic", silver=(
     f"The OCR text {AR}qafisheh1970_basic_gulf_arabic_abu_dhabi_eric_djvu.txt holds the glossary lines \"saba°ta°s "
     "seventeen\", \"xamsta® fs fifteen\", \"saba°miya seven hundred\" and \"xamsmiya five hundred\", and the vocabulary of "
