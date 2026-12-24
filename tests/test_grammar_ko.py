@@ -1,0 +1,232 @@
+"""Korean: the Sino-Korean and the native numerals, the spaces of 한글 맞춤법 and the homographs.
+
+Each expected spelling is typed from the CLDR 47 rbnf rules (scripts/cldr/ko.xml), from the
+headwords of 표준국어대사전 or from the examples of 한글 맞춤법 and 표준어 규정. The spellers of this
+file are an implementation of the CLDR rules apart from numtag. The sources are in
+numtag/lexicon/ko.json.
+"""
+import pytest
+from helpers import read, sure
+
+from numtag import SpokenForm, UnsupportedFormError, numbers_to_digits, spell
+
+C, O = "cardinal", "ordinal"
+DIGITS = "일이삼사오육칠팔구"
+NATIVE_UNITS = ["", "하나", "둘", "셋", "넷", "다섯", "여섯", "일곱", "여덟", "아홉"]
+NATIVE_TENS = ["", "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔"]
+
+
+def ko(text: str) -> list[tuple[str, str, str]]:
+    return read(text, "ko")
+
+
+def first(value: str, **options) -> str:
+    return spell(value, "ko", first=True, **options)[0].text
+
+
+def group(n: int) -> str:
+    """One group below 10000: 일 drops before 십, 백 and 천 ("10: 십[→→];", "100: 백[→→];", "1000: 천[→→];")."""
+    text = "".join(("" if digit == 1 else DIGITS[digit - 1]) + word
+                   for place, word in ((1000, "천"), (100, "백"), (10, "십")) if (digit := n // place % 10))
+    return text + (DIGITS[n % 10 - 1] if n % 10 else "")
+
+
+def sino(n: int) -> str:
+    """%spellout-cardinal-sinokorean: a space after each group of 만; 일 drops before 만 and stays before 억."""
+    if n == 0:
+        return "영"
+    return " ".join(("" if count == 1 and word == "만" else group(count)) + word
+                    for scale, word in ((10**16, "경"), (10**12, "조"), (10**8, "억"), (10**4, "만"), (1, ""))
+                    if (count := n // scale % 10000))
+
+
+def native(n: int) -> str:
+    """%spellout-cardinal-native, 1 to 99, as one word (한글 맞춤법 제44항)."""
+    return NATIVE_TENS[n // 10] + NATIVE_UNITS[n % 10]
+
+
+# ovos-number-parser speaks the CLDR rule set spellout-cardinal-sinokorean for ko, so these are its words.
+TYPED = {0: "영", 1: "일", 2: "이", 3: "삼", 4: "사", 5: "오", 6: "육", 7: "칠", 8: "팔", 9: "구", 10: "십", 11: "십일",
+         12: "십이", 19: "십구", 20: "이십", 21: "이십일", 55: "오십오", 99: "구십구", 100: "백"}
+
+
+def test_the_speller_of_this_file_writes_the_typed_words():
+    assert {n: sino(n) for n in TYPED} == TYPED
+
+
+def test_a_bare_number_from_0_to_100_is_sino_korean():
+    assert {n: first(str(n)) for n in range(101)} == {n: sino(n) for n in range(101)}
+
+
+def test_every_number_from_10_to_100_reads_back():
+    wrong = [(n, sino(n), ko(sino(n))) for n in range(10, 101) if ko(sino(n)) != [(sino(n), str(n), C)]]
+    assert wrong == []
+
+
+# 한글 맞춤법 제44항 and its 해설 print the first three.
+LARGE = {
+    1234567898: "십이억 삼천사백오십육만 칠천팔백구십팔",
+    2367295: "이백삼십육만 칠천이백구십오",
+    73243786789276354: "칠경 삼천이백사십삼조 칠천팔백육십칠억 팔천구백이십칠만 육천삼백오십사",
+    101: "백일", 110: "백십", 111: "백십일", 999: "구백구십구", 1000: "천", 1001: "천일", 1100: "천백", 2026: "이천이십육",
+    9999: "구천구백구십구", 10000: "만", 11000: "만 천", 12345: "만 이천삼백사십오", 20000: "이만",
+    100000: "십만", 1000000: "백만", 10000000: "천만", 100000000: "일억", 123456789: "일억 이천삼백사십오만 육천칠백팔십구",
+    1000000000000: "일조",
+}
+
+
+def test_the_speller_of_this_file_writes_the_large_numbers():
+    assert {n: sino(n) for n in LARGE} == LARGE
+
+
+@pytest.mark.parametrize("n, text", LARGE.items())
+def test_a_large_number_is_written_with_a_space_after_each_group_of_man(n, text):
+    assert first(str(n)) == text
+
+
+@pytest.mark.parametrize("n, text", LARGE.items())
+def test_a_large_number_reads_back(n, text):
+    assert ko(text) == [(text, str(n), C)]
+
+
+# %spellout-cardinal-native: "1: 하나;", "20: 스물[→→];". 표준국어대사전 has each word of 1 to 10 and each ten.
+NATIVE = {1: "하나", 2: "둘", 3: "셋", 4: "넷", 5: "다섯", 6: "여섯", 7: "일곱", 8: "여덟", 9: "아홉", 10: "열", 11: "열하나",
+          12: "열둘", 20: "스물", 21: "스물하나", 30: "서른", 40: "마흔", 50: "쉰", 60: "예순", 70: "일흔", 80: "여든",
+          90: "아흔", 99: "아흔아홉"}
+# %spellout-cardinal-native-attributive: "1: 한;", "20: 스무;", "21: 스물[→→];".
+ATTRIBUTIVE = {1: "한", 2: "두", 3: "세", 4: "네", 5: "다섯", 10: "열", 11: "열한", 12: "열두", 13: "열세", 14: "열네",
+               20: "스무", 21: "스물한", 22: "스물두", 23: "스물세", 99: "아흔아홉"}
+
+
+@pytest.mark.parametrize("n, text", NATIVE.items())
+def test_the_native_variant(n, text):
+    assert first(str(n), variant="native") == text
+
+
+@pytest.mark.parametrize("n, text", ATTRIBUTIVE.items())
+def test_the_attributive_case(n, text):
+    assert first(str(n), case="attributive") == text
+
+
+def test_every_native_number_from_1_to_99_reads_back():
+    wrong = [(n, native(n), ko(native(n))) for n in range(1, 100) if ko(native(n)) != [(native(n), str(n), C)]]
+    assert wrong == []
+
+
+@pytest.mark.parametrize("n, text", [(n, text) for n, text in ATTRIBUTIVE.items() if n not in (1, 3, 4)])
+def test_an_attributive_number_reads_before_its_unit_noun(n, text):
+    assert ko(f"{text} 개") == [(text, str(n), C)]  # 한글 맞춤법 제43항: "한 개"
+
+
+# 표준국어대사전 has 첫째 to 열째 as headwords; 표준어 규정 제6항 has 열두째 and 스물두째.
+ORDINALS = {1: "첫째", 2: "둘째", 3: "셋째", 4: "넷째", 5: "다섯째", 6: "여섯째", 7: "일곱째", 8: "여덟째", 9: "아홉째",
+            10: "열째", 12: "열두째", 13: "열셋째", 20: "스무째", 22: "스물두째"}
+# 표준국어대사전, «둘째»: "순서가 두 번째가 되는 차례."; «셋째»: "세 번째"; «넷째»: "네 번째"; «열째»: "열 번째".
+COUNT_ORDINALS = {1: "첫 번째", 2: "두 번째", 3: "세 번째", 4: "네 번째", 5: "다섯 번째", 10: "열 번째", 12: "열두 번째",
+                  20: "스무 번째", 26: "스물여섯 번째", 99: "아흔아홉 번째"}
+
+
+@pytest.mark.parametrize("n, text", ORDINALS.items())
+def test_an_ordinal_is_written_and_read(n, text):
+    assert first(str(n), form=SpokenForm.ORDINAL) == text
+    assert ko(text) == [(text, str(n), O)]
+
+
+@pytest.mark.parametrize("n, text", COUNT_ORDINALS.items())
+def test_the_count_variant_of_an_ordinal_is_written_and_read(n, text):
+    assert first(str(n), form=SpokenForm.ORDINAL, variant="count") == text
+    assert ko(text) == [(text, str(n), O)]
+
+
+def test_an_ordinal_after_digits():
+    assert ko("2번째") == [("2번째", "2", O)]
+
+
+def test_a_negative_number():
+    assert first("-5") == "마이너스 오"  # "-x: 마이너스 →→;"
+    assert ko("마이너스 삼십") == [("마이너스 삼십", "-30", C)]
+
+
+def test_a_decimal_reads_in_digits_and_has_no_words():
+    assert ko("3.14") == [("3.14", "3.14", "decimal")]
+    with pytest.raises(UnsupportedFormError):
+        spell("3.14", "ko")
+
+
+# 한글 맞춤법 제43항, 해설: "(제)육십칠 번(원칙)"; 제45항, 해설: "천 원 내지 이천 원", "열 명 내지 스무 명".
+@pytest.mark.parametrize("text, expected", [
+    ("만 원", [("만", "10000", 1.0)]),
+    ("천 원 내지 이천 원", [("천", "1000", 1.0), ("이천", "2000", 1.0)]),
+    ("열 명 내지 스무 명", [("열", "10", 1.0), ("스무", "20", 1.0)]),
+    ("육십칠 번", [("육십칠", "67", 1.0)]),
+    ("두 시 삼십 분", [("두", "2", 1.0), ("삼십", "30", 1.0)]),
+])
+def test_a_numeral_before_a_unit_noun_is_a_sure_number(text, expected):
+    assert sure(text, "ko") == expected
+
+
+# 표준국어대사전: «이»5 is the pronoun "this", «일»1 is "work", «네»3 is the answer "yes", «오»2 is an interjection, «팔»1 is
+# "arm", «한»5 is a feeling, «만일»1 is "if", «만»12 is the particle "only".
+@pytest.mark.parametrize("text", ["이 사람", "네", "네, 알겠습니다", "오, 좋아", "내가 한 일", "일이 많다", "팔이 아프다",
+                                  "만일 비가 오면", "하나만 주세요", "열만 주세요", "사이", "오이", "이사"])
+def test_a_common_word_is_no_number(text):
+    assert ko(text) == []
+    assert numbers_to_digits(text, "ko") == text
+
+
+# 표준국어대사전: «몇» "그리 많지 않은 얼마만큼의 수를 막연하게 이르는 말."; «수백»4 "백의 여러 배가 되는 수."
+@pytest.mark.parametrize("text", ["수백 명", "수천 명", "수만 원", "수십만 명", "수백만 원", "몇 십 명", "몇 백 명", "몇 천 원", "몇 만 원",
+                                  "몇 십만 명", "몇 백만 원", "몇백 명", "몇십만 원"])
+def test_an_amount_with_no_exact_number_is_no_number(text):
+    assert ko(text) == []
+    assert numbers_to_digits(text, "ko") == text
+
+
+# 표준국어대사전, «세»9: "나이를 세는 단위." After a number the word is the unit noun.
+def test_se_after_a_number_is_the_unit_of_age():
+    assert ko("이십 세") == [("이십", "20", C)]
+    assert ko("20 세") == [("20", "20", C)]
+
+
+# 한글 맞춤법 제43항: "다만, 순서를 나타내는 경우나 숫자와 어울리어 쓰이는 경우에는 붙여 쓸 수 있다."
+@pytest.mark.parametrize("text, value", [("80원", "80"), ("10개", "10"), ("7미터", "7"), ("2 학년", "2")])
+def test_digits_with_a_unit_noun(text, value):
+    assert [v for _, v, _ in ko(text)] == [value]
+
+
+def test_a_unit_noun_that_is_also_a_numeral_is_no_part_of_the_number():
+    # 한글 맞춤법 제43항, 해설: "이천십팔 년 오 월 이십 일(원칙)": 일 is the day.
+    assert [v for _, v, _ in ko("이천십팔 년 십이 월 이십 일")] == ["2018", "12", "20"]
+
+
+# 한글 맞춤법 제44항: "12억 3456만 7898".
+@pytest.mark.parametrize("text", ["3만 원", "5천 원", "12억 3456만 7898"])
+def test_a_number_that_the_reader_misses_keeps_its_text(text):
+    assert numbers_to_digits(text, "ko") == text
+
+
+# 한글 맞춤법 제43항: "(제)삼 층(원칙) / 삼층(허용)", "한 개", "두시 삼십분 오초"; 제44항: "12억 3456만 7898".
+@pytest.mark.parametrize("text, values", [
+    pytest.param("삼 층", ["3"], id="a lone Sino-Korean digit"),
+    pytest.param("한 개", ["1"], id="한"),
+    pytest.param("집 세 채", ["3"], id="세"),
+    pytest.param("자동차 네 대", ["4"], id="네"),
+    pytest.param("만 일", ["10001"], id="a lone digit after 만"),
+    pytest.param("삼십층", ["30"], id="a unit noun written together"),
+    pytest.param("3만 원", ["30000"], id="a scale word after digits"),
+    pytest.param("12억 3456만 7898", ["1234567898"], id="digits after a scale word"),
+    pytest.param("삼점일사", ["3.14"], id="decimals"),
+    pytest.param("백두 번째", ["102"], id="an ordinal above 100 with 번째"),
+])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader misses this number")
+def test_a_number_that_the_reader_misses(text, values):
+    if "번째" in text:
+        assert ko(text) == [(text, values[0], O)]
+    assert [v for _, v, _ in ko(text)] == values
+
+
+# 표준국어대사전: «천사»4 "an angel", «만»6 "시기나 햇수를 꽉 차게 헤아림을 이르는 말." (a full 20 years).
+@pytest.mark.parametrize("text, values", [("천사", []), ("만 이십 세", ["20"])])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader takes a common word for a number")
+def test_a_common_word_that_the_reader_takes_for_a_number(text, values):
+    assert [v for _, v, _ in ko(text)] == values

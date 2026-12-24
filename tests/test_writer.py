@@ -166,8 +166,23 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+KO_LONE_DIGIT = re.compile(r"(?:^| )[영일이삼사오육칠팔구]$")
+
+
+def _issue_982(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/982: the ko reader reads a Sino-Korean digit only inside a longer
+    word, so it misses "오" and the last word of "만 일"."""
+    return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
+
+
+def _ko_age(lang: str, text: str) -> bool:
+    """The ko lexicon has no entry for "세" alone, because it is also the unit noun of age ("이십 세"): "열세" is an entry."""
+    return lang == "ko" and text == "세"
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
+    "ko": (_issue_982,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -178,6 +193,7 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
+    "ko": (_ko_age,),
     "lt": (_lt_stem,),
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),

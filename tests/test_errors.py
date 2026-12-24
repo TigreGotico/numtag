@@ -16,13 +16,13 @@ CHINESE_ZERO_WORDS = {"〇", "零"}
 
 
 def test_a_language_with_no_lexicon_raises_unsupported_language_error():
-    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'ko'"):
-        tag_numbers("나는 책 두 권이 있다", "ko")
+    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'mn'"):
+        tag_numbers("хоёр ном", "mn")
 
 
 def test_unsupported_language_error_is_a_value_error():
     with pytest.raises(ValueError):
-        tag_numbers("two", "ko")
+        tag_numbers("two", "mn")
 
 
 def test_a_bad_scale_is_no_unsupported_language():
@@ -87,7 +87,7 @@ def test_every_writer_maximum_reads_back_as_one_mention():
         mentions = tag_numbers(text, path.stem)
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
-    assert checked == 67
+    assert checked == 68
 
 
 def test_a_fraction_with_a_zero_denominator_is_a_value_error():
@@ -113,8 +113,8 @@ def test_no_writer_error_is_an_unsupported_language_error():
 
 
 def test_a_language_with_no_lexicon_is_no_no_writer_error():
-    with pytest.raises(UnsupportedLanguageError, match="^no lexicon for language 'ko'$") as raised:
-        numtag.spell("3", "ko")
+    with pytest.raises(UnsupportedLanguageError, match="^no lexicon for language 'mn'$") as raised:
+        numtag.spell("3", "mn")
     assert not isinstance(raised.value, numtag.NoWriterError)
 
 

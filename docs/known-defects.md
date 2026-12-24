@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+251 strict xfails name 119 open issues.
 
 ### ar
 
@@ -341,6 +341,23 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `一・五` | `[('一・五', '1.5', 'decimal')]` | `[('一', '1', 'cardinal'), ('五', '5', 'cardinal')]` | `tests/test_fractions_han.py::TestDecimals::test_read_decimals_as_one_mention` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `spell('1.5')` | `no error` | `UnsupportedFormError: ja: no decimal word; a number with decimals has no reading` | `tests/test_fractions_han.py::TestDecimals::test_write_decimals_without_spaces` |
+
+### ko
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 이십 세` | `['20']` | `['10020'] from [('만 이십', '10020')]` | `tests/test_grammar_ko.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `천사` | `[]` | `['1004'] from [('천사', '1004')]` | `tests/test_grammar_ko.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `12억 3456만 7898` | `['1234567898']` | `['12', '3456', '7898']` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3만 원` | `['30000']` | `['3']` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 일` | `['10001']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `백두 번째` | `[('백두 번째', '102', 'ordinal')]` | `[('백', '100', 'cardinal'), ('두 번째', '2', 'ordinal')]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼 층` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼십층` | `['30']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼점일사` | `['3.14']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `자동차 네 대` | `['4']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `집 세 채` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `한 개` | `['1']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 
 ### lt
 

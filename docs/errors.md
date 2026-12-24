@@ -69,7 +69,7 @@ import numtag
 from numtag import SpokenForm, spell
 
 calls = [
-    (("3", "ko"), {}),
+    (("3", "mn"), {}),
     (("3", "an"), {"form": SpokenForm.ORDINAL}),
     (("3/4", "an"), {}),
     (("2.5", "en"), {"decimals": "fraction"}),
@@ -91,7 +91,7 @@ for args, options in calls:
 ```
 
 ```text
-UnsupportedLanguageError | - | no lexicon for language 'ko'
+UnsupportedLanguageError | - | no lexicon for language 'mn'
 UnsupportedFormError | form | an: no ordinal form
 UnsupportedFormError | form | an: no fraction form
 UnsupportedFormError | decimal | en: no fraction reading of decimals
