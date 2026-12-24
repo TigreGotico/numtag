@@ -1,12 +1,38 @@
 # Changelog
 
+## [4.34.0a1](https://github.com/TigreGotico/numtag/tree/4.34.0a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.5a1...4.34.0a1)
+
+**Merged pull requests:**
+
+- feat: acw spells 13 to 19 with the emphatic ط under the variant name emphatic [\#978](https://github.com/TigreGotico/numtag/pull/978) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: cover a bad deflate block, the writers summary and bn 5/2 [\#974](https://github.com/TigreGotico/numtag/pull/974) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.33.5a1](https://github.com/TigreGotico/numtag/tree/4.33.5a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.4a1...4.33.5a1)
+
+## [4.33.4a1](https://github.com/TigreGotico/numtag/tree/4.33.4a1) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.3a2...4.33.4a1)
+
+## [4.33.3a2](https://github.com/TigreGotico/numtag/tree/4.33.3a2) (2026-12-23)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.3a1...4.33.3a2)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps the half hour of a clock time [\#971](https://github.com/TigreGotico/numtag/pull/971) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(writer\): SpokenForm.DIGITS reads every written zero [\#966](https://github.com/TigreGotico/numtag/pull/966) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: cover the examples of issues that read right [\#965](https://github.com/TigreGotico/numtag/pull/965) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a2...4.33.3a1)
 
 **Merged pull requests:**
 
-- test: cover the examples of issues that read right [\#965](https://github.com/TigreGotico/numtag/pull/965) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix: wrong readings and writer forms in 26 languages [\#957](https://github.com/TigreGotico/numtag/pull/957) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
@@ -657,7 +683,6 @@
 
 - perf: the writer finds a rule with a bisect on the sorted bases [\#666](https://github.com/TigreGotico/numtag/pull/666) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(de\): a count glued to a fraction suffix is the denominator [\#665](https://github.com/TigreGotico/numtag/pull/665) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(fr\): a half before a unit with a hyphen is read [\#657](https://github.com/TigreGotico/numtag/pull/657) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
 
@@ -695,18 +720,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a5...1.13.0a6)
 
-**Merged pull requests:**
-
-- feat\(nb,ms\): second spellings for the Bokmål numeral 1 and the Malay zero and minus [\#658](https://github.com/TigreGotico/numtag/pull/658) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- ci: run the chronologia benchmark floors as a consumer check [\#654](https://github.com/TigreGotico/numtag/pull/654) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.13.0a5](https://github.com/TigreGotico/numtag/tree/1.13.0a5) (2026-12-04)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.13.0a4...1.13.0a5)
-
-**Merged pull requests:**
-
-- docs\(es,fr,it,pt\): quoted sources for the Spanish ordinal rules and four reader rows [\#656](https://github.com/TigreGotico/numtag/pull/656) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.13.0a4](https://github.com/TigreGotico/numtag/tree/1.13.0a4) (2026-12-04)
 

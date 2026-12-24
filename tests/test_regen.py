@@ -48,7 +48,7 @@ def test_every_maker_script_has_a_command():
     assert {"tests/golden.py", "scripts/language_table.py", "scripts/allow_list.py"} <= commands
 
 
-@pytest.mark.parametrize("step", ["revisions", "figures", "known-defects"])
+@pytest.mark.parametrize("step", ["writers-summary", "revisions", "figures", "known-defects"])
 def test_check_passes_on_a_clean_tree(step):
     run = subprocess.run([sys.executable, str(ROOT / "scripts/regen.py"), "--check", "--only", step],
                          cwd=ROOT, capture_output=True, text=True)
@@ -65,7 +65,9 @@ def test_a_gz_file_is_stale_only_when_its_rows_differ(tmp_path, extra, stale):
 
 
 @pytest.mark.parametrize("damage", [lambda packed: packed[:len(packed) // 2], lambda packed: b"hello",
-                                    lambda packed: packed[:-8] + bytes(8)], ids=["truncated", "not gzip", "zero CRC"])
+                                    lambda packed: packed[:-8] + bytes(8),
+                                    lambda packed: packed[:10] + b"\xff" * 8 + packed[18:]],
+                         ids=["truncated", "not gzip", "zero CRC", "bad deflate block"])
 def test_a_damaged_gz_file_is_stale_and_the_step_rebuilds_it(damage, tmp_path, monkeypatch):
     (tmp_path / "src").mkdir()
     good = gzip.compress(b"rows", mtime=0)

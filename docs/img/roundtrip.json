@@ -73,12 +73,6 @@
    "share": 94.3
   },
   {
-   "lang": "acw",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
    "lang": "aeb",
    "spellings": 370,
    "failures": 11,
@@ -119,6 +113,12 @@
    "spellings": 370,
    "failures": 11,
    "share": 97.0
+  },
+  {
+   "lang": "acw",
+   "spellings": 384,
+   "failures": 11,
+   "share": 97.1
   },
   {
    "lang": "mt",
