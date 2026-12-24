@@ -53,6 +53,7 @@ ORD_ONES = {"m": {1: "حادي"}, "f": {1: "حادية"}}
 ORD_TENS = dict(zip(range(20, 100, 10), "عشرون ثلاثون أربعون خمسون ستون سبعون ثمانون تسعون".split()))
 ORD_TENS_O = {n: word[:-2] + "ين" for n, word in ORD_TENS.items()}
 MAXIMUM = "9" * 18
+CARDINAL_MAXIMUM = "9" * 24
 LONG_MAXIMUM = "9" * 12
 # The part words of 1/2 to 1/10: singular, dual, plural (Harder/Thatcher p. 228 prints the singular and the plural; the
 # duals of 3 to 10 take the ending -ān).
@@ -67,6 +68,15 @@ YAA = ("The spelling \"تريليون\" with ي is the one of ar.wikipedia \"م�
 SCALES = [(6, "مليون", "مليونان", "ملايين"), (9, "مليار", "ملياران", "مليارات"),
           (12, "ترليون", "ترليونان", "ترليونات"), (15, "كوادرليون", "كوادرليونان", "كوادرليونات")]
 YAA_SCALES = [(e, *(w.replace("ترليون", "تريليون") for w in words)) for e, *words in SCALES]
+FASILA = (f"en.wiktionary \"فاصلة\", revision 92636743 ({AR}wiktionary_en_fasila_decimal_point_oldid92636743.wikitext): the sense "
+          "\"decimal point\", with the example \"مِحْرَارٌ يُظْهِرُ مِئَتَيْنِ وَاثْنَتَيْنِ وَثَلَاثِينَ، فَاصِلَةً، ثَمَانِيًا وَسَبْعِينَ دَرَجَةً مِئَوِيَّةً\" "
+          "(\"a thermometer with 232.78 °C\")")
+# From 10^18 the number of «تريليون» is the whole part from 10^12 up, so no number holds two scale words above مليار.
+ABOVE = (f"From 10^18 the count before \"تريليون\" is the whole part from 10^12 up, and the rest is below 10^12: ar.wikipedia "
+         f"\"كوينتليون\", revision 73540045 ({AR}wikipedia_ar_kwintilyun_rev73540045.wikitext): \"كوينتليون هو عدد يساوي مليون تريليون\", "
+         "and the page gives the value \"10^18\". This source is a wiki, and it prints 10^18 only. SILVER: every other count "
+         "(\"مليون وألف تريليون\", \"مليار تريليون\") follows the rule of the count before a scale word, with the singular after "
+         "it, and the word has the ي of the quote in every spelling. The limit is 10^24 - 1")
 
 
 WRIGHT_ORD = WRIGHT + ", §328 p. 260"
@@ -170,6 +180,8 @@ def cardinal(g, ug, maia, cldr_scale, joined, obl, scales=SCALES):
         else:
             rules += [R(2 * base, (two[:-2] + "ين" if obl else two) + "[ و→→]"), R(3 * base, f"←%unit-m← {many}[ و→→]"),
                       R(11 * base, f"←{count}← {one}[ و→→]", radix=base)]
+    whole = "←←" if g == "m" else f"←%{name('m', 'm', maia, cldr_scale, joined, obl)}←"
+    rules.append(R(10 ** 18, f"{whole} تريليون[ و→→]", radix=10 ** 12))
     return rules
 
 
@@ -315,11 +327,11 @@ def build():
                "SILVER: the duals \"مليونان\", \"ملياران\", \"ترليونان\" and \"كوادرليونان\" and the plurals \"ملايين\", \"مليارات\", \"ترليونات\" and \"كوادرليونات\" after 3 to 10 follow Wright's ألفان and آلاف; the lexicon holds them with en.wiktionary \"مليون\": \"مِلْيُونَانِ\", \"مَلايِين\" and \"مليار\": \"مِلْيَارَات\", which no saved file holds. CLDR has the singular after every count. ")
             + ("" if g == "m" else "A feminine noun takes the feminine form of the last group only. " + ("The unit before a ten stands in the masculine form, as CLDR has it. " if cu else ""))
             + ("The oblique: 2000 is \"ألفين\", 2000000 \"مليونين\" and 2000000000 \"مليارين\". " + SILVER_OBLIQUE + ". CLDR has no oblique form, so no CLDR variant is written for it. " if obl else "")
-            + SILVER_CHOICE), "rules": cardinal(g, ug, maia, cs, joined, obl)}
-    for obl, g in product((False, True), "mf"):
-        n = name(g, g, False, False, False, obl)
+            + SILVER_CHOICE + ". " + ABOVE), "rules": cardinal(g, ug, maia, cs, joined, obl)}
+    for obl, g, maia, joined in product((False, True), "mf", (False, True), (False, True)):
+        n = name(g, g, maia, False, joined, obl)
         rs[n.replace("cardinal-" + g, "cardinal-" + g + "-yaa")] = {
-            "source": rs[n]["source"] + ". " + YAA, "rules": cardinal(g, g, False, False, False, obl, YAA_SCALES)}
+            "source": rs[n]["source"] + ". " + YAA, "rules": cardinal(g, g, maia, False, joined, obl, YAA_SCALES)}
     used = {n for n in rs if n.startswith(("cardinal-", "ordinal-", "fraction-"))}
     while True:
         more = used | {ref for n in used for rule in rs[n]["rules"] for ref in re.findall(r"%([a-z0-9-]+)", rule["text"])}
@@ -357,7 +369,7 @@ def forms(rs):
         return {"masculine": variants("m", obl), "feminine": variants("f", obl), "variants": variants("m", obl)}
     cardinal = {"variants": variants("m", False), "gender": {"masculine": variants("m", False), "feminine": variants("f", False)},
                 "case": {"nominative": by_gender(False), "genitive": by_gender(True), "accusative": by_gender(True)},
-                "maximum": MAXIMUM}
+                "maximum": CARDINAL_MAXIMUM}
     ordinal = ordinal_form()
     # the long scale has no trillion below 10^18 but a billion at 10^12: the words stop where the two scales part
     for form in (cardinal, ordinal):
@@ -384,11 +396,11 @@ def fraction_block():
 
 rulesets = build()
 block = {
-    "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. The limit is 999999999999999999, below 10^18: CLDR spells the groups up to كوادرليون (10^15) and writes the digits from 10^18 (\"1000000000000000000: =#,##0=;\"). The dual and the plural of ترليون and كوادرليون (ترليونان, ترليونات, كوادرليونان, كوادرليونات) are SILVER: they follow ملياران and مليارات, and no saved source prints them.",
+    "source": CLDR + " and " + WRIGHT + ", §§318-327, as the rule sets quote them. The block spells the cardinals of Modern Standard Arabic, unvocalised, with the case option nominative (the default), genitive and accusative; the genitive and the accusative write the oblique forms (اثنين, مئتين, ألفين). The gender is the gender of the counted noun, with the polarity of §319 for 3 to 10. CLDR spells the groups up to كوادرليون (10^15) and writes the digits from 10^18 (\"1000000000000000000: =#,##0=;\"). " + ABOVE + " for a cardinal, and the ordinals stop below 10^18. The dual and the plural of ترليون and كوادرليون (ترليونان, ترليونات, كوادرليونان, كوادرليونات) are SILVER: they follow ملياران and مليارات, and no saved source prints them.",
     "rulesets": rulesets,
     "forms": forms(rulesets),
     "fraction": fraction_block(),
-    "decimal": {"word": "فاصل", "places": 3, "read": "digits",
-                "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; the lexicon lists the word \"فاصلة\" with en.wiktionary \"فاصلة\": \"comma\", \"decimal point\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals"},
+    "decimal": {"word": "فاصل", "variant_word": ["فاصلة"], "places": 3, "read": "digits",
+                "source": CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\". The second word \"فاصلة\": " + FASILA + ". This source is a wiki. In its example the whole part and the decimals stand in the accusative after the verb (\"مئتين\", \"سبعين\"), so a call with the genitive or the accusative case writes the decimals in the oblique forms of the whole part. SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals one by one, and no grammar that was read states their case"},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

@@ -176,6 +176,42 @@ def test_levantine_writes_the_cells_of_its_table():
         "مية وتنين", "ميتين", "تلتمية", "تلتة آلاف", "عشرة آلاف", "حدعشر ألف", "مية ألف"]
 
 
+# Cowell 1964 p. 170, "Numeral construct forms", the absolute and the construct form: tlāte, tlətt; ʔarbʕa, ʔarbaʕ; xamse,
+# xams; sətte, sətt; sabʕa, sab(ə)ʕ; tmānye, tmənn; təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r. The Arabic spellings are those of the
+# column "Followed by noun" of English Wikipedia, Levantine Arabic grammar.
+BEFORE_A_NOUN = {3: ("تلاتة", "تلت"), 4: ("أربعة", "أربع"), 5: ("خمسة", "خمس"), 6: ("ستة", "ست"), 7: ("سبعة", "سبع"),
+                 8: ("تمانية", "تمن"), 9: ("تسعة", "تسع"), 10: ("عشرة", "عشر")}
+
+
+@pytest.mark.parametrize(("value", "words"), BEFORE_A_NOUN.items())
+def test_levantine_names_the_form_of_3_to_10_before_a_noun_attributive(value, words):
+    alone, before = words
+    assert [(s.text, sorted(s.names)) for s in spell(str(value), "apc")] == [(alone, []), (before, ["attributive"])]
+    for options in ({}, {"gender": "feminine"}, {"case": "nominative"}, {"case": "genitive", "gender": "masculine"}):
+        assert [s.text for s in spell(str(value), "apc", variant="attributive", **options)] == [before]
+    assert spell(str(value), "apc", variant="attributive", first=True)[0].text == before
+    assert [(m.text, m.value) for m in tag_numbers(f"{before} كتب", "apc")] == [(before, str(value))]
+
+
+@pytest.mark.parametrize("value", ["0", "1", "2", "11", "13", "20", "23", "103", "3000", "3000000", "-3", "-13"])
+def test_any_other_levantine_number_has_no_attributive_spelling(value):
+    assert spell(value, "apc", variant="attributive") == spell(value, "apc")
+    assert spell(value, "apc", variant="attributive", first=True) == spell(value, "apc", first=True)
+    assert not [s for s in spell(value, "apc") if "attributive" in s.names]
+
+
+def test_a_negative_levantine_number_keeps_the_form_that_stands_alone():
+    assert spell("-3", "apc", variant="attributive", first=True)[0].text == "ناقص تلاتة"
+    assert "attributive" in capabilities("apc")["forms"]["cardinal"]["names"]
+    assert "attributive" not in capabilities("ar")["forms"]["cardinal"]["names"]
+
+
+@pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/ISSUE")
+@pytest.mark.parametrize("value", ["3.5", "13.4", "3/4"])
+def test_a_levantine_decimal_or_fraction_has_no_attributive_spelling(value):
+    assert spell(value, "apc", variant="attributive") == spell(value, "apc")
+
+
 @pytest.mark.parametrize(("lexicon", "tags"), [
     ("arz", ["arz", "arz-EG", "arz-Arab", "arz-Arab-EG"]),
     ("acw", ["acw", "acw-SA", "acw-Arab"]),

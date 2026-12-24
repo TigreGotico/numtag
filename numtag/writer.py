@@ -420,7 +420,7 @@ def _round(whole: str, fraction: str, places: int) -> tuple[str, str]:
 def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None,
           case: str | None = None, scale=None, places: int | None = None,
           scientific: bool = False, decimals: str | None = None, first: bool = False,
-          variant: str | None = None) -> tuple[Spelling, ...]:
+          variant: "str | tuple[str, ...] | None" = None, decimal_word: str | None = None) -> tuple[Spelling, ...]:
     """Every accepted spelling of ``value`` in the language, best first.
 
     ``value`` is a canonical digit string ("21", "-2.5") or a fraction "n/m".
@@ -440,7 +440,10 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     fraction of a power of ten), default the lexicon's. ``first`` returns only
     the first spelling, and renders no other. ``variant`` returns only the
     spellings whose ``names`` hold it, or the spellings of the call without
-    ``variant`` when no spelling of the number holds it.
+    ``variant`` when no spelling of the number holds it. A tuple of names returns
+    the spellings that hold every name: the names apply in order, and a name that
+    no spelling left holds is skipped. ``decimal_word`` is the word between the
+    whole part and the decimals, one of the decimal words of the lexicon.
     """
     if not isinstance(value, str):
         value = digit_string(value)
@@ -464,6 +467,23 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     alts = writer.block["scientific"].get("variants", []) if scientific and form is SpokenForm.CARDINAL else []
     reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
     words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
+    if decimal_word is not None:
+        if decimal_word not in words:
+            raise UnsupportedFormError(f"{writer.name}: no decimal word {decimal_word!r}; it has {[w for w in words if w]}",
+                                       "decimal")
+        words = [decimal_word]
+    if isinstance(variant, tuple):
+        names = sorted({n for v in variants for n in v.get("names", ())})
+        late_names = _late_names(writer) if form is SpokenForm.CARDINAL else ()
+        for name in variant:
+            if name not in names and name not in late_names:
+                raise UnsupportedFormError(f"{writer.name}: no variant {name!r} of the {form.value} form; "
+                                           f"it has {names}", "form")
+        kept = spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
+                     scientific=scientific, decimals=decimals, decimal_word=decimal_word)
+        for name in variant:
+            kept = tuple(s for s in kept if name in s.names) or kept
+        return kept[:1] if first else kept
 
     def alternative(alt: dict) -> str:  # hr "četiri puta deset na jedan": a second reading of the exponent
         return _speak(writer, variants[0]["ruleset"], value, form, places, scientific, reads[0], spec, words[0], case,
@@ -505,7 +525,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         if first and not kept:
             return spellings[0],
         return kept or spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
-                             scientific=scientific, decimals=decimals, first=first)
+                             scientific=scientific, decimals=decimals, first=first, decimal_word=decimal_word)
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
         extra = _scale_fractions(writer, ruleset, value)
