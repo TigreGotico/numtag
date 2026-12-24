@@ -127,10 +127,16 @@ BELOW = [
 
 
 @pytest.mark.parametrize(("value", "words"), ABOVE + BELOW)
-def test_ar_counts_the_trillions_from_the_quintillion_and_reads_them_back(value, words):
+def test_ar_counts_the_trillions_from_the_quintillion(value, words):
     assert text(value) == words
-    mentions = tag_numbers(words, "ar")
-    assert [(m.text, m.value) for m in mentions] == [(words, value)]
+
+
+@pytest.mark.parametrize(("value", "words"), BELOW + [
+    pytest.param(*row, marks=pytest.mark.xfail(strict=True, raises=AssertionError,
+                                               reason="https://github.com/TigreGotico/numtag/issues/161")) for row in ABOVE])
+def test_the_reader_reads_the_number_back(value, words):
+    # The reader takes no scale word as the count of a larger one: «مليون تريليون» is 1000000 and 1000000000000.
+    assert [(m.text, m.value) for m in tag_numbers(words, "ar")] == [(words, value)]
 
 
 @pytest.mark.parametrize(("value", "options", "words"), [

@@ -74,51 +74,45 @@
   },
   {
    "lang": "aeb",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "afb",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "apc",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "arq",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "ars",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "ary",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "arz",
-   "spellings": 370,
+   "spellings": 375,
    "failures": 11,
-   "share": 97.0
+   "share": 97.1
   },
   {
    "lang": "acw",
-   "spellings": 384,
+   "spellings": 389,
    "failures": 11,
-   "share": 97.1
+   "share": 97.2
   },
   {
    "lang": "mt",
@@ -127,8 +121,14 @@
    "share": 97.3
   },
   {
+   "lang": "apc",
+   "spellings": 424,
+   "failures": 11,
+   "share": 97.4
+  },
+  {
    "lang": "ar",
-   "spellings": 472,
+   "spellings": 477,
    "failures": 11,
    "share": 97.7
   },

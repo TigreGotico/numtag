@@ -134,7 +134,7 @@ Before a noun, 3 to 10 have a construct form: "The cardinal numerals between thr
 
 ## Arabic numbers from 10^18
 
-Below 10^18 the `ar` writer uses the scale words of CLDR, up to «كوادرليون». From 10^18 it counts the whole part from 10^12 up in «تريليون», so no number holds both words. Arabic Wikipedia calls 10^18 «مليون تريليون». The counts of the other numbers follow the rule of the count before a scale word, and no source that was read prints them. `spell` raises `OutOfRangeError` from 10^24. The ordinals stop below 10^18.
+Below 10^18 the `ar` writer uses the scale words of CLDR, up to «كوادرليون». From 10^18 it counts the whole part from 10^12 up in «تريليون», so no number holds both words. Arabic Wikipedia calls 10^18 «مليون تريليون». The counts of the other numbers follow the rule of the count before a scale word, and no source that was read prints them. `spell` raises `OutOfRangeError` from 10^24. The ordinals stop below 10^18. `tag_numbers` does not read these numbers back: it gives «مليون تريليون» as two numbers ([issue 161](https://github.com/TigreGotico/numtag/issues/161)).
 
 ```python
 >>> [spell(n, 'ar', first=True)[0].text for n in (10**18 - 10**15, 10**18, 10**18 + 10**15)]

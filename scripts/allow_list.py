@@ -745,7 +745,7 @@ SRC.update({
  "ar_minus": AR_CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\"; ovos-number-parser writes \"سالب\".",
  "ar_decimal": AR_CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; ovos-number-parser writes \"فاصلة\".",
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
- "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999999999, below 10^18, where " + AR_CLDR + " writes the digits (\"1000000000000000000: =#,##0=;\"); outside it spell raises ValueError.",
+ "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999999999999999, and with the long scale up to 999999999999; outside it spell raises ValueError.",
  "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the ordinal form covers 1 to 999999999999999999, so spell raises ValueError for an ordinal outside it.",
  "ar_trillion_spelling": AR_CLDR + ": \"1000000000000: ترليون[ و>%spellout-numbering>];\"; the writer gives \"ترليون\" first and the spelling \"تريليون\" with ي, which ovos-number-parser writes, as the later variant named yaa (ar.wikipedia \"مليار\": \"بلغت قيمتها 2 تريليون دولار أمريكي\").",
  "ar_quadrillion": AR_CLDR + ": \"1000000000000000: كوادرليون[ و>%spellout-numbering>];\"; ovos-number-parser writes 10^15 as \"ألف تريليون\", a thousand trillions, which is the same number.",

@@ -45,7 +45,14 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-237 strict xfails name 117 open issues.
+250 strict xfails name 117 open issues.
+
+### apc
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#906](https://github.com/TigreGotico/numtag/issues/906) | apc | `spell('13.4') (the last of 2 calls)` | `('تلتعش فاصلة أربعة', 'تلتعش فاصلة أربع')` | `('تلتعش فاصلة أربع',) from ('تلتعش فاصلة أربعة', 'تلتعش فاصلة أربع')` | `tests/test_ar_lects.py::test_a_levantine_decimal_has_no_attributive_spelling` |
+| [#906](https://github.com/TigreGotico/numtag/issues/906) | apc | `spell('3.5') (the last of 2 calls)` | `('تلاتة فاصلة خمسة', 'تلت فاصلة خمس')` | `('تلت فاصلة خمس',) from ('تلاتة فاصلة خمسة', 'تلت فاصلة خمس')` | `tests/test_ar_lects.py::test_a_levantine_decimal_has_no_attributive_spelling` |
 
 ### ar
 
@@ -53,6 +60,17 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `ألفان ومليون` | `[('ألفان ومليون', '1002000', 'cardinal')]` | `[('ألفان', '2000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `خمسة آلاف ومليون` | `[('خمسة آلاف ومليون', '1005000', 'cardinal')]` | `[('خمسة آلاف', '5000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون` | `[('تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتس …` | `[('تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف', '999999999000'), ('تسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليا …` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليار تريليون` | `[('مليار تريليون', '1000000000000000000000')]` | `[('مليار', '1000000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليارا تريليون` | `[('مليارا تريليون', '2000000000000000000000')]` | `[('مليارا', '1000000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون تريليون` | `[('مليون تريليون', '1000000000000000000')]` | `[('مليون', '1000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون تريليون وخمسة` | `[('مليون تريليون وخمسة', '1000000000000000005')]` | `[('مليون', '1000000'), ('تريليون وخمسة', '1000000000005')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وألف تريليون` | `[('مليون وألف تريليون', '1001000000000000000')]` | `[('مليون', '1000000'), ('ألف تريليون', '1000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وألفا تريليون` | `[('مليون وألفا تريليون', '1002000000000000000')]` | `[('مليون', '1000000'), ('ألفا تريليون', '1000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وخمس مئة ألف تريليون` | `[('مليون وخمس مئة ألف تريليون', '1500000000000000000')]` | `[('مليون', '1000000'), ('خمس مئة ألف تريليون', '500000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون ومئتا تريليون` | `[('مليون ومئتا تريليون', '1000200000000000000')]` | `[('مليون', '1000000'), ('مئتا تريليون', '200000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليونا تريليون` | `[('مليونا تريليون', '2000000000000000000')]` | `[('مليونا', '1000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليونان وخمسة تريليون` | `[('مليونان وخمسة تريليون', '2000005000000000000')]` | `[('مليونان', '2000000'), ('خمسة تريليون', '5000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
 | [#267](https://github.com/TigreGotico/numtag/issues/267) | ar | `بخمسمية الف` | `[('خمسمية الف', '500000', 'cardinal')]` | `[('بخمسمية الف', '500000', 'cardinal')]` | `tests/test_grammar_ar.py::TestOpenIssues::test_proclitic_ba_stays_outside_the_span` |
 | [#890](https://github.com/TigreGotico/numtag/issues/890) | ar | `خُمْس` | `[('خُمْس', '0.2', 'fraction')]` | `[('خُمْس', '5', 'cardinal')]` | `tests/test_grammar_ar.py::TestArabic::test_a_vowelled_part_word_is_a_fraction` |
 
