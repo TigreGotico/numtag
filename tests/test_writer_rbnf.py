@@ -1,14 +1,15 @@
 """The writers of scripts/writer_rbnf.py spell what the ICU rules of their CLDR RBNF file give.
 
 Each expected text comes from the rule text of scripts/cldr/<lang>.xml, read by hand with the rules of ICU.
+The expected texts of a class that names a grammar come from that grammar.
 """
 import unittest
 from fractions import Fraction
 
 import pytest
 
-from numtag import (OutOfRangeError, SpokenForm, UnsupportedFormError, capabilities, languages, spell, tag_numbers,
-                    writer_languages)
+from numtag import (OutOfRangeError, SpokenForm, UnsupportedFormError, UnsupportedLanguageError, capabilities,
+                    languages, spell, tag_numbers, writer_languages)
 
 ZWSP = "​"
 
@@ -264,6 +265,67 @@ def reads_back(lang: str, value: str, **options) -> bool:
 
 
 READ_BACK = [str(n) for n in [*range(1001), -1, -5, -21, 2000, 21000, 10 ** 6 * 2, 10 ** 9 * 22]]
+
+
+class TestWelsh(unittest.TestCase):
+    """The decimal numbers by default, and the vigesimal numbers of J. Morris Jones, A Welsh Grammar (1913), § 154."""
+
+    def test_0_to_20(self):
+        # Geiriadur Prifysgol Cymru and cy.xml %spellout-cardinal-masculine; "un deg un", "un deg saith" and "un deg wyth"
+        # are in the Arddulliadur of the Welsh Government, which writes the numbers "‘un’ i ‘deg’" as words
+        self.assertEqual(texts("cy", [str(n) for n in range(21)]), [
+            "dim", "un", "dau", "tri", "pedwar", "pump", "chwech", "saith", "wyth", "naw", "deg",
+            "un deg un", "un deg dau", "un deg tri", "un deg pedwar", "un deg pump", "un deg chwech", "un deg saith",
+            "un deg wyth", "un deg naw", "dau ddeg"])
+
+    def test_21_to_99(self):
+        tens = {20: "dau ddeg", 30: "tri deg", 40: "pedwar deg", 50: "pum deg", 60: "chwe deg", 70: "saith deg",
+                80: "wyth deg", 90: "naw deg"}
+        units = ["un", "dau", "tri", "pedwar", "pump", "chwech", "saith", "wyth", "naw"]
+        for ten, word in tens.items():
+            self.assertEqual(texts("cy", [str(ten + n) for n in range(10)]), [word] + [f"{word} {unit}" for unit in units])
+
+    def test_100_and_the_end(self):
+        # "100, cant, cann"
+        self.assertEqual(texts("cy", ["100"]), ["cant"])
+        with self.assertRaises(OutOfRangeError):
+            spell("101", "cy")
+
+    def test_the_vigesimal_variant(self):
+        # Morris Jones, § 154 i (1); Geiriadur Prifysgol Cymru, «ugain», «deg», «deuddeg», «pymtheg», «deunaw», «hanner»
+        printed = {"5": "pump", "10": "deg", "11": "un ar ddeg", "12": "deuddeg", "13": "tri ar ddeg", "14": "pedwar ar ddeg", "15": "pymtheg",
+                   "16": "un ar bymtheg", "17": "dau ar bymtheg", "18": "deunaw", "19": "pedwar ar bymtheg", "20": "ugain",
+                   "21": "un ar hugain", "30": "deg ar hugain", "31": "un ar ddeg ar hugain", "32": "deuddeg ar hugain",
+                   "35": "pymtheg ar hugain", "38": "deunaw ar hugain", "40": "deugain", "41": "un a deugain",
+                   "50": "hanner cant", "52": "deuddeg a deugain", "55": "pymtheg a deugain", "60": "trigain",
+                   "61": "un a thrigain", "70": "deg a thrigain", "72": "deuddeg a thrigain", "80": "pedwar ugain",
+                   "90": "deg a phedwar ugain", "98": "deunaw a phedwar ugain"}
+        self.assertEqual(texts("cy", list(printed), variant="vigesimal"), list(printed.values()))
+
+    def test_a_number_that_both_systems_share_has_one_spelling(self):
+        for value in ("0", "1", "9", "10", "100"):
+            self.assertEqual(len(spell(value, "cy")), 1)
+        self.assertEqual([s.text for s in spell("-11", "cy")], ["minws un deg un", "minws un ar ddeg"])
+
+    def test_feminine(self):
+        # "2, m. dau; f. dwy", "3, m. tri; f. tair", "4, m. pedwar; f. pedair"; cy.xml %spellout-cardinal-feminine
+        self.assertEqual(texts("cy", ["1", "2", "3", "4", "5", "10", "12", "20", "23", "100"], gender="feminine"),
+                         ["un", "dwy", "tair", "pedair", "pump", "deg", "un deg dwy", "dau ddeg", "dau ddeg tair", "cant"])
+
+    def test_a_decimal_reads_pwynt_and_each_digit(self):
+        # Arddulliadur, on "20.15 y cant": "dau ddeg pwynt un pump"
+        self.assertEqual(texts("cy", ["20.15"]), ["dau ddeg pwynt un pump"])
+
+    @pytest.mark.xfail(strict=True, raises=OutOfRangeError, reason="https://github.com/TigreGotico/numtag/issues/981")
+    def test_the_hundreds_have_a_conjunction_and_mutations(self):
+        # Mathemateg bob dydd 1, section 1.3: the groups of 711 106, 765 228 and 487 887
+        printed = {"106": "un cant a chwech", "228": "dau gant a dau ddeg wyth", "711": "saith cant ac un deg un",
+                   "887": "wyth cant ac wyth deg saith"}
+        self.assertEqual(texts("cy", list(printed)), list(printed.values()))
+
+    @pytest.mark.xfail(strict=True, raises=UnsupportedLanguageError, reason="https://github.com/TigreGotico/numtag/issues/981")
+    def test_0_to_100_reads_back(self):
+        self.assertEqual([n for n in range(101) if not reads_back("cy", str(n))], [])
 
 
 class TestReadBack(unittest.TestCase):

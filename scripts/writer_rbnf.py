@@ -48,8 +48,8 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
-         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+         "hy": (",", " "), "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
 
@@ -90,16 +90,56 @@ MT_TENS = ("the unit before a ten is the counting form, also before a noun and b
 MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_cardinal = \"[[tliet]] [[mitt]]\", }}', and the same "
                "for 400 to 900. Laws of Malta, chapter 9: «ħames mitt euro», «ħames mitt elf»; ten chapters hold 68 «mitt» and no "
                f"«mija» directly before a noun, «elf» or «miljun» ({MT_LAWS})")
+WELSH = "Papers/Languages/Celtic/Welsh/"
+CY_GPC = f"Geiriadur Prifysgol Cymru ({WELSH}gpc_numerals/)"
+CY_GRAMMAR = f"J. Morris Jones, A Welsh Grammar (1913), § 154 i (1), p. 258 ({WELSH}morris_jones1913_welsh_grammar_djvu.txt)"
+CY_STYLE = ("Arddulliadur Gwasanaeth Cyfieithu Llywodraeth Cymru, 2026 "
+            f"({WELSH}llywodraeth_cymru2026_arddulliadur_gwasanaeth_cyfieithu.txt)")
+CY_COURSE = ("Mathemateg bob dydd 1, section 1.3, Open University "
+             f"({WELSH}openlearn_mathemateg_bob_dydd_1_3_rhifau_mawr.txt)")
+CY_TEN = (f"a bare 10 is «deg»: {CY_STYLE}, «ffigurau, rhifau a rhifolion»: \"rhowch y rhifau ‘un’ i ‘deg’ mewn geiriau\"; "
+          f"{CY_GPC}, «deg»: \"Un yn fwy na naw neu’n llai nag un ar ddeg\"")
+CY_HUNDRED = (f"a bare 100 is «cant»: {CY_GRAMMAR}: \"100, cant, cann\"; {CY_GPC}, «cant»: \"Deg o ddegau neu bum ugain\"")
+CY_VIGESIMAL = (f"the vigesimal numbers. {CY_GRAMMAR}: \"11, un ar ddeg\", \"18, deunaw\", \"21, un ar hugain\", \"30, deg ar "
+                "hugain\", \"31, un ar ddeg ar hugain\", \"40, deugain\", \"41, un a deugain or deugain ac un\", \"60, trigain\", "
+                f"\"80, pedwar ugain\". {CY_GPC}, «ugain»: \"‘un (dau … pymtheg) ar hugain’\"; «deg»: \"deg ar hugain, deg a "
+                "deugain, deg a thrigain, deg a phedwar ugain\"; «deuddeg»: \"deuddeg ar hugain, deuddeg a deugain, deuddeg a "
+                "thrigain\"; «deunaw»: \"‘deunaw ar hugain’, ‘deunaw a phedwar ugain’\"; «hanner»: \"hanner cant: fifty\"")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
 # {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
-# of a "$(cardinal,...)$" rule, and notes on the conversion.
+# of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])} that the XML
+# lacks, and notes on the conversion.
 TABLE = {
     "af": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
     "am": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("short", "«ቢሊዮን» is 10^9 and «ቲሪሊዮን» 10^12, the short scale")},
+    "cy": {"cldr": 47, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+           "scale": ("short", "«biliwn» is 10^9 and «triliwn» 10^12, the short scale"),
+           "gender": {"masculine": ["spellout-cardinal-masculine", ("vigesimal", "vigesimal", CY_VIGESIMAL)],
+                      "feminine": ["spellout-cardinal-feminine"]},
+           "rulesets": {"vigesimal": (CY_VIGESIMAL, [
+               ("-x", "minws →→;"), ("0", "=%spellout-cardinal-masculine=;"), ("11", "un ar ddeg;"), ("12", "deuddeg;"),
+               ("13", "tri ar ddeg;"), ("14", "pedwar ar ddeg;"), ("15", "pymtheg;"), ("16", "un ar bymtheg;"),
+               ("17", "dau ar bymtheg;"), ("18", "deunaw;"), ("19", "pedwar ar bymtheg;"), ("20", "ugain;"),
+               ("21", "→→ ar hugain;", "20"),
+               ("40", "deugain;"), ("41", "→→ a deugain;", "20"), ("50", "hanner cant;"), ("51", "→→ a deugain;", "20"),
+               ("60", "trigain;"), ("61", "→→ a thrigain;", "20"), ("80", "pedwar ugain;"),
+               ("81", "→→ a phedwar ugain;", "20"), ("100", "=%spellout-cardinal-masculine=;")])},
+           "round": {(f"spellout-cardinal-{gender}", value): (text, why) for gender in ("feminine", "masculine")
+                     for value, text, why in (("10", "deg;", CY_TEN), ("100", "cant;", CY_HUNDRED))},
+           "maximum": {"cardinal": ("100", f"{CY_COURSE} prints \"un cant a chwech\" for 106 and \"dau gant a dau ddeg wyth\" "
+                                    "for 228, where the CLDR rules write «un cant chwech» and «dau cant dau ddeg wyth», with no "
+                                    "conjunction and no mutation. The cardinal stops at 100")},
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    f"\"0: =%spellout-cardinal-masculine=;\". It is the decimal system. {CY_STYLE} prints \"a dau ddeg un\", "
+                    f"\"wyth deg\", \"un deg saith\" and \"dau ddeg pwynt un pump\"; {CY_COURSE} prints \"chwe deg pum mil\", "
+                    f"\"phum deg\" and \"naw deg pedwar\"; {CY_GPC} prints \"pedwar deg: forty\". The zero is «dim»: {CY_GPC}, "
+                    "«dim»: \"y ffigur sy’n cynrychioli diddim, dimnod, sero\", and the Arddulliadur reads 1900 as \"un naw dim "
+                    "dim\". The forms before a noun (pum, chwe, can, deng) are no part of the block. The XML has no ordinal rule "
+                    "set")},
     "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "maximum": {
                "cardinal": ("999999999999999", "The rule 1000000000000000 writes «biliardo», a word that the eo reader does "
@@ -207,11 +247,13 @@ def cldr_name(lang: str) -> str:
 
 
 def read_xml(lang: str) -> dict[str, list[dict]]:
-    """Each rule set of the XML: its rules as {"value", "text"} and "radix" where the rule has one."""
+    """Each rule set of the XML and of TABLE: its rules as {"value", "text"} and "radix" where the rule has one."""
     root = ET.parse(XML / f"{lang}.xml").getroot()
     grouping = next(g for g in root.iter("rulesetGrouping") if g.get("type") == "SpelloutRules")
-    return {rs.get("type"): [{"value": r.get("value"), "text": r.text or "", **({"radix": r.get("radix")} if r.get("radix") else {})}
-                             for r in rs.iter("rbnfrule")] for rs in grouping.iter("ruleset")}
+    rulesets = {rs.get("type"): [{"value": r.get("value"), "text": r.text or "", **({"radix": r.get("radix")} if r.get("radix") else {})}
+                                 for r in rs.iter("rbnfrule")] for rs in grouping.iter("ruleset")}
+    return rulesets | {name: [dict(zip(("value", "text", "radix"), rule)) for rule in rules]
+                       for name, (_, rules) in TABLE[lang].get("rulesets", {}).items()}
 
 
 def writes_digits(text: str) -> bool:
@@ -340,7 +382,7 @@ def variant(lang: str, spec) -> dict:
     out = {"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}
     if named:
         out["names"] = [named[0]]
-        out["source"] += f": {named[1]}"
+        out["source"] = named[1] if name in TABLE[lang].get("rulesets", {}) else f"{out['source']}: {named[1]}"
     return out
 
 
@@ -370,6 +412,8 @@ def block(lang: str) -> dict:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]
+        if name in entry.get("rulesets", {}):
+            source = entry["rulesets"][name][0]
         if words:
             source += ". " + "; ".join(f"«{old}» is «{new}»: {why}" for old, new, why in words)
         rulesets[name] = {"source": source, "rules": convert_rules(lang, name, xml[name])}

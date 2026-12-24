@@ -95,11 +95,12 @@
  "silver_lexicons": 34,
  "part_silver": 2226,
  "part_silver_lexicons": 58,
- "lexicons": 77,
+ "lexicons": 78,
  "no_writer": [],
  "no_reader": [
   "af",
   "am",
+  "cy",
   "fil",
   "hy",
   "ka",

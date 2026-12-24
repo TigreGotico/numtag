@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-239 strict xfails name 118 open issues.
+241 strict xfails name 119 open issues.
 
 ### ar
 
@@ -100,6 +100,13 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#368](https://github.com/TigreGotico/numtag/issues/368) | cs | `jedna stá padesátá` | `1` | `2 from [('jedna', '1'), ('stá padesátá', '150')]` | `tests/test_grammar_slavic.py::test_cs_a_fraction_part_above_99_is_one_mention` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `['tisíce']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
+
+### cy
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `dim (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'cy': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestWelsh::test_0_to_100_reads_back` |
+| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `spell('106')` | `no error` | `OutOfRangeError: cy: no words name a number above 100` | `tests/test_writer_rbnf.py::TestWelsh::test_the_hundreds_have_a_conjunction_and_mutations` |
 
 ### da
 
