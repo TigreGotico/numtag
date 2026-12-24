@@ -99,6 +99,53 @@ class TestNumbersToDigits(unittest.TestCase):
         self.assertEqual(numbers_to_digits("veinte y un cuarto", "es"), "20 y 1 cuarto")
         self.assertEqual(numbers_to_digits("deux millions et un quart", "fr-FR"), "2000000 et 1 quart")
 
+    def test_a_clock_time_keeps_the_words_of_its_half_hour(self):
+        for lang, text, expected in (
+                ("es", "a las cinco y media", "a las 5 y media"),
+                ("es", "a las 5 y media", "a las 5 y media"),
+                ("ca", "a les cinc i mitja de la tarda", "a les 5 i mitja de la tarda"),
+                ("it", "alle cinque e mezza", "alle 5 e mezza"),
+                ("it", "alle 5 e mezzo", "alle 5 e mezzo"),
+                ("ast", "a les cinco y media", "a les 5 y media"),
+                ("an", "a las cinco y meya", "a las 5 y meya"),
+                ("oc", "a cinc oras e mièja", "a 5 oras e mièja"),
+                ("oc", "a miègjorn e mièg", "a miègjorn e mièg"),
+                ("fr-FR", "à cinq heures et demie", "à 5 heures et demie"),
+                ("fr-FR", "dans deux heures et demie", "dans 2 heures et demie"),
+                ("fr-FR", "à midi et demi", "à midi et demi"),
+                ("fr-CH", "à cinq heures et demie", "à 5 heures et demie"),
+                ("gl", "ás cinco e media", "ás 5 e media"),
+                ("gl", "dentro de dúas horas e media", "dentro de 2 horas e media")):
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(numbers_to_digits(text, lang), expected)
+
+    def test_a_count_with_the_word_of_the_half_hour_keeps_its_value(self):
+        for lang, text, expected, value in (
+                ("es", "cinco y media tazas", "5 y media tazas", "5.5"),
+                ("es", "cinco_y_media tazas", "5 y media tazas", "5.5"),
+                ("es", "menos dos y media", "-2 y media", "-2.5"),
+                ("it", "cinque e mezzo", "5 e mezzo", "5.5"),
+                ("fr-FR", "deux et demie heures", "2 et demie heures", "2.5")):
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(numbers_to_digits(text, lang), expected)
+                self.assertEqual([m.value for m in tag_numbers(expected, lang)], [value])
+
+    def test_a_fraction_with_no_word_of_the_half_hour_is_its_value(self):
+        for lang, text, expected in (
+                ("es", "cinco y medio", "5.5"), ("es", "tres cuartos", "0.75"), ("ca", "cinc i mig", "5.5"),
+                ("ast", "cinco y mediu", "5.5"), ("an", "cinco y meyo", "5.5"), ("oc", "cinc e mièg", "5.5"),
+                ("fr-FR", "deux et demi", "2.5"), ("fr-FR", "trois quarts", "0.75"), ("gl", "cinco e medio", "5.5"),
+                ("gl", "tres cuartos", "0.75")):
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(numbers_to_digits(text, lang), expected)
+
+    def test_a_half_of_a_scale_or_collective_noun_is_part_of_the_whole_number(self):
+        for lang, text, expected in (
+                ("es", "dos millones y medio", "2500000"), ("fr-FR", "deux millions et demi", "2500000"),
+                ("gl", "unha ducia e media de ovos", "18 de ovos"), ("it", "una dozzina e mezza di uova", "18 di uova")):
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(numbers_to_digits(text, lang), expected)
+
     def test_a_language_with_no_lexicon_raises(self):
         with self.assertRaises(UnsupportedLanguageError):
             numbers_to_digits("둘", "ko")

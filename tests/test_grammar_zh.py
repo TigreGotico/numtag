@@ -444,7 +444,6 @@ def test_digit_bai_duo_wan_is_approximate_3000000():
     assert [m[:2] for m in zh("该车在10年间销售了3百多万辆。")] == [("10", "10"), ("3百多万", "3000000")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#506: a spaced 一 before 百 reads 100")
 def test_zh_a_spaced_yi_before_bai_is_one_hundred():
     # 1 x 100 = 100
     assert read("一 百", "zh") == [("一 百", "100", C)]

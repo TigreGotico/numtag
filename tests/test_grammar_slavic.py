@@ -125,6 +125,62 @@ class TestScales(unittest.TestCase):
         # "dvjesto" is two hundred in one word, so the vague word before it takes no count away: 200
         self.assertEqual(read("nekoliko dvjesto ljudi", "hr"), [("dvjesto", "200", C)])
 
+    def test_croatian_a_vague_word_counts_the_hundred(self):
+        # a few hundred thousand is no exact number; the same words without "nekoliko" are 100 x 1000
+        for text in ("nekoliko sto tisuća ljudi", "nekoliko sto milijuna eura", "Nekoliko je sto tisuća ljudi"):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "hr"), [])
+        self.assertEqual(read("sto tisuća ljudi", "hr"), [("sto tisuća", "100000", C)])
+
+    def test_croatian_about_ten_is_no_count(self):
+        # Wiktionary: "desetak" is "around ten"
+        self.assertEqual(read("desetak milijuna", "hr"), [])
+
+    def test_croatian_a_couple_keeps_the_number_after_it(self):
+        # "bračni par" is a married couple: the number after it is its own
+        for text, value in (("Par je milijun eura osvojio na lutriji.", "1000000"),
+                            ("Bračni par sto tisuća eura duga vraća godinama.", "100000"),
+                            ("Bračni par tisuću eura plaća najam.", "1000"), ("Bračni par sto eura troši na hranu.", "100")):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "hr")], [value])
+
+    def test_croatian_much_is_said_of_a_hundred_thousand(self):
+        for text in ("Puno je sto tisuća eura.", "Mnogo je sto tisuća eura."):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "hr")], ["100000"])
+
+    def test_croatian_i_after_the_whole_word_joins_two_numbers(self):
+        # "cijela" and "cijele" are also the adjective "whole"
+        for text, values in (("Ostale su dvije cijele i tri razbijene čaše.", ["2", "3"]),
+                             ("Prošla su dva cijela i tri mjeseca.", ["2", "3"]),
+                             ("Na stolu su četiri cijele i dvije polovne naranče.", ["4", "2"]),
+                             ("Prodao je dva cijela i pet polovnih automobila.", ["2", "5"]),
+                             ("Pročitao je jedno cijelo i dva kratka poglavlja.", ["1", "2"]),
+                             ("Jedna cijela i dvije polovice.", ["1", "2"]),
+                             ("dva cijela i tri petine", ["2", "0.6"])):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "hr")], values)
+
+    def test_croatian_a_whole_of_thousands_takes_no_part_word(self):
+        # "of five thousand, a third"; "in the year 2000, a third"
+        for text, values in (("Od pet tisuća trećina je otišla kući.", ["5000", "1/3"]),
+                             ("Od dvije tisuće polovina su žene.", ["2000", "0.5"]),
+                             ("Od tri tisuće četvrtina otpada na djecu.", ["3000", "0.25"]),
+                             ("Godine dvije tisuće trećina stanovnika živjela je na selu.", ["2000", "1/3"]),
+                             ("Od njih pet tisuća trećina je otišla.", ["5000", "1/3"]),
+                             ("Bilo ih je pet tisuća, trećina je otišla.", ["5000", "1/3"]),
+                             ("Do dvije tisuće trideset petina energije bit će iz sunca.", ["2000", "6"])):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "hr")], values)
+
+    def test_croatian_a_result_of_nil_takes_no_part_word(self):
+        self.assertEqual([m.value for m in tag_numbers("Rezultat je tri nula petina gledatelja je otišla.", "hr")],
+                         ["3", "0", "0.2"])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#885: «desetina» is also a noun and takes no thousands count")
+    def test_croatian_tenths_after_a_thousand(self):
+        self.assertEqual(read("tisuću jedna desetina", "hr"), [("tisuću jedna desetina", "100.1", "fraction")])
+
     def test_croatian_vague_quantity_stops_at_punctuation(self):
         # a full stop or a comma ends the phrase, so "Tisuću" and "tisuću" count one thousand
         self.assertEqual(read("Bilo ih je nekoliko stotina. Tisuću ljudi je došlo.", "hr"), [("Tisuću", "1000", C)])
@@ -588,15 +644,12 @@ class TestOpenIssues(unittest.TestCase):
     def test_croatian_plural_hundreds_noun_without_count_before_thousand(self):
         self.assertEqual(read("stotine tisuća ljudi", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_tisuca(self):
         self.assertEqual(read("nekoliko sto tisuća ljudi", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_milijuna(self):
         self.assertEqual(read("nekoliko sto milijuna eura", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/123")
     def test_croatian_nekoliko_sto_tisuca_after_a_verb(self):
         self.assertEqual(read("Nekoliko je sto tisuća ljudi", "hr"), [])
 
@@ -608,7 +661,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_croatian_par_before_a_scale_word(self):
         self.assertEqual(read("par milijuna", "hr"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
     def test_croatian_desetak_before_a_scale_word(self):
         self.assertEqual(read("desetak milijuna", "hr"), [])
 

@@ -9,6 +9,7 @@ files are compared with the real ones. Exit code 1 names each stale file.
 Floors (tests/gold_floor.json, tests/hf_benchmark_floor.json) are never generated.
 """
 import argparse
+import gzip
 import json
 import os
 import shutil
@@ -16,6 +17,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,8 +85,20 @@ STEPS = [
 ]
 
 
+def content(path: Path) -> bytes:
+    """The bytes to compare. A .gz file gives its unpacked bytes: the packed ones depend on the Python version.
+    A damaged one gives its packed bytes, which no fresh build equals."""
+    packed = path.read_bytes()
+    if path.suffix != ".gz":
+        return packed
+    try:
+        return gzip.decompress(packed)
+    except (OSError, EOFError, zlib.error):
+        return packed
+
+
 def files(root: Path, patterns: list[str]) -> dict[str, bytes]:
-    return {str(p.relative_to(root)): p.read_bytes() for pattern in patterns for p in sorted(root.glob(pattern))}
+    return {str(p.relative_to(root)): content(p) for pattern in patterns for p in sorted(root.glob(pattern))}
 
 
 def run(commands: list[list[str]], cwd: Path, env: dict) -> int:

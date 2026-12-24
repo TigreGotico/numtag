@@ -2,7 +2,10 @@
 comment beside it; sources are in numtag/lexicon/eo.json."""
 import unittest
 
+import pytest
+
 from helpers import read
+from numtag import tag_vague_quantities
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 
@@ -143,3 +146,69 @@ class TestSmallWords(unittest.TestCase):
         # 10^(6 x rank), PMEG 23.2: kvadriliono has 24 zeros, deciliono 60
         self.assertEqual(eo("unu kvadriliono"), [("unu kvadriliono", "1" + "0" * 24, C)])
         self.assertEqual(eo("du decilionoj"), [("du decilionoj", "2" + "0" * 60, C)])
+
+
+class TestScaleNounAloneAndItsOrdinal(unittest.TestCase):
+    """CLDR RBNF eo writes «miliono» with no count, and «milionoa» as its ordinal (#898, #901)."""
+
+    def test_a_singular_scale_noun_with_no_count_is_one(self):
+        self.assertEqual(eo("miliono"), [("miliono", "1000000", C)])
+        # 10^6 + 2
+        self.assertEqual(eo("miliono du"), [("miliono du", "1000002", C)])
+        self.assertEqual(eo("du miliono"), [("du", "2", C)])
+
+    def test_the_ordinal_of_a_round_scale_noun(self):
+        self.assertEqual(eo("milionoa"), [("milionoa", "1000000", O)])
+        self.assertEqual(eo("du milionoja"), [("du milionoja", "2000000", O)])
+        self.assertEqual(eo("miliardoa"), [("miliardoa", "1000000000", O)])
+
+    def test_the_ordinal_in_a_after_an_article_or_a_possessive(self):
+        # PMEG 23.4: «Nia miliona kliento»
+        self.assertEqual(eo("la miliona vizitanto"), [("miliona", "1000000", O)])
+        self.assertEqual(eo("Nia miliona kliento"), [("miliona", "1000000", O)])
+        self.assertEqual(eo("la miliarda"), [("miliarda", "1000000000", O)])
+        self.assertEqual(eo("la bilionan"), [("bilionan", "1000000000000", O)])
+
+    def test_the_word_in_a_elsewhere_reads_nothing(self):
+        for text in ("centbilionaj monbiletoj", "miliona urbo", "dekmiliona urbo", "milionaj homoj", "la milionaj homoj"):
+            with self.subTest(text):
+                self.assertEqual(eo(text), [])
+
+    def test_a_part_word_or_a_vague_word_before_the_noun_gives_no_million(self):
+        for text in ("duonan milionon", "kvaronan milionon", "dekona miliono", "okona miliono", "kvinona miliono",
+                     "sesona miliono", "milona miliono", "kelka miliono", "kelkaj miliono", "iom da miliono",
+                     "kelke da miliono", "multe da miliono"):
+            with self.subTest(text):
+                self.assertEqual(eo(text), [])
+
+    def test_a_noun_after_a_count_gives_no_second_number(self):
+        self.assertEqual(eo("5 miliono"), [("5", "5", C)])
+        self.assertEqual(eo("mil miliono"), [("mil", "1000", C)])
+        self.assertEqual(eo("unu kaj duona miliono"), [("unu", "1", C)])
+        self.assertEqual(eo("duona miliono"), [])
+        self.assertEqual(eo("kvarono de miliono"), [("kvarono", "0.25", F)])
+        self.assertEqual(eo("tri kvaronoj da miliono"), [("tri kvaronoj", "0.75", F)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#955: the reader reads no «duona» before a scale noun")
+    def test_one_and_a_half_million(self):
+        self.assertEqual(eo("unu kaj duona miliono"), [("unu kaj duona miliono", "1500000", C)])
+
+
+class TestVagueWords(unittest.TestCase):
+    def vague(self, text: str) -> list[tuple[str, float]]:
+        return [(q.text, q.confidence) for q in tag_vague_quantities(text, "eo")]
+
+    def test_a_vague_word_that_is_also_a_degree_adverb_has_a_low_confidence(self):
+        # "multe dankas" thanks much, "atendu iom" waits a bit: no amount is sure
+        for text, words in (("Mi multe dankas vin", ["multe"]),
+                            ("Atendu iom!", ["iom"]),
+                            ("Iom post iom li lernis", ["Iom", "iom"]),
+                            ("Sed multe pli ofte oni uzas la skribon 1-a de Majo.", ["multe"])):
+            with self.subTest(text):
+                self.assertEqual(self.vague(text), [(word, 0.4) for word in words])
+
+    def test_an_exact_part_word_is_no_vague_amount(self):
+        # «duona» is a half and «kvarona» a quarter, both exact
+        for text in ("Post duona horo", "La kvarona parto de la urbo", "duona miliono"):
+            with self.subTest(text):
+                self.assertEqual(self.vague(text), [])

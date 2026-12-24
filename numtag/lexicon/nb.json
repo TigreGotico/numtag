@@ -1,5 +1,5 @@
 {
-  "format_version": 35,
+  "format_version": 36,
  "settings": {
   "scale": {
    "value": "long",
@@ -450,6 +450,19 @@
    "source": "CLDR RBNF nb (unicode-rbnf 2.4.1 data, no.xml), %spellout-cardinal-reale: \"1000000000000000: én billiard[ →→]\", \"2000000000000000: ←← billiarder[ →→]\""
   },
   {
+   "word": "trilliard",
+   "role": "scale_noun",
+   "value": 21,
+   "source": "no.wikipedia, «Trilliard», revision 25367223 (Papers/Languages/Germanic/Norwegian Bokmål/nowiki_Trilliard_rev25367223.wikitext; wiki tier): \"er 1000 [[trillion]]er\""
+  },
+  {
+   "word": "trilliarder",
+   "role": "scale_noun",
+   "value": 21,
+   "plural": true,
+   "source": "no.wikipedia, «Trilliard», revision 25367223 (Papers/Languages/Germanic/Norwegian Bokmål/nowiki_Trilliard_rev25367223.wikitext; wiki tier): \"er 1000 [[trillion]]er\""
+  },
+  {
    "word": "trillion",
    "role": "scale_noun",
    "rank": 3,
@@ -786,6 +799,13 @@
    "source": "CLDR RBNF nb (unicode-rbnf 2.4.1 data, no.xml), %spellout-ordinal-masculine: 1 → \"første\", 3 → \"tredje\", 4 → \"fjerde\", 5 → \"femte\", 6 → \"sjette\", 7 → \"sjuende\", 8 → \"åttende\", 9 → \"niende\", 10 → \"tiende\", 11 → \"ellevte\", 12 → \"tolvte\", 13 → \"trettende\", 19 → \"nittende\", 21 → \"tjueførste\", 30 → \"trettiende\", 90 → \"nittiende\"; Bokmålsordboka, \"tjuende\" (article 61230): \"ordenstall til 20\", where CLDR writes \"tjueende\"; \"syvende\" and \"tyvende\" follow \"syv\" and \"tyve\"; The word also means \"other\", so it is ambiguous outside a number (not checked against a dictionary page)."
   },
   {
+   "word": "annet",
+   "role": "ordinal",
+   "value": "2",
+   "ambiguous": true,
+   "source": "Bokmålsordboka, \"andre, annen\" (article 107465), adjective, \"ordenstall til to (2.)\", with the paradigm \"annen, annet, andre\": «annet» is the neuter form. The word also means \"other\", so it is ambiguous outside a number."
+  },
+  {
    "word": "annen",
    "role": "ordinal",
    "value": "2",
@@ -833,6 +853,18 @@
    "role": "ordinal_scale",
    "value": "billion",
    "source": "CLDR RBNF nb (unicode-rbnf 2.4.1 data, no.xml), %spellout-ordinal-masculine: 100 → \"énhundrede\", 1000 → \"éntusende\", 1000000 → \"én millionte\", 1000000000 → \"én milliardte\", 1000000000000 → \"én billionte\", 1000000000000000 → \"én billiardte\""
+  },
+  {
+   "word": "trillionte",
+   "role": "ordinal_scale",
+   "value": "trillion",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «trillionte»"
+  },
+  {
+   "word": "trilliardte",
+   "role": "ordinal_scale",
+   "value": "trilliard",
+   "source": "SILVER: the ordinal of a scale word is the scale word and «te», as for «million» in the entry of that word; no saved text prints «trilliardte»"
   },
   {
    "word": "billiardte",
@@ -914,6 +946,8 @@
   {"word": "billiondeler", "role": "denominator", "value": "1000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
   {"word": "billiarddel", "role": "denominator", "value": "1000000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
   {"word": "billiarddeler", "role": "denominator", "value": "1000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+  {"word": "trilliarddel", "role": "denominator", "value": "1000000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliarddel»"},
+  {"word": "trilliarddeler", "role": "denominator", "value": "1000000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliarddeler»"},
   {"word": "trilliondel", "role": "denominator", "value": "1000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
   {"word": "trilliondeler", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Bokmålsordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"}
  ],
@@ -963,7 +997,9 @@
         {"value": "1000000000000000", "text": "en billiard[ →%cardinal-m→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-m→];"},
         {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-m→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-m→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-m→];"},
+        {"value": "1000000000000000000000", "text": "en trilliard[ →%cardinal-m→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-m→];"}
       ]},
       "cardinal-f": {"source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-feminine: \"1: ei;\", \"100: hundre[ og →→];\", \"1000: tusen[ →%%and-small-f→];\", and no rule for the tens, which read the cardinal (\"tjueen\")", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1008,7 +1044,9 @@
         {"value": "1000000000000000", "text": "en billiard[ →%cardinal-f→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-f→];"},
         {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-f→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-f→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-f→];"},
+        {"value": "1000000000000000000000", "text": "en trilliard[ →%cardinal-f→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-f→];"}
       ]},
       "cardinal-n": {"source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\". Språkrådet, «Et eller ett?» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_et-eller-ett.html): \"Når du sikter til tallet 1 (i motsetning til 2 eller flere), har ordet trykk og skrives ett\". Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «tjueen»: \"grunntallet 21\": the tens and the units are one word, with one form for each gender. grammatikk.no (Papers/Languages/Germanic/Norwegian Bokmål/grammatikk-no_trettien-aar-gammel-mann-og-ett-aar.html): \"Det er kun tallordet 1 som bøyes etter kjønn … Altså heter 21 tjueen (ikke tjueett), 31 blir trettien (ikke trettiett)\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1053,7 +1091,9 @@
         {"value": "1000000000000000", "text": "en billiard[ →%cardinal-n→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-n→];"},
         {"value": "1000000000000000000", "text": "en trillion[ →%cardinal-n→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-n→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-n→];"},
+        {"value": "1000000000000000000000", "text": "en trilliard[ →%cardinal-n→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-n→];"}
       ]},
       "cardinal-m-accent": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\" Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1098,7 +1138,9 @@
         {"value": "1000000000000000", "text": "én billiard[ →%cardinal-m→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-m→];"},
         {"value": "1000000000000000000", "text": "én trillion[ →%cardinal-m→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-m→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-m→];"},
+        {"value": "1000000000000000000000", "text": "én trilliard[ →%cardinal-m→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-m→];"}
       ]},
       "cardinal-f-accent": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\" Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1143,7 +1185,9 @@
         {"value": "1000000000000000", "text": "én billiard[ →%cardinal-f→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-f→];"},
         {"value": "1000000000000000000", "text": "én trillion[ →%cardinal-f→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-f→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-f→];"},
+        {"value": "1000000000000000000000", "text": "én trilliard[ →%cardinal-f→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-f→];"}
       ]},
       "cardinal-n-accent": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\" Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Aksentteikna kan sløyfast i alle ord så nær som i namn.\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1188,7 +1232,9 @@
         {"value": "1000000000000000", "text": "én billiard[ →%cardinal-n→];"},
         {"value": "2000000000000000", "text": "←%cardinal-m← billiarder[ →%cardinal-n→];"},
         {"value": "1000000000000000000", "text": "én trillion[ →%cardinal-n→];"},
-        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-n→];"}
+        {"value": "2000000000000000000", "text": "←%cardinal-m← trillioner[ →%cardinal-n→];"},
+        {"value": "1000000000000000000000", "text": "én trilliard[ →%cardinal-n→];"},
+        {"value": "2000000000000000000000", "text": "←%cardinal-m← trilliarder[ →%cardinal-n→];"}
       ]},
       "tusen-count": {"source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-masculine: \"0: =%%spellout-cardinal-reale=;\", %spellout-cardinal-reale: \"2000: ←%spellout-cardinal-neuter← tusen[ →%%and-small→];\", %spellout-cardinal-neuter: \"1: ett;\", \"20: tjue[­→→];\", \"100: hundre[ og →→];\": the count of \"tusen\" is neuter in each gender (\"tjueett tusen\")", "rules": [
         {"value": "1", "text": "ett;", "source": "Språkrådet, «Et eller ett?» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_et-eller-ett.html): \"Når du sikter til tallet 1 (i motsetning til 2 eller flere), har ordet trykk og skrives ett\""},
@@ -1309,7 +1355,9 @@
         {"value": "1000000000000000", "text": "en billiard→%ordinal-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-scales→;"},
         {"value": "1000000000000000000", "text": "en trillion→%ordinal-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-scales→;"},
+        {"value": "1000000000000000000000", "text": "en trilliard→%ordinal-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-scales→;"}
       ]},
       "ordinal-nde": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "ende;"},
@@ -1370,7 +1418,9 @@
         {"value": "1000000000000000", "text": "én billiard→%ordinal-accent-scale→;"},
         {"value": "2000000000000000", "text": "←%count← billiard→%ordinal-accent-scales→;"},
         {"value": "1000000000000000000", "text": "én trillion→%ordinal-accent-scale→;"},
-        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-accent-scales→;"}
+        {"value": "2000000000000000000", "text": "←%count← trillion→%ordinal-accent-scales→;"},
+        {"value": "1000000000000000000000", "text": "én trilliard→%ordinal-accent-scale→;"},
+        {"value": "2000000000000000000000", "text": "←%count← trilliard→%ordinal-accent-scales→;"}
       ]},
       "ordinal-accent-nde": {"source": "a part of ordinal-accent", "rules": [
         {"value": "0", "text": "ende;"},
@@ -1433,7 +1483,9 @@
         {"value": "1000000000000000", "text": "billiard[og→%count→]del;"},
         {"value": "2000000000000000", "text": "←%denominator-count←billiard[og→%count→]del;"},
         {"value": "1000000000000000000", "text": "trillion[og→%count→]del;"},
-        {"value": "2000000000000000000", "text": "←%denominator-count←trillion[og→%count→]del;"}
+        {"value": "2000000000000000000", "text": "←%denominator-count←trillion[og→%count→]del;"},
+        {"value": "1000000000000000000000", "text": "trilliard[og→%count→]del;"},
+        {"value": "2000000000000000000000", "text": "←%denominator-count←trilliard[og→%count→]del;"}
       ]},
       "denominator-count": {"source": "SILVER: \"en halv\", \"tre halve\" (Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"); a denominator from 100 is one word with \"og\", as the years of Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html) (\"nittenhundreogåttifire\"): \"hundreogendeler\"", "rules": [
         {"value": "0", "text": "null;"},
@@ -1502,7 +1554,7 @@
       "no-part": {"source": "A rule set with no rule: a denominator that has no ordinal part word raises. Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"", "rules": [
       ]}
     },
-    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-accent", "reason": "variant_spelling"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}, {"ruleset": "cardinal-n-accent", "reason": "variant_spelling"}]}, "maximum": "999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-accent", "reason": "variant_spelling"}], "minimum": "0", "maximum": "999999999999999999999"}},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-accent", "reason": "variant_spelling"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-accent", "reason": "variant_spelling"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}, {"ruleset": "cardinal-n-accent", "reason": "variant_spelling"}]}, "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "ordinal-accent", "reason": "variant_spelling"}], "minimum": "0", "maximum": "999999999999999999999999"}},
     "decimal": {"word": "komma", "places": 3, "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1), %spellout-cardinal-reale x.x: \"←← komma →→\"."},
     "scientific": {"times": "ganger ti opphøyd i", "source": "Not checked against a grammar."},
     "fraction": {"mixed": false, "limit": 10, "single": "en {denominator}", "plural": {"halv": "halve", "del": "deler"}, "named": {"2": "halv"}, "denominator": "{cardinal}del", "ruleset": "denominator", "mixed_words": {"1/2": "{whole} og en halv"}, "mixed_words_below": "1000000000000000000", "variant_by_count": [[{"count": "1", "ruleset": "part-ordinal-one"}, {"count": "\\d+", "ruleset": "part-ordinal-other"}]], "numerator": "cardinal-m", "source": "Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"Hovedregelen er at vi bruker grunntall i nevneren i brøker. åtte trettendeler ni trettifiredeler\"; \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren. en tredel eller en tredjedel\"; the writer uses the first form. SILVER: \"en halv\", \"tre halve\" (Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"); a denominator from 100 is one word with \"og\", as the years of Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html) (\"nittenhundreogåttifire\"): \"hundreogendeler\". Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"to og en halv side\"; Bokmålsordboka, «halv»: \"to og en $ (halv)\". Bokmålsordboka, the ordinal and «del» as a listed lemma, masculine, each \"hver av $ like deler\" («femtedel»: \"hver av fem like deler\"; «åttendedel»: \"hver av åtte like deler\"; «tolvtedel»: \"hver av $ like store deler\"; «milliondel»: \"hver av en million like deler\") (ordbokene.no articles «tredjedel» 61979, «fjerdedel» 14828, «femtedel» 14248, «sjettedel» 50485, «sjuendedel» 51989, «åttendedel» 1185, «niendedel» 40799, «tiendedel» 60580, «ellevtedel» 12430, «tolvtedel» 61402, «milliontedel» 38427); Språkrådet, «Tall, tid og dato» (Papers/Languages/Germanic/Norwegian Bokmål/sprakradet_tall-tid-dato.html): \"en tredel eller en tredjedel\", \"I tall til og med 12 kan vi velge om vi vil bruke grunntall eller ordenstall i nevneren\"."}

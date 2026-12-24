@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `35`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `36`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -238,7 +238,7 @@ python scripts/regen.py
 
 It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/`, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the PNG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
 
-`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `golden-readings`, `language-table`, `figures` and `revisions`. The full check takes about eight minutes, and the allow lists take most of it.
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ## Engine features
 

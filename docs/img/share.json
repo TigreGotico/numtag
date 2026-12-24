@@ -3,15 +3,8 @@
   {
    "lang": "mt",
    "rows": 185,
-   "rows_right": 177,
-   "share": 95.7,
-   "leader": false
-  },
-  {
-   "lang": "he",
-   "rows": 160,
-   "rows_right": 157,
-   "share": 98.1,
+   "rows_right": 182,
+   "share": 98.4,
    "leader": false
   },
   {
@@ -74,6 +67,13 @@
    "lang": "ne",
    "rows": 159,
    "rows_right": 158,
+   "share": 99.4,
+   "leader": false
+  },
+  {
+   "lang": "he",
+   "rows": 160,
+   "rows_right": 159,
    "share": 99.4,
    "leader": false
   },

@@ -1,5 +1,5 @@
 {
- "format_version": 35,
+ "format_version": 36,
  "settings": {
   "cardinal_count_top": {"value": 5, "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml; Papers/Languages/Indo-Aryan/Hindi/cldr49_rbnf_hi.xml), %spellout-cardinal: \"100000000000: << खरब[ >>];\" up to \"1000000000000000000: =#,##,##0=;\": the count of खरब goes up to 9999999, so a cardinal up to the लाख (10^5) counts a larger scale word"},
   "digit_grouping": {"value": "indian", "source": "CLDR common/main/hi.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Hindi/cldr_main_hi_951424004be6.xml), decimalFormats numberSystem=\"latn\": \"#,##,##0.###\": one group of three digits, then groups of two; hi.wikipedia, «अंक», oldid 6632741 (Papers/Languages/Indo-Aryan/Hindi/hiwiki_ank_6632741.wikitext), line 112: \"(एक) लाख  १,००,०००\""},
@@ -1536,7 +1536,7 @@
    "role": "ordinal",
    "value": "1",
    "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml), %spellout-ordinal-masculine-oblique: \"1: पहले;\"",
-   "context": [{"prev": ["से", "@time_noun", "थोड़ा", "थोड़ी", "कुछ", "बहुत"], "then": "word", "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §230 p. 178 (rendered page): \"वह काम पहले करना चाहिए । ( क्रि० वि० )\", \"यह काम जाने से पहले करना चाहिए । ( सं० सू० )\". After से, a span of time or a degree word, पहले is the adverb or postposition 'before, ago'. SILVER: the time nouns and the degree words; no saved source."}]
+   "context": [{"prev": ["से", "इससे", "उससे", "जिससे", "किससे", "@time_noun", "थोड़ा", "थोड़ी", "कुछ", "बहुत"], "then": "word", "source": "Guru, Hindi Vyakaran (1927) (Papers/Languages/Indo-Aryan/Hindi/guru-hindi-vyakaran-1927.pdf), §230 p. 178 (rendered page): \"वह काम पहले करना चाहिए । ( क्रि० वि० )\", \"यह काम जाने से पहले करना चाहिए । ( सं० सू० )\". After से, a span of time or a degree word, पहले is the adverb or postposition 'before, ago'. SILVER: the time nouns and the degree words; no saved source."}, {"next": ["से"], "then": "homograph", "source": "पहले से also means already [SILVER: no saved source]."}]
   },
   {
    "word": "दूसरे",
@@ -3705,7 +3705,7 @@
         {"value": "1000000000", "text": "←← अरब[ →→];"},
         {"value": "100000000000", "text": "←← खरब[ →→];"}
       ]},
-      "ordinal-m": {"source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine: \"1: पहला;\", \"2: दूसरा;\", \"3: तीसरा;\", \"4: चौथा;\", \"5: पाँचवाँ;\", \"6: छठा;\", \"7: =%spellout-cardinal=वाँ;\". Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.2 p. 53: \"पहला दूसरा तीसरा चौथा पाँचवाँ छठा (छठवाँ नहीं) सातवाँ आठवाँ नवाँ दसवाँ\"", "rules": [
+      "ordinal-m": {"source": "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine: \"1: पहला;\", \"2: दूसरा;\", \"3: तीसरा;\", \"4: चौथा;\", \"5: पाँचवाँ;\", \"6: छठा;\", \"7: =%spellout-cardinal=वाँ;\". SILVER: the ordinal of 0 (शून्यवाँ), which no saved source gives. Kendriya Hindi Nideshalaya, Devanagari Lipi tatha Hindi Vartani ka Manakikaran (2016) (Papers/Languages/Indo-Aryan/Hindi/khn-devanagari-vartani-manakikaran-2016.pdf), §5.2 p. 53: \"पहला दूसरा तीसरा चौथा पाँचवाँ छठा (छठवाँ नहीं) सातवाँ आठवाँ नवाँ दसवाँ\"", "rules": [
         {"value": "-x", "text": "ऋण →→;"},
         {"value": "0", "text": "शून्यवाँ;"},
         {"value": "1", "text": "पहला;"},

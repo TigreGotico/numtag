@@ -137,7 +137,7 @@ numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale 
 
 `numbers_to_digits` returns `text` with each number that is written in words put in digits. Digits stay as written ("Version 2.0", "007"), and the Eastern digits become Western digits. The Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5". A sign word gives the signed value. An ordinal stays, unless `ordinals` is true. A fraction is its decimal value. A number that `NumberMention.number` cannot give stays as written. `lang` and `scale` are as in `tag_numbers`; `lang` raises `UnsupportedLanguageError` for a language with no lexicon.
 
-Two language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
+Three language rules come from the lexicon. With `fraction_words_kept` (pt), the counts of a fraction go in digits and the fraction words stay. A fraction that ends in a word of `half_hour` (es, ca, it, ast, an, oc, fr, gl) keeps its words in the same way, so a clock time keeps its half hour. A count with the same word has the same form: "cinco y media tazas" is "5 y media tazas". The word alone also stays: "media hora" does not change. With `clock_colon_after` (de), a time with a point before one of the words is written with a colon.
 
 ```python
 >>> from numtag import numbers_to_digits
@@ -149,6 +149,8 @@ Two language rules come from the lexicon. With `fraction_words_kept` (pt), the c
 '0.3333333333333333 of the cake'
 >>> numbers_to_digits("dois e meio, doze vinte e cinco avos", "pt")
 '2 e meio, 12 25 avos'
+>>> numbers_to_digits("à cinq heures et demie", "fr")
+'à 5 heures et demie'
 >>> numbers_to_digits("um 13.30 Uhr", "de")
 'um 13:30 Uhr'
 ```
@@ -548,13 +550,13 @@ It returns every accepted spelling of `value` in the language, best first. The f
 
 | Argument | Meaning |
 |---|---|
-| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone) |
+| `form` | A `SpokenForm`: `CARDINAL` ("twenty-one"), `ORDINAL`, `YEAR` (the cardinal where the lexicon has no year rules) or `DIGITS` (each digit alone, with every zero of a string: "007" reads "zero zero seven" and "1.00" reads "one point zero zero". A fraction "n/m" reads as a fraction) |
 | `gender` | `"masculine"`, `"feminine"` or `"neuter"`, or `"plural"` for a form whose plural has no gender (the Russian ordinal: "пятых"). It selects a reading where the lexicon lists one, and a lexicon that lists none reads the default. Any other value raises `ValueError` |
 | `case` | A case name that the lexicon lists. Any other case raises `ValueError` |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it |
 | `places` | The count of decimals read, rounded half away from zero. The default is the lexicon's |
 | `scientific` | Read a large or small value as a mantissa and an exponent. A lexicon with no words for it raises `UnsupportedFormError` |
-| `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"). Both keep the trailing zeros as written: "1.80" reads "um vírgula oito zero" and "um vírgula oitenta". Decimals that are all zeros are not read: "3.00" reads "três". `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written: "2.50" reads "две целых пятьдесят сотых" and "2.5" reads "две целых пять десятых", also with `places=2`. `places` rounds, and a rounded value keeps its last zeros: "2.504" with `places=2` reads "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
+| `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"). Both keep the trailing zeros as written: "1.80" reads "um vírgula oito zero" and "um vírgula oitenta". Decimals that are all zeros are not read, except in the form `DIGITS`: "3.00" reads "três". `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written: "2.50" reads "две целых пятьдесят сотых" and "2.5" reads "две целых пять десятых", also with `places=2`. `places` rounds, and a rounded value keeps its last zeros: "2.504" with `places=2` reads "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
 
 ```python
 >>> from numtag import SpokenForm, spell, tag_numbers
@@ -566,6 +568,8 @@ It returns every accepted spelling of `value` in the language, best first. The f
 ('kedua', 'pertama')
 >>> spell("21", "id", form=SpokenForm.DIGITS)[0].text
 'dua satu'
+>>> spell("031", "en", form=SpokenForm.DIGITS)[0].text, spell("031", "en")[0].text
+('zero three one', 'thirty-one')
 >>> spell("2/3", "id")[0].text, spell("-1/4", "id")[0].text
 ('dua pertiga', 'minus seperempat')
 >>> spell("1500000000", "ms", scientific=True)[0].text
@@ -622,12 +626,13 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 | `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
+| `spell("1.00", "ja", form=SpokenForm.DIGITS)`, written decimals in a language with no decimal word | `UnsupportedFormError`, `missing="decimal"` | `ja: no decimal word; a number with decimals has no reading` |
 | `spell("1500", "zh", scientific=True)`, a language with no scientific reading | `UnsupportedFormError`, `missing="scientific"` | `zh: no scientific form` |
 | `spell("-1", "kab")`, a language with no minus word | `UnsupportedFormError`, `missing="sign"` | `rule set 'cardinal' has no rule for negative numbers` |
 | `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |
 | `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `UnsupportedFormError`, `missing="form"` | `ordinals must be whole numbers from 1` |
 | `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: no words name a number above 999999999999999999999999999999999` |
-| `spell("-1000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999` |
+| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999999` |
 | `spell("1/0", "en")` | `InvalidNumberError` | `denominator is zero: 1/0` |
 | `spell("+5", "en")` | `InvalidNumberError` | `'+5' is not a digit string` |
 | `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |

@@ -13,7 +13,8 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     separator becomes the decimal mark of the language (de "١٢٫٥" is "12,5"). A sign
     word gives the signed value ("minus 5" is "-5"). An ordinal stays, unless ``ordinals`` is true.
     A fraction is its decimal value ("one third" is "0.3333333333333333"), and where the lexicon sets
-    ``fraction_words_kept`` the counts go in digits and the fraction words stay ("dois e meio" is "2 e meio").
+    ``fraction_words_kept``, or the fraction ends in a word of ``half_hour``, the counts go in digits and the
+    fraction words stay ("dois e meio" is "2 e meio", "a las cinco y media" is "a las 5 y media").
     A time of day written with a point before a word of ``clock_colon_after`` is written with a colon
     ("um 13.30 Uhr" is "um 13:30 Uhr"). ``lang`` and ``scale`` are as in ``tag_numbers``. A number that
     ``str`` cannot write (``NumberMention.number`` is None) stays as written.
@@ -21,6 +22,9 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     lexicon = _lexicon(lang, scale)
     written_digits = str.maketrans("".join(EASTERN_DIGITS) + EASTERN_DECIMAL_MARK,
                                    "0123456789" * len(EASTERN_DIGITS) + lexicon.decimal_mark)
+    phrases = "|".join(re.escape(phrase) for phrase in lexicon.half_hour)
+    half_hours = re.compile(rf"\b(?:{phrases})\b", re.IGNORECASE).finditer(underscores_as_spaces(text)) if phrases else ()
+    half_hour_ends = {found.end() for found in half_hours}
     out, at = [], 0
     for mention in tag_numbers(text, lang, scale=scale, native_digits=True):
         value = mention.number
@@ -32,7 +36,7 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
             written = words.translate(written_digits)
         elif mention.kind is Kind.ORDINAL and not ordinals:
             continue
-        elif mention.kind is Kind.FRACTION and lexicon.fraction_words_kept \
+        elif mention.kind is Kind.FRACTION and (lexicon.fraction_words_kept or end in half_hour_ends) \
                 and not mention.value.lstrip("-").isdigit():
             written = _fraction_words(underscores_as_spaces(words), lang, scale)
         else:
