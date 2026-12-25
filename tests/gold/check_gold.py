@@ -43,7 +43,7 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "es": (",", "coma", "punto"), "gl": (",", "coma"), "ca": (",", "coma"),
                  "ast": (",", "coma", "puntu"), "an": (",", "coma"), "oc": (",", "virgula"),
                  "mwl": (",", "bírgula", "birgula", "ponto"),
-                 "lt": (",", "kablelis"), "sw": (".", "nukta"),
+                 "lt": (",", "kablelis"), "lv": (",", "komats"), "sw": (".", "nukta"),
                  "mt": (".", "punt")}
 
 

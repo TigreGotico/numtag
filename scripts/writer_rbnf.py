@@ -79,6 +79,22 @@ LT_SCALE = ("a scale word from 10^6 takes the plural category of its count: \"10
             "milijonai\", \"10000000 dešimt milijonų\". VLKK, through the number guide of Visaginas "
             "(knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"3 milijonai\". "
             "The lt.xml of unicode-rbnf 2.5.2 writes the genitive plural after every count from 2: «du milijonų»")
+LV_PAGES = "Papers/Languages/Baltic/Latvian/numerals"
+LV_PLURAL = PLURALS.format(lang="lv", locales="lv prg", rules=(
+    "\"one\": \"n % 10 = 1 and n % 100 != 11\", other for the rest; \"zero\", \"n % 10 = 0 or n % 100 = 11..19\", has the "
+    "form of other in the rules of lv.xml"))
+LV_SCALE = ("a scale noun after a count that ends in one is singular. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu "
+            f"valoda vidusskolai, page \"Skaitļa vārdi\" ({LV_PAGES}/ailab_vidusskolai_morfol_skaitlav.txt): \"Aiz skaitļa "
+            "vārda, kas beidzas ar viens, seko lietvārds vienskaitlī.\", with the example \"Man ir 21 gads.\" Tēzaurs.lv, "
+            f"\"tūkstotis\" ({LV_PAGES}/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši\". CLDR RBNF lv.xml writes the "
+            "plural after every count from 2: «divdesmit viens tūkstoši»")
+LV_TRILLION = (f"Tēzaurs.lv, \"triljons\" ({LV_PAGES}/tezaurs_triljons.txt): \"Skaitlis, ciparu kopa 1 000 000 000 000.\" "
+               f"Tēzaurs.lv, \"biljons\" ({LV_PAGES}/tezaurs_biljons.txt) marks «biljons» as \"sarunvaloda\" and gives it "
+               "two values, \"Tūkstoš miljonu\" and \"Tūkstoš miljardu\", the second with the synonym «triljons»")
+LV_QUADRILLION = (f"Tēzaurs.lv, \"kvadriljons\" ({LV_PAGES}/tezaurs_kvadriljons.txt): \"Skaitlis, ko raksta ar sešpadsmit cipariem "
+                  "(1 000 000 000 000 000; miljons miljardu; tūkstotis triljonu) krievu, franču, amerikāņu skaitīšanas "
+                  f"sistēmā.\" Tēzaurs.lv has two words «biljards», and none is 10^15: the game ({LV_PAGES}/tezaurs_biljards.txt), and "
+                  f"\"novecojis Dažreiz tā sauc triljonu.\" ({LV_PAGES}/tezaurs_biljards2.txt), an obsolete word for 10^12")
 MT_ATTRIBUTIVE = ("the forms before a noun: CLDR RBNF mt.xml has them in the public rule sets %spellout-cardinal-masculine and "
                   "%spellout-cardinal-feminine (\"2: żewġ;\", \"11: ħdax-il;\", \"100: mitt;\"), and the counting forms in the "
                   "private rule sets that %spellout-numbering reads (\"2: tnejn;\", \"11: ħdax;\", \"100: mija[ u →→];\")")
@@ -159,6 +175,18 @@ TABLE = {
            "plural": [{"category": "one", "mod10": [1], "not_mod100": list(range(11, 20)), "source": LT_PLURAL},
                       {"category": "few", "mod10": list(range(2, 10)), "not_mod100": list(range(11, 20)),
                        "source": LT_PLURAL}],
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
+    "lv": {"cldr": 47, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+           "gender": {"masculine": ["spellout-cardinal-masculine"], "feminine": ["spellout-cardinal-feminine"]},
+           "replace": {"tūkstoši": ("$(cardinal,one{tūkstotis}other{tūkstoši})$", LV_SCALE),
+                       "miljoni": ("$(cardinal,one{miljons}other{miljoni})$", LV_SCALE),
+                       "miljardi": ("$(cardinal,one{miljards}other{miljardi})$", LV_SCALE),
+                       "biljoni": ("$(cardinal,one{triljons}other{triljoni})$", LV_TRILLION),
+                       "biljons": ("triljons", LV_TRILLION),
+                       "biljardi": ("$(cardinal,one{kvadriljons}other{kvadriljoni})$", LV_QUADRILLION),
+                       "biljards": ("kvadriljons", LV_QUADRILLION)},
+           "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": LV_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
     "mt": {"cldr": 44, "cardinal": "spellout-cardinal-type-b-masculine", "ordinal": None,
