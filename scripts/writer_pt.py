@@ -5,7 +5,7 @@ usage: python scripts/writer_pt.py pt-PT|pt-BR [--check]
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 variety = sys.argv[1]
 BR = variety == "pt-BR"
 SRC = "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1)" if BR else "CLDR 38 RBNF pt_PT (common/rbnf/pt_PT.xml as shipped in unicode-rbnf 2.5.1)"
@@ -17,7 +17,6 @@ hund_m = "duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitoc
 ord_u_m = "zero primeiro segundo terceiro quarto quinto sexto sétimo oitavo nono".split()
 ord_t = "décim vigésim trigésim quadragésim quinquagésim sexagésim septuagésim octogésim nonagésim".split()
 ord_h = "centésim ducentésim trecentésim quadringentésim quingentésim sexcentésim septingentésim octingentésim noningentésim".split()
-def R(v, t): return {"value": str(v), "text": t + ";"}
 def plural(w): return w[:-2] + "ões"
 def cardinal(g, scale, sfx=""):
     w = f"%cardinal-{g}-{scale}{sfx}-e"

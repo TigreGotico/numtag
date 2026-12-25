@@ -12,6 +12,7 @@ sys.path.insert(0, "tests"); import golden_writers as gw
 from numtag import spell, SpokenForm, tag_numbers
 from numtag.lexicon import writer_block
 lang = sys.argv[1]
+rows = gw.stored(lang)
 CIB = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/"
 SRC = {
  "quadringentesimo": "Priberam, \"quadringentésimo\": \"Que ou o que ocupa o último lugar numa série de quatrocentos\"; \"quadrigentésimo\" has no definition in Priberam.",
@@ -2166,7 +2167,7 @@ SRC.update({
 FY_HAND_ORD = {0: "nulde", 1: "earste", 2: "twadde", 3: "tredde", 4: "fjirde", 5: "fyfte", 6: "sechste", 7: "sânde", 8: "achtste", 9: "njoggende",
                10: "tsiende", 11: "alfde", 12: "tolfde", 13: "trettjinde", 14: "fjirtjinde", 15: "fyftjinde", 16: "sechstjinde",
                17: "santjinde", 18: "achttjinde", 19: "njoggentjinde"}  # Taalportaal, «Ordinal numbers», Table 1 and the text
-FY_ONP_CARD = {r["arg"]: r["out"] for r in gw.stored() if r["lang"] == "fy" and r["fn"] == "number" and "kw" not in r and isinstance(r["arg"], int) and 0 <= r["arg"] < 100}
+FY_ONP_CARD = {r["arg"]: r["out"] for r in rows if lang == "fy" and r["fn"] == "number" and "kw" not in r and isinstance(r["arg"], int) and 0 <= r["arg"] < 100}
 def fy_reads(row, text):
     mentions = tag_numbers(text, "fy")
     if len(mentions) != 1 or mentions[0].char_span != (0, len(text)): return False
@@ -2303,7 +2304,8 @@ def category_el(row, got):
     if row["fn"] == "ordinal" or kw.get("ordinals"):
         if mine is None: return "el_ordinal_above_maximum" if out is not None and row["arg"] >= 10 ** 6 else None
         if out is None: return ("el_ordinal_zero" if row["arg"] == 0 else "el_ordinal_large") if el_reads(row, mine) else None
-        if kw.get("gender") in ("feminine", "neutral") and el_reads(row, mine): return "el_ordinal_gender" if mine.split()[:-1] == out.split()[:-1] or True else None
+        by_gender = {"feminine": re.sub(r"ός\b", "ή", re.sub(r"ος\b", "η", out)), "neutral": re.sub(r"([οό])ς\b", r"\1", out)}
+        if mine == by_gender.get(kw.get("gender")) and el_reads(row, mine): return "el_ordinal_gender"
         return None
     if mine is None: return "el_above_maximum" if out is not None and abs(row["arg"]) >= 10 ** 18 else None
     if kw.get("digits") == "number" and " κόμμα " in mine: return "digits_number"
@@ -2438,7 +2440,6 @@ def categorize(row, got):
     if lang == "el": return category_el(row, got)
     if lang == "ko" and row["fn"] == "ordinal" and row["arg"] == 0: return "ko_zero"
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
-rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()
 for row, got in bad:

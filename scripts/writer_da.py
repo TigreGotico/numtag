@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/da.json"
 CLDR = "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1)"
@@ -62,13 +62,6 @@ FIRST = "nulte første anden tredje fjerde femte sjette syvende ottende niende t
 # 10^exponent, singular, plural: the scale_noun entries of da.json (long scale).
 SCALES = [(6, "million", "millioner"), (9, "milliard", "milliarder"), (12, "billion", "billioner"),
           (15, "billiard", "billiarder"), (18, "trillion", "trillioner"), (21, "trilliard", "trilliarder")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, one, count, joined):

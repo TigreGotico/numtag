@@ -1,7 +1,7 @@
 """Luxembourgish grammar rules. Each expected value is worked out by hand; sources are in numtag/lexicon/lb.json."""
 import pytest
 
-from numtag import numbers_to_digits, spell
+from numtag import UnsupportedFormError, numbers_to_digits, spell
 from helpers import read, sure
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
@@ -86,10 +86,12 @@ def test_gender_and_case(gender, case, one_, two, second):
     ("7.25", "siwe Komma zwee fënnef", D), ("0.5", "null Komma fënnef", D), ("-3", "minus dräi", C),
     ("1/2", "een halleft", F), ("3/2", "annerhallef", F), ("5/2", "zwee an en halleft", F), ("1/4", "ee Véierel", F),
     ("4/5", "véier Fënneftel", F), ("7/8", "siwen Aachtel", F), ("7/10", "siwen Zéngtel", F), ("7/4", "siwe Véierel", F),
-    ("1/100", "een Honnertstel", F)])
+    ("1/100", "een Honnertstel", F), ("7/2", "dräi an en halleft", F), ("201/2", "honnert an en halleft", F),
+    ("2000000.5", "zwou Millioune Komma fënnef", D), ("1000000.5", "eng Millioun Komma fënnef", D),
+    ("2000002.5", "zwou Milliounen zwee Komma fënnef", D)])
 def test_decimals_and_fractions(value, text, kind):
     decimal = {"1/2": "0.5", "3/2": "1.5", "5/2": "2.5", "1/4": "0.25", "4/5": "0.8", "7/8": "0.875", "7/10": "0.7", "7/4": "1.75",
-               "1/100": "0.01"}
+               "1/100": "0.01", "7/2": "3.5", "201/2": "100.5"}
     assert one(value) == text
     assert lb(text) == [(text, decimal.get(value, value), kind)]
 
@@ -120,6 +122,8 @@ def test_a_volume_reads_in_digits_and_in_words():
 def test_the_article_and_the_pronoun_are_a_weak_one():
     assert sure("ech hunn eng Schwëster", "lb") == [("eng", "1", 0.3)]
     assert sure("ab elo kann ee sech umellen", "lb") == [("ee", "1", 0.3)]
+    assert sure("ech hätt gär en Ee", "lb") == [("Ee", "1", 0.4)]  # an egg
+    assert sure("Kann een aacht Deeg waarden?", "lb") == [("een", "1", 0.4), ("aacht", "8", 1.0)]  # can one wait
     assert lb("fréier war a villen Dierfer e Mëller") == []
 
 
@@ -143,3 +147,22 @@ def test_the_half_before_an_hour_is_no_number():
 def test_a_period_after_a_day_or_a_century_makes_an_ordinal():
     assert lb("den 1. Mäerz") == [("1", "1", O)]
     assert lb("am 19. Joerhonnert") == [("19", "19", O)]
+
+
+@pytest.mark.parametrize("text, value", [
+    ("eent", "1"), ("eenanzwanzeg", "21"), ("honnerteent", "101"), ("honnerteen", "101"), ("zweehonnerteng", "201"),
+    ("eng Millioun", "1000000"), ("enger Millioun", "1000000"), ("eng Dosen", "12"), ("ee Véierel", "0.25"), ("ee Komma fënnef", "1.5"),
+    ("een Drëttel", "1/3")])
+def test_one_inside_a_longer_number_is_sure(text, value):
+    assert sure(text, "lb") == [(text, value, 1.0)]
+
+
+@pytest.mark.parametrize("gender", ["masculine", "feminine", "neuter"])
+def test_a_digit_after_the_decimal_word_has_no_gender(gender):
+    assert one("0.21", gender=gender) == "null Komma zwee eent"
+
+
+@pytest.mark.parametrize("fraction", ["2/2", "4/2", "200/2", "2000001/2"])
+def test_halves_with_no_reading_are_refused(fraction):
+    with pytest.raises(UnsupportedFormError):
+        spell(fraction, "lb")

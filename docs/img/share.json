@@ -379,13 +379,6 @@
    "leader": false
   },
   {
-   "lang": "lb",
-   "rows": 203,
-   "rows_right": 203,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "kab",
    "rows": 204,
    "rows_right": 204,
@@ -398,6 +391,13 @@
    "rows_right": 208,
    "share": 100.0,
    "leader": true
+  },
+  {
+   "lang": "lb",
+   "rows": 209,
+   "rows_right": 209,
+   "share": 100.0,
+   "leader": false
   },
   {
    "lang": "eo",

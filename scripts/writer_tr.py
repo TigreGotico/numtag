@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/tr.json"
 TR = "Papers/Languages/Turkic/Turkish/"
@@ -60,13 +60,6 @@ TENS_SUFFIX = {10: "uncu", 20: "nci", 30: "uncu", 40: "inci-back", 50: "nci", 60
                90: "inci-back"}
 SCALE_WORDS = [(6, "milyon", "uncu"), (9, "milyar", "inci-back"), (12, "trilyon", "uncu"), (15, "katrilyon", "uncu")]
 SUFFIXES = {"inci": "inci", "nci": "nci", "inci-back": "ıncı", "uncu": "uncu", "uncu-front": "üncü"}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal():

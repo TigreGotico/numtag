@@ -67,7 +67,7 @@ A final n stays before a vowel, before d, h, n, t and z, and at the end of the n
 
 | Word | Reading |
 |---|---|
-| "een", "ee", "eng", "engem", "enger" | also the article or the pronoun: 1 with the confidence 0.3 |
+| "een", "ee", "eng", "engem", "enger" | also the article, the pronoun "one" and, for "Ee", the egg: 1 with the confidence 0.3 or 0.4. In a longer number ("eng Millioun") they are sure |
 | "en", "e" | the article only: no number. "e Véierel" is one quarter |
 | "éischter" | 1st after a determiner ("an der éischter Rei"). Elsewhere it may be the adverb "sooner", and the confidence is 0.4 |
 | "hallef" and its forms with no article | 0.5 with the confidence 0.4: "hallef eidel" is half empty |
@@ -77,6 +77,9 @@ A final n stays before a vowel, before d, h, n, t and z, and at the end of the n
 
 ## Limits
 
+- `numbers_to_digits` also replaces a mention with a low confidence, as in every language: "Kann een aacht Deeg waarden?" gives "Kann 1 8 Deeg waarden?".
+- German number words read nothing: "zwanzig Euro" gives no number, and "zwanzeg Euro" gives 20.
+- `spell` refuses an even count of halves such as 4/2, and halves from a million on.
 - "e Véierel vir aacht" (7:45) gives 0.25 and 8. A time of day is work for a date parser.
 - "fir d'éischt" (at first) gives the ordinal 1.
 - The name of a digit reads as the number: "zwou Aachten" gives 2 and the ordinal 8, because "Aachten" is also "the eighth".

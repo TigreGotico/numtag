@@ -4,6 +4,12 @@ import sys
 from pathlib import Path
 
 
+def R(value, text: str, source: str | None = None, radix: int | None = None, round: str | None = None) -> dict:
+    """One rule of a rule set, with only the keys that it has."""
+    rule = {"value": str(value), "text": text + ";", "radix": radix, "round": round and round + ";", "source": source}
+    return {key: value for key, value in rule.items() if value}
+
+
 def _dump(value) -> str:
     return json.dumps(value, ensure_ascii=False)
 

@@ -658,7 +658,9 @@ class TestGolden(unittest.TestCase):
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602 + 2602)
+        rows = golden_writers.stored()
+        self.assertEqual(golden_writers.stored("sr"), [row for row in rows if row["lang"] == "sr"])  # not sr-Latn
+        self.assertEqual(len(rows), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -666,7 +668,7 @@ class TestGolden(unittest.TestCase):
         rules = data["writer"]["rulesets"]["spellout-cardinal"]["rules"]
         next(rule for rule in rules if rule["value"] == "10")["text"] = "sepulu;"
         variants.write("id", data)
-        rows = [row for row in golden_writers.stored() if row["lang"] == "id" and row["fn"] == "number"
+        rows = [row for row in golden_writers.stored("id") if row["fn"] == "number"
                 and row["arg"] == 10 and "kw" not in row]
         self.assertEqual(len(rows), 1)
         found = golden_writers.mismatches(rows, {})

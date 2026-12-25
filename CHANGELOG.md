@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.2a2](https://github.com/TigreGotico/numtag/tree/4.41.2a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a1...4.41.2a2)
+
+**Merged pull requests:**
+
+- refactor: one mixed form, one lowest-terms function and fewer arguments in the writer [\#1008](https://github.com/TigreGotico/numtag/pull/1008) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.2a1](https://github.com/TigreGotico/numtag/tree/4.41.2a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a3...4.41.2a1)
@@ -705,10 +713,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a2...3.1.1a1)
 
-**Merged pull requests:**
-
-- fix\(fr\): a count over a compound ordinal denominator is a fraction [\#691](https://github.com/TigreGotico/numtag/pull/691) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.1.0a2](https://github.com/TigreGotico/numtag/tree/3.1.0a2) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a1...3.1.0a2)
@@ -716,10 +720,6 @@
 ## [3.1.0a1](https://github.com/TigreGotico/numtag/tree/3.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.1a1...3.1.0a1)
-
-**Merged pull requests:**
-
-- docs: errors page, rulings by topic and language, index and navigation [\#690](https://github.com/TigreGotico/numtag/pull/690) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a1](https://github.com/TigreGotico/numtag/tree/3.0.1a1) (2026-12-06)
 

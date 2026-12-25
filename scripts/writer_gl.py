@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/gl.json"
 NORMAS = "RAG e ILG, Normas ortográficas e morfolóxicas do idioma galego, 23.ª ed. (2012)"
@@ -50,13 +50,6 @@ ORD_HUNDREDS = ("ducentésimo tricentésimo cuadrinxentésimo quinxentésimo sex
                 "octinxentésimo noninxentésimo").split()
 # 10^exponent, singular, plural: the long scale of the lexicon.
 SCALES = [(6, "millón", "millóns"), (12, "billón", "billóns"), (18, "trillón", "trillóns")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def feminine(word):

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/lb.json"
 SAVED = "Papers/Languages/Germanic/Luxembourgish/"
@@ -43,17 +43,6 @@ SCALES = [(6, "Millioun", "Millioune"), (9, "Milliard", "Milliarde"), (12, "Bill
 KEEPS_N = "aeiouäëéöüdhntz"
 
 
-def R(value, text, source=None, radix=None, round_text=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if round_text:
-        rule["round"] = round_text + ";"
-    if source:
-        rule["source"] = source
-    return rule
-
-
 def zing(word):
     return word.replace("zéng", "zing").replace("néng", "ning")
 
@@ -62,6 +51,7 @@ def cardinal(name, one, two="zwee", seven="siwen", tens=TENS, spelling=str):
     """``one``, ``two`` and ``seven`` are the forms of 1, 2 and 7 at the end of the number."""
     units = [spelling(word) for word in UNITS]
     last = {1: one, 2: two, 7: seven}
+    final = "dropped-n" if seven == "siwe" else "final-n"  # a K, a V, an F, an S or a scale word follows
     count = {"numbering": "count", "ten-variants": "count-ten-variants", "zing": "count-zing"}.get(name, "count")
     rules = [R("-x", "minus →→")] + [R(i, last.get(i, word)) for i, word in enumerate(units)]
     for ten, word in tens.items():
@@ -74,7 +64,7 @@ def cardinal(name, one, two="zwee", seven="siwen", tens=TENS, spelling=str):
     for exponent, singular, plural in SCALES:
         feminine = "feminine" if singular[0] in "tT" else "feminine-count"
         rules += [R(10 ** exponent, f"eng {singular}[ →→]", FEMININE if exponent == 6 else None),
-                  R(2 * 10 ** exponent, f"←%{feminine}← {plural}→%final-n→[ →→]", N_RULE if exponent == 6 else None)]
+                  R(2 * 10 ** exponent, f"←%{feminine}← {plural}→%{final}→[ →→]", N_RULE if exponent == 6 else None)]
     return name, rules
 
 
@@ -86,9 +76,9 @@ def first_letter(value):
     return (UNITS[lead] if lead < 20 else TENS[lead])[0]
 
 
-def final_n():
-    """The n of a plural scale word before the first word of the rest, or at the end of the number."""
-    rules = [R(0, "n")]
+def final_n(name, end):
+    """The n of a plural scale word before the first word of the rest. ``end`` is the text at the end of the number."""
+    rules = [R(0, end), R(1, "n")]
     kept = True
     for value in range(1, 1000):
         if (first_letter(value) in KEEPS_N) != kept:
@@ -97,7 +87,7 @@ def final_n():
     # From 1000 on the word starts with "dausend" or with the count of the thousands or of the scale word.
     for exponent in range(3, 24, 3):
         rules += [R(10 ** exponent, "n"), R(2 * 10 ** exponent, "←←")]
-    return "final-n", rules
+    return name, rules
 
 
 def ordinal(name, end):
@@ -110,8 +100,8 @@ def ordinal(name, end):
     for exponent, singular, plural in SCALES:
         feminine, count = ("feminine", "count") if singular[0] in "tT" else ("feminine-count", "count-before-scale")
         stem = singular.lower()
-        rules += [R(10 ** exponent, f"eng {singular} →→", MILLIONTH if exponent == 6 else None, round_text=f"{stem}st{end}"),
-                  R(2 * 10 ** exponent, f"←%{feminine}← {plural}→%final-n→ →→", round_text=f"←%{count}←{stem}st{end}")]
+        rules += [R(10 ** exponent, f"eng {singular} →→", MILLIONTH if exponent == 6 else None, round=f"{stem}st{end}"),
+                  R(2 * 10 ** exponent, f"←%{feminine}← {plural}→%final-n→ →→", round=f"←%{count}←{stem}st{end}")]
     return [(name, rules), (f"{name}-tail", [R(0, "st" + end), R(1, f"=%{name}=")])]
 
 
@@ -132,9 +122,9 @@ sets = [
     cardinal("count-zing", "eent", tens=ZING_TENS, spelling=zing),
     cardinal("count-before-scale", "ee", seven="siwe"),
     cardinal("feminine-count", "eng", "zwou", "siwe"),
-    # The whole part before "Komma" and the numerator before a part word drop the n too.
+    # The whole part before "Komma" drops the n too.
     cardinal("before-komma", "eent", seven="siwe"),
-    final_n(),
+    final_n("final-n", "n"), final_n("dropped-n", ""),
     # 1100 to 1999 as hundreds: "nonzénghonnertvéieranachtzeg".
     ("hundreds", [R("-x", "minus →→"), R(0, "=%numbering="), R(1100, "←%count←honnert[→%numbering→]", HUNDREDS, radix=100),
                   R(2000, "=%numbering=")]),
@@ -154,6 +144,7 @@ SOURCES = {
     "ten-variants": TENS_60_80 + ". " + LOD + " has entries for «eenasiechzeg» and «eenanuechtzeg»",
     "zing": LOD + " has entries for the spellings «ning», «zing», «fofzing», «fofzinghonnert» and «eelefhonnert»",
     "final-n": N_RULE + " LOD: \"duerch eng nei Steier konnt de Staat siwe Milliounen Euro anzéien\"",
+    "dropped-n": N_RULE + " A K, a V, an F or an S follows",
     "hundreds": HUNDREDS,
     "part": LOD + ", «Drëttel», «Véierel» and «Sechstel»; " + WIKI + ": \"Véier Fënneftel\", \"ee Siwentel\", \"5-7 Aachtel\", "
             "\"ee Néngtel\", \"een Zéngtel\", \"engem Zwanzegstel an engem Honnertstel\". SILVER: the other part words, the ordinal stem with -el",
@@ -187,16 +178,16 @@ block = {
                     "minimum": "0", "maximum": maximum},
         "year": {"variants": [variant("hundreds"), variant("numbering", "variant_spelling")], "maximum": maximum},
     },
-    "decimal": {"word": "Komma", "places": 3, "whole_ruleset": "before-komma",
+    "decimal": {"word": "Komma", "places": 3, "ruleset": "numbering", "whole_ruleset": "before-komma",
                 "source": CLDR + ", %spellout-cardinal-masculine x.x: \"←← Komma →→\". " + N_RULE},
     "fraction": {"mixed": False, "limit": 10,
-                 "words": {"1/2": "een halleft", "3/2": "annerhallef"},
+                 "words": {"1/2": "een halleft", "3/2": "annerhallef"}, "mixed_words_below": "1000000",
                  "mixed_words": {"1/2": "{whole} an en halleft"},
-                 "named": {"2": "hallef"}, "single": "een {denominator}",
+                 "named": {}, "single": "een {denominator}",
                  "plural": "", "ruleset": "part", "numerator": "masculine", "capitalise": True,
                  "numerator_by_denominator": {str(n): "count-before-scale" for n in range(3, 100) if first_letter(n) not in KEEPS_N},
                  "denominator": "{cardinal}stel",
                  "source": SOURCES["part"] + ". " + TABLE + ", «hallef»: neuter \"halleft\". " + LOD
-                           + ", «annerhallef»: \"de Film dauert annerhallef Stonn\". " + WIKI + ": \"zwee an en halleft Joerzéngt\". SILVER: a count of halves"},
+                           + ", «annerhallef»: \"de Film dauert annerhallef Stonn\". " + WIKI + ": \"zwee an en halleft Joerzéngt\". SILVER: another whole part before \"an en halleft\""},
 }
 splice(LEXICON, block, check="--check" in sys.argv)
