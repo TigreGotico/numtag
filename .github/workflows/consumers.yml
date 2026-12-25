@@ -38,6 +38,31 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - repo: OpenVoiceOS/ovos-skill-volume
+            test_path: test
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-skill-number-facts
+            test_path: test/unittests
+            system_deps: swig libfann-dev
+          - repo: OpenVoiceOS/ovos-skill-count
+            test_path: test/unittests
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-skill-days-in-history
+            test_path: test
+            system_deps: swig libfann-dev
+          - repo: OpenVoiceOS/ovos-skill-mark1-ctrl
+            test_path: test/unittests
+            system_deps: swig libfann-dev
+          - repo: TigreGotico/simple_NER
+            test_path: test
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-typed-slots-transformer
+            test_path: tests
+            system_deps: ''
+          # the benchmark floors: a new reader word can change a clock or date reading
+          - repo: TigreGotico/chronologia
+            test_path: test/benchmark -m benchmark -n 2
+            system_deps: ''
           # the spoken forms: a writer change can change a row that text2spoken pins
           - repo: TigreGotico/text2spoken
             test_path: tests/test_rows.py tests/test_ar.py tests/test_french.py tests/test_say_as_dates.py tests/test_say_as_languages.py tests/test_nofile_numtag.py tests/test_loader.py tests/test_spellers.py tests/test_revision.py tests/test_say_as.py tests/test_core_open_issues.py tests/test_likely_script.py
@@ -50,7 +75,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: ${{ matrix.repo }}
-          ref: 70221678b45f7210ae0c604d2644f1bdadbce74d
+          ref: dev
           path: consumer
       - name: Install system packages
         if: matrix.system_deps != ''
@@ -70,11 +95,10 @@ jobs:
         working-directory: consumer
         env:
           CHRONOLOGIA_BENCH_STRICT: '1'  # a missing dataset fails, it does not skip
-        shell: bash  # with pipefail
-        run: ../.venv/bin/python -m pytest -rfE ${{ matrix.test_path }} | tee ../head.log
+        run: ../.venv/bin/python -m pytest --junitxml=../head.xml ${{ matrix.test_path }}
       - name: Compare a failed suite with numtag dev
         if: github.event_name == 'pull_request' && steps.suite.outcome == 'failure'
-        shell: bash
+        shell: bash  # with pipefail
         env:
           CHRONOLOGIA_BENCH_STRICT: '1'
           GH_TOKEN: ${{ github.token }}
@@ -82,13 +106,21 @@ jobs:
           REPO: ${{ matrix.repo }}
         run: |
           version="$(uv pip show "${REPO##*/}" | sed -n 's/^Version: //p') ($(git -C consumer rev-parse --short HEAD))"
-          failed() { { grep -E '^(FAILED|ERROR) ' "$1" || true; } | sed 's/ - .*//' | sort -u; }
+          failed() {  # <junit file>: a line for each failed test; no line when pytest wrote no file
+            if [ -f "$1" ]; then .venv/bin/python -c '
+          import sys
+          from xml.etree import ElementTree
+          for case in ElementTree.parse(sys.argv[1]).iter("testcase"):
+              if case.find("failure") is not None or case.find("error") is not None:
+                  print("::".join(filter(None, [case.get("classname"), " ".join(case.get("name").split())])))
+          ' "$1" | LC_ALL=C sort -u; fi
+          }
           report() {  # <error or warning> <text> [<file with the tests>]
             echo "::$1 title=$REPO::$2"
             { echo "### $REPO $version"; echo; echo "$2"; } >> "$GITHUB_STEP_SUMMARY"
             if [ -n "${3:-}" ]; then { echo; echo '```'; cat "$3"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"; fi
           }
-          failed head.log > head.txt
+          failed head.xml > head.txt
           if [ ! -s head.txt ]; then
             report error "the suite stops with this pull request before it names a failed test"
             exit 1
@@ -98,16 +130,16 @@ jobs:
             exit 1
           fi
           code=0
-          (cd consumer && ../.venv/bin/python -m pytest -rfE ${{ matrix.test_path }}) > base.log 2>&1 || code=$?
+          (cd consumer && ../.venv/bin/python -m pytest --junitxml=../base.xml ${{ matrix.test_path }}) > base.log 2>&1 || code=$?
           tail -n 3 base.log
-          failed base.log > base.txt
+          failed base.xml > base.txt
           if [ "$code" != 0 ] && [ ! -s base.txt ]; then
             tail -n 50 base.log
             report error "no comparison: the run with numtag dev stops with code $code and names no failed test. These tests fail with this pull request" head.txt
             exit 1
           fi
-          comm -12 head.txt base.txt > shared.txt
-          comm -23 head.txt base.txt > new.txt
+          LC_ALL=C comm -12 head.txt base.txt > shared.txt
+          LC_ALL=C comm -23 head.txt base.txt > new.txt
           if [ -s shared.txt ]; then
             report warning "$(wc -l < shared.txt) tests fail with this pull request and with numtag dev" shared.txt
           fi
