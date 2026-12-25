@@ -127,9 +127,9 @@ sets = [
     cardinal("ten-variants", "eent", tens=OTHER_TENS),
     cardinal("zing", "eent", tens=ZING_TENS, spelling=zing),
     # The counts of "honnert" and "dausend", where "siwen" keeps its n, and those of a scale word that drops it.
-    cardinal("count", "een"),
-    cardinal("count-ten-variants", "een", tens=OTHER_TENS),
-    cardinal("count-zing", "een", tens=ZING_TENS, spelling=zing),
+    cardinal("count", "eent"),
+    cardinal("count-ten-variants", "eent", tens=OTHER_TENS),
+    cardinal("count-zing", "eent", tens=ZING_TENS, spelling=zing),
     cardinal("count-before-scale", "ee", seven="siwe"),
     cardinal("feminine-count", "eng", "zwou", "siwe"),
     # The whole part before "Komma" and the numerator before a part word drop the n too.
@@ -192,7 +192,7 @@ block = {
     "fraction": {"mixed": False, "limit": 10,
                  "words": {"1/2": "een halleft", "3/2": "annerhallef"},
                  "mixed_words": {"1/2": "{whole} an en halleft"},
-                 "named": {"2": "hallef"},
+                 "named": {"2": "hallef"}, "single": "een {denominator}",
                  "plural": "", "ruleset": "part", "numerator": "masculine", "capitalise": True,
                  "numerator_by_denominator": {str(n): "count-before-scale" for n in range(3, 100) if first_letter(n) not in KEEPS_N},
                  "denominator": "{cardinal}stel",

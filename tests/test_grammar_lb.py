@@ -44,6 +44,7 @@ def test_spell_and_the_reader_count_from_0_to_99(number):
 WRITTEN = [
     ("100", "honnert"), ("101", "honnerteent"), ("200", "zweehonnert"), ("366", "dräihonnertsechsasechzeg"),
     ("700", "siwenhonnert"), ("1000", "dausend"), ("2026", "zweedausendsechsanzwanzeg"), ("100000", "honnertdausend"),
+    ("101000", "honnerteentdausend"), ("21000", "eenanzwanzegdausend"),
     ("1000000", "eng Millioun"), ("1000005", "eng Millioun fënnef"),
     ("2000000", "zwou Milliounen"), ("2000002", "zwou Milliounen zwee"), ("2000004", "zwou Millioune véier"),
     ("2000100", "zwou Milliounen honnert"), ("2000200", "zwou Milliounen zweehonnert"), ("2000041", "zwou Milliounen eenavéierzeg"),
@@ -63,6 +64,13 @@ def test_the_n_rule_of_a_larger_number(value, text):
 def test_ordinals(number, text):
     assert one(str(number), form="ordinal") == text
     assert lb(text) == [(text, str(number), O)]
+
+
+@pytest.mark.parametrize("value, text", [
+    ("1000000", "milliounsten"), ("10000000", "zéngmilliounsten"), ("3000000000", "dräimilliardsten"), ("1000000000000", "billiounsten")])
+def test_the_ordinal_of_a_scale_word_is_one_word(value, text):
+    assert one(value, form="ordinal") == text
+    assert lb(text) == [(text, value, O)]
 
 
 @pytest.mark.parametrize("gender, case, one_, two, second", [
