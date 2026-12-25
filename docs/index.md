@@ -80,6 +80,7 @@ Read the pages in this order.
 | [languages/ko.md](languages/ko.md) | Korean |
 | [languages/sw.md](languages/sw.md) | Swahili |
 | [languages/vi.md](languages/vi.md) | Vietnamese |
+| [languages/lb.md](languages/lb.md) | Luxembourgish |
 | [adding-a-language.md](adding-a-language.md) | How to add a language and its writer block: the source rule, gold rows and the test gates |
 | [lexicon-format.md](lexicon-format.md) | The lexicon format: every key with its type, default and effect, the schema, and the revision |
 
