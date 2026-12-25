@@ -638,14 +638,14 @@ class TestGolden(unittest.TestCase):
         # ko and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
+        rbnf = {"af": 2602, "am": 2602, "cy": 1301, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
                 "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 2602)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -3209,7 +3209,7 @@ class TestPortugueseScales(unittest.TestCase):
     def test_a_cardinal_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         # the -illions run with no gap to rank 20, "vigintilhão", 10^63 in the short scale
         self.assertEqual(spell("1" + "0" * 68, "pt-BR")[0].text, "cem mil vigintilhões")
-        with self.assertRaisesRegex(ValueError, "pt-BR: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "pt-BR: the lexicon writes no number above"):
             spell("1" + "0" * 100, "pt-BR")
         self.assertEqual(spell("1" + "0" * 100, "pt-BR", scientific=True)[0].text, "um vezes dez elevado a cem")
         self.assertEqual(spell("1" + "0" * 100, "pt-PT")[0].text, "dez mil sedeciliões")
@@ -3527,7 +3527,7 @@ class TestSpell(unittest.TestCase):
 
     def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
-        with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
+        with self.assertRaisesRegex(ValueError, "id: the lexicon writes no number above 999999999999999999"):
             spell("1" + "0" * 30, "id")
         self.assertEqual(spell("1" + "0" * 30, "id", scientific=True)[0].text, "satu kali sepuluh pangkat tiga puluh")
 
@@ -3936,7 +3936,7 @@ class TestRussian(unittest.TestCase):
 
     def test_a_number_below_10_42_reads_as_words_and_above_it_raises(self):
         self.assertEqual(self.say("1" + "0" * 38 + "5"), "дуодециллион пять")
-        with self.assertRaisesRegex(ValueError, "ru: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "ru: the lexicon writes no number above"):
             self.say("1" + "0" * 42)
         self.assertEqual(spell("1" + "0" * 42, "ru", scientific=True)[0].text, "один умножить на десять в степени сорок два")
 
@@ -4074,7 +4074,7 @@ class CitedVariants(unittest.TestCase):
 def test_first_is_the_first_spelling(name):
     rng = random.Random(5)
     top = min(10**12, int(writer_module._writer(name).spec(SpokenForm.CARDINAL, None).get("maximum", 10**12)))
-    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, top)) for _ in range(40))]:
+    for value in ["0", "7", "21", "100", str(min(1001, top)), *(str(rng.randint(0, top)) for _ in range(40))]:
         assert spell(value, name, first=True) == spell(value, name)[:1]
 
 

@@ -48,9 +48,9 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"), "ga": ("↑↑↑", "↑↑↑"),
-         "hy": (",", " "),
-         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", "\xa0"), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", "\xa0"),
+         "ka": (",", "\xa0"), "kk": (",", "\xa0"), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
 
@@ -107,6 +107,35 @@ MT_TENS = ("the unit before a ten is the counting form, also before a noun and b
 MT_HUNDREDS = (f"{MT_LIST}: 'numbers[300] = {{ cardinal = \"tliet mija\", attr_cardinal = \"[[tliet]] [[mitt]]\", }}', and the same "
                "for 400 to 900. Laws of Malta, chapter 9: «ħames mitt euro», «ħames mitt elf»; ten chapters hold 68 «mitt» and no "
                f"«mija» directly before a noun, «elf» or «miljun» ({MT_LAWS})")
+WELSH = "Papers/Languages/Celtic/Welsh/"
+CY_GPC = f"Geiriadur Prifysgol Cymru ({WELSH}gpc_numerals/)"
+CY_GRAMMAR = f"J. Morris Jones, A Welsh Grammar (1913), § 154 i (1), p. 258 ({WELSH}morris_jones1913_welsh_grammar_djvu.txt)"
+CY_STYLE = ("Arddulliadur Gwasanaeth Cyfieithu Llywodraeth Cymru, 2026 "
+            f"({WELSH}llywodraeth_cymru2026_arddulliadur_gwasanaeth_cyfieithu.txt)")
+CY_COURSE = ("Mathemateg bob dydd 1, section 1.3, Open University "
+             f"({WELSH}openlearn_mathemateg_bob_dydd_1_3_rhifau_mawr.txt)")
+CY_TEN = (f"a bare 10 is «deg»: {CY_STYLE}, «ffigurau, rhifau a rhifolion»: \"rhowch y rhifau ‘un’ i ‘deg’ mewn geiriau\"; "
+          f"{CY_GPC}, «deg»: \"Un yn fwy na naw neu’n llai nag un ar ddeg\"")
+CY_HUNDRED = (f"a bare 100 is «cant»: {CY_GRAMMAR}: \"100, cant, cann\"; {CY_GPC}, «cant»: \"Deg o ddegau neu bum ugain\"")
+CY_VIGESIMAL = (f"the vigesimal numbers. {CY_GRAMMAR}: \"11, un ar ddeg\", \"18, deunaw\", \"21, un ar hugain\", \"30, deg ar "
+                "hugain\", \"31, un ar ddeg ar hugain\", \"40, deugain\", \"41, un a deugain or deugain ac un\", \"60, trigain\", "
+                f"\"80, pedwar ugain\". {CY_GPC}, «ugain»: \"‘un (dau … pymtheg) ar hugain’\"; «deg»: \"deg ar hugain, deg a "
+                "deugain, deg a thrigain, deg a phedwar ugain\"; «deuddeg»: \"deuddeg ar hugain, deuddeg a deugain, deuddeg a "
+                "thrigain\"; «deunaw»: \"‘deunaw ar hugain’, ‘deunaw a phedwar ugain’\"; «hanner»: \"hanner cant: fifty\", "
+                "where the grammar has \"50, deg a deugain\"")
+CY_WHOLE = f"{CY_VIGESIMAL}. The sources give whole numbers only, so a number with decimals has the default form"
+CY_HUNDREDS = (f"{CY_COURSE}: \"un cant a chwech\", \"dau gant a dau ddeg wyth\", \"pedwar cant ac wyth deg saith\", \"pum cant ac "
+               "un\", \"chwe chant a phum deg pum\", \"Saith cant a chwe deg pum\", \"wyth cant ac wyth deg saith\", \"naw cant a "
+               "deg\". J. Morris Jones, § 154 iii (3), p. 260: \"376, tri chant\". The CLDR rules write «dau cant dau ddeg wyth», "
+               "with no conjunction and no mutation")
+CY_AND = (f"the conjunction is «ac» before a vowel and before «wyth», and «a» with the aspirate mutation of c, p and t before the "
+          f"other words. {CY_COURSE}: \"ac un\", \"ac wyth deg saith\", \"a phum deg pum\", \"a chwech\", \"a dau ddeg wyth\". "
+          f"{CY_STYLE}: \"dwy fil a thri ar hugain\", \"mil naw cant a phedwar ugain\", \"ac ugain\"")
+CY_VIGESIMAL_HUNDREDS = (
+    f"{CY_AND}. {CY_GRAMMAR}: \"101, cant ac un\". {CY_GPC}, «cant»: \"cant a deuddeg o bwysi\" (112); «saith»: \"cant a ’thri ar "
+    "ddec a daugain\" (153, from 1567); «pump»: \"chwech cant a phumb ar hugain\" (625, from 1693). SILVER: the other numbers from 110 "
+    f"to 199 follow the rule of 101. {CY_GRAMMAR} prints \"120, chwech ugain, chweugain\" and \"140, saith ugain, etc.\", {CY_GPC}, «ugain», lists "
+    "«wyth ugain» (160) and «naw ugain» (180), and no source that was read prints 150")
 GA_GRAMMAR = ("Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; "
               "Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf)")
 GA_COUNT = (f"{GA_GRAMMAR}, § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 "
@@ -131,9 +160,28 @@ SW_REST = ("from 1001 to 9999 a last part below 100 follows «na», and a hundre
            + ": \"Elfu moja na moja|1001\"")
 SW_FROM_10000 = ("the CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 "
                  "to 9 there")
+
+
+def cy_and(gender: str, two: str, three: str, four: str) -> tuple:
+    """The part of 1 to 99 after a hundred, with its conjunction."""
+    units = f"=%spellout-cardinal-{gender}=;"
+    return CY_AND, [("1", f"' ac {units}"), ("2", f"' a {two};"), ("3", f"' a {three};"), ("4", f"' a {four};"), ("5", "' a phump;"),
+                    ("6", f"' a {units}"), ("8", f"' ac {units}"), ("9", f"' a {units}"), ("11", f"' ac {units}"),
+                    ("20", f"' a {units}"), ("30", f"' a thri deg[ →%spellout-cardinal-{gender}→];"),
+                    ("40", f"' a phedwar deg[ →%spellout-cardinal-{gender}→];"),
+                    ("50", f"' a phum deg[ →%spellout-cardinal-{gender}→];"), ("60", f"' a {units}"), ("80", f"' ac {units}"),
+                    ("90", f"' a {units}")]
+
+
+def cy_hundreds(part: str, one: str) -> list[tuple]:
+    """The rules from 100 to 999; ``one`` is the hundred of 101 to 199."""
+    words = [one, "dau gant", "tri chant", "pedwar cant", "pum cant", "chwe chant", "saith cant", "wyth cant", "naw cant"]
+    return [(str(100 * n), f"{word}[→%%{part}→];") for n, word in enumerate(words, 1)] + [("1000", "=#,##0=;")]
+
+
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
-# (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
+# (name, variant name, source[, "whole_only"]) for a later variant), the scale and its reason (writer-only lexicons), word replacements
 # {CLDR word: (word, source)}, rules that replace or join the CLDR rules ("rules": {rule set: [rule with its source]}), the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
 # of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])}, and notes on
 # the conversion. The rules of "rulesets" are a rule set that the XML lacks, or replace the rules of an XML rule set from
@@ -143,6 +191,42 @@ TABLE = {
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
     "am": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("short", "«ቢሊዮን» is 10^9 and «ቲሪሊዮን» 10^12, the short scale")},
+    "cy": {"cldr": 47, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
+           "scale": ("short", "«biliwn» is 10^9 and «triliwn» 10^12, the short scale"),
+           "gender": {"masculine": ["spellout-cardinal-masculine", ("vigesimal", "vigesimal", CY_WHOLE, "whole_only")],
+                      "feminine": ["spellout-cardinal-feminine"]},
+           "rulesets": {"vigesimal": (CY_VIGESIMAL, [
+               ("-x", "minws →→;"), ("0", "=%spellout-cardinal-masculine=;"), ("11", "un ar ddeg;"), ("12", "deuddeg;"),
+               ("13", "tri ar ddeg;"), ("14", "pedwar ar ddeg;"), ("15", "pymtheg;"), ("16", "un ar bymtheg;"),
+               ("17", "dau ar bymtheg;"), ("18", "deunaw;"), ("19", "pedwar ar bymtheg;"), ("20", "ugain;"),
+               ("21", "→→ ar hugain;", "20"),
+               ("40", "deugain;"), ("41", "→→ a deugain;", "20"), ("50", "hanner cant;"), ("51", "→→ a deugain;", "20"),
+               ("60", "trigain;"), ("61", "→→ a thrigain;", "20"), ("80", "pedwar ugain;"),
+               ("81", "→→ a phedwar ugain;", "20"), *cy_hundreds("and-vigesimal", "cant")]),
+               "and-vigesimal": (CY_VIGESIMAL_HUNDREDS, [
+                   ("1", "' ac un;"), ("2", "' a dau;"), ("3", "' a thri;"), ("4", "' a phedwar;"), ("5", "' a phump;"),
+                   ("6", "' a =%vigesimal=;"), ("8", "' ac wyth;"), ("9", "' a =%vigesimal=;"), ("11", "' ac un ar ddeg;"),
+                   ("12", "' a deuddeg;"), ("13", "' a thri ar ddeg;"), ("14", "' a phedwar ar ddeg;"), ("15", "' a phymtheg;"),
+                   ("16", "' ac un ar bymtheg;"), ("17", "' a =%vigesimal=;"), ("19", "' a phedwar ar bymtheg;"),
+                   ("20", "' ac ugain;"), ("21", "→→ ar hugain;", "20"), ("40", "' a deugain;"), ("41", "→→ a deugain;", "20"),
+                   ("50", "' a hanner cant;"), ("51", "→→ a deugain;", "20"), ("60", "' a thrigain;"),
+                   ("61", "→→ a thrigain;", "20"), ("80", "' a phedwar ugain;"), ("81", "→→ a phedwar ugain;", "20")]),
+               "spellout-cardinal-masculine": (CY_HUNDREDS, cy_hundreds("and-masculine", "un cant")),
+               "spellout-cardinal-feminine": (CY_HUNDREDS, cy_hundreds("and-feminine", "un cant")),
+               "and-masculine": cy_and("masculine", "dau", "thri", "phedwar"),
+               "and-feminine": cy_and("feminine", "dwy", "thair", "phedair"),
+               "spellout-cardinal-masculine-before-consonant": ("the tens read 3 to 9 only", [("10", "=#,##0=;")])},
+           "round": {(f"spellout-cardinal-{gender}", value): (text, why) for gender in ("feminine", "masculine")
+                     for value, text, why in (("10", "deg;", CY_TEN), ("100", "cant;", CY_HUNDRED))},
+           "maximum": {"cardinal": ("999", f"{CY_GRAMMAR} prints \"1000, mil\", \"2000, dwyfil\" and \"3000, teirmil or tair mil\", "
+                                    "where the CLDR rules write «un mil», «dau mil» and «tri mil». The cardinal stops at 999")},
+           "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
+                    f"\"0: =%spellout-cardinal-masculine=;\". It is the decimal system. {CY_STYLE} prints \"a dau ddeg un\", "
+                    f"\"wyth deg\", \"un deg saith\" and \"dau ddeg pwynt un pump\"; {CY_COURSE} prints \"chwe deg pum mil\", "
+                    f"\"phum deg\" and \"naw deg pedwar\"; {CY_GPC} prints \"pedwar deg: forty\". The zero is «dim»: {CY_GPC}, "
+                    "«dim»: \"y ffigur sy’n cynrychioli diddim, dimnod, sero\", and the Arddulliadur reads 1900 as \"un naw dim "
+                    "dim\". The forms before a noun (pum, chwe, can, deng) are no part of the block. The XML has no ordinal rule "
+                    "set")},
     "eo": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "maximum": {
                "cardinal": ("999999999999999", "The rule 1000000000000000 writes «biliardo», a word that the eo reader does "
@@ -242,9 +326,9 @@ TABLE = {
                     "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
     "mt": {"cldr": 44, "cardinal": "spellout-cardinal-type-b-masculine", "ordinal": None,
            "gender": {"masculine": ["spellout-cardinal-type-b-masculine",
-                                    ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE)],
+                                    ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE, "whole_only")],
                       "feminine": ["spellout-cardinal-type-b-feminine",
-                                   ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE)]},
+                                   ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE, "whole_only")]},
            "replace": {f"→%spellout-cardinal-{gender}→ u ]": (f"→%spellout-cardinal-type-b-{gender}→ u ]", MT_TENS)
                        for gender in ("masculine", "feminine")},
            "round": {(f"spellout-cardinal-{gender}", "300"): ("←%spellout-cardinal-masculine← mitt;", MT_HUNDREDS)
@@ -446,12 +530,13 @@ def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
 
 
 def variant(lang: str, spec) -> dict:
-    """A variant of a form from a rule set name, or from (name, variant name, source) for a later variant."""
+    """A variant of a form from a rule set name, or from (name, variant name, source[, "whole_only"]) for a later variant."""
     name, *named = (spec,) if isinstance(spec, str) else spec
     out = {"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}
     if named:
         out["names"] = [named[0]]
-        out["whole_only"] = True
+        if "whole_only" in named:
+            out["whole_only"] = True
         out["source"] = named[1] if name in TABLE[lang].get("rulesets", {}) else f"{out['source']}: {named[1]}"
     return out
 
