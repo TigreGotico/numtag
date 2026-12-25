@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.1a3](https://github.com/TigreGotico/numtag/tree/4.41.1a3) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a2...4.41.1a3)
+
+**Merged pull requests:**
+
+- perf: find a name of the lexicon by its first word [\#1005](https://github.com/TigreGotico/numtag/pull/1005) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.1a2](https://github.com/TigreGotico/numtag/tree/4.41.1a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a1...4.41.1a2)
@@ -713,10 +721,6 @@
 ## [3.0.0a1](https://github.com/TigreGotico/numtag/tree/3.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/2.0.0a1...3.0.0a1)
-
-**Merged pull requests:**
-
-- fix: read a count and a compound ordinal as one fraction [\#685](https://github.com/TigreGotico/numtag/pull/685) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [2.0.0a1](https://github.com/TigreGotico/numtag/tree/2.0.0a1) (2026-12-05)
 
