@@ -34,9 +34,11 @@ def digit_string(number) -> str:
     return "0" if text == "-0" else text
 
 
-def stored() -> list[dict]:
+def stored(lang: str = "") -> list[dict]:
+    """The rows of ``lang``, or every row."""
+    start = f'{{"lang":"{lang}",' if lang else ""
     with gzip.open(GOLDEN, "rt", encoding="utf-8") as file:
-        return [json.loads(line) for line in file]
+        return [json.loads(line) for line in file if line.startswith(start)]
 
 
 @cache
