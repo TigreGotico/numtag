@@ -35,7 +35,7 @@ MEMBERS = {
     "ar": {"aao", "abh", "abv", "acm", "acq", "acx", "adf", "aec", "apd", "arb", "auz", "avl", "ayh", "ayl", "ayn",
            "ayp", "bbz", "shu", "ssh"},
     "az": {"azj"}, "et": {"ekk"}, "fa": {"pes", "prs"}, "lv": {"lvs"}, "ms": {"zlm", "zsm"},
-    "mwr": {"dhd", "mtr", "rwr", "swv", "wry"}, "ne": {"npi"}, "sq": {"als"}, "zh": {"cmn"},
+    "mwr": {"dhd", "mtr", "rwr", "swv", "wry"}, "ne": {"npi"}, "sq": {"als"}, "sw": {"swc", "swh"}, "zh": {"cmn"},
 }
 CALLS = {
     "tag_numbers": lambda lang: numtag.tag_numbers("einundzwanzig", lang),
@@ -81,7 +81,7 @@ def test_only_the_near_members_of_a_macrolanguage_read_its_lexicon():
                 continue
             if name.partition("-")[0] == language:
                 found.setdefault(language, set()).add(member)
-    assert found == {language: MEMBERS[language] for language in found}
+    assert found == MEMBERS
 
 
 @pytest.mark.parametrize("call", CALLS)
