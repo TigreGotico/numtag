@@ -15,6 +15,8 @@ READS = {
     # regions and scripts of one language
     "de-AT": "de", "de-LU": "de", "fr-LU": "fr-FR", "es-419": "es", "en-GB": "en", "pt-MZ": "pt-PT", "nn-NO": "nn",
     "sr-Latn-BA": "sr-Latn", "zh-Hant-TW": "zh",
+    "cy": "cy", "cy-GB": "cy", "cym": "cy", "ko": "ko", "ko-KR": "ko", "ko-KP": "ko", "kor": "ko", "vi": "vi",
+    "vi-VN": "vi", "vie": "vi", "ga-IE": "ga", "sw-KE": "sw", "sw-TZ": "sw",
     # codes that BCP 47 or CLDR replaces with the code of the lexicon
     "iw": "he", "in": "id", "mo": "ro", "tl": "fil", "no": "nb", "sh": "sr-Latn", "cnr": "sr-Latn",
     "deu": "de", "eng": "en", "fra": "fr-FR", "ron": "ro", "ekk": "et", "azj": "az", "pes": "fa", "lvs": "lv",
