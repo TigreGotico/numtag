@@ -185,10 +185,13 @@ class Entry:
     standalone: bool = False
     # vi "năm" (5, also "year"): a ``bound`` unit that also stands before a decimal marker, and after a joiner in a number.
     before_decimals: bool = False
-    # A ``bound`` unit that is also a number alone where a cue of ``context`` says so, and after an ordinal particle.
+    # A ``bound`` unit that is also a number alone where a cue of ``context`` says so, after an ordinal particle, and
+    # after a joiner in a number.
     cued: bool = False
     # vi "tư" (4): a ``bound`` unit that stands only for the place below the word before it: "bốn tư" 44, "trăm tư" 140.
     next_place: bool = False
+    # vi "một" (1): right after a hundred or a scale word it starts a new number: "mười triệu một tháng" is 10^7 and 1.
+    needs_joiner: bool = False
     # The cues of the words around a lone word, in order: the first that
     # matches decides it ("segundo o relatório" is no number).
     context: tuple[Cue, ...] = ()
@@ -294,6 +297,13 @@ class Lexicon:
     number_names: tuple[tuple[str, ...], ...]
     # vi "tư liệu" (documents), "triệu phú" (millionaire): a name whose first word ends no number of several words.
     names_after_number: tuple[tuple[str, ...], ...]
+    # vi "tư thế" (posture): the same, but not after a ten word: "hai tư thế" is 2, and "hai mươi tư bản" is 24 copies.
+    names_after_unit: tuple[tuple[str, ...], ...]
+    # vi "nhân viên" (employee): "hai tư nhân viên" is 24 employees, and does not hold the name "tư nhân".
+    nouns_after_number: tuple[tuple[str, ...], ...]
+    # The words after which the short form stays sure: vi "một triệu hai mỗi tháng". Before another word it is not
+    # sure, because "một triệu hai vé" is also a million for two tickets. Empty: the short form is always sure.
+    after_short_form: frozenset[str]
     # Words as written that are ordinals where they stand alone and counts
     # inside a longer number (he "השני").
     lone_ordinals: frozenset[str]
@@ -594,6 +604,14 @@ class Lexicon:
                     return cue.then
         return None
 
+    def starts_name(self, tokens: list[Token], i: int, after_unit: bool = False) -> bool:
+        """True when a name whose first word ends no number starts at ``i``. ``after_unit``: no ten word stands
+        before it."""
+        def at(k: int, phrases) -> bool:
+            return any(tuple(t.norm for t in tokens[k:k + len(p)]) == p for p in phrases)
+        return at(i, self.names_after_number + (self.names_after_unit if after_unit else ())) \
+            and not at(i + 1, self.nouns_after_number)
+
     def _fits(self, words: frozenset[str], token: Token | None) -> bool:
         if token is None:
             return "@end" in words
@@ -797,6 +815,9 @@ DEFAULT_WORDS = {
     "denominator_first_particle": [],
     "number_name": [],
     "name_after_number": [],
+    "name_after_unit": [],
+    "noun_after_number": [],
+    "after_short_form": [],
     "lone_ordinal": [],
     "percent_before": [],
     "digit_suffix_mark": [],
@@ -899,7 +920,7 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
                         "ordinal", "final", "gender", "plural", "ambiguous", "part"))
 _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
                             "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
-                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals", "cued", "next_place",
+                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals", "cued", "next_place", "needs_joiner",
                             "number_after", "context", "initial"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
@@ -1240,7 +1261,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
                             standalone=spec.get("standalone", False),
                             before_decimals=spec.get("before_decimals", False),
-                            cued=spec.get("cued", False), next_place=spec.get("next_place", False), **facts))
+                            cued=spec.get("cued", False), next_place=spec.get("next_place", False),
+                            needs_joiner=spec.get("needs_joiner", False), **facts))
         elif role in SCALE_ROLES:
             facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
                          weak_alone=spec.get("weak_alone", False))
@@ -1325,6 +1347,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
         names_after_number=tuple(tuple(fold(w) for w in p.split()) for p in words["name_after_number"]),
+        names_after_unit=tuple(tuple(fold(w) for w in p.split()) for p in words["name_after_unit"]),
+        nouns_after_number=tuple(tuple(fold(w) for w in p.split()) for p in words["noun_after_number"]),
+        after_short_form=frozenset(fold(w) for w in words["after_short_form"]),
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),
         of_words=frozenset(words["of"]),

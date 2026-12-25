@@ -223,6 +223,10 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     pytest.param("băm sáu", ["36"], id="băm"),
     pytest.param("hai tháng rưỡi", ["2.5"], id="rưỡi after a noun"),
     pytest.param("3 triệu 5", ["3500000"], id="digits in the short form"),
+    pytest.param("ba tư tuổi", ["34"], id="34, and Ba Tư (Persia)"),
+    pytest.param("bà ấy năm tư tuổi", ["54"], id="54, and the fourth year"),
+    pytest.param("năm một chín bảy lăm", ["1975"], id="a year in digits"),
+    pytest.param("hai trăm nghìn một trăm gam", ["200000", "100"], id="a price and a hundred"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
@@ -231,7 +235,7 @@ def test_a_number_that_the_reader_misses(text, values):
 
 # vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "phải suy nghĩ cho thật chín rồi hãy làm"; vtudien.com, «năm ba»: "Vài ba".
 @pytest.mark.parametrize("text", ["gọi cho ba", "ba nói", "ba đi làm", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
-                                  "một trăm mấy", "hai chục mấy", "ông ba"])
+                                  "một trăm mấy", "hai chục mấy", "ông ba", "ba với mẹ", "ba và con"])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes a common word for a number")
 def test_a_common_word_that_the_reader_takes_for_a_number(text):
     assert vi(text) == []
@@ -413,3 +417,143 @@ def test_the_age_after_a_kinship_word_is_sure():
 ])
 def test_five_and_four_after_a_word_that_names_a_number(text, expected):
     assert sure(text, "vi") == expected
+
+
+# Soha Tra Từ, «mốt»: "hai trăm mốt (hai trăm mười)". So the short form of 1 is "mốt", and "một" after a price counts its unit.
+@pytest.mark.parametrize("text, expected", [
+    ("lương mười triệu một tháng", ["10000000", "1"]), ("10 triệu một tháng", ["10000000", "1"]), ("hai trăm nghìn một ngày", ["200000", "1"]),
+    ("năm mươi nghìn một ly", ["50000", "1"]), ("vé hai trăm một người", ["200", "1"]), ("hai triệu ba một tháng", ["2300000", "1"]),
+    ("hai chục nghìn một chục trứng", ["20000", "10"]), ("một trăm lẻ một", ["101"]), ("hai trăm một nghìn", ["201000"]),
+    ("một nghìn một trăm người", ["1100"]),
+])
+def test_mot_after_a_place_word_starts_a_new_number(text, expected):
+    assert [(v, c) for _, v, c in sure(text, "vi")] == [(v, 1.0) for v in expected]
+
+
+# 1200000 tickets, or a million for two tickets; 30010 eggs, or 30000 for ten.
+@pytest.mark.parametrize("text, number, value", [
+    ("một triệu hai vé", "một triệu hai", "1200000"), ("một trăm hai người", "một trăm hai", "120"),
+    ("hai trăm ba con gà", "hai trăm ba", "230"), ("một trăm ba lô", "một trăm ba", "130"), ("ba mươi nghìn mười quả", "ba mươi nghìn mười", "30010"),
+])
+def test_a_price_and_a_count_is_not_sure(text, number, value):
+    assert sure(text, "vi") == [(number, value, 0.4)]
+
+
+@pytest.mark.parametrize("text, value", [
+    ("một triệu hai", "1200000"), ("một triệu hai đồng", "1200000"), ("một triệu hai mỗi tháng", "1200000"), ("năm trăm tư vé", "540"),
+    ("năm hai nghìn hai mươi mốt dịch bùng phát", "2021"), ("hai nghìn không trăm hai mươi người", "2020"), ("một triệu mười nghìn đồng", "1010000"),
+])
+def test_a_price_with_no_count_after_it_is_sure(text, value):
+    assert [(v, c) for _, v, c in sure(text, "vi")] == [(value, 1.0)]
+
+
+# vtudien.com: «triệu chứng» "Triệu chứng bệnh thương hàn", «tỷ trọng», «tỉ suất», «tư thế», «tư cách», «tư bản», «nhân viên», «thế kỷ»,
+# «chứng từ», «lệ phí».
+@pytest.mark.parametrize("text, expected", [
+    ("ba triệu chứng chính", ["3"]), ("ba triệu tập hội nghị", ["3"]), ("hai tỷ trọng", ["2"]), ("hai tỉ suất", ["2"]), ("hai tư thế", ["2"]),
+    ("hai tư cách", ["2"]), ("một trăm tư nhân", ["100"]), ("hai mươi tư nhân viên", ["24"]), ("hai tư nhân viên", ["24"]),
+    ("một trăm tư nhân viên", ["140"]), ("hai mươi tư thế kỷ", ["24"]), ("hai mươi tư bản", ["24"]), ("ba triệu chứng từ", ["3000000"]),
+    ("mười tỷ lệ phí", ["10000000000"]),
+])
+def test_a_name_and_a_noun_after_a_number(text, expected):
+    assert [(v, c) for _, v, c in sure(text, "vi")] == [(v, 1.0) for v in expected]
+
+
+# Vietnamese Wikipedia, "504 (số)": "504 (năm trăm linh tư)". Soha Tra Từ, «linh»: "Đồng nghĩa" "lẻ".
+@pytest.mark.parametrize("text, value", [("năm trăm linh tư", "504"), ("một trăm lẻ tư", "104"), ("một nghìn không trăm linh tư", "1004"),
+                                         ("hai nghìn linh tư", "2004")])
+def test_tu_after_a_joiner_is_four(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+# Everyday sentences: prices, rents, recipes, addresses, telephone numbers, ages, health and times. Each value is worked out by hand.
+@pytest.mark.parametrize("text, expected", [
+    ("lương mười triệu một tháng", "10000000 1"),
+    ("lương 10 triệu một tháng", "10000000 1"),
+    ("hai trăm nghìn một ngày", "200000 1"),
+    ("phòng này năm trăm nghìn một đêm", "500000 1"),
+    ("cà phê năm mươi nghìn một ly", "50000 1"),
+    ("ba triệu một cái", "3000000 1"),
+    ("vé hai trăm một người", "200 1"),
+    ("tiền nhà hai triệu ba một tháng", "2300000 1"),
+    ("tiền thuê nhà bốn triệu rưỡi mỗi tháng", "4500000"),
+    ("giá một trăm hai mươi nghìn đồng một ký", "120000 1"),
+    ("thịt bò hai trăm năm mươi nghìn một cân", "250000 1"),
+    ("xăng tăng lên hai mươi mốt nghìn năm trăm đồng một lít", "21500 1"),
+    ("điện hết một triệu hai trăm năm mươi nghìn", "1250000"),
+    ("lương cơ bản tám triệu, phụ cấp một triệu hai", "8000000 1200000"),
+    ("thưởng Tết hai mươi lăm triệu", "25000000"),
+    ("nhà bán ba tỷ hai", "3200000000"),
+    ("căn hộ hai tỷ tám trăm triệu", "2800000000"),
+    ("đất mười hai triệu một mét vuông", "12000000 1"),
+    ("vay ngân hàng năm trăm triệu trong hai mươi năm", "500000000 20"),
+    ("lãi suất sáu phẩy năm phần trăm", "6.5"),
+    ("giảm giá ba mươi phần trăm", "30"),
+    ("trả góp mười hai tháng, mỗi tháng một triệu rưỡi", "12 1500000"),
+    ("xe máy bốn mươi hai triệu năm trăm nghìn", "42500000"),
+    ("hai trăm gam bột mì", "200"),
+    ("ba quả trứng và một trăm gam đường", "3 100"),
+    ("hai thìa cà phê muối", "2"),
+    ("nửa lít sữa và bốn quả trứng", "4"),
+    ("đun sôi mười lăm phút", "15"),
+    ("nướng ở một trăm tám mươi độ trong bốn mươi phút", "180 40"),
+    ("cho hai trăm năm mươi mililit nước", "250"),
+    ("ướp ba mươi phút rồi chiên", "30"),
+    ("số nhà một trăm hai mươi ba đường Lê Lợi", "123"),
+    ("số mười hai ngõ ba mươi tư phố Huế", "12 34"),
+    ("ngõ bảy mươi sáu", "76"),
+    ("tầng mười chín phòng một nghìn chín trăm lẻ hai", "19 1902"),
+    ("phòng ba trăm linh tư", "304"),
+    ("phường mười quận ba", "10 3"),
+    ("quận một thành phố Hồ Chí Minh", "1"),
+    ("quốc lộ một", "1"),
+    ("xe buýt số ba mươi hai", "32"),
+    ("số điện thoại không chín một hai ba bốn sáu bảy chín tám", "9 1 2 3 4 6 7 9 8"),
+    ("gọi một một ba", "1 1 3"),
+    ("cháu bé hai tuổi rưỡi", "2"),
+    ("bà tôi tám mươi tư tuổi", "84"),
+    ("anh ấy ba mươi ba tuổi", "33"),
+    ("con gái mười tám tháng tuổi", "18"),
+    ("chị tôi hai mươi chín tuổi, anh tôi ba mươi mốt tuổi", "29 31"),
+    ("cụ thọ một trăm lẻ tư tuổi", "104"),
+    ("ba triệu chứng chính của bệnh", "3"),
+    ("có hai triệu chứng: sốt và ho", "2"),
+    ("uống ngày ba lần, mỗi lần hai viên", "3 2"),
+    ("uống hai viên một ngày", "2 1"),
+    ("huyết áp một trăm hai mươi trên tám mươi", "120 80"),
+    ("huyết áp mười hai trên tám", "12 8"),
+    ("sốt ba mươi chín độ", "39"),
+    ("sốt ba mươi tám độ rưỡi", "38"),
+    ("nhịp tim bảy mươi hai lần một phút", "72 1"),
+    ("tiêm hai mũi cách nhau bốn tuần", "2 4"),
+    ("nặng sáu mươi lăm ký, cao một mét bảy", "65 1 7"),
+    ("cân nặng ba ký hai", "3 2"),
+    ("cao một mét sáu mươi lăm", "1 65"),
+    ("đường huyết sáu phẩy hai", "6.2"),
+    ("một trăm linh tư ca mắc mới", "104"),
+    ("hai mươi tư nhân viên y tế", "24"),
+    ("hai mươi tư giờ một ngày", "24 1"),
+    ("họp lúc hai giờ ba mươi chiều", "2 30"),
+    ("tàu chạy lúc mười chín giờ mười lăm", "19 15"),
+    ("bốn giờ kém mười", "4 10"),
+    ("thứ hai đến thứ sáu", "2 6"),
+    ("từ hai đến ba ngày", "2 3"),
+    ("hai ba lần một tuần", "2 3 1"),
+    ("một nghìn chín trăm bảy mươi lăm", "1975"),
+    ("sinh năm một chín tám mươi", "1 9 80"),
+    ("thế kỷ hai mươi mốt", "21"),
+    ("mua một trăm hai mươi cái ghế", "120"),
+    ("đội bóng thắng ba một", "3 1"),
+    ("tỷ số hai không", "2"),
+    ("bớt cho em hai chục đi", "20"),
+    ("ngày ba mươi tháng tư", "30 4"),
+    ("dân số chín mươi tám triệu người", "98000000"),
+    ("bán được hai nghìn ba trăm hai mươi tư chiếc", "2324"),
+    ("từ một triệu đến một triệu rưỡi", "1000000 1500000"),
+    ("hai trăm rưỡi một bát phở", "250 1"),
+    ("bốn mươi lăm nghìn một tô phở", "45000 1"),
+    ("một nghìn hai một cây kem", "1200 1"),
+    ("hai triệu tám mỗi tháng", "2800000"),
+])
+def test_an_everyday_sentence(text, expected):
+    assert [(v, c) for _, v, c in sure(text, "vi")] == [(v, 1.0) for v in expected.split()]

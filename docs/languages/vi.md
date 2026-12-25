@@ -60,6 +60,7 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 | Ordinals | "thứ" before a number. "thứ nhất", "thứ nhì", "thứ tư" | CLDR 47 RBNF `vi`, `%spellout-ordinal`, Soha Tra Từ, «thứ» |
 | Minus | "âm" | CLDR 47 RBNF `vi`: `-x: âm →→;`, Soha Tra Từ, «âm» |
 | Short form | A digit after "trăm" or a scale word takes the next lower place: "ba trăm bảy" (370), "một nghìn hai" (1200) | Soha Tra Từ, «ba»: "ba trăm bảy (ba trăm bảy mươi)" |
+| 1 after a place | "một" right after "trăm" or a scale word starts a new number: "mười triệu một tháng" (ten million a month) is 10000000 and 1. The short form of 1 is "mốt" | Soha Tra Từ, «mốt»: "hai trăm mốt (hai trăm mười)" |
 | Half | "rưỡi" and "rưởi" after a number: half of the last place word: "một trăm rưỡi" (150), "một triệu rưỡi" (1500000) | vtudien.com, «rưởi»: "để chỉ một nửa của mỗi số ấy" |
 | Decimal word | "phẩy" | CLDR 47 RBNF `vi`: `x.x: ←← phẩy →→;`, Soha Tra Từ, «phẩy» |
 
@@ -110,13 +111,29 @@ A phrase for an amount with no exact number gives no number: "vài ba người" 
 []
 ```
 
+## Prices
+
+A short form before a noun has two meanings. "một triệu hai vé" is 1200000 tickets, and also a million for two tickets. It has the confidence 0.4, and so have "một trăm hai người" and "ba mươi nghìn mười quả" (30000 for ten eggs). The short form is sure at the end of a phrase and before "đồng", "một", "mỗi", "là", "thôi" and "và".
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("lương mười triệu một tháng", "vi")]
+[('mười triệu', '10000000', 1.0), ('một', '1', 1.0)]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("thuê nhà một triệu rưỡi mỗi tháng", "vi")]
+[('một triệu rưỡi', '1500000', 1.0)]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("một triệu hai vé", "vi")]
+[('một triệu hai', '1200000', 0.4)]
+```
+
 ## Limits
 
 - "năm" alone is no 5 and "không" alone is no 0. So "năm người" (five people) gives no number.
 - "trăm" and a scale word need a count: "trăm sáu" (160) gives 6. "hăm" (20) and "băm" (30) are not in the lexicon.
 - A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
 - "một trăm mấy" (a hundred and some) gives 100.
-- "một trăm ba lô" is 130 lots and also 100 backpacks. It reads 130.
+- "hai mươi ba lô" is 23 lots and also 20 backpacks. It reads 23.
+- "hai trăm nghìn một trăm gam" (200000 for 100 grams) reads 200100, because "một nghìn một trăm người" is 1100 people.
+- "ba tư" (34) and "năm tư" (54) give no number, because Ba Tư is Persia and "năm tư" is the fourth year.
+- No written source gives "hai mươi năm nghìn". The reader takes it as 25000, because no other reading fits. The standard form is "hai mươi lăm nghìn".
 - "ba" and "chín" read as numbers in a sentence with none of the listed words beside them: "gọi cho ba" (call father) gives 3.
 - Fractions with "phần" are not in the lexicon: "ba phần tư" (3/4) gives 3. `spell("1/3", "vi")` raises `UnsupportedFormError`.
 - A weekday name is the ordinal word ("thứ hai" is Monday), and the reader gives the ordinal.

@@ -393,7 +393,7 @@ class Grammar:
 
     def _names(self, i: int) -> bool:
         """A name of ``name_after_number`` starts at ``i``: vi "triệu phú" (millionaire) is no 10^6."""
-        return any(self._is_phrase(i, name) for name in self.lex.names_after_number)
+        return bool(self.lex.names_after_number) and self.lex.starts_name(self.tokens, i)
 
     def closes(self, i: int) -> bool:
         """True when the word at ``i`` takes a case ending that closes the
@@ -686,14 +686,26 @@ class Grammar:
         """A bound unit of ``before_decimals``, but not zero: vi "năm" (5, also "year")."""
         return [(i + 1, e.value) for e in self._readings(i, "unit") if e.before_decimals and e.value != "0"]
 
+    def _cued_units(self, i: int) -> list[tuple[int, str]]:
+        """A bound unit that a joiner makes clear: vi "một trăm lẻ năm" is 105 and "năm trăm linh tư" 504."""
+        return [(i + 1, e.value) for e in self._readings(i, "unit") if e.cued]
+
+    def _starts_new_number(self, i: int, end: int) -> bool:
+        """The number from ``i`` to ``end`` is one word that needs a joiner after a place word, vi "một", or that word
+        and a noun for ten things: "hai chục nghìn một chục trứng" is 20000 for 10 eggs."""
+        return any(e.needs_joiner for e in self._readings(i, "unit")) and (
+            end == i + 1 or end == i + 2 and bool(self._readings(i + 1, "ten_multiplier"))
+            and bool(self._readings(i + 1, "collective")))
+
     def _counts_before_scale(self, i: int) -> list[tuple[int, str]]:
         """Below a thousand, a count that is a number only before a scale word: vi "một trăm năm nghìn" is 105000 and
-        "một trăm năm" is 100 years. "một trăm tư nghìn" is 140000: the last digit takes the tens."""
+        "một trăm năm" is 100 years, and "hai trăm một nghìn" is 201000. "một trăm tư nghìn" is 140000: the last digit takes the tens."""
         tens = [(end, value) for end, value in self.tens_units(i, nonzero=True) if len(value) == 2 and value[1] == "0"]
         found = [(e, digits.add(ten, unit)) for end, ten in tens for e, unit in self._noun_units(end)]
         for end, hundreds, _ in self.hundreds(i):
             found += [(e, digits.add(hundreds, unit)) for e, unit in self._noun_units(end)]
             if hundreds.endswith("00"):
+                found += [(end + 1, digits.add(hundreds, e.value)) for e in self._readings(end, "unit") if e.needs_joiner]
                 found += [(end + 1, digits.add(hundreds, e.value + "0")) for e in self._readings(end, "unit") if e.next_place]
         return found
 
@@ -703,9 +715,10 @@ class Grammar:
             if not bound:
                 found.append((end, hundreds))
             for j in self._after_joiner(end, self.lex.joiner_after_hundred):
-                found += [(e, digits.add(hundreds, rest)) for e, rest in self.tens_units(j, nonzero=True)]
+                found += [(e, digits.add(hundreds, rest)) for e, rest in self.tens_units(j, nonzero=True)
+                          if j > end or e > j + 1 or not self._starts_new_number(j, e)]
                 if j > end:  # vi "một trăm lẻ năm" is 105
-                    found += [(e, digits.add(hundreds, unit)) for e, unit in self._noun_units(j)]
+                    found += [(e, digits.add(hundreds, unit)) for e, unit in self._cued_units(j)]
             if hundreds.endswith("00"):  # vi "năm trăm tư": the tagger moves the last digit to the tens
                 found += [(end + 1, digits.add(hundreds, e.value)) for e in self._readings(end, "unit") if e.next_place]
             if self.lex.joiner_after_hundred_one and end == i + 1:
@@ -988,7 +1001,7 @@ class Grammar:
         smalls = self.small(i)
         found = [count(end, Rational(value)) for end, value in smalls]
         if not first and self._is_word(i - 1, self.lex.joiners):  # vi "một triệu lẻ năm" is 1000005
-            found += [count(end, Rational(value)) for end, value in self._noun_units(i)]
+            found += [count(end, Rational(value)) for end, value in self._cued_units(i)]
         elif not first:  # vi "ba triệu tư": the tagger moves the last digit
             found += [count(i + 1, Rational(e.value)) for e in self._readings(i, "unit") if e.next_place]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._counts_before_scale(i)]
@@ -1179,6 +1192,8 @@ class Grammar:
                 # run, so "um milhão e quinhentos mil e dois milhões" is
                 # 1500000 and 2000000.
                 for group in following:
+                    if j == last.end and group.exponent == 0 and self._starts_new_number(j, group.end):
+                        continue
                     if j == glued and not (group.exponent == 0 and group.end == j + 1 and _whole(group.count) == "1"):
                         continue
                     # A count right after a scale numeral with no joiner
@@ -1265,7 +1280,9 @@ class Grammar:
             return _piece(Role.HALF, i, i + 1, HALF), i + 1
         for parts, end in self._halves_after(i):
             # "um milhão e meio quilo": the half is half a kilo
-            if not self.starts_number(end) and not self._is_word(end, self.lex.half_units):
+            # vi "một triệu rưỡi một tháng" is 1500000 for one month
+            bound = self.lex.last_place_abbreviated and any(e.bound for e in self._readings(end - 1, "half"))
+            if (bound or not self.starts_number(end)) and not self._is_word(end, self.lex.half_units):
                 return parts, end
         return None
 

@@ -436,6 +436,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             continue
         value = best.value
         pieces = best.parts
+        if lexicon.after_short_form and _price_and_count(lexicon, run, start, best):
+            cue = "homograph"
         if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
             # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
             digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
@@ -553,10 +555,26 @@ def place_of(lexicon: Lexicon, word: str) -> int | None:
 def _ends_in_a_name(lexicon: Lexicon, run: list[Token], start: int, end: int) -> bool:
     """True when the last word of a number of several words starts a name: vi "mười triệu tư liệu" holds 10^7 and "tư liệu"
     (documents)."""
-    words = [word for token in run[start:end] for word in token.norm.split("-")]
-    return len(words) > 1 and any(
-        words[-1] == name[0] and tuple(t.norm for t in run[end:end + len(name) - 1]) == name[1:]
-        for name in lexicon.names_after_number)
+    return bool(lexicon.names_after_number) and end - start > 1 and lexicon.starts_name(
+        run, end - 1, after_unit=place_of(lexicon, run[end - 2].norm) != 1)
+
+
+def _price_and_count(lexicon: Lexicon, run: list[Token], start: int, parse: Parse) -> bool:
+    """True when the end of the number can also count the noun after it: vi "một triệu hai vé" is 1200000 tickets, and
+    also a million for two tickets, and "ba mươi nghìn mười quả" is 30000 for ten eggs. The year after its noun is sure."""
+    words = run[start:parse.end]
+    if parse.end == len(run) or run[parse.end].norm in lexicon.after_short_form or parse.decimal:
+        return False
+    if _abbreviated_place(lexicon, words):
+        return not any(e.next_place for e in lexicon.readings[words[-1].norm])
+    if start > 0 and any(e.before_decimals for e in lexicon.readings.get(run[start - 1].norm, ())):
+        return False
+    places = [0 if t.is_digits else place_of(lexicon, t.norm) or 0 for t in words]
+    scale = max((k for k, place in enumerate(places) if place > 2), default=len(words))
+    rest = words[scale + 1:]
+    # vi "không trăm" names the empty hundreds: "hai nghìn không trăm hai mươi người" is 2020 people
+    return bool(rest) and max(places[scale + 1:]) == 1 and not any(
+        t.norm in lexicon.joiners or lexicon.of(t.norm, "hundred") for t in rest)
 
 
 def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
