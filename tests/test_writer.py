@@ -2918,14 +2918,15 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("2000000000000000", "feminine"), "كوادرليونان")
         self.assertEqual([s.text for s in spell("2000000000000000", "ar", case="genitive")][0], "كوادرليونين")
 
-    def test_the_limit_is_below_a_quintillion(self):
-        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18, so the words stop at 10^18 - 1
+    def test_the_words_of_cldr_stop_below_a_quintillion(self):
+        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18: the ordinals stop there, and the cardinals
+        # count the trillions up to 10^24 - 1 (tests/test_writer_ar_options.py)
         nines = "تسع مئة وتسعة وتسعون"
         self.assertEqual(self.say("999999999999999999"), " و".join(
             f"{nines} {group}" for group in ("كوادرليون", "ترليون", "مليار", "مليون", "ألف")) + " و" + nines)
         with self.assertRaises(OutOfRangeError):
-            spell("1000000000000000000", "ar")
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
+            spell("1000000000000000000", "ar", form=SpokenForm.ORDINAL)
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 24)
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
     def test_the_long_scale_stops_at_the_trillion(self):
@@ -4140,7 +4141,7 @@ class TestLevantine(unittest.TestCase):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
             self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
         self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
-        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش", "تنعشر"])
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,

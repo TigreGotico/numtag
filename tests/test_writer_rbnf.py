@@ -217,11 +217,12 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("mt", ["100", "300", "500", "110", "116"]),
                          ["mija", "tliet mija", "ħames mija", "mija u għaxra", "mija u sittax"])
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
     def test_mt_a_decimal_before_a_noun_keeps_the_counting_form(self):
         # Laws of Malta: «tnejn punt ħamsa metri» (chapter 10), «sebgħa punt ħamsa ċenteżmi» (chapter 123)
         self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("2.5", "7.5")],
                          ["tnejn punt ħamsa", "sebgħa punt ħamsa"])
+        self.assertEqual([s.text for s in spell("2.5", "mt")], ["tnejn punt ħamsa"])
+        self.assertEqual([s.text for s in spell("25", "mt", form="digits", variant="attributive")], ["tnejn ħamsa"])
 
     def test_mt_a_count_before_a_scale_word_is_a_number_before_a_noun(self):
         # Laws of Malta: «sitta u erbgħin elf» and «ħamsa u għoxrin miljun» (chapter 386), «ħames mitt elf» (chapter 9)

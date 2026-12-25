@@ -451,6 +451,7 @@ def variant(lang: str, spec) -> dict:
     out = {"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}
     if named:
         out["names"] = [named[0]]
+        out["whole_only"] = True
         out["source"] = named[1] if name in TABLE[lang].get("rulesets", {}) else f"{out['source']}: {named[1]}"
     return out
 
