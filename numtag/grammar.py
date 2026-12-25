@@ -569,7 +569,8 @@ class Grammar:
                     and not (value == "10" and self.lex.teens_by_suffix):
                 for j in self._after_joiner(end, self.lex.joiner_tens_units):
                     found += [(j + 1, digits.add(value, unit.value))
-                              for unit in self._readings(j, "unit") if unit.value != "0" and (not only or unit.value in only)
+                              for unit in self._readings(j, "unit") if unit.value != "0" and not unit.before_decimals
+                              and (not only or unit.value in only)
                               and (not case or not unit.case or case & unit.case)]
         # "soixante-dix": a ten marked so also takes a number from ten to nineteen
         for ten in self._readings(i, "ten"):

@@ -261,6 +261,18 @@ class TestVersion(unittest.TestCase):
             load.__wrapped__("variant")
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
 
+    def test_before_decimals_is_a_key_of_a_value_entry(self):
+        variants = Variants(self)
+        data = _file("vi")
+        zero = next(e for e in data["entries"] if e["word"] == "không" and e["role"] == "unit")
+        self.assertTrue(zero["before_decimals"] and zero["bound"])
+        zero["role"] = "ordinal_ending"
+        del zero["value"], zero["bound"]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "before_decimals"):
+            load.__wrapped__("variant")
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)
         data = _file("zh")

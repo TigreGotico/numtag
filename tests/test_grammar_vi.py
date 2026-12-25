@@ -259,7 +259,7 @@ def test_a_number_word_in_a_phrase_is_a_sure_number(text, expected):
 @pytest.mark.parametrize("text", ["mấy chục người", "mấy nghìn đồng", "hàng trăm người", "vài nghìn người", "hàng chục nghìn người",
                                   "vài triệu đồng", "mấy trăm nghìn đồng", "mấy mươi", "vài ba người", "dăm ba quyển sách",
                                   "đôi ba lần", "năm ba người", "một vài người", "một số người", "mười mấy người",
-                                  "hai mươi mấy", "năm mươi mấy", "vài ba nghìn người"])
+                                  "hai mươi mấy", "năm mươi mấy", "vài ba nghìn người", "vài ba chục người"])
 def test_an_amount_with_no_exact_number_is_no_number(text):
     assert vi(text) == []
     assert numbers_to_digits(text, "vi") == text

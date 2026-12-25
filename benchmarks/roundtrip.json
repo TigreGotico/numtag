@@ -3045,28 +3045,8 @@
    "spellings": 237
   },
   "decimal": {
-   "examples": [
-    {
-     "read": [],
-     "text": "không phẩy năm",
-     "value": "0.5"
-    },
-    {
-     "read": [
-      "cardinal 2"
-     ],
-     "text": "hai phẩy không năm",
-     "value": "2.05"
-    },
-    {
-     "read": [
-      "cardinal 1"
-     ],
-     "text": "một phẩy năm không",
-     "value": "1.50"
-    }
-   ],
-   "failures": 3,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 4
   },
@@ -3082,16 +3062,9 @@
      "read": [],
      "text": "âm năm",
      "value": "-5"
-    },
-    {
-     "read": [
-      "cardinal -3"
-     ],
-     "text": "âm ba phẩy năm",
-     "value": "-3.5"
     }
    ],
-   "failures": 2,
+   "failures": 1,
    "not_written": 0,
    "spellings": 5
   },

@@ -123,7 +123,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | th | no reader | | | | |
 | tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
 | uk | 207/207 | 34/34 | 45/45 (37 not written) | 4/4 | 5/5 |
-| vi | 235/237 | 34/35 | none (82 not written) | 1/4 | 3/5 |
+| vi | 235/237 | 34/35 | none (82 not written) | 4/4 | 4/5 |
 | zh | 220/220 (1 not written) | 35/35 | 84/84 | none (4 not written) | 4/4 (1 not written) |
 <!-- /roundtrip-table -->
 

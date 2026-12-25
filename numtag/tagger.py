@@ -557,6 +557,8 @@ def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
     # where no space stands between words, a space before the digit starts a new number: "一百 五" is 100 and 5
     if words[-1].gap.isspace() and not lexicon.word_spaces:
         return None
+    if words[-1].norm.split("-")[0] in lexicon.joiners:  # vi "một trăm lẻ năm" is 105, with "lẻ-năm" as one entry
+        return None
     if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
         return None
     place = place_of(lexicon, words[-2].norm)
