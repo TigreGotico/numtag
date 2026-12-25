@@ -32,23 +32,42 @@ concurrency:
 
 jobs:
   consumer:
-    name: ${{ matrix.repo }} (${{ matrix.case }})
+    name: ${{ matrix.repo }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - repo: OpenVoiceOS/ovos-number-parser
+          - repo: OpenVoiceOS/ovos-skill-volume
+            test_path: test
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-skill-number-facts
+            test_path: test/unittests
+            system_deps: swig libfann-dev
+          - repo: OpenVoiceOS/ovos-skill-count
+            test_path: test/unittests
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-skill-days-in-history
+            test_path: test
+            system_deps: swig libfann-dev
+          - repo: OpenVoiceOS/ovos-skill-mark1-ctrl
+            test_path: test/unittests
+            system_deps: swig libfann-dev
+          - repo: TigreGotico/simple_NER
+            test_path: test
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-typed-slots-transformer
             test_path: tests
             system_deps: ''
-            case: a new subtest failure beside old ones
-            head: sed -i 's/←billiárd\[/←billiárd2[/' numtag/numtag/lexicon/hu.json
-          - repo: OpenVoiceOS/ovos-number-parser
-            test_path: tests
+          # the benchmark floors: a new reader word can change a clock or date reading
+          - repo: TigreGotico/chronologia
+            test_path: test/benchmark -m benchmark -n 2
             system_deps: ''
-            case: a collection error on both sides
-            head: echo 'import nothing_here' > consumer/tests/test_nothing.py
+          # the spoken forms: a writer change can change a row that text2spoken pins
+          - repo: TigreGotico/text2spoken
+            test_path: tests/test_rows.py tests/test_ar.py tests/test_french.py tests/test_say_as_dates.py tests/test_say_as_languages.py tests/test_nofile_numtag.py tests/test_loader.py tests/test_spellers.py tests/test_revision.py tests/test_say_as.py tests/test_core_open_issues.py tests/test_likely_script.py
+            system_deps: ''
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,8 +87,7 @@ jobs:
       - name: Install the consumer, then numtag from this checkout
         run: |
           uv venv
-          uv pip install --prerelease=allow "./consumer[test]" pytest
-          ${{ matrix.head }}
+          uv pip install --prerelease=allow "./consumer[test]"
           uv pip install --no-deps ./numtag
           uv pip show numtag
       - name: Run the consumer suite
