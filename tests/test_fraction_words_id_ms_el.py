@@ -1,4 +1,4 @@
-"""id, ms and el readings and spellings of fractions (#295, #309, #839, #860, #862). Values by hand."""
+"""id, ms and el readings and spellings of fractions (#295, #309, #839, #860, #862, #1011). Values by hand."""
 from fractions import Fraction
 
 import pytest
@@ -97,3 +97,40 @@ def test_el_ten_thousandths_and_hundred_thousandths():
         assert read(words, "el") == [(words, total, F)]
     with pytest.raises(UnsupportedFormError):
         spell("1/10001", "el")
+
+
+@pytest.mark.parametrize("text, value, confidence", [
+    ("ένα εκατοστό πρώτο", "1/101", 1.0),
+    ("ένα εκατοστό δέκατο", "1/110", 1.0),
+    ("ένα διακοσιοστό πεντηκοστό", "1/250", 1.0),
+    ("ένα εκατοστό εικοστό όγδοο", "1/128", 1.0),
+    ("δύο εκατοστά πεντηκοστά", "2/150", 0.4),
+    ("τρία τριακοσιοστά δέκατα", "3/310", 0.4),
+])
+def test_el_part_words_with_a_hundred(text, value, confidence):
+    [m] = tag_numbers(text, "el")
+    assert (m.text, Fraction(m.value), m.kind.value, m.confidence) == (text, Fraction(value), F, confidence)
+
+
+def test_el_one_centimetre_before_an_ordinal():
+    # before other words, or in another case or number, the centimetre stays a reading
+    assert [(m.text, m.confidence) for m in tag_numbers("ένα εκατοστό πρώτο βραβείο", "el")] == [("ένα εκατοστό πρώτο", 0.4)]
+    assert read("ένα εκατοστό πρώτων υλών", "el")[0] == ("ένα εκατοστό", "0.01", F)
+    assert read("ένα εκατοστό, δεύτερο μέτρο", "el")[0] == ("ένα εκατοστό", "0.01", F)
+
+
+def test_el_zero_parts_of_two_words():
+    # a whole value has the kind cardinal
+    assert read("μηδέν δέκατα τρίτα", "el") == [("μηδέν δέκατα τρίτα", "0", "cardinal")]
+    assert read("μηδέν τριακοστά δεύτερα", "el") == [("μηδέν τριακοστά δεύτερα", "0", "cardinal")]
+
+
+def test_el_zero_before_an_ordinal_that_counts_no_parts():
+    # zero seconds; and a zero in a sentence stands apart from the ordinal
+    assert read("μηδέν δεύτερα", "el") == [("μηδέν", "0", "cardinal"), ("δεύτερα", "2", "ordinal")]
+    assert read("μηδέν δέκατα τρίτα βραβεία", "el") == [("μηδέν", "0", "cardinal"), ("δέκατα τρίτα", "13", "ordinal")]
+
+
+@pytest.mark.xfail(strict=True, reason="#1011: a thousandth takes no unit ordinal after a count of one")
+def test_el_one_part_of_a_thousand_and_one():
+    assert read("ένα χιλιοστό πρώτο", "el") == [("ένα χιλιοστό πρώτο", "1/1001", F)]

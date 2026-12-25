@@ -321,7 +321,7 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 
 ## Greek: a count before a part word of two words
 
-After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέκατο πέμπτο" is 1/15. Before other words the reading has the confidence 0.4, because "ένα δέκατο πέμπτο βραβείο" is a fifteenth prize. A comma keeps the count and the ordinal apart. "δέκατο" takes no "πρώτο" and no "δεύτερο", because 11 and 12 are one word.
+After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέκατο πέμπτο" is 1/15. Before other words the reading has the confidence 0.4, because "ένα δέκατο πέμπτο βραβείο" is a fifteenth prize. A comma keeps the count and the ordinal apart. "δέκατο" takes no "πρώτο" and no "δεύτερο", because 11 and 12 are one word. A hundred takes every ordinal from 1 to 12 and each round ten: "ένα εκατοστό πρώτο" is 1/101. "μηδέν" counts parts only where the words end, and "μηδέν δεύτερα" is zero seconds.
 
 ```python
 >>> read('ένα δέκατο πέμπτο', 'el')
@@ -330,6 +330,12 @@ After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέ
 [('ένα δέκατο πέμπτο', 0.4)]
 >>> read('το ένα, δέκατο τρίτο το άλλο', 'el')
 [('ένα', '1'), ('δέκατο τρίτο', '13')]
+>>> read('ένα εκατοστό πρώτο', 'el')
+[('ένα εκατοστό πρώτο', '1/101')]
+>>> read('μηδέν δέκατα τρίτα', 'el')
+[('μηδέν δέκατα τρίτα', '0')]
+>>> read('μηδέν δεύτερα', 'el')
+[('μηδέν', '0'), ('δεύτερα', '2')]
 >>> read('ένα δεκάκις χιλιοστό', 'el')
 [('ένα δεκάκις χιλιοστό', '0.0001')]
 ```
