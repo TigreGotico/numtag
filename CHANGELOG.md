@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.0a2](https://github.com/TigreGotico/numtag/tree/4.41.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a1...4.41.0a2)
+
+**Merged pull requests:**
+
+- ci: fail a consumer check on a test that passes with numtag dev [\#1000](https://github.com/TigreGotico/numtag/pull/1000) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.0a1](https://github.com/TigreGotico/numtag/tree/4.41.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a2...4.41.0a1)
@@ -709,10 +717,6 @@
 **Breaking changes:**
 
 - refactor!: one lexicon format [\#674](https://github.com/TigreGotico/numtag/pull/674) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
-**Merged pull requests:**
-
-- fix\(bn\): read a count from 11 to 19 glued to the hundred [\#672](https://github.com/TigreGotico/numtag/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.17.0a3](https://github.com/TigreGotico/numtag/tree/1.17.0a3) (2026-12-05)
 
