@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 ROOT = Path(__file__).parents[1]
 LEXICON = ROOT / "numtag/lexicon/mwl.json"
@@ -99,13 +99,6 @@ ONE_WORD = "quatrocientos quenhientos seicientos sietecientos uitecientos nuobec
 TWO_WORDS = "quatro cinco seis siete uito nuobe".split()
 TOP = 2
 SCALES = {1: ("milhon", "milhones"), 2: ("bilion", "biliones")}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, feminine=False, ua=False, one_word=False):

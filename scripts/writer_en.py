@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 variety = sys.argv[1]
 LEXICON = Path(__file__).parents[1] / f"numtag/lexicon/{variety}.json"
@@ -42,15 +42,6 @@ SCALES = [(3 * (rank + 2), word) for rank, word in enumerate(
 LONG = [(6, "million")] + [(6 * (rank + 2), word) for rank, word in enumerate("billion trillion quadrillion quintillion".split())]
 LONG_SOURCE = (OALD + ", «billion»: \"(British English, old-fashioned) 1 000 000 000 000; one million million\". ovos-number-parser "
                "writes 10^9 as \"one thousand million\" in the long scale")
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def small(name):

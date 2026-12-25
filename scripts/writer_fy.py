@@ -18,7 +18,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 ROOT = Path(__file__).parents[1]
 LEXICON = ROOT / "numtag/lexicon/fy.json"
@@ -325,13 +325,6 @@ def where(form: str, pattern: str, kind: str = "cardinal") -> str:
     if form in PRINTED_OTHER:
         return f"«{form}» is printed in the Wikivoyage or Wiktionary copy of the library; {pattern}"
     return f"SILVER: no saved text prints «{form}»; {pattern}"
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 # ---- rule sets ---------------------------------------------------------------------------------------------------

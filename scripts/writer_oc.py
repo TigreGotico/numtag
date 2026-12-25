@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/oc.json"
 OMNI = ("Omniglot, \"Numbers in Occitan\" (Papers/Languages/Romance/Occitan/omniglot_numbers_occitan.html): "
@@ -74,13 +74,6 @@ UNITS = "zèro un dos tres quatre cinc sièis sèt uèch nòu dètz onze dotze t
 TENS = "vint trenta quaranta cinquanta seissanta setanta ochanta nonanta".split()
 # 10^exponent, singular, plural: the scale_noun entries of oc.json.
 SCALES = [(6, "milion", "milions"), (9, "miliard", "miliards"), (12, "bilion", "bilions")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, feminine=False, mil=False, spaced17=False, hyphen21=False):

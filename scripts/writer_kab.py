@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/kab.json"
 PAPERS = "Papers/Languages/Berber/Kabyle/"
@@ -93,17 +93,6 @@ SCALES = [(6, "amelyun", "imelyunen", "melyun"), (9, "amelyaṛ", "imelyaren", N
 # How a count above one names a scale word: "n" and the plural (default), or a plural with no "n".
 STANDARD, IMELYAN, IMELYUNEN = "", "-imelyan", "-imelyunen"
 NATIVE_PLURALS = {IMELYAN: {6: "imelyan", 9: "imelyaren"}, IMELYUNEN: {6: "imelyunen", 9: "imelyaren"}}
-
-
-def R(value, text, source=None, radix=None, round=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if round:
-        rule["round"] = round + ";"
-    if source:
-        rule["source"] = source
-    if radix:
-        rule["radix"] = radix
-    return rule
 
 
 def cardinal(one, two, rest, count, thousands_count, scale_counts, hundreds=HUNDREDS, thousands=THOUSANDS, join=None):

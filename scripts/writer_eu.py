@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/eu.json"
 PAPERS = "Papers/Languages/Iberian/Basque/"
@@ -69,15 +69,6 @@ HUNDREDS = "_ ehun berrehun hirurehun laurehun bostehun seiehun zazpiehun zortzi
 # 10^exponent, word: the scale_noun entries of eu.json (long scale); 10^9 is "mila milioi".
 SCALES = [(6, "milioi"), (12, "bilioi"), (18, "trilioi")]
 MAXIMUM = "9" * 24
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 # A rest with no "eta" of its own: one non-zero group of three digits that is below 100 or a round hundred.

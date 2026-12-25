@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 variety = next((arg for arg in sys.argv[1:] if arg != "--check"), "ca")
 VALENCIA = variety == "ca-ES-valencia"
@@ -69,13 +69,6 @@ FIRST = {"m": ["primer", "segon", "tercer", "quart"], "f": ["primera", "segona",
 # 10^exponent, singular, plural: the scale_noun entries of ca.json (miliard 10^9, bilió rank 2).
 SCALES = [(6, "milió", "milions"), (9, "miliard", "miliards"), (12, "bilió", "bilions"), (18, "trilió", "trilions"),
           (24, "quadrilió", "quadrilions"), (30, "quintilió", "quintilions")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, f):

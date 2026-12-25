@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/mwr.json"
 B = ("Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ "
@@ -40,13 +40,6 @@ DECIMAL = ("Lalas, Sitaram (ed.), Rājasthānī Sabad Kos, pt 2-2 (Papers/Langua
 VARIANTS = ("the -वौ (masculine) and -वीं (feminine) ordinals of the class mwr.ord.v of the lexicon, on the same stems "
             "(scripts/ordinal_stems_mwr.py); the feminines of 1 to 4 and 6 are the feminine ordinal entries. SILVER: the "
             "round hundreds and scale words keep -मौ and -बो, as no source prints them with -वौ or -वीं")
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 HINDI_LEXICON = LEXICON.with_name("hi.json")

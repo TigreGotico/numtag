@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ne.json"
 CLDR = ("CLDR 47 RBNF ne (unicode-org/cldr release-47, commit 2ef784e3a4168bc2a43cd1b5b9839b6636f5899c, "
@@ -41,13 +41,6 @@ TURNER = ("Turner, A Comparative and Etymological Dictionary of the Nepali Langu
 SILVER_FRACTION = ("SILVER: डेढ (1½) and अढाई (2½), as hi डेढ़ and अढ़ाई, and a fraction as the denominator, भागको, the "
                    "numerator and भाग (\"चार भागको एक भाग\"); no saved source. SILVER: पौने एक for ¾; Roberts (1966) p. 142 attests paune "
                    "before a number of 2 or more only")
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def scale_rules(tail):
