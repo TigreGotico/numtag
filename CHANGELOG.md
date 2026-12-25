@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.38.0a1...4.39.0a1)
+
+**Merged pull requests:**
+
+- feat: Welsh lexicon \(cy\), a writer for the decimal and vigesimal numbers from 0 to 999 [\#987](https://github.com/TigreGotico/numtag/pull/987) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.38.0a1](https://github.com/TigreGotico/numtag/tree/4.38.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.37.0a1...4.38.0a1)
@@ -718,10 +726,6 @@
 ## [1.16.2a1](https://github.com/TigreGotico/numtag/tree/1.16.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.1a1...1.16.2a1)
-
-**Merged pull requests:**
-
-- perf: the writer finds a rule with a bisect on the sorted bases [\#666](https://github.com/TigreGotico/numtag/pull/666) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
 
