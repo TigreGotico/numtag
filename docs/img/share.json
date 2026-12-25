@@ -8,17 +8,17 @@
    "leader": false
   },
   {
-   "lang": "it",
-   "rows": 194,
-   "rows_right": 191,
-   "share": 98.5,
-   "leader": true
-  },
-  {
    "lang": "pt-BR",
    "rows": 470,
    "rows_right": 465,
    "share": 98.9,
+   "leader": true
+  },
+  {
+   "lang": "it",
+   "rows": 194,
+   "rows_right": 192,
+   "share": 99.0,
    "leader": true
   },
   {
@@ -274,13 +274,6 @@
    "leader": false
   },
   {
-   "lang": "sw",
-   "rows": 170,
-   "rows_right": 170,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "mwl",
    "rows": 173,
    "rows_right": 173,
@@ -312,6 +305,13 @@
    "lang": "nb",
    "rows": 178,
    "rows_right": 178,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "sw",
+   "rows": 180,
+   "rows_right": 180,
    "share": 100.0,
    "leader": false
   },

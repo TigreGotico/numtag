@@ -10,11 +10,11 @@ see: ../adding-a-language.md, ../benchmarks.md
 
 Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. A writer-only lexicon has no reader: its row says "no reader", and no spelling of its writer reads back ([round-trip.md](../round-trip.md)). "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
-![Of 78 lexicons, 68 read cardinals, 67 read ordinals, 64 read fractions and 78 have a writer.](../img/coverage.png)
+![Of 78 lexicons, 68 read cardinals, 67 read ordinals, 65 read fractions and 78 have a writer.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-![37 of 55 gold sets score 100 %. The lowest are mt at 98.4 %, it at 98.5 %, pt-BR at 98.9 %.](../img/share.png)
+![37 of 55 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, it at 99.0 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -26,7 +26,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
 | `es-CO` (resolves to `es`) | yes | yes | yes | yes | 243 | 241 | 99.2% | [ibero.md](ibero.md) |
 | `fr-FR` | yes | yes | yes | yes | 206 | 204 | 99.0% | [fr.md](fr.md) |
-| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
+| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 192 | 99.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `de-DE` (resolves to `de`) | yes | yes | yes | yes | 208 | 208 | 100.0% | [germanic.md](germanic.md) |
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |
 | `da-DK` (resolves to `da`) | yes | yes | yes | yes | 181 | 181 | 100.0% | [germanic.md](germanic.md) |
@@ -95,7 +95,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `sr` | yes | yes | yes | yes | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
-| `sw` | yes | yes | no | yes | 170 | 170 | 100.0% | [sw.md](sw.md) |
+| `sw` | yes | yes | yes | yes | 180 | 180 | 100.0% | [sw.md](sw.md) |
 | `th` | no reader | no | no | yes | - | - | - |  |
 | `tr` | yes | yes | yes | yes | 192 | 192 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |

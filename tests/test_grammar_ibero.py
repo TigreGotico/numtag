@@ -87,15 +87,20 @@ class TestSpanish(unittest.TestCase):
         # "mil cien por cien" is 1100 per cent, so "por cien" adds no 100
         self.assertEqual(sure("mil cien por cien", "es"), [("mil cien", "1100", 1.0)])
 
-    def test_por_cien_after_another_number_keeps_its_hundred(self):
-        # DPD "ciento" §3 rejects "el noventa por cien": "por cien" is the sign only after "cien"
-        self.assertEqual(read("el noventa por cien", "es"), [("noventa", "90", C), ("cien", "100", C)])
-        self.assertEqual(read("cinco por cien", "es"), [("cinco", "5", C), ("cien", "100", C)])
-        self.assertEqual(read("el 20 por cien", "es"), [("20", "20", C), ("cien", "100", C)])
-        # with no number before it, "por cien" is a price: 100
+    def test_100_por_cien_is_one_percentage(self):
+        # DPD "porcentajes" §1: «El 100 %» is "cien por cien", "cien por ciento" or "ciento por ciento": 100 once
+        self.assertEqual(sure("el 100 por cien", "es"), [("100", "100", 1.0)])
+        self.assertEqual(read("El 100 por cien de los votos y el 5 por ciento", "es"), [("100", "100", C), ("5", "5", C)])
+
+    def test_por_cien_with_no_number_before_it_is_a_price(self):
         self.assertEqual(read("Lo vendió por cien euros.", "es"), [("cien", "100", C)])
         self.assertEqual(read("por ciento veinte votos", "es"), [("ciento veinte", "120", C)])
         self.assertEqual(read("cien por ciento", "es"), [("cien", "100", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#108: es: «por cien» after a number other than 100 reads a second 100")
+    def test_por_cien_is_the_percent_sign_after_any_number(self):
+        # DPD, 2.ª edición, "ciento" §3: «casi un tres por cien»: 3 per cent
+        self.assertEqual(read("cayó casi tres por cien", "es"), [("tres", "3", C)])
 
     def test_y_between_mil_and_a_one_is_one_number(self):
         # 1000 + 1 = 1001, es.wikipedia "Las mil y una noches" and "Los mil y un días"
@@ -610,6 +615,17 @@ class TestMirandese(unittest.TestCase):
                          [("dous cientos i trinta i quatro", "234", C)])
         self.assertEqual(read("quatro ciêntos", "mwl"), [("quatro ciêntos", "400", C)])
         self.assertEqual(read("dues cientas", "mwl"), [("dues cientas", "200", C)])
+
+    def test_the_hundreds_of_ferreira(self):
+        # Ferreira, "Ls numarales", I.1: «quatrecientos / quatecientos / quatro cientos», «uitecientos / uito cientos»;
+        # 1000 + 200 = 1200; 2 x 10^6 + 800 x 1000 + 97 = 2800097
+        for text, value in (("quatrecientos", "400"), ("quatecientos", "400"), ("uitecientos", "800"),
+                            ("uitecientas", "800"), ("mil i duzientos", "1200"), ("mil i uito cientos", "1800"),
+                            ("mil i uitecientos", "1800"), ("mil uitecientos i nobenta i dous", "1892"),
+                            ("mil cinco cientos", "1500"),
+                            ("dous milhones uitecientos mil i nobenta i siete", "2800097")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "mwl"), [(text, value, C)])
 
     def test_i_joins_after_the_hundred_and_may_join_after_mil(self):
         # 100 + 1 = 101; 1000 + 200 + 30 + 4 = 1234
