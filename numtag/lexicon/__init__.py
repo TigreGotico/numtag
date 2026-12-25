@@ -103,7 +103,11 @@ class Cue:
 
 @dataclass(frozen=True)
 class Entry:
-    """One reading of a word."""
+    """One reading of a word.
+
+    A field holds the key of the entry with its name, and a list there is a set here. ``load`` computes the fields
+    in ``COMPUTED_FIELDS``.
+    """
     role: str
     value: str = ""
     exponent: int = 0
@@ -902,10 +906,12 @@ NATIVE_DIGITS_KEYS = frozenset(("digits", "decimal_mark", "group_mark"))
 # keys that name and cite it and the keys that make its forms.
 _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "ambiguous_forms", "weak_forms",
                         "ordinal", "final", "gender", "plural", "ambiguous", "part"))
-_VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
-                            "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
-                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals", "cued", "next_place", "needs_joiner",
-                            "number_after", "context", "initial"}
+# The fields of ``Entry`` that ``load`` computes. "value" is a word or a power of ten in some roles.
+COMPUTED_FIELDS = frozenset(("role", "value", "exponent", "scale_dependent", "ordinal", "final", "fraction_case", "alone",
+                             "context"))
+ENTRY_FACTS = frozenset(f.name for f in fields(Entry)) - COMPUTED_FIELDS
+_VALUE_KEYS = _FORM_KEYS | (ENTRY_FACTS - {"count", "counted", "spaced"}) | {"value", "context", "number_after",
+                                                                             "weak_after", "weak_before"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
@@ -1246,31 +1252,15 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     entries = sorted(data["entries"], key=lambda e: e["role"] == "ordinal_scale" or "scale_of" in e)
     for spec in entries:
         role = spec["role"]
-        facts = dict(gender=spec.get("gender"), plural=spec.get("plural", False),
-                     ambiguous=spec.get("ambiguous", False), part=spec.get("part", False))
+        facts = {key: frozenset(value) if isinstance(value, list) else value
+                 for key, value in spec.items() if key in ENTRY_FACTS}
         if role == "denominator" and "scale_of" in spec:
             cardinal = [e for e in readings[fold(script.fold(spec["scale_of"]))] if e.role in SCALE_ROLES]
             put(spec, Entry(role, "1" + "0" * cardinal[0].exponent, scale_dependent=cardinal[0].scale_dependent,
                             **facts))
         elif role in VALUE_ROLES:
-            put(spec, Entry(role, spec["value"], addend=spec.get("addend", False),
-                            bound=spec.get("bound", False), initial=spec.get("initial", False),
-                            takes_unit=spec.get("takes_unit", False),
-                            takes_units=frozenset(spec.get("takes_units", ())),
-                            case=frozenset(spec.get("case", ())),
-                            ordinal_unit=spec.get("ordinal_unit", False), numerator=spec.get("numerator", ""),
-                            weak_alone=spec.get("weak_alone", False), invariant=spec.get("invariant", False),
-                            cardinal=spec.get("cardinal", ""),
-                            teens=spec.get("teens", False),
-                            after_article=spec.get("after_article", False),
-                            weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
-                            standalone=spec.get("standalone", False),
-                            before_decimals=spec.get("before_decimals", False),
-                            cued=spec.get("cued", False), next_place=spec.get("next_place", False),
-                            needs_joiner=spec.get("needs_joiner", False), **facts))
+            put(spec, Entry(role, spec["value"], **facts))
         elif role in SCALE_ROLES:
-            facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
-                         weak_alone=spec.get("weak_alone", False))
             if "value" in spec:
                 put(spec, Entry(role, exponent=spec["value"], **facts))
             else:
@@ -1279,16 +1269,15 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 put(spec, Entry(role, exponent=_illion_exponent(rank, scale),
                                 scale_dependent=dependent, **facts))
         elif role == "half":
-            put(spec, Entry(role, "1", bound=spec.get("bound", False), **facts))
+            put(spec, Entry(role, "1", **facts))
         elif role in MARK_ROLES:
-            put(spec, Entry(role, spaced=spec.get("spaced", False), **facts))
+            put(spec, Entry(role, **facts))
         elif role == "ordinal_scale":
             named = readings[fold(script.fold(spec["value"]))]
             cardinal = [e for e in named if e.role in SCALE_ROLES]
             alone = any(e.role in ("hundred", "scale_numeral") for e in named)
             put(spec, Entry(role, exponent=cardinal[0].exponent,
-                            scale_dependent=cardinal[0].scale_dependent, alone=alone,
-                            after_article=spec.get("after_article", False), **facts))
+                            scale_dependent=cardinal[0].scale_dependent, alone=alone, **facts))
         elif role == "ordinal_suffix":
             suffixes[fold(spec["word"])] = spec.get("gender")
             if "after" in spec:
