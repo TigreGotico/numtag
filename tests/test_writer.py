@@ -269,6 +269,8 @@ class Variants:
         test.addCleanup(tagger_module.lexicon_name.cache_clear)
         writer_module._writer.cache_clear()
         test.addCleanup(writer_module._writer.cache_clear)
+        writer_module._case_names.cache_clear()
+        test.addCleanup(writer_module._case_names.cache_clear)
         test.addCleanup(load.cache_clear)
 
     def write(self, name: str, data: dict) -> None:
@@ -3304,6 +3306,15 @@ class TestExtends(unittest.TestCase):
         with mock.patch.object(lexicon_module, "_read", wraps=lexicon_module._read) as read:
             spell("21", "variant")
         self.assertEqual([call.args for call in read.call_args_list], [("variant",), ("id",)])
+
+    def test_a_case_that_only_another_lexicon_has_is_an_unsupported_form(self):
+        variants = Variants(self)
+        data = _file("id")
+        data["writer"]["forms"]["cardinal"]["case"] = {"testive": data["writer"]["forms"]["cardinal"]["variants"]}
+        variants.write("variant", data)
+        self.assertEqual(spell("2", "variant", case="testive")[0].text, "dua")
+        with self.assertRaises(writer_module.UnsupportedFormError):
+            spell("2", "en", case="testive")
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
