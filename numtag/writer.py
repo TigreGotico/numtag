@@ -16,7 +16,7 @@ from functools import cache
 from numtag import digits
 from numtag.mention import Scale
 from numtag.pynumber import digit_string
-from numtag.lexicon import UnsupportedLanguageError, is_reader, load, setting, writer_block
+from numtag.lexicon import LEXICONS, UnsupportedLanguageError, is_reader, load, writer_and_settings, writer_block
 from numtag.tagger import lexicon_name, place_of, writer_languages
 from numtag.tokenize import SOFT_HYPHEN
 
@@ -311,19 +311,17 @@ class Writer:
 
 @cache
 def _writer(name: str) -> Writer:
-    block = writer_block(name)
+    block, settings = writer_and_settings(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, setting(name, "scale"), setting(name, "last_place_abbreviated"),
-                  setting(name, "default_case"))
+    return Writer(name, block, settings["scale"], settings["last_place_abbreviated"], settings["default_case"])
 
 
 @cache
 def _case_names() -> frozenset[str]:
     """The case names of every writer."""
     names = set()
-    for name in writer_languages():
-        block = writer_block(name)
+    for block in filter(None, map(writer_block, LEXICONS)):
         names.update(block["decimal"].get("by_case", {}))
         for spec in block["forms"].values():
             for sub in [spec, *spec.get("scale", {}).values()]:
