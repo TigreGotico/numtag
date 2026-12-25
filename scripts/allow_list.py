@@ -2312,6 +2312,24 @@ def category_el(row, got):
     if out is None or not el_reads(row, mine): return None
     reasons = el_number(row, out, mine)
     return hr_key(reasons) if reasons else None
+LB = "numtag/lexicon/lb.json, the source of the writer rule set numbering: "
+SRC.update({
+ "lb_n_rule": LB + "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019), § 6.1.1, p. 47: \"Den n (oder nn) gëtt prinzipiell net virun de Konsonante geschwat a geschriwwen, ausser virun d, h, n, t an z.\" CLDR writes the n before every word.",
+ "lb_sixty": LB + "D'Lëtzebuerger Orthografie, § 4.3.4.8, p. 39: \"sechzeg (oder: siechzeg)\". CLDR writes the second form.",
+ "lb_ordinal": "numtag/lexicon/lb.json, the source of the writer rule set ordinal-en: LOD has the ordinals «honnertst» and «dausendst», and lb.wikipedia writes \"zéngmilliounsten\". CLDR writes \"honnerten\", \"dausenden\" and \"eng Billiounten\".",
+})
+LB_STEPS = {
+ "lb_sixty": [("siechzeg", "sechzeg")],
+ "lb_n_rule": [("an(?=véierzeg|fofzeg|sechzeg|siwwenzeg)", "a"), ("(Millioune|Milliarde)n (?![aeiouäëéöüdhntz])", r"\1 "), ("siwen (?=Milli)", "siwe ")],
+ "lb_ordinal": [("(honnert|dausend)en$", r"\1sten"), ("^eng Billiounten$", "billiounsten")],
+}
+def category_lb(row, got):
+    text, reasons = row["out"], []
+    for reason, steps in LB_STEPS.items():
+        before = text
+        for pattern, new in steps: text = re.sub(pattern, new, text)
+        if text != before: reasons.append(reason)
+    return hr_key(reasons) if got.get("out") == text else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"

@@ -648,10 +648,10 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        # ko and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # ko, lb and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "cy": 1301, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
+        rbnf = {"af": 2602, "am": 2602, "cy": 1301, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602, "lb": 2602,
                 "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
@@ -660,7 +660,7 @@ class TestGolden(unittest.TestCase):
     def test_the_golden_file_is_the_stored_one(self):
         rows = golden_writers.stored()
         self.assertEqual(golden_writers.stored("sr"), [row for row in rows if row["lang"] == "sr"])  # not sr-Latn
-        self.assertEqual(len(rows), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602)
+        self.assertEqual(len(rows), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
