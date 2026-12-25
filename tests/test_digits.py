@@ -5,6 +5,7 @@ random cases for a long run on a compute box.
 """
 import os
 import random
+import sys
 import time
 import io
 import tokenize
@@ -52,6 +53,23 @@ class TestWholeArithmetic(unittest.TestCase):
             self.assertEqual(digits.subtract(a, b) if x >= y else digits.subtract(b, a),
                              str(abs(x - y)))
             self.assertEqual(digits.divide_whole(a, b[:30]), tuple(map(str, divmod(x, int(b[:30])))))
+
+    def test_numbers_above_the_int_text_limit(self):
+        """A host program may lower the limit to 640 digits. The expected strings are repeated digits:
+        777... + 222... is 999..., and 3 times 333... is 999..."""
+        limit = sys.get_int_max_str_digits()
+        self.addCleanup(sys.set_int_max_str_digits, limit)
+        for low, length in ((limit, 640), (limit, 641), (limit, 5000), (640, 641), (640, 5000)):
+            with self.subTest(limit=low, length=length):
+                sys.set_int_max_str_digits(low)
+                self.assertEqual(digits.add("7" * length, "2" * length), "9" * length)
+                self.assertEqual(digits.add("9" * length, "1"), "1" + "0" * length)
+                self.assertEqual(digits.subtract("9" * length, "2" * length), "7" * length)
+                self.assertEqual(digits.multiply("3" * length, "3"), "9" * length)
+                self.assertEqual(digits.multiply("1" + "0" * length, "1" + "0" * length), "1" + "0" * 2 * length)
+                self.assertEqual(digits.divide_whole("9" * length + "1", "3"), ("3" * length + "0", "1"))
+                self.assertEqual(digits.gcd("6" * length, "4" * length), "2" * length)
+                self.assertEqual(Rational("6" * length, "9" * length).canonical(), "2/3")
 
     def test_divide_whole_by_a_power_of_ten(self):
         for a in ("0", "7", "99", "100", "1234567", "000123", "1000000"):
@@ -160,7 +178,7 @@ class TestRational(unittest.TestCase):
 
 
 class TestNoNumberTypesInThePackage(unittest.TestCase):
-    """A value never passes through float, Decimal or Fraction, and through int only in divide_whole, except in
+    """A value never passes through float, Decimal or Fraction, and through int only in digits.py, except in
     pynumber.py, the boundary to Python numbers."""
 
     def test_package_source_uses_none_of_them(self):
@@ -172,8 +190,7 @@ class TestNoNumberTypesInThePackage(unittest.TestCase):
                 continue
             with path.open("rb") as source:
                 hits += [f"{path.name}:{line}" for line in _forbidden_uses(source.readline)]
-        # divide_whole divides exact Python ints and converts the result back to digits
-        hits.remove(next(h for h in hits if h.startswith("digits.py:") and "divmod(int(a), int(b))" in h))
+        hits = [hit for hit in hits if not (hit.startswith("digits.py:") and "int(" in hit and "float" not in hit)]
         self.assertGreaterEqual(len(files), 2)
         self.assertEqual(hits, [])
 

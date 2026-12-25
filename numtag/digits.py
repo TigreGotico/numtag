@@ -1,15 +1,19 @@
 """Arithmetic on digit strings.
 
-A magnitude is a string of ASCII digits with no sign. A ``Rational`` is a sign,
-a numerator and a denominator, each a magnitude. No value passes through
-``float``, so no value has a rounding error. ``divide_whole`` uses Python ``int``,
-which is exact at any size, for a magnitude within the ``int`` string limit of the process.
-Single digits and carries are small machine integers; ``ord`` reads a digit.
+A magnitude is a string of ASCII digits with no sign. A ``Rational`` is a sign, a numerator and a
+denominator, each a magnitude. No value passes through ``float``, so no value has a rounding error.
+Python limits the length of an ``int`` that it reads or writes. A longer sum, difference or product
+works on groups of ``_WIDTH`` digits, so its time is linear in the longer operand.
+``divide_whole`` uses Python ``int`` for a magnitude within that limit of the process.
 """
 import sys
+from collections.abc import Iterable
 from dataclasses import dataclass
+from itertools import zip_longest
 
-_ZERO = ord("0")
+_SHORT = sys.int_info.str_digits_check_threshold  # up to here ``int`` and ``str`` work under every limit of the process
+_WIDTH = 100
+_BASE = 10 ** _WIDTH
 
 
 def normalise(a: str) -> str:
@@ -27,55 +31,46 @@ def compare(a: str, b: str) -> int:
     return -1 if a < b else 1
 
 
-def _digits(a: str) -> list[int]:
-    """The digits of ``a``, least significant first."""
-    return [ord(c) - _ZERO for c in reversed(a)]
+def _limbs(a: str) -> list[int]:
+    """``a`` in base ``_BASE``, least significant first."""
+    return [int(a[max(end - _WIDTH, 0):end]) for end in range(len(a), 0, -_WIDTH)]
 
 
-def _join(digits: list[int]) -> str:
-    """The magnitude whose digits, least significant first, are ``digits``."""
-    return normalise("".join(chr(_ZERO + d) for d in reversed(digits)))
+def _carried(columns: Iterable[int]) -> str:
+    """The magnitude of a number in base ``_BASE`` whose columns, least significant first, hold whole numbers of any size."""
+    limbs, carry = [], 0
+    for column in columns:
+        carry, limb = divmod(carry + column, _BASE)
+        limbs.append(limb)
+    return normalise(str(carry) + "".join(f"{limb:0{_WIDTH}}" for limb in reversed(limbs)))
 
 
 def add(a: str, b: str) -> str:
     """The sum of two magnitudes."""
-    x, y = _digits(a), _digits(b)
-    out, carry = [], 0
-    for i in range(max(len(x), len(y))):
-        total = carry + (x[i] if i < len(x) else 0) + (y[i] if i < len(y) else 0)
-        out.append(total % 10)
-        carry = total // 10
-    out.append(carry)
-    return _join(out)
+    if len(a) + len(b) <= _SHORT:
+        return str(int(a) + int(b))
+    return _carried(x + y for x, y in zip_longest(_limbs(a), _limbs(b), fillvalue=0))
 
 
 def subtract(a: str, b: str) -> str:
     """``a - b`` for magnitudes with ``a >= b``."""
     if compare(a, b) < 0:
         raise ValueError(f"{a} - {b} is negative")
-    x, y = _digits(a), _digits(b)
-    out, borrow = [], 0
-    for i, digit in enumerate(x):
-        total = digit - borrow - (y[i] if i < len(y) else 0)
-        borrow = 1 if total < 0 else 0
-        out.append(total + 10 * borrow)
-    return _join(out)
+    if len(a) + len(b) <= _SHORT:
+        return str(int(a) - int(b))
+    return _carried(x - y for x, y in zip_longest(_limbs(a), _limbs(b), fillvalue=0))
 
 
 def multiply(a: str, b: str) -> str:
     """The product of two magnitudes."""
-    x, y = _digits(a), _digits(b)
-    out = [0] * (len(x) + len(y))
+    if len(a) + len(b) <= _SHORT:
+        return str(int(a) * int(b))
+    x, y = _limbs(a), _limbs(b)
+    columns = [0] * (len(x) + len(y))
     for i, dx in enumerate(x):
-        if dx:
-            for j, dy in enumerate(y):
-                out[i + j] += dx * dy
-    carry = 0
-    for k, total in enumerate(out):
-        total += carry
-        out[k] = total % 10
-        carry = total // 10
-    return _join(out)
+        for j, dy in enumerate(y):
+            columns[i + j] += dx * dy
+    return _carried(columns)
 
 
 def shift(a: str, places: int) -> str:
@@ -105,7 +100,7 @@ def divide_whole(a: str, b: str) -> tuple[str, str]:
         while compare(remainder, b) >= 0:
             remainder = subtract(remainder, b)
             digit += 1
-        quotient.append(chr(_ZERO + digit))
+        quotient.append(str(digit))
     return normalise("".join(quotient)), remainder
 
 
