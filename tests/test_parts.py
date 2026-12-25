@@ -106,6 +106,45 @@ def _value_from_counts_and_scales(lang: str, parts: tuple[Part, ...]) -> Fractio
     return -total if parts[0].role == MINUS else total
 
 
+def _value_with_the_scale_first(parts: tuple[Part, ...]) -> Fraction | None:
+    """The same for a language whose scale stands before its count ("elfu mbili" is 2000)."""
+    if not {p.role for p in parts} <= {COUNT, SCALE, JOINER, MINUS}:
+        return None
+    signed = parts[0].role == MINUS
+    parts = [(p.role, Fraction(p.value)) for p in parts if p.role in (COUNT, SCALE)]
+
+    def count(k):
+        """The longest count from part k: each word names places below the last ("kumi na moja")."""
+        amount, place = Fraction(0), None
+        while k < len(parts) and parts[k][0] == COUNT and (place is None or parts[k][1] < place):
+            amount += parts[k][1]
+            place = 1
+            while amount and amount % (place * 10) == 0:
+                place *= 10
+            k += 1
+        return amount, k
+
+    def scaled(k):
+        """The scale at part k times the count or the scale after it; 0 with neither after it."""
+        if k + 1 < len(parts) and parts[k + 1][0] == SCALE:
+            amount, end = scaled(k + 1)
+            return parts[k][1] * (amount or parts[k + 1][1]), end
+        amount, end = count(k + 1)
+        return parts[k][1] * amount, end
+
+    total, k = Fraction(0), 0
+    while k < len(parts):
+        if parts[k][0] == COUNT:
+            amount, k = count(k)
+        else:
+            amount, end = scaled(k)
+            if not amount:  # no count after the scale: it takes the count before ("mia tano elfu")
+                amount, total = (total or 1) * parts[k][1], Fraction(0)
+            k = end
+        total += amount
+    return -total if signed else total
+
+
 def _gold():
     for path in sorted(GOLD.glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -156,7 +195,8 @@ class TestEveryGoldMention(unittest.TestCase):
         checked = 0
         for lang, text in _gold():
             for mention in tag_numbers(text, lang):
-                value = _value_from_counts_and_scales(lang, mention.parts)
+                value = (_value_with_the_scale_first(mention.parts) if load(lexicon_name(lang)).scale_before_count
+                         else _value_from_counts_and_scales(lang, mention.parts))
                 if value is None:
                     continue
                 with self.subTest(lang=lang, text=mention.text):

@@ -1,9 +1,9 @@
 {
-  "format_version": 36,
+  "format_version": 37,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF af.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←← miljard[ →→];\", \"1000000000000: ←← biljoen[ →→];\": «miljard» is 10^9 and «biljoen» 10^12, the long scale."},
     "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/af.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
-    "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/af.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""}
+    "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/af.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""}
   },
   "writer": {
     "source": "CLDR RBNF af.xml (CLDR version 44) (scripts/cldr/af.xml). CLDR RBNF has no fraction rules, so the block has no fraction reading",

@@ -66,10 +66,10 @@ class TestScriptAndRange(unittest.TestCase):
 
 
 class TestReaderLanguages(unittest.TestCase):
-    """eo, lt, lv, mt, sq and sr: a writer block spliced into a reader lexicon."""
+    """eo, lt, lv, mt, sq, sr and sw: a writer block spliced into a reader lexicon."""
 
     def test_each_reads_and_writes(self):
-        for lang in ("eo", "lt", "lv", "mt", "sq", "sr"):
+        for lang in ("eo", "lt", "lv", "mt", "sq", "sr", "sw"):
             with self.subTest(lang=lang):
                 self.assertIn(lang, languages())
                 self.assertIn(lang, writer_languages())
@@ -272,6 +272,40 @@ class TestReaderLanguages(unittest.TestCase):
         with self.assertRaises(OutOfRangeError):
             spell("1000", "sr", form=SpokenForm.ORDINAL)
 
+    def test_sw(self):
+        # CLDR 47 sw.xml %spellout-cardinal "0: sifuri;", "1: moja;", "2: mbili;", "10: kumi[ na →→];",
+        # "20: ishirini[ na →→];", "100: mia ←←[ na →→];", "1000: elfu ←←[, →→];", "1000000: milioni ←←[, →→];"
+        self.assertEqual(texts("sw", VALUES), ["sifuri", "moja", "mbili", "kumi na moja", "ishirini na moja", "mia moja",
+                                               "mia moja na moja", "elfu moja", "elfu moja na moja", "milioni moja"])
+        # "30: thelathini[ na →→];" to "90: tisini[ na →→];", "9: tisa;"
+        self.assertEqual(texts("sw", ["10", "30", "40", "50", "60", "70", "80", "90", "99"]),
+                         ["kumi", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini",
+                          "tisini na tisa"])
+        # Wikipedia ya Kiswahili: "elfu mbili na sita (2006)", "elfu mbili na kumi na moja (2011)"; from 10000 the CLDR comma
+        self.assertEqual(texts("sw", ["2006", "2011", "9099", "10001", "1001001", "1000001"]),
+                         ["elfu mbili na sita", "elfu mbili na kumi na moja", "elfu tisa na tisini na tisa", "elfu kumi, moja",
+                          "milioni moja, elfu moja na moja", "milioni moja, moja"])
+        # the count follows the scale word, and a comma stands before the next class
+        self.assertEqual(texts("sw", ["125", "200", "1234", "21000", "20001", "2000000", "1000000000"]),
+                         ["mia moja na ishirini na tano", "mia mbili", "elfu moja, mia mbili na thelathini na nne",
+                          "elfu ishirini na moja", "elfu ishirini, moja", "milioni mbili", "bilioni moja"])
+
+    def test_sw_ordinal_holds_the_particle_of_one_noun_class(self):
+        # %spellout-ordinal "1: kwanza;", "2: pili;", "3: wa =%spellout-cardinal=;"
+        self.assertEqual(texts("sw", ["1", "2", "3", "21", "100"], form=SpokenForm.ORDINAL),
+                         ["kwanza", "pili", "wa tatu", "wa ishirini na moja", "wa mia moja"])
+
+    def test_sw_a_decimal_and_a_negative_number(self):
+        # "x.x: ←← nukta →→;" and "-x: kasoro →→;"
+        self.assertEqual(first("3.5", "sw"), "tatu nukta tano")
+        self.assertEqual(first("-5", "sw"), "kasoro tano")
+
+    def test_sw_stops_below_its_digit_fallback(self):
+        # "1000000000000000000: =#,##0.#=;"
+        self.assertEqual(capabilities("sw")["forms"]["cardinal"]["maximum"], "999999999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000000", "sw")
+
 
 class TestSerbianLatin(unittest.TestCase):
     """sr-Latn writes the words of sr in Latin letters: љ lj, њ nj, џ dž, and one letter for each other letter."""
@@ -405,11 +439,99 @@ class TestWelsh(unittest.TestCase):
         self.assertEqual([n for n in range(101) if not reads_back("cy", str(n))], [])
 
 
+class TestIrish(unittest.TestCase):
+    """The words that Gramadach na Gaeilge: An Caighdeán Oifigiúil (2017) prints for a number with no noun, § 9.2."""
+
+    def test_0_to_19(self):
+        # table 9A, p. 142; "náid" is the first of its two words for 0
+        self.assertEqual(texts("ga", [str(n) for n in range(20)]), [
+            "náid", "a haon", "a dó", "a trí", "a ceathair", "a cúig", "a sé", "a seacht", "a hocht", "a naoi", "a deich",
+            "a haon déag", "a dó dhéag", "a trí déag", "a ceathair déag", "a cúig déag", "a sé déag", "a seacht déag",
+            "a hocht déag", "a naoi déag"])
+
+    def test_20_to_99(self):
+        # table 9B, p. 142: the tens have no particle, and the unit after a ten has it
+        self.assertEqual(texts("ga", [str(n) for n in range(20, 30)]), [
+            "fiche", "fiche a haon", "fiche a dó", "fiche a trí", "fiche a ceathair", "fiche a cúig", "fiche a sé",
+            "fiche a seacht", "fiche a hocht", "fiche a naoi"])
+        printed = {"30": "tríocha", "34": "tríocha a ceathair", "40": "daichead", "47": "daichead a seacht", "50": "caoga",
+                   "51": "caoga a haon", "60": "seasca", "65": "seasca a cúig", "70": "seachtó", "78": "seachtó a hocht",
+                   "80": "ochtó", "82": "ochtó a dó", "90": "nócha", "96": "nócha a sé"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_every_ten_takes_the_unit_of_the_twenties(self):
+        tens = {30: "tríocha", 40: "daichead", 50: "caoga", 60: "seasca", 70: "seachtó", 80: "ochtó", 90: "nócha"}
+        units = ["a haon", "a dó", "a trí", "a ceathair", "a cúig", "a sé", "a seacht", "a hocht", "a naoi"]
+        for ten, word in tens.items():
+            self.assertEqual(texts("ga", [str(ten + n) for n in range(1, 10)]), [f"{word} {unit}" for unit in units])
+
+    def test_100_to_999(self):
+        # tables 9C and 9D, p. 143
+        printed = {"100": "céad", "103": "céad a trí", "115": "céad a cúig déag", "120": "céad fiche",
+                   "181": "céad ochtó a haon", "200": "dhá chéad", "273": "dhá chéad seachtó a trí",
+                   "355": "trí chéad caoga a cúig", "446": "ceithre chéad daichead a sé", "519": "cúig chéad a naoi déag",
+                   "657": "sé chéad caoga a seacht", "734": "seacht gcéad tríocha a ceathair",
+                   "818": "ocht gcéad a hocht déag", "999": "naoi gcéad nócha a naoi"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_a_decimal_reads_ponc_and_each_digit(self):
+        # § 9.7 (a), p. 168
+        self.assertEqual(texts("ga", ["1.7", "22.4", "84.22"]),
+                         ["a haon ponc a seacht", "fiche a dó ponc a ceathair", "ochtó a ceathair ponc a dó a dó"])
+
+    def test_1000_to_9999(self):
+        # table 9D, p. 143: a last part below 20 has no comma before it
+        printed = {"1000": "míle", "1001": "míle a haon", "1126": "míle, céad fiche a sé", "1230": "míle, dhá chéad tríocha",
+                   "2915": "dhá mhíle, naoi gcéad a cúig déag", "3824": "trí mhíle, ocht gcéad fiche a ceathair",
+                   "4000": "ceithre mhíle", "4733": "ceithre mhíle, seacht gcéad tríocha a trí",
+                   "5642": "cúig mhíle, sé chéad daichead a dó", "6551": "sé mhíle, cúig chéad caoga a haon",
+                   "7460": "seacht míle, ceithre chéad seasca", "8379": "ocht míle, trí chéad seachtó a naoi",
+                   "9288": "naoi míle, dhá chéad ochtó a hocht", "9999": "naoi míle, naoi gcéad nócha a naoi"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+        # the words of the table: "míle" 1000, "naoi gcéad" 900, "ochtó" 80, "a ceathair" 4
+        self.assertEqual(texts("ga", ["1984"], form=SpokenForm.YEAR), ["míle, naoi gcéad ochtó a ceathair"])
+
+    def test_10000_to_19999_count_the_thousands_as_a_noun(self):
+        # table 9E, p. 144, the first column; "11 aon bhád déag" and "12 dhá oíche dhéag", table 9F, p. 145
+        printed = {"13452": "trí mhíle dhéag, ceithre chéad caoga a dó", "18901": "ocht míle dhéag, naoi gcéad a haon",
+                   "10000": "deich míle", "11000": "aon mhíle dhéag", "12000": "dhá mhíle dhéag", "19000": "naoi míle dhéag"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_20000_to_999999_take_the_counting_number_and_a_plain_noun(self):
+        # table 9E, p. 144, the second column "Córas na Maoluimhreacha"; § 9.2.2, p. 143; 24,000 in § 9.2.3 (b)
+        printed = {"20000": "fiche míle", "24000": "fiche a ceathair míle",
+                   "38482": "tríocha a hocht míle, ceithre chéad ochtó a dó", "65155": "seasca a cúig míle, céad caoga a cúig",
+                   "74048": "seachtó a ceathair míle, daichead a hocht",
+                   "92827": "nócha a dó míle, ocht gcéad fiche a seacht", "116104": "céad a sé déag míle, céad a ceathair",
+                   "200000": "dhá chéad míle", "520712": "cúig chéad fiche míle, seacht gcéad a dó dhéag",
+                   "974345": "naoi gcéad seachtó a ceathair míle, trí chéad daichead a cúig"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+
+    def test_millions_and_billions(self):
+        # § 9.2.2 (a) and (b) and table 9C, p. 143
+        printed = {"1000000": "milliún", "5000000": "cúig mhilliún", "19000000": "naoi milliún déag",
+                   "30000000": "tríocha milliún", "1000000000": "billiún", "2000000000": "dhá bhilliún",
+                   "8000000000": "ocht mbilliún", "17000000000": "seacht mbilliún déag"}
+        self.assertEqual(texts("ga", list(printed)), list(printed.values()))
+        # the same comma rule as "1,001 míle a haon" and "74,048 seachtó a ceathair míle, daichead a hocht"
+        self.assertEqual(texts("ga", ["1000001", "2500048"]), ["milliún a haon", "dhá mhilliún, cúig chéad míle, daichead a hocht"])
+
+    def test_the_cardinal_stops_below_10_to_the_12(self):
+        # the grammar names no word above "billiún"
+        self.assertEqual(capabilities("ga")["forms"]["cardinal"]["maximum"], "999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000", "ga")
+
+    @pytest.mark.xfail(strict=True, raises=UnsupportedLanguageError, reason="https://github.com/TigreGotico/numtag/issues/980")
+    def test_0_to_100_reads_back(self):
+        self.assertEqual([n for n in range(101) if not reads_back("ga", str(n))], [])
+
+
 class TestReadBack(unittest.TestCase):
     """The first spelling of each value reads back to the value with tag_numbers."""
 
     def test_every_cardinal_and_gender_from_0_to_1000_reads_back(self):
-        for lang in ("eo", "lt", "lv", "mt", "sq", "sr", "sr-Latn"):
+        for lang in ("eo", "lt", "lv", "mt", "sq", "sr", "sr-Latn", "sw"):
             for gender in (None, *capabilities(lang)["forms"]["cardinal"]["genders"]):
                 with self.subTest(lang=lang, gender=gender):
                     self.assertEqual([v for v in READ_BACK if not reads_back(lang, v, gender=gender)], [])

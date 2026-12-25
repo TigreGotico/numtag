@@ -48,8 +48,9 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
-         "hy": (",", " "), "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
+         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
 
@@ -129,12 +130,35 @@ CY_HUNDREDS = (f"{CY_COURSE}: \"un cant a chwech\", \"dau gant a dau ddeg wyth\"
 CY_AND = (f"the conjunction is «ac» before a vowel and before «wyth», and «a» with the aspirate mutation of c, p and t before the "
           f"other words. {CY_COURSE}: \"ac un\", \"ac wyth deg saith\", \"a phum deg pum\", \"a chwech\", \"a dau ddeg wyth\". "
           f"{CY_STYLE}: \"dwy fil a thri ar hugain\", \"mil naw cant a phedwar ugain\", \"ac ugain\"")
-
 CY_VIGESIMAL_HUNDREDS = (
     f"{CY_AND}. {CY_GRAMMAR}: \"101, cant ac un\". {CY_GPC}, «cant»: \"cant a deuddeg o bwysi\" (112); «saith»: \"cant a ’thri ar "
-    "ddec a daugain\" (153, from 1567); «pump»: \"chwech cant a phumb ar hugain\" (625, from 1693). SILVER: 110 to 199 follow the "
-    f"rule of 101. {CY_GRAMMAR} prints \"120, chwech ugain, chweugain\" and \"140, saith ugain, etc.\", {CY_GPC}, «ugain», lists "
+    "ddec a daugain\" (153, from 1567); «pump»: \"chwech cant a phumb ar hugain\" (625, from 1693). SILVER: the other numbers from 110 "
+    f"to 199 follow the rule of 101. {CY_GRAMMAR} prints \"120, chwech ugain, chweugain\" and \"140, saith ugain, etc.\", {CY_GPC}, «ugain», lists "
     "«wyth ugain» (160) and «naw ugain» (180), and no source that was read prints 150")
+GA_GRAMMAR = ("Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; "
+              "Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf)")
+GA_COUNT = (f"{GA_GRAMMAR}, § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 "
+            "before one is a number before a noun: \"ceithre chéad; dhá chéad míle; naoi milliún déag; dhá bhilliún; ocht "
+            "mbilliún\"")
+GA_MUTATION = (f"{GA_COUNT}. § 9.3.1 (h) and (i), p. 145: aon, dhá, trí, ceithre, cúig and sé lenite the noun, and seacht, "
+               "ocht, naoi and deich eclipse it")
+GA_LARGE = (f"{GA_GRAMMAR}, § 9.2.3 (b), p. 144, the system of the counting numbers: \"úsáidtear an mhaoluimhir móide an "
+            "t-ainmfhocal lom (céad, míle, etc.) gan chlaochlú, e.g., 24,000 – fiche a ceathair míle\"; table 9E: \"74,048 "
+            "seachtó a ceathair míle, daichead a hocht\", \"116,104 céad a sé déag míle, céad a ceathair\"; § 9.2.2 (b): "
+            "\"fiche míle; tríocha milliún\". The CLDR rules write «fiche is ceithre mhíle» for 24000, which the grammar does not "
+            "print")
+GA_SEPARATOR = (f"{GA_GRAMMAR}, table 9D, p. 143: \"1,001 míle a haon\" and \"1,126 míle, céad fiche a sé\"; table 9E, p. 144: "
+                "\"74,048 seachtó a ceathair míle, daichead a hocht\"; table 9Z, p. 166, for 1/3,234,567: \"an trí mhilliún, dhá "
+                "chéad tríocha is ceithre mhíle, cúig chéad seasca seachtú cuid\", with a comma after «milliún» too. SILVER: a "
+                "last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. "
+                "§ 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\"")
+SW_WIKI = "Wikipedia ya Kiswahili, page «{page}» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_{file}.wikitext)"
+SW_REST = ("from 1001 to 9999 a last part below 100 follows «na», and a hundred keeps the comma of the CLDR rule \"1000: elfu ←←[, "
+           "→→];\". " + SW_WIKI.format(page="Ugaidi Kusini kwa Sahara", file="Ugaidi_Kusini_kwa_Sahara") + ": \"elfu mbili na sita "
+           "(2006)\", \"elfu mbili na kumi na moja (2011)\". " + SW_WIKI.format(page="Elfu", file="Elfu")
+           + ": \"Elfu moja na moja|1001\"")
+SW_FROM_10000 = ("the CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 "
+                 "to 9 there")
 
 
 def cy_and(gender: str, two: str, three: str, four: str) -> tuple:
@@ -157,7 +181,7 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
-# {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
+# {CLDR word: (word, source)}, rules that replace or join the CLDR rules ("rules": {rule set: [rule with its source]}), the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
 # of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])}, and notes on
 # the conversion. The rules of "rulesets" are a rule set that the XML lacks, or replace the rules of an XML rule set from
 # their first base value on; a "=#,##0=;" rule at the end stops the rule set there.
@@ -211,6 +235,37 @@ TABLE = {
                            "cardinal does")}},
     "fil": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
             "scale": ("short", "«bilyón» is 10^9 and «trilyón» 10^12, the short scale")},
+    "ga": {"cldr": 47, "cardinal": "spellout-numbering", "ordinal": None,
+           "scale": ("short", "«billiún» is 10^9 and «trilliún» 10^12, the short scale"),
+           "replace": {"a náid": ("náid", GA_GRAMMAR + ", § 9.2.1 (a), p. 142: \"Cuirtear an mhír a roimh uimhreacha ó 1–19\", "
+                                  "and table 9A: \"0–10 náid/neamhní, a haon, a dó, a trí\": the zero takes no particle"),
+                       "pointe": ("ponc", GA_GRAMMAR + ", § 9.7 (a), p. 168: \"1.7 – a haon ponc a seacht; 22.4 – fiche a dó "
+                                  "ponc a ceathair; 84.22 – ochtó a ceathair ponc a dó a dó\"")},
+           "rulesets": {
+               "spellout-numbering": (GA_SEPARATOR, [
+                   ("1000", "←%%thousands←[→%%last-part→];"), ("1000000", "←%%millions←[→%%last-part→];"),
+                   ("1000000000", "←%%billions←[→%%last-part→];"), ("1000000000000", "=#,##0=;")]),
+               "last-part": (GA_SEPARATOR, [("1", "' =%spellout-numbering=;"), ("20", "', =%spellout-numbering=;")]),
+               "spellout-cardinal-prefixpart": ("the calls read 2 to 19 only", [("20", "=#,##0=;")]),
+               "thousands": (f"{GA_MUTATION}. Table 9E, p. 144: \"13,452 trí mhíle dhéag, ceithre chéad caoga a dó\". From 20: "
+                             f"{GA_LARGE}", [
+                   ("1", "míle;"), ("2", "=%%spellout-cardinal-prefixpart= =%%thousand=;"),
+                   ("11", "=%%spellout-cardinal-prefixpart= =%%thousand= dhéag;"), ("20", "=%spellout-numbering= míle;")]),
+               "millions": (f"{GA_MUTATION}. Table 9C, p. 143: \"5,000,000 cúig mhilliún\". From 20: {GA_LARGE}", [
+                   ("1", "milliún;"), ("2", "=%%spellout-cardinal-prefixpart= =%%million=;"),
+                   ("11", "=%%spellout-cardinal-prefixpart= =%%million= déag;"), ("20", "=%spellout-numbering= milliún;")]),
+               "billions": (f"{GA_MUTATION}. Table 9C, p. 143: \"17,000,000,000 seacht mbilliún déag\". The CLDR rules write "
+                            f"«billiún» with no mutation. From 20: {GA_LARGE}", [
+                   ("1", "billiún;"), ("2", "=%%spellout-cardinal-prefixpart= =%%billion=;"),
+                   ("11", "=%%spellout-cardinal-prefixpart= =%%billion= déag;"), ("20", "=%spellout-numbering= billiún;")]),
+               "billion": (GA_MUTATION, [("1", "bhilliún;"), ("7", "mbilliún;"), ("11", "→→;")])},
+           "maximum": {"cardinal": ("999999999999", GA_GRAMMAR + ", § 9.2.2, p. 143, names céad, míle, milliún and billiún, "
+                                    "and no word above them, so the cardinal stops at 10^12 - 1")},
+           "note": ("The rule set is the counting form, the number with no noun: " + GA_GRAMMAR + ", § 9.2, p. 142: \"Tugtar "
+                    "maoluimhir ar uimhir a úsáidtear i gcomhaireamh lom\", \"a haon; a trí déag\". Tables 9A, 9B and 9D print "
+                    "the same words as the CLDR rules from 1 to 999. From 10000 to 19999 the grammar prints two systems, and the "
+                    "block has the one of CLDR, \"trí mhíle dhéag\" and not \"trí déag míle\". The numbers before a noun (dhá, "
+                    "ceithre) are no part of the block. The XML has no ordinal rule set")},
     "hy": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
            "scale": ("long", "«միլիար» is 10^9 and «բիլիօն» 10^12, the long scale")},
     "ka": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
@@ -301,6 +356,16 @@ TABLE = {
                       {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": SR_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\".")},
+    "sw": {"cldr": 47, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
+           "rules": {
+               "spellout-cardinal": [{"value": "1000", "text": "elfu ←←[→%%thousand-rest→];", "source": SW_REST},
+                                     {"value": "10000", "radix": "1000", "text": "elfu ←←[, →→];", "source": SW_FROM_10000}],
+               "thousand-rest": [{"value": "1", "text": "' na =%spellout-cardinal=;"},
+                                 {"value": "100", "text": "', =%spellout-cardinal=;"}]},
+           "onp_words": (r"(elfu (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))(?:,| na) (?!mia)", SW_REST),
+           "note": ("%spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which "
+                    "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
+                    "class")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
 }
 
@@ -408,7 +473,9 @@ def convert_rules(lang: str, name: str, rules: list[dict]) -> list[dict]:
         new = {"value": rule["value"], "text": convert_text(lang, rule["text"])}
         if "radix" in rule:
             new["radix"] = radix(rule)
-        sources = [APOSTROPHE] if rule["text"].startswith("'") else []
+        sources = [rule["source"][0].upper() + rule["source"][1:] + "."] if "source" in rule else []
+        if rule["text"].startswith("'"):
+            sources.append(APOSTROPHE)
         if "radix" in rule and str(new["radix"]) != rule["radix"]:
             sources.append(RADIX.format(radix=rule["radix"]))
         if rule["value"] != "-x" and rolls_back(numbers, numbers.index(rule)):
@@ -491,10 +558,17 @@ def block(lang: str) -> dict:
     entry, xml, cldr = TABLE[lang], rule_sets(lang), read_xml(lang)
     roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
         variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
+    for name, extra in entry.get("rules", {}).items():
+        own = {rule["value"] for rule in extra}
+        kept = [rule for rule in xml.get(name, []) if rule["value"] not in own] + extra
+        xml[name] = sorted(kept, key=lambda rule: int(rule["value"]) if rule["value"].isdigit() else -1)
     names = reached(xml, roots)
     rulesets = {}
     for name in names:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
+        if name in entry.get("rules", {}):
+            source = (f"{source}; the rules with a source of their own replace or join the CLDR rules" if any("source" in rule for rule in xml[name])
+                      else "Not a CLDR rule set. It holds the text between the thousands and the rest of a number")
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]
         if name in entry.get("rulesets", {}):
