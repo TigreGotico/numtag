@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.2a1](https://github.com/TigreGotico/numtag/tree/4.41.2a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a3...4.41.2a1)
+
+**Merged pull requests:**
+
+- fix: keep the count of one in sv, nn and nl ordinals, and read and write Greek part words [\#1003](https://github.com/TigreGotico/numtag/pull/1003) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.1a3](https://github.com/TigreGotico/numtag/tree/4.41.1a3) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a2...4.41.1a3)
@@ -712,7 +720,6 @@
 **Merged pull requests:**
 
 - docs: errors page, rulings by topic and language, index and navigation [\#690](https://github.com/TigreGotico/numtag/pull/690) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: spell\(first=True\) and spell\(variant=...\), a faster writer [\#689](https://github.com/TigreGotico/numtag/pull/689) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a1](https://github.com/TigreGotico/numtag/tree/3.0.1a1) (2026-12-06)
 
