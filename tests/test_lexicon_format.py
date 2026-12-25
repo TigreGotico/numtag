@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 78)
+        self.assertEqual(len(NAMES), 79)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 36, 0, "37", None):
+        for version in (25, 38, 0, "37", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 37"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 39"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -272,6 +272,19 @@ class TestVersion(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "before_decimals"):
             load.__wrapped__("variant")
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_cued_and_next_place_are_keys_of_a_value_entry(self):
+        for key in ("cued", "next_place"):
+            variants = Variants(self)
+            data = _file("vi")
+            four = next(e for e in data["entries"] if e["word"] == "tư")
+            self.assertTrue(four[key] and four["bound"])
+            half = next(e for e in data["entries"] if e["role"] == "half")
+            half[key] = True
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, key):
+                load.__wrapped__("variant")
+            self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
 
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)

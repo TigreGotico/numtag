@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-251 strict xfails name 122 open issues.
+275 strict xfails name 123 open issues.
 
 ### ar
 
@@ -353,6 +353,26 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `prieš dvejus metus` | `[('dvejus', '2', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_dvejus` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `treji metai` | `[('treji', '3', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_treji` |
 
+### lv
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divi ar pus` | `[('divi ar pus', '2.5', 'fraction')]` | `[('divi', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pus` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `sešus ar pusi gadus` | `[('sešus ar pusi', '6.5', 'fraction')]` | `[('sešus', '6', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pusi` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `viens vesels un trīs ceturtdaļas` | `[('viens vesels un trīs ceturtdaļas', '1.75', 'fraction')]` | `[('viens', '1', 'cardinal'), ('trīs ceturtdaļas', '0.75', 'fraction')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_mixed_number_with_vesels` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `5 simts eiro` | `[('5 simts', '500', 'cardinal')]` | `[('simts', '100', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_digits_before_simts` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `miljonu divsimt piecdesmit tūkstošu` | `[('miljonu divsimt piecdesmit tūkstošu', '1250000', 'cardinal')]` | `[('divsimt piecdesmit tūkstošu', '250000', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_miljonu_before_a_longer_count_of_a_scale_word` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `miljonu piecsimt tūkstošu` | `[('miljonu piecsimt tūkstošu', '1500000', 'cardinal')]` | `[]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_miljonu_before_a_smaller_scale_word` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `nopelnīja miljonu piecos gados` | `[('miljonu', '1000000', 'cardinal'), ('piecos', '5', 'cardinal')]` | `[('piecos', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_miljonu_before_a_time_phrase` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `miljonu un piecsimt tūkstošu` | `[('miljonu un piecsimt tūkstošu', '1500000', 'cardinal')]` | `[('piecsimt tūkstošu', '500000', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_miljonu_un_and_a_smaller_scale_word` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `samaksāja simtu trīs dienās` | `[('simtu', '100', 'cardinal'), ('trīs', '3', 'cardinal')]` | `[('simtu trīs', '103', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_simtu_before_a_count_of_days_with_no_ending` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `simtu divu gadu laikā` | `[('simtu', '100', 'cardinal'), ('divu', '2', 'cardinal')]` | `[('divu', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_simtu_before_a_unit_in_another_case` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `samaksāja simtu desmit dienās` | `[('simtu', '100', 'cardinal'), ('desmit', '10', 'cardinal')]` | `[('simtu desmit', '110', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_simtu_before_ten_days` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `spell('1', first=True, form='ordinal')` | `no error` | `UnsupportedFormError: lv: no ordinal form` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_spell_writes_an_ordinal` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divtūkstošais` | `[('divtūkstošais', '2000', 'ordinal')]` | `[]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_the_ordinal_of_a_compound_thousand` |
+| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `vienu miljonu piecos gados` | `[('vienu miljonu', '1000000', 'cardinal'), ('piecos', '5', 'cardinal')]` | `[('vienu miljonu piecos', '1000005', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_vienu_miljonu_before_a_time_phrase` |
+
 ### mt
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -520,13 +540,22 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba đi làm` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `gọi cho ba` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai chục mấy` | `[]` | `[('hai chục', '20', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một trăm mấy` | `[]` | `[('một trăm', '100', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm ba bữa` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phải suy nghĩ cho thật chín rồi hãy làm` | `[]` | `[('chín', '9', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một vạn` | `['10000']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ông ba` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `3 triệu 5` | `['3500000']` | `['3000000', '5'] from [('3 triệu', '3000000'), ('5', '5')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `băm sáu` | `['36']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai tháng rưỡi` | `['2.5']` | `['2'] from [('hai', '2')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hăm sáu` | `['26']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không` | `['0']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `thứ năm` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `âm năm` | `['-5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ chiều` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `trăm sáu` | `['160']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 
 ### zh
 

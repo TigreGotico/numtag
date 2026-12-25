@@ -388,7 +388,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
                   and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
                        or _gaps_marked(lexicon, run[start:p.end])
                        or _abbreviated_place(lexicon, run[start:p.end])
-                       and _gaps_marked(lexicon, run[start:p.end - 1]))]
+                       and _gaps_marked(lexicon, run[start:p.end - 1]))
+                  and not _ends_in_a_name(lexicon, run, start, p.end)]
         # a number starts and ends at the edges of a word, never inside one
         if not parses or run[i].glued:
             i += 1
@@ -549,6 +550,15 @@ def place_of(lexicon: Lexicon, word: str) -> int | None:
     return None
 
 
+def _ends_in_a_name(lexicon: Lexicon, run: list[Token], start: int, end: int) -> bool:
+    """True when the last word of a number of several words starts a name: vi "mười triệu tư liệu" holds 10^7 and "tư liệu"
+    (documents)."""
+    words = [word for token in run[start:end] for word in token.norm.split("-")]
+    return len(words) > 1 and any(
+        words[-1] == name[0] and tuple(t.norm for t in run[end:end + len(name) - 1]) == name[1:]
+        for name in lexicon.names_after_number)
+
+
 def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
     """The place of the word before a last lone digit that takes the next
     lower place: zh "一百五" gives 2, as 五 stands for 50."""
@@ -556,8 +566,6 @@ def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
         return None
     # where no space stands between words, a space before the digit starts a new number: "一百 五" is 100 and 5
     if words[-1].gap.isspace() and not lexicon.word_spaces:
-        return None
-    if words[-1].norm.split("-")[0] in lexicon.joiners:  # vi "một trăm lẻ năm" is 105, with "lẻ-năm" as one entry
         return None
     if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
         return None

@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 37
+FORMAT_VERSION = 39
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -183,8 +183,12 @@ class Entry:
     # Italian "secondo" ("ventiduesimo"). Only a hyphen joins it to a
     # number before it: ICU 78 wrote the Catalan 22nd "vint-i-segon".
     standalone: bool = False
-    # vi "năm" (5, also "year"): a ``bound`` unit that also stands before a decimal marker.
+    # vi "năm" (5, also "year"): a ``bound`` unit that also stands before a decimal marker, and after a joiner in a number.
     before_decimals: bool = False
+    # A ``bound`` unit that is also a number alone where a cue of ``context`` says so, and after an ordinal particle.
+    cued: bool = False
+    # vi "tư" (4): a ``bound`` unit that stands only for the place below the word before it: "bốn tư" 44, "trăm tư" 140.
+    next_place: bool = False
     # The cues of the words around a lone word, in order: the first that
     # matches decides it ("segundo o relatório" is no number).
     context: tuple[Cue, ...] = ()
@@ -288,6 +292,8 @@ class Lexicon:
     # fa "سه شنبه" (Tuesday): a name whose first word is a number word, and
     # that names no number.
     number_names: tuple[tuple[str, ...], ...]
+    # vi "tư liệu" (documents), "triệu phú" (millionaire): a name whose first word ends no number of several words.
+    names_after_number: tuple[tuple[str, ...], ...]
     # Words as written that are ordinals where they stand alone and counts
     # inside a longer number (he "השני").
     lone_ordinals: frozenset[str]
@@ -790,6 +796,7 @@ DEFAULT_WORDS = {
     "denominator_suffix": [],
     "denominator_first_particle": [],
     "number_name": [],
+    "name_after_number": [],
     "lone_ordinal": [],
     "percent_before": [],
     "digit_suffix_mark": [],
@@ -892,7 +899,7 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
                         "ordinal", "final", "gender", "plural", "ambiguous", "part"))
 _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
                             "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
-                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals",
+                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals", "cued", "next_place",
                             "number_after", "context", "initial"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
@@ -1232,7 +1239,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             after_article=spec.get("after_article", False),
                             weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
                             standalone=spec.get("standalone", False),
-                            before_decimals=spec.get("before_decimals", False), **facts))
+                            before_decimals=spec.get("before_decimals", False),
+                            cued=spec.get("cued", False), next_place=spec.get("next_place", False), **facts))
         elif role in SCALE_ROLES:
             facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
                          weak_alone=spec.get("weak_alone", False))
@@ -1316,6 +1324,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         number_nouns=frozenset(words["number_noun"]),
         lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
         number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
+        names_after_number=tuple(tuple(fold(w) for w in p.split()) for p in words["name_after_number"]),
         percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
         articles=frozenset(words["article_one"]),
         of_words=frozenset(words["of"]),

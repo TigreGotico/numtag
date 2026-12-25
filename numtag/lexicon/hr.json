@@ -1,5 +1,5 @@
 {
-  "format_version": 37,
+  "format_version": 39,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF hr renders 10^9 as \"jedna milijarda\" and 10^12 as \"jedan bilijun\": Croatian counts in the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issues 748 and 885: \"nula petina\" is 0/5 and \"pet tisuća devetina\" 5000/9, as \"tri petine\" is 3/5."},

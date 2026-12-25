@@ -133,12 +133,6 @@
    "share": 97.7
   },
   {
-   "lang": "vi",
-   "spellings": 281,
-   "failures": 4,
-   "share": 98.6
-  },
-  {
    "lang": "bn",
    "spellings": 379,
    "failures": 5,
@@ -149,6 +143,12 @@
    "spellings": 335,
    "failures": 3,
    "share": 99.1
+  },
+  {
+   "lang": "vi",
+   "spellings": 281,
+   "failures": 2,
+   "share": 99.3
   },
   {
    "lang": "az",
@@ -320,6 +320,12 @@
   },
   {
    "lang": "lt",
+   "spellings": 216,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "lv",
    "spellings": 216,
    "failures": 0,
    "share": 100.0

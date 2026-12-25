@@ -1,5 +1,5 @@
 {
-  "format_version": 37,
+  "format_version": 39,
   "settings": {
     "scale": {"value": "long", "source": "CLDR 48 RBNF hu %spellout-cardinal, ICU 78 rendering of 1000000000: \"egymilliárd\"; CLDR 48 RBNF hu %spellout-cardinal, ICU 78 rendering of 1000000000000: \"egybillió\"; CLDR 48 RBNF hu %spellout-cardinal, ICU 78 rendering of 1000000000000000: \"egybilliárd\": 'milliárd' is 10^9 and 'billió' 10^12, the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issues 761 and 808: \"nulla ötöd\" is 0/5 and \"ezeregy harmad\" 1001/3, as \"huszonegy harmad\" is 21/3."},

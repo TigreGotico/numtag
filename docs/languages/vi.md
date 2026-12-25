@@ -52,14 +52,15 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 | Class | Words | Source |
 |---|---|---|
 | Units | "một" to "chín" (1 to 9) without "năm" (5) | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ |
-| Units after a ten | "mốt" (1), "tư" (4), "lăm" and "nhăm" (5) | CLDR 47 RBNF `vi`, `%%teen`, `%%x-ty`, Soha Tra Từ, «lăm», «mốt», «tư», vtudien.com, «nhăm» |
-| 5 in a longer number | "năm" before "mươi", "chục", "trăm" or a scale word, and beside "phẩy". "lẻ năm" and "linh năm" after a hundred | CLDR 47 RBNF `vi`, `%spellout-cardinal`, `%%after-hundred`, vtudien.com, «trăm» |
-| Tens | "mười" (10), alone or before a unit. "mươi" after a unit ("hai mươi"). "chục" ("hai chục") | CLDR 47 RBNF `vi`: `10: mười[ →%%teen→];`, `20: ←← mươi[ →%%x-ty→];`, Soha Tra Từ, «chục» |
-| Places | "trăm" (100), "nghìn" and "ngàn" (1000), "triệu" (10^6), "tỷ" and "tỉ" (10^9), each after a count | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ, «nghìn», «ngàn», «tỉ» |
+| Units after another number word | "mốt" (1), "tư" (4), "lăm" and "nhăm" (5): "hai mươi mốt" (21), "bốn tư" (44), "năm trăm tư" (540) | CLDR 47 RBNF `vi`, `%%teen`, `%%x-ty`, Soha Tra Từ, «lăm», «mốt», «tư», vtudien.com, «nhăm» |
+| 5 in a longer number | "năm" before "mươi", "chục", "trăm" or a scale word, and beside "phẩy". "lẻ năm" and "linh năm" after a hundred or a scale word. "thứ năm" (5th) | CLDR 47 RBNF `vi`, `%spellout-cardinal`, `%%after-hundred`, vtudien.com, «trăm» |
+| Tens | "mười" (10), alone or before a unit. "mươi" and "chục" after a unit: "hai mươi" and "hai chục" (20), "một trăm hai chục" (120) | CLDR 47 RBNF `vi`: `10: mười[ →%%teen→];`, `20: ←← mươi[ →%%x-ty→];`, Soha Tra Từ, «chục» |
+| Places | "trăm" (100), "nghìn" and "ngàn" (1000), "vạn" (10^4), "triệu" (10^6), "tỷ" and "tỉ" (10^9), each after a count | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ, «nghìn», «ngàn», «vạn», «tỉ» |
 | Empty places | "lẻ" and "linh" before a unit. "không trăm" after the thousands | CLDR 47 RBNF `vi`, `%%after-hundred`, `%%after-thousand-or-more`, Soha Tra Từ, «linh» |
 | Ordinals | "thứ" before a number. "thứ nhất", "thứ nhì", "thứ tư" | CLDR 47 RBNF `vi`, `%spellout-ordinal`, Soha Tra Từ, «thứ» |
 | Minus | "âm" | CLDR 47 RBNF `vi`: `-x: âm →→;`, Soha Tra Từ, «âm» |
 | Short form | A digit after "trăm" or a scale word takes the next lower place: "ba trăm bảy" (370), "một nghìn hai" (1200) | Soha Tra Từ, «ba»: "ba trăm bảy (ba trăm bảy mươi)" |
+| Half | "rưỡi" and "rưởi" after a number: half of the last place word: "một trăm rưỡi" (150), "một triệu rưỡi" (1500000) | vtudien.com, «rưởi»: "để chỉ một nửa của mỗi số ấy" |
 | Decimal word | "phẩy" | CLDR 47 RBNF `vi`: `x.x: ←← phẩy →→;`, Soha Tra Từ, «phẩy» |
 
 ```python
@@ -72,11 +73,17 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 
 ## Homographs
 
-"năm" is 5 and the noun "year". "không" is 0 and the negation. "mốt", "tư" and "lăm" are also other words. None of them reads alone. "năm" reads before a scale word and beside "phẩy", and "không" reads beside "phẩy". So "năm 2026" holds 2026 only, and "hai mươi năm" (twenty years) is 20.
+"năm" is 5 and the noun "year". "không" is 0 and the negation. "mốt", "tư" and "lăm" are also other words. None of them reads alone. "năm" reads inside a longer number, and "không" reads beside "phẩy". So "năm 2026" holds 2026 only, and "hai mươi năm" (twenty years) is 20. Before a scale word "năm" is the number: "một trăm năm nghìn" is 105000. "Linh năm nay" (Linh, this year) and "bán lẻ năm 2026" (retail in 2026) hold no 5.
+
+"thứ năm" is the fifth, and "số tư" is number 4. "số năm" is number 5 and also "the number of years", so "năm" has the confidence 0.4 there. So a menu choice in the words "số năm" reads 5 only for a caller that accepts the confidence 0.4.
 
 A decimal that ends in "năm" after another decimal has two meanings. "ba phẩy hai năm" is 3.25, and also 3.2 years. It reads as 3.25 with the confidence 0.4.
 
-"ba" is 3 and also "father". It is no number before "mẹ", "má", "tôi" and "ơi". "ba em" is three younger siblings and also "my father", so "ba" has the confidence 0.4 there. "chín" is 9 and also "ripe" or "cooked". It is no number after a food such as "cơm" or "cam". "Ba Lan" (Poland), "Ba Đình" and "Hai Bà Trưng" are names.
+"ba" is 3 and also "father". It is no number before "mẹ", "má", "tôi" and "ơi". "ba em" is three younger siblings and also "my father", so "ba" has the confidence 0.4 there. "chín" is 9 and also "ripe" or "cooked". It is no number after a food such as "cơm" or "cam". "Ba Lan" (Poland), "Ba Vì", "Ba Đình" and "Hai Bà Trưng" are names, and "ba ba" (a turtle), "ba rọi" (pork belly) and "chín muồi" (fully ripe) are compounds. "ba lô" is a backpack and also three lots, and "ba chỉ" is pork belly and also three chỉ of gold, so "ba" has the confidence 0.4 there.
+
+A number word after "anh", "chị", "cô", "dì", "bác", "chú" or "cậu" is a birth order and can also be a count. "anh hai" is the eldest brother, and "cho anh hai vé" gives a man two tickets. The word has the confidence 0.4, but before "tuổi" (years of age) it is sure.
+
+A number does not end in the first word of a name: "mười triệu tư liệu" holds 10000000 and "tư liệu" (documents), and "ba triệu phú" (three millionaires) holds 3.
 
 A phrase for an amount with no exact number gives no number: "vài ba người" (a few people), "một số người" (some people), "mười mấy người" (ten and some people).
 
@@ -93,16 +100,25 @@ A phrase for an amount with no exact number gives no number: "vài ba người" 
 [('ba phẩy hai năm', '3.25', 0.4)]
 >>> [(m.text, m.value) for m in tag_numbers("ba trăm bảy", "vi")]
 [('ba trăm bảy', '370')]
+>>> [(m.text, m.value) for m in tag_numbers("một trăm hai chục", "vi")]
+[('một trăm hai chục', '120')]
+>>> [(m.text, m.value) for m in tag_numbers("ba triệu tư", "vi")]
+[('ba triệu tư', '3400000')]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("chọn số năm", "vi")]
+[('năm', '5', 0.4)]
 >>> tag_numbers("ba tôi đi làm", "vi")
 []
 ```
 
 ## Limits
 
-- "năm" alone is no 5 and "không" alone is no 0. So "năm người" and "thứ năm" give no number.
-- The short forms with no "mươi" are not in the lexicon: "hai mốt" (21).
+- "năm" alone is no 5 and "không" alone is no 0. So "năm người" (five people) gives no number.
+- "trăm" and a scale word need a count: "trăm sáu" (160) gives 6. "hăm" (20) and "băm" (30) are not in the lexicon.
+- A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
+- "một trăm mấy" (a hundred and some) gives 100.
+- "một trăm ba lô" is 130 lots and also 100 backpacks. It reads 130.
 - "ba" and "chín" read as numbers in a sentence with none of the listed words beside them: "gọi cho ba" (call father) gives 3.
-- "vạn" (10^4), "rưỡi" (a half) and fractions are not in the lexicon. `spell("1/3", "vi")` raises `UnsupportedFormError`.
+- Fractions with "phần" are not in the lexicon: "ba phần tư" (3/4) gives 3. `spell("1/3", "vi")` raises `UnsupportedFormError`.
 - A weekday name is the ordinal word ("thứ hai" is Monday), and the reader gives the ordinal.
 
 [../known-defects.md](../known-defects.md) lists wrong Vietnamese readings and spellings, with their issues. The list is not complete.

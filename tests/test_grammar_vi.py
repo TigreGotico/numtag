@@ -123,8 +123,7 @@ ORDINALS = {1: "thứ nhất", 2: "thứ nhì", 3: "thứ ba", 4: "thứ tư", 5
 @pytest.mark.parametrize("n, text", ORDINALS.items())
 def test_an_ordinal_is_written_and_read(n, text):
     assert first(str(n), form=SpokenForm.ORDINAL) == text
-    if n != 5:  # the reader misses "thứ năm" (#983)
-        assert vi(text) == [(text, str(n), O)]
+    assert vi(text) == [(text, str(n), O)]
 
 
 def test_the_ordinal_of_two_has_a_variant_with_hai():
@@ -169,10 +168,10 @@ def test_nam_the_number_five():
     assert vi("năm mươi ba") == [("năm mươi ba", "53", C)]  # Soha Tra Từ, «ba»
 
 
-# Soha Tra Từ: «ba» "(Phương ngữ) cha": "thưa ba con đi học!"; «hai»: "anh Hai", "chị Hai"; «tám»: "gạo tám", "cơm tám";
+# Soha Tra Từ: «ba» "(Phương ngữ) cha": "thưa ba con đi học!"; «tám»: "gạo tám", "cơm tám";
 # «chín»: "nồi khoai đã chín"; «tư»: "chuyện đời tư"; «mốt»: "chạy theo mốt"; «không»: "không ai". vtudien.com, «không»:
 # "Nó không đến".
-@pytest.mark.parametrize("text", ["thưa ba con đi học!", "anh Hai", "chị Hai", "gạo tám", "cơm tám", "nồi khoai đã chín",
+@pytest.mark.parametrize("text", ["thưa ba con đi học!", "gạo tám", "cơm tám", "nồi khoai đã chín",
                                   "chuyện đời tư", "chạy theo mốt", "Nó không đến", "năm nay"])
 def test_a_common_word_is_no_number(text):
     assert vi(text) == []
@@ -213,12 +212,17 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     assert sure("một phẩy năm", "vi") == [("một phẩy năm", "1.5", 1.0)]
 
 
-# Soha Tra Từ, «năm»: "nhà có năm người"; «vạn»: "mua một vạn gạch".
+# Soha Tra Từ, «năm»: "nhà có năm người"; «không»: "số không". vtudien.com: «trăm», «sáu» "Trăm sáu"; «hăm» "Hăm lăm, hăm sáu"; «băm»
+# "Hà Nội băm sáu phố phường"; «rưỡi» "Hai tháng rưỡi".
 @pytest.mark.parametrize("text, values", [
     pytest.param("nhà có năm người", ["5"], id="lone năm"),
-    pytest.param("âm năm", ["-5"], id="lone năm after âm"),
-    pytest.param("thứ năm", ["5"], id="năm after thứ"),
-    pytest.param("một vạn", ["10000"], id="vạn"),
+    pytest.param("không", ["0"], id="lone không"),
+    pytest.param("năm giờ chiều", ["5"], id="năm before a noun"),
+    pytest.param("trăm sáu", ["160"], id="trăm with no count"),
+    pytest.param("hăm sáu", ["26"], id="hăm"),
+    pytest.param("băm sáu", ["36"], id="băm"),
+    pytest.param("hai tháng rưỡi", ["2.5"], id="rưỡi after a noun"),
+    pytest.param("3 triệu 5", ["3500000"], id="digits in the short form"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
@@ -226,7 +230,8 @@ def test_a_number_that_the_reader_misses(text, values):
 
 
 # vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "phải suy nghĩ cho thật chín rồi hãy làm"; vtudien.com, «năm ba»: "Vài ba".
-@pytest.mark.parametrize("text", ["gọi cho ba", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa"])
+@pytest.mark.parametrize("text", ["gọi cho ba", "ba nói", "ba đi làm", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
+                                  "một trăm mấy", "hai chục mấy", "ông ba"])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes a common word for a number")
 def test_a_common_word_that_the_reader_takes_for_a_number(text):
     assert vi(text) == []
@@ -278,3 +283,133 @@ def test_a_text_with_no_tone_marks_reads_no_number():
 def test_digits_with_the_marks_of_the_language():
     assert vi("1.234.567") == [("1.234.567", "1234567", C)]
     assert vi("3,14") == [("3,14", "3.14", "decimal")]
+
+
+# Soha Tra Từ, «chục»: "số gộp chung mười đơn vị làm một"; English Wikipedia: "hai mươi • hai chục". So a digit and "chục" are a
+# ten: 100 + 20. "mười hai chục" is twelve tens.
+@pytest.mark.parametrize("text, value", [
+    ("một trăm hai chục", "120"), ("ba trăm hai chục", "320"), ("hai trăm năm chục", "250"), ("hai trăm ba chục nghìn", "230000"),
+    ("một triệu hai chục nghìn", "1020000"), ("mười hai chục", "120"), ("một trăm chục", "1000"), ("một chục", "10"),
+])
+def test_a_digit_and_chuc_are_a_ten(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+def test_chuc_takes_no_unit_after_it():
+    assert vi("giá hai chục năm trăm") == [("hai chục", "20", C), ("năm trăm", "500", C)]
+
+
+# "năm" is the count of the scale word after it, as "bảy" is in "hai trăm bảy nghìn" (207000), and else it is the year.
+@pytest.mark.parametrize("text, value", [
+    ("một trăm năm nghìn", "105000"), ("một trăm năm triệu", "105000000"), ("năm trăm năm nghìn", "505000"),
+    ("một triệu năm trăm năm nghìn", "1505000"), ("hai trăm bảy nghìn", "207000"), ("hai mươi năm nghìn", "25000"),
+])
+def test_nam_before_a_scale_word_goes_on_the_number(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+@pytest.mark.parametrize("text, number, value", [
+    ("một trăm năm nữa", "một trăm", "100"), ("một trăm năm trước", "một trăm", "100"), ("bốn nghìn năm lịch sử", "bốn nghìn", "4000"),
+    ("hai mươi năm", "hai mươi", "20"),
+])
+def test_nam_after_a_round_number_is_the_year(text, number, value):
+    assert vi(text) == [(number, value, C)]
+
+
+# Soha Tra Từ: «mốt» "hai mốt (hai mươi mốt)", "hai trăm mốt (hai trăm mười)", "ba nghìn mốt"; «tư» "bốn tư (bốn mươi bốn)"; «lăm»
+# "bốn lăm"; «chín» "chín sáu (kng; chín mươi sáu)"; «hai» "ba vạn hai (ba mươi hai nghìn)". vtudien.com: «tư» "Một trăm tư"; «nhăm»
+# "Hai nhăm".
+@pytest.mark.parametrize("text, value", [
+    ("hai mốt", "21"), ("hai trăm mốt", "210"), ("ba nghìn mốt", "3100"), ("bốn tư", "44"), ("một trăm tư", "140"), ("năm trăm tư", "540"),
+    ("ba triệu tư", "3400000"), ("một trăm tư nghìn", "140000"), ("bốn lăm", "45"), ("hai nhăm", "25"), ("hai lăm nghìn", "25000"),
+    ("bốn trăm hai lăm", "425"), ("một nghìn chín trăm bảy lăm", "1975"), ("một trăm năm lăm", "155"),
+])
+def test_a_changed_digit_keeps_the_place_of_the_short_form(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+# vtudien.com, «rưởi»: "để chỉ một nửa của mỗi số ấy: Một trăm rưởi; Một triệu rưởi"; «rưỡi»: "Một chục rưỡi".
+@pytest.mark.parametrize("text, value", [
+    ("một trăm rưởi", "150"), ("một triệu rưỡi", "1500000"), ("hai nghìn rưỡi", "2500"), ("một chục rưỡi", "15"), ("một vạn rưỡi", "15000"),
+    ("hai trăm rưỡi nghìn", "250000"),
+])
+def test_a_half_after_a_place_word_is_half_of_it(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+# Soha Tra Từ: «vạn» "số đếm, bằng mười nghìn"; «hai» "ba vạn hai (ba mươi hai nghìn)". vtudien.com, «bảy»: "Hai vạn bảy".
+@pytest.mark.parametrize("text, value", [("một vạn", "10000"), ("ba vạn hai", "32000"), ("hai vạn bảy", "27000"), ("ba vạn chín nghìn", "39000")])
+def test_van_is_ten_thousand(text, value):
+    assert sure(text, "vi") == [(text, value, 1.0)]
+
+
+def test_van_with_no_count_is_no_number():
+    assert vi("hàng vạn cán bộ") == []  # vtudien.com, «vạn»
+
+
+# vtudien.com: «lẻ» "Hai trăm lẻ năm", "Mua lẻ, bán lẻ", "Tiền lẻ"; «linh» "Linh thiêng". Linh is also a given name.
+@pytest.mark.parametrize("text, expected", [
+    ("hai trăm lẻ năm", [("hai trăm lẻ năm", "205", C)]),
+    ("một nghìn không trăm linh năm", [("một nghìn không trăm linh năm", "1005", C)]),
+    ("hai nghìn lẻ năm", [("hai nghìn lẻ năm", "2005", C)]),
+    ("một trăm lẻ năm nghìn", [("một trăm lẻ năm nghìn", "105000", C)]),
+    ("Linh năm nay hai mươi tuổi", [("hai mươi", "20", C)]),
+    ("bán lẻ năm 2026", [("2026", "2026", C)]),
+    ("tâm linh năm nay", []),
+    ("số lẻ năm", []),
+    ("tiền lẻ năm nghìn", [("năm nghìn", "5000", C)]),
+])
+def test_a_joiner_and_nam_read_only_inside_a_number(text, expected):
+    assert vi(text) == expected
+
+
+# vtudien.com: «ba rọi», «ba ba», «ba hoa», «ba gai», «chín muồi», «chín suối», «chín tới», «ba lô», «ba chỉ», «ba gác», «tư nhân», «tư liệu», «tư vấn».
+# Vietnamese Wikipedia: Ba Vì, Ba Tri, Ba Tơ, Ba Tư (Iran).
+@pytest.mark.parametrize("text", ["thịt ba rọi", "con ba ba", "ăn nói ba hoa", "anh chàng ba gai", "điều kiện đã chín muồi", "hồn về chín suối",
+                                  "cơm mới chín tới", "đeo ba lô", "thịt ba chỉ", "xe ba gác", "núi Ba Vì", "nước Ba Tư", "Ba Tri", "Ba Tơ",
+                                  "ba và mẹ", "ba của tôi", "số tư nhân", "năm bảy ngày", "sinh viên năm tư"])
+def test_a_compound_and_a_place_name_are_no_number(text):
+    assert vi(text) == []
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("ba quả táo", [("ba", "3", 1.0)]),
+    ("tháng chín tới", [("chín", "9", 1.0)]),
+    ("ba lô hàng", [("ba", "3", 0.4)]),  # three lots, and also a backpack
+    ("ba chỉ vàng", [("ba", "3", 0.4)]),  # three chỉ of gold, and also pork belly
+    ("căn bậc ba của 27", [("ba", "3", 1.0), ("27", "27", 1.0)]),
+    ("năm bảy lăm", [("bảy lăm", "75", 1.0)]),
+])
+def test_the_number_beside_a_compound_stays(text, expected):
+    assert sure(text, "vi") == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("mười triệu tư liệu", [("mười triệu", "10000000", C)]),
+    ("hai mươi tư vấn viên", [("hai mươi", "20", C)]), ("hai mươi tư nhân viên", [("hai mươi tư", "24", C)]),
+    ("in tám mươi tư bản", [("tám mươi tư", "84", C)]), ("ba triệu phú", [("ba", "3", C)]),
+    ("hai tỷ lệ", [("hai", "2", C)]), ("triệu phú", []), ("tỷ lệ", []),
+])
+def test_a_number_does_not_end_in_the_first_word_of_a_name(text, expected):
+    assert vi(text) == expected
+
+
+# vtudien.com, «ba»: "Thứ ba: Anh Ba, anh Tư"; «hai»: "Bác hai". The word is a birth order, and in "cho anh hai vé" a count.
+@pytest.mark.parametrize("text, word, value", [("anh hai", "hai", "2"), ("chị hai", "hai", "2"), ("bác hai", "hai", "2"), ("anh ba", "ba", "3"),
+                                               ("cô ba", "ba", "3"), ("dì ba", "ba", "3"), ("anh sáu", "sáu", "6"), ("chú bảy", "bảy", "7")])
+def test_a_birth_order_name_is_not_sure(text, word, value):
+    assert sure(text, "vi") == [(word, value, 0.4)]
+
+
+def test_the_age_after_a_kinship_word_is_sure():
+    assert sure("anh ba tuổi", "vi") == [("ba", "3", 1.0)]
+
+
+# A choice from a menu. "số năm" is also "the number of years".
+@pytest.mark.parametrize("text, expected", [
+    ("số ba", [("ba", "3", 1.0)]), ("số tư", [("tư", "4", 1.0)]), ("chọn số năm", [("năm", "5", 0.4)]),
+    ("cái thứ năm", [("thứ năm", "5", 1.0)]), ("số năm kinh nghiệm", []), ("thứ năm mươi", [("thứ năm mươi", "50", 1.0)]),
+    ("tháng tư", [("tư", "4", 1.0)]), ("âm năm", [("âm năm", "-5", 1.0)]), ("lịch âm năm 2026", [("2026", "2026", 1.0)]),
+])
+def test_five_and_four_after_a_word_that_names_a_number(text, expected):
+    assert sure(text, "vi") == expected
