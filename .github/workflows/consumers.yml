@@ -6,7 +6,8 @@ name: Consumer suites
 # package or a lexicon. The daily run fails when a suite fails. On a pull
 # request a failed suite runs again with the dev parent of the merge
 # commit. The job fails on a test that fails only with the pull request,
-# and warns about a test that fails on both sides. The label
+# and warns about a test that fails on both sides. A strict xfail that
+# passes is a repair: the job lists it apart and warns. The label
 # "consumer-change" turns a new failure into a warning: use it for a change
 # of numtag that the consumer must follow, then run the failed job again.
 
@@ -59,6 +60,12 @@ jobs:
           - repo: OpenVoiceOS/ovos-typed-slots-transformer
             test_path: tests
             system_deps: ''
+          - repo: OpenVoiceOS/ovos-number-parser
+            test_path: tests
+            system_deps: ''
+          - repo: OpenVoiceOS/ovos-date-parser
+            test_path: test
+            system_deps: ''
           # the benchmark floors: a new reader word can change a clock or date reading
           - repo: TigreGotico/chronologia
             test_path: test/benchmark -m benchmark -n 2
@@ -86,7 +93,7 @@ jobs:
       - name: Install the consumer, then numtag from this checkout
         run: |
           uv venv
-          uv pip install --prerelease=allow "./consumer[test]"
+          uv pip install --prerelease=allow "./consumer[test]" pytest  # the parsers have no test extra
           uv pip install --no-deps ./numtag
           uv pip show numtag
       - name: Run the consumer suite
@@ -106,22 +113,37 @@ jobs:
           REPO: ${{ matrix.repo }}
         run: |
           version="$(uv pip show "${REPO##*/}" | sed -n 's/^Version: //p') ($(git -C consumer rev-parse --short HEAD))"
-          failed() {  # <junit file>: a line for each failed test; no line when pytest wrote no file
+          # <junit file> <broken or repaired>: a line for each failure, numbered in a test with
+          # subtests, because junit does not name a subtest. No line when pytest wrote no file.
+          # "repaired" is a strict xfail that passes: junit holds it as a failure with this text alone.
+          failures() {
             if [ -f "$1" ]; then .venv/bin/python -c '
           import sys
+          from collections import Counter
           from xml.etree import ElementTree
+          count = Counter()
           for case in ElementTree.parse(sys.argv[1]).iter("testcase"):
-              if case.find("failure") is not None or case.find("error") is not None:
-                  print("::".join(filter(None, [case.get("classname"), " ".join(case.get("name").split())])))
-          ' "$1" | LC_ALL=C sort -u; fi
+              name = "::".join(filter(None, [case.get("classname"), " ".join(case.get("name").split())]))
+              for part in case:
+                  text = (part.text or "").strip()
+                  repaired = text.startswith("[XPASS(strict)]") or text == "Unexpected success"
+                  if part.tag in ("failure", "error") and repaired == (sys.argv[2] == "repaired"):
+                      count[name] += 1
+                      print(name + (f" (failure {count[name]})" if count[name] > 1 else ""))
+          ' "$1" "$2" | LC_ALL=C sort; fi
           }
           report() {  # <error or warning> <text> [<file with the tests>]
             echo "::$1 title=$REPO::$2"
             { echo "### $REPO $version"; echo; echo "$2"; } >> "$GITHUB_STEP_SUMMARY"
             if [ -n "${3:-}" ]; then { echo; echo '```'; cat "$3"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"; fi
           }
-          failed head.xml > head.txt
+          failures head.xml repaired > repaired.txt
+          if [ -s repaired.txt ]; then
+            report warning "$(wc -l < repaired.txt) strict xfails pass, repaired: remove the xfail in $REPO" repaired.txt
+          fi
+          failures head.xml broken > head.txt
           if [ ! -s head.txt ]; then
+            if [ -s repaired.txt ]; then exit 0; fi
             report error "the suite stops with this pull request before it names a failed test"
             exit 1
           fi
@@ -132,9 +154,9 @@ jobs:
           code=0
           (cd consumer && ../.venv/bin/python -m pytest --junitxml=../base.xml ${{ matrix.test_path }}) > base.log 2>&1 || code=$?
           tail -n 3 base.log
-          failed base.xml > base.txt
+          failures base.xml broken > base.txt
           # pytest: 1 is a failed test, 2 a collection error, and from 3 the run did not finish
-          if [ "$code" -ge 3 ] || { [ "$code" != 0 ] && [ ! -s base.txt ]; }; then
+          if [ "$code" -ge 3 ] || { [ "$code" != 0 ] && [ -z "$(cat base.txt; failures base.xml repaired)" ]; }; then
             tail -n 50 base.log
             report error "no comparison: the run with numtag dev did not finish (code $code). These tests fail with this pull request" head.txt
             exit 1
