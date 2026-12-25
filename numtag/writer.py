@@ -720,6 +720,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
            decimals: str, word: str | None, case: str | None = None) -> str:
     if digits.normalise(whole) == "0" and not fraction:
         negative = False
+    if fraction:
+        ruleset = writer.decimal.get("ruleset", ruleset)
     text = writer.render(writer.decimal.get("whole_ruleset", ruleset) if fraction else ruleset, whole, negative)
     if fraction and word is None:
         raise UnsupportedFormError(f"{writer.name}: no decimal word; a number with decimals has no reading",
@@ -779,7 +781,8 @@ def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fracti
     if fraction:
         words += [word, *[writer.render(ruleset, d) for d in fraction]]
         if writer.decimal.get("joined"):
-            words = ["".join(words)]
+            point = len(whole) - 1
+            words = [*words[:point], "".join(words[point:])]
     return " ".join(([writer.minus(ruleset)] if negative else []) + words)
 
 

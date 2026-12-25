@@ -746,7 +746,8 @@ class Grammar:
             # "deux unités et quinze centièmes": only a power-of-ten fraction follows
             return [(start, end, written) for start in self._after_joiner(i + 1, Joiner.OPTIONAL)
                     for end, written in self._decimal_fractions(start)]
-        if not self._is_word(i, self.lex.decimal_markers):
+        if not self._is_word(i, self.lex.decimal_markers) \
+                or self.lex.decimal_marker_glued and not self.tokens[i].glued:
             return []
         starts = self._after_joiner(i + 1, self.lex.joiner_after_decimal_marker)
         fractions = [(i + 1, end, written) for end, written in self._decimal_fractions(i + 1)] \

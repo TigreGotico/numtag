@@ -442,6 +442,8 @@ class Lexicon:
     decimal_fractions: bool = False
     # "две цяло и пет": the joiner after a decimal marker.
     joiner_after_decimal_marker: Joiner = Joiner.NEVER
+    # ko "삼점일사" is 3.14, and "십 점 이십 점" is two scores: the decimal marker reads only inside a word.
+    decimal_marker_glued: bool = False
     # Marks that join letters into one word ("п'ять").
     word_apostrophes: frozenset[str] = frozenset()
     # Where the joiner may go before a half or a fraction after a whole
@@ -678,7 +680,7 @@ class Lexicon:
         if not self.compound_words:
             return frozenset()
         if not self.compound_parts_by_role:
-            return self.number_words
+            return self.number_words | (self.decimal_markers if self.decimal_marker_glued else frozenset())
         return frozenset(w for w, entries in self.readings.items()
                          if any(e.role in COMPOUND_ROLES for e in entries)) | self.joiners
 
@@ -768,6 +770,7 @@ DEFAULT_SETTINGS = {
     "bare_noun_counts_one": False,
     "decimal_fractions": False,
     "joiner_after_decimal_marker": Joiner.NEVER.value,
+    "decimal_marker_glued": False,
     "joiner_before_half": Joiner.REQUIRED.value,
     "part_after_joiner_needs_article": False,
     "ordinal_form_part_takes_no_digits": False,
@@ -874,7 +877,7 @@ FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scal
 VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
-                          "fraction_limit", "joined", "source"))
+                          "fraction_limit", "joined", "ruleset", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source", "mantissa", "exponent", "after", "variants"))
 SCIENTIFIC_VARIANT_KEYS = frozenset(("names", "exponent", "after", "source"))
 FRACTION_KEYS = frozenset((
@@ -1055,6 +1058,8 @@ def _check_writer(lang: str, writer: dict) -> None:
     _refuse(lang, "decimal", writer["decimal"], DECIMAL_KEYS)
     if writer["decimal"].get("whole_ruleset", next(iter(writer["rulesets"]))) not in writer["rulesets"]:
         raise ValueError(f"{lang}: the decimal whole_ruleset names the unknown rule set {writer['decimal']['whole_ruleset']!r}")
+    if writer["decimal"].get("ruleset", next(iter(writer["rulesets"]))) not in writer["rulesets"]:
+        raise ValueError(f"{lang}: the decimal ruleset {writer['decimal']['ruleset']!r} is not in the rule sets")
     for read in [writer["decimal"].get("read", "digits"), *writer["decimal"].get("variant_read", [])]:
         if read not in ("digits", "number", "fraction"):
             raise ValueError(f"{lang}: the decimal read {read!r} is not 'digits', 'number' or 'fraction'")
@@ -1413,6 +1418,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         bare_noun_counts_one=settings["bare_noun_counts_one"],
         decimal_fractions=settings["decimal_fractions"],
         joiner_after_decimal_marker=Joiner(settings["joiner_after_decimal_marker"]),
+        decimal_marker_glued=settings["decimal_marker_glued"],
         word_apostrophes=frozenset(words["word_apostrophe"]),
         joiner_before_half=Joiner(settings["joiner_before_half"]),
         part_after_joiner_needs_article=settings["part_after_joiner_needs_article"],
