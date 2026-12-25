@@ -111,7 +111,7 @@ def _value_with_the_scale_first(parts: tuple[Part, ...]) -> Fraction | None:
     if not {p.role for p in parts} <= {COUNT, SCALE, JOINER, MINUS}:
         return None
     signed = parts[0].role == MINUS
-    parts = [(p.role, Fraction(p.value)) for p in parts if p.role in (COUNT, SCALE)]
+    parts = [(p.role, Fraction(p.value or 0)) for p in parts if p.role != MINUS]
 
     def count(k):
         """The longest count from part k: each word names places below the last ("kumi na moja")."""
@@ -122,10 +122,12 @@ def _value_with_the_scale_first(parts: tuple[Part, ...]) -> Fraction | None:
             while amount and amount % (place * 10) == 0:
                 place *= 10
             k += 1
+            if [role for role, _ in parts[k:k + 2]] == [JOINER, COUNT] and parts[k + 1][1] < place:
+                k += 1
         return amount, k
 
     def scaled(k):
-        """The scale at part k times the count or the scale after it; 0 with neither after it."""
+        """The scale at part k times the count or the scale right after it; 0 with neither right after it."""
         if k + 1 < len(parts) and parts[k + 1][0] == SCALE:
             amount, end = scaled(k + 1)
             return parts[k][1] * (amount or parts[k + 1][1]), end
@@ -134,7 +136,9 @@ def _value_with_the_scale_first(parts: tuple[Part, ...]) -> Fraction | None:
 
     total, k = Fraction(0), 0
     while k < len(parts):
-        if parts[k][0] == COUNT:
+        if parts[k][0] == JOINER:
+            amount, k = Fraction(0), k + 1
+        elif parts[k][0] == COUNT:
             amount, k = count(k)
         else:
             amount, end = scaled(k)
@@ -203,6 +207,16 @@ class TestEveryGoldMention(unittest.TestCase):
                     self.assertEqual(value, Fraction(mention.value))
                 checked += 1
         self.assertGreater(checked, 7000)
+
+    def test_a_count_after_a_scale_that_stands_first_multiplies_it(self):
+        for text, value in [("elfu mbili mia tano", 2 * 1000 + 500), ("elfu mbili na mia tano", 2 * 1000 + 500),
+                            ("elfu na moja", 1000 + 1), ("elfu mbili na moja", 2 * 1000 + 1), ("elfu kumi na moja", 11 * 1000),
+                            ("kumi elfu na tano", 10 * 1000 + 5), ("mia tano elfu", 500 * 1000), ("elfu", 1000),
+                            ("milioni mbili elfu tatu", 2 * 10 ** 6 + 3 * 1000)]:
+            mention = tag_numbers(text, "sw")[0]
+            with self.subTest(text=text):
+                self.assertEqual((mention.text, mention.value), (text, str(value)))
+                self.assertEqual(_value_with_the_scale_first(mention.parts), value)
 
     def test_the_last_scale_gives_the_deep_time_count(self):
         # deep time divides the value by the last scale: "há mil e duzentos anos" is 1.2 thousands

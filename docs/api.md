@@ -189,12 +189,14 @@ These rules decide the parts:
 5. An ordinal has no role of its own, because the mention kind says ORDINAL. "six thousand two hundredth" is the count "six", the scale "thousand" and the count "two hundredth" (200).
 6. A word that holds two parts is one part. The dual "ألفين" (two thousand) is one scale part with the value 1000, and "ثلثان" (two thirds) is one denominator part with the value 3.
 7. Inside a compound word, the parts follow its sub-words: "dreihunderttausend" is the count "dreihundert" and the scale "tausend". Where two sub-words share a letter (Swedish "ettusen"), the two parts overlap by that letter.
-8. In a language whose scale stands before its count, the count after a scale multiplies it, and a second count is added. Swahili "elfu mbili mia tano" is 1000 × 2 + 500. The word "mia" (hundred) is inside a count: "mia tano" is the count 500.
+8. In a language whose scale stands before its count, a count right after a scale word multiplies it. That count is a part of its own, so rule 2 does not join it to the next count. A count after that one, or after a joiner, is added. Swahili "elfu mbili mia tano" is 1000 × 2 + 500, and "elfu na moja" is 1000 + 1. A scale word with no count right after it takes the count before it: "mia tano elfu" is 500 × 1000. The word "mia" (hundred) is inside a count: "mia tano" is the count 500.
 
 ```python
->>> m = tag_numbers("elfu mbili mia tano", "sw")[0]
->>> m.value, [(p.role.value, p.text, p.value) for p in m.parts]
-('2500', [('scale', 'elfu', '1000'), ('count', 'mbili', '2'), ('count', 'mia tano', '500')])
+>>> for text in ("elfu mbili mia tano", "elfu na moja"):
+...     m = tag_numbers(text, "sw")[0]
+...     print(m.value, [(p.role.value, p.text, p.value) for p in m.parts])
+2500 [('scale', 'elfu', '1000'), ('count', 'mbili', '2'), ('count', 'mia tano', '500')]
+1001 [('scale', 'elfu', '1000'), ('joiner', 'na', None), ('count', 'moja', '1')]
 ```
 
 The parts are flat, and they do not show the scope of a collective: "dois mil e duas dúzias" and "dois mil e duas centenas" have the same roles. Two parts compare equal when all their fields are equal.
