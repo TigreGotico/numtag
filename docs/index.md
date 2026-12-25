@@ -10,7 +10,7 @@ see: getting-started.md, api.md
 
 numtag finds every number in a text and gives its exact words, its character span and its exact value.
 
-![36 of 54 gold sets score 100 %. The lowest are mt at 98.4 %, it at 98.5 %, pt-BR at 98.9 %.](img/share.png)
+![36 of 54 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, it at 99.0 %.](img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of gold rows in `tests/gold/<lang>.jsonl` that numtag reads right. The rules were tuned on these rows, so the score is in-sample.
 
@@ -36,7 +36,7 @@ Of 23704 spellings that `spell` writes in the 67 languages that numtag also read
 
 These limits apply:
 
-- 2384 source fields in 34 of the 78 lexicons are SILVER: no saved source gives the word or rule. A further 2228 source fields in 58 lexicons cite a source and mark one part SILVER.
+- 2386 source fields in 34 of the 78 lexicons are SILVER: no saved source gives the word or rule. A further 2237 source fields in 60 lexicons cite a source and mark one part SILVER.
 - 11 lexicons have no reader: af, am, cy, fil, hy, ka, kk, km, lo, my, th. They are writer-only lexicons from CLDR RBNF ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `tag_numbers` raises `UnsupportedLanguageError` for them, and `capabilities` gives `reader` False.
 
 ## Scope
