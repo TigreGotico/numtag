@@ -64,7 +64,7 @@ WRITER_MAXIMA = [("eu", 24), ("en", 33), ("cs", 18), ("ru", 42), ("it", 30), ("i
 @pytest.mark.parametrize(("lang", "figures"), WRITER_MAXIMA)
 def test_a_whole_number_above_the_scale_words_raises_and_names_the_maximum(lang, figures):
     for above in ("1" + "0" * figures, "1" + "0" * (figures - 1) + "1", "1" * (figures + 36)):
-        with pytest.raises(ValueError, match=f"{lang}: no words name a number above {'9' * figures}$"):
+        with pytest.raises(ValueError, match=f"{lang}: the lexicon writes no number above {'9' * figures}$"):
             numtag.spell(above, lang)
 
 
@@ -148,13 +148,13 @@ ORDINAL_MAXIMA = [("da", 24), ("nb", 24), ("hi", 18), ("ne", 15), ("mwr", 14), (
 
 @pytest.mark.parametrize(("lang", "figures"), ORDINAL_MAXIMA)
 def test_an_ordinal_above_the_scale_words_raises_and_names_the_maximum(lang, figures):
-    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+    with pytest.raises(ValueError, match=f"^{lang}: the lexicon writes no number above {'9' * figures}$"):
         numtag.spell("1" + "0" * 45, lang, form=numtag.SpokenForm.ORDINAL)
 
 
 @pytest.mark.parametrize(("lang", "figures"), ORDINAL_MAXIMA[:5])
 def test_a_negative_ordinal_above_the_scale_words_raises_and_names_the_maximum(lang, figures):
-    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+    with pytest.raises(ValueError, match=f"^{lang}: the lexicon writes no number above {'9' * figures}$"):
         numtag.spell("-1" + "0" * 45, lang, form=numtag.SpokenForm.ORDINAL)
 
 
@@ -166,7 +166,7 @@ def test_the_largest_ordinal_of_id_spells_and_the_next_raises():
     text = numtag.spell("9" * 18, "id", form=numtag.SpokenForm.ORDINAL)[0].text
     assert text.startswith("kesembilan ratus sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan triliun")
     assert text.endswith("sembilan juta sembilan ratus sembilan puluh sembilan ribu sembilan ratus sembilan puluh sembilan")
-    with pytest.raises(ValueError, match="^id: no words name a number above 999999999999999999$"):
+    with pytest.raises(ValueError, match="^id: the lexicon writes no number above 999999999999999999$"):
         numtag.spell("1" + "0" * 18, "id", form=numtag.SpokenForm.ORDINAL)
 
 
@@ -177,7 +177,7 @@ FRACTIONS_ABOVE_THE_MAXIMUM = [("1/1" + "0" * 45, "en", 33), ("1" + "0" * 45 + "
 
 @pytest.mark.parametrize(("value", "lang", "figures"), FRACTIONS_ABOVE_THE_MAXIMUM)
 def test_a_fraction_with_a_term_above_the_scale_words_raises_and_names_the_maximum(value, lang, figures):
-    with pytest.raises(ValueError, match=f"^{lang}: no words name a number above {'9' * figures}$"):
+    with pytest.raises(ValueError, match=f"^{lang}: the lexicon writes no number above {'9' * figures}$"):
         numtag.spell(value, lang)
 
 
@@ -207,7 +207,7 @@ def test_a_language_with_no_fraction_words_raises_unsupported_form_error():
 
 def test_an_ordinal_past_the_maximum_of_the_form_raises_out_of_range_error():
     """Ferreira, "Ls numarales" (2008), II.1: past ten the cardinal stands in place of the ordinal."""
-    with pytest.raises(numtag.OutOfRangeError, match="^mwl: no words name a number above 10$"):
+    with pytest.raises(numtag.OutOfRangeError, match="^mwl: the lexicon writes no number above 10$"):
         numtag.spell("11", "mwl", form=numtag.SpokenForm.ORDINAL)
 
 
@@ -246,8 +246,8 @@ def test_decimals_as_a_fraction_in_a_language_with_the_reading_spells():
 
 
 @pytest.mark.parametrize("number, case, message", [
-    ("1000000", "inessive", "^eu: no words name a number above 999999$"),
-    ("1000000", "genitive-plural", "^eu: no words name a number above 999999$"),
+    ("1000000", "inessive", "^eu: the lexicon writes no number above 999999$"),
+    ("1000000", "genitive-plural", "^eu: the lexicon writes no number above 999999$"),
     ("0", "inessive-plural", "^eu: case 'inessive-plural' has no form for 0$"),
     ("-3", "absolutive", "^eu: case 'absolutive' has no form for -3$"),
 ])
@@ -305,7 +305,7 @@ def test_a_reading_that_the_language_lacks_raises_unsupported_form_error(value, 
     ("1000000", "eu", {"case": "inessive"}, "999999"),
 ])
 def test_a_value_above_the_maximum_raises_out_of_range_error(value, lang, kwargs, maximum):
-    with pytest.raises(numtag.OutOfRangeError, match=f"^{lang}: no words name a number above {maximum}$") as raised:
+    with pytest.raises(numtag.OutOfRangeError, match=f"^{lang}: the lexicon writes no number above {maximum}$") as raised:
         numtag.spell(value, lang, **kwargs)
     assert raised.value.maximum == maximum
 

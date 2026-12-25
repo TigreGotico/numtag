@@ -77,6 +77,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
+| cy | no reader | | | | |
 | de-CH | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | de-LI | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | el | 207/207 | 34/34 | 57/82 | 5/5 | 5/5 |
