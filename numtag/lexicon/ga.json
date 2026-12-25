@@ -1,0 +1,113 @@
+{
+  "format_version": 38,
+  "settings": {
+    "scale": {"value": "short", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering \"1000000000: ←%%billions←[, →%spellout-numbering→];\", \"1000000000000: ←%%trillions←[, →%spellout-numbering→];\": «billiún» is 10^9 and «trilliún» 10^12, the short scale."},
+    "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/ga.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
+    "group_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/ga.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group>↑↑↑</group>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<group>,</group>\""}
+  },
+  "writer": {
+    "source": "CLDR RBNF ga.xml (CLDR version 47) (scripts/cldr/ga.xml). The rule set is the counting form, the number with no noun: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2, p. 142: \"Tugtar maoluimhir ar uimhir a úsáidtear i gcomhaireamh lom\", \"a haon; a trí déag\". Tables 9A, 9B and 9D print the same words as the CLDR rules from 1 to 999. From 10000 to 19999 the grammar prints two systems, and the block has the one of CLDR, \"trí mhíle dhéag\" and not \"trí déag míle\". The numbers before a noun (dhá, ceithre) are no part of the block. The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-numbering": {"source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering, without the decimal rule, the special rules and the digit fallback. The rules from 1000 on: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), table 9D, p. 143: \"1,001 míle a haon\" and \"1,126 míle, céad fiche a sé\"; table 9E, p. 144: \"74,048 seachtó a ceathair míle, daichead a hocht\"; table 9Z, p. 166, for 1/3,234,567: \"an trí mhilliún, dhá chéad tríocha is ceithre mhíle, cúig chéad seasca seachtú cuid\", with a comma after «milliún» too. SILVER: a last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. § 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\". «a náid» is «náid»: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.1 (a), p. 142: \"Cuirtear an mhír a roimh uimhreacha ó 1–19\", and table 9A: \"0–10 náid/neamhní, a haon, a dó, a trí\": the zero takes no particle; «pointe» is «ponc»: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.7 (a), p. 168: \"1.7 – a haon ponc a seacht; 22.4 – fiche a dó ponc a ceathair; 84.22 – ochtó a ceathair ponc a dó a dó\"", "rules": [
+        {"value": "-x", "text": "míneas →→;"},
+        {"value": "0", "text": "náid;"},
+        {"value": "1", "text": "a haon;"},
+        {"value": "2", "text": "a dó;"},
+        {"value": "3", "text": "a trí;"},
+        {"value": "4", "text": "a ceathair;"},
+        {"value": "5", "text": "a cúig;"},
+        {"value": "6", "text": "a sé;"},
+        {"value": "7", "text": "a seacht;"},
+        {"value": "8", "text": "a hocht;"},
+        {"value": "9", "text": "a naoi;"},
+        {"value": "10", "text": "a deich;"},
+        {"value": "11", "text": "→→ déag;"},
+        {"value": "12", "text": "→→ dhéag;"},
+        {"value": "13", "text": "→→ déag;"},
+        {"value": "20", "text": "fiche[ →→];"},
+        {"value": "30", "text": "tríocha[ →→];"},
+        {"value": "40", "text": "daichead[ →→];"},
+        {"value": "50", "text": "caoga[ →→];"},
+        {"value": "60", "text": "seasca[ →→];"},
+        {"value": "70", "text": "seachtó[ →→];"},
+        {"value": "80", "text": "ochtó[ →→];"},
+        {"value": "90", "text": "nócha[ →→];"},
+        {"value": "100", "text": "←%hundreds←[→%is-number→];"},
+        {"value": "1000", "text": "←%thousands←[→%last-part→];"},
+        {"value": "1000000", "text": "←%millions←[→%last-part→];"},
+        {"value": "1000000000", "text": "←%billions←[→%last-part→];"}
+      ]},
+      "is-number": {"source": "CLDR RBNF ga.xml (CLDR version 47), %is-number, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": " is =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "1", "text": " =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]},
+      "spellout-cardinal-prefixpart": {"source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-cardinal-prefixpart, without the decimal rule, the special rules and the digit fallback. The rules from 20 on: the calls read 2 to 19 only", "rules": [
+        {"value": "0", "text": "náid;"},
+        {"value": "1", "text": "aon;"},
+        {"value": "2", "text": "dhá;"},
+        {"value": "3", "text": "trí;"},
+        {"value": "4", "text": "ceithre;"},
+        {"value": "5", "text": "cúig;"},
+        {"value": "6", "text": "sé;"},
+        {"value": "7", "text": "seacht;"},
+        {"value": "8", "text": "ocht;"},
+        {"value": "9", "text": "naoi;"},
+        {"value": "10", "text": "deich;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "hundreds": {"source": "CLDR RBNF ga.xml (CLDR version 47), %hundreds, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "1", "text": "céad;"},
+        {"value": "2", "text": "dhá chéad;"},
+        {"value": "3", "text": "trí chéad;"},
+        {"value": "4", "text": "ceithre chéad;"},
+        {"value": "5", "text": "cúig chéad;"},
+        {"value": "6", "text": "sé chéad;"},
+        {"value": "7", "text": "seacht gcéad;"},
+        {"value": "8", "text": "ocht gcéad;"},
+        {"value": "9", "text": "naoi gcéad;"}
+      ]},
+      "thousands": {"source": "CLDR RBNF ga.xml (CLDR version 47), %thousands, without the decimal rule, the special rules and the digit fallback. The rules from 1 on: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 before one is a number before a noun: \"ceithre chéad; dhá chéad míle; naoi milliún déag; dhá bhilliún; ocht mbilliún\". § 9.3.1 (h) and (i), p. 145: aon, dhá, trí, ceithre, cúig and sé lenite the noun, and seacht, ocht, naoi and deich eclipse it. Table 9E, p. 144: \"13,452 trí mhíle dhéag, ceithre chéad caoga a dó\". From 20: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.3 (b), p. 144, the system of the counting numbers: \"úsáidtear an mhaoluimhir móide an t-ainmfhocal lom (céad, míle, etc.) gan chlaochlú, e.g., 24,000 – fiche a ceathair míle\"; table 9E: \"74,048 seachtó a ceathair míle, daichead a hocht\", \"116,104 céad a sé déag míle, céad a ceathair\"; § 9.2.2 (b): \"fiche míle; tríocha milliún\". The CLDR rules write «fiche is ceithre mhíle» for 24000, which the grammar does not print", "rules": [
+        {"value": "1", "text": "míle;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%thousand=;"},
+        {"value": "11", "text": "=%spellout-cardinal-prefixpart= =%thousand= dhéag;"},
+        {"value": "20", "text": "=%spellout-numbering= míle;"}
+      ]},
+      "thousand": {"source": "CLDR RBNF ga.xml (CLDR version 47), %thousand, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "míle;"},
+        {"value": "1", "text": "mhíle;"},
+        {"value": "7", "text": "míle;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "millions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %millions, without the decimal rule, the special rules and the digit fallback. The rules from 1 on: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 before one is a number before a noun: \"ceithre chéad; dhá chéad míle; naoi milliún déag; dhá bhilliún; ocht mbilliún\". § 9.3.1 (h) and (i), p. 145: aon, dhá, trí, ceithre, cúig and sé lenite the noun, and seacht, ocht, naoi and deich eclipse it. Table 9C, p. 143: \"5,000,000 cúig mhilliún\". From 20: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.3 (b), p. 144, the system of the counting numbers: \"úsáidtear an mhaoluimhir móide an t-ainmfhocal lom (céad, míle, etc.) gan chlaochlú, e.g., 24,000 – fiche a ceathair míle\"; table 9E: \"74,048 seachtó a ceathair míle, daichead a hocht\", \"116,104 céad a sé déag míle, céad a ceathair\"; § 9.2.2 (b): \"fiche míle; tríocha milliún\". The CLDR rules write «fiche is ceithre mhíle» for 24000, which the grammar does not print", "rules": [
+        {"value": "1", "text": "milliún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%million=;"},
+        {"value": "11", "text": "=%spellout-cardinal-prefixpart= =%million= déag;"},
+        {"value": "20", "text": "=%spellout-numbering= milliún;"}
+      ]},
+      "million": {"source": "CLDR RBNF ga.xml (CLDR version 47), %million, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "0", "text": "milliún;"},
+        {"value": "1", "text": "mhilliún;"},
+        {"value": "7", "text": "milliún;"},
+        {"value": "11", "text": "→→;"}
+      ]},
+      "billions": {"source": "CLDR RBNF ga.xml (CLDR version 47), %billions, without the decimal rule, the special rules and the digit fallback. The rules from 1 on: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 before one is a number before a noun: \"ceithre chéad; dhá chéad míle; naoi milliún déag; dhá bhilliún; ocht mbilliún\". § 9.3.1 (h) and (i), p. 145: aon, dhá, trí, ceithre, cúig and sé lenite the noun, and seacht, ocht, naoi and deich eclipse it. Table 9C, p. 143: \"17,000,000,000 seacht mbilliún déag\". The CLDR rules write «billiún» with no mutation. From 20: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.3 (b), p. 144, the system of the counting numbers: \"úsáidtear an mhaoluimhir móide an t-ainmfhocal lom (céad, míle, etc.) gan chlaochlú, e.g., 24,000 – fiche a ceathair míle\"; table 9E: \"74,048 seachtó a ceathair míle, daichead a hocht\", \"116,104 céad a sé déag míle, céad a ceathair\"; § 9.2.2 (b): \"fiche míle; tríocha milliún\". The CLDR rules write «fiche is ceithre mhíle» for 24000, which the grammar does not print", "rules": [
+        {"value": "1", "text": "billiún;"},
+        {"value": "2", "text": "=%spellout-cardinal-prefixpart= =%billion=;"},
+        {"value": "11", "text": "=%spellout-cardinal-prefixpart= =%billion= déag;"},
+        {"value": "20", "text": "=%spellout-numbering= billiún;"}
+      ]},
+      "last-part": {"source": "Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), table 9D, p. 143: \"1,001 míle a haon\" and \"1,126 míle, céad fiche a sé\"; table 9E, p. 144: \"74,048 seachtó a ceathair míle, daichead a hocht\"; table 9Z, p. 166, for 1/3,234,567: \"an trí mhilliún, dhá chéad tríocha is ceithre mhíle, cúig chéad seasca seachtú cuid\", with a comma after «milliún» too. SILVER: a last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. § 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\"", "rules": [
+        {"value": "1", "text": " =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "20", "text": ", =%spellout-numbering=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]},
+      "billion": {"source": "Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.2 (a), p. 143: «céad», «míle», «milliún» and «billiún» are nouns, and a number from 2 to 19 before one is a number before a noun: \"ceithre chéad; dhá chéad míle; naoi milliún déag; dhá bhilliún; ocht mbilliún\". § 9.3.1 (h) and (i), p. 145: aon, dhá, trí, ceithre, cúig and sé lenite the noun, and seacht, ocht, naoi and deich eclipse it", "rules": [
+        {"value": "1", "text": "bhilliún;"},
+        {"value": "7", "text": "mbilliún;"},
+        {"value": "11", "text": "→→;"}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-numbering", "reason": "standard", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering. Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.2.2, p. 143, names céad, míle, milliún and billiún, and no word above them, so the cardinal stops at 10^12 - 1"}], "maximum": "999999999999"}},
+    "decimal": {"word": "ponc", "places": 3, "read": "digits", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering \"x.x: ←← pointe →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts; «pointe» is «ponc»: Gramadach na Gaeilge: An Caighdeán Oifigiúil (Seirbhís Thithe an Oireachtais, 2017; Papers/Languages/Celtic/Irish/caighdean_oifigiuil2017_gramadach_na_gaeilge.pdf), § 9.7 (a), p. 168: \"1.7 – a haon ponc a seacht; 22.4 – fiche a dó ponc a ceathair; 84.22 – ochtó a ceathair ponc a dó a dó\"."},
+    "fraction": null
+  }
+}

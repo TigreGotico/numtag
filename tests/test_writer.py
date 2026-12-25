@@ -628,14 +628,14 @@ class TestGolden(unittest.TestCase):
         # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
+        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
                 "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
