@@ -784,7 +784,9 @@ class TestRoundTrip(unittest.TestCase):
     def test_every_literal_word_of_a_rule_is_a_form_of_the_reader(self):
         for lang in READ_BACK:
             lexicon = load(lang)
-            known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
+            # an entry of several words holds each of them: el «δεκάκις χιλιοστό»
+            known = {word for key in lexicon.readings for word in (key, *key.split())} \
+                | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
                 | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
             block = writer_module._writer(lang).block
             parsed = {name: [writer_module._parse(rule["text"], lang) for rule in spec["rules"]]
@@ -1367,6 +1369,18 @@ class TestNorwegianNynorsk(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "nn", **kw)[0].text
 
+    def test_an_ordinal_keeps_the_count_of_one_after_a_larger_scale_word(self):
+        # #1001: 3 x 10^9 + 10^6, and 3 x 10^15 for «tre milliardar millionte»; 10^6 alone has no count
+        for value, first, accent in (
+                ("3001000000", "tre milliardar ein millionte", "tre milliardar éin millionte"),
+                ("1001000000", "ein milliard ein millionte", "éin milliard éin millionte"),
+                ("3000001000000", "tre billionar ein millionte", "tre billionar éin millionte"),
+                ("1001001000000", "ein billion ein milliard ein millionte", "éin billion éin milliard éin millionte")):
+            with self.subTest(value):
+                self.assertEqual([x.text for x in spell(value, "nn", form=SpokenForm.ORDINAL)], [first, accent])
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(first, "nn")], [(first, value)])
+        self.assertEqual([self.say(str(10 ** e), form=SpokenForm.ORDINAL) for e in (6, 9)], ["millionte", "milliardte"])
+
     def test_cardinals(self):
         self.assertEqual([self.say(n) for n in ("1", "21", "101", "1001", "1000000", "2000000")],
                          ["ein", "tjueein", "hundre og ein", "tusen og ein", "ein million", "to millionar"])
@@ -1790,6 +1804,19 @@ class TestSwedish(unittest.TestCase):
     def say(self, value: str, **kw) -> str:
         return spell(value, "sv", **kw)[0].text
 
+    def test_an_ordinal_keeps_the_count_of_one_after_a_larger_scale_word(self):
+        # #1001: 3 x 10^9 + 10^6, and 3 x 10^15 for «tre miljarder miljonte»; 10^6 alone has no count
+        for value, words in (("3001000000", "tre miljarder en miljonte"), ("1001000000", "en miljard en miljonte"),
+                             ("3001000000000000", "tre biljarder en biljonte"),
+                             ("3001000000000000000000", "tre triljarder en triljonte"),
+                             ("1001001000000", "en biljon en miljard en miljonte"),
+                             ("3001000005", "tre miljarder en miljon femte")):
+            for gender in (None, "masculine"):
+                with self.subTest(value, gender=gender):
+                    self.assertEqual(self.say(value, form=SpokenForm.ORDINAL, gender=gender), words)
+            self.assertEqual([(m.text, m.value) for m in tag_numbers(words, "sv")], [(words, value)])
+        self.assertEqual([self.say(str(10 ** e), form=SpokenForm.ORDINAL) for e in (6, 9)], ["miljonte", "miljardte"])
+
     def test_one_word_below_a_million(self):
         self.assertEqual([self.say(n) for n in ("100", "1000", "101", "1100", "2535", "21000", "2000001")],
                          ["hundra", "tusen", "etthundraett", "ettusenetthundra", "tvåtusenfemhundratrettiofem",
@@ -1865,6 +1892,15 @@ class TestDutch(unittest.TestCase):
 
     def say(self, value: str, **kw) -> str:
         return spell(value, "nl", **kw)[0].text
+
+    def test_an_ordinal_keeps_the_count_of_one_after_a_larger_scale_word(self):
+        # #724; Taaladvies: the ordinal is the cardinal with an ending, "één miljard één miljoen"; e-ANS 7.2.1: 10^6 is "miljoenste"
+        for value, words in (("1001000000", "één miljard één miljoenste"), ("2001000000", "twee miljard één miljoenste"),
+                             ("1000001000000", "één biljoen één miljoenste")):
+            with self.subTest(value):
+                self.assertEqual(self.say(value, form=SpokenForm.ORDINAL), words)
+                self.assertEqual([(m.text, m.value) for m in tag_numbers(words, "nl")], [(words, value)])
+        self.assertEqual(self.say("1000000", form=SpokenForm.ORDINAL), "miljoenste")
 
     def test_one_word_up_to_duizend_then_a_space(self):
         self.assertEqual([self.say(n) for n in ("21", "43", "101", "6028", "271850", "3000000", "5200000000")],
@@ -6264,7 +6300,6 @@ class TestGreek(unittest.TestCase):
         self.assertEqual([(m.text, Fraction(m.value)) for m in tag_numbers("δύο δέκατα τρίτα", "el")],
                          [("δύο δέκατα τρίτα", Fraction(2, 13))])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#860: «μηδέν πέμπτα» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([m.text for m in tag_numbers(self.say("0/5")[0], "el")], ["μηδέν πέμπτα"])
 
