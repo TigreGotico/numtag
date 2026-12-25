@@ -638,10 +638,26 @@ class Lexicon:
     def starts_name(self, tokens: list[Token], i: int, after_unit: bool = False) -> bool:
         """True when a name whose first word ends no number starts at ``i``. ``after_unit``: no ten word stands
         before it."""
-        def at(k: int, phrases) -> bool:
-            return any(tuple(t.norm for t in tokens[k:k + len(p)]) == p for p in phrases)
-        return at(i, self.names_after_number + (self.names_after_unit if after_unit else ())) \
-            and not at(i + 1, self.nouns_after_number)
+        return bool(self.name_at("names_after_number", tokens, i)
+                    or after_unit and self.name_at("names_after_unit", tokens, i)) \
+            and self.name_at("nouns_after_number", tokens, i + 1) is None
+
+    def name_at(self, field: str, tokens: list[Token], i: int) -> tuple[str, ...] | None:
+        """The first name of ``field`` whose words stand at ``i``, or None."""
+        if i >= len(tokens):
+            return None
+        return next((name for name in self._names_by_word[field].get(tokens[i].norm, ())
+                     if tuple(t.norm for t in tokens[i:i + len(name)]) == name), None)
+
+    @cached_property
+    def _names_by_word(self) -> dict[str, dict[str, list[tuple[str, ...]]]]:
+        """The names of each field, by their first word."""
+        out: dict[str, dict[str, list[tuple[str, ...]]]] = {}
+        for field in ("number_names", "names_after_number", "names_after_unit", "nouns_after_number"):
+            out[field] = {}
+            for name in getattr(self, field):
+                out[field].setdefault(name[0], []).append(name)
+        return out
 
     def _fits(self, words: frozenset[str], token: Token | None) -> bool:
         if token is None:
