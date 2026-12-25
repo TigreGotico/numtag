@@ -4121,7 +4121,7 @@ class TestLevantine(unittest.TestCase):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
             self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
         self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
-        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش", "تنعشر"])
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,
