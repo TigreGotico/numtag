@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.1a1](https://github.com/TigreGotico/numtag/tree/4.41.1a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a2...4.41.1a1)
+
+**Merged pull requests:**
+
+- fix\(sw\): write "na" before a hundred with nothing after it, from 1100 to 9900 [\#1002](https://github.com/TigreGotico/numtag/pull/1002) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.0a2](https://github.com/TigreGotico/numtag/tree/4.41.0a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a1...4.41.0a2)
@@ -713,10 +721,6 @@
 ## [1.17.1a1](https://github.com/TigreGotico/numtag/tree/1.17.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a3...1.17.1a1)
-
-**Breaking changes:**
-
-- refactor!: one lexicon format [\#674](https://github.com/TigreGotico/numtag/pull/674) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.17.0a3](https://github.com/TigreGotico/numtag/tree/1.17.0a3) (2026-12-05)
 
