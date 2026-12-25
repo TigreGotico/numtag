@@ -1,5 +1,37 @@
 # Changelog
 
+## [4.41.0a2](https://github.com/TigreGotico/numtag/tree/4.41.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a1...4.41.0a2)
+
+**Merged pull requests:**
+
+- ci: fail a consumer check on a test that passes with numtag dev [\#1000](https://github.com/TigreGotico/numtag/pull/1000) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.41.0a1](https://github.com/TigreGotico/numtag/tree/4.41.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a2...4.41.0a1)
+
+**Merged pull requests:**
+
+- feat: Vietnamese lexicon with a CLDR writer and a reader for the unambiguous forms [\#990](https://github.com/TigreGotico/numtag/pull/990) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.40.0a2](https://github.com/TigreGotico/numtag/tree/4.40.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a1...4.40.0a2)
+
+**Merged pull requests:**
+
+- docs: the parts of a number whose scale stands before its count [\#999](https://github.com/TigreGotico/numtag/pull/999) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.40.0a1](https://github.com/TigreGotico/numtag/tree/4.40.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.39.0a1...4.40.0a1)
+
+**Merged pull requests:**
+
+- feat: Korean lexicon with a CLDR writer and a reader for the unambiguous forms [\#989](https://github.com/TigreGotico/numtag/pull/989) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.38.0a1...4.39.0a1)
@@ -686,10 +718,6 @@
 
 - refactor!: one lexicon format [\#674](https://github.com/TigreGotico/numtag/pull/674) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-**Merged pull requests:**
-
-- fix\(bn\): read a count from 11 to 19 glued to the hundred [\#672](https://github.com/TigreGotico/numtag/pull/672) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.17.0a3](https://github.com/TigreGotico/numtag/tree/1.17.0a3) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a2...1.17.0a3)
@@ -698,10 +726,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a1...1.17.0a2)
 
-**Merged pull requests:**
-
-- test: pin numtag-benchmark at 52dd73eb, strict xfails for 669 and 670 [\#671](https://github.com/TigreGotico/numtag/pull/671) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.17.0a1](https://github.com/TigreGotico/numtag/tree/1.17.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.4a1...1.17.0a1)
@@ -709,11 +733,6 @@
 ## [1.16.4a1](https://github.com/TigreGotico/numtag/tree/1.16.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.3a1...1.16.4a1)
-
-**Merged pull requests:**
-
-- fix\(zh,ja\): read a fraction with the denominator first [\#668](https://github.com/TigreGotico/numtag/pull/668) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: error classes for spell, and capabilities reports negatives [\#667](https://github.com/TigreGotico/numtag/pull/667) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.3a1](https://github.com/TigreGotico/numtag/tree/1.16.3a1) (2026-12-05)
 

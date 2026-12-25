@@ -7,6 +7,7 @@ zh and ja come from CLDR 47 common/main: zh.xml lines 8280-8282 and ja.xml lines
 7213-7215 give the latn decimal and group as "↑↑↑", which inherits root.xml
 lines 3455-3457 (decimal ".", group ",").
 ko comes from CLDR 47 common/main/ko.xml, which gives both latn symbols as "↑↑↑" too.
+vi comes from CLDR 47 common/main/vi.xml: "<decimal>,</decimal>" and "<group>.</group>".
 """
 import itertools
 import json
@@ -28,7 +29,7 @@ CLDR = {
     "nl": (".", ","), "nn": (" ", ","), "oc": (" ", ","), "pl": (" ", ","), "pt-BR": (".", ","),
     "pt-PT": (" ", ","), "ro": (".", ","), "ru": (" ", ","), "sk": (" ", ","),
     "sl": (".", ","), "sq": ("\xa0", ","), "sr": (".", ","), "sr-Latn": (".", ","), "sv": (" ", ","), "sw": (",", "."), "tr": (".", ","), "uk": (" ", ","),
-    "ja": (",", "."), "zh": (",", "."), "ko": (",", "."),
+    "ja": (",", "."), "zh": (",", "."), "ko": (",", "."), "vi": (".", ","),
 }
 #: Written pt and gl text groups digits with a dot ("1.500"), where CLDR gives a no-break space.
 #: Each lexicon keeps the dot; the ruling is in docs/rulings.md.

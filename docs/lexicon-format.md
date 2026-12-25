@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `39`. Required. |
+| `format_version` | The integer `40`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 39. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 40. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -91,7 +91,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `spaced_denominator_counts` | boolean | `false` | With `glued_denominators`: the count of ten, a hundred or a thousand that multiplies the part word stands apart from it ("dez milésimas" is 1/10000 after a numerator, "unha dez milésima"). The compound reading replaces a plain one that ends at the same singular part word: cs "tři sto tisící" is 3/100000, not 300/1000. After a plural part noun the plain reading stays: gl "trescentas dez milésimas" and cs "tři sta tisícin" are 310/1000 and 300/1000. | gl, cs: `true` |
 | `group_mark_forms` | string | `""` | Other characters that group digits as `group_mark` does, and read as it ("1’234" is "1'234"). Whatever the mark, a form joins digits only before a group of exactly three. | fr-CH: `"’"` |
 | `group_mark` | string | required | The mark that groups the digits of a digit string. A mark other than "." or "," also stands between digits. It joins digits only before a group of exactly three: "9'58" is 9 and 58. | pt-PT: `"."` |
-| `half_of_scale` | boolean | `false` | A half after any scale word is half of that scale ("אלף וחצי" is 1500). | ar: `true` |
+| `half_of_scale` | boolean | `false` | A half after any scale word is half of that scale ("אלף וחצי" is 1500). With `last_place_abbreviated`, a half after a hundred is half a hundred too, and one after a `collective` is half of it (vi "một trăm rưỡi" is 150, "một chục rưỡi" is 15). | ar: `true` |
 | `hundred_counts_below_thousand` | boolean | `false` | A hundred multiplier takes no count of a thousand or more ("dvou tisíc sta" is 2100). | ru: `true` |
 | `inflection_position` | `"every"` or `"last"` | `"every"` | Where a suffix of an `inflection` class closes the number. `every`: on any word of a number. `last`: only on the last word, so a form with a suffix ends the number. | hu: `"last"` |
 | `inverted_tens` | `null` or `"required"` or `"optional"` or `"never"` | none | A unit, then the joiner as this policy says, then a round ten, all parts of one compound word ("petindvajset", "pětadvacet"). `null` reads no such compound. | cs: `"optional"` |
@@ -106,7 +106,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `joiner_between_groups` | `"required"` or `"optional"` or `"never"` | required | The same, between two classes of one number ("mil e duzentos"). | pt-PT: `"optional"` |
 | `joiner_glued_one` | boolean | `false` | The joiner and a one, glued to a hundred word or a thousand word and closing the word, are part of the number whatever the `joiner_*` settings say: "hundertundeinen" is 101 and "tausendundeine" is 1001. A joiner with a space beside it follows the `joiner_*` settings, and "hundertundeinundzwanzig" or "hundertundzwei" read no such number. | de: `true` |
 | `joiner_marks_gap` | boolean | `false` | The joiner stands where a place is empty, and only there: zh "一百零五" is 105, and "一百五" is no 105. Two terms in a row (a digit with its place word) whose places differ by more than one need a joiner between them. A place word above every place before it multiplies those terms ("十二万" is 12 × 10^4). | zh: `true` |
-| `last_place_abbreviated` | boolean | `false` | A lone digit right after a place word of 100 or more, with no joiner, takes the next lower place: zh "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. "一百零五" stays 105. | zh: `true` |
+| `last_place_abbreviated` | boolean | `false` | A lone digit right after a place word of 100 or more, with no joiner, takes the next lower place: zh "一百五" is 150, "五万五" is 55000 and "一万一千五" is 11500. "一百零五" stays 105. With `word_spaces` `false`, a space before the digit starts a new number. | zh, vi: `true` |
 | `joiner_tens_units` | `"required"` or `"optional"` or `"never"` | required | Where the joiner word stands between a ten and a unit ("vinte e um", "twenty-one"). `required`, `optional` or `never`. | pt-PT: `"required"` |
 | `joiner_thousand_hundreds` | boolean | `false` | With `joiner_thousand_one_only`: the joiner also stands between the thousands and a group of hundreds ("mil y quinientos"), except after a range cue, where it joins the two limits. | es: `true` |
 | `joiner_thousand_one_only` | boolean | `false` | The joiner between two groups stands only between a thousand and a one ("mil y una"). Before any other group the parts are two numbers. | es: `true` |
@@ -186,6 +186,10 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |
 | `number_name` | no | Names that start with a number word and hold no number (fa Tuesday). | de: `["ein paar"]` |
+| `name_after_number` | no | Names that start with a number word, and whose first word ends no number of several words: vi "mười triệu tư liệu" is 10000000 and "tư liệu" (documents), and "ba triệu phú" (three millionaires) is 3. | vi: `["tư liệu", "triệu phú"]` |
+| `name_after_unit` | no | Names like those of `name_after_number` whose first word is a number after a ten word: vi "hai tư thế" (two postures) is 2, and "hai mươi tư bản" is 24 copies. | vi: `["tư thế", "tư bản"]` |
+| `noun_after_number` | no | Nouns that keep the word before them in the number, against `name_after_number` and `name_after_unit`: vi "hai tư nhân viên" is 24 employees, and holds no "tư nhân" (private). | vi: `["nhân viên", "thế kỷ"]` |
+| `after_short_form` | no | The words after which a short form of `last_place_abbreviated` stays sure: vi "một triệu hai mỗi tháng" is 1200000. Before another word the short form has the confidence 0.4, because "một triệu hai vé" is also a million for two tickets. A ten right after a scale word is the same: "ba mươi nghìn mười quả" is 30000 for ten eggs. With an empty list both are always sure. | vi: `["đồng", "mỗi", "là"]` |
 | `lone_ordinal` | no | A word as written that is the ordinal where it stands alone, and keeps its cardinal value inside a longer number: "השני" is second, "השני עשר" is 12. | he: `["השני"]` |
 | `number_noun` | no | Nouns that name a number, so the article word after them is the number ("o número um"). | pt-PT: `["número", "numero"]` |
 | `of` | yes | The word after which a plural noun multiplies a scale noun ("de"). | pt-PT: `["de"]` |
@@ -253,7 +257,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `ablative_denominator` | value | A denominator in the ablative, with the count after it: eu "hamarretik zazpi" is 7/10. |
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |
-| `decimal_zero` | value | The word for zero after a decimal marker. |
+| `decimal_zero` | value | A word that is a digit only after a decimal marker: en "oh" is "0". With `ambiguous`, the word is also a noun, so a number with two decimals or more that ends in it keeps `Reason.HOMOGRAPH`: vi "năm" is "5" and "year". |
 | `value_word` | value | A whole number on its own, also one that is not whole (fi "puolitoista" is 3/2). |
 | `unit_and_half` | value | The value and a half (el "δυόμισι"). |
 | `prefix_addend` | value | A signed fraction that the word adds to the number below a hundred after it: hi "साढ़े" is `"1/2"` and "पौने" is `"-1/4"`, so "साढ़े तीन" is 7/2 and "पौने दो" is 7/4. Before a hundred word or a scale word the sum is the count: "साढ़े तीन हज़ार" is 3500. |
@@ -292,6 +296,10 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `initial` | boolean | `false` | The form opens a number: a number word or a joiner before it does not join it (kab "mya u lxemsa" is 100 and 5). | kab: `{"word": "lxemsa", "role": "unit", "final": true, "initial": true}` |
 | `addend` | boolean | `false` | A cardinal may follow the collective after the joiner ("four score and seven"). | en: `{"word": "score", "role": "collective", "addend": true}` |
 | `bound` | boolean | `false` | The form stands only before the rest of the number ("cento e um"). On a last-word ordinal, the form gives no reading alone: en "fifths" reads only in "twenty-fifths". | pt-PT: `{"word": "cento", "role": "hundred", "bound": true}` |
+| `before_decimals` | boolean | `false` | On a `bound` `unit`: the form also stands before a decimal marker, and it never follows a ten. | vi: `{"word": "không", "role": "unit", "value": "0", "bound": true, "before_decimals": true}`, so "không phẩy hai" is 0.2 and "không" alone is "not". "năm" is 5 there and after a joiner inside a number ("hai trăm lẻ năm" is 205), and "hai mươi năm" is 20 years |
+| `cued` | boolean | `false` | On a `bound` `unit`: the form is also a number after a word of `ordinal_particle`, and alone where a cue of `context` says `number` or `homograph`. A joiner inside a number makes it clear too: "năm trăm linh tư" is 504. | vi: `{"word": "năm", "role": "unit", "value": "5", "bound": true, "cued": true}` with a cue for "số": "thứ năm" is the fifth, "số năm" is 5 with the confidence 0.4, and "năm nay" is this year |
+| `next_place` | boolean | `false` | On a `bound` `unit`: the form stands only right after another number word and takes the place below it. After a digit it is the unit of that ten, and after a hundred or a scale word the next lower place. It needs `last_place_abbreviated`. | vi: `{"word": "tư", "role": "unit", "value": "4", "bound": true, "next_place": true}`: "bốn tư" is 44, "một trăm tư" is 140 and "ba triệu tư" is 3400000 |
+| `needs_joiner` | boolean | `false` | On a `unit`: right after a hundred or a scale word, with no joiner between them, the form starts a new number. It still counts a scale word after it. | vi: `{"word": "một", "role": "unit", "value": "1", "needs_joiner": true}`: "mười triệu một tháng" (ten million a month) is 10000000 and 1, "một trăm lẻ một" is 101, and "hai trăm một nghìn" is 201000 |
 | `takes_unit` | boolean | `false` | A ten that takes a unit after it although it is not a round ten from twenty up ("on beş"). | tr: `{"word": "on", "role": "ten", "takes_unit": true}` |
 | `takes_units` | list of strings | `[]` | A ten that takes only these units after it, past the joiner: "diez y seis" is 16, and "diez y uno" is no number. | es: `{"word": "diez", "role": "ten", "takes_units": ["6", "7", "8", "9"]}` |
 | `case` | list of strings | `[]` | The grammatical cases that the form stands in. A ten with no nominative form takes only a unit that shares a case with it. | ru: `{"word": "один", "role": "unit", "case": ["accusative", "nominative"]}` |
@@ -317,7 +325,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
 | `spaced` | boolean | `false` | On an `ordinal_ending`: the ending also follows the cardinal after a space. | ko: `{"word": "번째", "role": "ordinal_ending", "spaced": true}`, so "백두 번째" is the 102nd |
 
-A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
+A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`) reads `value`, `addend`, `bound`, `before_decimals`, `cued`, `next_place`, `needs_joiner`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
 
 ### Context cues
 

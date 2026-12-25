@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 82)
+        self.assertEqual(len(NAMES), 83)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 38, 0, "39", None):
+        for version in (25, 39, 0, "40", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 39"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 40"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -269,6 +269,31 @@ class TestVersion(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "variant: a cue of 'cued_number' needs"):
             load.__wrapped__("variant")
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_before_decimals_is_a_key_of_a_value_entry(self):
+        variants = Variants(self)
+        data = _file("vi")
+        zero = next(e for e in data["entries"] if e["word"] == "không" and e["role"] == "unit")
+        self.assertTrue(zero["before_decimals"] and zero["bound"])
+        zero["role"] = "ordinal_ending"
+        del zero["value"], zero["bound"]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "before_decimals"):
+            load.__wrapped__("variant")
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_cued_and_next_place_are_keys_of_a_value_entry(self):
+        for key in ("cued", "next_place"):
+            variants = Variants(self)
+            data = _file("vi")
+            four = next(e for e in data["entries"] if e["word"] == "tư")
+            self.assertTrue(four[key] and four["bound"])
+            half = next(e for e in data["entries"] if e["role"] == "half")
+            half[key] = True
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, key):
+                load.__wrapped__("variant")
+            self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
 
     def test_a_cue_of_homograph_number_may_match_every_neighbour(self):
         variants = Variants(self)

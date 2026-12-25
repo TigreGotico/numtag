@@ -175,6 +175,17 @@ def _issue_982(lang: str, text: str) -> bool:
     return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
 
 
+def _issue_983(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/983: the vi reader reads "không" and "năm" only inside a longer
+    number, and so the words "mốt", "tư", "lăm", "nhất" and "nhì" that no number holds alone."""
+    return lang == "vi" and text in ("không", "năm", "mốt", "tư", "lăm", "nhất", "nhì")
+
+
+def _vi_thu(lang: str, text: str) -> bool:
+    """vi "thứ" makes the cardinal after it an ordinal, and alone it is the noun "kind"."""
+    return lang == "vi" and text == "thứ"
+
+
 def _issue_985(lang: str, text: str) -> bool:
     """A comma before a last part below 100 gives two numbers, a wrong value for "elfu kumi, moja" (10001): a list looks the same."""
     return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
@@ -194,6 +205,7 @@ def _lv_prefix(lang: str, text: str) -> bool:
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
     "ko": (_issue_982,),
+    "vi": (_issue_983,),
     "sw": (_issue_985,),
 }
 
@@ -210,6 +222,7 @@ UNREAD_WORD_SKIPS = {
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "vi": (_issue_983, _vi_thu),
     "sv": (_sv_fused,),
     "sw": (_sw_no_count,),
 }
