@@ -80,7 +80,7 @@ A final n stays before a vowel, before d, h, n, t and z, and at the end of the n
 - "e Véierel vir aacht" (7:45) gives 0.25 and 8. A time of day is work for a date parser.
 - "fir d'éischt" (at first) gives the ordinal 1.
 - The name of a digit reads as the number: "zwou Aachten" gives 2 and the ordinal 8, because "Aachten" is also "the eighth".
-- No source gives a part word from 11 to 19 or an ordinal of "Milliard". Their entries follow the pattern of the sourced words and are marked SILVER.
+- No source gives a part word from 11 to 19 or an ordinal of a scale word above "Millioun". Their entries follow the pattern of the sourced words and are marked SILVER.
 
 [../known-defects.md](../known-defects.md) lists the defects of numtag, with their issues. The list is not complete.
 
