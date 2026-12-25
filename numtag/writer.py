@@ -693,7 +693,7 @@ def _no_rule_error(writer: Writer, ruleset: str, case: str | None, value: str, e
         return UnsupportedFormError(f"{writer.name}: case {case!r} has no form for {value}",
                                     "sign" if error.negative else "case")
     maximum = digits.subtract(writer.rulesets[ruleset].rules[-1].base, "1")
-    return OutOfRangeError(f"{writer.name}: no words name a number above {maximum}", maximum)
+    return OutOfRangeError(f"{writer.name}: the lexicon writes no number above {maximum}", maximum)
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,
@@ -726,7 +726,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
 
 def _check_maximum(writer: Writer, number: str, maximum: str | None) -> None:
     if maximum and digits.compare(number, maximum) > 0:
-        raise OutOfRangeError(f"{writer.name}: no words name a number above {maximum}", maximum)
+        raise OutOfRangeError(f"{writer.name}: the lexicon writes no number above {maximum}", maximum)
 
 
 def _below_quantum(fraction: str, places: int) -> bool:
