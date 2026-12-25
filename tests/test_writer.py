@@ -167,7 +167,7 @@ def _lt_stem(lang: str, text: str) -> bool:
 
 
 def _issue_985(lang: str, text: str) -> bool:
-    """A comma before a last part below 100 gives two numbers, a wrong value for "elfu moja, moja" (1001): a list looks the same."""
+    """A comma before a last part below 100 gives two numbers, a wrong value for "elfu kumi, moja" (10001): a list looks the same."""
     return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
 
 

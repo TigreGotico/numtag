@@ -33,15 +33,19 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 [('mia mbili hamsini', '250')]
 ```
 
-`spell` writes the counting form, with no noun class. Between two classes of a number it writes a comma, as the CLDR rule does: "elfu ishirini na moja" is 21000 and "elfu ishirini, moja" is 20001.
+`spell` writes the counting form, with no noun class. Between two classes of a number it writes a comma, as the CLDR rule does. One rule is not from CLDR: from 1001 to 9999, "na" stands before a last part below 100.
 
 ## Two spellings of a number above 1000
 
-`spell` writes the CLDR form: a comma stands between the thousands and the rest. The articles of Wikipedia ya Kiswahili write no comma, and they can put "na" there. The reader takes both forms.
+CLDR puts a comma between the thousands and the rest: "elfu mbili, sita" for 2006. The article "Ugaidi Kusini kwa Sahara" of Wikipedia ya Kiswahili writes 17 years with "na" and gives the digits beside them: "elfu mbili na sita (2006)". The page "Elfu" links "Elfu moja na moja" to 1001. So `spell` writes "na" before a last part below 100, from 1001 to 9999. It keeps the comma before a hundred.
+
+From 10000 `spell` writes the CLDR comma before every last part: "elfu kumi na moja" is 11000 and "elfu kumi, moja" is 10001. No page that was read writes a number such as 10001.
+
+The reader takes the comma before a hundred, "na" and no word at all.
 
 ```python
->>> spell("1230", "sw", first=True)[0].text
-'elfu moja, mia mbili na thelathini'
+>>> [spell(n, "sw", first=True)[0].text for n in ("2006", "1230", "10001")]
+['elfu mbili na sita', 'elfu moja, mia mbili na thelathini', 'elfu kumi, moja']
 >>> [(m.text, m.value) for m in tag_numbers("elfu moja mia mbili na thelathini", "sw")]
 [('elfu moja mia mbili na thelathini', '1230')]
 >>> [(m.text, m.value) for m in tag_numbers("wanajeshi elfu nne na mia tano", "sw")]
@@ -54,7 +58,7 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 
 ## The count after the scale word
 
-A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150000, and not 100050. The count can hold "elfu": "milioni elfu moja" is 10^9. A scale word with no count after it takes the number before it ("mia tano elfu" is 500000).
+A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150000, and not 100050. The count can hold "elfu": "milioni elfu moja" is 10^9. A scale word with no count after it takes the number before it ("mia tano elfu" is 500000, as Wikipedia ya Kiswahili glosses "laki tano").
 
 ```python
 >>> [(m.text, m.value) for m in tag_numbers("Bei ni shilingi elfu mia moja na hamsini.", "sw")]
@@ -65,7 +69,9 @@ A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150
 
 ## Limits
 
-- A comma before a last part below 100 splits the number: "elfu moja, moja" reads as 1000 and 1, as a list does. `spell` writes this comma.
+- A comma before a last part below 100 splits the number: "elfu kumi, moja" reads as 10000 and 1, as a list does. `spell` writes this comma from 10000.
+- "mia" takes no count in digits: "mia 5" reads as 100 and 5. "elfu 5" is 5000.
+- "nukta" after a scale word and its count starts the decimals of the whole number: "milioni moja nukta tano" is 1000000.5, as `spell` writes it. For 1.5 million, "milioni 1.5" reads as 1500000.
 - "kasoro" is also a noun, a defect. It is a minus sign only where it and its number are the whole text. "hasi" is always one.
 - "ya" makes no ordinal, because it also stands before a cardinal: "zaidi ya elfu nne" is more than 4000. So "nyumba ya nne" (the fourth house) reads as the cardinal 4.
 - "mwaka wa 1984" is the year 1984 and no ordinal. A number below 1000 after "mwaka wa" is an ordinal.

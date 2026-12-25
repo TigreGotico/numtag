@@ -226,11 +226,15 @@ class TestReaderLanguages(unittest.TestCase):
         # CLDR 47 sw.xml %spellout-cardinal "0: sifuri;", "1: moja;", "2: mbili;", "10: kumi[ na →→];",
         # "20: ishirini[ na →→];", "100: mia ←←[ na →→];", "1000: elfu ←←[, →→];", "1000000: milioni ←←[, →→];"
         self.assertEqual(texts("sw", VALUES), ["sifuri", "moja", "mbili", "kumi na moja", "ishirini na moja", "mia moja",
-                                               "mia moja na moja", "elfu moja", "elfu moja, moja", "milioni moja"])
+                                               "mia moja na moja", "elfu moja", "elfu moja na moja", "milioni moja"])
         # "30: thelathini[ na →→];" to "90: tisini[ na →→];", "9: tisa;"
         self.assertEqual(texts("sw", ["10", "30", "40", "50", "60", "70", "80", "90", "99"]),
                          ["kumi", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini",
                           "tisini na tisa"])
+        # Wikipedia ya Kiswahili: "elfu mbili na sita (2006)", "elfu mbili na kumi na moja (2011)"; from 10000 the CLDR comma
+        self.assertEqual(texts("sw", ["2006", "2011", "9099", "10001", "1001001", "1000001"]),
+                         ["elfu mbili na sita", "elfu mbili na kumi na moja", "elfu tisa na tisini na tisa", "elfu kumi, moja",
+                          "milioni moja, elfu moja na moja", "milioni moja, moja"])
         # the count follows the scale word, and a comma stands before the next class
         self.assertEqual(texts("sw", ["125", "200", "1234", "21000", "20001", "2000000", "1000000000"]),
                          ["mia moja na ishirini na tano", "mia mbili", "elfu moja, mia mbili na thelathini na nne",

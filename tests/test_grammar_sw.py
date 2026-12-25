@@ -49,7 +49,8 @@ class TestCounting(unittest.TestCase):
 
 
 class TestLargerNumbers(unittest.TestCase):
-    # (value, the words that spell writes): each text is read by hand from the rules of scripts/cldr/sw.xml
+    # (value, the words that spell writes): each text is read by hand from the rules of scripts/cldr/sw.xml,
+    # and «na» before a last part below 100 is the form of Wikipedia ya Kiswahili, "elfu mbili na sita (2006)"
     WRITTEN = [(101, "mia moja na moja"),                                    # 100 + 1
                (110, "mia moja na kumi"),                                    # 100 + 10
                (125, "mia moja na ishirini na tano"),                        # 100 + 20 + 5
@@ -58,6 +59,11 @@ class TestLargerNumbers(unittest.TestCase):
                (750, "mia saba na hamsini"),                                 # 700 + 50
                (999, "mia tisa na tisini na tisa"),                          # 900 + 90 + 9
                (1000, "elfu moja"),                                          # 1 x 1000
+               (1001, "elfu moja na moja"),                                  # 1000 + 1
+               (2006, "elfu mbili na sita"),                                 # 2 x 1000 + 6
+               (2011, "elfu mbili na kumi na moja"),                         # 2 x 1000 + 10 + 1
+               (9099, "elfu tisa na tisini na tisa"),                        # 9 x 1000 + 90 + 9
+               (1001001, "milioni moja, elfu moja na moja"),                 # 10^6 + 1000 + 1
                (1234, "elfu moja, mia mbili na thelathini na nne"),          # 1000 + 200 + 30 + 4
                (2000, "elfu mbili"),
                (3200, "elfu tatu, mia mbili"),                               # 3000 + 200
@@ -72,16 +78,15 @@ class TestLargerNumbers(unittest.TestCase):
                (999000, "elfu mia tisa na tisini na tisa"),                  # 999 x 1000
                (500200000, "milioni mia tano, elfu mia mbili"),              # 500 x 10^6 + 200 x 1000
                (12 * 10 ** 12, "trilioni kumi na mbili")]                    # 12 x 10^12
-    # the writer puts a comma before a last part below 100, and the reader does not join it
-    WRITTEN_WITH_A_COMMA = [(1001, "elfu moja, moja"),                       # 1000 + 1
-                            (5005, "elfu tano, tano"),                       # 5000 + 5
-                            (9009009, "milioni tisa, elfu tisa, tisa")]      # 9 x 10^6 + 9 x 1000 + 9
+    # from 10000 the writer puts a comma before a last part below 100, and the reader does not join it
+    WRITTEN_WITH_A_COMMA = [(10001, "elfu kumi, moja"),                      # 10 x 1000 + 1
+                            (20005, "elfu ishirini, tano"),                  # 20 x 1000 + 5
+                            (9000009, "milioni tisa, tisa")]                 # 9 x 10^6 + 9
     # forms that a source prints and the writer does not write
     READ_ONLY = [(100, "mia"),
                  (125, "mia moja ishirini na tano"),                         # 100 + 20 + 5, with no «na» after the hundreds
                  (250, "mia mbili hamsini"),                                 # 200 + 50
                  (999, "mia tisa tisini na tisa"),                           # 900 + 90 + 9
-                 (1001, "elfu moja na moja"),                                # 1000 + 1
                  (1100, "elfu moja na mia moja"),                            # 1000 + 100
                  (1230, "elfu moja mia mbili na thelathini"),                # 1000 + 200 + 30
                  (4500, "elfu nne na mia tano"),                             # 4 x 1000 + 5 x 100
@@ -250,6 +255,11 @@ class TestWordsNearANumber(unittest.TestCase):
 
 
 class TestFormsThatDoNotRead(unittest.TestCase):
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
+    def test_the_hundred_word_takes_a_count_in_digits(self):
+        # 5 x 100, as «elfu 5» is 5 x 1000
+        self.assertEqual(sw("mia 5"), [("mia 5", "500", C)])
+
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
     def test_three_quarters(self):
         # 3 x 1/4
