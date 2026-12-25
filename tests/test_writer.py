@@ -782,7 +782,9 @@ class TestRoundTrip(unittest.TestCase):
     def test_every_literal_word_of_a_rule_is_a_form_of_the_reader(self):
         for lang in READ_BACK:
             lexicon = load(lang)
-            known = set(lexicon.readings) | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
+            # an entry of several words holds each of them: el «δεκάκις χιλιοστό»
+            known = {word for key in lexicon.readings for word in (key, *key.split())} \
+                | lexicon.minus_words | lexicon.decimal_markers | lexicon.joiners \
                 | {word for phrase in (*lexicon.fraction_over, *lexicon.fraction_over_one, *lexicon.fraction_over_two) for word in phrase}
             block = writer_module._writer(lang).block
             parsed = {name: [writer_module._parse(rule["text"], lang) for rule in spec["rules"]]
