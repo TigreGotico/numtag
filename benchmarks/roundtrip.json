@@ -2055,6 +2055,65 @@
    "spellings": 34
   }
  },
+ "ko": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "영",
+     "value": "0"
+    },
+    {
+     "read": [],
+     "text": "일",
+     "value": "1"
+    },
+    {
+     "read": [],
+     "text": "이",
+     "value": "2"
+    }
+   ],
+   "failures": 10,
+   "not_written": 0,
+   "spellings": 306
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [
+    {
+     "read": [],
+     "text": "마이너스 일",
+     "value": "-1"
+    },
+    {
+     "read": [],
+     "text": "마이너스 오",
+     "value": "-5"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 8
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 68
+  }
+ },
  "lt": {
   "cardinal": {
    "examples": [],

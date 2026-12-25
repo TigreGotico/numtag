@@ -73,6 +73,12 @@
    "share": 94.3
   },
   {
+   "lang": "ko",
+   "spellings": 386,
+   "failures": 12,
+   "share": 96.9
+  },
+  {
    "lang": "aeb",
    "spellings": 375,
    "failures": 11,

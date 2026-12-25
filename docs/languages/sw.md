@@ -82,4 +82,4 @@ A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150
 [../known-defects.md](../known-defects.md) lists wrong Swahili readings and spellings, with their issues. The list is not complete.
 
 ---
-[← Japanese](ja.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)
+[← Korean](ko.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)

@@ -2382,6 +2382,9 @@ if lang in writer_rbnf.TABLE:
                                 f"{', '.join('%' + _name for _name in _entry['rulesets'] if _name in _block['rulesets'])}: "
                                 "a source other than CLDR gives its rules. ovos-number-parser writes the words of the "
                                 "unicode-rbnf 2.5.2 rules.")
+if lang == "ko":
+    SRC["ko_zero"] = ("numtag/lexicon/ko.json, the ko writer: an ordinal starts at 1, and no saved source gives an ordinal of 0; "
+                      "spell raises ValueError.")
 def category_rbnf(row, got):
     round_key = next(((name, str(row["arg"])) for name in (writer_block(lang)["forms"][rbnf_form(row)]["variants"][0]["ruleset"],)
                       if (name, str(row["arg"])) in writer_rbnf.TABLE[lang].get("round", {})), None)
@@ -2411,6 +2414,7 @@ def categorize(row, got):
     if lang == "fa": return category_fa(row, got)
     if lang == "he": return category_he(row, got)
     if lang == "el": return category_el(row, got)
+    if lang == "ko" and row["fn"] == "ordinal" and row["arg"] == 0: return "ko_zero"
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})

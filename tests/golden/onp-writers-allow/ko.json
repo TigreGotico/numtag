@@ -1,0 +1,3 @@
+[
+{"lang": "ko", "fn": "ordinal", "arg": 0, "err": "ValueError", "source": "numtag/lexicon/ko.json, the ko writer: an ordinal starts at 1, and no saved source gives an ordinal of 0; spell raises ValueError."}
+]

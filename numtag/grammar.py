@@ -746,7 +746,8 @@ class Grammar:
             # "deux unités et quinze centièmes": only a power-of-ten fraction follows
             return [(start, end, written) for start in self._after_joiner(i + 1, Joiner.OPTIONAL)
                     for end, written in self._decimal_fractions(start)]
-        if not self._is_word(i, self.lex.decimal_markers):
+        if not self._is_word(i, self.lex.decimal_markers) \
+                or self.lex.decimal_marker_glued and not self.tokens[i].glued:
             return []
         starts = self._after_joiner(i + 1, self.lex.joiner_after_decimal_marker)
         fractions = [(i + 1, end, written) for end, written in self._decimal_fractions(i + 1)] \
@@ -988,7 +989,11 @@ class Grammar:
             # after the first group, digits only count a scale word: "2
             # milhões e 500 mil" is one number, "2 milhões e 500" two
             end, value, decimal = read
-            found.append(count(end, value, needs_multiplier=not first, decimal=decimal))
+            # "3456만 7898": digits continue the number after a scale word glued to digits. After a scale
+            # noun they need a scale word of their own: "3조 2항" is article 3, paragraph 2
+            after_scale = bool(self.lex.digit_scale_words) and i > 0 and self.tokens[i - 1].attached \
+                and not self._readings(i - 1, "scale_noun")
+            found.append(count(end, value, needs_multiplier=not first and not after_scale, decimal=decimal))
             # "2 and a half million": digits before the half, as words are
             if not decimal and not value.is_zero():
                 whole = _piece(Role.COUNT, i, end, value)
@@ -1000,8 +1005,12 @@ class Grammar:
             # to the scale word before them continue its number: "7千6百"
             if len(_whole(value)) <= 3 and not value.is_zero():
                 found += [count(end + 1, value.scaled(m.exponent), decimal=decimal,
-                                needs_multiplier=not first and not self.tokens[i].attached)
+                                needs_multiplier=not first and not (self.tokens[i].attached or after_scale))
                           for m in self._readings(end, "hundred_multiplier") if m.counted or decimal and not m.plural]
+                # "5백만", "3십": the words that a digit takes with no space
+                if self.lex.digit_scale_words:
+                    found += [count(end + 1, value.scaled(m.exponent), needs_multiplier=not first and not after_scale)
+                              for role in ("ten_multiplier", "hundred_multiplier") for m in self._readings(end, role)]
             if not decimal:
                 whole = _piece(Role.COUNT, i, end, value)
                 for start, e, fraction in self.decimal_digits(end):
@@ -1996,8 +2005,8 @@ class Grammar:
         "ke-2", "第三")."""
         found = [Parse(run[-1].end + 1, _sum(run), Kind.ORDINAL, parts=_to(_run_parts(run), run[-1].end + 1))
                  for run in self.cardinals(i)
-                 if not run[-1].decimal and self._readings(run[-1].end, "ordinal_ending")
-                 and self.tokens[run[-1].end].glued]
+                 if not run[-1].decimal and (endings := self._readings(run[-1].end, "ordinal_ending"))
+                 and (self.tokens[run[-1].end].glued or any(e.spaced for e in endings))]
         prefixes = self._readings(i, "ordinal_prefix")
         if prefixes and i + 1 < len(self.tokens) and (
                 self.tokens[i + 1].glued or self.tokens[i + 1].gap in ("-", "")):
