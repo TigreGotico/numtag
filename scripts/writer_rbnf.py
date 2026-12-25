@@ -48,9 +48,9 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
-         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
-         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
+         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
 
