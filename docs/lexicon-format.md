@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `37`. Required. |
+| `format_version` | The integer `38`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 37. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 38. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -132,6 +132,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `roman_pronoun_letters` | boolean | `false` | "I" is a pronoun. A series noun before a single letter or a numeral that is also a word then counts only in title case ("Part I", not "the part I like"). | en: `true` |
 | `roman_title_case_cue` | boolean | `true` | A title-case word before a Roman numeral below 100 is a cue ("Luís XIV"). A numeral of 100 or more after it is no ordinal ("Total MDCC"). `false` where every noun is in title case ("Größe XIV"). | de: `false` |
 | `scale` | `"long"` or `"short"` | required | The scale of a scale word when the call names none: `short` makes a billion 10^9, `long` makes it 10^12. A call's `scale` argument overrides it. | pt-PT: `"long"` |
+| `scale_before_count` | boolean | `false` | A scale word stands before its count, in words or in digits ("elfu mia moja" is 100000, "milioni 31" is 31000000). The longest count wins: "elfu kumi na moja" is 11000. With no count after it, a scale word takes the count before it ("kumi elfu"), and a `scale_numeral` alone counts one. The count may hold a smaller scale word ("milioni elfu moja" is 10^9). | sw: `true` |
 | `scale_noun_agrees` | boolean | required | A singular scale noun takes only the count one ("um milhão", never "cem mil e um milhão"). | pt-PT: `true` |
 | `small_multiplier_starts_group` | boolean | `false` | A hundred or ten multiplier after a group of thousands starts the next group and counts no group ("bin yüz" is 1100, not 100000). | fi: `true` |
 | `space_groups` | boolean | required | A single space also groups the digits of a digit string ("1 000 000"). | pt-PT: `true` |
@@ -179,6 +180,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `lone_decimal_mark` | yes | Marks that make the digits after them decimals at the start of a number (".5"). | pt-PT: `[",", "."]` |
 | `minus` | yes | The words that make a number negative. | pt-PT: `["menos"]` |
 | `article_prefix` | no | A clitic prefix that is the definite article. A minus word before it still makes the number negative (ar "ناقص الألف"), and the group words and the ordinal word of one number agree in it ("المئة والثالثة"). | ar: `["ال"]` |
+| `minus_alone` | no | Words of `minus` that are also a noun. Such a word is a sign only when it and its number are the whole text: "kasoro tatu" is -3, and "gari lina kasoro tatu" is a car with 3 defects. | sw: `["kasoro"]` |
 | `minus_idioms` | yes | Phrases where a minus word is no sign ("pelo menos"). | pt-PT: `["pelo menos", "ao menos", "mais ou menos"]` |
 | `negative_particle` | no | Particles after which the word for one means "not a single" and counts nothing (ru "ни одного"). | ru: `["ни"]` |
 | `noun_after_count` | no | A number word that, right after a sure cardinal, is the noun that the cardinal counts (hu "öt hét"). | hu: `["hét"]` |
@@ -204,6 +206,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `unspaced_word` | no | With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `unspaced_cued_word` | no | Words like those of `unspaced_word` that a neighbour can turn back into a number. The item holds `value`, `source` and an optional `context`, a list of cues as in [Context cues](#context-cues), with a `then` of `"number"` or `"word"`. `prev` names the piece right before the word in the same run. A `prev` item of two letters or more matches the letters right before the word in the same written word: `分之` before 百. `next` names words that the letters right after it start with. The tokenizer uses the first cue that matches: with `"number"` it does not cut the word whole, so the number word inside it reads. With no match, it cuts the word whole. A cue names literal words or `cue_` classes, not the built-in `@` classes. A `next` item `@<name>+<word>` matches one or more words of the class and then the word: `@zh_numeral+次` matches "十五次", not "九点". An optional `words` list limits a cue to those words of `value`: a cue with `"words": ["周三"]` applies only after 周三. | zh: 周三 is Wednesday in "下周三开会", but before 次 it is 周 and the count 3: "每周三次" |
 | `decimal_unit_word` | no | Words that join a whole number to a decimal fraction and nothing else. The word never marks a decimal on its own: a fraction whose denominator is a power of ten must follow it, with the joiner in between or not. So fr "deux unités et quinze centièmes" is 2.15 and "deux unités et quatre boîtes" is two numbers. | fr-FR: `["unité", "unités"]`; gl: `["unidade", "unidades"]` |
+| `year_noun` | no | A noun for a year. After it and a word of `ordinal_particle`, a number of 1000 or more is the year and no ordinal ("mwaka wa 1984"). | sw: `["mwaka"]` |
 | `whole_part_noun` | no | Nouns that end the whole part before a joiner and a fraction. The whole number and the fraction are then one number, and it is a decimal only when the denominator is a power of ten. So eu "hogeita lau unitate eta bost hamarren" is 24.5 and "hamar unitate eta bi heren" is 10 and 2/3, a fraction. | eu: `["unitate"]` |
 | `vague_before_count` | no | Vague words that take a word of `vague_count` after them, alone or with one scale word, into the vague quantity. | tr: `["birkaç"]` |
 | `vague_after_count` | no | Vague words that take a word of `vague_count`, right before them, into the vague quantity. | tr: `["binlerce", "milyonlarca"]` |

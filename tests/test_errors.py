@@ -85,7 +85,7 @@ ARABIC = ("acw", "aeb", "afb", "apc", "ar", "arq", "ars", "ary", "arz")
 
 
 def test_every_reader_with_a_writer_is_in_the_maximum_test():
-    assert len(WRITERS_WITH_A_READER) == 68 and set(ARABIC) <= set(WRITERS_WITH_A_READER)
+    assert len(WRITERS_WITH_A_READER) == 69 and set(ARABIC) <= set(WRITERS_WITH_A_READER)
 
 
 @pytest.mark.parametrize("lang", [pytest.param(name, marks=COUNTED_TRILLIONS) if name in ARABIC else name
