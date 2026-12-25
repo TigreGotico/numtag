@@ -166,6 +166,37 @@ class TestHomographs(unittest.TestCase):
         self.assertEqual(confidence("ventisei", "it"), [("ventisei", 1.0)])
         self.assertEqual(confidence("seimila", "it"), [("seimila", 1.0)])
 
+    def test_prima_with_di_is_before(self):
+        # De Mauro, "prima", "prima di": «loc.prep., indica anteriorità nel tempo»; "prima di tutto": «anzitutto»
+        for text in ("Il lavoro sarà pronto prima di domani.", "Rispondi prima degli altri.",
+                     "La casa è prima dell'incrocio.", "La casa è prima dell’incrocio.", "Rifletti prima di parlare.",
+                     "Prima di tutto pensiamo al lavoro.", "Prima d'ora non lo sapevo.", "Mangia prima d’andare via.",
+                     "Parlò con loro prima di partire.", "La sera prima di partire."):
+            with self.subTest(text=text):
+                self.assertEqual(it(text), [])
+        self.assertEqual(it("Arriva prima delle otto."), [("otto", "8", C)])
+
+    def test_the_ordinal_prima_stays_a_number(self):
+        for text in ("La prima domenica di maggio.", "È la prima di tre sorelle.", "Arrivò per prima di tutti.",
+                     "Una prima del genere.", "prima domenica", "La mia prima di campionato.", "La tua prima di campionato.",
+                     "La sua prima di campionato.", "La nostra prima di campionato.", "La vostra prima di campionato.",
+                     "Ogni prima di stagione.", "Frequenta la prima D.", "È in prima D."):
+            with self.subTest(text=text):
+                prima = next(m for m in tag_numbers(text, "it") if m.text.lower() == "prima")
+                self.assertEqual((prima.value, prima.kind.value), ("1", O))
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#976: it: «prima» after a verb is lost before «di»")
+    def test_prima_after_a_verb_is_an_ordinal(self):
+        self.assertEqual(it("È prima della classe."), [("prima", "1", O)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#976: it: «prima» after an adjective is lost before «di»")
+    def test_prima_after_an_adjective_is_an_ordinal(self):
+        self.assertEqual(it("la grande prima di stasera"), [("prima", "1", O)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#976: it: «prima» after «loro» is lost before «di»")
+    def test_prima_after_loro_is_an_ordinal(self):
+        self.assertEqual(it("la loro prima di campionato"), [("prima", "1", O)])
+
 
 class TestMinusIdioms(unittest.TestCase):
     def test_quanto_meno_is_no_sign(self):
