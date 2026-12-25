@@ -179,15 +179,45 @@ def test_a_common_word_is_no_number(text):
     assert numbers_to_digits(text, "vi") == text
 
 
-# Soha Tra Từ, «năm»: "nhà có năm người"; «phẩy»: "một phẩy năm (1,5)"; «không»: "thắng hai không"; «ba»: "ba trăm bảy (ba
-# trăm bảy mươi)"; «vạn»: "mua một vạn gạch".
+# Soha Tra Từ, «ba»: "ba trăm bảy (ba trăm bảy mươi)", "cao một mét ba (một mét ba mươi phân)": a digit right after a
+# hundred or a scale word takes the next lower place. "lẻ" and "linh" stand before a unit.
+@pytest.mark.parametrize("text, value", [
+    ("ba trăm bảy", "370"), ("một nghìn hai", "1200"), ("một triệu hai", "1200000"), ("năm trăm hai", "520"),
+    ("ba trăm lẻ bảy", "307"), ("một nghìn không trăm linh hai", "1002"), ("hai mươi ba", "23"), ("mười tư", "14"),
+    ("năm chục", "50"),
+])
+def test_a_digit_after_a_place_word(text, value):
+    assert vi(text) == [(text, value, C)]
+
+
+# CLDR %spellout-cardinal: "x.x: ←← phẩy →→;", one word for each decimal.
+DECIMALS = {"0.2": "không phẩy hai", "0.5": "không phẩy năm", "2.5": "hai phẩy năm", "5.2": "năm phẩy hai", "3.05": "ba phẩy không năm",
+            "3.14": "ba phẩy một bốn", "-0.5": "âm không phẩy năm", "0.001": "không phẩy không không một",
+            "100.25": "một trăm phẩy hai năm", "20.5": "hai mươi phẩy năm"}
+
+
+@pytest.mark.parametrize("value, text", DECIMALS.items())
+def test_a_decimal_is_written_and_read(value, text):
+    assert first(value) == text
+    assert vi(text) == [(text, value, "decimal")]
+
+
+def test_a_decimal_counts_a_scale_word():
+    assert vi("một phẩy năm triệu") == [("một phẩy năm triệu", "1500000", C)]
+    assert vi("năm phẩy hai tỷ đồng") == [("năm phẩy hai tỷ", "5200000000", C)]
+
+
+def test_a_last_decimal_that_is_also_the_year_is_not_sure():
+    # "ba phẩy hai năm" is 3.25, and also 3.2 years. Soha Tra Từ, «phẩy»: "một phẩy năm (1,5)" has one decimal
+    assert sure("ba phẩy hai năm", "vi") == [("ba phẩy hai năm", "3.25", 0.4)]
+    assert sure("một phẩy năm", "vi") == [("một phẩy năm", "1.5", 1.0)]
+
+
+# Soha Tra Từ, «năm»: "nhà có năm người"; «vạn»: "mua một vạn gạch".
 @pytest.mark.parametrize("text, values", [
     pytest.param("nhà có năm người", ["5"], id="lone năm"),
     pytest.param("âm năm", ["-5"], id="lone năm after âm"),
     pytest.param("thứ năm", ["5"], id="năm after thứ"),
-    pytest.param("một phẩy năm", ["1.5"], id="năm after phẩy"),
-    pytest.param("không phẩy hai", ["0.2"], id="không before phẩy"),
-    pytest.param("ba trăm bảy", ["370"], id="a short form"),
     pytest.param("một vạn", ["10000"], id="vạn"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
@@ -195,11 +225,25 @@ def test_a_number_that_the_reader_misses(text, values):
     assert [v for _, v, _ in vi(text)] == values
 
 
-# vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "vườn cam chín đỏ".
-@pytest.mark.parametrize("text", ["ba tôi đi làm", "vườn cam chín đỏ"])
+# vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "phải suy nghĩ cho thật chín rồi hãy làm"; vtudien.com, «năm ba»: "Vài ba".
+@pytest.mark.parametrize("text", ["gọi cho ba", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa"])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes a common word for a number")
 def test_a_common_word_that_the_reader_takes_for_a_number(text):
     assert vi(text) == []
+
+
+# vtudien.com: «ba» "Cha.", «tôi» "Từ cá nhân tự xưng", «ơi» "Bố ơi!"; «chín» "Cơm chín", "cam chín vàng"; «chín chắn».
+# Vietnamese Wikipedia: Ba Lan (Poland), Ba Đình (a district of Hà Nội), Hai Bà Trưng (the sisters Trưng).
+@pytest.mark.parametrize("text", ["ba mẹ", "ba tôi đi làm", "ba ơi", "vườn cam chín đỏ", "cơm chín", "suy nghĩ chín chắn", "Ba Lan",
+                                  "quận Ba Đình", "Hai Bà Trưng"])
+def test_a_family_word_a_ripe_fruit_and_a_name_are_no_number(text):
+    assert vi(text) == []
+    assert numbers_to_digits(text, "vi") == text
+
+
+def test_ba_em_has_two_meanings():
+    # vtudien.com, «em»: "Có ba em, hai trai một gái." (three younger siblings); "ba em" is also "my father"
+    assert sure("ba em", "vi") == [("ba", "3", 0.4)]
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -211,9 +255,11 @@ def test_a_number_word_in_a_phrase_is_a_sure_number(text, expected):
     assert sure(text, "vi") == expected
 
 
-# Soha Tra Từ, «chục»: "mấy chục người"; «nghìn»: "mấy nghìn đồng". Each phrase states an amount with no exact number.
+# Soha Tra Từ, «chục»: "mấy chục người"; «nghìn»: "mấy nghìn đồng". vtudien.com: «vài ba», «dăm ba», «năm ba», «một vài». Each phrase states an amount with no exact number.
 @pytest.mark.parametrize("text", ["mấy chục người", "mấy nghìn đồng", "hàng trăm người", "vài nghìn người", "hàng chục nghìn người",
-                                  "vài triệu đồng", "mấy trăm nghìn đồng", "mấy mươi"])
+                                  "vài triệu đồng", "mấy trăm nghìn đồng", "mấy mươi", "vài ba người", "dăm ba quyển sách",
+                                  "đôi ba lần", "năm ba người", "một vài người", "một số người", "mười mấy người",
+                                  "hai mươi mấy", "năm mươi mấy", "vài ba nghìn người"])
 def test_an_amount_with_no_exact_number_is_no_number(text):
     assert vi(text) == []
     assert numbers_to_digits(text, "vi") == text

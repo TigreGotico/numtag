@@ -552,8 +552,10 @@ def place_of(lexicon: Lexicon, word: str) -> int | None:
 def _abbreviated_place(lexicon: Lexicon, words: list[Token]) -> int | None:
     """The place of the word before a last lone digit that takes the next
     lower place: zh "一百五" gives 2, as 五 stands for 50."""
-    # a space before the digit starts a new number: "一百 五" is 100 and 5
-    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits or words[-1].gap.isspace():
+    if not lexicon.last_place_abbreviated or len(words) < 2 or words[-1].is_digits:
+        return None
+    # where no space stands between words, a space before the digit starts a new number: "一百 五" is 100 and 5
+    if words[-1].gap.isspace() and not lexicon.word_spaces:
         return None
     if not any(e.role == "unit" and e.value != "0" for e in lexicon.readings.get(words[-1].norm, ())):
         return None
@@ -747,6 +749,9 @@ def _reason(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int, pa
     # "miinus viis": a minus word starts only a number, so it makes the reading clear
     cardinal_percent = (percent_follows or start > 0 and run[start - 1].norm in lexicon.percent_before) \
         and parse.kind == Kind.CARDINAL
+    # vi "ba phẩy hai năm" is 3.25, and also 3.2 years: a last decimal that is also a noun
+    last_decimal = parse.decimal and run[parse.end - 2].norm not in lexicon.decimal_markers \
+        and any(e.ambiguous for e in lexicon.of(run[parse.end - 1].norm, "decimal_zero"))
     homograph = ((parse.ambiguous and not whole) or lone_ambiguous) and not cardinal_percent \
-        or listed or weak_ordinal or bare_percent
+        or listed or weak_ordinal or bare_percent or last_decimal
     return Reason.HOMOGRAPH if homograph and not signed else None

@@ -1,5 +1,5 @@
 {
-  "format_version": 36,
+  "format_version": 37,
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/vi.xml, spellout-cardinal: \"1000000: ←← triệu[ →%%after-hundred→];\", \"1000000000: ←← tỷ[ →%%after-hundred→];\". Soha Tra Từ, Từ điển Việt - Việt (Papers/Languages/Austroasiatic/Vietnamese/soha_tỉ.txt), «tỉ»: \"số đếm, bằng một nghìn triệu\" The words have one value, so the scale changes no value."},
     "group_mark": {"value": ".", "source": "Unicode CLDR 47 (release-47), common/main/vi.xml, <symbols numberSystem=\"latn\">: \"<group>.</group>\"."},

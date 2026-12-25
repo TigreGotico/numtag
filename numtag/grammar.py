@@ -757,8 +757,8 @@ class Grammar:
             if position not in best:
                 continue
             parts, written, origin = best[position]
-            # "oh" is the digit 0 after the marker only: "one point oh five"
-            zeros = [(position + 1, "0") for _ in self._readings(position, "decimal_zero")[:1]]
+            # "oh" is the digit 0 after the marker only: "one point oh five". vi "năm" is 5 there, and also "year"
+            zeros = [(position + 1, e.value) for e in self._readings(position, "decimal_zero")[:1]]
             # "2 point 5": digits after the marker, alone. Before a part word
             # they are its numerator ("2 целых 5 сотых" is 2.05), or no
             # decimal digits at all ("2 целых 3 пятых").
@@ -966,7 +966,8 @@ class Grammar:
         # "puolitoista" miljoonaa: a word that is a number on its own
         found += [count(i + 1, _rational(e.value)) for e in self._readings(i, "value_word")]
         found += [count(i + 1, Rational(*e.value.split("/"))) for e in self._readings(i, "fraction")]
-        for end, value in smalls:
+        before_decimals = [(i + 1, e.value) for e in self._readings(i, "unit") if e.before_decimals]
+        for end, value in smalls + before_decimals:
             whole = _piece(Role.COUNT, i, end, Rational(value))
             for start, e, fraction in self.decimal_digits(end):
                 decimal = Rational.from_decimal(value, fraction)

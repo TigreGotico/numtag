@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 36
+FORMAT_VERSION = 37
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -183,6 +183,8 @@ class Entry:
     # Italian "secondo" ("ventiduesimo"). Only a hyphen joins it to a
     # number before it: ICU 78 wrote the Catalan 22nd "vint-i-segon".
     standalone: bool = False
+    # vi "năm" (5, also "year"): a ``bound`` unit that also stands before a decimal marker.
+    before_decimals: bool = False
     # The cues of the words around a lone word, in order: the first that
     # matches decides it ("segundo o relatório" is no number).
     context: tuple[Cue, ...] = ()
@@ -890,7 +892,7 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
                         "ordinal", "final", "gender", "plural", "ambiguous", "part"))
 _VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
                             "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
-                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone",
+                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals",
                             "number_after", "context", "initial"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
@@ -1229,7 +1231,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                             teens=spec.get("teens", False),
                             after_article=spec.get("after_article", False),
                             weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
-                            standalone=spec.get("standalone", False), **facts))
+                            standalone=spec.get("standalone", False),
+                            before_decimals=spec.get("before_decimals", False), **facts))
         elif role in SCALE_ROLES:
             facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
                          weak_alone=spec.get("weak_alone", False))
