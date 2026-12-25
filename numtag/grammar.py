@@ -389,7 +389,12 @@ class Grammar:
         return joined if policy == Joiner.REQUIRED else [i] + joined
 
     def _takes_multiplier(self, i: int) -> bool:
-        return any(e.role in SCALE_ROLES for e in self._entries(i)) and not self.closes(i - 1) and not self._own_count(i)
+        return any(e.role in SCALE_ROLES for e in self._entries(i)) and not self.closes(i - 1) and not self._own_count(i) \
+            and not self._names(i)
+
+    def _names(self, i: int) -> bool:
+        """A name of ``name_after_number`` starts at ``i``: vi "triệu phú" (millionaire) is no 10^6."""
+        return bool(self.lex.names_after_number) and self.lex.starts_name(self.tokens, i)
 
     def closes(self, i: int) -> bool:
         """True when the word at ``i`` takes a case ending that closes the
@@ -443,6 +448,9 @@ class Grammar:
         scale_words = self.multipliers(i)
         if not scale_words:
             small = self._readings(i, "hundred_multiplier") + self._readings(i, "ten_multiplier")
+            # vi "mười hai chục": "chục" is also a noun for ten things, and "mười" and "hai chục" are no two numbers
+            if self._readings(i, "ten_multiplier") and self._readings(i, "collective"):
+                return False
             if self._readings(i - 1, "hundred") and self._readings(i, "hundred_multiplier"):
                 return False
             if self.lex.small_multiplier_starts_group and any(e.exponent <= count_exponent for e in small):
@@ -551,13 +559,21 @@ class Grammar:
         glued = i + 1 < len(self.tokens) and self.tokens[i + 1].glued
         teens = self._readings(i + 1, "teen") if glued or not self.lex.compound_words else ()
         for unit in units:
-            if unit.value == "0":
+            if unit.value == "0" or unit.next_place:
                 continue
             # "yksi" "toista" is 11; "kaksi" "kymmentä" is 20.
             found += [(i + 2, digits.add(teen.value, unit.value)) for teen in teens
                       if teen.ordinal_unit or not unit.ordinal]
-            tens += [(i + 2, unit.value + "0", False, True, frozenset(), frozenset())
-                     for m in self._readings(i + 1, "ten_multiplier") if m.exponent == 1]
+            # vi "hai chục": a ten word that is also a noun for ten things takes no unit
+            tens_noun = bool(self._readings(i + 1, "collective"))
+            for m in self._readings(i + 1, "ten_multiplier"):
+                if m.exponent == 1 and tens_noun:
+                    found.append((i + 2, unit.value + "0"))
+                elif m.exponent == 1:
+                    tens.append((i + 2, unit.value + "0", False, True, frozenset(), frozenset()))
+            # vi "bốn tư" is 44, as "bốn mươi tư" is
+            if unit.value != "1":
+                found += [(i + 2, unit.value + e.value) for e in self._readings(i + 1, "unit") if e.next_place]
             # "dua belas": a word after the unit that makes it a teen
             found += [(i + 2, digits.add(unit.value, suffix.value)) for suffix in self._readings(i + 1, "teen_suffix")]
         for end, value, bound, takes_unit, only, case in tens:
@@ -569,7 +585,8 @@ class Grammar:
                     and not (value == "10" and self.lex.teens_by_suffix):
                 for j in self._after_joiner(end, self.lex.joiner_tens_units):
                     found += [(j + 1, digits.add(value, unit.value))
-                              for unit in self._readings(j, "unit") if unit.value != "0" and (not only or unit.value in only)
+                              for unit in self._readings(j, "unit") if unit.value != "0" and not unit.before_decimals
+                              and (not only or unit.value in only)
                               and (not case or not unit.case or case & unit.case)]
         # "soixante-dix": a ten marked so also takes a number from ten to nineteen
         for ten in self._readings(i, "ten"):
@@ -664,7 +681,34 @@ class Grammar:
 
     def _bound_units(self, i: int) -> list[tuple[int, str]]:
         """A bound unit as the count of a multiplier ("telt" in "telt-mya")."""
-        return [(i + 1, e.value) for e in self._readings(i, "unit") if e.bound and e.value != "0"]
+        return [(i + 1, e.value) for e in self._readings(i, "unit") if e.bound and not e.next_place and e.value != "0"]
+
+    def _noun_units(self, i: int) -> list[tuple[int, str]]:
+        """A bound unit of ``before_decimals``, but not zero: vi "năm" (5, also "year")."""
+        return [(i + 1, e.value) for e in self._readings(i, "unit") if e.before_decimals and e.value != "0"]
+
+    def _cued_units(self, i: int) -> list[tuple[int, str]]:
+        """A bound unit that a joiner makes clear: vi "một trăm lẻ năm" is 105 and "năm trăm linh tư" 504."""
+        return [(i + 1, e.value) for e in self._readings(i, "unit") if e.cued]
+
+    def _starts_new_number(self, i: int, end: int) -> bool:
+        """The number from ``i`` to ``end`` is one word that needs a joiner after a place word, vi "một", or that word
+        and a noun for ten things: "hai chục nghìn một chục trứng" is 20000 for 10 eggs."""
+        return any(e.needs_joiner for e in self._readings(i, "unit")) and (
+            end == i + 1 or end == i + 2 and bool(self._readings(i + 1, "ten_multiplier"))
+            and bool(self._readings(i + 1, "collective")))
+
+    def _counts_before_scale(self, i: int) -> list[tuple[int, str]]:
+        """Below a thousand, a count that is a number only before a scale word: vi "một trăm năm nghìn" is 105000 and
+        "một trăm năm" is 100 years, and "hai trăm một nghìn" is 201000. "một trăm tư nghìn" is 140000: the last digit takes the tens."""
+        tens = [(end, value) for end, value in self.tens_units(i, nonzero=True) if len(value) == 2 and value[1] == "0"]
+        found = [(e, digits.add(ten, unit)) for end, ten in tens for e, unit in self._noun_units(end)]
+        for end, hundreds, _ in self.hundreds(i):
+            found += [(e, digits.add(hundreds, unit)) for e, unit in self._noun_units(end)]
+            if hundreds.endswith("00"):
+                found += [(end + 1, digits.add(hundreds, e.value)) for e in self._readings(end, "unit") if e.needs_joiner]
+                found += [(end + 1, digits.add(hundreds, e.value + "0")) for e in self._readings(end, "unit") if e.next_place]
+        return found
 
     def small(self, i: int, nonzero: bool = False, multiplied: bool = True) -> list[tuple[int, str]]:
         found = self.tens_units(i, nonzero)
@@ -672,7 +716,12 @@ class Grammar:
             if not bound:
                 found.append((end, hundreds))
             for j in self._after_joiner(end, self.lex.joiner_after_hundred):
-                found += [(e, digits.add(hundreds, rest)) for e, rest in self.tens_units(j, nonzero=True)]
+                found += [(e, digits.add(hundreds, rest)) for e, rest in self.tens_units(j, nonzero=True)
+                          if j > end or e > j + 1 or not self._starts_new_number(j, e)]
+                if j > end:  # vi "một trăm lẻ năm" is 105
+                    found += [(e, digits.add(hundreds, unit)) for e, unit in self._cued_units(j)]
+            if hundreds.endswith("00"):  # vi "năm trăm tư": the tagger moves the last digit to the tens
+                found += [(end + 1, digits.add(hundreds, e.value)) for e in self._readings(end, "unit") if e.next_place]
             if self.lex.joiner_after_hundred_one and end == i + 1:
                 found += self._hundred_and_one(end, hundreds)
             if self.lex.joiner_glued_one and (j := self._glued_one(end)) is not None:
@@ -758,8 +807,8 @@ class Grammar:
             if position not in best:
                 continue
             parts, written, origin = best[position]
-            # "oh" is the digit 0 after the marker only: "one point oh five"
-            zeros = [(position + 1, "0") for _ in self._readings(position, "decimal_zero")[:1]]
+            # "oh" is the digit 0 after the marker only: "one point oh five". vi "năm" is 5 there, and also "year"
+            zeros = [(position + 1, e.value) for e in self._readings(position, "decimal_zero")[:1]]
             # "2 point 5": digits after the marker, alone. Before a part word
             # they are its numerator ("2 целых 5 сотых" is 2.05), or no
             # decimal digits at all ("2 целых 3 пятых").
@@ -953,6 +1002,11 @@ class Grammar:
 
         smalls = self.small(i)
         found = [count(end, Rational(value)) for end, value in smalls]
+        if not first and self._is_word(i - 1, self.lex.joiners):  # vi "một triệu lẻ năm" is 1000005
+            found += [count(end, Rational(value)) for end, value in self._cued_units(i)]
+        elif not first:  # vi "ba triệu tư": the tagger moves the last digit
+            found += [count(i + 1, Rational(e.value)) for e in self._readings(i, "unit") if e.next_place]
+        found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._counts_before_scale(i)]
         # "полтора", "półtora": one word with a value that is no whole number
         found += [count(i + 1, Rational(*e.value.split("/"))) for e in self._readings(i, "rational")]
         if self._is_word(i, self.lex.articles):
@@ -967,7 +1021,8 @@ class Grammar:
         # "puolitoista" miljoonaa: a word that is a number on its own
         found += [count(i + 1, _rational(e.value)) for e in self._readings(i, "value_word")]
         found += [count(i + 1, Rational(*e.value.split("/"))) for e in self._readings(i, "fraction")]
-        for end, value in smalls:
+        before_decimals = [(i + 1, e.value) for e in self._readings(i, "unit") if e.before_decimals]
+        for end, value in smalls + before_decimals:
             whole = _piece(Role.COUNT, i, end, Rational(value))
             for start, e, fraction in self.decimal_digits(end):
                 decimal = Rational.from_decimal(value, fraction)
@@ -979,8 +1034,8 @@ class Grammar:
                           for m in self._readings(e, "hundred_multiplier") if not m.plural or m.counted]
             # "two and a half million", "zweieinhalb Millionen", "iki buçuk milyon"
             if value != "0":
-                found += [Count(e, Rational(value) + HALF, needs_multiplier=True, parts=whole + half)
-                          for half, e in self._halves_after(end)]
+                found += [Count(e, Rational(value) + self._half_of(Rational(value), end), needs_multiplier=True,
+                                parts=whole + half) for half, e in self._halves_after(end)]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._bound_units(i)]
         # "δυόμισι": a unit and a half in one word; "साढ़े तीन": a prefix addend and a number
         found += [count(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
@@ -1032,7 +1087,7 @@ class Grammar:
         count ("ألفان" is two thousand) and takes none. A ``weak_alone``
         scale word reads only before another number word: ru "тысячи
         двухсот" is 1200, and "тысячи людей" holds no number."""
-        if self.closes(i - 1) or self._own_count(i):
+        if self.closes(i - 1) or self._own_count(i) or self._names(i):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
@@ -1174,6 +1229,8 @@ class Grammar:
                 # run, so "um milhão e quinhentos mil e dois milhões" is
                 # 1500000 and 2000000.
                 for group in following:
+                    if j == last.end and group.exponent == 0 and self._starts_new_number(j, group.end):
+                        continue
                     if j == glued and not (group.exponent == 0 and group.end == j + 1 and _whole(group.count) == "1"):
                         continue
                     # A count right after a scale numeral with no joiner
@@ -1243,6 +1300,16 @@ class Grammar:
                       for _ in self._readings(k, "half")[:1]]
         return found + [(alone, i + 1) for half in self._readings(i, "half") if half.bound][:1]
 
+    def _half_of(self, count: Rational, end: int) -> Rational:
+        """The half after a count below a thousand that ends at ``end``. Where the last word takes the next lower
+        place, it is half of the last place word: vi "một trăm rưỡi" is 150 and "hai chục rưỡi" is 25."""
+        if self.lex.last_place_abbreviated and self.lex.half_of_scale:
+            for entry in self._readings(end - 1, "collective"):
+                return Rational(entry.value) * HALF
+            if self._readings(end - 1, "hundred") or self._readings(end - 1, "hundred_multiplier"):
+                return Rational("50")
+        return HALF
+
     def _lone_half(self, i: int) -> tuple[Pieces, int] | None:
         """Parts and end of "e meia" / "and a half" / "einhalb" at ``i`` when
         no number word follows."""
@@ -1250,7 +1317,9 @@ class Grammar:
             return _piece(Role.HALF, i, i + 1, HALF), i + 1
         for parts, end in self._halves_after(i):
             # "um milhão e meio quilo": the half is half a kilo
-            if not self.starts_number(end) and not self._is_word(end, self.lex.half_units):
+            # vi "một triệu rưỡi một tháng" is 1500000 for one month
+            bound = self.lex.last_place_abbreviated and any(e.bound for e in self._readings(end - 1, "half"))
+            if (bound or not self.starts_number(end)) and not self._is_word(end, self.lex.half_units):
                 return parts, end
         return None
 
@@ -1267,6 +1336,10 @@ class Grammar:
         last = run[-1]
         found = []
         for entry in self._readings(last.end, "collective"):
+            # vi "một trăm hai chục" is 120, as "một trăm hai mươi" is
+            if self._readings(last.end, "ten_multiplier") and len(_whole(last.count)) > 2 \
+                    and self._readings(last.end - 1, "unit"):
+                continue
             # A collective of a place value counts only the group after the
             # joiner, where the product fits below the group before it:
             # "treze mil e duas centenas" is 13200 (Miro), "três mil e
@@ -1372,7 +1445,7 @@ class Grammar:
             group = last.count.scaled(last.exponent) + ONE.scaled(last.unit) * HALF
             prefix = _sum(run[:-1])
             return [Parse(end, prefix + group, parts=parts)] + self._of(group, end, prefix=prefix, parts=parts)
-        return [Parse(end, _sum(run) + HALF, parts=parts)]
+        return [Parse(end, _sum(run) + self._half_of(last.count, last.end), parts=parts)]
 
     def decimal_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"um milhão vírgula cinco" is 1000000.5."""
@@ -2360,6 +2433,12 @@ class Grammar:
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))
                       for run in self.cardinals(i + 1) if not run[-1].decimal
                       and not (after_year and len(_whole(_sum(run))) > 3)]
+            found += [Parse(i + 2, Rational(e.value), Kind.ORDINAL, parts=_piece(Role.COUNT, i, i + 2, Rational(e.value)))
+                      for e in self._readings(i + 1, "unit") if e.cued]
+        for e in self._readings(i, "unit"):
+            if e.cued and self.lex.cue((e,), self.tokens[i - 1] if i > 0 else None,
+                                       self.tokens[i + 1] if i + 1 < len(self.tokens) else None) in ("number", "homograph"):
+                found.append(Parse(i + 1, Rational(e.value), parts=_piece(Role.COUNT, i, i + 1, Rational(e.value))))
         for fraction in fractions:
             found += self.fraction_of_collective(fraction)
             found += self.fraction_of_scale(fraction)

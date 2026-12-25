@@ -3141,6 +3141,49 @@
    "spellings": 34
   }
  },
+ "vi": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "không",
+     "value": "0"
+    },
+    {
+     "read": [],
+     "text": "năm",
+     "value": "5"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 237
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 35
+  }
+ },
  "zh": {
   "cardinal": {
    "examples": [],

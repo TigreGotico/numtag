@@ -1,5 +1,5 @@
 {
-  "format_version": 39,
+  "format_version": 40,
   "settings": {
     "native_digits": {"value": {"digits": ["０１２３４５６７８９"], "decimal_mark": "．", "group_mark": ","}, "source": "Unicode 16.0 UnicodeData.txt: U+FF10 to U+FF19 FULLWIDTH DIGIT ZERO to NINE, U+FF0E FULLWIDTH FULL STOP. \"，\" is no group mark: it also separates the items of a list."},
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/ja.xml: the words 万 (10^4) and 亿/億 (10^8) are the same in every scale, so the scale changes no value."},
