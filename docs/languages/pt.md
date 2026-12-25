@@ -49,7 +49,7 @@ Both lexicons read both spellings of each word: "bilião" and "bilhão", "dezass
 | ten | 22 | "dez", "onze", "dezasseis", "dezesseis", "vinte" |
 | hundred | 18 | "cem", "cento", "duzentos", "duzentas" |
 | scale numeral | 1 | "mil" |
-| scale noun | 92 | "milhar", "milhão", "milhões", "bilião", "bilhão", up to "centilião" |
+| scale noun | 93 | "milhar", "milhão", "milhões", "bilião", "bilhão", up to "centilião", and "googol" |
 | collective | 6 | "dezena", "dúzia", "centena" and their plurals |
 | half | 2 | "meio", "meia" |
 | denominator | 32 | "terço", "quarto", "décimo", "milésimo" and their plurals |

@@ -14,7 +14,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-![37 of 55 gold sets score 100 %. The lowest are mt at 98.4 %, it at 98.5 %, pt-BR at 98.9 %.](../img/share.png)
+![37 of 55 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, it at 99.0 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -26,7 +26,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `pt-BR` | yes | yes | yes | yes | 470 | 465 | 98.9% | [pt.md](pt.md) |
 | `es-CO` (resolves to `es`) | yes | yes | yes | yes | 243 | 241 | 99.2% | [ibero.md](ibero.md) |
 | `fr-FR` | yes | yes | yes | yes | 206 | 204 | 99.0% | [fr.md](fr.md) |
-| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 191 | 98.5% | [it-ro-eu-id.md](it-ro-eu-id.md) |
+| `it-IT` (resolves to `it`) | yes | yes | yes | yes | 194 | 192 | 99.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `de-DE` (resolves to `de`) | yes | yes | yes | yes | 208 | 208 | 100.0% | [germanic.md](germanic.md) |
 | `nl-NL` (resolves to `nl`) | yes | yes | yes | yes | 187 | 187 | 100.0% | [germanic.md](germanic.md) |
 | `da-DK` (resolves to `da`) | yes | yes | yes | yes | 181 | 181 | 100.0% | [germanic.md](germanic.md) |
