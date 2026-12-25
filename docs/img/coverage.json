@@ -9,7 +9,7 @@
  "totals": {
   "cardinals": 68,
   "ordinals": 67,
-  "fractions": 64,
+  "fractions": 65,
   "writer": 78
  },
  "rows": [
@@ -364,13 +364,6 @@
    "writer": true
   },
   {
-   "lang": "ko",
-   "cardinals": true,
-   "ordinals": true,
-   "fractions": false,
-   "writer": true
-  },
-  {
    "lang": "lo",
    "cardinals": false,
    "ordinals": false,
@@ -379,6 +372,13 @@
   },
   {
    "lang": "lt",
+   "cardinals": true,
+   "ordinals": true,
+   "fractions": true,
+   "writer": true
+  },
+  {
+   "lang": "lv",
    "cardinals": true,
    "ordinals": true,
    "fractions": true,
