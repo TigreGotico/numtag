@@ -389,7 +389,7 @@ class Grammar:
         return joined if policy == Joiner.REQUIRED else [i] + joined
 
     def _takes_multiplier(self, i: int) -> bool:
-        return any(e.role in SCALE_ROLES for e in self._entries(i)) and not self.closes(i - 1)
+        return any(e.role in SCALE_ROLES for e in self._entries(i)) and not self.closes(i - 1) and not self._own_count(i)
 
     def closes(self, i: int) -> bool:
         """True when the word at ``i`` takes a case ending that closes the
@@ -1023,7 +1023,7 @@ class Grammar:
         count ("ألفان" is two thousand) and takes none. A ``weak_alone``
         scale word reads only before another number word: ru "тысячи
         двухсот" is 1200, and "тысячи людей" holds no number."""
-        if self.closes(i - 1):
+        if self.closes(i - 1) or self._own_count(i):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
@@ -1060,11 +1060,38 @@ class Grammar:
                                    half_top=run[0].exponent if single else 0, parts=_run_parts(run)))
         return found
 
+    def _own_count(self, i: int) -> bool:
+        """The scale word at ``i`` stands before its count: sw "elfu tano"."""
+        return self.lex.scale_before_count and i + 1 < len(self.tokens) and self.tokens[i + 1].links_to_previous() \
+            and (self.tokens[i + 1].is_digits or any(e.role in CARDINAL_ROLES for e in self._entries(i + 1)))
+
+    def _counted_after(self, i: int) -> list[Group]:
+        """A scale word and the longest count after it: sw "elfu mia moja" is
+        100 x 1000, and "elfu kumi na moja" is 11000, never 10001. The count
+        may hold a smaller scale word: "milioni elfu moja" is 10^9, and "elfu
+        elfu" 10^6. A decimal counts only as one digit string: "milioni 1.5"."""
+        if not self._own_count(i):
+            return []
+        counts = [c for c in self.counts(i + 1, first=True) if not c.needs_multiplier and not c.value.is_zero()
+                  and not (c.decimal and c.end > i + 2)]
+        found = []
+        for role in ("scale_numeral", "scale_noun"):
+            for entry in self._readings(i, role):
+                scaled = [Count(g.end, g.count.scaled(g.exponent), decimal=g.decimal, top=g.exponent, parts=g.parts)
+                          for g in self.groups(i + 1, first=True, compound=False)
+                          if g.parts[0][0] == Role.SCALE and 0 < g.exponent
+                          and (g.exponent < entry.exponent or g.exponent == entry.exponent and g.end == i + 2)]
+                if counts or scaled:
+                    count = max(counts + scaled, key=lambda c: c.end)
+                    found.append(Group(count.end, count.value, entry.exponent, role == "scale_noun", count.decimal, count.top,
+                                       parts=_piece(Role.SCALE, i, i + 1, ONE.scaled(entry.exponent)) + count.parts))
+        return found
+
     def groups(self, i: int, first: bool, compound: bool = True) -> list[Group]:
         key = (i, first, compound)
         if key in self._groups:
             return self._groups[key]
-        found = []
+        found = self._counted_after(i)
         counts = self.counts(i, first) + [Count(i, ONE, explicit=False)]
         if compound:
             counts += self.cardinal_counts(i, first)
@@ -2318,9 +2345,12 @@ class Grammar:
                         or (article or o.end not in ends) and not self._mixed_ends_at(i, o.end)]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
+        # "mwaka wa 1984" is the year 1984, and "mwaka wa tatu" the third year
         if self._is_word(i, self.lex.ordinal_particles):
+            after_year = self._is_word(i - 1, self.lex.year_nouns)
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))
-                      for run in self.cardinals(i + 1) if not run[-1].decimal]
+                      for run in self.cardinals(i + 1) if not run[-1].decimal
+                      and not (after_year and len(_whole(_sum(run))) > 3)]
         for fraction in fractions:
             found += self.fraction_of_collective(fraction)
             found += self.fraction_of_scale(fraction)
