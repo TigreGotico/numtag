@@ -152,7 +152,18 @@ Russian, short scale:
 
 Ukrainian, short scale:
 
-> Ukrainian counts in the short scale: 10^9 "мільярд", 10^12 "трильйон", 10^15 "квадрильйон" (Кравчук, Янченко, «Математика 5», 2022, p. 31). CLDR RBNF uk writes "більйон" and "більярд"; the writer replaces them.
+> Кравчук, Янченко, «Математика 5» (2022), p. 31: "1 000 000 000 000 — один трильйон", "1 000 000 000 000 000 — один квадрильйон", "1 000 000 000 000 000 000 — один квінтильйон"
+
+> СУМ-11 (1970), p. 186, «більйон»: "Назва числа 1 000 000 000 і його цифрового позначення; тисяча мільйонів"
+
+The word "більйон" is a second name of "мільярд", 10^9. This departs from CLDR RBNF uk, which gives it 10^12. The word "більярд" keeps the 10^15 of CLDR, although СУМ-20 has only the game ([#975](https://github.com/TigreGotico/numtag/issues/975)). `spell` writes "мільярд", "трильйон" and "квадрильйон".
+
+```python
+>>> read('два більйони', 'uk')
+[('два більйони', '2000000000')]
+>>> read('сім більярдів', 'uk')
+[('сім більярдів', '7000000000000000')]
+```
 
 Bulgarian, short scale:
 
