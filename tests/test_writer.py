@@ -2918,14 +2918,15 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("2000000000000000", "feminine"), "كوادرليونان")
         self.assertEqual([s.text for s in spell("2000000000000000", "ar", case="genitive")][0], "كوادرليونين")
 
-    def test_the_limit_is_below_a_quintillion(self):
-        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18, so the words stop at 10^18 - 1
+    def test_the_words_of_cldr_stop_below_a_quintillion(self):
+        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18: the ordinals stop there, and the cardinals
+        # count the trillions up to 10^24 - 1 (tests/test_writer_ar_options.py)
         nines = "تسع مئة وتسعة وتسعون"
         self.assertEqual(self.say("999999999999999999"), " و".join(
             f"{nines} {group}" for group in ("كوادرليون", "ترليون", "مليار", "مليون", "ألف")) + " و" + nines)
         with self.assertRaises(OutOfRangeError):
-            spell("1000000000000000000", "ar")
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
+            spell("1000000000000000000", "ar", form=SpokenForm.ORDINAL)
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 24)
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
     def test_the_long_scale_stops_at_the_trillion(self):
@@ -3198,7 +3199,7 @@ class TestPortugueseScales(unittest.TestCase):
     def test_a_cardinal_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         # the -illions run with no gap to rank 20, "vigintilhão", 10^63 in the short scale
         self.assertEqual(spell("1" + "0" * 68, "pt-BR")[0].text, "cem mil vigintilhões")
-        with self.assertRaisesRegex(ValueError, "pt-BR: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "pt-BR: the lexicon writes no number above"):
             spell("1" + "0" * 100, "pt-BR")
         self.assertEqual(spell("1" + "0" * 100, "pt-BR", scientific=True)[0].text, "um vezes dez elevado a cem")
         self.assertEqual(spell("1" + "0" * 100, "pt-PT")[0].text, "dez mil sedeciliões")
@@ -3516,7 +3517,7 @@ class TestSpell(unittest.TestCase):
 
     def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
-        with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
+        with self.assertRaisesRegex(ValueError, "id: the lexicon writes no number above 999999999999999999"):
             spell("1" + "0" * 30, "id")
         self.assertEqual(spell("1" + "0" * 30, "id", scientific=True)[0].text, "satu kali sepuluh pangkat tiga puluh")
 
@@ -3925,7 +3926,7 @@ class TestRussian(unittest.TestCase):
 
     def test_a_number_below_10_42_reads_as_words_and_above_it_raises(self):
         self.assertEqual(self.say("1" + "0" * 38 + "5"), "дуодециллион пять")
-        with self.assertRaisesRegex(ValueError, "ru: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "ru: the lexicon writes no number above"):
             self.say("1" + "0" * 42)
         self.assertEqual(spell("1" + "0" * 42, "ru", scientific=True)[0].text, "один умножить на десять в степени сорок два")
 
@@ -4140,7 +4141,7 @@ class TestLevantine(unittest.TestCase):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
             self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
         self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
-        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش", "تنعشر"])
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,

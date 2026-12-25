@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 36, 0, "37", None):
+        for version in (25, 37, 0, "38", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 37"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 38"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -241,6 +241,15 @@ class TestVersion(unittest.TestCase):
             data["writer"]["forms"]["cardinal"]["variants"][1]["names"] = bad
             variants.write("variant", data)
             with self.assertRaisesRegex(ValueError, "'names' is a non-empty list of lower-case words"):
+                load.__wrapped__("variant")
+
+    def test_whole_only_is_true_on_a_variant_after_the_first(self):
+        for place, value in ((0, True), (1, False), (1, "yes")):
+            variants = Variants(self)
+            data = _file("mt")
+            data["writer"]["forms"]["cardinal"]["variants"][place]["whole_only"] = value
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, "variant: form 'cardinal': 'whole_only' is true, on a variant after the first"):
                 load.__wrapped__("variant")
 
     def test_a_decimal_whole_key_that_is_no_plural_category_is_refused_by_name(self):

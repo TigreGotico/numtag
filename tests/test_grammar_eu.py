@@ -445,9 +445,9 @@ class TestDeclinedNumerals(unittest.TestCase):
         self.check("locative-genitive", {"2024": "bi mila eta hogeita lauko"})
 
     def test_a_number_outside_one_to_999999_raises(self):
-        with self.assertRaisesRegex(ValueError, r"^eu: no words name a number above 999999$"):
+        with self.assertRaisesRegex(ValueError, r"^eu: the lexicon writes no number above 999999$"):
             declined("1000000", "inessive")
-        with self.assertRaisesRegex(ValueError, r"^eu: no words name a number above 999999$"):
+        with self.assertRaisesRegex(ValueError, r"^eu: the lexicon writes no number above 999999$"):
             declined("5000000", "genitive-plural")
         with self.assertRaisesRegex(ValueError, r"^eu: case 'inessive-plural' has no form for 0$"):
             declined("0", "inessive-plural")

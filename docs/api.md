@@ -394,7 +394,7 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 (['cardinal', 'ordinal'], True, ('digits', 'number'))
 >>> cardinal = table["forms"]["cardinal"]
 >>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
-(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 18)
+(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 24)
 >>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
 ('feminine', 'masculine', 'neuter')
 
@@ -532,7 +532,7 @@ ValueError: an amount takes no scale and no lower bound
 ## spell
 
 ```text
-spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None) -> tuple[Spelling, ...]
+spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None, decimal_word=None) -> tuple[Spelling, ...]
 ```
 
 `spell` writes a number as words. An `int`, a `float` or a `Decimal` is the digit string of its decimal value, with no exponent and no trailing zeros: 1e-05 is "0.00001", and 2.50 is "2.5". A `float` that is not finite raises `InvalidNumberError`.
@@ -594,6 +594,28 @@ It returns every accepted spelling of `value` in the language, best first. The f
 'خمسة وأربعون'
 ```
 
+`variant` also takes a tuple of names. `spell` then returns the spellings that hold each name. The names apply in order, and a name that no spelling left holds is skipped. A name that the form does not have raises `UnsupportedFormError`, as a single name does. A list, or any other type, raises `ValueError`.
+
+```python
+>>> spell("2000000000300", "ar", variant=("joined", "yaa"), first=True)[0].text
+'تريليونان وثلاثمئة'
+>>> spell("2300", "ar", variant=("joined", "yaa"), first=True)[0].text
+'ألفان وثلاثمئة'
+```
+
+`decimal_word` names the word between the whole part and the decimals. It is one of the decimal words of the lexicon: the first one, which is the default, or one of the others. Any other word raises `UnsupportedFormError` with `missing == "decimal"`, and the message lists the words of the lexicon. A lexicon with one decimal word takes that word only. In `ru`, `uk`, `cs`, `sl` and `gl` the default reading of decimals is a fraction of a power of ten, which has no decimal word, so `decimal_word` does not change the first spelling: use it with `decimals="digits"` or `decimals="number"`.
+
+```python
+>>> spell("2.5", "ar", decimal_word="فاصلة", first=True)[0].text
+'اثنان فاصلة خمسة'
+>>> spell("2.5", "acw", case="genitive", decimal_word="فاصلة", first=True)[0].text
+'اثنين فاصلة خمسة'
+>>> spell("2.5", "ar", decimal_word="نقطة")
+Traceback (most recent call last):
+  ...
+numtag.writer.UnsupportedFormError: ar: no decimal word 'نقطة'; it has ['فاصل', 'فاصلة']
+```
+
 A fraction reads its numerator and its denominator in the nominative. For another case, spell the two numbers: the cardinal in the case, and the ordinal with `gender="plural"` in the same case.
 
 ```python
@@ -631,8 +653,8 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 | `spell("-1", "kab")`, a language with no minus word | `UnsupportedFormError`, `missing="sign"` | `rule set 'cardinal' has no rule for negative numbers` |
 | `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |
 | `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `UnsupportedFormError`, `missing="form"` | `ordinals must be whole numbers from 1` |
-| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: no words name a number above 999999999999999999999999999999999` |
-| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999999` |
+| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: the lexicon writes no number above 999999999999999999999999999999999` |
+| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: the lexicon writes no number above 999999999999999999999999` |
 | `spell("1/0", "en")` | `InvalidNumberError` | `denominator is zero: 1/0` |
 | `spell("+5", "en")` | `InvalidNumberError` | `'+5' is not a digit string` |
 | `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |

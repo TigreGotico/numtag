@@ -99,13 +99,13 @@ UnsupportedFormError | scientific | zh: no scientific form
 UnsupportedFormError | sign | rule set 'cardinal' has no rule for negative numbers
 UnsupportedFormError | case | en: no case 'dative'; it has []
 UnsupportedFormError | form | ordinals must be whole numbers from 1
-OutOfRangeError | 33 | en: no words name a number above 999999999999999999999999999999999
+OutOfRangeError | 33 | en: the lexicon writes no number above 999999999999999999999999999999999
 InvalidNumberError | - | denominator is zero: 1/0
 InvalidNumberError | - | '+5' is not a digit string
 ValueError | - | en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'
 ```
 
-For `OutOfRangeError`, the script prints the count of digits of `maximum`. A negative ordinal above the maximum raises `OutOfRangeError` too: `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)` gives `da: no words name a number above 999999999999999999999999`.
+For `OutOfRangeError`, the script prints the count of digits of `maximum`. A negative ordinal above the maximum raises `OutOfRangeError` too: `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)` gives `da: the lexicon writes no number above 999999999999999999999999`.
 
 A `gender` that the language does not use for the form reads the default. A fraction reads each term as a cardinal, so a numerator or a denominator above the maximum of the cardinal raises as a whole number does.
 
@@ -151,7 +151,7 @@ sign
 (['cardinal', 'ordinal'], True, ('digits', 'number'))
 >>> cardinal = table["forms"]["cardinal"]
 >>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
-(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 18)
+(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 24)
 >>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
 ('feminine', 'masculine', 'neuter')
 

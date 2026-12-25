@@ -48,9 +48,9 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", " "), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
-         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", " "),
-         "ka": (",", " "), "kk": (",", " "), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", "\xa0"), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+         "ga": ("↑↑↑", "↑↑↑"), "hy": (",", "\xa0"),
+         "ka": (",", "\xa0"), "kk": (",", "\xa0"), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
 MARK_ATTRIBUTES = {"my": ' draft="contributed"'}
 
@@ -123,6 +123,7 @@ CY_VIGESIMAL = (f"the vigesimal numbers. {CY_GRAMMAR}: \"11, un ar ddeg\", \"18,
                 "deugain, deg a thrigain, deg a phedwar ugain\"; «deuddeg»: \"deuddeg ar hugain, deuddeg a deugain, deuddeg a "
                 "thrigain\"; «deunaw»: \"‘deunaw ar hugain’, ‘deunaw a phedwar ugain’\"; «hanner»: \"hanner cant: fifty\", "
                 "where the grammar has \"50, deg a deugain\"")
+CY_WHOLE = f"{CY_VIGESIMAL}. The sources give whole numbers only, so a number with decimals has the default form"
 CY_HUNDREDS = (f"{CY_COURSE}: \"un cant a chwech\", \"dau gant a dau ddeg wyth\", \"pedwar cant ac wyth deg saith\", \"pum cant ac "
                "un\", \"chwe chant a phum deg pum\", \"Saith cant a chwe deg pum\", \"wyth cant ac wyth deg saith\", \"naw cant a "
                "deg\". J. Morris Jones, § 154 iii (3), p. 260: \"376, tri chant\". The CLDR rules write «dau cant dau ddeg wyth», "
@@ -180,7 +181,7 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
-# (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
+# (name, variant name, source[, "whole_only"]) for a later variant), the scale and its reason (writer-only lexicons), word replacements
 # {CLDR word: (word, source)}, rules that replace or join the CLDR rules ("rules": {rule set: [rule with its source]}), the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
 # of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])}, and notes on
 # the conversion. The rules of "rulesets" are a rule set that the XML lacks, or replace the rules of an XML rule set from
@@ -192,7 +193,7 @@ TABLE = {
            "scale": ("short", "«ቢሊዮን» is 10^9 and «ቲሪሊዮን» 10^12, the short scale")},
     "cy": {"cldr": 47, "cardinal": "spellout-cardinal-masculine", "ordinal": None,
            "scale": ("short", "«biliwn» is 10^9 and «triliwn» 10^12, the short scale"),
-           "gender": {"masculine": ["spellout-cardinal-masculine", ("vigesimal", "vigesimal", CY_VIGESIMAL)],
+           "gender": {"masculine": ["spellout-cardinal-masculine", ("vigesimal", "vigesimal", CY_WHOLE, "whole_only")],
                       "feminine": ["spellout-cardinal-feminine"]},
            "rulesets": {"vigesimal": (CY_VIGESIMAL, [
                ("-x", "minws →→;"), ("0", "=%spellout-cardinal-masculine=;"), ("11", "un ar ddeg;"), ("12", "deuddeg;"),
@@ -325,9 +326,9 @@ TABLE = {
                     "\"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set.")},
     "mt": {"cldr": 44, "cardinal": "spellout-cardinal-type-b-masculine", "ordinal": None,
            "gender": {"masculine": ["spellout-cardinal-type-b-masculine",
-                                    ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE)],
+                                    ("spellout-cardinal-masculine", "attributive", MT_ATTRIBUTIVE, "whole_only")],
                       "feminine": ["spellout-cardinal-type-b-feminine",
-                                   ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE)]},
+                                   ("spellout-cardinal-feminine", "attributive", MT_ATTRIBUTIVE, "whole_only")]},
            "replace": {f"→%spellout-cardinal-{gender}→ u ]": (f"→%spellout-cardinal-type-b-{gender}→ u ]", MT_TENS)
                        for gender in ("masculine", "feminine")},
            "round": {(f"spellout-cardinal-{gender}", "300"): ("←%spellout-cardinal-masculine← mitt;", MT_HUNDREDS)
@@ -529,11 +530,13 @@ def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
 
 
 def variant(lang: str, spec) -> dict:
-    """A variant of a form from a rule set name, or from (name, variant name, source) for a later variant."""
+    """A variant of a form from a rule set name, or from (name, variant name, source[, "whole_only"]) for a later variant."""
     name, *named = (spec,) if isinstance(spec, str) else spec
     out = {"ruleset": name, "reason": "standard", "source": f"{cldr_name(lang)}, %{name}"}
     if named:
         out["names"] = [named[0]]
+        if "whole_only" in named:
+            out["whole_only"] = True
         out["source"] = named[1] if name in TABLE[lang].get("rulesets", {}) else f"{out['source']}: {named[1]}"
     return out
 

@@ -47,6 +47,11 @@ class TestGroupMarks(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertEqual(load(lang).group_mark, DOT_EXCEPTIONS.get(lang, group))
 
+    def test_the_writer_only_lexicons_with_a_space_have_the_no_break_space_of_cldr(self):
+        # CLDR 44, common/main/{af,hy,ka,kk}.xml: "<group> </group>", U+00A0
+        self.assertEqual({lang: load(lang).group_mark for lang in ("af", "hy", "ka", "kk")},
+                         dict.fromkeys(("af", "hy", "ka", "kk"), "\u00a0"))
+
     def test_each_exception_differs_from_cldr(self):
         for lang, mark in DOT_EXCEPTIONS.items():
             with self.subTest(lang=lang):

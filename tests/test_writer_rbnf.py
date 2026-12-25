@@ -217,11 +217,12 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("mt", ["100", "300", "500", "110", "116"]),
                          ["mija", "tliet mija", "ħames mija", "mija u għaxra", "mija u sittax"])
 
-    @pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/906")
     def test_mt_a_decimal_before_a_noun_keeps_the_counting_form(self):
         # Laws of Malta: «tnejn punt ħamsa metri» (chapter 10), «sebgħa punt ħamsa ċenteżmi» (chapter 123)
         self.assertEqual([spell(n, "mt", variant="attributive")[0].text for n in ("2.5", "7.5")],
                          ["tnejn punt ħamsa", "sebgħa punt ħamsa"])
+        self.assertEqual([s.text for s in spell("2.5", "mt")], ["tnejn punt ħamsa"])
+        self.assertEqual([s.text for s in spell("25", "mt", form="digits", variant="attributive")], ["tnejn ħamsa"])
 
     def test_mt_a_count_before_a_scale_word_is_a_number_before_a_noun(self):
         # Laws of Malta: «sitta u erbgħin elf» and «ħamsa u għoxrin miljun» (chapter 386), «ħames mitt elf» (chapter 9)
@@ -413,6 +414,12 @@ class TestWelsh(unittest.TestCase):
                    "61": "un a thrigain", "70": "deg a thrigain", "72": "deuddeg a thrigain", "80": "pedwar ugain",
                    "90": "deg a phedwar ugain", "98": "deunaw a phedwar ugain"}
         self.assertEqual(texts("cy", list(printed), variant="vigesimal"), list(printed.values()))
+
+    def test_the_vigesimal_variant_has_whole_numbers_only(self):
+        # Morris Jones and Geiriadur Prifysgol Cymru give no vigesimal decimals; cy.xml "x.x: ←← pwynt →→;"
+        self.assertEqual([s.text for s in spell("15.5", "cy", variant="vigesimal")], ["un deg pump pwynt pump"])
+        self.assertEqual([s.text for s in spell("2.15", "cy", decimals="number", variant="vigesimal")],
+                         ["dau pwynt un deg pump"])
 
     def test_a_number_that_both_systems_share_has_one_spelling(self):
         for value in ("0", "1", "9", "10", "100"):
