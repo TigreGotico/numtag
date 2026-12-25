@@ -10,7 +10,7 @@ see: getting-started.md, api.md
 
 numtag finds every number in a text and gives its exact words, its character span and its exact value.
 
-![38 of 57 gold sets score 100 %. The lowest are mt at 98.4 %, lv at 98.9 %, pt-BR at 98.9 %.](img/share.png)
+![39 of 58 gold sets score 100 %. The lowest are mt at 98.4 %, lv at 98.9 %, pt-BR at 98.9 %.](img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of gold rows in `tests/gold/<lang>.jsonl` that numtag reads right. The rules were tuned on these rows, so the score is in-sample.
 
@@ -32,11 +32,11 @@ uv pip install --prerelease=allow numtag
 
 `img/plot_benchmark_floors.py` makes this figure from `tests/hf_benchmark_floor.json`. The public dataset [TigreGotico/numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) holds sentences with their numbers, at the revision that the file pins. A gold row cites a source. An LLM wrote and checked each silver row. The benchmark has 1611 gold rows and 3252 silver rows for reading. Each bar is the row-weighted mean of the floors of its kinds. A floor is the lowest share of rows of one kind that CI accepts, so the true score is equal to the floor or higher. The label of each language gives its count of gold rows: a gold bar of 100 % on a few rows is weak evidence. The rules were tuned on these rows too, so the floors are in-sample and not held-out.
 
-Of 24544 spellings that `spell` writes in the 70 languages that numtag also reads, 23926 (97.5 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language, and [known-defects.md](known-defects.md) lists the defects that a strict xfail holds, with their issues.
+Of 24930 spellings that `spell` writes in the 71 languages that numtag also reads, 24300 (97.5 %) read back to the same value. [round-trip.md](round-trip.md) shows the share for each language, and [known-defects.md](known-defects.md) lists the defects that a strict xfail holds, with their issues.
 
 These limits apply:
 
-- 2386 source fields in 34 of the 81 lexicons are SILVER: no saved source gives the word or rule. A further 2269 source fields in 62 lexicons cite a source and mark one part SILVER.
+- 2386 source fields in 34 of the 82 lexicons are SILVER: no saved source gives the word or rule. A further 2269 source fields in 62 lexicons cite a source and mark one part SILVER.
 - 11 lexicons have no reader: af, am, fil, ga, hy, ka, kk, km, lo, my, th. They are writer-only lexicons from CLDR RBNF ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `tag_numbers` raises `UnsupportedLanguageError` for them, and `capabilities` gives `reader` False.
 
 ## Scope
@@ -77,6 +77,7 @@ Read the pages in this order.
 | [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/zh.md](languages/zh.md) | Chinese |
 | [languages/ja.md](languages/ja.md) | Japanese |
+| [languages/ko.md](languages/ko.md) | Korean |
 | [languages/sw.md](languages/sw.md) | Swahili |
 | [languages/vi.md](languages/vi.md) | Vietnamese |
 | [adding-a-language.md](adding-a-language.md) | How to add a language and its writer block: the source rule, gold rows and the test gates |

@@ -36,10 +36,10 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None, native_digits: 
 ```python
 >>> from numtag import UnsupportedLanguageError, tag_numbers, Scale
 >>> try:
-...     tag_numbers("둘", "ko")
+...     tag_numbers("хоёр", "mn")
 ... except UnsupportedLanguageError as error:
 ...     print(error)
-no lexicon for language 'ko'
+no lexicon for language 'mn'
 >>> tag_numbers("one", "en", scale="medium")
 Traceback (most recent call last):
   ...
@@ -644,7 +644,7 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 
 | Input | Exception | Message |
 |---|---|---|
-| `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
+| `spell("3", "mn")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'mn'` |
 | `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |

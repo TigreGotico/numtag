@@ -27,7 +27,7 @@ MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "milli
            "sl": "milijon", "hr": "milijun", "bn": "লাখ", "hi": "लाख", "ne": "लाख", "mwr": "लाख", "sq": "milion", "sr": "milion", "sr-Latn": "milion", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
            "fr-FR": "million", "id": "juta", "ms": "juta", "it": "milione", "mt": "miljun", "ro": "milion",
            "eo": "miliono", "es": "millón", "gl": "millón", "ca": "milió", "ca-ES-valencia": "milió", "en-US": "million", "ast": "millón", "an": "millón",
-           "oc": "milion", "mwl": "milhon", "lt": "milijonas", "lv": "miljons", "sw": "milioni", "zh": "万", "ja": "万", "vi": "triệu"}
+           "oc": "milion", "mwl": "milhon", "lt": "milijonas", "lv": "miljons", "sw": "milioni", "zh": "万", "ja": "万", "ko": "만", "vi": "triệu"}
 
 
 class TestLexiconFiles(unittest.TestCase):

@@ -166,6 +166,15 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+KO_LONE_DIGIT = re.compile(r"(?:^| )[영일이삼사오육칠팔구]$")
+
+
+def _issue_982(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/982: the ko reader reads a Sino-Korean digit only inside a longer
+    word, so it misses "오" and the last word of "만 일"."""
+    return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
+
+
 def _issue_983(lang: str, text: str) -> bool:
     """https://github.com/TigreGotico/numtag/issues/983: the vi reader reads "không" and "năm" only inside a longer
     number, and so the words "mốt", "tư", "lăm", "nhất" and "nhì" that no number holds alone."""
@@ -195,6 +204,7 @@ def _lv_prefix(lang: str, text: str) -> bool:
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
+    "ko": (_issue_982,),
     "vi": (_issue_983,),
     "sw": (_issue_985,),
 }
@@ -638,17 +648,17 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # ko and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
+        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
                 "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)

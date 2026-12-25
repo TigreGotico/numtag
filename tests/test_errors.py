@@ -16,13 +16,13 @@ CHINESE_ZERO_WORDS = {"〇", "零"}
 
 
 def test_a_language_with_no_lexicon_raises_unsupported_language_error():
-    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'ko'"):
-        tag_numbers("나는 책 두 권이 있다", "ko")
+    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'mn'"):
+        tag_numbers("хоёр ном", "mn")
 
 
 def test_unsupported_language_error_is_a_value_error():
     with pytest.raises(ValueError):
-        tag_numbers("two", "ko")
+        tag_numbers("two", "mn")
 
 
 def test_a_bad_scale_is_no_unsupported_language():
@@ -85,7 +85,7 @@ ARABIC = ("acw", "aeb", "afb", "apc", "ar", "arq", "ars", "ary", "arz")
 
 
 def test_every_reader_with_a_writer_is_in_the_maximum_test():
-    assert len(WRITERS_WITH_A_READER) == 70 and set(ARABIC) <= set(WRITERS_WITH_A_READER)
+    assert len(WRITERS_WITH_A_READER) == 71 and set(ARABIC) <= set(WRITERS_WITH_A_READER)
 
 
 @pytest.mark.parametrize("lang", [pytest.param(name, marks=COUNTED_TRILLIONS) if name in ARABIC else name
@@ -119,8 +119,8 @@ def test_no_writer_error_is_an_unsupported_language_error():
 
 
 def test_a_language_with_no_lexicon_is_no_no_writer_error():
-    with pytest.raises(UnsupportedLanguageError, match="^no lexicon for language 'ko'$") as raised:
-        numtag.spell("3", "ko")
+    with pytest.raises(UnsupportedLanguageError, match="^no lexicon for language 'mn'$") as raised:
+        numtag.spell("3", "mn")
     assert not isinstance(raised.value, numtag.NoWriterError)
 
 

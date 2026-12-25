@@ -86,7 +86,8 @@ def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
                     denominator_suffixes=lexicon.denominator_suffixes, suffix_cardinals=lexicon.unaccented_number_words,
                     suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")),
                     halves=lexicon.half_words,
-                    half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset())
+                    half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset(),
+                    digit_scales=lexicon.digit_scale_pattern)
 
 
 def _rejoin(text: str, tokens: list[Token], lexicon: Lexicon) -> list[Token]:
@@ -444,6 +445,14 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         if cue == "word":
             i += 1
             continue
+        words = run[start:best.end]
+        # "구조" is 9 x 10^12 and "rescue": a number in one word that the lexicon lists as another word
+        if not negative and (cues := lexicon.homograph(words)) is not None:
+            cue = lexicon.verdict(cues, run[start - 1] if start > 0 else None,
+                                  run[best.end] if best.end < len(run) else None) or "homograph"
+            if cue == "word":
+                i = best.end
+                continue
         value = best.value
         pieces = best.parts
         if lexicon.after_short_form and _price_and_count(lexicon, run, start, best):
@@ -460,7 +469,6 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         span = (run[i].start, run[best.end - 1].end)
         reason = _reason(number_grammar, lexicon, run, start, best, alone=stripped == run[start].text,
                          signed=negative, cue=cue)
-        words = run[start:best.end]
         kind = _kind(lexicon, words, best)
         # "היום השני" is the second day; "השני עשר" stays 12
         if len(words) == 1 and lexicon.script.fold(words[0].text) in lexicon.lone_ordinals:
@@ -548,6 +556,8 @@ def _whole_words(grammar: Grammar, run: list[Token], start: int, parse: Parse) -
     end = parse.end
     if end < len(run) and run[end].glued:
         return False
+    if any(e.spaced for e in grammar.lex.of(run[end - 1].norm, "ordinal_ending")):
+        end -= 1  # "백다섯 번째": the ending stands after the closed number
     return not any(grammar.closes(k) for k in range(start, end - 1) if k != parse.parts_at)
 
 
