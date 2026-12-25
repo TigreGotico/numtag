@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.41.2a5](https://github.com/TigreGotico/numtag/tree/4.41.2a5) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a4...4.41.2a5)
+
+**Merged pull requests:**
+
+- refactor: a writer reads its lexicon file once [\#1013](https://github.com/TigreGotico/numtag/pull/1013) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.41.2a4](https://github.com/TigreGotico/numtag/tree/4.41.2a4) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a3...4.41.2a4)
+
+## [4.41.2a3](https://github.com/TigreGotico/numtag/tree/4.41.2a3) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a2...4.41.2a3)
+
+**Merged pull requests:**
+
+- refactor: one function builds a rule for all writer scripts [\#1009](https://github.com/TigreGotico/numtag/pull/1009) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- test: read only the golden rows of the language that is checked [\#1006](https://github.com/TigreGotico/numtag/pull/1006) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.41.2a2](https://github.com/TigreGotico/numtag/tree/4.41.2a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a1...4.41.2a2)
+
+**Merged pull requests:**
+
+- refactor: one mixed form, one lowest-terms function and fewer arguments in the writer [\#1008](https://github.com/TigreGotico/numtag/pull/1008) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.2a1](https://github.com/TigreGotico/numtag/tree/4.41.2a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a3...4.41.2a1)
@@ -681,33 +710,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.1a1...4.0.2a1)
 
-**Merged pull requests:**
-
-- fix\(de,ro,nn\): fraction spellings follow DEX, Duden and Nynorskordboka [\#699](https://github.com/TigreGotico/numtag/pull/699) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.0.1a1](https://github.com/TigreGotico/numtag/tree/4.0.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.0a1...4.0.1a1)
-
-**Merged pull requests:**
-
-- fix\(it,hi\): offer the standalone «uno» and the CLDR Hindi words as later spellings [\#694](https://github.com/TigreGotico/numtag/pull/694) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.0a1](https://github.com/TigreGotico/numtag/tree/4.0.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.1a1...4.0.0a1)
 
-**Breaking changes:**
-
-- fix\(de\)!: read «und» glued between a hundred or a thousand and a one [\#695](https://github.com/TigreGotico/numtag/pull/695) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [3.1.1a1](https://github.com/TigreGotico/numtag/tree/3.1.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.1.0a2...3.1.1a1)
-
-**Merged pull requests:**
-
-- fix\(fr\): a count over a compound ordinal denominator is a fraction [\#691](https://github.com/TigreGotico/numtag/pull/691) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.1.0a2](https://github.com/TigreGotico/numtag/tree/3.1.0a2) (2026-12-06)
 
@@ -716,10 +729,6 @@
 ## [3.1.0a1](https://github.com/TigreGotico/numtag/tree/3.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/3.0.1a1...3.1.0a1)
-
-**Merged pull requests:**
-
-- docs: errors page, rulings by topic and language, index and navigation [\#690](https://github.com/TigreGotico/numtag/pull/690) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [3.0.1a1](https://github.com/TigreGotico/numtag/tree/3.0.1a1) (2026-12-06)
 

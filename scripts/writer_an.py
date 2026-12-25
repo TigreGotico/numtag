@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 ROOT = Path(__file__).parents[1]
 LEXICON = ROOT / "numtag/lexicon/an.json"
@@ -33,13 +33,6 @@ HUNDREDS = "docientos trecientos cuatrocientos cincocientos seicientos sietecien
 lex = json.loads(LEXICON.read_text(encoding="utf-8"))
 SCALES = {e["rank"]: e["word"] for e in lex["entries"] if e.get("role") == "scale_noun" and e["word"].endswith("ón")}
 TOP = next(k for k in range(1, 100) if k + 1 not in SCALES)
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, gender):

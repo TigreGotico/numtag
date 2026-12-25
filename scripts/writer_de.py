@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 variety = next((arg for arg in sys.argv[1:] if not arg.startswith("--")), "de")
 LEXICON = Path(__file__).parents[1] / f"numtag/lexicon/{variety}.json"
@@ -74,15 +74,6 @@ FIRST = {1: "ers", 2: "zwei", 3: "drit", 4: "vier", 5: "fünf", 6: "sechs", 7: "
 SCALES = [(6, "million", "Million", "Millionen"), (9, "milliard", "Milliarde", "Milliarden"),
           (12, "billion", "Billion", "Billionen"), (15, "billiard", "Billiarde", "Billiarden"),
           (18, "trillion", "Trillion", "Trillionen"), (21, "trilliard", "Trilliarde", "Trilliarden")]
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, one):

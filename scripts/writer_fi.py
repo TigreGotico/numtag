@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/fi.json"
 PAPERS = "Papers/Languages/Uralic/Finnish/"
@@ -163,13 +163,6 @@ SCALES = [(6, "miljoona", "miljoonaa", "miljoonas"), (9, "miljardi", "miljardia"
 ORD_UNITS = ("nollas", "ensimmäinen", "toinen", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas",
              "yhdeksäs")
 STEMS = ("", "", "", "kolmas", "neljäs", "viides", "kuudes", "seitsemäs", "kahdeksas", "yhdeksäs")
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(split, counted):

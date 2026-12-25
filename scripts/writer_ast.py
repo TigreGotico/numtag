@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 ROOT = Path(__file__).parents[1]
 LEXICON = ROOT / "numtag/lexicon/ast.json"
@@ -79,13 +79,6 @@ HUNDREDS = ("doscientos trescientos cuatrocientos quinientos seiscientos setecie
 lex = json.loads(LEXICON.read_text(encoding="utf-8"))
 SCALES = {e["rank"]: e["word"] for e in lex["entries"] if e.get("role") == "scale_noun" and e["word"].endswith("ón")}
 TOP = next(k for k in range(1, 100) if k + 1 not in SCALES)
-
-
-def R(value, text, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    return rule
 
 
 def cardinal(name, feminine, alt=None, bare_una=False, tail=None):

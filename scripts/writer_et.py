@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 ROOT = Path(__file__).parents[1]
 LEXICON = ROOT / "numtag/lexicon/et.json"
@@ -208,15 +208,6 @@ SCALES = [(6, "miljon", "miljonit", "miljoni", "miljones", "miljondik"),
           (9, "miljard", "miljardit", "miljardi", "miljardes", "miljardik"),
           (12, "biljon", "biljonit", "biljoni", "biljones", "biljondik")]
 MAXIMUM = "9" * 18
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, one_hundred, one_scale):

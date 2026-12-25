@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/nl.json"
 CLDR = "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1)"
@@ -45,15 +45,6 @@ UNIT_EN = {u: {1: "eenen", 2: "tweeën", 3: "drieën"}.get(u) or w + "en" for u,
 FIRST = {0: "nulste", 1: "eerste", 2: "tweede", 3: "derde", 8: "achtste"}
 # 10^exponent, word: the scale_noun entries of nl.json (long scale).
 SCALES = [(6, "miljoen"), (9, "miljard"), (12, "biljoen"), (15, "biljard"), (18, "triljoen"), (21, "triljard")]
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def tens(name, last):

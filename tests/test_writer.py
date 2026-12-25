@@ -658,7 +658,9 @@ class TestGolden(unittest.TestCase):
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602)
+        rows = golden_writers.stored()
+        self.assertEqual(golden_writers.stored("sr"), [row for row in rows if row["lang"] == "sr"])  # not sr-Latn
+        self.assertEqual(len(rows), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -666,7 +668,7 @@ class TestGolden(unittest.TestCase):
         rules = data["writer"]["rulesets"]["spellout-cardinal"]["rules"]
         next(rule for rule in rules if rule["value"] == "10")["text"] = "sepulu;"
         variants.write("id", data)
-        rows = [row for row in golden_writers.stored() if row["lang"] == "id" and row["fn"] == "number"
+        rows = [row for row in golden_writers.stored("id") if row["fn"] == "number"
                 and row["arg"] == 10 and "kw" not in row]
         self.assertEqual(len(rows), 1)
         found = golden_writers.mismatches(rows, {})
@@ -3295,6 +3297,13 @@ class TestExtends(unittest.TestCase):
         variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "id"})
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
+
+    def test_the_first_spelling_reads_the_file_and_its_base_once(self):
+        variants = Variants(self)
+        variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "id"})
+        with mock.patch.object(lexicon_module, "_read", wraps=lexicon_module._read) as read:
+            spell("21", "variant")
+        self.assertEqual([call.args for call in read.call_args_list], [("variant",), ("id",)])
 
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)

@@ -1071,12 +1071,6 @@ def is_reader(lang: str) -> bool:
     return "words" in _read(lang)
 
 
-def setting(lang: str, key: str):
-    """The value of a setting of the lexicon ``lang`` names, or its default. It reads a writer-only lexicon too."""
-    item = _read(lang)["settings"].get(key)
-    return DEFAULT_SETTINGS[key] if item is None else item["value"]
-
-
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
     _refuse(lang, where, cue, keys)
     # only a cue of ``homograph_number`` or ``homograph_ending`` may match every neighbour
@@ -1202,6 +1196,16 @@ def writer_block(lang: str) -> dict | None:
     return _read(lang).get("writer")
 
 
+def writer_and_settings(lang: str) -> tuple[dict | None, dict]:
+    """``writer_block`` and each setting with its value. It reads a writer-only lexicon too."""
+    data = _read(lang)
+    return data.get("writer"), _settings(data)
+
+
+def _settings(data: dict) -> dict:
+    return {**DEFAULT_SETTINGS, **{key: item["value"] for key, item in data["settings"].items()}}
+
+
 @cache
 def revision(lang: str) -> str:
     """The sha256 of the canonical bytes of the lexicon ``lang`` names, with
@@ -1241,7 +1245,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     data = _read(lang)
     if "words" not in data:
         raise UnsupportedLanguageError(f"no reader for language {lang!r}: its lexicon holds a writer only")
-    settings = {**DEFAULT_SETTINGS, **{key: item["value"] for key, item in data["settings"].items()}}
+    settings = _settings(data)
     raw_words = {**DEFAULT_WORDS, **{key: item["value"] for key, item in data["words"].items()}}
     script = _script(settings, raw_words)
     words = {key: [form for w in value for form in sorted(script.lexicon_forms(w))]

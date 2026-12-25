@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/bg.json"
 PAPERS = "Papers/Languages/Slavic/Bulgarian/"
@@ -113,13 +113,6 @@ SCALES = [(6, "милион", "милиона"), (9, "милиард", "мили
 ORD_FIRST = (None, "първи", "втори", "трети", "четвърти", "пети", "шести", "седми", "осми", "девети")
 ORD_HUNDREDS = {100: "стотен", 200: "двустотен", 300: "тристотен", 400: "четиристотен", 500: "петстотен",
                 600: "шестстотен", 700: "седемстотен", 800: "осемстотен", 900: "деветстотен"}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def gform(word, g):

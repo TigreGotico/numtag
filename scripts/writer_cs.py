@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/cs.json"
 CLDR = "CLDR RBNF cs (common/rbnf/cs.xml as shipped in unicode-rbnf 2.5.1)"
@@ -84,15 +84,6 @@ PART = {2: "polovin", 3: "třetin", 4: "čtvrtin", 5: "pětin", 6: "šestin", 7:
         10: "desetin", 100: "setin", 1000: "tisícin", 10 ** 6: "miliontin"}
 
 
-def R(value, text, source=None, round_text=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if round_text:
-        rule["round"] = round_text + ";"
-    if source:
-        rule["source"] = source
-    return rule
-
-
 def tail(g):
     """1 to the maximum inside a number: "jedna" for 1 ("dvacet jedna"), the gender form of 2."""
     rules = [R(1, "jedna", WORDS), R(2, GENDER[g][1])] + [R(i, w) for i, w in enumerate(UNITS) if i > 2]
@@ -150,15 +141,15 @@ def ordinal(g, case="nominative"):
     for exponent, singular, _, _, ordinal_word in SCALES:
         if exponent > 3:  # SILVER_BIG: with a rest, the scale word stays a cardinal
             one = ("jeden " if singular.endswith("n") else "jedna ") + singular
-            rules += [R(10 ** exponent, f"{one} →→", None, form(ordinal_word, g, case)),
-                      R(2 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%prefix←{form(ordinal_word, g, case)}"),
-                      dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", None, f"←%tail-m← {form(ordinal_word, g, case)}"),
+            rules += [R(10 ** exponent, f"{one} →→", round=form(ordinal_word, g, case)),
+                      R(2 * 10 ** exponent, f"←%sc-{singular}← →→", round=f"←%prefix←{form(ordinal_word, g, case)}"),
+                      dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", round=f"←%tail-m← {form(ordinal_word, g, case)}"),
                            radix=1000)]
             continue
         rules += [R(10 ** exponent, f"{form(ordinal_word, g, case)}[ →→]"),
                   R(2 * 10 ** exponent, f"←%prefix←{form(ordinal_word, g, case)}[ →→]", SILVER_ORD if exponent == 3 else None),
                   dict(R(10 * 10 ** exponent, f"←%sc-{singular}← →→", SILVER_BIG if exponent == 3 else None,
-                         f"←%tail-m← {form(ordinal_word, g, case)}"), radix=1000)]
+                         round=f"←%tail-m← {form(ordinal_word, g, case)}"), radix=1000)]
     return name, rules
 
 
@@ -182,7 +173,7 @@ def part_words(ending):
 def part(name, ending, g):
     """The word of a part; above 99 the round 100, 1000 and 10^6, else the ordinal of the gender."""
     rules = [R(v, w, FRACTION if v == 3 else None) for v, w in part_words(ending).items()]
-    rules += [R(v, f"=%ordinal-{g}=", SILVER_PART if v == 100 else None, PART[v] + ending) for v in (100, 1000, 10 ** 6)]
+    rules += [R(v, f"=%ordinal-{g}=", SILVER_PART if v == 100 else None, round=PART[v] + ending) for v in (100, 1000, 10 ** 6)]
     rules += [R(200, f"=%ordinal-{g}="), R(2000, f"=%ordinal-{g}="), R(2 * 10 ** 6, f"=%ordinal-{g}=")]
     return name, sorted(rules, key=lambda rule: int(rule["value"]))
 
