@@ -42,7 +42,7 @@ def lexicon_name(lang: str) -> str:
     "sr-ME" read sr-Latn), else the closest file of its language ("pt" reads pt-PT, "no" reads Bokmål, nb,
     "de-AT" reads de). An Arabic lect in Arabic script reads ar when it has no file, and a
     member of Marwari in Devanagari reads mwr. Any other language with no file raises, unless
-    ``neighbours.json`` names a file for it ("bs" reads hr, and "lb" raises)."""
+    ``neighbours.json`` names a file for it ("bs" reads hr, and "vro" raises)."""
     tag = standardize_lang(lang)
     if tag in LEXICONS:
         return tag

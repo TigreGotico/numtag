@@ -17,6 +17,7 @@ READS = {
     "sr-Latn-BA": "sr-Latn", "zh-Hant-TW": "zh",
     "cy": "cy", "cy-GB": "cy", "cym": "cy", "ko": "ko", "ko-KR": "ko", "ko-KP": "ko", "kor": "ko", "vi": "vi",
     "vi-VN": "vi", "vie": "vi", "ga-IE": "ga", "sw-KE": "sw", "sw-TZ": "sw",
+    "lb": "lb", "ltz": "lb", "lb-LU": "lb", "lb_lu": "lb", "lb-DE": "lb",
     # codes that BCP 47 or CLDR replaces with the code of the lexicon
     "iw": "he", "in": "id", "mo": "ro", "tl": "fil", "no": "nb", "sh": "sr-Latn", "cnr": "sr-Latn",
     "deu": "de", "eng": "en", "fra": "fr-FR", "ron": "ro", "ekk": "et", "azj": "az", "pes": "fa", "lvs": "lv",
@@ -27,9 +28,9 @@ READS = {
     # another language, listed in neighbours.json
     "bs": "hr", "bs-BA": "hr", "bos": "hr", "gsw": "de-CH", "gsw-CH": "de-CH", "gsw-FR": "de-CH", "zlm": "ms",
 }
-# linguatag puts lb at 8 from de. The members vro, dty, ltg and jak are at 10 from the macrolanguages et, ne, lv
+# The members vro, dty, ltg and jak are at 10 from the macrolanguages et, ne, lv
 # and ms, and mve and acy do not write the script of the lexicon of mwr and ar.
-REFUSED = ["lb", "ltz", "lb-LU", "lb_lu", "lb-DE", "vro", "vro-EE", "dty", "ltg", "jak", "meo", "msi", "orn", "ors",
+REFUSED = ["vro", "vro-EE", "dty", "ltg", "jak", "meo", "msi", "orn", "ors",
            "tmw", "zmi", "mve", "acy", "nds", "bar", "yue", "sgs", "scn", "vec", "nap", "lmo", "srd", "ext", "fro",
            "azb"]
 # The members of a macrolanguage that read its lexicon. The other members have a lexicon of their own or are refused.
@@ -40,11 +41,11 @@ MEMBERS = {
     "mwr": {"dhd", "mtr", "rwr", "swv", "wry"}, "ne": {"npi"}, "sq": {"als"}, "sw": {"swc", "swh"}, "zh": {"cmn"},
 }
 CALLS = {
-    "tag_numbers": lambda lang: numtag.tag_numbers("einundzwanzig", lang),
-    "numbers_to_digits": lambda lang: numtag.numbers_to_digits("einundzwanzig", lang),
-    "tag_vague_quantities": lambda lang: numtag.tag_vague_quantities("ein paar Tage", lang),
-    "tag_digit_runs": lambda lang: numtag.tag_digit_runs("null eins", lang),
-    "tag_mixed_measures": lambda lang: numtag.tag_mixed_measures("zwei Stunden und eine halbe", lang),
+    "tag_numbers": lambda lang: numtag.tag_numbers("kakskümmend üks", lang),
+    "numbers_to_digits": lambda lang: numtag.numbers_to_digits("kakskümmend üks", lang),
+    "tag_vague_quantities": lambda lang: numtag.tag_vague_quantities("mõni päev", lang),
+    "tag_digit_runs": lambda lang: numtag.tag_digit_runs("null üks", lang),
+    "tag_mixed_measures": lambda lang: numtag.tag_mixed_measures("kaks tundi ja pool", lang),
     "spell": lambda lang: numtag.spell("21", lang),
     "revision": numtag.revision,
 }
@@ -87,13 +88,13 @@ def test_only_the_near_members_of_a_macrolanguage_read_its_lexicon():
 
 
 @pytest.mark.parametrize("call", CALLS)
-def test_every_public_function_refuses_luxembourgish(call):
-    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'lb'"):
-        CALLS[call]("lb")
+def test_every_public_function_refuses_voro(call):
+    with pytest.raises(UnsupportedLanguageError, match="no lexicon for language 'vro'"):
+        CALLS[call]("vro")
 
 
-def test_capabilities_of_luxembourgish_are_empty():
-    assert numtag.capabilities("lb") == {**numtag.capabilities("xx"), "lang": "lb"}
+def test_capabilities_of_voro_are_empty():
+    assert numtag.capabilities("vro") == {**numtag.capabilities("xx"), "lang": "vro"}
 
 
 def test_each_neighbour_has_a_source_and_no_lexicon_of_its_own():
