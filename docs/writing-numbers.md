@@ -12,7 +12,7 @@ This page shows how `spell` writes a number as words in a language, and how to p
 ## The arguments
 
 ```text
-spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None) -> tuple[Spelling, ...]
+spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None, decimal_word=None) -> tuple[Spelling, ...]
 ```
 
 `spell` writes a number as words. It returns every accepted spelling of `value` in the language, best first. The first spelling is the default one. `value` is a canonical digit string ("21", "-2.5") or a fraction "n/m". `lang` works as in `tag_numbers`. A language with a lexicon and no `writer` block raises `NoWriterError`. A language with a writer and no rules for the requested form raises `UnsupportedFormError`. Both are subclasses of `UnsupportedLanguageError`, so a caller that falls back on that class keeps working. [lexicon-format.md](lexicon-format.md#the-writer-block) says what a block holds and how its rules run.
@@ -26,6 +26,9 @@ spell(value: str, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None
 | `places` | The count of decimals read, rounded half away from zero. The default is the lexicon's |
 | `scientific` | Read a large or small value as a mantissa and an exponent. A lexicon with no words for it raises `UnsupportedFormError` |
 | `decimals` | `"digits"` reads one word for each decimal, and `"number"` reads the decimals as one number ("dois vírgula vinte e cinco"). Both keep the trailing zeros as written: "1.80" reads "um vírgula oito zero" and "um vírgula oitenta". Decimals that are all zeros are not read, except in the form `DIGITS`: "3.00" reads "três". `"fraction"` reads the whole part with a whole word and the decimals as a fraction of a power of ten (ru "две целых двадцать пять сотых"). The power of ten follows the decimals as written: "2.50" reads "две целых пятьдесят сотых" and "2.5" reads "две целых пять десятых", also with `places=2`. `places` rounds, and a rounded value keeps its last zeros: "2.504" with `places=2` reads "две целых пятьдесят сотых". Another value raises `ValueError`. The default is the lexicon's, and a lexicon can list more reads as variant spellings |
+| `first` | `True` returns only the first spelling, and `spell` renders no other |
+| `variant` | A variant name, or a tuple of names. `spell` returns only the spellings whose `names` hold it. See [Spelling](#spelling) |
+| `decimal_word` | The word between the whole part and the decimals: one of the decimal words of the lexicon. Any other word raises `UnsupportedFormError`, and the message lists the words of the lexicon |
 
 ```python
 >>> from numtag import SpokenForm, spell, tag_numbers
@@ -69,6 +72,30 @@ To pick a named variant, filter on `names`, and not on the text. Arabic names th
 ['تسعمئة']
 >>> [(s.text, sorted(s.names)) for s in spell("900", "ar") if "alif" in s.names]
 [('تسع مائة', ['alif']), ('تسعمائة', ['alif', 'joined'])]
+```
+
+`variant` does this filter in the call. A number with no spelling of that name gets the spellings of the call with no `variant`. A tuple of names gives the spellings that hold each name. The names apply in order, and a name that no spelling left holds is skipped: 2300 has no trillion, so `yaa` does not apply to it.
+
+```python
+>>> spell("900", "ar", variant="joined", first=True)[0].text, spell("45", "ar", variant="joined", first=True)[0].text
+('تسعمئة', 'خمسة وأربعون')
+>>> [(s.text, sorted(s.names)) for s in spell("2000000000300", "ar", variant=("joined", "yaa"))]
+[('تريليونان وثلاثمئة', ['joined', 'yaa']), ('تريليونان وثلاثمائة', ['alif', 'joined', 'yaa'])]
+>>> spell("2300", "ar", variant=("joined", "yaa"), first=True)[0].text
+'ألفان وثلاثمئة'
+```
+
+A lexicon can hold more than one decimal word. The first one is the default, and `decimal_word` selects one of them. Arabic has «فاصل» and «فاصلة»:
+
+```python
+>>> [s.text for s in spell("2.5", "ar")]
+['اثنان فاصل خمسة', 'اثنان فاصلة خمسة']
+>>> spell("2.25", "ar", decimal_word="فاصلة", decimals="number", first=True)[0].text
+'اثنان فاصلة خمسة وعشرون'
+>>> spell("2.5", "en", decimal_word="comma")
+Traceback (most recent call last):
+  ...
+numtag.writer.UnsupportedFormError: en: no decimal word 'comma'; it has ['point']
 ```
 
 Swiss French writes "huitante" first, the word of Vaud, Fribourg and Valais, and names the spelling of Geneva, Neuchâtel and Jura `quatrevingts`. A number with no 80 in it has no such spelling:

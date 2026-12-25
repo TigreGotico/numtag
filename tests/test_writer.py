@@ -166,6 +166,26 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+KO_LONE_DIGIT = re.compile(r"(?:^| )[영일이삼사오육칠팔구]$")
+
+
+def _issue_982(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/982: the ko reader reads a Sino-Korean digit only inside a longer
+    word, so it misses "오" and the last word of "만 일"."""
+    return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
+
+
+def _issue_983(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/983: the vi reader reads "không" and "năm" only inside a longer
+    number, and so the words "mốt", "tư", "lăm", "nhất" and "nhì" that no number holds alone."""
+    return lang == "vi" and text in ("không", "năm", "mốt", "tư", "lăm", "nhất", "nhì")
+
+
+def _vi_thu(lang: str, text: str) -> bool:
+    """vi "thứ" makes the cardinal after it an ordinal, and alone it is the noun "kind"."""
+    return lang == "vi" and text == "thứ"
+
+
 def _issue_985(lang: str, text: str) -> bool:
     """A comma before a last part below 100 gives two numbers, a wrong value for "elfu kumi, moja" (10001): a list looks the same."""
     return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
@@ -184,6 +204,8 @@ def _lv_prefix(lang: str, text: str) -> bool:
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
+    "ko": (_issue_982,),
+    "vi": (_issue_983,),
     "sw": (_issue_985,),
 }
 
@@ -200,6 +222,7 @@ UNREAD_WORD_SKIPS = {
     "mwl": (_mwl_bint,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "vi": (_issue_983, _vi_thu),
     "sv": (_sv_fused,),
     "sw": (_sw_no_count,),
 }
@@ -625,17 +648,17 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # ko and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
+        rbnf = {"af": 2602, "am": 2602, "cy": 1301, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
                 "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -2918,14 +2941,15 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("2000000000000000", "feminine"), "كوادرليونان")
         self.assertEqual([s.text for s in spell("2000000000000000", "ar", case="genitive")][0], "كوادرليونين")
 
-    def test_the_limit_is_below_a_quintillion(self):
-        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18, so the words stop at 10^18 - 1
+    def test_the_words_of_cldr_stop_below_a_quintillion(self):
+        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18: the ordinals stop there, and the cardinals
+        # count the trillions up to 10^24 - 1 (tests/test_writer_ar_options.py)
         nines = "تسع مئة وتسعة وتسعون"
         self.assertEqual(self.say("999999999999999999"), " و".join(
             f"{nines} {group}" for group in ("كوادرليون", "ترليون", "مليار", "مليون", "ألف")) + " و" + nines)
         with self.assertRaises(OutOfRangeError):
-            spell("1000000000000000000", "ar")
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
+            spell("1000000000000000000", "ar", form=SpokenForm.ORDINAL)
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 24)
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
     def test_the_long_scale_stops_at_the_trillion(self):
@@ -3198,7 +3222,7 @@ class TestPortugueseScales(unittest.TestCase):
     def test_a_cardinal_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         # the -illions run with no gap to rank 20, "vigintilhão", 10^63 in the short scale
         self.assertEqual(spell("1" + "0" * 68, "pt-BR")[0].text, "cem mil vigintilhões")
-        with self.assertRaisesRegex(ValueError, "pt-BR: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "pt-BR: the lexicon writes no number above"):
             spell("1" + "0" * 100, "pt-BR")
         self.assertEqual(spell("1" + "0" * 100, "pt-BR", scientific=True)[0].text, "um vezes dez elevado a cem")
         self.assertEqual(spell("1" + "0" * 100, "pt-PT")[0].text, "dez mil sedeciliões")
@@ -3516,7 +3540,7 @@ class TestSpell(unittest.TestCase):
 
     def test_a_number_past_the_scale_words_raises_and_reads_the_exponent_on_request(self):
         self.assertEqual(spell("1000000000000000", "id")[0].text, "seribu triliun")
-        with self.assertRaisesRegex(ValueError, "id: no words name a number above 999999999999999999"):
+        with self.assertRaisesRegex(ValueError, "id: the lexicon writes no number above 999999999999999999"):
             spell("1" + "0" * 30, "id")
         self.assertEqual(spell("1" + "0" * 30, "id", scientific=True)[0].text, "satu kali sepuluh pangkat tiga puluh")
 
@@ -3925,7 +3949,7 @@ class TestRussian(unittest.TestCase):
 
     def test_a_number_below_10_42_reads_as_words_and_above_it_raises(self):
         self.assertEqual(self.say("1" + "0" * 38 + "5"), "дуодециллион пять")
-        with self.assertRaisesRegex(ValueError, "ru: no words name a number above"):
+        with self.assertRaisesRegex(ValueError, "ru: the lexicon writes no number above"):
             self.say("1" + "0" * 42)
         self.assertEqual(spell("1" + "0" * 42, "ru", scientific=True)[0].text, "один умножить на десять в степени сорок два")
 
@@ -4063,7 +4087,7 @@ class CitedVariants(unittest.TestCase):
 def test_first_is_the_first_spelling(name):
     rng = random.Random(5)
     top = min(10**12, int(writer_module._writer(name).spec(SpokenForm.CARDINAL, None).get("maximum", 10**12)))
-    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, top)) for _ in range(40))]:
+    for value in ["0", "7", "21", "100", str(min(1001, top)), *(str(rng.randint(0, top)) for _ in range(40))]:
         assert spell(value, name, first=True) == spell(value, name)[:1]
 
 
@@ -4140,7 +4164,7 @@ class TestLevantine(unittest.TestCase):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
             self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
         self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
-        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش", "تنعشر"])
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,

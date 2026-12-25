@@ -45,16 +45,80 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-264 strict xfails name 123 open issues.
+337 strict xfails name 128 open issues.
+
+### acw
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | acw | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### aeb
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | aeb | `تسعة مية وتسعة وتسعين مليار وتسعة مية وتسعة وتسعين مليون وتسعة مية وتسعة وتسعين ألف وتسعة مية وتسعة وتسعين تريليون وتسعة مية وتسعة وتسعين مليار وتسعة مية وتسعة وتسعين مليون وتسعة مية وتسعة وتسعين ألف وتسعة مية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعة مية وتسعة وتسعين مليار وتسعة مية وتسعة وتسعين مليون وتسعة مية وتسعة وتسعين ألف', '999999999000'), ('تسعة مية وت …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### afb
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | afb | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### apc
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | apc | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+| [#993](https://github.com/TigreGotico/numtag/issues/993) | apc | `spell('3/4', first=True)` | `'تلت أرباع'` | `'تلاتة أرباع'` | `tests/test_ar_lects.py::test_a_levantine_count_of_parts_reads_in_the_construct_form_by_default` |
+| [#993](https://github.com/TigreGotico/numtag/issues/993) | apc | `spell('4/5', first=True)` | `'أربع أخماس'` | `'أربعة أخماس'` | `tests/test_ar_lects.py::test_a_levantine_count_of_parts_reads_in_the_construct_form_by_default` |
 
 ### ar
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف', '999999999000'), ('تسع مئة وتسعة  …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `ألفان ومليون` | `[('ألفان ومليون', '1002000', 'cardinal')]` | `[('ألفان', '2000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `خمسة آلاف ومليون` | `[('خمسة آلاف ومليون', '1005000', 'cardinal')]` | `[('خمسة آلاف', '5000', 'cardinal'), ('مليون', '1000000', 'cardinal')]` | `tests/test_grammar_ar.py::test_ar_a_larger_scale_joined_with_and_adds` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون` | `[('تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف وتسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتس …` | `[('تسع مئة وتسعة وتسعون مليار وتسع مئة وتسعة وتسعون مليون وتسع مئة وتسعة وتسعون ألف', '999999999000'), ('تسع مئة وتسعة وتسعون تريليون وتسع مئة وتسعة وتسعون مليا …` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليار تريليون` | `[('مليار تريليون', '1000000000000000000000')]` | `[('مليار', '1000000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليارا تريليون` | `[('مليارا تريليون', '2000000000000000000000')]` | `[('مليارا', '1000000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون تريليون` | `[('مليون تريليون', '1000000000000000000')]` | `[('مليون', '1000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون تريليون وخمسة` | `[('مليون تريليون وخمسة', '1000000000000000005')]` | `[('مليون', '1000000'), ('تريليون وخمسة', '1000000000005')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وألف تريليون` | `[('مليون وألف تريليون', '1001000000000000000')]` | `[('مليون', '1000000'), ('ألف تريليون', '1000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وألفا تريليون` | `[('مليون وألفا تريليون', '1002000000000000000')]` | `[('مليون', '1000000'), ('ألفا تريليون', '1000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون وخمس مئة ألف تريليون` | `[('مليون وخمس مئة ألف تريليون', '1500000000000000000')]` | `[('مليون', '1000000'), ('خمس مئة ألف تريليون', '500000000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليون ومئتا تريليون` | `[('مليون ومئتا تريليون', '1000200000000000000')]` | `[('مليون', '1000000'), ('مئتا تريليون', '200000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليونا تريليون` | `[('مليونا تريليون', '2000000000000000000')]` | `[('مليونا', '1000000'), ('تريليون', '1000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ar | `مليونان وخمسة تريليون` | `[('مليونان وخمسة تريليون', '2000005000000000000')]` | `[('مليونان', '2000000'), ('خمسة تريليون', '5000000000000')]` | `tests/test_writer_ar_options.py::test_the_reader_reads_the_number_back` |
 | [#267](https://github.com/TigreGotico/numtag/issues/267) | ar | `بخمسمية الف` | `[('خمسمية الف', '500000', 'cardinal')]` | `[('بخمسمية الف', '500000', 'cardinal')]` | `tests/test_grammar_ar.py::TestOpenIssues::test_proclitic_ba_stays_outside_the_span` |
 | [#890](https://github.com/TigreGotico/numtag/issues/890) | ar | `خُمْس` | `[('خُمْس', '0.2', 'fraction')]` | `[('خُمْس', '5', 'cardinal')]` | `tests/test_grammar_ar.py::TestArabic::test_a_vowelled_part_word_is_a_fraction` |
+| [#994](https://github.com/TigreGotico/numtag/issues/994) | ar | `spell('103000', first=True)` | `'مئة وثلاثة آلاف'` | `'مئة وثلاثة ألف'` | `tests/test_writer_ar_options.py::test_the_last_numeral_of_a_count_governs_the_scale_noun` |
+| [#994](https://github.com/TigreGotico/numtag/issues/994) | ar | `spell('110000', first=True)` | `'مئة وعشرة آلاف'` | `'مئة وعشرة ألف'` | `tests/test_writer_ar_options.py::test_the_last_numeral_of_a_count_governs_the_scale_noun` |
+
+### arq
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | arq | `تسع مئة وتسعة وتسعين مليار وتسع مئة وتسعة وتسعين مليون وتسع مئة وتسعة وتسعين ألف وتسع مئة وتسعة وتسعين تريليون وتسع مئة وتسعة وتسعين مليار وتسع مئة وتسعة وتسعين مليون وتسع مئة وتسعة وتسعين ألف وتسع مئة وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسع مئة وتسعة وتسعين مليار وتسع مئة وتسعة وتسعين مليون وتسع مئة وتسعة وتسعين ألف', '999999999000'), ('تسع مئة وتسعة  …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### ars
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ars | `تسع مية وتسعة وتسعين مليار وتسع مية وتسعة وتسعين مليون وتسع مية وتسعة وتسعين ألف وتسع مية وتسعة وتسعين تريليون وتسع مية وتسعة وتسعين مليار وتسع مية وتسعة وتسعين مليون وتسع مية وتسعة وتسعين ألف وتسع مية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسع مية وتسعة وتسعين مليار وتسع مية وتسعة وتسعين مليون وتسع مية وتسعة وتسعين ألف', '999999999000'), ('تسع مية وتسعة  …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### ary
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | ary | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
+
+### arz
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#161](https://github.com/TigreGotico/numtag/issues/161) | arz | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
 
 ### az
 
@@ -100,6 +164,13 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#368](https://github.com/TigreGotico/numtag/issues/368) | cs | `jedna stá padesátá` | `1` | `2 from [('jedna', '1'), ('stá padesátá', '150')]` | `tests/test_grammar_slavic.py::test_cs_a_fraction_part_above_99_is_one_mention` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `['tisíce']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
+
+### cy
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `dim (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'cy': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestWelsh::test_0_to_100_reads_back` |
+| [#981](https://github.com/TigreGotico/numtag/issues/981) | cy | `spell('1000')` | `no error` | `OutOfRangeError: cy: the lexicon writes no number above 999` | `tests/test_writer_rbnf.py::TestWelsh::test_1000_to_3000` |
 
 ### da
 
@@ -262,6 +333,12 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#687](https://github.com/TigreGotico/numtag/issues/687) | fr-FR | `un onzième de la somme` | `[('un onzième', '1/11')]` | `[('un', '1'), ('onzième', '11')]` | `tests/test_open_issues_fr.py::test_un_onzieme_de_la_somme_is_one_eleventh` |
 | [#880](https://github.com/TigreGotico/numtag/issues/880) | fr-FR | `trente et un virgule huit cent vingt-deux` | `[('31.822', (0, 41))]` | `[('3180', (0, 30)), ('22', (31, 41))] from [('trente et un virgule huit cent', '3180'), ('vingt-deux', '22')]` | `tests/test_writer.py::TestFrench::test_issue_880_decimals_as_one_number_with_hundreds_read_back` |
 
+### ga
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#980](https://github.com/TigreGotico/numtag/issues/980) | ga | `náid (the last of 2 calls)` | `no error` | `UnsupportedLanguageError: no reader for language 'ga': its lexicon holds a writer only` | `tests/test_writer_rbnf.py::TestIrish::test_0_to_100_reads_back` |
+
 ### gl
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -345,6 +422,32 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `一・五` | `[('一・五', '1.5', 'decimal')]` | `[('一', '1', 'cardinal'), ('五', '5', 'cardinal')]` | `tests/test_fractions_han.py::TestDecimals::test_read_decimals_as_one_mention` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `spell('1.5')` | `no error` | `UnsupportedFormError: ja: no decimal word; a number with decimals has no reading` | `tests/test_fractions_han.py::TestDecimals::test_write_decimals_without_spaces` |
 
+### ko
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 일` | `['10001']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼 층` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼십층` | `['30']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `이만 삼` | `['20003']` | `['20000'] from [('이만', '20000')]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `자동차 네 대` | `['4']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `집 세 채` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `한 개` | `['1']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `10만여 명` | `[]` | `['100000'] from [('10만', '100000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `2조로 나누다` | `['2']` | `['2000000000000'] from [('2조', '2000000000000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `30여만 명` | `[]` | `['30']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3~5만 원` | `['30000', '50000']` | `['3', '50000'] from [('3', '3'), ('5만', '50000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3조 2항` | `['3', '2']` | `['3000000000000', '2'] from [('3조', '3000000000000'), ('2', '2')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3천사람` | `['3000']` | `['3']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `마이너스 만 이` | `['-10002']` | `['-10000'] from [('마이너스 만', '-10000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 30원` | `['10030']` | `['30']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 5세 아동` | `['5']` | `['10000', '5'] from [('만', '10000'), ('5', '5')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 열여덟 살` | `['18']` | `['10018'] from [('만 열여덟', '10018')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 이십 세` | `['20']` | `['10020'] from [('만 이십', '10020')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `오십이 넘은` | `['50']` | `['52'] from [('오십이', '52')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `일흔이 넘은` | `['70']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `천한 살` | `['1001']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+
 ### lt
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -381,7 +484,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar it-Tlieta immur l-iskola.` | `[]` | `['it-Tlieta']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_it_tlieta_is_no_sure_number` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar it-Tnejn immur l-iskola.` | `[]` | `['it-Tnejn']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_it_tnejn_is_no_sure_number` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar l-Erbgħa immur l-iskola.` | `[]` | `['l-Erbgħa']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_l_erbgha_is_no_sure_number` |
-| [#906](https://github.com/TigreGotico/numtag/issues/906) | mt | `spell('7.5', variant='attributive') (the last of 2 calls)` | `['tnejn punt ħamsa', 'sebgħa punt ħamsa']` | `['żewġ punt ħames', 'sebaʼ punt ħames']` | `tests/test_writer_rbnf.py::TestReaderLanguages::test_mt_a_decimal_before_a_noun_keeps_the_counting_form` |
 
 ### mwl
 
@@ -545,6 +647,37 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#853](https://github.com/TigreGotico/numtag/issues/853) | uk | `триста тисячних` | `['0.3']` | `['300000'] from [('триста тисячних', '300000')]` | `tests/test_open_issues_misc.py::test_uk_three_hundred_thousandths_is_a_fraction` |
 | [#975](https://github.com/TigreGotico/numtag/issues/975) | uk | `Він грає в більярд.` | `[]` | `[('більярд', '1000000000000000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_ukrainian_bilyard_is_a_game` |
 | [#975](https://github.com/TigreGotico/numtag/issues/975) | uk | `більярдний стіл` | `[]` | `[('більярдний', '1000000000000000', 'ordinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_ukrainian_bilyard_table_is_no_ordinal` |
+
+### vi
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba và con` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba với mẹ` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba đi làm` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `gọi cho ba` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai chục mấy` | `[]` | `[('hai chục', '20', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một trăm mấy` | `[]` | `[('một trăm', '100', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm ba bữa` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phải suy nghĩ cho thật chín rồi hãy làm` | `[]` | `[('chín', '9', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ông ba` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `3 triệu 5` | `['3500000']` | `['3000000', '5'] from [('3 triệu', '3000000'), ('5', '5')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba mươi tám độ rưỡi` | `['38.5']` | `['38'] from [('ba mươi tám', '38')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba tư tuổi` | `['34']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `bà ấy năm tư tuổi` | `['54']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `băm sáu` | `['36']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai tháng rưỡi` | `['2.5']` | `['2'] from [('hai', '2')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai trăm nghìn một trăm gam` | `['200000', '100']` | `['200100'] from [('hai trăm nghìn một trăm', '200100')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hăm sáu` | `['26']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không` | `['0']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ chiều` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm một chín bảy lăm` | `['1975']` | `['1', '9', '75'] from [('một', '1'), ('chín', '9'), ('bảy lăm', '75')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm triệu chứng` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phòng hai trăm một` | `['201']` | `['200', '1'] from [('hai trăm', '200'), ('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `trăm sáu` | `['160']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `xe buýt số một trăm bốn` | `['104']` | `['140'] from [('một trăm bốn', '140')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 
 ### zh
 

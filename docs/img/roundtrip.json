@@ -73,62 +73,68 @@
    "share": 94.3
   },
   {
+   "lang": "ko",
+   "spellings": 386,
+   "failures": 12,
+   "share": 96.9
+  },
+  {
    "lang": "aeb",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "afb",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "apc",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "arq",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "ars",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "ary",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "arz",
-   "spellings": 370,
-   "failures": 11,
-   "share": 97.0
-  },
-  {
-   "lang": "acw",
-   "spellings": 384,
+   "spellings": 375,
    "failures": 11,
    "share": 97.1
   },
   {
+   "lang": "afb",
+   "spellings": 375,
+   "failures": 11,
+   "share": 97.1
+  },
+  {
+   "lang": "arq",
+   "spellings": 375,
+   "failures": 11,
+   "share": 97.1
+  },
+  {
+   "lang": "ars",
+   "spellings": 375,
+   "failures": 11,
+   "share": 97.1
+  },
+  {
+   "lang": "ary",
+   "spellings": 375,
+   "failures": 11,
+   "share": 97.1
+  },
+  {
+   "lang": "arz",
+   "spellings": 375,
+   "failures": 11,
+   "share": 97.1
+  },
+  {
+   "lang": "acw",
+   "spellings": 389,
+   "failures": 11,
+   "share": 97.2
+  },
+  {
+   "lang": "apc",
+   "spellings": 428,
+   "failures": 11,
+   "share": 97.4
+  },
+  {
    "lang": "mt",
-   "spellings": 260,
-   "failures": 7,
-   "share": 97.3
+   "spellings": 255,
+   "failures": 6,
+   "share": 97.6
   },
   {
    "lang": "ar",
-   "spellings": 472,
+   "spellings": 477,
    "failures": 11,
    "share": 97.7
   },
@@ -143,6 +149,12 @@
    "spellings": 335,
    "failures": 3,
    "share": 99.1
+  },
+  {
+   "lang": "vi",
+   "spellings": 281,
+   "failures": 2,
+   "share": 99.3
   },
   {
    "lang": "az",

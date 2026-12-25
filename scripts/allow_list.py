@@ -745,7 +745,7 @@ SRC.update({
  "ar_minus": AR_CLDR + ", %spellout-cardinal-masculine: \"-x: ناقص >>;\"; ovos-number-parser writes \"سالب\".",
  "ar_decimal": AR_CLDR + ", %spellout-cardinal-masculine: \"x.x: <%%spellout-numbering-m< فاصل >>;\"; ovos-number-parser writes \"فاصلة\".",
  "ar_neutral": "Arabic has no neuter numeral. A call for a gender that the form does not list reads the masculine form (docs/lexicon-format.md, Forms); ovos-number-parser raises ValueError.",
- "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999999999, below 10^18, where " + AR_CLDR + " writes the digits (\"1000000000000000000: =#,##0=;\"); outside it spell raises ValueError.",
+ "ar_range": "numtag/lexicon/ar.json, the ar writer: a number goes up to 999999999999999999999999, and with the long scale up to 999999999999; outside it spell raises ValueError.",
  "ar_no_ordinal": "numtag/lexicon/ar.json, the ar writer: the ordinal form covers 1 to 999999999999999999, so spell raises ValueError for an ordinal outside it.",
  "ar_trillion_spelling": AR_CLDR + ": \"1000000000000: ترليون[ و>%spellout-numbering>];\"; the writer gives \"ترليون\" first and the spelling \"تريليون\" with ي, which ovos-number-parser writes, as the later variant named yaa (ar.wikipedia \"مليار\": \"بلغت قيمتها 2 تريليون دولار أمريكي\").",
  "ar_quadrillion": AR_CLDR + ": \"1000000000000000: كوادرليون[ و>%spellout-numbering>];\"; ovos-number-parser writes 10^15 as \"ألف تريليون\", a thousand trillions, which is the same number.",
@@ -2374,12 +2374,25 @@ if lang in writer_rbnf.TABLE:
     for _kind, (_top, _reason) in writer_rbnf.TABLE[lang].get("maximum", {}).items():
         SRC[f"rbnf_maximum_{_kind}"] = (f"{writer_rbnf.cldr_name(lang)}, %{writer_rbnf.TABLE[lang][_kind]}: {_reason}. numtag raises "
                                         "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
+    if "rulesets" in (_entry := writer_rbnf.TABLE[lang]):
+        writer_rbnf.TABLE[lang] = {key: value for key, value in _entry.items() if key not in ("rulesets", "replace", "round", "gender")}
+        _xml_block = writer_rbnf.block(lang)
+        writer_rbnf.TABLE[lang] = _entry
+        SRC["rbnf_rulesets"] = (f"numtag/lexicon/{lang}.json, the source of each writer rule set "
+                                f"{', '.join('%' + _name for _name in _entry['rulesets'] if _name in _block['rulesets'])}: "
+                                "a source other than CLDR gives its rules. ovos-number-parser writes the words of the "
+                                "unicode-rbnf 2.5.2 rules.")
+if lang == "ko":
+    SRC["ko_zero"] = ("numtag/lexicon/ko.json, the ko writer: an ordinal starts at 1, and no saved source gives an ordinal of 0; "
+                      "spell raises ValueError.")
 def category_rbnf(row, got):
     round_key = next(((name, str(row["arg"])) for name in (writer_block(lang)["forms"][rbnf_form(row)]["variants"][0]["ruleset"],)
                       if (name, str(row["arg"])) in writer_rbnf.TABLE[lang].get("round", {})), None)
     if round_key and "out" in got and got["out"] == writer_rbnf.TABLE[lang]["round"][round_key][0].rstrip(";"):
         return f"rbnf_round_{round_key[1]}"
     if "out" in got and row.get("out") == rbnf_before(row, table=True): return "rbnf_table"
+    if "out" in got and "rulesets" in writer_rbnf.TABLE[lang] and row.get("out") == writer_module.Writer(
+            lang, _xml_block, "short", False, {}).render(writer_rbnf.TABLE[lang]["cardinal"], str(row["arg"])): return "rbnf_rulesets"
     if "out" in got and "out" in row and (words := writer_rbnf.TABLE[lang].get("onp_words")):
         if re.sub(words[0], r"\1", row["out"]) == re.sub(words[0], r"\1", got["out"]): return "rbnf_table"
     if "out" in got and row.get("out") == rbnf_before(row, table=False): return "rbnf_rollback"
@@ -2401,6 +2414,7 @@ def categorize(row, got):
     if lang == "fa": return category_fa(row, got)
     if lang == "he": return category_he(row, got)
     if lang == "el": return category_el(row, got)
+    if lang == "ko" and row["fn"] == "ordinal" and row["arg"] == 0: return "ko_zero"
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
 rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})

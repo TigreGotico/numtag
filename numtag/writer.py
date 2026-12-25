@@ -426,7 +426,7 @@ def _round(whole: str, fraction: str, places: int) -> tuple[str, str]:
 def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm = SpokenForm.CARDINAL, gender: str | None = None,
           case: str | None = None, scale=None, places: int | None = None,
           scientific: bool = False, decimals: str | None = None, first: bool = False,
-          variant: str | None = None) -> tuple[Spelling, ...]:
+          variant: "str | tuple[str, ...] | None" = None, decimal_word: str | None = None) -> tuple[Spelling, ...]:
     """Every accepted spelling of ``value`` in the language, best first.
 
     ``value`` is a canonical digit string ("21", "-2.5") or a fraction "n/m".
@@ -447,7 +447,10 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     fraction of a power of ten), default the lexicon's. ``first`` returns only
     the first spelling, and renders no other. ``variant`` returns only the
     spellings whose ``names`` hold it, or the spellings of the call without
-    ``variant`` when no spelling of the number holds it.
+    ``variant`` when no spelling of the number holds it. A tuple of names returns
+    the spellings that hold every name: the names apply in order, and a name that
+    no spelling left holds is skipped. ``decimal_word`` is the word between the
+    whole part and the decimals, one of the decimal words of the lexicon.
     """
     if not isinstance(value, str):
         value = digit_string(value)
@@ -471,19 +474,33 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     alts = writer.block["scientific"].get("variants", []) if scientific and form is SpokenForm.CARDINAL else []
     reads = [decimals] if decimals else [writer.decimal.get("read", "digits"), *writer.decimal.get("variant_read", [])]
     words = [writer.decimal["word"], *writer.decimal.get("variant_word", [])]
+    if decimal_word is not None:
+        if decimal_word not in words:
+            raise UnsupportedFormError(f"{writer.name}: no decimal word {decimal_word!r}; it has {[w for w in words if w]}",
+                                       "decimal")
+        words = [decimal_word]
+    late_names = _late_names(writer) if form is SpokenForm.CARDINAL else ()  # names of spellings that come after the rule sets
+    if variant is not None:
+        if not isinstance(variant, (str, tuple)):
+            raise ValueError(f"variant is a name or a tuple of names, not {variant!r}")
+        names = {n for v in variants for n in v.get("names", ())}
+        for name in variant if isinstance(variant, tuple) else (variant,):
+            if name not in names and name not in late_names:
+                raise UnsupportedFormError(f"{writer.name}: no variant {name!r} of the {form.value} form; "
+                                           f"it has {sorted(names)}", "form")
+    if isinstance(variant, tuple):
+        kept = spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
+                     scientific=scientific, decimals=decimals, decimal_word=decimal_word)
+        for name in variant:
+            kept = tuple(s for s in kept if name in s.names) or kept
+        return kept[:1] if first else kept
 
     def alternative(alt: dict) -> str:  # hr "četiri puta deset na jedan": a second reading of the exponent
         return _speak(writer, variants[0]["ruleset"], value, form, places, scientific, reads[0], spec, words[0], case,
                       maximum, alt)
-    late = form is SpokenForm.CARDINAL and variant in _late_names(writer)  # a name of a spelling that comes after the rule sets
-    if variant is not None and not late:
-        named = [k for k, v in enumerate(variants) if variant in v.get("names", ())]
-        if not named:
-            names = sorted({n for v in variants for n in v.get("names", ())})
-            raise UnsupportedFormError(f"{writer.name}: no variant {variant!r} of the {form.value} form; "
-                                       f"it has {names}", "form")
-        # the variants after the last named one cannot hide a named spelling
-        variants = variants[:named[-1] + 1]
+    late = variant in late_names
+    if variant is not None and not late:  # the variants after the last named one cannot hide a named spelling
+        variants = variants[:max(k for k, v in enumerate(variants) if variant in v.get("names", ())) + 1]
 
     def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
         if all(text != seen.text for seen in spellings):
@@ -491,6 +508,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
 
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for each in variants:
+            if "whole_only" in each and (form is SpokenForm.DIGITS or "/" not in value and _split(value)[2]):
+                continue
             try:
                 text = _speak(writer, each["ruleset"], value, form, places, scientific, read, spec, word, case,
                               maximum)
@@ -512,7 +531,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         if first and not kept:
             return spellings[0],
         return kept or spell(value, lang, form=form, gender=gender, case=case, scale=scale, places=places,
-                             scientific=scientific, decimals=decimals, first=first)
+                             scientific=scientific, decimals=decimals, first=first, decimal_word=decimal_word)
     if form is SpokenForm.CARDINAL and decimals is None and places is None and not scientific:
         ruleset = writer.variants(form, gender, case, scale)[0]["ruleset"]
         extra = _scale_fractions(writer, ruleset, value)
@@ -674,7 +693,7 @@ def _no_rule_error(writer: Writer, ruleset: str, case: str | None, value: str, e
         return UnsupportedFormError(f"{writer.name}: case {case!r} has no form for {value}",
                                     "sign" if error.negative else "case")
     maximum = digits.subtract(writer.rulesets[ruleset].rules[-1].base, "1")
-    return OutOfRangeError(f"{writer.name}: no words name a number above {maximum}", maximum)
+    return OutOfRangeError(f"{writer.name}: the lexicon writes no number above {maximum}", maximum)
 
 
 def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: int | None, scientific: bool,
@@ -707,7 +726,7 @@ def _speak(writer: Writer, ruleset: str, value: str, form: SpokenForm, places: i
 
 def _check_maximum(writer: Writer, number: str, maximum: str | None) -> None:
     if maximum and digits.compare(number, maximum) > 0:
-        raise OutOfRangeError(f"{writer.name}: no words name a number above {maximum}", maximum)
+        raise OutOfRangeError(f"{writer.name}: the lexicon writes no number above {maximum}", maximum)
 
 
 def _below_quantum(fraction: str, places: int) -> bool:
@@ -720,6 +739,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
            decimals: str, word: str | None, case: str | None = None) -> str:
     if digits.normalise(whole) == "0" and not fraction:
         negative = False
+    if fraction:
+        ruleset = writer.decimal.get("ruleset", ruleset)
     text = writer.render(writer.decimal.get("whole_ruleset", ruleset) if fraction else ruleset, whole, negative)
     if fraction and word is None:
         raise UnsupportedFormError(f"{writer.name}: no decimal word; a number with decimals has no reading",
@@ -744,7 +765,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             spoken = [writer.render(ruleset, "0")] * zeros + [writer.render(ruleset, fraction[zeros:])]
         else:
             spoken = [writer.render(ruleset, d) for d in fraction]
-        text += " " + " ".join([word, *spoken])
+        space = "" if writer.decimal.get("joined") else " "
+        text += space + space.join([word, *spoken])
     return text
 
 
@@ -777,6 +799,9 @@ def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fracti
                                    "decimal")
     if fraction:
         words += [word, *[writer.render(ruleset, d) for d in fraction]]
+        if writer.decimal.get("joined"):
+            point = len(whole) - 1
+            words = [*words[:point], "".join(words[point:])]
     return " ".join(([writer.minus(ruleset)] if negative else []) + words)
 
 

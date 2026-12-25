@@ -36,10 +36,10 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None, native_digits: 
 ```python
 >>> from numtag import UnsupportedLanguageError, tag_numbers, Scale
 >>> try:
-...     tag_numbers("둘", "ko")
+...     tag_numbers("хоёр", "mn")
 ... except UnsupportedLanguageError as error:
 ...     print(error)
-no lexicon for language 'ko'
+no lexicon for language 'mn'
 >>> tag_numbers("one", "en", scale="medium")
 Traceback (most recent call last):
   ...
@@ -189,6 +189,15 @@ These rules decide the parts:
 5. An ordinal has no role of its own, because the mention kind says ORDINAL. "six thousand two hundredth" is the count "six", the scale "thousand" and the count "two hundredth" (200).
 6. A word that holds two parts is one part. The dual "ألفين" (two thousand) is one scale part with the value 1000, and "ثلثان" (two thirds) is one denominator part with the value 3.
 7. Inside a compound word, the parts follow its sub-words: "dreihunderttausend" is the count "dreihundert" and the scale "tausend". Where two sub-words share a letter (Swedish "ettusen"), the two parts overlap by that letter.
+8. In a language whose scale stands before its count, a count right after a scale word multiplies it. That count is a part of its own, so rule 2 does not join it to the next count. A count after that one, or after a joiner, is added. Swahili "elfu mbili mia tano" is 1000 × 2 + 500, and "elfu na moja" is 1000 + 1. A scale word with no count right after it takes the count before it: "mia tano elfu" is 500 × 1000. The word "mia" (hundred) is inside a count: "mia tano" is the count 500.
+
+```python
+>>> for text in ("elfu mbili mia tano", "elfu na moja"):
+...     m = tag_numbers(text, "sw")[0]
+...     print(m.value, [(p.role.value, p.text, p.value) for p in m.parts])
+2500 [('scale', 'elfu', '1000'), ('count', 'mbili', '2'), ('count', 'mia tano', '500')]
+1001 [('scale', 'elfu', '1000'), ('joiner', 'na', None), ('count', 'moja', '1')]
+```
 
 The parts are flat, and they do not show the scope of a collective: "dois mil e duas dúzias" and "dois mil e duas centenas" have the same roles. Two parts compare equal when all their fields are equal.
 
@@ -394,7 +403,7 @@ Exactly two words stand between the two mentions: the unit, and a joiner of the 
 (['cardinal', 'ordinal'], True, ('digits', 'number'))
 >>> cardinal = table["forms"]["cardinal"]
 >>> sorted(cardinal["cases"]), cardinal["names"], len(cardinal["maximum"])
-(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 18)
+(['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 24)
 >>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
 ('feminine', 'masculine', 'neuter')
 
@@ -532,7 +541,7 @@ ValueError: an amount takes no scale and no lower bound
 ## spell
 
 ```text
-spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None) -> tuple[Spelling, ...]
+spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL, gender=None, case=None, scale=None, places=None, scientific=False, decimals=None, first=False, variant=None, decimal_word=None) -> tuple[Spelling, ...]
 ```
 
 `spell` writes a number as words. An `int`, a `float` or a `Decimal` is the digit string of its decimal value, with no exponent and no trailing zeros: 1e-05 is "0.00001", and 2.50 is "2.5". A `float` that is not finite raises `InvalidNumberError`.
@@ -594,6 +603,28 @@ It returns every accepted spelling of `value` in the language, best first. The f
 'خمسة وأربعون'
 ```
 
+`variant` also takes a tuple of names. `spell` then returns the spellings that hold each name. The names apply in order, and a name that no spelling left holds is skipped. A name that the form does not have raises `UnsupportedFormError`, as a single name does. A list, or any other type, raises `ValueError`.
+
+```python
+>>> spell("2000000000300", "ar", variant=("joined", "yaa"), first=True)[0].text
+'تريليونان وثلاثمئة'
+>>> spell("2300", "ar", variant=("joined", "yaa"), first=True)[0].text
+'ألفان وثلاثمئة'
+```
+
+`decimal_word` names the word between the whole part and the decimals. It is one of the decimal words of the lexicon: the first one, which is the default, or one of the others. Any other word raises `UnsupportedFormError` with `missing == "decimal"`, and the message lists the words of the lexicon. A lexicon with one decimal word takes that word only. In `ru`, `uk`, `cs`, `sl` and `gl` the default reading of decimals is a fraction of a power of ten, which has no decimal word, so `decimal_word` does not change the first spelling: use it with `decimals="digits"` or `decimals="number"`.
+
+```python
+>>> spell("2.5", "ar", decimal_word="فاصلة", first=True)[0].text
+'اثنان فاصلة خمسة'
+>>> spell("2.5", "acw", case="genitive", decimal_word="فاصلة", first=True)[0].text
+'اثنين فاصلة خمسة'
+>>> spell("2.5", "ar", decimal_word="نقطة")
+Traceback (most recent call last):
+  ...
+numtag.writer.UnsupportedFormError: ar: no decimal word 'نقطة'; it has ['فاصل', 'فاصلة']
+```
+
 A fraction reads its numerator and its denominator in the nominative. For another case, spell the two numbers: the cardinal in the case, and the ordinal with `gender="plural"` in the same case.
 
 ```python
@@ -622,7 +653,7 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 
 | Input | Exception | Message |
 |---|---|---|
-| `spell("3", "ko")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'ko'` |
+| `spell("3", "mn")`, a language with no lexicon | `UnsupportedLanguageError` | `no lexicon for language 'mn'` |
 | `spell("3", "an", form=SpokenForm.ORDINAL)`, a form that the writer lacks | `UnsupportedFormError`, `missing="form"` | `an: no ordinal form` |
 | `spell("3/4", "an")`, a fraction in a language with no ordinal | `UnsupportedFormError`, `missing="form"` | `an: no fraction form` |
 | `spell("2.5", "en", decimals="fraction")`, a language with no fraction reading of decimals | `UnsupportedFormError`, `missing="decimal"` | `en: no fraction reading of decimals` |
@@ -631,8 +662,8 @@ Each lexicon of the package has a writer, so `NoWriterError` comes only from a l
 | `spell("-1", "kab")`, a language with no minus word | `UnsupportedFormError`, `missing="sign"` | `rule set 'cardinal' has no rule for negative numbers` |
 | `spell("3", "en", case="dative")`, a case that the lexicon lacks | `UnsupportedFormError`, `missing="case"` | `en: no case 'dative'; it has []` |
 | `spell("0", "id", form=SpokenForm.ORDINAL)`, an ordinal below its minimum | `UnsupportedFormError`, `missing="form"` | `ordinals must be whole numbers from 1` |
-| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: no words name a number above 999999999999999999999999999999999` |
-| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: no words name a number above 999999999999999999999999` |
+| `spell("1000000000000000000000000000000000", "en")`, 10^33 | `OutOfRangeError` | `en: the lexicon writes no number above 999999999999999999999999999999999` |
+| `spell("-1000000000000000000000000", "da", form=SpokenForm.ORDINAL)`, a negative ordinal above the maximum | `OutOfRangeError` | `da: the lexicon writes no number above 999999999999999999999999` |
 | `spell("1/0", "en")` | `InvalidNumberError` | `denominator is zero: 1/0` |
 | `spell("+5", "en")` | `InvalidNumberError` | `'+5' is not a digit string` |
 | `spell("3", "en", gender="f")` | `ValueError` | `en: no gender 'f'; use 'masculine', 'feminine', 'neuter', 'plural'` |

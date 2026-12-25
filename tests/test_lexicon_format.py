@@ -65,7 +65,7 @@ class TestSchema(unittest.TestCase):
 
     def test_every_lexicon_validates_against_the_schema(self):
         validator = jsonschema.Draft202012Validator(SCHEMA)
-        self.assertEqual(len(NAMES), 79)
+        self.assertEqual(len(NAMES), 83)
         for name in NAMES:
             with self.subTest(lexicon=name):
                 self.assertEqual([e.message for e in validator.iter_errors(_file(name))], [])
@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 36, 0, "37", None):
+        for version in (25, 39, 0, "40", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 37"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 40"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -243,6 +243,15 @@ class TestVersion(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "'names' is a non-empty list of lower-case words"):
                 load.__wrapped__("variant")
 
+    def test_whole_only_is_true_on_a_variant_after_the_first(self):
+        for place, value in ((0, True), (1, False), (1, "yes")):
+            variants = Variants(self)
+            data = _file("mt")
+            data["writer"]["forms"]["cardinal"]["variants"][place]["whole_only"] = value
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, "variant: form 'cardinal': 'whole_only' is true, on a variant after the first"):
+                load.__wrapped__("variant")
+
     def test_a_decimal_whole_key_that_is_no_plural_category_is_refused_by_name(self):
         variants = Variants(self)
         data = _file("cs")
@@ -260,6 +269,47 @@ class TestVersion(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "variant: a cue of 'cued_number' needs"):
             load.__wrapped__("variant")
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_before_decimals_is_a_key_of_a_value_entry(self):
+        variants = Variants(self)
+        data = _file("vi")
+        zero = next(e for e in data["entries"] if e["word"] == "không" and e["role"] == "unit")
+        self.assertTrue(zero["before_decimals"] and zero["bound"])
+        zero["role"] = "ordinal_ending"
+        del zero["value"], zero["bound"]
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "before_decimals"):
+            load.__wrapped__("variant")
+        self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_cued_and_next_place_are_keys_of_a_value_entry(self):
+        for key in ("cued", "next_place"):
+            variants = Variants(self)
+            data = _file("vi")
+            four = next(e for e in data["entries"] if e["word"] == "tư")
+            self.assertTrue(four[key] and four["bound"])
+            half = next(e for e in data["entries"] if e["role"] == "half")
+            half[key] = True
+            variants.write("variant", data)
+            with self.assertRaisesRegex(ValueError, key):
+                load.__wrapped__("variant")
+            self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+
+    def test_a_cue_of_homograph_number_may_match_every_neighbour(self):
+        variants = Variants(self)
+        data = _file("ko")
+        data["words"]["homograph_number"] = {"value": ["구조"], "source": "test", "context": [{"then": "word", "source": "test"}]}
+        self.assertFalse(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+        variants.write("variant", data)
+        self.assertEqual([c.then for c in load.__wrapped__("variant").homograph_cues["구조"]], ["word"])
+
+    def test_the_decimal_ruleset_is_a_rule_set_of_the_writer(self):
+        variants = Variants(self)
+        data = _file("ko")
+        data["writer"]["decimal"]["ruleset"] = "bogus"
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the decimal ruleset 'bogus' is not in the rule sets"):
+            load.__wrapped__("variant")
 
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)
@@ -340,7 +390,7 @@ NO_EFFECT = {"source": "the source of a rule is read by people and by tests/test
              "default_case": "the writer reads it, and tests/test_ar_lects.py checks it"}
 
 # Lexicons that give each key a place to act, in the order tried.
-CANDIDATES = ("en", "fi", "ar", "tr", "hu", "fr-FR", "ro", "de", "pt-PT", "fa", "el", "sr", "lt", "hr")
+CANDIDATES = ("en", "fi", "ar", "tr", "hu", "fr-FR", "ro", "de", "pt-PT", "fa", "el", "sr", "lt", "hr", "ko")
 
 
 def _different(spec: dict, current):

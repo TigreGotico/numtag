@@ -148,7 +148,7 @@ class TestNumbersToDigits(unittest.TestCase):
 
     def test_a_language_with_no_lexicon_raises(self):
         with self.assertRaises(UnsupportedLanguageError):
-            numbers_to_digits("둘", "ko")
+            numbers_to_digits("хоёр", "mn")
 
 
 class TestNativeDigitsAndUnderscore(unittest.TestCase):
