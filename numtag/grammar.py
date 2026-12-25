@@ -1651,6 +1651,7 @@ class Grammar:
                   for e in self._readings(i, "denominator")
                   if not e.plural and self._is_word(i + 1, self.lex.one_after_noun)]
         later = []
+        uncounted = len(found)
         plain_ends = {end for end, _ in numerators}
         for end, numerator in numerators:
             # a count glued to its part word lies inside that word: "tre og
@@ -1737,8 +1738,8 @@ class Grammar:
                 found += [replace(p, ambiguous=True) for p in self._plural_ordinal_parts(i, end, numerator)]
         found += later
         if self.lex.zero_counts_parts:
-            # zero parts only where the words end: "صفر سوم فروردین" is an hour and a day
-            found = [p for p in found if not p.value.is_zero() or self._ends_part(p.end)]
+            # zero before a part word counts parts only where the words end: "صفر سوم فروردین" is an hour and a day
+            found[uncounted:] = [p for p in found[uncounted:] if not p.value.is_zero() or self._ends_part(p.end)]
         return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
 
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
