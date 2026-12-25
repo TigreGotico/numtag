@@ -27,8 +27,8 @@ AMBIGUOUS_CONFIDENCE = 0.4
 # The score of a mention, by the reason it is not sure.
 CONFIDENCE = {None: 1.0, Reason.ARTICLE: 0.3, Reason.HOMOGRAPH: AMBIGUOUS_CONFIDENCE}
 
-# The distance of linguatag between two regions of one language is 5 or less, and an Arabic lect is 5 from "ar".
-# Another language that shares the region can be as near ("gsw" and "de-CH"): the tag tests name each one.
+# linguatag puts two regions of one language at 5 or less, an Arabic lect at 5 from "ar" and a member of Marwari at 4
+# from "mwr". Another language that shares the region can be as near ("gsw" and "de-CH"): the tag tests name each one.
 SAME_LANGUAGE = 5
 # The lexicon that a language with no lexicon reads, for each language that reads the words of another one.
 NEIGHBOURS = {language: row["lexicon"] for language, row in json.loads(
@@ -40,8 +40,9 @@ def lexicon_name(lang: str) -> str:
     """The lexicon file for a language tag: the file of the whole tag when there is one ("pt-BR"
     reads pt-BR, "fr_be" fr-BE), else the file of its language and its likely script ("sr-Latn-BA" and
     "sr-ME" read sr-Latn), else the closest file of its language ("pt" reads pt-PT, "no" reads Bokmål, nb,
-    "de-AT" reads de). A language with no file reads the file of another language only when
-    ``neighbours.json`` names it ("bs" reads hr, and "lb" raises)."""
+    "de-AT" reads de). An Arabic lect in Arabic script reads ar when it has no file, and a
+    member of Marwari in Devanagari reads mwr. Any other language with no file raises, unless
+    ``neighbours.json`` names a file for it ("bs" reads hr, and "lb" raises)."""
     tag = standardize_lang(lang)
     if tag in LEXICONS:
         return tag

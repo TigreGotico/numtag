@@ -17,6 +17,7 @@ on:
       - '.github/workflows/consumers.yml'
       - 'numtag/lexicon/**'
       - 'numtag/*.py'
+      - 'numtag/*.json'
 
 # A newer push cancels the older run of the same pull request.
 concurrency:

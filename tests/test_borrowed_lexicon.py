@@ -1,9 +1,10 @@
-"""A tag reads the lexicon of its own language, or the one that ``numtag/neighbours.json`` names for it."""
+"""A tag reads the lexicon of its language or of a near macrolanguage, or the one in ``numtag/neighbours.json``."""
 import json
 from pathlib import Path
 from string import ascii_lowercase
 
 import pytest
+from linguatag import macrolanguage_members
 
 import numtag
 from numtag import UnsupportedLanguageError, tagger
@@ -19,12 +20,22 @@ READS = {
     "deu": "de", "eng": "en", "fra": "fr-FR", "ron": "ro", "ekk": "et", "azj": "az", "pes": "fa",
     # Arabic lects with no lexicon
     "arb": "ar", "acm": "ar", "apd": "ar", "shu": "ar", "ayn": "ar",
+    # members of the macrolanguage mwr
+    "rwr": "mwr", "dhd": "mwr", "mtr": "mwr", "swv": "mwr", "wry": "mwr",
     # another language, listed in neighbours.json
     "bs": "hr", "bs-BA": "hr", "bos": "hr", "gsw": "de-CH", "gsw-CH": "de-CH", "gsw-FR": "de-CH", "zlm": "ms",
 }
-# lb and vro are near de and et in CLDR languageMatching, and dty is a member of the macrolanguage ne.
-REFUSED = ["lb", "ltz", "lb-LU", "lb_lu", "lb-DE", "vro", "vro-EE", "dty", "nds", "bar", "yue", "sgs", "scn", "vec",
-           "nap", "lmo", "srd", "ext", "fro", "azb"]
+# linguatag puts lb at 8 from de. The members vro, dty and jak are at 10 from the macrolanguages et, ne and ms, and
+# mve and acy do not write the script of the lexicon of mwr and ar.
+REFUSED = ["lb", "ltz", "lb-LU", "lb_lu", "lb-DE", "vro", "vro-EE", "dty", "jak", "meo", "msi", "orn", "ors", "tmw",
+           "zmi", "mve", "acy", "nds", "bar", "yue", "sgs", "scn", "vec", "nap", "lmo", "srd", "ext", "fro", "azb"]
+# The members of a macrolanguage that read its lexicon. The other members have a lexicon of their own or are refused.
+MEMBERS = {
+    "ar": {"aao", "abh", "abv", "acm", "acq", "acx", "adf", "aec", "apd", "arb", "auz", "avl", "ayh", "ayl", "ayn",
+           "ayp", "bbz", "shu", "ssh"},
+    "az": {"azj"}, "et": {"ekk"}, "fa": {"pes", "prs"}, "lv": {"lvs"}, "ms": {"zlm", "zsm"},
+    "mwr": {"dhd", "mtr", "rwr", "swv", "wry"}, "ne": {"npi"}, "sq": {"als"}, "zh": {"cmn"},
+}
 CALLS = {
     "tag_numbers": lambda lang: numtag.tag_numbers("einundzwanzig", lang),
     "numbers_to_digits": lambda lang: numtag.numbers_to_digits("einundzwanzig", lang),
@@ -57,6 +68,19 @@ def test_no_two_letter_code_reads_another_language():
         if name.partition("-")[0] != tag:
             found[tag] = name
     assert found == {tag: READS[tag] for tag in ("bs", "in", "iw", "mo", "no", "sh", "tl")}
+
+
+def test_only_the_near_members_of_a_macrolanguage_read_its_lexicon():
+    found = {}
+    for language in {name.partition("-")[0] for name in LEXICONS}:
+        for member in macrolanguage_members(language):
+            try:
+                name = lexicon_name(member)
+            except UnsupportedLanguageError:
+                continue
+            if name.partition("-")[0] == language:
+                found.setdefault(language, set()).add(member)
+    assert found == {language: MEMBERS[language] for language in found}
 
 
 @pytest.mark.parametrize("call", CALLS)
