@@ -1,8 +1,20 @@
 # Changelog
 
+## [4.41.2a5](https://github.com/TigreGotico/numtag/tree/4.41.2a5) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a4...4.41.2a5)
+
+**Merged pull requests:**
+
+- refactor: a writer reads its lexicon file once [\#1013](https://github.com/TigreGotico/numtag/pull/1013) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.2a4](https://github.com/TigreGotico/numtag/tree/4.41.2a4) (2026-12-25)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a2...4.41.2a4)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a3...4.41.2a4)
+
+## [4.41.2a3](https://github.com/TigreGotico/numtag/tree/4.41.2a3) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a2...4.41.2a3)
 
 **Merged pull requests:**
 
@@ -697,10 +709,6 @@
 ## [4.0.2a1](https://github.com/TigreGotico/numtag/tree/4.0.2a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.1a1...4.0.2a1)
-
-**Merged pull requests:**
-
-- fix\(de,ro,nn\): fraction spellings follow DEX, Duden and Nynorskordboka [\#699](https://github.com/TigreGotico/numtag/pull/699) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.1a1](https://github.com/TigreGotico/numtag/tree/4.0.1a1) (2026-12-06)
 
