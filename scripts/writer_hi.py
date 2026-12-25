@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/hi.json"
 CLDR = "CLDR RBNF hi (common/rbnf/hi.xml as shipped in unicode-rbnf 2.5.1)"
@@ -63,13 +63,6 @@ WORDS = ("शून्य एक दो तीन चार पाँच छह 
 SCALES = [(2, "सौ"), (3, "हज़ार"), (5, "लाख"), (7, "करोड़"), (9, "अरब"), (11, "खरब")]
 FIRST = {"masculine": "पहला दूसरा तीसरा चौथा पाँचवाँ छठा".split(), "feminine": "पहली दूसरी तीसरी चौथी पाँचवीं छठी".split()}
 END = {"masculine": "वाँ", "feminine": "वीं"}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 cardinal = [R("-x", "ऋण →→"), *(R(i, w) for i, w in enumerate(WORDS))]

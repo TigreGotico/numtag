@@ -33,19 +33,21 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 [('mia mbili hamsini', '250')]
 ```
 
-`spell` writes the counting form, with no noun class. Between two classes of a number it writes a comma, as the CLDR rule does. One rule is not from CLDR: from 1001 to 9999, "na" stands before a last part below 100.
+`spell` writes the counting form, with no noun class. Between two classes of a number it writes a comma, as the CLDR rule does. Two rules are not from CLDR. From 1001 to 9999, "na" stands before a last part below 100, and before a hundred with nothing after it.
 
 ## Two spellings of a number above 1000
 
-CLDR puts a comma between the thousands and the rest: "elfu mbili, sita" for 2006. The article "Ugaidi Kusini kwa Sahara" of Wikipedia ya Kiswahili writes 17 years with "na" and gives the digits beside them: "elfu mbili na sita (2006)". The page "Elfu" links "Elfu moja na moja" to 1001. So `spell` writes "na" before a last part below 100, from 1001 to 9999. It keeps the comma before a hundred.
+CLDR puts a comma between the thousands and the rest: "elfu mbili, sita" for 2006. The article "Ugaidi Kusini kwa Sahara" of Wikipedia ya Kiswahili writes 17 years with "na" and gives the digits beside them: "elfu mbili na sita (2006)". The page "Elfu" links "Elfu moja na moja" to 1001. So `spell` writes "na" before a last part below 100, from 1001 to 9999.
 
-From 10000 `spell` writes the CLDR comma before every last part: "elfu kumi na moja" is 11000 and "elfu kumi, moja" is 10001. No page that was read writes a number such as 10001.
+`spell` also writes "na" before a hundred with nothing after it, from 1100 to 9900: "elfu moja na mia moja" is 1100. The evidence is a teaching book and Wikipedia, and no grammar. A hundred with a rest keeps the comma: "elfu moja, mia mbili na thelathini" is 1230.
+
+From 10000 `spell` writes the CLDR comma before every last part: "elfu kumi na moja" is 11000 and "elfu kumi, moja" is 10001. No page that was read writes a number such as 10001. The forms from 10000 are open in [#998](https://github.com/TigreGotico/numtag/issues/998).
 
 The reader takes the comma before a hundred, "na" and no word at all.
 
 ```python
->>> [spell(n, "sw", first=True)[0].text for n in ("2006", "1230", "10001")]
-['elfu mbili na sita', 'elfu moja, mia mbili na thelathini', 'elfu kumi, moja']
+>>> [spell(n, "sw", first=True)[0].text for n in ("2006", "4500", "1230", "10001")]
+['elfu mbili na sita', 'elfu nne na mia tano', 'elfu moja, mia mbili na thelathini', 'elfu kumi, moja']
 >>> [(m.text, m.value) for m in tag_numbers("elfu moja mia mbili na thelathini", "sw")]
 [('elfu moja mia mbili na thelathini', '1230')]
 >>> [(m.text, m.value) for m in tag_numbers("wanajeshi elfu nne na mia tano", "sw")]
@@ -53,6 +55,8 @@ The reader takes the comma before a hundred, "na" and no word at all.
 ```
 
 > Wikipedia ya Kiswahili, "UNAMIR": "Waliomba wanajeshi elfu nne na mia tano"
+
+> Simba and others 1994, *Kiswahili Book for Peace Corps Tanzania*, ERIC ED402737, p. 68: "shilingi elfu moja na mia moja"; p. 256: "elfu sita na mia tano"
 
 "elfu kumi na moja" is 11000, as CLDR writes it. The reader never gives 10001 for it.
 

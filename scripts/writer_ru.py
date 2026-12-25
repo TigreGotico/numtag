@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ru.json"
 CLDR = "CLDR RBNF ru (common/rbnf/ru.xml as shipped in unicode-rbnf 2.5.1)"
@@ -153,13 +153,6 @@ LARGE = [("квинтиллион", "тысяча квадриллионов;  �
 LARGE_SOURCE = {word: f"ru.wiktionary, \"{word}\" ({WIKT}): \"{sense}\"; a masculine inanimate noun of Zaliznyak type 1a, "
                       "so its rules copy those of \"квадриллион\"." for word, sense in LARGE}
 LARGE_EXPONENT = {word: 3 * rank + 3 for rank, (word, _) in enumerate(LARGE, 5)}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def bare(name, rules):

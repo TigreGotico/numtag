@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/nn.json"
 CLDR = "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1)"
@@ -60,13 +60,6 @@ SCALES = [(6, "million", "millionar"), (9, "milliard", "milliardar"), (12, "bill
           (15, "billiard", "billiardar"), (18, "trillion", "trillionar"), (21, "trilliard", "trilliardar")]
 
 
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
-
-
 def cardinal(name, one, accent=False):
     """``one`` is the lone 1: "ein", "ei" or "eitt", with the accent when ``accent``; in a compound 1 is "ein"
     ("tjueein", "hundre og ein")."""
@@ -107,12 +100,17 @@ def ordinal(accent=False):
         rules += [R(10 ** exponent, f"[{scale_one} ]{singular}→%ordinal{sfx}-scale→"),
                   R(2 * 10 ** exponent, f"←%count{sfx}← {singular}→%ordinal{sfx}-scales→")]
     o = "ordinal" + sfx
+    # After a scale word the count of a lower scale word stays: "tre milliardar ein millionte" is no 3 x 10^15.
+    after = [R(0, f"=%{o}=")]
+    for exponent, singular, _ in SCALES:
+        after += [R(10 ** exponent, f"{scale_one} {singular}→%{o}-scale→"), R(2 * 10 ** exponent, f"=%{o}=")]
     return [(o, rules),
             (o + "-ande", [R(0, "ande"), R(1, f"=%{o}=")]),
             (o + "-de", [R(0, "de"), R(1, f" og =%{o}=")]),
             (o + "-thousand", [R(0, "ende"), R(1, f"en og =%{o}=")]),
-            (o + "-scale", [R(0, "te"), R(1, f" =%{o}=")]),
-            (o + "-scales", [R(0, "te"), R(1, f"ar =%{o}=")])]
+            (o + "-after", after),
+            (o + "-scale", [R(0, "te"), R(1, f" =%{o}-after=")]),
+            (o + "-scales", [R(0, "te"), R(1, f"ar =%{o}-after=")])]
 
 
 def denominator():

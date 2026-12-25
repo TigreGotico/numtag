@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/hu.json"
 PAPERS = "Papers/Languages/Uralic/Hungarian/"
@@ -129,13 +129,6 @@ ORD_UNITS = ("nulladik", "egyedik", "kettedik", "harmadik", "negyedik", "ötödi
 ORD_TENS = {30: "harmincadik", 40: "negyvenedik", 50: "ötvenedik", 60: "hatvanadik", 70: "hetvenedik",
             80: "nyolcvanadik", 90: "kilencvenedik"}
 COUNT = "←%cardinal-attr←"
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(two, grouped):

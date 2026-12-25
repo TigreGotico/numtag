@@ -43,7 +43,9 @@ FRACTION = (TRI.format("διακοσιοστός") + ": \"το διακοσιο�
             + TRI.format("χιλιοστός") + ": \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; " + WIKT + ": the Fraction column "
             "(«εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», "
             "«πέντε εικοστά πέμπτα») follow the same pattern; " + ONP + " nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». "
-            "From 10000 only the millionth has a word: " + TRI.format("εκατομμυριοστός") + ": \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"")
+            "From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 "
+            "\"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση "
+            "με ένα δεκάκις χιλιοστό του μικρού\"; " + TRI.format("εκατομμυριοστός") + ": \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"")
 SCALE_ORDINAL = (CLDR + ", %spellout-ordinal-masculine \"1000000: ←%spellout-cardinal-neuter← εκατομμυριοστός [ →→];\", "
                  "\"1000000000: ... δισεκατομμυριοστός[ →→];\", \"1000000000000: ... τρισεκατομμυριοστός[ →→];\"; " + WIKT
                  + ": «εκατομμυριοστός», «δισεκατομμυριοστός», «τρισεκατομμυριοστός»; " + ONP + " writes 10^6 «εκατομμυριοστός». "
@@ -124,7 +126,8 @@ def ordinal(g, plural=False, part=False):
     rules += [R(13, "δέκατ" + plain + rest)]
     rules += [R(v, f"{w}{end}{rest}") for v, w in {**ORD_TENS, **ORD_HUNDREDS, **ORD_THOUSANDS}.items()]
     if part:
-        rules += [R(10000, "=%no-part="), R(10 ** 6, "εκατομμυριοστά" if plural else "εκατομμυριοστό", FRACTION), R(10 ** 6 + 1, "=%no-part=")]
+        for value, stem in ((10000, "δεκάκις χιλιοστ"), (100000, "εκατοντάκις χιλιοστ"), (10 ** 6, "εκατομμυριοστ")):
+            rules += [R(value, stem + end, FRACTION), R(value + 1, "=%no-part=")]
     else:
         rules.append(R(10000, f"←%cardinal-n← χιλιοστ{end}[ →→]", COUNTED, radix=1000))
         for e, stem in ORD_SCALES:

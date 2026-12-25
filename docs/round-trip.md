@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 33 of 71 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 35 of 72 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -80,7 +80,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | cy | no reader | | | | |
 | de-CH | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
 | de-LI | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
-| el | 207/207 | 34/34 | 57/82 | 5/5 | 5/5 |
+| el | 207/207 | 34/34 | 82/82 | 5/5 | 5/5 |
 | en | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
 | eo | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
@@ -104,6 +104,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | kk | no reader | | | | |
 | km | no reader | | | | |
 | ko | 296/306 | 68/68 | none (82 not written) | 4/4 | 6/8 |
+| lb | 281/281 | 34/34 | 82/82 | 6/6 | 5/5 |
 | lo | no reader | | | | |
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | lv | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |

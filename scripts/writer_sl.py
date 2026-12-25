@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/sl.json"
 PAPERS = "Papers/Languages/Slavic/Slovene/numerals/"
@@ -153,15 +153,6 @@ SCALES = [(6, "milijon", "milijona", "milijoni", "milijonov", "milijonti", "m"),
 GENDERS = ("m", "f", "n")
 
 
-def R(value, text, source=None, round_text=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if round_text:
-        rule["round"] = round_text + ";"
-    if source:
-        rule["source"] = source
-    return rule
-
-
 def inner():
     """The unit of a compound ten: "dva" in "dvaindvajset"."""
     return "inner", [R(i, UNITS[i], COUNTING if i == 1 else None) for i in range(1, 10)]
@@ -196,13 +187,13 @@ def form(word, g):
 def ordinal(g):
     rules = [R("-x", "minus →→")] + [R(i, form(w, g), ORD_STEMS if i == 1 else None) for i, w in enumerate(FIRST)]
     rules += [R(v, f"[→%inner→in]{form(w, g)}", ORD_COMPOUND if v == 20 else None) for v, w in TENTHS.items()]
-    rules += [R(v, f"{HUNDREDS[v]}→→", ORD_HUNDRED if v == 100 else None, form(w, g)) for v, w in HUNDREDTHS.items()]
-    rules += [R(1000, "tisoč→→", ORD_THOUSAND, form("tisoči", g)),
-              R(2000, "←%solid←tisoč→→", None, f"←%solid←{form('tisoči', g)}")]
+    rules += [R(v, f"{HUNDREDS[v]}→→", ORD_HUNDRED if v == 100 else None, round=form(w, g)) for v, w in HUNDREDTHS.items()]
+    rules += [R(1000, "tisoč→→", ORD_THOUSAND, round=form("tisoči", g)),
+              R(2000, "←%solid←tisoč→→", round=f"←%solid←{form('tisoči', g)}")]
     for exponent, singular, dual, few, other, ordinal_word, _ in SCALES:
         plural = f"$(cardinal,one{{{singular}}}two{{{dual}}}few{{{few}}}other{{{other}}})$"
-        rules += [R(10 ** exponent, f"{singular}→→", ORD_SCALE if exponent == 6 else None, form(ordinal_word, g)),
-                  R(2 * 10 ** exponent, f"←%solid←{plural}→→", None, f"←%solid←{form(ordinal_word, g)}")]
+        rules += [R(10 ** exponent, f"{singular}→→", ORD_SCALE if exponent == 6 else None, round=form(ordinal_word, g)),
+                  R(2 * 10 ** exponent, f"←%solid←{plural}→→", round=f"←%solid←{form(ordinal_word, g)}")]
     return f"ordinal-{g}", rules
 
 

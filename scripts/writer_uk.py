@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/uk.json"
 XML = Path(__file__).parent / "cldr/uk.xml"
@@ -98,13 +98,6 @@ def convert(text):
     text = re.sub(r"(%%?)([\w-]+)", lambda m: "%" + NAMES[m.group(2) if m.group(1) == "%" else "%" + m.group(2)], text)
     text = text.replace("більйон", "трильйон").replace("більярд", "квадрильйон")
     return text.replace("<%", "←%").replace(">>", "→→").replace("<<", "←←").replace("<", "←")
-
-
-def R(value, text, source=None):
-    rule = {"value": value, "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def ruleset_source(name):

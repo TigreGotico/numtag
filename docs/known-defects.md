@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-337 strict xfails name 128 open issues.
+336 strict xfails name 127 open issues.
 
 ### acw
 
@@ -221,12 +221,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de-LI | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
-
-### el
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#860](https://github.com/TigreGotico/numtag/issues/860) | el | `μηδέν πέμπτα (the last of 2 calls)` | `['μηδέν πέμπτα']` | `['μηδέν', 'πέμπτα']` | `tests/test_writer.py::TestGreek::test_a_fraction_with_the_count_zero_reads_back` |
 
 ### en
 
@@ -701,8 +695,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#293](https://github.com/TigreGotico/numtag/issues/293) | - | `no call` | `['nol']` | `["'", 'nol']` | `tests/test_writer.py::TestInterpreter::test_an_apostrophe_that_opens_a_rule_text_is_no_part_of_the_words` |
 | [#294](https://github.com/TigreGotico/numtag/issues/294) | variant | `spell('7/4') (the last of 3 calls)` | `['seperempat', 'tiga perempat', 'satu tiga perempat']` | `['seperempat', 'tiga keempat', 'tujuh keempat']` | `tests/test_writer.py::TestNamedDenominator::test_a_named_denominator_keeps_a_numerator_other_than_one` |
-| [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `206 calls in 52 languages` | `[]` | `[('az', '31/3', 'üçdə otuz bir', ['3', '31']), ('az', '32/3', 'üçdə otuz iki', ['3', '32']), ('kab', '31/3', 'waḥed u tlatin wis tlata', ['31', '3']), ('kab', ' …` | `tests/test_writer.py::TestRoundTrip::test_a_mixed_fraction_reads_as_its_parts_or_as_its_whole_value` |
-| [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `299 calls in 52 languages` | `[]` | `[('ca', 1, 21, 'un vint-i-unè', [('un', '1'), ('vint-i-unè', '21')]), ('ca', 1, 100, 'un centè', [('un', '1'), ('centè', '100')]), ('ca-ES-valencia', 1, 21, 'un …` | `tests/test_writer.py::TestRoundTrip::test_the_reader_reads_a_fraction_with_a_denominator_over_20_back_as_one_mention` |
+| [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `210 calls in 53 languages` | `[]` | `[('az', '31/3', 'üçdə otuz bir', ['3', '31']), ('az', '32/3', 'üçdə otuz iki', ['3', '32']), ('kab', '31/3', 'waḥed u tlatin wis tlata', ['31', '3']), ('kab', ' …` | `tests/test_writer.py::TestRoundTrip::test_a_mixed_fraction_reads_as_its_parts_or_as_its_whole_value` |
+| [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `305 calls in 53 languages` | `[]` | `[('ca', 1, 21, 'un vint-i-unè', [('un', '1'), ('vint-i-unè', '21')]), ('ca', 1, 100, 'un centè', [('un', '1'), ('centè', '100')]), ('ca-ES-valencia', 1, 21, 'un …` | `tests/test_writer.py::TestRoundTrip::test_the_reader_reads_a_fraction_with_a_denominator_over_20_back_as_one_mention` |
 
 ---
 [← Round trip](round-trip.md) · [Home](index.md)

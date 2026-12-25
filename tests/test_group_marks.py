@@ -29,7 +29,7 @@ CLDR = {
     "nl": (".", ","), "nn": (" ", ","), "oc": (" ", ","), "pl": (" ", ","), "pt-BR": (".", ","),
     "pt-PT": (" ", ","), "ro": (".", ","), "ru": (" ", ","), "sk": (" ", ","),
     "sl": (".", ","), "sq": ("\xa0", ","), "sr": (".", ","), "sr-Latn": (".", ","), "sv": (" ", ","), "sw": (",", "."), "tr": (".", ","), "uk": (" ", ","),
-    "ja": (",", "."), "zh": (",", "."), "ko": (",", "."), "vi": (".", ","),
+    "ja": (",", "."), "zh": (",", "."), "ko": (",", "."), "vi": (".", ","), "lb": (".", ","),
 }
 #: Written pt and gl text groups digits with a dot ("1.500"), where CLDR gives a no-break space.
 #: Each lexicon keeps the dot; the ruling is in docs/rulings.md.

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/bn.json"
 WIKT = ("en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/"
@@ -79,13 +79,6 @@ FIRST = "প্রথম দ্বিতীয় তৃতীয় চতু�
 assert [ORDINALS[str(i)] for i in range(2, 11)] == FIRST[1:]
 # 10^exponent, word: the Indian scale.
 SCALES = [(3, "হাজার"), (5, "লাখ"), (7, "কোটি")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 HUNDREDS = {}

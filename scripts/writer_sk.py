@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/sk.json"
 PAPERS = "Papers/Languages/Slavic/"
@@ -109,13 +109,6 @@ ORD_FIRST = "nultý prvý druhý tretí štvrtý piaty šiesty siedmy ôsmy devi
 ORD_TEENS = "desiaty jedenásty dvanásty trinásty štrnásty pätnásty šestnásty sedemnásty osemnásty devätnásty".split()
 ORD_TENS = {20: "dvadsiaty", 30: "tridsiaty", 40: "štyridsiaty", 50: "päťdesiaty", 60: "šesťdesiaty", 70: "sedemdesiaty",
             80: "osemdesiaty", 90: "deväťdesiaty"}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def gform(word, g):

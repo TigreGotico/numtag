@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/az.json"
 PAPERS = "Papers/Languages/Turkic/"
@@ -108,13 +108,6 @@ def ordinal_word(word):
 
 def locative(word):
     return word + ("da" if last_vowel(word) in BACK + BACK_ROUNDED else "də")
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal():

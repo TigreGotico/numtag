@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/it.json"
 CLDR = "CLDR RBNF it (common/rbnf/it.xml as shipped in unicode-rbnf 2.5.1)"
@@ -39,13 +39,6 @@ ORD_TAIL = {1: "unesimo", 2: "duesimo", 3: "treesimo", 4: "quattresimo", 5: "cin
 # 10^exponent, singular, plural: the long scale of CLDR it and the scale_noun entries of the lexicon.
 SCALES = [(6, "milione", "milioni"), (9, "miliardo", "miliardi"), (12, "bilione", "bilioni"),
           (15, "biliardo", "biliardi"), (18, "trilione", "trilioni"), (24, "quadrilione", "quadrilioni")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def tail(name, vowel, one, three, base, cento):

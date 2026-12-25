@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/nl.json"
 CLDR = "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1)"
@@ -47,15 +47,6 @@ FIRST = {0: "nulste", 1: "eerste", 2: "tweede", 3: "derde", 8: "achtste"}
 SCALES = [(6, "miljoen"), (9, "miljard"), (12, "biljoen"), (15, "biljard"), (18, "triljoen"), (21, "triljard")]
 
 
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
-
-
 def tens(name, last):
     """20 to 99: "eenentwintig", "tweeëntwintig"; ``last`` is the ending of a round ten ("" or "ste")."""
     rules = []
@@ -86,6 +77,10 @@ ordinal += [R(100, "honderd→%ordinal-hundred→"), R(200, "←%cardinal←hond
 for exponent, word in SCALES:
     ordinal += [R(10 ** exponent, f"[één ]{word}→%ordinal-thousand→", SILVER_ONE if exponent == 6 else None),
                 R(2 * 10 ** exponent, f"←%cardinal← {word}→%ordinal-thousand→")]
+# After a scale word the count of a lower scale word stays: "twee miljard één miljoenste" is no 2 x 10^15.
+ordinal_after = [R(0, "=%ordinal=")]
+for exponent, word in SCALES:
+    ordinal_after += [R(10 ** exponent, f"één {word}→%ordinal-thousand→"), R(2 * 10 ** exponent, "=%ordinal=")]
 
 # Ordinals of 1100 to 1999 as hundreds ("negentienhonderdveertigste"), the ordinal of hundreds-year.
 hundreds_ordinal = [R("-x", "min →→"), R(0, "=%ordinal="), R(1100, "←%cardinal←honderd→%ordinal-hundred→", radix=100),
@@ -98,7 +93,8 @@ sets = [
     ("ordinal", ordinal),
     ("hundreds-ordinal", hundreds_ordinal),
     ("ordinal-hundred", [R(0, "ste"), R(1, "=%ordinal=")]),
-    ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal=")]),
+    ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal-after=")]),
+    ("ordinal-after", ordinal_after),
 ]
 SOURCES = {
     "cardinal": CLDR + ", %spellout-cardinal, with the scale words of this lexicon. " + SPACING,

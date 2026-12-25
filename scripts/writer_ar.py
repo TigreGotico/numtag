@@ -8,7 +8,7 @@ from itertools import product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ar.json"
 AR = "Papers/Languages/Semitic/Arabic/"
@@ -124,10 +124,6 @@ def ordinal_source(g, bare, kind):
     return (WRIGHT + ", §§328-330 pp. 260-262: the ordinals 1 to 10, 11 to 19 and the tens with the unit before the ten joined by "
             "\"و\" (\"حاد وعشرون\" one and twentieth). " + ORD_DEFINED + ". " + ORD_ARTICLE_FIRST + ". " + SILVER_ORD_TENS
             + ". " + SILVER_ORD_FEM + ". The ordinals above 99 are in the rule sets ordinal-big")
-
-
-def R(value, text, **extra):
-    return {"value": str(value), "text": text + ";", **extra}
 
 
 def gender_forms(g, obl):

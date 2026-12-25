@@ -12,6 +12,7 @@ sys.path.insert(0, "tests"); import golden_writers as gw
 from numtag import spell, SpokenForm, tag_numbers
 from numtag.lexicon import writer_block
 lang = sys.argv[1]
+rows = gw.stored(lang)
 CIB = "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/"
 SRC = {
  "quadringentesimo": "Priberam, \"quadringentésimo\": \"Que ou o que ocupa o último lugar numa série de quatrocentos\"; \"quadrigentésimo\" has no definition in Priberam.",
@@ -360,6 +361,7 @@ SRC.update({
  "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilliard), and outside it raises ValueError.",
  "nn_negative": "numtag/lexicon/nn.json, the nn writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nn_tusende": NN_NO + ", «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «tusande»; ovos-number-parser writes \"tusande\".",
+ "nn_ordinal_one": NN_CLDR + ", %spellout-cardinal-reale: \"1000000: éin million[ →→]\": the count stands before the scale word. SILVER: the ordinal keeps that count after a larger scale word, as the cardinal «ein billion ein million» does; ovos-number-parser drops it.",
  "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more, and writes \"tusande\" for «tusende».",
  "nn_short": "numtag/lexicon/nn.json, the setting scale: Nynorsk counts in the long scale (" + NN_NO + ", «billion»: \"ein million millionar\"); the writer has no short-scale reading.",
 })
@@ -390,6 +392,7 @@ def category_nn(row, got):
     if flat(out) == flat(mine): return "nn_accent"
     if plain(out) == plain(mine):
         return "nn_ordinal" if row["fn"] == "ordinal" or kw.get("ordinals") else "nn_groups"
+    if row["fn"] == "ordinal" and plain(re.sub(r" (\w+illi(?:on|ard)te)$", r" ein \1", " " + out).strip()) == plain(mine): return "nn_ordinal_one"
     return None
 
 EN_GPO = "U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf)"
@@ -2164,7 +2167,7 @@ SRC.update({
 FY_HAND_ORD = {0: "nulde", 1: "earste", 2: "twadde", 3: "tredde", 4: "fjirde", 5: "fyfte", 6: "sechste", 7: "sânde", 8: "achtste", 9: "njoggende",
                10: "tsiende", 11: "alfde", 12: "tolfde", 13: "trettjinde", 14: "fjirtjinde", 15: "fyftjinde", 16: "sechstjinde",
                17: "santjinde", 18: "achttjinde", 19: "njoggentjinde"}  # Taalportaal, «Ordinal numbers», Table 1 and the text
-FY_ONP_CARD = {r["arg"]: r["out"] for r in gw.stored() if r["lang"] == "fy" and r["fn"] == "number" and "kw" not in r and isinstance(r["arg"], int) and 0 <= r["arg"] < 100}
+FY_ONP_CARD = {r["arg"]: r["out"] for r in rows if lang == "fy" and r["fn"] == "number" and "kw" not in r and isinstance(r["arg"], int) and 0 <= r["arg"] < 100}
 def fy_reads(row, text):
     mentions = tag_numbers(text, "fy")
     if len(mentions) != 1 or mentions[0].char_span != (0, len(text)): return False
@@ -2240,6 +2243,7 @@ SRC.update({
  "el_above_maximum": "ovos-number-parser writes a number from 10^18 with a repeated scale word or as a power of ten; numtag raises ValueError for a whole number above 10^18 - 1, the largest value that its scale words name.",
  "el_ordinal_above_maximum": "ovos-number-parser writes the ordinal of 10^6 as «εκατομμυριοστός»; numtag raises ValueError for an ordinal above 9999.",
  "el_large_scale": "numtag writes 10^15 up to 10^18 - 1 as a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»); ovos-number-parser counts «δισεκατομμύρια» («ένα εκατομμύριο δισεκατομμύρια»). CLDR RBNF el and en.wiktionary Appendix:Greek numerals name 10^15 «τετράκις εκατομμύριο», which no reader entry covers.",
+ "el_fraction_ten_thousands": "el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; ovos-number-parser raises ValueError for a denominator above 1000 that is not a scale word.",
  "el_fraction_thousands": "CLDR RBNF el, %spellout-ordinal-neuter: \"2000: δισχιλιοστό[ →→];\"; ovos-number-parser raises ValueError for a denominator above 1000 that is not a scale word, numtag writes it up to 9999.",
  "el_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError, where ovos-number-parser raises ZeroDivisionError.",
 })
@@ -2284,6 +2288,7 @@ def category_el(row, got):
         top, bottom = (int(x) for x in row["arg"].split("/"))
         if bottom == 0: return "el_zero_denominator" if got == {"err": "ValueError"} else None
         if mine is None: return "el_fraction_large" if out is not None and abs(bottom) >= 10000 else None
+        if out is None and abs(bottom) in (10 ** 4, 10 ** 5): return "el_fraction_ten_thousands"
         if out is None: return "el_fraction_thousands" if 1000 < abs(bottom) < 10000 else None
         onp, words = out.split(), mine.split()
         if onp[0] == "μείον": onp, words = onp[1:], words[1:]
@@ -2299,13 +2304,32 @@ def category_el(row, got):
     if row["fn"] == "ordinal" or kw.get("ordinals"):
         if mine is None: return "el_ordinal_above_maximum" if out is not None and row["arg"] >= 10 ** 6 else None
         if out is None: return ("el_ordinal_zero" if row["arg"] == 0 else "el_ordinal_large") if el_reads(row, mine) else None
-        if kw.get("gender") in ("feminine", "neutral") and el_reads(row, mine): return "el_ordinal_gender" if mine.split()[:-1] == out.split()[:-1] or True else None
+        by_gender = {"feminine": re.sub(r"ός\b", "ή", re.sub(r"ος\b", "η", out)), "neutral": re.sub(r"([οό])ς\b", r"\1", out)}
+        if mine == by_gender.get(kw.get("gender")) and el_reads(row, mine): return "el_ordinal_gender"
         return None
     if mine is None: return "el_above_maximum" if out is not None and abs(row["arg"]) >= 10 ** 18 else None
     if kw.get("digits") == "number" and " κόμμα " in mine: return "digits_number"
     if out is None or not el_reads(row, mine): return None
     reasons = el_number(row, out, mine)
     return hr_key(reasons) if reasons else None
+LB = "numtag/lexicon/lb.json, the source of the writer rule set numbering: "
+SRC.update({
+ "lb_n_rule": LB + "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019), § 6.1.1, p. 47: \"Den n (oder nn) gëtt prinzipiell net virun de Konsonante geschwat a geschriwwen, ausser virun d, h, n, t an z.\" CLDR writes the n before every word.",
+ "lb_sixty": LB + "D'Lëtzebuerger Orthografie, § 4.3.4.8, p. 39: \"sechzeg (oder: siechzeg)\". CLDR writes the second form.",
+ "lb_ordinal": "numtag/lexicon/lb.json, the source of the writer rule set ordinal-en: LOD has the ordinals «honnertst» and «dausendst», and lb.wikipedia writes \"zéngmilliounsten\". CLDR writes \"honnerten\", \"dausenden\" and \"eng Billiounten\".",
+})
+LB_STEPS = {
+ "lb_sixty": [("siechzeg", "sechzeg")],
+ "lb_n_rule": [("an(?=véierzeg|fofzeg|sechzeg|siwwenzeg)", "a"), ("(Millioune|Milliarde)n (?![aeiouäëéöüdhntz])", r"\1 "), ("siwen (?=Milli)", "siwe ")],
+ "lb_ordinal": [("(honnert|dausend)en$", r"\1sten"), ("^eng Billiounten$", "billiounsten")],
+}
+def category_lb(row, got):
+    text, reasons = row["out"], []
+    for reason, steps in LB_STEPS.items():
+        before = text
+        for pattern, new in steps: text = re.sub(pattern, new, text)
+        if text != before: reasons.append(reason)
+    return hr_key(reasons) if got.get("out") == text else None
 def category(row, got):
     out, mine = row.get("out", ""), got.get("out", "")
     if row["fn"] == "ordinal" and len(str(row["arg"])) > 90: return "big_ordinal"
@@ -2416,7 +2440,6 @@ def categorize(row, got):
     if lang == "el": return category_el(row, got)
     if lang == "ko" and row["fn"] == "ordinal" and row["arg"] == 0: return "ko_zero"
     return no_scientific(row, got) or _base(row, got) or above_maximum(row, got)
-rows = [r for r in gw.stored() if r["lang"] == lang]
 bad = gw.mismatches(rows, {})
 entries, left, count = [], [], collections.Counter()
 for row, got in bad:
