@@ -6,7 +6,7 @@ import re
 import pytest
 
 from helpers import sure
-from numtag.lexicon import _check
+from numtag.lexicon import FORMAT_VERSION, _check
 
 C = "cardinal"
 
@@ -74,7 +74,7 @@ def test_a_restrictive_adverb_before_the_article_counts(text, lang, expected):
 
 
 def _file(**entry) -> dict:
-    return {"format_version": 36, "extends": "pt-PT",
+    return {"format_version": FORMAT_VERSION, "extends": "pt-PT",
             "entries": [{"word": "x", "role": "unit", "value": "1", "source": "s", **entry}]}
 
 

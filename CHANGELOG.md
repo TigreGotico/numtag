@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.36.0a1](https://github.com/TigreGotico/numtag/tree/4.36.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.35.0a1...4.36.0a1)
+
+**Merged pull requests:**
+
+- feat: read and write Swahili numbers \(sw\) [\#991](https://github.com/TigreGotico/numtag/pull/991) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.35.0a1](https://github.com/TigreGotico/numtag/tree/4.35.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.1a1...4.35.0a1)
@@ -707,10 +715,6 @@
 ## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.0a1...1.16.1a1)
-
-**Merged pull requests:**
-
-- fix\(es,gl,ast\): read a cardinal with a fraction suffix in one word [\#662](https://github.com/TigreGotico/numtag/pull/662) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.0a1](https://github.com/TigreGotico/numtag/tree/1.16.0a1) (2026-12-05)
 

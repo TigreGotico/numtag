@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-259 strict xfails name 122 open issues.
+264 strict xfails name 123 open issues.
 
 ### ar
 
@@ -519,6 +519,16 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
+
+### sw
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `nyumba ya nne` | `[('ya nne', '4', 'ordinal')]` | `[('nne', '4', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_cardinal_after_ya_and_a_noun_is_an_ordinal` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `moja wa tatu` | `[('moja wa tatu', '1/3', 'fraction')]` | `[('moja', '1', 'cardinal'), ('wa tatu', '3', 'ordinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_third_is_a_fraction` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `mia 5` | `[('mia 5', '500', 'cardinal')]` | `[('mia', '100', 'cardinal'), ('5', '5', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_the_hundred_word_takes_a_count_in_digits` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `robo tatu` | `[('robo tatu', '0.75', 'fraction')]` | `[('tatu', '3', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_three_quarters` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `milioni tisa, tisa (the last of 3 calls)` | `[[('elfu kumi, moja', '10001', 'cardinal')], [('elfu ishirini, tano', '20005', 'cardinal')], [('milioni tisa, tisa', '9000009', 'cardinal')]]` | `[[('elfu kumi', '10000', 'cardinal'), ('moja', '1', 'cardinal')], [('elfu ishirini', '20000', 'cardinal'), ('tano', '5', 'cardinal')], [('milioni tisa', '900000 …` | `tests/test_grammar_sw.py::TestLargerNumbers::test_a_comma_before_a_last_part_below_100_reads_back` |
 
 ### tr
 
