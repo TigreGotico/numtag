@@ -167,15 +167,13 @@ def _lt_stem(lang: str, text: str) -> bool:
 
 
 def _issue_985(lang: str, text: str) -> bool:
-    """A count of hundreds after a Swahili scale word ("elfu mia mbili"), and a comma before a last part below 100
-    ("elfu moja, moja"), do not read back."""
-    return lang == "sw" and bool(re.search(r"\b(?:elfu|\w+lioni) mia\b|, (?!mia\b|elfu\b|\w+lioni\b)|\btrilioni kumi\b", text))
+    """A comma before a last part below 100 gives two numbers, a wrong value for "elfu moja, moja" (1001): a list looks the same."""
+    return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
 
 
-def _sw_phrase_word(lang: str, text: str) -> bool:
-    """A Swahili scale word stands before its count, and the lexicon holds the two words as one phrase ("elfu moja"). The
-    ordinal particle "wa" and the comma between two classes are no number."""
-    return lang == "sw" and text in (",", "elfu", "milioni", "bilioni", "trilioni", "kvadrilioni", "wa")
+def _sw_no_count(lang: str, text: str) -> bool:
+    """A Swahili scale word above "elfu" needs a count. The ordinal particle "wa" and the comma between two classes are no number."""
+    return lang == "sw" and text in (",", "milioni", "bilioni", "trilioni", "kvadrilioni", "wa")
 
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
@@ -196,7 +194,7 @@ UNREAD_WORD_SKIPS = {
     "pt": (_issue_305,),
     "ro": (_issue_329,),
     "sv": (_sv_fused,),
-    "sw": (_sw_phrase_word,),
+    "sw": (_sw_no_count,),
 }
 
 ORDINAL_SKIPS = {

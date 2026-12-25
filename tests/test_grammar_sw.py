@@ -66,7 +66,12 @@ class TestLargerNumbers(unittest.TestCase):
                (9999, "elfu tisa, mia tisa na tisini na tisa"),              # 9000 + 900 + 90 + 9
                (1000000, "milioni moja"),
                (2000000, "milioni mbili"),
-               (5003000, "milioni tano, elfu tatu")]                         # 5 x 10^6 + 3 x 1000
+               (5003000, "milioni tano, elfu tatu"),                         # 5 x 10^6 + 3 x 1000
+               (100000, "elfu mia moja"),                                    # 100 x 1000
+               (150000, "elfu mia moja na hamsini"),                         # 150 x 1000, and not 100000 + 50
+               (999000, "elfu mia tisa na tisini na tisa"),                  # 999 x 1000
+               (500200000, "milioni mia tano, elfu mia mbili"),              # 500 x 10^6 + 200 x 1000
+               (12 * 10 ** 12, "trilioni kumi na mbili")]                    # 12 x 10^12
     # the writer puts a comma before a last part below 100, and the reader does not join it
     WRITTEN_WITH_A_COMMA = [(1001, "elfu moja, moja"),                       # 1000 + 1
                             (5005, "elfu tano, tano"),                       # 5000 + 5
@@ -84,10 +89,21 @@ class TestLargerNumbers(unittest.TestCase):
                  (24000, "elfu ishirini na wanne"),                          # 24 x 1000, for a noun of the class of «watu»
                  (61000, "elfu sitini na mmoja"),                            # 61 x 1000
                  (140000, "laki moja na elfu arobaini"),                     # 100000 + 40 x 1000
-                 (500000, "laki tano")]                                      # 5 x 100000
+                 (500000, "laki tano"),                                      # 5 x 100000
+                 (1000000, "laki kumi"),                                     # 10 x 100000
+                 (250000, "laki mbili na elfu hamsini"),                     # 2 x 100000 + 50 x 1000
+                 (31000000, "milioni 31"),                                   # 31 x 10^6
+                 (50000, "elfu 50"),
+                 (5003000, "milioni 5 na elfu 3"),                           # 5 x 10^6 + 3 x 1000
+                 (10 ** 9, "milioni elfu moja"),                             # 1000 x 10^6
+                 (10 ** 6, "elfu elfu"),                                     # 1000 x 1000
+                 (1000, "elfu"),
+                 (1001, "elfu na moja"),                                     # 1000 + 1
+                 (2000, "alfu mbili"),
+                 (500000, "mia tano elfu"),                                  # 500 x 1000: the scale word has no count after it
+                 (12000, "kumi na mbili elfu")]                              # 12 x 1000
 
-    def test_spell_writes_twenty_larger_numbers(self):
-        self.assertEqual(len(self.WRITTEN + self.WRITTEN_WITH_A_COMMA), 20)
+    def test_spell_writes_larger_numbers(self):
         for value, text in self.WRITTEN + self.WRITTEN_WITH_A_COMMA:
             with self.subTest(value=value):
                 self.assertEqual(spell(str(value), "sw", first=True)[0].text, text)
@@ -106,7 +122,30 @@ class TestLargerNumbers(unittest.TestCase):
         self.assertEqual(sw("inafuata 999,999 na kutangulia 1,000,001"), [("999,999", "999999", C), ("1,000,001", "1000001", C)])
         self.assertEqual(sw("mita 2.5"), [("2.5", "2.5", D)])
         self.assertEqual(sw("tatu nukta tano"), [("tatu nukta tano", "3.5", D)])
+        self.assertEqual(sw("dola milioni 1.5"), [("milioni 1.5", "1500000", C)])                   # 1.5 x 10^6
+        self.assertEqual(sw("bilioni 2.4"), [("bilioni 2.4", "2400000000", C)])                     # 2.4 x 10^9
+        self.assertEqual(sw("elfu moja nukta tano"), [("elfu moja nukta tano", "1000.5", D)])       # as spell writes 1000.5
+
+    def test_the_minus_words(self):
         self.assertEqual(sw("kasoro tano"), [("kasoro tano", "-5", C)])
+        self.assertEqual(sw("joto ni hasi tano leo"), [("hasi tano", "-5", C)])
+        # «kasoro» is also a defect: "the car has three defects", "two defects were found", "only one defect"
+        for text, found, value in (("gari lina kasoro tatu", "tatu", "3"), ("kasoro mbili zilipatikana", "mbili", "2"),
+                                   ("kasoro moja tu", "moja", "1")):
+            with self.subTest(text=text):
+                self.assertEqual(sw(text), [(found, value, C)])
+
+    def test_a_scale_word_takes_the_count_beside_it_and_no_other(self):
+        # two numbers: 10 people and 1000; 1984 and 5 x 10^6
+        self.assertEqual(sw("watu kumi elfu moja"), [("kumi", "10", C), ("elfu moja", "1000", C)])
+        self.assertEqual(sw("mwaka 1984 milioni 5"), [("1984", "1984", C), ("milioni 5", "5000000", C)])
+        # 2 x 10^6 + 1000; 100000 and 50: a comma before a last part below 100 is a list
+        self.assertEqual(sw("milioni mbili elfu"), [("milioni mbili elfu", "2001000", C)])
+        self.assertEqual(sw("elfu mia moja, hamsini"), [("elfu mia moja", "100000", C), ("hamsini", "50", C)])
+        # the scale words above «elfu» name no number alone
+        for text in ("milioni ya watu", "bilioni", "alfu lela ulela"):
+            with self.subTest(text=text):
+                self.assertEqual(sw(text), [])
 
 
 class TestAgreement(unittest.TestCase):
@@ -141,6 +180,12 @@ class TestOrdinals(unittest.TestCase):
         self.assertEqual(sw("kiti cha tano"), [("cha tano", "5", O)])
         self.assertEqual(sw("darasa la saba"), [("la saba", "7", O)])
         self.assertEqual(sure("kundi la kwanza", "sw"), [("kwanza", "1", 1.0)])
+
+    def test_the_number_of_a_year_is_no_ordinal(self):
+        # the years 1984 and 2000, and the third year
+        self.assertEqual(sw("mwaka wa 1984"), [("1984", "1984", C)])
+        self.assertEqual(sw("mwaka wa elfu mbili"), [("elfu mbili", "2000", C)])
+        self.assertEqual(sw("mwaka wa tatu"), [("wa tatu", "3", O)])
 
     def test_ya_also_stands_before_a_cardinal(self):
         # "more than 4000", "between 5 and 10"
@@ -180,51 +225,41 @@ class TestWordsNearANumber(unittest.TestCase):
         self.assertEqual(sw("Tatu na moja ni nne"), [("Tatu", "3", C), ("moja", "1", C), ("nne", "4", C)])
 
     def test_moja_kwa_moja_is_straight_ahead(self):
-        # the adverb «moja kwa moja»: neither word is sure
-        self.assertEqual(sure("Nenda moja kwa moja tu.", "sw"), [("moja", "1", 0.4), ("moja", "1", 0.4)])
+        self.assertEqual(sw("Nenda moja kwa moja tu."), [])
+        self.assertEqual(numbers_to_digits("moja kwa moja", "sw"), "moja kwa moja")
+        self.assertEqual(sw("moja kwa kumi"), [("moja", "1", C), ("kumi", "10", C)])
         self.assertEqual(sure("Ndiyo, kuna moja.", "sw"), [("moja", "1", 1.0)])
 
 
-class TestFormsThatDoNotRead(unittest.TestCase):
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_digits_after_a_scale_word(self):
-        # 31 x 10^6
-        self.assertEqual(sw("Ina idadi ya wakazi takriban milioni 31"), [("milioni 31", "31000000", C)])
+    def test_usiku_wa_manane_is_the_dead_of_night(self):
+        self.assertEqual(sw("usiku wa manane"), [])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_a_count_of_hundreds_after_elfu(self):
-        # 200 x 1000
-        self.assertEqual(sw("elfu mia mbili"), [("elfu mia mbili", "200000", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_a_half_after_a_scale_word(self):
-        # 6.5 x 100000
+    def test_a_half_after_a_number(self):
+        # 6.5 x 100000; 5.5 x 1000; 1 + 1/2, and the clock time keeps its words
         self.assertEqual(sw("laki sita na nusu"), [("laki sita na nusu", "650000", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_a_half_after_a_unit(self):
-        # 1 + 1/2, in half past seven
+        self.assertEqual(sw("elfu tano na nusu"), [("elfu tano na nusu", "5500", C)])
         self.assertEqual(sw("saa moja na nusu asubuhi"), [("moja na nusu", "1.5", "fraction")])
+        self.assertEqual(numbers_to_digits("saa mbili na nusu", "sw"), "saa 2 na nusu")
+        # "half": the word alone also starts a compound noun
+        self.assertEqual(sure("nusu", "sw"), [("nusu", "0.5", 0.4)])
 
+    def test_the_largest_number_of_the_writer_reads_back(self):
+        # 10^18 - 1: each class has a count of hundreds
+        text = spell("9" * 18, "sw", first=True)[0].text
+        self.assertEqual(sw(text), [(text, "9" * 18, C)])
+
+
+class TestFormsThatDoNotRead(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
     def test_three_quarters(self):
         # 3 x 1/4
         self.assertEqual(sw("robo tatu"), [("robo tatu", "0.75", "fraction")])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_elfu_with_no_count_is_1000(self):
-        self.assertEqual(sw("Miaka elfu inaitwa milenia"), [("elfu", "1000", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
     def test_a_cardinal_after_ya_and_a_noun_is_an_ordinal(self):
         self.assertEqual(sw("nyumba ya nne"), [("ya nne", "4", O)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_usiku_wa_manane_is_the_dead_of_night(self):
-        self.assertEqual(sw("usiku wa manane"), [])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_the_largest_number_of_the_writer_reads_back(self):
-        # 10^18 - 1: each class has a count of hundreds
-        text = spell("9" * 18, "sw", first=True)[0].text
-        self.assertEqual(sw(text), [(text, "9" * 18, C)])
+    def test_a_third_is_a_fraction(self):
+        # 1/3, as CLDR writes it
+        self.assertEqual(sw("moja wa tatu"), [("moja wa tatu", "1/3", "fraction")])

@@ -82,14 +82,12 @@ def test_every_writer_maximum_reads_back_as_one_mention():
     for path in sorted(LEXICONS.glob("*.json")):
         if not json.loads(path.read_text()).get("writer") or path.stem not in READERS:
             continue
-        if path.stem == "sw":
-            continue  # test_grammar_sw.py holds the xfail: a count of hundreds after a scale word does not read
         maximum = writer._writer(path.stem).spec(numtag.SpokenForm.CARDINAL, None)["maximum"]
         text = numtag.spell(maximum, path.stem)[0].text
         mentions = tag_numbers(text, path.stem)
         assert [str(m.value) for m in mentions] == [maximum], path.stem
         checked += 1
-    assert checked == 67
+    assert checked == 68
 
 
 def test_a_fraction_with_a_zero_denominator_is_a_value_error():
