@@ -360,6 +360,7 @@ SRC.update({
  "nn_range": "numtag/lexicon/nn.json, the nn writer: a number goes up to 10^24 - 1, the last scale word of this lexicon (trilliard), and outside it raises ValueError.",
  "nn_negative": "numtag/lexicon/nn.json, the nn writer: a negative ordinal reads the minus word, as a negative cardinal; ovos-number-parser returns the digits.",
  "nn_tusende": NN_NO + ", «tusende» (article 82574): \"rekkjetal til 1000\"; Nynorskordboka has no «tusande»; ovos-number-parser writes \"tusande\".",
+ "nn_ordinal_one": NN_CLDR + ", %spellout-cardinal-reale: \"1000000: éin million[ →→]\": the count stands before the scale word. SILVER: the ordinal keeps that count after a larger scale word, as the cardinal «ein billion ein million» does; ovos-number-parser drops it.",
  "nn_ordinal": NN_NO + ", «tjuande»: \"rekkjetal til 20\"; «tjueførste»: \"rekkjetal til 21\"; «hundrede»: \"rekkjetal til 100\"; SILVER past 100: the groups follow the cardinal (\"tusen og første\"); ovos-number-parser puts \"og\" before a last group of 100 or more, and writes \"tusande\" for «tusende».",
  "nn_short": "numtag/lexicon/nn.json, the setting scale: Nynorsk counts in the long scale (" + NN_NO + ", «billion»: \"ein million millionar\"); the writer has no short-scale reading.",
 })
@@ -390,6 +391,7 @@ def category_nn(row, got):
     if flat(out) == flat(mine): return "nn_accent"
     if plain(out) == plain(mine):
         return "nn_ordinal" if row["fn"] == "ordinal" or kw.get("ordinals") else "nn_groups"
+    if row["fn"] == "ordinal" and plain(re.sub(r" (\w+illi(?:on|ard)te)$", r" ein \1", " " + out).strip()) == plain(mine): return "nn_ordinal_one"
     return None
 
 EN_GPO = "U.S. Government Publishing Office, Style Manual (2016) (Papers/Languages/Germanic/English/GPO-STYLEMANUAL-2016.pdf)"

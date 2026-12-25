@@ -86,6 +86,10 @@ ordinal += [R(100, "honderd→%ordinal-hundred→"), R(200, "←%cardinal←hond
 for exponent, word in SCALES:
     ordinal += [R(10 ** exponent, f"[één ]{word}→%ordinal-thousand→", SILVER_ONE if exponent == 6 else None),
                 R(2 * 10 ** exponent, f"←%cardinal← {word}→%ordinal-thousand→")]
+# After a scale word the count of a lower scale word stays: "twee miljard één miljoenste" is no 2 x 10^15.
+ordinal_after = [R(0, "=%ordinal=")]
+for exponent, word in SCALES:
+    ordinal_after += [R(10 ** exponent, f"één {word}→%ordinal-thousand→"), R(2 * 10 ** exponent, "=%ordinal=")]
 
 # Ordinals of 1100 to 1999 as hundreds ("negentienhonderdveertigste"), the ordinal of hundreds-year.
 hundreds_ordinal = [R("-x", "min →→"), R(0, "=%ordinal="), R(1100, "←%cardinal←honderd→%ordinal-hundred→", radix=100),
@@ -98,7 +102,8 @@ sets = [
     ("ordinal", ordinal),
     ("hundreds-ordinal", hundreds_ordinal),
     ("ordinal-hundred", [R(0, "ste"), R(1, "=%ordinal=")]),
-    ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal=")]),
+    ("ordinal-thousand", [R(0, "ste"), R(1, " =%ordinal-after=")]),
+    ("ordinal-after", ordinal_after),
 ]
 SOURCES = {
     "cardinal": CLDR + ", %spellout-cardinal, with the scale words of this lexicon. " + SPACING,

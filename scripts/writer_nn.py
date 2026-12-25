@@ -107,12 +107,17 @@ def ordinal(accent=False):
         rules += [R(10 ** exponent, f"[{scale_one} ]{singular}→%ordinal{sfx}-scale→"),
                   R(2 * 10 ** exponent, f"←%count{sfx}← {singular}→%ordinal{sfx}-scales→")]
     o = "ordinal" + sfx
+    # After a scale word the count of a lower scale word stays: "tre milliardar ein millionte" is no 3 x 10^15.
+    after = [R(0, f"=%{o}=")]
+    for exponent, singular, _ in SCALES:
+        after += [R(10 ** exponent, f"{scale_one} {singular}→%{o}-scale→"), R(2 * 10 ** exponent, f"=%{o}=")]
     return [(o, rules),
             (o + "-ande", [R(0, "ande"), R(1, f"=%{o}=")]),
             (o + "-de", [R(0, "de"), R(1, f" og =%{o}=")]),
             (o + "-thousand", [R(0, "ende"), R(1, f"en og =%{o}=")]),
-            (o + "-scale", [R(0, "te"), R(1, f" =%{o}=")]),
-            (o + "-scales", [R(0, "te"), R(1, f"ar =%{o}=")])]
+            (o + "-after", after),
+            (o + "-scale", [R(0, "te"), R(1, f" =%{o}-after=")]),
+            (o + "-scales", [R(0, "te"), R(1, f"ar =%{o}-after=")])]
 
 
 def denominator():
