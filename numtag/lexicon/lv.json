@@ -128,6 +128,34 @@
     "starp"
    ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, p. 350 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_p350_starp.txt): \"starp ‘between’ (CW)\", \"Starp pirmdienu un otrdienu\": «un» joins the two limits."
+  },
+  "cue_million_accusative": {
+   "value": [
+    "miljonu",
+    "miljardu",
+    "biljonu",
+    "triljonu",
+    "kvadriljonu"
+   ],
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"A. -u miljonu\": the accusative singular of the scale nouns."
+  },
+  "cue_smaller_scale": {
+   "value": [
+    "tūkstoši",
+    "tūkstošu",
+    "tūkstošus",
+    "miljonu",
+    "miljonus",
+    "miljardu",
+    "miljardus",
+    "simti",
+    "simtu",
+    "simtus",
+    "desmiti",
+    "desmitu",
+    "desmitus"
+   ],
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, declension table of «miljons» (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-10.txt): \"N. -s miljons -i miljoni Ģ. -a miljona -u miljonu D. -am miljonam -iem miljoniem A. -u miljonu -us miljonus I. -u ar miljonu -iem ar miljoniem L. -ā miljonā -os miljonos\". Tēzaurs.lv, \"tūkstotis\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstotis.txt): \"Nom. tūkstotis tūkstoši Ģen. tūkstoša tūkstošu Dat. tūkstotim tūkstošiem Akuz. tūkstoti tūkstošus Lok. tūkstotī tūkstošos\": the plural forms that a count takes in the nominative, the genitive and the accusative."
   }
  },
  "inflection": {
@@ -207,26 +235,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -246,26 +258,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -285,26 +281,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -323,26 +303,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -361,26 +325,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -400,26 +348,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -439,26 +371,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -475,26 +391,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -511,26 +411,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -547,26 +431,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -583,26 +451,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -619,26 +471,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -655,26 +491,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -696,26 +516,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -737,26 +541,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -777,26 +565,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -818,26 +590,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -859,26 +615,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -899,26 +639,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -940,26 +664,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -981,26 +689,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1021,26 +713,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1062,26 +738,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1103,26 +763,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1143,26 +787,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1184,26 +812,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1225,26 +837,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1265,26 +861,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1306,26 +886,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1347,26 +911,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1387,26 +935,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1428,26 +960,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1469,26 +985,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1509,26 +1009,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1544,26 +1028,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1579,26 +1047,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1614,26 +1066,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1650,26 +1086,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1686,26 +1106,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1722,26 +1126,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1758,26 +1146,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1793,26 +1165,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1834,26 +1190,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1869,26 +1209,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1904,26 +1228,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1939,26 +1247,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -1974,26 +1266,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2009,26 +1285,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2044,26 +1304,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2079,26 +1323,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2114,26 +1342,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2149,26 +1361,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2214,26 +1410,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2249,26 +1429,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2284,26 +1448,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2319,26 +1467,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2354,26 +1486,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2389,26 +1505,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2424,26 +1524,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2459,26 +1543,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2494,26 +1562,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2529,26 +1581,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2564,26 +1600,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2599,26 +1619,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2849,26 +1853,10 @@
     },
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2940,26 +1928,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -2975,26 +1947,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3010,26 +1966,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3045,26 +1985,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3080,26 +2004,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3115,26 +2023,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3150,26 +2042,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
@@ -3185,26 +2061,10 @@
    "context": [
     {
      "prev": [
-      "miljonu",
-      "miljardu",
-      "biljonu",
-      "triljonu",
-      "kvadriljonu"
+      "@million_accusative"
      ],
      "next": [
-      "tūkstoši",
-      "tūkstošu",
-      "tūkstošus",
-      "miljonu",
-      "miljonus",
-      "miljardu",
-      "miljardus",
-      "simti",
-      "simtu",
-      "simtus",
-      "desmiti",
-      "desmitu",
-      "desmitus"
+      "@smaller_scale"
      ],
      "then": "word",
      "starts": true,
