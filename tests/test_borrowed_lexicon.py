@@ -7,7 +7,7 @@ import pytest
 from linguatag import macrolanguage_members
 
 import numtag
-from numtag import UnsupportedLanguageError, tagger
+from numtag import UnsupportedLanguageError
 from numtag.lexicon import LEXICONS
 from numtag.tagger import lexicon_name
 
@@ -17,7 +17,7 @@ READS = {
     "sr-Latn-BA": "sr-Latn", "zh-Hant-TW": "zh",
     # codes that BCP 47 or CLDR replaces with the code of the lexicon
     "iw": "he", "in": "id", "mo": "ro", "tl": "fil", "no": "nb", "sh": "sr-Latn", "cnr": "sr-Latn",
-    "deu": "de", "eng": "en", "fra": "fr-FR", "ron": "ro", "ekk": "et", "azj": "az", "pes": "fa",
+    "deu": "de", "eng": "en", "fra": "fr-FR", "ron": "ro", "ekk": "et", "azj": "az", "pes": "fa", "lvs": "lv",
     # Arabic lects with no lexicon
     "arb": "ar", "acm": "ar", "apd": "ar", "shu": "ar", "ayn": "ar",
     # members of the macrolanguage mwr
@@ -25,10 +25,11 @@ READS = {
     # another language, listed in neighbours.json
     "bs": "hr", "bs-BA": "hr", "bos": "hr", "gsw": "de-CH", "gsw-CH": "de-CH", "gsw-FR": "de-CH", "zlm": "ms",
 }
-# linguatag puts lb at 8 from de. The members vro, dty and jak are at 10 from the macrolanguages et, ne and ms, and
-# mve and acy do not write the script of the lexicon of mwr and ar.
-REFUSED = ["lb", "ltz", "lb-LU", "lb_lu", "lb-DE", "vro", "vro-EE", "dty", "jak", "meo", "msi", "orn", "ors", "tmw",
-           "zmi", "mve", "acy", "nds", "bar", "yue", "sgs", "scn", "vec", "nap", "lmo", "srd", "ext", "fro", "azb"]
+# linguatag puts lb at 8 from de. The members vro, dty, ltg and jak are at 10 from the macrolanguages et, ne, lv
+# and ms, and mve and acy do not write the script of the lexicon of mwr and ar.
+REFUSED = ["lb", "ltz", "lb-LU", "lb_lu", "lb-DE", "vro", "vro-EE", "dty", "ltg", "jak", "meo", "msi", "orn", "ors",
+           "tmw", "zmi", "mve", "acy", "nds", "bar", "yue", "sgs", "scn", "vec", "nap", "lmo", "srd", "ext", "fro",
+           "azb"]
 # The members of a macrolanguage that read its lexicon. The other members have a lexicon of their own or are refused.
 MEMBERS = {
     "ar": {"aao", "abh", "abv", "acm", "acq", "acx", "adf", "aec", "apd", "arb", "auz", "avl", "ayh", "ayl", "ayn",
@@ -91,14 +92,6 @@ def test_every_public_function_refuses_luxembourgish(call):
 
 def test_capabilities_of_luxembourgish_are_empty():
     assert numtag.capabilities("lb") == {**numtag.capabilities("xx"), "lang": "lb"}
-
-
-def test_latgalian_does_not_read_a_latvian_lexicon(monkeypatch):
-    monkeypatch.setattr(tagger, "LEXICONS", tuple(sorted({*LEXICONS, "lv"})))
-    find = lexicon_name.__wrapped__
-    assert find("lv-LV") == "lv"
-    with pytest.raises(UnsupportedLanguageError):
-        find("ltg")
 
 
 def test_each_neighbour_has_a_source_and_no_lexicon_of_its_own():
