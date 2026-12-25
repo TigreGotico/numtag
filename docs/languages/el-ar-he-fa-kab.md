@@ -319,6 +319,21 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 
 > en.wiktionary "الاثنين": "# [[Monday]]", synonym "يَوْم الاِثْنَيْن"; en.wiktionary "التلات" (Moroccan Arabic): "# [[Tuesday]]", synonyms "يوم التلات" and "نهار التلات"; Willmore, The Spoken Arabic of Egypt (1905): "the days of the week, as litnen Monday"; CLDR RBNF ar: "200: مائتان;". SILVER: no source opened shows a hundred word or the words for next and last after a day name, and the rule for a hundred word after the day comes from numtag issue #413.
 
+## Greek: a count before a part word of two words
+
+After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέκατο πέμπτο" is 1/15. Before other words the reading has the confidence 0.4, because "ένα δέκατο πέμπτο βραβείο" is a fifteenth prize. A comma keeps the count and the ordinal apart. "δέκατο" takes no "πρώτο" and no "δεύτερο", because 11 and 12 are one word.
+
+```python
+>>> read('ένα δέκατο πέμπτο', 'el')
+[('ένα δέκατο πέμπτο', '1/15')]
+>>> [(m.text, m.confidence) for m in tag_numbers('ένα δέκατο πέμπτο του πλάτους', 'el')]
+[('ένα δέκατο πέμπτο', 0.4)]
+>>> read('το ένα, δέκατο τρίτο το άλλο', 'el')
+[('ένα', '1'), ('δέκατο τρίτο', '13')]
+```
+
+> el.wikipedia «Σημαία της Νότιας Αφρικής» rev 11798568: "Κάθε περιχείλωση έχει πλάτος ένα δέκατο πέμπτο του πλάτους της σημαίας."
+
 ## Hebrew scale words, ordinals above ten and fractions over ten
 
 Hebrew counts large numbers in the American scale with one change: 10^9 is "מיליארד". So 10^12 is "טריליון", 10^15 is "קוודריליון" and 10^18 is "קווינטיליון". The Academy of the Hebrew Language gave up "ביליון" in 2013, so `spell` never writes it, and the reader still reads it as 10^12. The writer goes up to 10^18 - 1.

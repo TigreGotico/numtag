@@ -53,6 +53,10 @@
       "value": "every_word",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50): \"20: εικοστός[ >>];\"; en.wiktionary page Appendix:Greek number and measurement: \"εικοστός πρώτος ( eikostós prótos )\": every word of an ordinal is ordinal."
     },
+    "zero_counts_parts": {
+      "value": true,
+      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50): \"0: μηδέν;\". structural: a part word after «μηδέν» names zero parts, as after any other count."
+    },
     "scale_ordinal_after_count": {
       "value": true,
       "source": "SILVER: no saved text prints a counted scale ordinal; CLDR RBNF el writes the count before the ordinal scale word (\"11000: ←%spellout-cardinal-neuter← χιλιοστός[ →→];\", \"1000000: ←%spellout-cardinal-neuter← εκατομμυριοστός [ →→];\"), so «δύο εκατομμυριοστός» is the 2000000th. A word that is also a denominator stays a fraction."
@@ -1427,7 +1431,7 @@
     },
     {
       "word": "πρώτων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "1",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"1: πρώτος;\"; en.wiktionary page πρώτος: \"Declension of πρώτος\", whose Modern Greek table gives every form."
     },
@@ -1498,7 +1502,7 @@
     },
     {
       "word": "δεύτερων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "2",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"2: δεύτερος;\"; en.wiktionary page δεύτερος: \"Declension of δεύτερος\", whose Modern Greek table gives every form."
     },
@@ -1569,7 +1573,7 @@
     },
     {
       "word": "τρίτων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "3",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"3: τρίτος;\"; en.wiktionary page τρίτος: \"Declension of τρίτος\", whose Modern Greek table gives every form."
     },
@@ -1640,7 +1644,7 @@
     },
     {
       "word": "τέταρτων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "4",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"4: τέταρτος;\"; en.wiktionary page τέταρτος: \"Declension of τέταρτος\", whose Modern Greek table gives every form."
     },
@@ -1711,7 +1715,7 @@
     },
     {
       "word": "πέμπτων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "5",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"5: πέμπτος;\"; en.wiktionary page πέμπτος: \"Declension of πέμπτος\", whose Modern Greek table gives every form."
     },
@@ -1781,7 +1785,7 @@
     },
     {
       "word": "έκτων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "6",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"6: έκτος;\"; en.wiktionary page έκτος: \"Declension of έκτος\", whose Modern Greek table gives every form."
     },
@@ -1850,7 +1854,7 @@
     },
     {
       "word": "έβδομων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "7",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"7: έβδομος;\"; en.wiktionary page έβδομος: \"Declension of έβδομος\", whose Modern Greek table gives every form."
     },
@@ -1919,7 +1923,7 @@
     },
     {
       "word": "όγδοων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "8",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"8: όγδοος;\"; el.wiktionary page όγδοος: \"ο όγδο ος η όγδο η\", whose declension table gives every form."
     },
@@ -1988,7 +1992,7 @@
     },
     {
       "word": "ένατων",
-      "role": "ordinal",
+      "role": "ordinal", "case": ["genitive"],
       "value": "9",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"9: ένατος;\"; en.wiktionary page ένατος: \"Declension of ένατος\", whose Modern Greek table gives every form."
     },
@@ -2008,9 +2012,9 @@
     },
     {
       "word": "δέκατο",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["3", "4", "5", "6", "7", "8", "9"],
       "value": "10",
-      "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"10: δέκατος;\"; en.wiktionary page δέκατος: \"Declension of δέκατος\", whose Modern Greek table gives every form."
+      "source": "CLDR RBNF el writes 11 and 12 as one word, «ενδέκατος», «δωδέκατος», so «δέκατο» names no part with «πρώτο» or «δεύτερο». el.wikipedia «Σημαία της Νότιας Αφρικής» rev 11798568: \"Κάθε περιχείλωση έχει πλάτος ένα δέκατο πέμπτο του πλάτους της σημαίας.\". CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"10: δέκατος;\"; en.wiktionary page δέκατος: \"Declension of δέκατος\", whose Modern Greek table gives every form."
     },
     {
       "word": "δέκατοι",
@@ -2280,7 +2284,7 @@
     },
     {
       "word": "εικοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "20",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"20: εικοστός[ >>];\"; en.wiktionary page εικοστός: \"Declension of εικοστός\", whose Modern Greek table gives every form."
     },
@@ -2348,7 +2352,7 @@
     },
     {
       "word": "τριακοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "30",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"30: τριακοστός[ >>];\"; en.wiktionary page τριακοστός: \"Declension of τριακοστός\", whose Modern Greek table gives every form."
     },
@@ -2416,7 +2420,7 @@
     },
     {
       "word": "τεσσαρακοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "40",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"40: τεσσαρακοστός[ >>];\"; en.wiktionary page τεσσαρακοστός: \"Declension of τεσσαρακοστός\", whose Modern Greek table gives every form."
     },
@@ -2484,7 +2488,7 @@
     },
     {
       "word": "πεντηκοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "50",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"50: πεντηκοστός[ >>];\"; en.wiktionary page πεντηκοστός: \"Declension of πεντηκοστός\", whose Modern Greek table gives every form."
     },
@@ -2552,7 +2556,7 @@
     },
     {
       "word": "εξηκοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "60",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"60: εξηκοστός[ >>];\"; en.wiktionary page εξηκοστός: \"Declension of εξηκοστός\", whose Modern Greek table gives every form."
     },
@@ -2620,7 +2624,7 @@
     },
     {
       "word": "εβδομηκοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "70",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"70: εβδομηκοστός[ >>];\"; en.wiktionary page εβδομηκοστός: \"Declension of εβδομηκοστός\", whose Modern Greek table gives every form."
     },
@@ -2688,7 +2692,7 @@
     },
     {
       "word": "ογδοηκοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "80",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"80: ογδοηκοστός[ >>];\"; en.wiktionary page ογδοηκοστός: \"Declension of ογδοηκοστός\", whose Modern Greek table gives every form."
     },
@@ -2756,7 +2760,7 @@
     },
     {
       "word": "ενενηκοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
       "value": "90",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"90: ενενηκοστός[ >>];\"; en.wiktionary page ενενηκοστός: \"Declension of ενενηκοστός\", whose Modern Greek table gives every form."
     },

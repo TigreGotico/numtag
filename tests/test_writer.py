@@ -4659,7 +4659,6 @@ class TestCroatian(unittest.TestCase):
         # HJP, «cio»: «[ jedno cijelo i dvadeset ; dva cijela i pedeset ]»
         self.assertEqual([float(m.value) for m in tag_numbers("dva cijela i pedeset", "hr")], [2.5])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#860: «μηδέν πέμπτα» reads as the cardinal 0 only")
     def test_a_fraction_with_the_count_zero_reads_back(self):
         self.assertEqual([(m.text, m.value) for m in tag_numbers(self.say("0/5")[0], "hr")], [("nula petina", "0")])
 

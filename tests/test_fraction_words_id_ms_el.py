@@ -1,4 +1,6 @@
 """id, ms and el readings and spellings of fractions (#295, #309, #839, #860, #862). Values by hand."""
+from fractions import Fraction
+
 import pytest
 
 from helpers import read
@@ -53,3 +55,35 @@ def test_el_the_millionth_part():
     # Triantafyllides: «το εκατομμυριοστό»
     assert read("ένα εκατομμυριοστό", "el") == [("ένα εκατομμυριοστό", "0.000001", F)]
     assert spell("1/1000000", "el")[0].text == "ένα εκατομμυριοστό"
+
+
+TENS = {10: "δέκατο", 20: "εικοστό", 30: "τριακοστό"}
+UNITS = dict(enumerate("πρώτο δεύτερο τρίτο τέταρτο πέμπτο έκτο έβδομο όγδοο ένατο".split(), 1))
+
+
+@pytest.mark.parametrize("part", [*range(13, 20), *range(21, 30), 32])
+def test_el_a_count_of_one_before_a_compound_part_word(part):
+    text = f"ένα {TENS[part // 10 * 10]} {UNITS[part % 10]}"
+    [m] = tag_numbers(text, "el")
+    assert (m.text, Fraction(m.value), m.kind.value, m.confidence) == (text, Fraction(1, part), F, 1.0)
+
+
+def test_el_one_part_in_a_sentence():
+    # el.wikipedia, «Σημαία της Νότιας Αφρικής»: a fifteenth of the width
+    [m] = tag_numbers("πλάτος ένα δέκατο πέμπτο του πλάτους της σημαίας", "el")
+    assert (m.text, Fraction(m.value), m.confidence) == ("ένα δέκατο πέμπτο", Fraction(1, 15), 0.4)
+
+
+def test_el_a_count_of_one_and_an_ordinal_stay_apart():
+    ordinal = "ordinal"
+    assert read("το ένα, δέκατο τρίτο το άλλο", "el")[1:] == [("δέκατο τρίτο", "13", ordinal)]
+    assert read("το δέκατο τρίτο κεφάλαιο", "el") == [("δέκατο τρίτο", "13", ordinal)]
+    assert read("ένας δέκατος τρίτος μισθός", "el")[-1] == ("δέκατος τρίτος", "13", ordinal)
+    # 11 is «ενδέκατο», and «πρώτων» is a genitive
+    assert read("ένα δέκατο πρώτο", "el") == [("ένα δέκατο", "0.1", F), ("πρώτο", "1", ordinal)]
+    assert read("ένα εικοστό πρώτων υλών", "el")[0] == ("ένα εικοστό", "0.05", F)
+
+
+def test_el_zero_parts():
+    # a whole value is a cardinal, as he «אפס חמישיות»
+    assert read("μηδέν πέμπτα", "el") == [("μηδέν πέμπτα", "0", "cardinal")]
