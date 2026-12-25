@@ -989,8 +989,10 @@ class Grammar:
             # after the first group, digits only count a scale word: "2
             # milhões e 500 mil" is one number, "2 milhões e 500" two
             end, value, decimal = read
-            # "12억 3456만 7898": digits continue the number after a scale word glued to digits
-            after_scale = bool(self.lex.digit_scale_words) and i > 0 and self.tokens[i - 1].attached
+            # "3456만 7898": digits continue the number after a scale word glued to digits. After a scale
+            # noun they need a scale word of their own: "3조 2항" is article 3, paragraph 2
+            after_scale = bool(self.lex.digit_scale_words) and i > 0 and self.tokens[i - 1].attached \
+                and not self._readings(i - 1, "scale_noun")
             found.append(count(end, value, needs_multiplier=not first and not after_scale, decimal=decimal))
             # "2 and a half million": digits before the half, as words are
             if not decimal and not value.is_zero():

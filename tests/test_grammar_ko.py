@@ -201,6 +201,8 @@ def test_a_noun_after_digits_that_holds_a_scale_word(text, value):
 
 
 def test_two_numbers_with_scale_words_stay_two():
+    # after 억, 조 and 경 the next group has its own scale word (제44항: "12억 3456만 7898")
+    assert "3000000000002" not in [v for _, v, _ in ko("3조 2항")]
     assert [v for _, v, _ in ko("1만 원 5천 원")] == ["10000", "5000"]
     assert [v for _, v, _ in ko("3만-5만 원")] == ["30000", "50000"]
 
@@ -289,7 +291,7 @@ def test_a_number_that_the_reader_misses(text, values):
 
 
 # «만»6 "시기나 햇수를 꽉 차게 헤아림을 이르는 말." (a full 20 years).
-@pytest.mark.parametrize("text, values", [("만 이십 세", ["20"]), ("3조 2항", ["3", "2"]), ("30여만 명", [])])
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader takes another word or a part for a number")
-def test_a_common_word_that_the_reader_takes_for_a_number(text, values):
+@pytest.mark.parametrize("text, values", [("만 이십 세", ["20"]), ("3조 2항", ["3", "2"]), ("30여만 명", []), ("일흔이 넘은", ["70"])])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader reads this text wrong")
+def test_a_text_that_the_reader_reads_wrong(text, values):
     assert [v for _, v, _ in ko(text)] == values

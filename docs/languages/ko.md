@@ -8,7 +8,7 @@ verify: DOCS_FILES=docs/languages/ko.md python -m pytest -q -p no:cacheprovider 
 see: index.md, ja.md, ../lexicon-format.md, ../confidence-and-homographs.md
 -->
 
-The `ko` lexicon reads and writes Korean numbers in Hangul and reads digits. The tags `ko` and `ko-KR` read this lexicon. Korean has two sets of numerals. The Sino-Korean numerals ("일", "이", "삼") write every number. The native numerals ("하나", "둘", "셋") count from 1 to 99.
+The `ko` lexicon reads and writes Korean numbers in Hangul, and reads digits, also with a scale word ("3만"). The tags `ko` and `ko-KR` read this lexicon. Korean has two sets of numerals. The Sino-Korean numerals ("일", "이", "삼") write every number. The native numerals ("하나", "둘", "셋") count from 1 to 99.
 
 ## The default of the writer
 
@@ -32,6 +32,13 @@ The `ko` lexicon reads and writes Korean numbers in Hangul and reads digits. The
 '십이억 삼천사백오십육만 칠천팔백구십팔'
 ```
 
+A decimal is one word with "점": 3.14 is "삼점일사". The native variant writes a decimal with the same Sino-Korean words.
+
+```python
+>>> [spell(n, "ko", first=True)[0].text for n in ("3.14", "0.5", "-2.5")]
+['삼점일사', '영점오', '마이너스 이점오']
+```
+
 A native number from 100 reads the Sino-Korean words, as the CLDR rule `100: =%spellout-cardinal-sinokorean=;` says. The writer puts a space after each group of "만", as 한글 맞춤법 제44항 rules: "수를 적을 적에는 ‘만(萬)’ 단위로 띄어 쓴다." The native variant writes a ten and its unit as one word ("열하나"), where the CLDR rule writes a space, because the same rule of 한글 맞춤법 makes a number below "만" one word.
 
 The default ordinal is the native ordinal in "째", and the variant `count` is the form with "번째".
@@ -52,12 +59,18 @@ The default ordinal is the native ordinal in "째", and the variant `count` is t
 | Native units | "하나" to "아홉". Before a unit noun "두", and "한", "세" and "네" after a ten ("열한") | 표준국어대사전, CLDR 47 RBNF `ko`, `%spellout-cardinal-native`, `%spellout-cardinal-native-attributive` |
 | Native tens | "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔". Before a unit noun "스무" | 표준국어대사전, CLDR 47 RBNF `ko`: `20: 스무;`, `21: 스물[→→];` |
 | Ordinals | "첫째" to "열째". "째" after a native number ("열두째"). "첫 번째" to "아흔아홉 번째". "번째" after digits | 표준국어대사전, 표준어 규정 제6항, CLDR 47 RBNF `ko`, `%spellout-ordinal-native-count` |
+| Scale words after digits | "3만", "5백만", "12억 3456만 7898" | 한글 맞춤법 제44항 |
+| Decimal word | "점", inside one word: "삼점일사" | CLDR 47 RBNF `ko`: `x.x: ←←점→→→;` |
 | Minus | "마이너스" | CLDR 47 RBNF `ko`: `-x: 마이너스 →→;` |
 
 ```python
 >>> from numtag import tag_numbers
 >>> [(m.text, m.value) for m in tag_numbers("십이억 삼천사백오십육만 칠천팔백구십팔", "ko")]
 [('십이억 삼천사백오십육만 칠천팔백구십팔', '1234567898')]
+>>> [(m.text, m.value) for m in tag_numbers("1억 2천만 원", "ko")]
+[('1억 2천만', '120000000')]
+>>> [(m.text, m.value) for m in tag_numbers("삼점일사", "ko")]
+[('삼점일사', '3.14')]
 >>> [(m.text, m.value) for m in tag_numbers("열 명 내지 스무 명", "ko")]
 [('열', '10'), ('스무', '20')]
 ```
@@ -66,11 +79,19 @@ The default ordinal is the native ordinal in "째", and the variant `count` is t
 
 Each Sino-Korean digit is one syllable, and most of them are also common words: "이" is the pronoun "this" and "일" is "work". The native "한" and "네" are also common words: "네" is the answer "yes". So these syllables read only inside a longer number word. "이 사람" (this person) and "내가 한 일" (the work that I did) hold no number. "세" is also the unit noun for years of age: "이십 세" is 20 and a unit noun.
 
+Some numbers in one word are also common words. "구조" (9 × 10^12) is "rescue", "구경" is "sightseeing", "백조" is "swan" and "천사" (1004) is "angel". They read as numbers before a unit noun such as "원", and give no number in another sentence. "이만" (20000) is also "with this much", "백일" (101) is also the hundredth day, and "이천" (2000) is also a city. These read with the confidence 1.0 before a unit noun, and with 0.4 elsewhere. "열" (10) is also "fever" and "쉰" (50) is also "hoarse", so they follow the same rule.
+
+A native ten takes a native unit. So "열이" is "ten" and a particle, and not 12.
+
 "백", "천" and "만" alone are numbers. Before a unit noun of 한글 맞춤법 제43항 ("원", "명", "번") the confidence is 1.0. Elsewhere it is 0.4, with the reason `homograph`.
 
 ```python
 >>> [(m.text, m.value, m.confidence) for m in tag_numbers("만 원", "ko")]
 [('만', '10000', 1.0)]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("이만 갈게요", "ko")]
+[('이만', '20000', 0.4)]
+>>> tag_numbers("구조 헬기", "ko")
+[]
 >>> tag_numbers("이 사람", "ko")
 []
 >>> [(m.text, m.value) for m in tag_numbers("이십 세", "ko")]
@@ -82,9 +103,10 @@ Each Sino-Korean digit is one syllable, and most of them are also common words: 
 - A lone digit word gives no number: "이", "삼 층", "한 개", "세 개", "네 개" and "마이너스 오". The other native words read alone: "두 개" is 2 and "다섯 개" is 5.
 - A numeral with a particle or a unit noun written together with it gives no number: "삼십층" and "셋이". 한글 맞춤법 제43항 permits "삼층" beside "삼 층". Digits read: "80원" holds 80.
 - "서", "석", "너" and "넉" (3 and 4 before some unit nouns, 표준어 규정 제17항) are not in the lexicon.
-- A scale word written after digits is no part of the number: "3만 원" gives 3, and `numbers_to_digits` keeps the text.
-- Decimals have no words. CLDR writes "삼점일사" as one word, and the writer cannot write a decimal word with no space. `spell("3.14", "ko")` raises `UnsupportedFormError`. Digits read: "3.14".
-- An ordinal above 100 with "번째" does not read as one number: "백두 번째" (102nd).
+- A lone digit after a space is not read: "이만 삼" (20003) gives 20000 with the confidence 0.4.
+- "3조 2항" (article 3, paragraph 2) reads "3조" as 3 × 10^12, and "30여만 명" (some 300000) reads 30.
+- A native ten with a particle gives no number: "일흔이 넘은" (over seventy).
+- "만 이십 세" (a full 20 years of age) reads 10020, and "백세 번째" (103rd) gives no number.
 - Fractions and the half ("반") are not in the lexicon. `spell("1/3", "ko")` raises `UnsupportedFormError`.
 
 [../known-defects.md](../known-defects.md) lists wrong Korean readings and spellings, with their issues. The list is not complete.

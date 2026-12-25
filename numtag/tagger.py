@@ -544,6 +544,8 @@ def _whole_words(grammar: Grammar, run: list[Token], start: int, parse: Parse) -
     end = parse.end
     if end < len(run) and run[end].glued:
         return False
+    if any(e.spaced for e in grammar.lex.of(run[end - 1].norm, "ordinal_ending")):
+        end -= 1  # "백다섯 번째": the ending stands after the closed number
     return not any(grammar.closes(k) for k in range(start, end - 1) if k != parse.parts_at)
 
 

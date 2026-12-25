@@ -778,7 +778,7 @@ def _join_compounds(text: str, tokens: list[Token], compounds: frozenset[str]) -
                     and tuple(t.norm for t in run) == parts
                     and tuple(_mark(t.gap) for t in run[1:]) == marks):
                 joined.append(Token(text[run[0].start:run[-1].end], run[0].start, run[-1].end,
-                                    False, run[0].gap, key=key))
+                                    False, run[0].gap, key=key, glued=run[0].glued))
                 i += len(parts)
                 break
         else:

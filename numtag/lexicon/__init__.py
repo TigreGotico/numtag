@@ -627,7 +627,8 @@ class Lexicon:
     @cached_property
     def number_words(self) -> frozenset[str]:
         """Every word that may be part of a number."""
-        return frozenset(self.readings) | self.joiners | self.and_a_half
+        return frozenset(self.readings) | self.joiners | self.and_a_half \
+            | (self.decimal_markers if self.decimal_marker_glued else frozenset())
 
     @cached_property
     def digit_scale_pattern(self) -> re.Pattern | None:
@@ -680,7 +681,7 @@ class Lexicon:
         if not self.compound_words:
             return frozenset()
         if not self.compound_parts_by_role:
-            return self.number_words | (self.decimal_markers if self.decimal_marker_glued else frozenset())
+            return self.number_words
         return frozenset(w for w, entries in self.readings.items()
                          if any(e.role in COMPOUND_ROLES for e in entries)) | self.joiners
 

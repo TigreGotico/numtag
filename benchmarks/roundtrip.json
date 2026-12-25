@@ -2081,8 +2081,8 @@
   "decimal": {
    "examples": [],
    "failures": 0,
-   "not_written": 4,
-   "spellings": 0
+   "not_written": 0,
+   "spellings": 4
   },
   "fraction": {
    "examples": [],
@@ -2104,34 +2104,12 @@
     }
    ],
    "failures": 2,
-   "not_written": 1,
-   "spellings": 7
+   "not_written": 0,
+   "spellings": 8
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 100"
-     ],
-     "text": "백 번째",
-     "value": "100"
-    },
-    {
-     "read": [
-      "cardinal 1000"
-     ],
-     "text": "천 번째",
-     "value": "1000"
-    },
-    {
-     "read": [
-      "cardinal 1001"
-     ],
-     "text": "천한 번째",
-     "value": "1001"
-    }
-   ],
-   "failures": 3,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 68
   }

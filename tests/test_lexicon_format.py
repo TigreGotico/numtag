@@ -158,12 +158,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 35, 0, "36", None):
+        for version in (25, 36, 0, "37", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 36"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 37"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
@@ -261,6 +261,22 @@ class TestVersion(unittest.TestCase):
             load.__wrapped__("variant")
         self.assertTrue(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
 
+    def test_a_cue_of_homograph_number_may_match_every_neighbour(self):
+        variants = Variants(self)
+        data = _file("ko")
+        data["words"]["homograph_number"] = {"value": ["구조"], "source": "test", "context": [{"then": "word", "source": "test"}]}
+        self.assertFalse(list(jsonschema.Draft202012Validator(SCHEMA).iter_errors(data)))
+        variants.write("variant", data)
+        self.assertEqual([c.then for c in load.__wrapped__("variant").homograph_cues["구조"]], ["word"])
+
+    def test_the_decimal_ruleset_is_a_rule_set_of_the_writer(self):
+        variants = Variants(self)
+        data = _file("ko")
+        data["writer"]["decimal"]["ruleset"] = "bogus"
+        variants.write("variant", data)
+        with self.assertRaisesRegex(ValueError, "variant: the decimal ruleset 'bogus' is not in the rule sets"):
+            load.__wrapped__("variant")
+
     def test_only_unspaced_cued_word_holds_a_context(self):
         variants = Variants(self)
         data = _file("zh")
@@ -340,7 +356,7 @@ NO_EFFECT = {"source": "the source of a rule is read by people and by tests/test
              "default_case": "the writer reads it, and tests/test_ar_lects.py checks it"}
 
 # Lexicons that give each key a place to act, in the order tried.
-CANDIDATES = ("en", "fi", "ar", "tr", "hu", "fr-FR", "ro", "de", "pt-PT", "fa", "el", "sr", "lt", "hr")
+CANDIDATES = ("en", "fi", "ar", "tr", "hu", "fr-FR", "ro", "de", "pt-PT", "fa", "el", "sr", "lt", "hr", "ko")
 
 
 def _different(spec: dict, current):
