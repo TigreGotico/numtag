@@ -28,7 +28,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `36`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `37`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
@@ -251,11 +251,12 @@ Two branches that each add a language change the same count lines and the same p
 5. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
 6. `docs/index.md`: write the number of lexicons, and the number and the list of the lexicons that have no reader.
 7. For a language that has a reader, keep the entries of both branches in these places too: the number of checked languages in `test_every_writer_maximum_reads_back_as_one_mention` of `tests/test_errors.py`, `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
-8. After `scripts/regen.py`, copy the numbers of the figures into `docs/index.md` and `docs/round-trip.md`. `tests/test_figures.py` checks them.
+8. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
+9. After `scripts/regen.py`, copy the numbers of the figures into `docs/index.md` and `docs/round-trip.md`. `tests/test_figures.py` checks them.
 
 ## Engine features
 
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
 
 ---
-[← Japanese](languages/ja.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)
+[← Swahili](languages/sw.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

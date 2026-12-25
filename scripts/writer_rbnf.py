@@ -124,10 +124,17 @@ GA_SEPARATOR = (f"{GA_GRAMMAR}, table 9D, p. 143: \"1,001 míle a haon\" and \"1
                 "chéad tríocha is ceithre mhíle, cúig chéad seasca seachtú cuid\", with a comma after «milliún» too. SILVER: a "
                 "last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. "
                 "§ 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\"")
+SW_WIKI = "Wikipedia ya Kiswahili, page «{page}» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_{file}.wikitext)"
+SW_REST = ("from 1001 to 9999 a last part below 100 follows «na», and a hundred keeps the comma of the CLDR rule \"1000: elfu ←←[, "
+           "→→];\". " + SW_WIKI.format(page="Ugaidi Kusini kwa Sahara", file="Ugaidi_Kusini_kwa_Sahara") + ": \"elfu mbili na sita "
+           "(2006)\", \"elfu mbili na kumi na moja (2011)\". " + SW_WIKI.format(page="Elfu", file="Elfu")
+           + ": \"Elfu moja na moja|1001\"")
+SW_FROM_10000 = ("the CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 "
+                 "to 9 there")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
-# {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
+# {CLDR word: (word, source)}, rules that replace or join the CLDR rules ("rules": {rule set: [rule with its source]}), the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
 # of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])}, and notes on
 # the conversion. The rules of "rulesets" are a rule set that the XML lacks, or replace the rules of an XML rule set from
 # their first base value on; a "=#,##0=;" rule at the end stops the rule set there.
@@ -266,6 +273,16 @@ TABLE = {
                       {"category": "few", "mod10": [2, 3, 4], "not_mod100": [12, 13, 14], "source": SR_PLURAL}],
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\".")},
+    "sw": {"cldr": 47, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
+           "rules": {
+               "spellout-cardinal": [{"value": "1000", "text": "elfu ←←[→%%thousand-rest→];", "source": SW_REST},
+                                     {"value": "10000", "radix": "1000", "text": "elfu ←←[, →→];", "source": SW_FROM_10000}],
+               "thousand-rest": [{"value": "1", "text": "' na =%spellout-cardinal=;"},
+                                 {"value": "100", "text": "', =%spellout-cardinal=;"}]},
+           "onp_words": (r"(elfu (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))(?:,| na) (?!mia)", SW_REST),
+           "note": ("%spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which "
+                    "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
+                    "class")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
 }
 
@@ -373,7 +390,9 @@ def convert_rules(lang: str, name: str, rules: list[dict]) -> list[dict]:
         new = {"value": rule["value"], "text": convert_text(lang, rule["text"])}
         if "radix" in rule:
             new["radix"] = radix(rule)
-        sources = [APOSTROPHE] if rule["text"].startswith("'") else []
+        sources = [rule["source"][0].upper() + rule["source"][1:] + "."] if "source" in rule else []
+        if rule["text"].startswith("'"):
+            sources.append(APOSTROPHE)
         if "radix" in rule and str(new["radix"]) != rule["radix"]:
             sources.append(RADIX.format(radix=rule["radix"]))
         if rule["value"] != "-x" and rolls_back(numbers, numbers.index(rule)):
@@ -456,10 +475,17 @@ def block(lang: str) -> dict:
     entry, xml, cldr = TABLE[lang], rule_sets(lang), read_xml(lang)
     roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
         variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
+    for name, extra in entry.get("rules", {}).items():
+        own = {rule["value"] for rule in extra}
+        kept = [rule for rule in xml.get(name, []) if rule["value"] not in own] + extra
+        xml[name] = sorted(kept, key=lambda rule: int(rule["value"]) if rule["value"].isdigit() else -1)
     names = reached(xml, roots)
     rulesets = {}
     for name in names:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
+        if name in entry.get("rules", {}):
+            source = (f"{source}; the rules with a source of their own replace or join the CLDR rules" if any("source" in rule for rule in xml[name])
+                      else "Not a CLDR rule set. It holds the text between the thousands and the rest of a number")
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]
         if name in entry.get("rulesets", {}):

@@ -166,6 +166,16 @@ def _lt_stem(lang: str, text: str) -> bool:
     return lang == "lt" and bool(re.fullmatch(r"ketur|penk|šeš|septyn|aštuon|devyn|vienuolik|dvylik|trylik|(?:ketur|penk|šeš|septyn|aštuon|devyn)iolik", text))
 
 
+def _issue_985(lang: str, text: str) -> bool:
+    """A comma before a last part below 100 gives two numbers, a wrong value for "elfu kumi, moja" (10001): a list looks the same."""
+    return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
+
+
+def _sw_no_count(lang: str, text: str) -> bool:
+    """A Swahili scale word above "elfu" needs a count. The ordinal particle "wa" and the comma between two classes are no number."""
+    return lang == "sw" and text in (",", "milioni", "bilioni", "trilioni", "kvadrilioni", "wa")
+
+
 def _lv_prefix(lang: str, text: str) -> bool:
     """The CLDR lv rule set %%spellout-prefixed holds the unit stems that a rule joins to "padsmit", "desmit", "simt" or
     "tūkstoš" ("div" in "divdesmit"): a stem is no word by itself."""
@@ -174,6 +184,7 @@ def _lv_prefix(lang: str, text: str) -> bool:
 
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
+    "sw": (_issue_985,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -190,6 +201,7 @@ UNREAD_WORD_SKIPS = {
     "pt": (_issue_305,),
     "ro": (_issue_329,),
     "sv": (_sv_fused,),
+    "sw": (_sw_no_count,),
 }
 
 ORDINAL_SKIPS = {
@@ -202,6 +214,7 @@ ORDINAL_SKIPS = {
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "sw": (_issue_985,),
 }
 
 
@@ -616,13 +629,13 @@ class TestGolden(unittest.TestCase):
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
         rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
-                "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "th": 2602}
+                "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 1301)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
