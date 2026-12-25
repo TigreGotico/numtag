@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/sv.json"
 CLDR = "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1)"
@@ -41,13 +41,6 @@ PART = {3: "tredjedel", 4: "fjärdedel", 5: "femtedel", 6: "sjättedel", 7: "sju
 # 10^exponent, singular, plural: the scale_noun entries of sv.json (long scale).
 SCALES = [(6, "miljon", "miljoner"), (9, "miljard", "miljarder"), (12, "biljon", "biljoner"),
           (15, "biljard", "biljarder"), (18, "triljon", "triljoner"), (21, "triljard", "triljarder")]
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, one, thousands):

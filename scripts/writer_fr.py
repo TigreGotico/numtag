@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 variety = sys.argv[1]
 LEXICON = Path(__file__).parents[1] / f"numtag/lexicon/{variety}.json"
@@ -66,15 +66,6 @@ if variety == "fr-CH":
     TENS[80] = "huitante"
 # 10^exponent and the singular noun: the scale_noun entries of fr-FR.json, long scale.
 SCALES = [(6, "million"), (9, "milliard"), (12, "billion"), (15, "billiard"), (18, "trillion")]
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def ordinal_word(word):

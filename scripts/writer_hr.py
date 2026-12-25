@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/hr.json"
 PAPERS = "Papers/Languages/Slavic/Serbo-Croatian/"
@@ -112,13 +112,6 @@ HUNDREDS = {100: "sto", 200: "dvjesto", 300: "tristo", 400: "četiristo", 500: "
 SCALES = [(6, "milijun", "milijuna", "milijuna", "milijunti", "m"), (9, "milijarda", "milijarde", "milijardi", "milijarditi", "f"),
           (12, "bilijun", "bilijuna", "bilijuna", "bilijunti", "m"), (15, "bilijarda", "bilijarde", "bilijardi", "bilijarditi", "f")]
 ORD_FIRST = "nulti prvi drugi treći četvrti peti šesti sedmi osmi deveti".split()
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def gform(word, g):

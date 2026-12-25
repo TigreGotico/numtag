@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/pl.json"
 CLDR = "CLDR RBNF pl (common/rbnf/pl.xml as shipped in unicode-rbnf 2.5.1)"
@@ -64,15 +64,6 @@ SCALES = [(3, "tysiąc", "tysiące", "tysięcy", "tysięczny"), (6, "milion", "m
           (9, "miliard", "miliardy", "miliardów", "miliardowy"), (12, "bilion", "biliony", "bilionów", "bilionowy"),
           (15, "biliard", "biliardy", "biliardów", "biliardowy"), (18, "trylion", "tryliony", "trylionów", "trylionowy")]
 GENDER = {"m": ("jeden", "dwa"), "f": ("jedna", "dwie"), "n": ("jedno", "dwa")}
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def tail(g):

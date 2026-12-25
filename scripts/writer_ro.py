@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ro.json"
 CLDR = "CLDR RBNF ro (common/rbnf/ro.xml as shipped in unicode-rbnf 2.5.1)"
@@ -65,13 +65,6 @@ FRACTIONS = {"2": "jumătate", "3": "treime", "4": "sfert", "5": "cincime", "6":
              **{str(n): w[:-1] + "ime" for n, w in TEENS.items() if n > 12},
              **{str(t): w[:-1] + "ime" for t, w in TENS.items()},
              "100": "sutime", "1000": "miime", "1000000": "milionime", "1000000000": "miliardime"}
-
-
-def R(value, text, source=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(name, one, two):
