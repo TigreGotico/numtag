@@ -273,13 +273,14 @@ def test_a_homograph_before_a_unit_noun_is_a_sure_number(text, value):
 # 표준국어대사전: «구경하다» "흥미나 관심을 가지고 보다.", «구조하다»2, «이만하다»2 "상태, 모양, 성질 따위의 정도가 이러하다.", «오만하다»,
 # «천하다»1 "지체, 지위 따위가 낮다.", «일조하다», «만하다», «만두»1 (food). 한 is also the end of the form before a noun.
 @pytest.mark.parametrize("text", ["구경한 영화", "구조한 사람", "이만한 크기", "이만한 일로", "오만한 태도", "천한 신분", "일조한 사람", "갈 만한 데",
+                                  "구조한 개", "구조한 마리", "구경한 개", "오만한 명", "구조한",
                                   "이만한 일", "할 만한 일", "할 만한 말", "구조한 분", "천한 사람",
                                   "맛있는 이만두", "만세 삼창", "십만세"])
 def test_a_word_that_ends_in_a_numeral_syllable_is_no_number(text):
     assert ko(text) == []
 
 
-@pytest.mark.parametrize("text, value", [("천한 명", 1001), ("이만한 명", 20001), ("오만한 개", 50001), ("백한 번", 101), ("백한 사람", 101), ("구조한 명", 9 * 10**12 + 1),
+@pytest.mark.parametrize("text, value", [("천한 명", 1001), ("이만한 명", 20001), ("백한 번", 101), ("백한 사람", 101),
                                          ("이만두 명", 20002), ("백세 명", 103), ("백만이 원", 1000002)])
 def test_a_numeral_syllable_before_a_unit_noun_is_the_last_digit(text, value):
     assert [m[1:] for m in sure(text, "ko")] == [(str(value), 1.0)]
@@ -356,7 +357,8 @@ def test_a_number_that_the_reader_misses(text, values):
 # «만»6 "시기나 햇수를 꽉 차게 헤아림을 이르는 말." (a full 20 years).
 @pytest.mark.parametrize("text, values", [
     ("만 이십 세", ["20"]), ("만 열여덟 살", ["18"]), ("만 5세 아동", ["5"]), ("3조 2항", ["3", "2"]), ("2조로 나누다", ["2"]), ("30여만 명", []),
-    ("일흔이 넘은", ["70"]), ("오십이 넘은", ["50"]), ("10만여 명", []), ("3~5만 원", ["30000", "50000"])])
+    ("일흔이 넘은", ["70"]), ("오십이 넘은", ["50"]), ("10만여 명", []), ("3~5만 원", ["30000", "50000"]),
+    ("마이너스 만 이", ["-10002"]), ("천한 살", ["1001"]), ("3천사람", ["3000"]), ("만 30원", ["10030"])])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader reads this text wrong")
 def test_a_text_that_the_reader_reads_wrong(text, values):
     assert [v for _, v, _ in ko(text)] == values
