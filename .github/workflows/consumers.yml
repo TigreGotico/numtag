@@ -133,9 +133,10 @@ jobs:
           (cd consumer && ../.venv/bin/python -m pytest --junitxml=../base.xml ${{ matrix.test_path }}) > base.log 2>&1 || code=$?
           tail -n 3 base.log
           failed base.xml > base.txt
-          if [ "$code" != 0 ] && [ ! -s base.txt ]; then
+          # pytest: 1 is a failed test, 2 a collection error, and from 3 the run did not finish
+          if [ "$code" -ge 3 ] || { [ "$code" != 0 ] && [ ! -s base.txt ]; }; then
             tail -n 50 base.log
-            report error "no comparison: the run with numtag dev stops with code $code and names no failed test. These tests fail with this pull request" head.txt
+            report error "no comparison: the run with numtag dev did not finish (code $code). These tests fail with this pull request" head.txt
             exit 1
           fi
           LC_ALL=C comm -12 head.txt base.txt > shared.txt
