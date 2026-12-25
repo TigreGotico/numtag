@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.40.0a1](https://github.com/TigreGotico/numtag/tree/4.40.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.39.0a1...4.40.0a1)
+
+**Merged pull requests:**
+
+- feat: Korean lexicon with a CLDR writer and a reader for the unambiguous forms [\#989](https://github.com/TigreGotico/numtag/pull/989) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.38.0a1...4.39.0a1)
@@ -713,7 +721,6 @@
 **Merged pull requests:**
 
 - fix\(zh,ja\): read a fraction with the denominator first [\#668](https://github.com/TigreGotico/numtag/pull/668) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: error classes for spell, and capabilities reports negatives [\#667](https://github.com/TigreGotico/numtag/pull/667) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.3a1](https://github.com/TigreGotico/numtag/tree/1.16.3a1) (2026-12-05)
 
