@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-259 strict xfails name 122 open issues.
+276 strict xfails name 123 open issues.
 
 ### ar
 
@@ -350,16 +350,21 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 일` | `['10001']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
-| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `백세 번째` | `[('백세 번째', '103', 'ordinal')]` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼 층` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `삼십층` | `['30']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `이만 삼` | `['20003']` | `['20000'] from [('이만', '20000')]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `자동차 네 대` | `['4']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `집 세 채` | `['3']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `한 개` | `['1']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `10만여 명` | `[]` | `['100000'] from [('10만', '100000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `2조로 나누다` | `['2']` | `['2000000000000'] from [('2조', '2000000000000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `30여만 명` | `[]` | `['30']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3~5만 원` | `['30000', '50000']` | `['3', '50000'] from [('3', '3'), ('5만', '50000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3조 2항` | `['3', '2']` | `['3000000000000', '2'] from [('3조', '3000000000000'), ('2', '2')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 5세 아동` | `['5']` | `['10000', '5'] from [('만', '10000'), ('5', '5')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 열여덟 살` | `['18']` | `['10018'] from [('만 열여덟', '10018')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 이십 세` | `['20']` | `['10020'] from [('만 이십', '10020')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
+| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `오십이 넘은` | `['50']` | `['52'] from [('오십이', '52')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `일흔이 넘은` | `['70']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 
 ### lt

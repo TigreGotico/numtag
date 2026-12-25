@@ -194,10 +194,33 @@ def test_digits_with_a_scale_word_are_written_in_digits():
     assert numbers_to_digits("3만 원 주세요", "ko") == "30000 원 주세요"
 
 
-# 표준국어대사전: «조각»1, «경기»11 and «만큼» start with a scale word and are nouns.
-@pytest.mark.parametrize("text, value", [("5조각", "5"), ("3경기", "3"), ("5만큼", "5"), ("3년만에", "3")])
+# 표준국어대사전: «조각»1, «경기»11, «만큼», «조건»2, «조합»1, «조끼»2, «경주»4, «백화점» and «천사»4 start with a scale word and are nouns.
+@pytest.mark.parametrize("text, value", [("5조각", "5"), ("3경기", "3"), ("5만큼", "5"), ("3년만에", "3"),
+                                         ("3조건", "3"), ("3조합", "3"), ("1조끼", "1"), ("3경주", "3"), ("2백화점", "2"), ("3천사", "3"),
+                                         ("2조항", "2"), ("5경우", "5"), ("3경험", "3"), ("2조카", "2"), ("3천재", "3")])
 def test_a_noun_after_digits_that_holds_a_scale_word(text, value):
     assert [v for _, v, _ in ko(text)] == [value]
+
+
+@pytest.mark.parametrize("text, value", [("3천사백원", 3400), ("2조사천억 원", 2 * 10**12 + 4000 * 10**8), ("3조 원", 3 * 10**12), ("2백 원", 200)])
+def test_a_scale_word_that_starts_such_a_noun_still_counts(text, value):
+    assert [v for _, v, _ in ko(text)] == [str(value)]
+
+
+# «만»6: "시기나 햇수를 꽉 차게 헤아림을 이르는 말."
+def test_man_before_an_age_in_digits_is_no_ten_thousand():
+    assert ko("만 18세 이상") == [("18", "18", C)]
+    assert numbers_to_digits("만 18세 이상", "ko") == "만 18세 이상"
+    assert ko("만 원") == [("만", "10000", C)]
+
+
+# 한글 맞춤법 제41항: "조사는 그 앞말에 붙여 쓴다."
+@pytest.mark.parametrize("text, number, value", [
+    ("첫 번째로", "첫 번째로", 1), ("두 번째로", "두 번째로", 2), ("세 번째로 할게요", "세 번째로", 3), ("네 번째를 골라 줘", "네 번째를", 4),
+    ("세번째로", "세번째로", 3), ("첫번째는", "첫번째는", 1), ("열두 번째의", "열두 번째의", 12), ("3번째로", "3번째로", 3),
+    ("2 번째부터", "2 번째부터", 2), ("다섯 번째요", "다섯 번째요", 5)])
+def test_an_ordinal_with_a_particle(text, number, value):
+    assert ko(text) == [(number, str(value), O)]
 
 
 def test_two_numbers_with_scale_words_stay_two():
@@ -236,7 +259,7 @@ def test_a_common_word_is_no_number(text):
 # 표준국어대사전: «이만»2 "이 정도로 하고.", «백일»2 "백 번째 되는 날", «이천»5 and «사천»5 are cities, «이백»2 is a poet, «오만»1
 # "매우 종류가 많은", «천만» in "천만 다행"; 일만 is also "only work", and 이 after a number is also the particle.
 @pytest.mark.parametrize("text", ["이만 갈게요", "일만 하지 마", "백일 잔치", "이천 시청", "사천 요리", "이백 시인", "오만 가지", "천만 다행",
-                                  "백이 넘는", "구조", "천사", "백점이 넘는", "열"])
+                                  "구조", "천사", "열"])
 def test_a_number_that_is_also_a_common_word_is_not_sure(text):
     assert [m[2] for m in sure(text, "ko")] == [0.4]
 
@@ -245,6 +268,49 @@ def test_a_number_that_is_also_a_common_word_is_not_sure(text):
                                          ("열 시간", "10"), ("구조 원", str(9 * 10**12)), ("이만 삼천", "23000")])
 def test_a_homograph_before_a_unit_noun_is_a_sure_number(text, value):
     assert [m[1:] for m in sure(text, "ko")] == [(value, 1.0)]
+
+
+# 표준국어대사전: «구경하다» "흥미나 관심을 가지고 보다.", «구조하다»2, «이만하다»2 "상태, 모양, 성질 따위의 정도가 이러하다.", «오만하다»,
+# «천하다»1 "지체, 지위 따위가 낮다.", «일조하다», «만하다», «만두»1 (food). 한 is also the end of the form before a noun.
+@pytest.mark.parametrize("text", ["구경한 영화", "구조한 사람", "이만한 크기", "이만한 일로", "오만한 태도", "천한 신분", "일조한 사람", "갈 만한 데",
+                                  "이만한 일", "할 만한 일", "할 만한 말", "구조한 분", "천한 사람",
+                                  "맛있는 이만두", "만세 삼창", "십만세"])
+def test_a_word_that_ends_in_a_numeral_syllable_is_no_number(text):
+    assert ko(text) == []
+
+
+@pytest.mark.parametrize("text, value", [("천한 명", 1001), ("이만한 명", 20001), ("오만한 개", 50001), ("백한 번", 101), ("백한 사람", 101), ("구조한 명", 9 * 10**12 + 1),
+                                         ("이만두 명", 20002), ("백세 명", 103), ("백만이 원", 1000002)])
+def test_a_numeral_syllable_before_a_unit_noun_is_the_last_digit(text, value):
+    assert [m[1:] for m in sure(text, "ko")] == [(str(value), 1.0)]
+
+
+@pytest.mark.parametrize("text, value", [("천한", 1001), ("이만한", 20001), ("백한", 101), ("이만두", 20002), ("백세", 103), ("오천만이", 50000002)])
+def test_a_numeral_syllable_at_the_end_of_the_whole_text_is_not_sure(text, value):
+    assert sure(text, "ko") == [(text, str(value), 0.4)]
+
+
+# 표준국어대사전: «이»25 is the particle of the subject, so "오천만이 산다" is "50 million live (there)".
+@pytest.mark.parametrize("text", ["오천만이 산다", "이백만이 넘는", "삼십만이 왔다", "일억이 넘는", "이억이 필요하다", "백이 넘는", "삼천이 넘는", "이조이",
+                                  "백점이 넘는", "백십점이 나왔다", "이백점이 넘는다", "구십점이 넘는"])
+def test_a_number_with_the_particle_i_is_not_sure(text):
+    assert [m[2] for m in sure(text, "ko")] == [0.4]
+
+
+@pytest.mark.parametrize("text", ["구경이 재미있다", "만점이 나왔다", "이경이 지났다"])
+def test_a_noun_with_the_particle_i_is_no_number(text):
+    assert ko(text) == []
+
+
+# 한글 맞춤법 제44항: "십이억 삼천사백오십육만 칠천팔백구십팔". The reader reads no lone digit after the space.
+@pytest.mark.parametrize("text", ["칠십육만 삼", "오조 삼천백십팔억 육천삼백삼십이만 일", "이만 삼", "육천삼백삼십이만 한 번째"])
+def test_a_number_that_lost_its_last_digit_is_not_sure(text):
+    assert [m[2] for m in sure(text, "ko")] == [0.4]
+
+
+@pytest.mark.parametrize("text, value", [("칠십육만 칠천팔백세 번째", 767803), ("백세 번째", 103), ("이백세 번째", 203)])
+def test_an_ordinal_that_ends_in_se(text, value):
+    assert ko(text) == [(text, str(value), O)]
 
 
 # 표준국어대사전: «몇» "그리 많지 않은 얼마만큼의 수를 막연하게 이르는 말."; «수백»4 "백의 여러 배가 되는 수."
@@ -281,17 +347,16 @@ def test_a_unit_noun_that_is_also_a_numeral_is_no_part_of_the_number():
     pytest.param("만 일", ["10001"], id="a lone digit after 만"),
     pytest.param("삼십층", ["30"], id="a unit noun written together"),
     pytest.param("이만 삼", ["20003"], id="a lone digit after a scale word"),
-    pytest.param("백세 번째", ["103"], id="세 after a hundred"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
-    if "번째" in text:
-        assert ko(text) == [(text, values[0], O)]
     assert [v for _, v, _ in ko(text)] == values
 
 
 # «만»6 "시기나 햇수를 꽉 차게 헤아림을 이르는 말." (a full 20 years).
-@pytest.mark.parametrize("text, values", [("만 이십 세", ["20"]), ("3조 2항", ["3", "2"]), ("30여만 명", []), ("일흔이 넘은", ["70"])])
+@pytest.mark.parametrize("text, values", [
+    ("만 이십 세", ["20"]), ("만 열여덟 살", ["18"]), ("만 5세 아동", ["5"]), ("3조 2항", ["3", "2"]), ("2조로 나누다", ["2"]), ("30여만 명", []),
+    ("일흔이 넘은", ["70"]), ("오십이 넘은", ["50"]), ("10만여 명", []), ("3~5만 원", ["30000", "50000"])])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#982: the ko reader reads this text wrong")
 def test_a_text_that_the_reader_reads_wrong(text, values):
     assert [v for _, v, _ in ko(text)] == values

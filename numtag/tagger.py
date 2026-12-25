@@ -436,9 +436,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             continue
         words = run[start:best.end]
         # "구조" is 9 x 10^12 and "rescue": a number in one word that the lexicon lists as another word
-        if not negative and all(t.glued for t in words[1:]) and len(words) > 1 \
-                and (joined := "".join(t.norm for t in words)) in lexicon.homograph_cues:
-            cue = lexicon.verdict(lexicon.homograph_cues[joined], run[start - 1] if start > 0 else None,
+        if not negative and (cues := lexicon.homograph(words)) is not None:
+            cue = lexicon.verdict(cues, run[start - 1] if start > 0 else None,
                                   run[best.end] if best.end < len(run) else None) or "homograph"
             if cue == "word":
                 i = best.end

@@ -58,7 +58,7 @@ The default ordinal is the native ordinal in "째", and the variant `count` is t
 | Sino-Korean places | "십" (10), "백" (100), "천" (1000) and "만" (10^4), alone or after a digit. "억" (10^8), "조" (10^12) and "경" (10^16) after a count | 표준국어대사전, CLDR 47 RBNF `ko`: `10: 십[→→];`, `20: ←←십[→→];`, `10000: 만[ →→];`, `100000000: ←←억[ →→];` |
 | Native units | "하나" to "아홉". Before a unit noun "두", and "한", "세" and "네" after a ten ("열한") | 표준국어대사전, CLDR 47 RBNF `ko`, `%spellout-cardinal-native`, `%spellout-cardinal-native-attributive` |
 | Native tens | "열", "스물", "서른", "마흔", "쉰", "예순", "일흔", "여든", "아흔". Before a unit noun "스무" | 표준국어대사전, CLDR 47 RBNF `ko`: `20: 스무;`, `21: 스물[→→];` |
-| Ordinals | "첫째" to "열째". "째" after a native number ("열두째"). "첫 번째" to "아흔아홉 번째". "번째" after digits | 표준국어대사전, 표준어 규정 제6항, CLDR 47 RBNF `ko`, `%spellout-ordinal-native-count` |
+| Ordinals | "첫째" to "열째". "째" after a native number ("열두째"). "첫 번째" to "아흔아홉 번째". "번째" after digits. "번째" with a particle ("세 번째로") | 표준국어대사전, 표준어 규정 제6항, CLDR 47 RBNF `ko`, `%spellout-ordinal-native-count` |
 | Scale words after digits | "3만", "5백만", "12억 3456만 7898" | 한글 맞춤법 제44항 |
 | Decimal word | "점", inside one word: "삼점일사" | CLDR 47 RBNF `ko`: `x.x: ←←점→→→;` |
 | Minus | "마이너스" | CLDR 47 RBNF `ko`: `-x: 마이너스 →→;` |
@@ -83,6 +83,14 @@ Some numbers in one word are also common words. "구조" (9 × 10^12) is "rescue
 
 A native ten takes a native unit. So "열이" is "ten" and a particle, and not 12.
 
+The end of a number word can also be a common word, and the lexicon decides it by a rule:
+
+- "한" after a scale word is 1 before a unit noun such as "명": "천한 명" is 1001. It is also the end of a verb or an adjective in "하다", so "구경한 영화" (a film that I saw) and "천한 신분" (a low rank) hold no number. "만두" (dumpling) follows the same rule.
+- "이" after a scale word or after "점" is 2 before a unit noun. It is also the particle of the subject, so "오천만이 산다" (50 million live there) reads with 0.4.
+- "세" after "백" is 3 before a unit noun and in "백세 번째" (103rd). In a sentence it is the unit noun for years of age, so "백세 시대" holds no number.
+
+Before an age in two digits, "만" is the word for full years: "만 18세" holds only 18. A noun that starts with a scale word and stands after digits is no scale word: "3조건" (three conditions) holds 3.
+
 "백", "천" and "만" alone are numbers. Before a unit noun of 한글 맞춤법 제43항 ("원", "명", "번") the confidence is 1.0. Elsewhere it is 0.4, with the reason `homograph`.
 
 ```python
@@ -103,10 +111,12 @@ A native ten takes a native unit. So "열이" is "ten" and a particle, and not 1
 - A lone digit word gives no number: "이", "삼 층", "한 개", "세 개", "네 개" and "마이너스 오". The other native words read alone: "두 개" is 2 and "다섯 개" is 5.
 - A numeral with a particle or a unit noun written together with it gives no number: "삼십층" and "셋이". 한글 맞춤법 제43항 permits "삼층" beside "삼 층". Digits read: "80원" holds 80.
 - "서", "석", "너" and "넉" (3 and 4 before some unit nouns, 표준어 규정 제17항) are not in the lexicon.
-- A lone digit after a space is not read: "이만 삼" (20003) gives 20000 with the confidence 0.4.
-- "3조 2항" (article 3, paragraph 2) reads "3조" as 3 × 10^12, and "30여만 명" (some 300000) reads 30.
+- A lone digit after a space is not read: "이만 삼" (20003) gives 20000 with the confidence 0.4. A number that ends in "만", "억", "조" or "경" has this confidence before each lone digit word.
+- "3조 2항" (article 3, paragraph 2) and "2조로 나누다" (divide into 2 teams) read "조" as 10^12.
+- An amount that is not exact reads as a number: "30여만 명" (some 300000) reads 30 and "10만여 명" (over 100000) reads 100000. The range "3~5만 원" reads 3 and 50000.
+- "십이" and "오십이" can be 12 and 52, or 10 and 50 with the particle "이". They read 12 and 52 with the confidence 1.0, also in "오십이 넘은" (over fifty).
 - A native ten with a particle gives no number: "일흔이 넘은" (over seventy).
-- "만 이십 세" (a full 20 years of age) reads 10020, and "백세 번째" (103rd) gives no number.
+- "만" before an age in words or in one digit is not read as "full": "만 이십 세" reads 10020, "만 열여덟 살" reads 10018, and "만 5세" reads 10000 (0.4) and 5.
 - Fractions and the half ("반") are not in the lexicon. `spell("1/3", "ko")` raises `UnsupportedFormError`.
 
 [../known-defects.md](../known-defects.md) lists wrong Korean readings and spellings, with their issues. The list is not complete.

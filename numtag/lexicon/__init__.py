@@ -536,6 +536,8 @@ class Lexicon:
     digit_scale_exceptions: frozenset[str] = frozenset()
     # ko "구조" is 9 x 10^12 and "rescue": the cues of a number in one word that is also a common word.
     homograph_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
+    # ko "백만이" is 1000002, and "a million" with a particle: the same cues by the end of the last word of a number.
+    homograph_endings: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
     # is no 105.
     joiner_marks_gap: bool = False
@@ -593,6 +595,17 @@ class Lexicon:
         ``starts``, only the cues of a word that starts a longer number."""
         return self.verdict((cue for entry in entries for cue in entry.context if cue.starts == starts), before, after)
 
+    def homograph(self, words: list[Token]) -> tuple[Cue, ...] | None:
+        """The cues of the number ``words`` that is also another word: those of the whole number, written as one word
+        of two parts or more, else those of the end of its last word."""
+        if not words[-1].glued:
+            return None
+        first = max(k for k, token in enumerate(words) if not token.glued)
+        word = "".join(token.norm for token in words[first:])
+        if first == 0 and word in self.homograph_cues:
+            return self.homograph_cues[word]
+        return next((cues for end, cues in self.homograph_endings.items() if word.endswith(end)), None)
+
     def verdict(self, cues: Iterable[Cue], before: Token | None, after: Token | None) -> str | None:
         """The verdict of the first of ``cues`` that the words around a word match, or None."""
         return next((cue.then for cue in cues if (cue.prev is None or self._fits(cue.prev, before))
@@ -633,13 +646,14 @@ class Lexicon:
     @cached_property
     def digit_scale_pattern(self) -> re.Pattern | None:
         """The scale words at the start of a word glued to digits, each with at most one unit word before it:
-        ko "만" in "3만원", "만오천" in "1만오천원". A word of ``digit_scale_exceptions`` holds none."""
+        ko "만" in "3만원", "만오천" in "1만오천원". A word of ``digit_scale_exceptions`` holds none, unless
+        a scale word follows it: "3천사백" is 3400."""
         if not self.digit_scale_words:
             return None
         units = "|".join(w for w, entries in self.readings.items() if any(e.role == "unit" and e.part for e in entries))
         scales, exceptions = ("|".join(map(re.escape, words)) for words in (
             self.digit_scale_words, self.digit_scale_exceptions))
-        return re.compile(f"(?:(?!{exceptions or '$^'})(?:{scales})|(?:{units})(?={scales}))+")
+        return re.compile(f"(?:(?!(?:{exceptions or '$^'})(?!{scales}))(?:{scales}|(?:{units})(?={scales})))+")
 
     @cached_property
     def teens_by_suffix(self) -> bool:
@@ -851,6 +865,7 @@ DEFAULT_WORDS = {
     "digit_scale_word": [],
     "digit_scale_exception": [],
     "homograph_number": [],
+    "homograph_ending": [],
     "whole_part_noun": [],
     "vague_before_count": [],
     "vague_after_count": [],
@@ -936,7 +951,7 @@ ENTRY_KEYS = {
 
 # The word lists whose item holds cues, and the keys of such a cue.
 CUED_WORDS = {"unspaced_cued_word": ("number", "word"), "cued_number": ("number", "word"),
-              "homograph_number": ("number", "word", "homograph")}
+              **dict.fromkeys(("homograph_number", "homograph_ending"), ("number", "word", "homograph"))}
 CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
 CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts"))
 
@@ -1009,7 +1024,7 @@ def setting(lang: str, key: str):
 
 def _check_cue(lang: str, where: str, cue: dict, verdicts, keys=CUE_KEYS) -> None:
     _refuse(lang, where, cue, keys)
-    # only a cue of ``homograph_number`` may match every neighbour
+    # only a cue of ``homograph_number`` or ``homograph_ending`` may match every neighbour
     sided = "prev" in cue or "next" in cue or verdicts == CUED_WORDS["homograph_number"] and keys == CUED_WORD_CUE_KEYS
     if cue.get("then") not in verdicts or "source" not in cue or not sided:
         raise ValueError(f"{lang}: {where} needs 'prev' or 'next', a 'source', and a 'then' of "
@@ -1452,6 +1467,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
         unspaced_cues=word_cues("unspaced_cued_word") | word_cues("cued_number"),
         homograph_cues=word_cues("homograph_number"),
+        homograph_endings=word_cues("homograph_ending"),
         digit_scale_words=frozenset(words["digit_scale_word"]),
         digit_scale_exceptions=frozenset(words["digit_scale_exception"]),
         cued_numbers=frozenset(fold(w) for w in words["cued_number"]),

@@ -175,11 +175,6 @@ def _issue_982(lang: str, text: str) -> bool:
     return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
 
 
-def _ko_age(lang: str, text: str) -> bool:
-    """The ko lexicon has no entry for "세" alone, because it is also the unit noun of age ("이십 세"): "열세" is an entry."""
-    return lang == "ko" and text == "세"
-
-
 def _lv_prefix(lang: str, text: str) -> bool:
     """The CLDR lv rule set %%spellout-prefixed holds the unit stems that a rule joins to "padsmit", "desmit", "simt" or
     "tūkstoš" ("div" in "divdesmit"): a stem is no word by itself."""
@@ -199,7 +194,6 @@ UNREAD_WORD_SKIPS = {
     "eu": (_issue_360,),
     "fr": (_issue_325,),
     "kab": (_issue_373,),
-    "ko": (_ko_age,),
     "lt": (_lt_stem,),
     "lv": (_lv_prefix,),
     "mwl": (_mwl_bint,),
