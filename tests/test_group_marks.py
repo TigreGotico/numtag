@@ -8,6 +8,7 @@ zh and ja come from CLDR 47 common/main: zh.xml lines 8280-8282 and ja.xml lines
 lines 3455-3457 (decimal ".", group ",").
 """
 import itertools
+import json
 import unittest
 from pathlib import Path
 
@@ -49,8 +50,11 @@ class TestGroupMarks(unittest.TestCase):
 
     def test_the_writer_only_lexicons_with_a_space_have_the_no_break_space_of_cldr(self):
         # CLDR 44, common/main/{af,hy,ka,kk}.xml: "<group> </group>", U+00A0
-        self.assertEqual({lang: load(lang).group_mark for lang in ("af", "hy", "ka", "kk")},
-                         dict.fromkeys(("af", "hy", "ka", "kk"), "\u00a0"))
+        folder = Path(numtag.lexicon.__file__).parent  # load() refuses a lexicon with no reader
+        for lang in ("af", "hy", "ka", "kk"):
+            with self.subTest(lang=lang):
+                settings = json.loads((folder / f"{lang}.json").read_text(encoding="utf-8"))["settings"]
+                self.assertEqual(settings["group_mark"]["value"], "\u00a0")
 
     def test_each_exception_differs_from_cldr(self):
         for lang, mark in DOT_EXCEPTIONS.items():
