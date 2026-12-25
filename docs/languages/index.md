@@ -10,11 +10,11 @@ see: ../adding-a-language.md, ../benchmarks.md
 
 Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it has unit entries, ordinals when it has ordinal entries or entries with an ordinal form, and fractions when it has half, denominator, fraction or rational entries. It has a writer when the file has a `writer` block. A writer-only lexicon has no reader: its row says "no reader", and no spelling of its writer reads back ([round-trip.md](../round-trip.md)). "Gold rows" is the number of rows in `tests/gold/<lang>.jsonl`, "Rows right" is the number of rows that numtag reads right, from `benchmarks/results.json`, and "Share" is rows right divided by gold rows. A dash means the language has no gold file.
 
-![Of 78 lexicons, 67 read cardinals, 66 read ordinals, 64 read fractions and 78 have a writer.](../img/coverage.png)
+![Of 79 lexicons, 68 read cardinals, 67 read ordinals, 65 read fractions and 79 have a writer.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-![36 of 54 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, it at 99.0 %.](../img/share.png)
+![36 of 55 gold sets score 100 %. The lowest are mt at 98.4 %, lv at 98.9 %, pt-BR at 98.9 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -79,6 +79,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `km` | no reader | no | no | yes | - | - | - |  |
 | `lo` | no reader | no | no | yes | - | - | - |  |
 | `lt` | yes | yes | yes | yes | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
+| `lv` | yes | yes | yes | yes | 186 | 184 | 98.9% | [baltic.md](baltic.md) |
 | `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `mt` | yes | yes | yes | yes | 185 | 182 | 98.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `mwl` | yes | yes | yes | yes | 173 | 173 | 100.0% | [ibero.md](ibero.md) |

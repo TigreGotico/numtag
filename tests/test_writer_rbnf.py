@@ -66,10 +66,10 @@ class TestScriptAndRange(unittest.TestCase):
 
 
 class TestReaderLanguages(unittest.TestCase):
-    """eo, lt, mt, sq and sr: a writer block spliced into a reader lexicon."""
+    """eo, lt, lv, mt, sq and sr: a writer block spliced into a reader lexicon."""
 
-    def test_the_five_read_and_write(self):
-        for lang in ("eo", "lt", "mt", "sq", "sr"):
+    def test_each_reads_and_writes(self):
+        for lang in ("eo", "lt", "lv", "mt", "sq", "sr"):
             with self.subTest(lang=lang):
                 self.assertIn(lang, languages())
                 self.assertIn(lang, writer_languages())
@@ -130,6 +130,55 @@ class TestReaderLanguages(unittest.TestCase):
     def test_lt_writes_the_dictionary_form_of_minus(self):
         # lt.xml "-x: mīnus →→;"; the lexicon writes "minus", the form that its reader reads
         self.assertEqual(first("-5", "lt"), "minus penki")
+
+    def test_lv(self):
+        # CLDR 47 lv.xml %spellout-cardinal-masculine "0: nulle;", "1: viens;", "2: divi;",
+        # "11: →%%spellout-prefixed→padsmit;" and "20: ←%%spellout-prefixed←desmit[ →→];" with %%spellout-prefixed
+        # "1: vien;", "2: div;", "100: simt[ →→];", "1000: tūkstoš[ →→];", "1000000: viens miljons[ →→];"
+        self.assertEqual(texts("lv", VALUES), ["nulle", "viens", "divi", "vienpadsmit", "divdesmit viens", "simt",
+                                               "simt viens", "tūkstoš", "tūkstoš viens", "viens miljons"])
+        # "30: ←%%spellout-prefixed←desmit[ →→];" with "3: trīs;" to "9: deviņ;", and "9: deviņi;"
+        self.assertEqual(texts("lv", ["30", "40", "50", "60", "70", "80", "90", "99"]),
+                         ["trīsdesmit", "četrdesmit", "piecdesmit", "sešdesmit", "septiņdesmit", "astoņdesmit",
+                          "deviņdesmit", "deviņdesmit deviņi"])
+        # "200: ←%%spellout-prefixed←simt[ →→];", "2000: ←%%spellout-prefixed←tūkstoš[ →→];"
+        self.assertEqual(texts("lv", ["200", "999", "2000", "2345"]),
+                         ["divsimt", "deviņsimt deviņdesmit deviņi", "divtūkstoš", "divtūkstoš trīssimt četrdesmit pieci"])
+        # %spellout-cardinal-feminine "1: viena;", "2: divas;", "3: trīs;", "4: četras;", "10: =%spellout-cardinal-masculine=;"
+        self.assertEqual(texts("lv", ["1", "2", "3", "4", "9", "11", "21", "102"], gender="feminine"),
+                         ["viena", "divas", "trīs", "četras", "deviņas", "vienpadsmit", "divdesmit viena", "simt divas"])
+        self.assertEqual(first("21", "lv", gender="masculine"), "divdesmit viens")
+        self.assertNotIn("ordinal", capabilities("lv")["forms"])
+
+    def test_lv_a_scale_word_is_singular_after_a_count_that_ends_in_one(self):
+        # "10000: ←%spellout-cardinal-masculine← tūkstoši[ →→];" writes the plural after every count. The count 21 is
+        # in the CLDR plural category one of lv, and the noun after it is singular: the lexicon gives the source.
+        self.assertEqual(texts("lv", ["10000", "21000", "22000", "111000"]),
+                         ["desmit tūkstoši", "divdesmit viens tūkstotis", "divdesmit divi tūkstoši",
+                          "simt vienpadsmit tūkstoši"])
+        # "1000000: viens miljons[ →→];", "2000000: ←%spellout-cardinal-masculine← miljoni[ →→];"
+        self.assertEqual(texts("lv", ["2000000", "21000000", "1000000000", "5000000000", "31000000000"]),
+                         ["divi miljoni", "divdesmit viens miljons", "viens miljards", "pieci miljardi",
+                          "trīsdesmit viens miljards"])
+        # the count of a scale word stays masculine in the feminine
+        self.assertEqual(first("2000000", "lv", gender="feminine"), "divi miljoni")
+
+    def test_lv_the_scale_words_above_miljards_are_the_short_scale_words(self):
+        # "1000000000000: viens biljons[ →→];" and "2000000000000: ←%spellout-cardinal-masculine← biljoni[ →→];"
+        # with «triljons» for «biljons», "1000000000000000: viens biljards[ →→];" with «kvadriljons» for «biljards»:
+        # the lexicon gives the source of each word.
+        self.assertEqual(texts("lv", ["1000000000000", "3000000000000", "21000000000000"]),
+                         ["viens triljons", "trīs triljoni", "divdesmit viens triljons"])
+        self.assertEqual(texts("lv", ["1000000000000000", "2000000000000000"]), ["viens kvadriljons", "divi kvadriljoni"])
+        # "1000000000000000000: =#,##0=;" is the digit fallback
+        self.assertEqual(capabilities("lv")["forms"]["cardinal"]["maximum"], "999999999999999999")
+        with self.assertRaises(OutOfRangeError):
+            spell("1000000000000000000", "lv")
+
+    def test_lv_a_decimal_and_a_negative_number(self):
+        # "x.x: ←← komats →→;" and "-x: mīnus →→;"
+        self.assertEqual(first("3.5", "lv"), "trīs komats pieci")
+        self.assertEqual(first("-5", "lv"), "mīnus pieci")
 
     def test_mt(self):
         # mt.xml %%spellout-cardinal-type-b-masculine, the rule set of %spellout-numbering: "11: ħdax;",
@@ -356,7 +405,7 @@ class TestReadBack(unittest.TestCase):
     """The first spelling of each value reads back to the value with tag_numbers."""
 
     def test_every_cardinal_and_gender_from_0_to_1000_reads_back(self):
-        for lang in ("eo", "lt", "mt", "sq", "sr", "sr-Latn"):
+        for lang in ("eo", "lt", "lv", "mt", "sq", "sr", "sr-Latn"):
             for gender in (None, *capabilities(lang)["forms"]["cardinal"]["genders"]):
                 with self.subTest(lang=lang, gender=gender):
                     self.assertEqual([v for v in READ_BACK if not reads_back(lang, v, gender=gender)], [])
