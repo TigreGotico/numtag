@@ -2941,17 +2941,8 @@
  },
  "sw": {
   "cardinal": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 1000",
-      "cardinal 1"
-     ],
-     "text": "elfu moja, moja",
-     "value": "1001"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 207
   },
@@ -2974,17 +2965,8 @@
    "spellings": 5
   },
   "ordinal": {
-   "examples": [
-    {
-     "read": [
-      "ordinal 1000",
-      "cardinal 1"
-     ],
-     "text": "wa elfu moja, moja",
-     "value": "1001"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 34
   }

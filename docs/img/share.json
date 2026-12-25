@@ -309,13 +309,6 @@
    "leader": false
   },
   {
-   "lang": "sw",
-   "rows": 180,
-   "rows_right": 180,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "da",
    "rows": 181,
    "rows_right": 181,
@@ -326,6 +319,13 @@
    "lang": "fi",
    "rows": 181,
    "rows_right": 181,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "sw",
+   "rows": 183,
+   "rows_right": 183,
    "share": 100.0,
    "leader": false
   },
