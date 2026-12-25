@@ -66,7 +66,16 @@ class TestLargerNumbers(unittest.TestCase):
                (1001001, "milioni moja, elfu moja na moja"),                 # 10^6 + 1000 + 1
                (1234, "elfu moja, mia mbili na thelathini na nne"),          # 1000 + 200 + 30 + 4
                (2000, "elfu mbili"),
-               (3200, "elfu tatu, mia mbili"),                               # 3000 + 200
+               (1100, "elfu moja na mia moja"),                              # 1000 + 100
+               (3200, "elfu tatu na mia mbili"),                             # 3000 + 200
+               (4500, "elfu nne na mia tano"),                               # 4 x 1000 + 5 x 100
+               (6500, "elfu sita na mia tano"),                              # 6 x 1000 + 5 x 100
+               (9900, "elfu tisa na mia tisa"),                              # 9 x 1000 + 9 x 100
+               (1101, "elfu moja, mia moja na moja"),                        # 1000 + 100 + 1
+               (2999, "elfu mbili, mia tisa na tisini na tisa"),             # 2000 + 900 + 90 + 9
+               (1002500, "milioni moja, elfu mbili na mia tano"),            # 10^6 + 2000 + 500
+               (10500, "elfu kumi, mia tano"),                               # 10 x 1000 + 500
+               (100500, "elfu mia moja, mia tano"),                          # 100 x 1000 + 500
                (10000, "elfu kumi"),                                         # 10 x 1000
                (21000, "elfu ishirini na moja"),                             # 21 x 1000
                (9999, "elfu tisa, mia tisa na tisini na tisa"),              # 9000 + 900 + 90 + 9
@@ -87,9 +96,9 @@ class TestLargerNumbers(unittest.TestCase):
                  (125, "mia moja ishirini na tano"),                         # 100 + 20 + 5, with no «na» after the hundreds
                  (250, "mia mbili hamsini"),                                 # 200 + 50
                  (999, "mia tisa tisini na tisa"),                           # 900 + 90 + 9
-                 (1100, "elfu moja na mia moja"),                            # 1000 + 100
+                 (1100, "elfu moja, mia moja"),                              # 1000 + 100
                  (1230, "elfu moja mia mbili na thelathini"),                # 1000 + 200 + 30
-                 (4500, "elfu nne na mia tano"),                             # 4 x 1000 + 5 x 100
+                 (4500, "elfu nne mia tano"),                                # 4 x 1000 + 5 x 100
                  (19340, "elfu kumi na tisa mia tatu na arobaini"),          # 19 x 1000 + 300 + 40
                  (24000, "elfu ishirini na wanne"),                          # 24 x 1000, for a noun of the class of «watu»
                  (61000, "elfu sitini na mmoja"),                            # 61 x 1000

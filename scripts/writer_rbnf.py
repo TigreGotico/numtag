@@ -154,10 +154,16 @@ GA_SEPARATOR = (f"{GA_GRAMMAR}, table 9D, p. 143: \"1,001 míle a haon\" and \"1
                 "last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. "
                 "§ 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\"")
 SW_WIKI = "Wikipedia ya Kiswahili, page «{page}» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_{file}.wikitext)"
-SW_REST = ("from 1001 to 9999 a last part below 100 follows «na», and a hundred keeps the comma of the CLDR rule \"1000: elfu ←←[, "
-           "→→];\". " + SW_WIKI.format(page="Ugaidi Kusini kwa Sahara", file="Ugaidi_Kusini_kwa_Sahara") + ": \"elfu mbili na sita "
+SW_REST = ("from 1001 to 9999 a last part below 100 and a hundred with nothing after it follow «na». A hundred with a rest keeps the "
+           "comma of the CLDR rule \"1000: elfu ←←[, →→];\". " + SW_WIKI.format(page="Ugaidi Kusini kwa Sahara", file="Ugaidi_Kusini_kwa_Sahara") + ": \"elfu mbili na sita "
            "(2006)\", \"elfu mbili na kumi na moja (2011)\". " + SW_WIKI.format(page="Elfu", file="Elfu")
            + ": \"Elfu moja na moja|1001\"")
+SW_HUNDRED = ("«na» before a hundred with nothing after it. The evidence is a teaching book and Wikipedia, and no grammar. Simba and "
+              "others 1994, Kiswahili Book for Peace Corps Tanzania, ERIC ED402737 (Papers/Languages/Niger-Congo/Bantu/Swahili/"
+              "simba1994_kiswahili_book_peace_corps_tanzania_ERIC_ED402737.pdf), p. 68: \"shilingi elfu moja na mia moja\" for prices "
+              "that add up to 1100; p. 256: \"elfu sita na mia tano\". "
+              + SW_WIKI.format(page="Elfu moja na mia moja", file="Elfu_moja_na_mia_moja") + ", on 1100. "
+              + SW_WIKI.format(page="UNAMIR", file="UNAMIR") + ": \"wanajeshi elfu nne na mia tano\", \"elfu mbili na mia tano\"")
 SW_FROM_10000 = ("the CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 "
                  "to 9 there")
 
@@ -362,8 +368,10 @@ TABLE = {
                "spellout-cardinal": [{"value": "1000", "text": "elfu ←←[→%%thousand-rest→];", "source": SW_REST},
                                      {"value": "10000", "radix": "1000", "text": "elfu ←←[, →→];", "source": SW_FROM_10000}],
                "thousand-rest": [{"value": "1", "text": "' na =%spellout-cardinal=;"},
-                                 {"value": "100", "text": "', =%spellout-cardinal=;"}]},
-           "onp_words": (r"(elfu (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))(?:,| na) (?!mia)", SW_REST),
+                                 *(rule for n in range(100, 1000, 100) for rule in (
+                                     {"value": str(n), "text": "' na =%spellout-cardinal=;", "source": SW_HUNDRED},
+                                     {"value": str(n + 1), "text": "', =%spellout-cardinal=;"}))]},
+           "onp_words": (r"(elfu (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))(?:,| na) (?!mia \w+ na )", SW_REST + ". " + SW_HUNDRED),
            "note": ("%spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which "
                     "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
                     "class")},
@@ -570,7 +578,7 @@ def block(lang: str) -> dict:
     for name in names:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
         if name in entry.get("rules", {}):
-            source = (f"{source}; the rules with a source of their own replace or join the CLDR rules" if any("source" in rule for rule in xml[name])
+            source = (f"{source}; the rules with a source of their own replace or join the CLDR rules" if name in cldr
                       else "Not a CLDR rule set. It holds the text between the thousands and the rest of a number")
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]

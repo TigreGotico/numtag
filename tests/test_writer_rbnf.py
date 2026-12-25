@@ -286,6 +286,11 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("sw", ["2006", "2011", "9099", "10001", "1001001", "1000001"]),
                          ["elfu mbili na sita", "elfu mbili na kumi na moja", "elfu tisa na tisini na tisa", "elfu kumi, moja",
                           "milioni moja, elfu moja na moja", "milioni moja, moja"])
+        # Peace Corps book, ERIC ED402737, p. 68 "elfu moja na mia moja" (1100) and p. 256 "elfu sita na mia tano" (6500);
+        # a hundred with a rest, and every hundred from 10000, keeps the CLDR comma
+        self.assertEqual(texts("sw", ["1100", "6500", "9900", "1101", "2999", "10500"]),
+                         ["elfu moja na mia moja", "elfu sita na mia tano", "elfu tisa na mia tisa", "elfu moja, mia moja na moja",
+                          "elfu mbili, mia tisa na tisini na tisa", "elfu kumi, mia tano"])
         # the count follows the scale word, and a comma stands before the next class
         self.assertEqual(texts("sw", ["125", "200", "1234", "21000", "20001", "2000000", "1000000000"]),
                          ["mia moja na ishirini na tano", "mia mbili", "elfu moja, mia mbili na thelathini na nne",
