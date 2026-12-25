@@ -4043,7 +4043,7 @@ class CitedVariants(unittest.TestCase):
 def test_first_is_the_first_spelling(name):
     rng = random.Random(5)
     top = min(10**12, int(writer_module._writer(name).spec(SpokenForm.CARDINAL, None).get("maximum", 10**12)))
-    for value in ["0", "7", "21", "100", "1001", *(str(rng.randint(0, top)) for _ in range(40))]:
+    for value in ["0", "7", "21", "100", str(min(1001, top)), *(str(rng.randint(0, top)) for _ in range(40))]:
         assert spell(value, name, first=True) == spell(value, name)[:1]
 
 
