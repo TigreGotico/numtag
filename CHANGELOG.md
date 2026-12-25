@@ -1,5 +1,29 @@
 # Changelog
 
+## [4.38.0a1](https://github.com/TigreGotico/numtag/tree/4.38.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.37.0a1...4.38.0a1)
+
+**Merged pull requests:**
+
+- feat: Arabic writer options for the decimal word, several variant names, the form before a noun and 10^18 [\#988](https://github.com/TigreGotico/numtag/pull/988) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.37.0a1](https://github.com/TigreGotico/numtag/tree/4.37.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.36.0a1...4.37.0a1)
+
+**Merged pull requests:**
+
+- feat: Irish lexicon \(ga\), a writer for the counting form from 0 to 999,999,999,999 [\#986](https://github.com/TigreGotico/numtag/pull/986) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.36.0a1](https://github.com/TigreGotico/numtag/tree/4.36.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.35.0a1...4.36.0a1)
+
+**Merged pull requests:**
+
+- feat: read and write Swahili numbers \(sw\) [\#991](https://github.com/TigreGotico/numtag/pull/991) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.35.0a1](https://github.com/TigreGotico/numtag/tree/4.35.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.1a1...4.35.0a1)
@@ -662,10 +686,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a2...1.17.0a3)
 
-**Merged pull requests:**
-
-- test: a round-trip table per language with a ceiling, and its docs page [\#664](https://github.com/TigreGotico/numtag/pull/664) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [1.17.0a2](https://github.com/TigreGotico/numtag/tree/1.17.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a1...1.17.0a2)
@@ -702,15 +722,10 @@
 **Merged pull requests:**
 
 - perf: the writer finds a rule with a bisect on the sorted bases [\#666](https://github.com/TigreGotico/numtag/pull/666) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(de\): a count glued to a fraction suffix is the denominator [\#665](https://github.com/TigreGotico/numtag/pull/665) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.1a1](https://github.com/TigreGotico/numtag/tree/1.16.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.0a1...1.16.1a1)
-
-**Merged pull requests:**
-
-- fix\(es,gl,ast\): read a cardinal with a fraction suffix in one word [\#662](https://github.com/TigreGotico/numtag/pull/662) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.0a1](https://github.com/TigreGotico/numtag/tree/1.16.0a1) (2026-12-05)
 

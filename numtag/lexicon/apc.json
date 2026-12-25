@@ -1,5 +1,5 @@
 {
-  "format_version": 38,
+  "format_version": 39,
   "extends": "ar",
   "settings": {
     "default_case": {"value": {"cardinal": "genitive"}, "source": "ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_DIALECT_DEFAULT_CASE (origin/dev f3f56a0), where every lect but ar and arb has \"oblique\": \"A grammar stands behind that default for four lects only, each giving the ‑een/‑iin forms and no ‑aan/‑uun forms: Hijazi (Omar 1975, \"itneen\", \"talaatiin\"), Gulf (Qafisheh 1970, \"'iθneen\"), Egyptian (Dirr 1904, \"etnen, itnen\") and Najdi (Ingham 1994, p. 56, \"rajjālēn itnēn\" two men); see AR_LECT_FORMS for the full references. For Levantine, Mesopotamian, Moroccan, Tunisian and Libyan no grammar has been read, and the default is extrapolated from those four.\" The oblique is the case genitive of the ar writer. SILVER: for Levantine Arabic the default is extrapolated, as the quote says; the cells of English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt) write the -īn and -ēn forms only: \"{{wikt-lang|apc|عشرين}} {{translit|apc|ʕišrīn}}\", \"{{wikt-lang|apc|ميتين}} {{translit|apc|mītēn}}\", \"{{wikt-lang|apc|ألفين}} {{translit|apc|ʾalfēn}}\""}
@@ -26,7 +26,7 @@
     {"word": "تلتعشر", "role": "ten", "value": "13", "source": "English Wikibooks, Levantine Arabic/Numbers (revision 4672979; Papers/Languages/Semitic/Arabic/wikibooks_levantine_arabic_numbers_rev4672979.wikitext): \"{{ajp-text|تلتّعشر}} t(a)lattaʕšar\" (13, before a noun). Haddad & Albright, Spoken Arabic of Palestine (1927; Papers/Languages/Semitic/Arabic/haddad_albright1927_spoken_arabic_of_palestine.pdf), pp. 20-21 §7: \"The numbers 11 to 19 take the ending ـَر when followed by a noun\""}
   ],
   "writer": {
-    "source": "Levantine Arabic (apc). ovos-number-parser, ovos_number_parser/numbers_ar.py, the table AR_LECT_FORMS (origin/dev f3f56a0), which says of each table: Levantine Arabic (ISO 639-3 apc, which absorbed ajp). Sources, all read as raw wikitext: (W) English Wikipedia \"Levantine Arabic grammar\", Numerals, revision 1368977674, a table that cites Elihai 2011 pp. 57-59 and 107-108 and Brustad & Zuniga 2019 pp. 414-415; (B) English Wikibooks \"Levantine Arabic/Numbers\", revision 4672979; (T) the English Wiktionary entries for the number words (North Levantine apc, South Levantine ajp). The forms are written without vowel marks, as in arz. The independent form of a unit is written, and the form before a noun only where a source writes it: the hundreds and 11000-19000. The hundreds 400-900 are one word, like W's 300, with the attributive unit and مية joined; B spaces them. A number no source gives keeps its literary word, and so do 4-7, 9, 10, 20, 40, 50, 60, 70 and 90, which are spelled alike. No apc source gives a million word, so the millions keep the literary word. The table of English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt) holds the cited cells of W; English Wikibooks, Levantine Arabic/Numbers (revision 4672979; Papers/Languages/Semitic/Arabic/wikibooks_levantine_arabic_numbers_rev4672979.wikitext) holds those of B. SILVER: no saved file holds the Wiktionary entries (T). The block holds the rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar",
+    "source": "Levantine Arabic (apc). ovos-number-parser, ovos_number_parser/numbers_ar.py, the table AR_LECT_FORMS (origin/dev f3f56a0), which says of each table: Levantine Arabic (ISO 639-3 apc, which absorbed ajp). Sources, all read as raw wikitext: (W) English Wikipedia \"Levantine Arabic grammar\", Numerals, revision 1368977674, a table that cites Elihai 2011 pp. 57-59 and 107-108 and Brustad & Zuniga 2019 pp. 414-415; (B) English Wikibooks \"Levantine Arabic/Numbers\", revision 4672979; (T) the English Wiktionary entries for the number words (North Levantine apc, South Levantine ajp). The forms are written without vowel marks, as in arz. The independent form of a unit is written, and the form before a noun only where a source writes it: the hundreds and 11000-19000. The hundreds 400-900 are one word, like W's 300, with the attributive unit and مية joined; B spaces them. A number no source gives keeps its literary word, and so do 4-7, 9, 10, 20, 40, 50, 60, 70 and 90, which are spelled alike. No apc source gives a million word, so the millions keep the literary word. The table of English Wikipedia, Levantine Arabic grammar (revision 1368977674; Papers/Languages/Semitic/Arabic/levantine_arabic_grammar_enwiki_rev1368977674.txt) holds the cited cells of W; English Wikibooks, Levantine Arabic/Numbers (revision 4672979; Papers/Languages/Semitic/Arabic/wikibooks_levantine_arabic_numbers_rev4672979.wikitext) holds those of B. SILVER: no saved file holds the Wiktionary entries (T). The block holds the rule sets of ar that the table changes; the forms, the ordinals and the fractions are those of ar. The spelling named attributive is for the numbers 3 to 19 alone, and the block holds the forms of ar with that spelling as the last one of each list of the cardinal form",
     "rulesets": {
       "unit-m-lect": {"source": "Levantine Arabic (apc): the rule set unit-m of ar, with the words of the table: 2 «تنين» (W \"تنين tnēn\"; B \"تنين tnēn\"; T تنين apc and ajp {{apc-numeral|g=m|tr=tnēn|f=تنتين}}); 3 «تلاتة» (W \"تلاتة talāte (South), تلاتة tlēte (North)\"; B \"تلاتة tlāte (N) talāte (S)\"); 8 «تمانية» (W \"تمانية tamānye (South), تمانة tmēne (North)\"; B \"تمانية / تمانة\"; T تمانية ajp tamanye. The South spelling ships)", "rules": [
         {"value": "1", "text": "واحد;"},
@@ -492,7 +492,7 @@
         {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-lect→];"}
       ]},
-      "cardinal-m": {"source": "Levantine Arabic (apc): the rule set cardinal-m of ar. It calls below-1000-mm-lect, count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m": {"source": "Levantine Arabic (apc): the rule set cardinal-m of ar. It calls below-1000-mm-lect, count-attributive-lect, trillions-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -515,9 +515,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-joined of ar. It calls below-1000-mm-joined-lect, count-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-joined of ar. It calls below-1000-mm-joined-lect, count-joined-attributive-lect, trillions-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-joined-lect=;"},
@@ -540,9 +541,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-m-cldr-scale of ar. It calls below-1000-mm-lect, count-attributive-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-m-cldr-scale of ar. It calls below-1000-mm-lect, count-attributive-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -557,9 +559,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia of ar. It calls below-1000-mm-maia-lect, count-maia-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia of ar. It calls below-1000-mm-maia-lect, count-maia-attributive-lect, trillions-maia-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
@@ -582,9 +585,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-attributive-lect, trillions-maia-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-joined-lect=;"},
@@ -607,9 +611,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-cldr-scale of ar. It calls below-1000-mm-maia-lect, count-maia-attributive-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-cldr-scale of ar. It calls below-1000-mm-maia-lect, count-maia-attributive-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
@@ -624,9 +629,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f": {"source": "Levantine Arabic (apc): the rule set cardinal-f of ar. It calls below-1000-ff-lect, count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f": {"source": "Levantine Arabic (apc): the rule set cardinal-f of ar. It calls below-1000-ff-lect, count-attributive-lect, trillions-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -649,9 +655,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-joined of ar. It calls below-1000-ff-joined-lect, count-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-joined of ar. It calls below-1000-ff-joined-lect, count-joined-attributive-lect, trillions-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-joined-lect=;"},
@@ -674,9 +681,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-scale of ar. It calls below-1000-ff-lect, count-attributive-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-scale of ar. It calls below-1000-ff-lect, count-attributive-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -691,9 +699,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-units": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-units of ar. It calls below-1000-fm-lect, count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-units": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-units of ar. It calls below-1000-fm-lect, count-attributive-lect, trillions-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-lect=;"},
@@ -716,9 +725,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-cldr-units-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-units-cldr-scale of ar. It calls below-1000-fm-lect, count-attributive-lect, count-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-cldr-units-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-cldr-units-cldr-scale of ar. It calls below-1000-fm-lect, count-attributive-lect, count-lect, trillions-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-lect=;"},
@@ -733,9 +743,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia of ar. It calls below-1000-ff-maia-lect, count-maia-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia of ar. It calls below-1000-ff-maia-lect, count-maia-attributive-lect, trillions-maia-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
@@ -758,9 +769,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-attributive-lect, trillions-maia-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-joined-lect=;"},
@@ -783,9 +795,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-scale of ar. It calls below-1000-ff-maia-lect, count-maia-attributive-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-scale of ar. It calls below-1000-ff-maia-lect, count-maia-attributive-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
@@ -800,9 +813,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-units": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-units of ar. It calls below-1000-fm-maia-lect, count-maia-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-units": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-units of ar. It calls below-1000-fm-maia-lect, count-maia-attributive-lect, trillions-maia-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-maia-lect=;"},
@@ -825,9 +839,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-cldr-units-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-units-cldr-scale of ar. It calls below-1000-fm-maia-lect, count-maia-attributive-lect, count-maia-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-cldr-units-cldr-scale": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-cldr-units-cldr-scale of ar. It calls below-1000-fm-maia-lect, count-maia-attributive-lect, count-maia-lect, trillions-maia-cldr-scale-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-fm-maia-lect=;"},
@@ -842,9 +857,10 @@
         {"value": "1000000000000", "text": "ترليون[ و→→];"},
         {"value": "2000000000000", "text": "←%count-maia-lect← ترليون[ و→→];"},
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
-        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"}
+        {"value": "2000000000000000", "text": "←%count-maia-lect← كوادرليون[ و→→];"},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-cldr-scale-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-o of ar. It calls below-1000-mm-o-lect, count-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-o of ar. It calls below-1000-mm-o-lect, count-o-attributive-lect, trillions-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-o-lect=;"},
@@ -867,9 +883,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-attributive-lect, trillions-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-joined-o-lect=;"},
@@ -892,9 +909,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-attributive-lect, trillions-maia-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-o-lect=;"},
@@ -917,9 +935,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-attributive-lect, trillions-maia-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-maia-joined-o-lect=;"},
@@ -942,9 +961,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-o of ar. It calls below-1000-ff-o-lect, count-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-o of ar. It calls below-1000-ff-o-lect, count-o-attributive-lect, trillions-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-o-lect=;"},
@@ -967,9 +987,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-attributive-lect, trillions-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-joined-o-lect=;"},
@@ -992,9 +1013,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-attributive-lect, trillions-maia-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-o-lect=;"},
@@ -1017,9 +1039,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-attributive-lect, trillions-maia-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-maia-joined-o-lect=;"},
@@ -1042,9 +1065,10 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-yaa": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa of ar. It calls below-1000-mm-lect, count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa of ar. It calls below-1000-mm-lect, count-attributive-lect, trillions-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-lect=;"},
@@ -1067,9 +1091,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-yaa": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa of ar. It calls below-1000-ff-lect, count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-joined of ar. It calls below-1000-mm-joined-lect, count-joined-attributive-lect, trillions-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-maia of ar. It calls below-1000-mm-maia-lect, count-maia-attributive-lect, trillions-maia-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-maia-joined of ar. It calls below-1000-mm-maia-joined-lect, count-maia-joined-attributive-lect, trillions-maia-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa of ar. It calls below-1000-ff-lect, count-attributive-lect, trillions-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-lect=;"},
@@ -1092,9 +1195,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-m-yaa-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-o of ar. It calls below-1000-mm-o-lect, count-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-f-yaa-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-joined of ar. It calls below-1000-ff-joined-lect, count-joined-attributive-lect, trillions-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-maia of ar. It calls below-1000-ff-maia-lect, count-maia-attributive-lect, trillions-maia-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-joined": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-maia-joined of ar. It calls below-1000-ff-maia-joined-lect, count-maia-joined-attributive-lect, trillions-maia-joined-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفان[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونان[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "ملياران[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونان[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونان[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-o of ar. It calls below-1000-mm-o-lect, count-o-attributive-lect, trillions-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-mm-o-lect=;"},
@@ -1117,9 +1299,88 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
       ]},
-      "cardinal-f-yaa-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-o of ar. It calls below-1000-ff-o-lect, count-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+      "cardinal-m-yaa-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-joined-o of ar. It calls below-1000-mm-joined-o-lect, count-joined-o-attributive-lect, trillions-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-maia-o of ar. It calls below-1000-mm-maia-o-lect, count-maia-o-attributive-lect, trillions-maia-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-m-yaa-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-yaa-maia-joined-o of ar. It calls below-1000-mm-maia-joined-o-lect, count-maia-joined-o-attributive-lect, trillions-maia-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-mm-maia-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-o of ar. It calls below-1000-ff-o-lect, count-o-attributive-lect, trillions-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
         {"value": "-x", "text": "ناقص →→;"},
         {"value": "0", "text": "صفر;"},
         {"value": "1", "text": "=%below-1000-ff-o-lect=;"},
@@ -1142,7 +1403,228 @@
         {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
         {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
         {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
-        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000}
+        {"value": "11000000000000000", "text": "←%count-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-joined-o of ar. It calls below-1000-ff-joined-o-lect, count-joined-o-attributive-lect, trillions-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-joined-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-maia-o of ar. It calls below-1000-ff-maia-o-lect, count-maia-o-attributive-lect, trillions-maia-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "cardinal-f-yaa-maia-joined-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-yaa-maia-joined-o of ar. It calls below-1000-ff-maia-joined-o-lect, count-maia-joined-o-attributive-lect, trillions-maia-joined-o-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "-x", "text": "ناقص →→;"},
+        {"value": "0", "text": "صفر;"},
+        {"value": "1", "text": "=%below-1000-ff-maia-joined-o-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "ألفين[ و→→];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "مليونين[ و→→];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "مليارين[ و→→];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000},
+        {"value": "1000000000000", "text": "تريليون[ و→→];"},
+        {"value": "2000000000000", "text": "تريليونين[ و→→];"},
+        {"value": "3000000000000", "text": "←%unit-m-nouns-lect← تريليونات[ و→→];"},
+        {"value": "11000000000000", "text": "←%count-maia-joined-o-attributive-lect← تريليون[ و→→];", "radix": 1000000000000},
+        {"value": "1000000000000000", "text": "كوادرليون[ و→→];"},
+        {"value": "2000000000000000", "text": "كوادرليونين[ و→→];"},
+        {"value": "3000000000000000", "text": "←%unit-m-nouns-lect← كوادرليونات[ و→→];"},
+        {"value": "11000000000000000", "text": "←%count-maia-joined-o-attributive-lect← كوادرليون[ و→→];", "radix": 1000000000000000},
+        {"value": "1000000000000000000", "text": "←%trillions-maia-joined-o-lect← تريليون[ و→→];", "radix": 1000000000000}
+      ]},
+      "trillions-lect": {"source": "Levantine Arabic (apc): the rule set trillions of ar. It calls count-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-joined-lect": {"source": "Levantine Arabic (apc): the rule set trillions-joined of ar. It calls count-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-joined-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-cldr-scale-lect": {"source": "Levantine Arabic (apc): the rule set trillions-cldr-scale of ar. It calls count-attributive-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "←%count-attributive-lect← مليون[ و→→];"},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "←%count-attributive-lect← مليار[ و→→];"}
+      ]},
+      "trillions-maia-lect": {"source": "Levantine Arabic (apc): the rule set trillions-maia of ar. It calls count-maia-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-joined-lect": {"source": "Levantine Arabic (apc): the rule set trillions-maia-joined of ar. It calls count-maia-joined-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-joined-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونان و→→|مليونا];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[ملياران و→→|مليارا];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-cldr-scale-lect": {"source": "Levantine Arabic (apc): the rule set trillions-maia-cldr-scale of ar. It calls count-maia-attributive-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفان و→→|ألفا];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "←%count-maia-attributive-lect← مليون[ و→→];"},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "←%count-maia-attributive-lect← مليار[ و→→];"}
+      ]},
+      "trillions-o-lect": {"source": "Levantine Arabic (apc): the rule set trillions-o of ar. It calls count-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-o-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-o-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-joined-o-lect": {"source": "Levantine Arabic (apc): the rule set trillions-joined-o of ar. It calls count-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-joined-o-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-o-lect": {"source": "Levantine Arabic (apc): the rule set trillions-maia-o of ar. It calls count-maia-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-o-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-o-attributive-lect← مليار[ و→→];", "radix": 1000000000}
+      ]},
+      "trillions-maia-joined-o-lect": {"source": "Levantine Arabic (apc): the rule set trillions-maia-joined-o of ar. It calls count-maia-joined-o-attributive-lect, unit-m-nouns-lect, unit-m-thousands-lect", "rules": [
+        {"value": "1", "text": "=%count-maia-joined-o-attributive-lect=;"},
+        {"value": "1000", "text": "ألف[ و→→];"},
+        {"value": "2000", "text": "[ألفين و→→|ألفي];"},
+        {"value": "3000", "text": "←%unit-m-thousands-lect← آلاف[ و→→];"},
+        {"value": "11000", "text": "←%count-maia-joined-o-attributive-lect← ألف[ و→→];", "radix": 1000},
+        {"value": "1000000", "text": "مليون[ و→→];"},
+        {"value": "2000000", "text": "[مليونين و→→|مليوني];"},
+        {"value": "3000000", "text": "←%unit-m-nouns-lect← ملايين[ و→→];"},
+        {"value": "11000000", "text": "←%count-maia-joined-o-attributive-lect← مليون[ و→→];", "radix": 1000000},
+        {"value": "1000000000", "text": "مليار[ و→→];"},
+        {"value": "2000000000", "text": "[مليارين و→→|ملياري];"},
+        {"value": "3000000000", "text": "←%unit-m-nouns-lect← مليارات[ و→→];"},
+        {"value": "11000000000", "text": "←%count-maia-joined-o-attributive-lect← مليار[ و→→];", "radix": 1000000000}
       ]},
       "unit-m-thousands-lect": {"source": "Levantine Arabic (apc): the rule set unit-m of ar, with the words of the table: 3000 «تلتة آلاف» (W \"تلتة آلاف t(a)latt‿ālāf\"; B \"تلت آلاف t(a)lat t-ālāf\")", "rules": [
         {"value": "1", "text": "واحد;"},
@@ -1309,8 +1791,37 @@
         {"value": "700", "text": "سبعمية[ و→%below-100-mm-o-attributive-lect→];"},
         {"value": "800", "text": "تمنمية[ و→%below-100-mm-o-attributive-lect→];"},
         {"value": "900", "text": "تسعمية[ و→%below-100-mm-o-attributive-lect→];"}
+      ]},
+      "cardinal-m-attributive": {"source": "Levantine Arabic (apc): the rule set cardinal-m, and from 3 the rule set unit-m-nouns-lect, from 11 the rule set teen-m-attributive-lect, up to 19. Cowell, A Reference Grammar of Syrian Arabic (1964; Papers/Languages/Semitic/Arabic/cowell1964_p170_numeral_construct_forms.jpg), p. 170, \"Numeral construct forms\": \"The cardinal numerals between three and nineteen have special kinds of construct forms.\" The table gives the absolute form and the construct form, here with ʕ and ʔ for the two letters that the page prints for them: tlāte, tlətt (\"Pal. and Leb.: tlatt\"); ʔarbʕa, ʔarbaʕ; xamse, xams; sətte, sətt; sabʕa, sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r; ʔidaʕ(ə)š or ḥdaʕ(ə)š, ʔidaʕšar, ḥdaʕšar; ṭnaʕ(ə)š, ṭnaʕšar; tləṭṭaʕ(ə)š, tləṭṭaʕšar; ʔarba(ʕ)ṭaʕ(ə)š, ʔarba(ʕ)ṭaʕšar; xamsṭaʕ(ə)š, xamsṭaʕšar; ṣəṭṭaʕ(ə)š, ṣəṭṭaʕšar; saba(ʕ)ṭaʕ(ə)š, saba(ʕ)ṭaʕšar; tmənṭaʕ(ə)š, tmənṭaʕšar; təsa(ʕ)ṭaʕ(ə)š, təsa(ʕ)ṭaʕšar. The page has no Arabic letters: the spellings are those of the rule sets of the words. A part word is a noun too: p. 318 has \"tlatt ərbāʕ 'three fourths'\"", "rules": [
+        {"value": "-x", "text": "ناقص →%cardinal-m→;"},
+        {"value": "0", "text": "=%cardinal-m=;"},
+        {"value": "3", "text": "=%unit-m-nouns-lect=;"},
+        {"value": "11", "text": "=%teen-m-attributive-lect=;"},
+        {"value": "20", "text": "=%cardinal-m=;"}
+      ]},
+      "cardinal-f-attributive": {"source": "Levantine Arabic (apc): the rule set cardinal-f, and from 3 the rule set unit-m-nouns-lect, from 11 the rule set teen-m-attributive-lect, up to 19. Cowell, A Reference Grammar of Syrian Arabic (1964; Papers/Languages/Semitic/Arabic/cowell1964_p170_numeral_construct_forms.jpg), p. 170, \"Numeral construct forms\": \"The cardinal numerals between three and nineteen have special kinds of construct forms.\" The table gives the absolute form and the construct form, here with ʕ and ʔ for the two letters that the page prints for them: tlāte, tlətt (\"Pal. and Leb.: tlatt\"); ʔarbʕa, ʔarbaʕ; xamse, xams; sətte, sətt; sabʕa, sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r; ʔidaʕ(ə)š or ḥdaʕ(ə)š, ʔidaʕšar, ḥdaʕšar; ṭnaʕ(ə)š, ṭnaʕšar; tləṭṭaʕ(ə)š, tləṭṭaʕšar; ʔarba(ʕ)ṭaʕ(ə)š, ʔarba(ʕ)ṭaʕšar; xamsṭaʕ(ə)š, xamsṭaʕšar; ṣəṭṭaʕ(ə)š, ṣəṭṭaʕšar; saba(ʕ)ṭaʕ(ə)š, saba(ʕ)ṭaʕšar; tmənṭaʕ(ə)š, tmənṭaʕšar; təsa(ʕ)ṭaʕ(ə)š, təsa(ʕ)ṭaʕšar. The page has no Arabic letters: the spellings are those of the rule sets of the words. A part word is a noun too: p. 318 has \"tlatt ərbāʕ 'three fourths'\"", "rules": [
+        {"value": "-x", "text": "ناقص →%cardinal-f→;"},
+        {"value": "0", "text": "=%cardinal-f=;"},
+        {"value": "3", "text": "=%unit-m-nouns-lect=;"},
+        {"value": "11", "text": "=%teen-m-attributive-lect=;"},
+        {"value": "20", "text": "=%cardinal-f=;"}
+      ]},
+      "cardinal-m-attributive-o": {"source": "Levantine Arabic (apc): the rule set cardinal-m-o, and from 3 the rule set unit-m-nouns-lect, from 11 the rule set teen-m-attributive-lect, up to 19. Cowell, A Reference Grammar of Syrian Arabic (1964; Papers/Languages/Semitic/Arabic/cowell1964_p170_numeral_construct_forms.jpg), p. 170, \"Numeral construct forms\": \"The cardinal numerals between three and nineteen have special kinds of construct forms.\" The table gives the absolute form and the construct form, here with ʕ and ʔ for the two letters that the page prints for them: tlāte, tlətt (\"Pal. and Leb.: tlatt\"); ʔarbʕa, ʔarbaʕ; xamse, xams; sətte, sətt; sabʕa, sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r; ʔidaʕ(ə)š or ḥdaʕ(ə)š, ʔidaʕšar, ḥdaʕšar; ṭnaʕ(ə)š, ṭnaʕšar; tləṭṭaʕ(ə)š, tləṭṭaʕšar; ʔarba(ʕ)ṭaʕ(ə)š, ʔarba(ʕ)ṭaʕšar; xamsṭaʕ(ə)š, xamsṭaʕšar; ṣəṭṭaʕ(ə)š, ṣəṭṭaʕšar; saba(ʕ)ṭaʕ(ə)š, saba(ʕ)ṭaʕšar; tmənṭaʕ(ə)š, tmənṭaʕšar; təsa(ʕ)ṭaʕ(ə)š, təsa(ʕ)ṭaʕšar. The page has no Arabic letters: the spellings are those of the rule sets of the words. A part word is a noun too: p. 318 has \"tlatt ərbāʕ 'three fourths'\"", "rules": [
+        {"value": "-x", "text": "ناقص →%cardinal-m-o→;"},
+        {"value": "0", "text": "=%cardinal-m-o=;"},
+        {"value": "3", "text": "=%unit-m-nouns-lect=;"},
+        {"value": "11", "text": "=%teen-m-attributive-lect=;"},
+        {"value": "20", "text": "=%cardinal-m-o=;"}
+      ]},
+      "cardinal-f-attributive-o": {"source": "Levantine Arabic (apc): the rule set cardinal-f-o, and from 3 the rule set unit-m-nouns-lect, from 11 the rule set teen-m-attributive-lect, up to 19. Cowell, A Reference Grammar of Syrian Arabic (1964; Papers/Languages/Semitic/Arabic/cowell1964_p170_numeral_construct_forms.jpg), p. 170, \"Numeral construct forms\": \"The cardinal numerals between three and nineteen have special kinds of construct forms.\" The table gives the absolute form and the construct form, here with ʕ and ʔ for the two letters that the page prints for them: tlāte, tlətt (\"Pal. and Leb.: tlatt\"); ʔarbʕa, ʔarbaʕ; xamse, xams; sətte, sətt; sabʕa, sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r; ʔidaʕ(ə)š or ḥdaʕ(ə)š, ʔidaʕšar, ḥdaʕšar; ṭnaʕ(ə)š, ṭnaʕšar; tləṭṭaʕ(ə)š, tləṭṭaʕšar; ʔarba(ʕ)ṭaʕ(ə)š, ʔarba(ʕ)ṭaʕšar; xamsṭaʕ(ə)š, xamsṭaʕšar; ṣəṭṭaʕ(ə)š, ṣəṭṭaʕšar; saba(ʕ)ṭaʕ(ə)š, saba(ʕ)ṭaʕšar; tmənṭaʕ(ə)š, tmənṭaʕšar; təsa(ʕ)ṭaʕ(ə)š, təsa(ʕ)ṭaʕšar. The page has no Arabic letters: the spellings are those of the rule sets of the words. A part word is a noun too: p. 318 has \"tlatt ərbāʕ 'three fourths'\"", "rules": [
+        {"value": "-x", "text": "ناقص →%cardinal-f-o→;"},
+        {"value": "0", "text": "=%cardinal-f-o=;"},
+        {"value": "3", "text": "=%unit-m-nouns-lect=;"},
+        {"value": "11", "text": "=%teen-m-attributive-lect=;"},
+        {"value": "20", "text": "=%cardinal-f-o=;"}
       ]}
     },
-    "decimal": {"word": "فاصلة", "places": 3, "read": "digits", "source": "Maknuune v1.0.1, modern Palestinian (Papers/Languages/Semitic/Arabic/maknuune-v1.0.1_palestinian_lexicon.tsv), row 24104 \"فَاصْلِة\" (NOUN:FS), gloss \"comma\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals of a Levantine number"}
+    "decimal": {"word": "فاصلة", "places": 3, "read": "digits", "source": "Maknuune v1.0.1, modern Palestinian (Papers/Languages/Semitic/Arabic/maknuune-v1.0.1_palestinian_lexicon.tsv), row 24104 \"فَاصْلِة\" (NOUN:FS), gloss \"comma\". SILVER: each digit after the word reads as one cardinal; no saved source spells the decimals of a Levantine number"},
+    "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "case": {"nominative": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "genitive": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "accusative": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}}, "maximum": "999999999999999999999999", "scale": {"long": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "case": {"nominative": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}, {"ruleset": "cardinal-f-cldr-units", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-cldr-units-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-f-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-maia-cldr-units-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m", "reason": "standard"}, {"ruleset": "cardinal-m-cldr-scale", "reason": "variant_spelling"}, {"ruleset": "cardinal-m-maia", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-maia-cldr-scale", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "genitive": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}, "accusative": {"masculine": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "feminine": [{"ruleset": "cardinal-f-o", "reason": "standard"}, {"ruleset": "cardinal-f-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-f-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-f-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-f-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-f-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-f-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-f-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-f-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}], "variants": [{"ruleset": "cardinal-m-o", "reason": "standard"}, {"ruleset": "cardinal-m-maia-o", "reason": "variant_spelling", "names": ["alif"]}, {"ruleset": "cardinal-m-joined-o", "reason": "variant_spelling", "names": ["joined"]}, {"ruleset": "cardinal-m-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif"]}, {"ruleset": "cardinal-m-yaa-o", "reason": "variant_spelling", "names": ["yaa"]}, {"ruleset": "cardinal-m-yaa-maia-o", "reason": "variant_spelling", "names": ["alif", "yaa"]}, {"ruleset": "cardinal-m-yaa-joined-o", "reason": "variant_spelling", "names": ["joined", "yaa"]}, {"ruleset": "cardinal-m-yaa-maia-joined-o", "reason": "variant_spelling", "names": ["joined", "alif", "yaa"]}, {"ruleset": "cardinal-m-attributive-o", "reason": "variant_spelling", "names": ["attributive"], "whole_only": true}]}}, "maximum": "999999999999"}}}, "ordinal": {"variants": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare", "reason": "variant_spelling"}]}, "case": {"nominative": {"masculine": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}]}, "genitive": {"masculine": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f-o", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}]}, "accusative": {"masculine": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f-o", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}]}}, "minimum": "1", "maximum": "999999999999999999", "scale": {"long": {"variants": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "gender": {"masculine": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare", "reason": "variant_spelling"}]}, "case": {"nominative": {"masculine": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare", "reason": "variant_spelling"}]}, "genitive": {"masculine": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f-o", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}]}, "accusative": {"masculine": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}], "feminine": [{"ruleset": "ordinal-big-f-o", "reason": "standard"}, {"ruleset": "ordinal-big-f-bare-o", "reason": "variant_spelling"}], "variants": [{"ruleset": "ordinal-big-m-o", "reason": "standard"}, {"ruleset": "ordinal-big-m-bare-o", "reason": "variant_spelling"}]}}, "minimum": "1", "maximum": "999999999999"}}}}
   }
 }

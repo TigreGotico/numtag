@@ -175,6 +175,16 @@ def _issue_982(lang: str, text: str) -> bool:
     return lang == "ko" and KO_LONE_DIGIT.search(text) is not None
 
 
+def _issue_985(lang: str, text: str) -> bool:
+    """A comma before a last part below 100 gives two numbers, a wrong value for "elfu kumi, moja" (10001): a list looks the same."""
+    return lang == "sw" and bool(re.search(r", (?!mia\b|elfu\b|\w+lioni\b)", text))
+
+
+def _sw_no_count(lang: str, text: str) -> bool:
+    """A Swahili scale word above "elfu" needs a count. The ordinal particle "wa" and the comma between two classes are no number."""
+    return lang == "sw" and text in (",", "milioni", "bilioni", "trilioni", "kvadrilioni", "wa")
+
+
 def _lv_prefix(lang: str, text: str) -> bool:
     """The CLDR lv rule set %%spellout-prefixed holds the unit stems that a rule joins to "padsmit", "desmit", "simt" or
     "tūkstoš" ("div" in "divdesmit"): a stem is no word by itself."""
@@ -184,6 +194,7 @@ def _lv_prefix(lang: str, text: str) -> bool:
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
     "ko": (_issue_982,),
+    "sw": (_issue_985,),
 }
 
 UNREAD_WORD_SKIPS = {
@@ -200,6 +211,7 @@ UNREAD_WORD_SKIPS = {
     "pt": (_issue_305,),
     "ro": (_issue_329,),
     "sv": (_sv_fused,),
+    "sw": (_sw_no_count,),
 }
 
 ORDINAL_SKIPS = {
@@ -212,6 +224,7 @@ ORDINAL_SKIPS = {
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
+    "sw": (_issue_985,),
 }
 
 
@@ -622,17 +635,17 @@ class TestGolden(unittest.TestCase):
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
         # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        # A writer of scripts/writer_rbnf.py has the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
+        # ko and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
         # 1301 ordinals where ovos-number-parser has an ordinal.
         counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602,
-                "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "th": 2602}
+        rbnf = {"af": 2602, "am": 2602, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602,
+                "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
         self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
-        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301)
+        self.assertEqual(len(golden_writers.stored()), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 2602)
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
@@ -2915,14 +2928,15 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(self.say("2000000000000000", "feminine"), "كوادرليونان")
         self.assertEqual([s.text for s in spell("2000000000000000", "ar", case="genitive")][0], "كوادرليونين")
 
-    def test_the_limit_is_below_a_quintillion(self):
-        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18, so the words stop at 10^18 - 1
+    def test_the_words_of_cldr_stop_below_a_quintillion(self):
+        # CLDR RBNF ar writes "1000000000000000000: =#,##0=;" from 10^18: the ordinals stop there, and the cardinals
+        # count the trillions up to 10^24 - 1 (tests/test_writer_ar_options.py)
         nines = "تسع مئة وتسعة وتسعون"
         self.assertEqual(self.say("999999999999999999"), " و".join(
             f"{nines} {group}" for group in ("كوادرليون", "ترليون", "مليار", "مليون", "ألف")) + " و" + nines)
         with self.assertRaises(OutOfRangeError):
-            spell("1000000000000000000", "ar")
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 18)
+            spell("1000000000000000000", "ar", form=SpokenForm.ORDINAL)
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["maximum"], "9" * 24)
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["maximum"], "9" * 18)
 
     def test_the_long_scale_stops_at_the_trillion(self):
@@ -4137,7 +4151,7 @@ class TestLevantine(unittest.TestCase):
         for tag in ("apc", "apc-SY", "apc-PS", "ajp"):
             self.assertEqual(numtag.revision(tag), numtag.revision("apc"), tag)
         self.assertNotEqual(numtag.revision("ar-SY"), numtag.revision("apc"))
-        self.assertEqual(self.say(12, "apc-SY"), ["تنعش"])
+        self.assertEqual(self.say(12, "apc-SY"), ["تنعش", "تنعشر"])
 
     def test_every_spelling_reads_back(self):
         for value in list(range(2200)) + [2341, 3000, 10000, 11000, 21000, 100000, 3500000, 8000000, 11000000, 13000000,

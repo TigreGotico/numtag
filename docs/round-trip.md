@@ -10,7 +10,7 @@ see: api.md, languages/index.md
 
 This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`.
 
-![In 32 of 69 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 33 of 70 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -59,18 +59,18 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
 | bn | 237/237 (1 not written) | 35/35 | 96/96 | 6/6 | 0/5 |
 | mwr | 316/316 | 112/112 | 86/86 | 20/20 | 9/9 |
-| acw | 222/222 | 60/66 | 82/87 | 4/4 | 5/5 |
-| aeb | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| acw | 222/222 | 60/66 | 82/87 | 8/8 | 6/6 |
+| aeb | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | af | no reader | | | | |
-| afb | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| afb | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | am | no reader | | | | |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
-| apc | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
-| ar | 309/309 | 60/66 | 82/87 | 4/4 | 6/6 |
-| arq | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
-| ars | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
-| ary | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
-| arz | 208/208 | 60/66 | 82/87 | 4/4 | 5/5 |
+| apc | 225/225 | 60/66 | 123/128 | 4/4 | 5/5 |
+| ar | 309/309 | 60/66 | 82/87 | 8/8 | 7/7 |
+| arq | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
+| ars | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
+| ary | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
+| arz | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | ast | 208/208 | 54/54 | 82/82 | 7/7 | 5/5 |
 | az | 207/207 | 34/34 | 81/83 | 5/5 | 5/5 |
 | bg | 305/305 | 34/34 | 69/69 (37 not written) | 5/5 | 6/6 |
@@ -91,6 +91,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | fr-BE | 319/319 | 38/38 | 81/82 | 6/6 | 6/6 |
 | fr-CH | 340/340 | 38/38 | 81/82 | 6/6 | 6/6 |
 | fy | 207/207 | 34/34 | 82/82 (2 not written) | 6/6 | 5/5 |
+| ga | no reader | | | | |
 | gl | 207/207 | 34/34 | 81/82 | 8/8 | 6/6 |
 | he | 215/215 | 57/57 (1 not written) | 82/82 | 6/6 | 5/5 |
 | hr | 352/352 | 34/34 | 46/46 (36 not written) | 4/4 | 6/6 |
@@ -106,7 +107,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | lv | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
-| mt | 238/244 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
+| mt | 238/244 | none (34 not written) | none (82 not written) | 4/4 | 7/7 |
 | mwl | 207/207 | 16/16 (24 not written) | 85/85 | 4/4 | 5/5 |
 | my | no reader | | | | |
 | nb | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |
@@ -122,6 +123,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | sr | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
 | sr-Latn | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
+| sw | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
 | th | no reader | | | | |
 | tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
 | uk | 207/207 | 34/34 | 45/45 (37 not written) | 4/4 | 5/5 |

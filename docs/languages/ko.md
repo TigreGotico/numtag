@@ -85,7 +85,7 @@ A native ten takes a native unit. So "열이" is "ten" and a particle, and not 1
 
 The end of a number word can also be a common word, and the lexicon decides it by a rule:
 
-- "한" after a scale word is 1 before a unit noun such as "명": "천한 명" is 1001. It is also the end of a verb or an adjective in "하다", so "구경한 영화" (a film that I saw) and "천한 신분" (a low rank) hold no number. "만두" (dumpling) follows the same rule.
+- "한" after a scale word is 1 before a unit noun such as "명": "천한 명" is 1001. It is also the end of a verb or an adjective in "하다", so "구경한 영화" (a film that I saw) and "천한 신분" (a low rank) hold no number. "구조한", "구경한", "오만한" and "일조한" are words before every noun. "만두" (dumpling) follows the same rule.
 - "이" after a scale word or after "점" is 2 before a unit noun. It is also the particle of the subject, so "오천만이 산다" (50 million live there) reads with 0.4.
 - "세" after "백" is 3 before a unit noun and in "백세 번째" (103rd). In a sentence it is the unit noun for years of age, so "백세 시대" holds no number.
 
@@ -116,10 +116,11 @@ Before an age in two digits, "만" is the word for full years: "만 18세" holds
 - An amount that is not exact reads as a number: "30여만 명" (some 300000) reads 30 and "10만여 명" (over 100000) reads 100000. The range "3~5만 원" reads 3 and 50000.
 - "십이" and "오십이" can be 12 and 52, or 10 and 50 with the particle "이". They read 12 and 52 with the confidence 1.0, also in "오십이 넘은" (over fifty).
 - A native ten with a particle gives no number: "일흔이 넘은" (over seventy).
-- "만" before an age in words or in one digit is not read as "full": "만 이십 세" reads 10020, "만 열여덟 살" reads 10018, and "만 5세" reads 10000 (0.4) and 5.
+- "만" before an age in words or in one digit is not read as "full": "만 이십 세" reads 10020, "만 열여덟 살" reads 10018, and "만 5세" reads 10000 (0.4) and 5. "만 30원" (10030 won) reads 30, because "만" before two digits is the word for full years.
+- "마이너스 만 이" (-10002) reads -10000. "천한 살" (1001 years of age) gives no number, and "3천사람" (3000 people, with no space) reads 3.
 - Fractions and the half ("반") are not in the lexicon. `spell("1/3", "ko")` raises `UnsupportedFormError`.
 
 [../known-defects.md](../known-defects.md) lists wrong Korean readings and spellings, with their issues. The list is not complete.
 
 ---
-[← Japanese](ja.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)
+[← Japanese](ja.md) · [Home](../index.md) · [Swahili →](sw.md)
