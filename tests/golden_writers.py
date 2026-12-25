@@ -9,6 +9,7 @@ cited source gives.
 """
 import gzip
 import json
+import re
 from decimal import Decimal
 from functools import cache
 from pathlib import Path
@@ -34,9 +35,11 @@ def digit_string(number) -> str:
     return "0" if text == "-0" else text
 
 
-def stored() -> list[dict]:
+def stored(lang: str = ".*?") -> list[dict]:
+    """The rows of ``lang``, or every row."""
+    row = re.compile(rf'{{"lang": ?"{lang}"')
     with gzip.open(GOLDEN, "rt", encoding="utf-8") as file:
-        return [json.loads(line) for line in file]
+        return [json.loads(line) for line in file if row.match(line)]
 
 
 @cache
