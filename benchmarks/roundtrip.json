@@ -258,13 +258,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 216
+   "spellings": 225
   },
   "decimal": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 8
+   "spellings": 4
   },
   "fraction": {
    "examples": [
@@ -296,7 +296,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 6
+   "spellings": 5
   },
   "ordinal": {
    "examples": [
@@ -2174,18 +2174,10 @@
    "spellings": 244
   },
   "decimal": {
-   "examples": [
-    {
-     "read": [
-      "decimal 3.14"
-     ],
-     "text": "tliet punt wieħed erbaʼ",
-     "value": "3.14"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
-   "spellings": 8
+   "spellings": 4
   },
   "fraction": {
    "examples": [],
@@ -2197,7 +2189,7 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 8
+   "spellings": 7
   },
   "ordinal": {
    "examples": [],

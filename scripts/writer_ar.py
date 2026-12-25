@@ -13,6 +13,7 @@ from splice_writer import splice
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/ar.json"
 AR = "Papers/Languages/Semitic/Arabic/"
 WRIGHT = f"Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896; {AR}wright1896_vol1_grammarofarabicl01caspuoft_djvu.txt, Arabic read from the page images wright1896_vol1_p<page>_*.png)"
+WRIGHT2 = f"Wright, vol. 2, 3rd ed. (1898; {AR}wright1898_arabic_grammar_vol2.pdf)"
 CLDR = f"CLDR RBNF ar (common/rbnf/ar.xml, commit ee05a4a; {AR}cldr_ee05a4a_common_rbnf_ar.xml)"
 CAIRO = f"Makkah Arabic Language Academy fatwa 23, which reports the decision of the Cairo Arabic Language Academy (session 29, 1963) ({AR}majma_m-a-arabia_fatwa23_maia_alif_cairo1963.html)"
 CAIRO_ORDER = f"Arabic Language Academy fatwa 1383 ({AR}majma_m-a-arabia_fatwa1383_number_order.html)"
@@ -76,7 +77,8 @@ ABOVE = (f"From 10^18 the count before \"تريليون\" is the whole part from
          f"\"كوينتليون\", revision 73540045 ({AR}wikipedia_ar_kwintilyun_rev73540045.wikitext): \"كوينتليون هو عدد يساوي مليون تريليون\", "
          "and the page gives the value \"10^18\". This source is a wiki, and it prints 10^18 only. SILVER: every other count "
          "(\"مليون وألف تريليون\", \"مليار تريليون\") follows the rule of the count before a scale word, with the singular after "
-         "it. A dual at the end of the count stands in the construct (\"مليونا تريليون\"), as in \"مائتا ألف\" of " + WRIGHT + ", §326 p. 259. "
+         f"it, also after a count that ends in 3 to 10, where {WRIGHT2}, §104 p. 239, puts the noun \"under the government of the "
+         "last numeral\" (\"ثلاثة آلاف وثلثمائة وأربع سنين\", 3304 years), that is in the plural. A dual at the end of the count stands in the construct (\"مليونا تريليون\"), as in \"مائتا ألف\" of " + WRIGHT + ", §326 p. 259. "
          "The word has the ي of the quote in every spelling. The limit is 10^24 - 1")
 
 

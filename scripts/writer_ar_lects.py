@@ -317,16 +317,18 @@ LECTS["apc"]["before_noun"] = {
         "\"thousand\") the independent form is used\", and H p. 20 note 1 prefers the form with ة before \"thousand\". "
         "SILVER: no source writes a number before مليون or a higher scale noun, so the general rule gives the form")}
 
-# A spelling under a variant name that only the number itself takes: the rule set of its words, its first and its last
-# value, and the citation. Each other number, a negative number included, reads as with no variant.
+# A spelling under a variant name that only the number itself takes: the rule set of its words from each first value, its
+# last value, and the citation. Each other number, a negative number included, reads as with no variant.
 COWELL = f"Cowell, A Reference Grammar of Syrian Arabic (1964; {AR}cowell1964_p170_numeral_construct_forms.jpg)"
-LECTS["apc"]["alone"] = {"name": "attributive", "ruleset": "unit-m-nouns", "values": (3, 10), "source": (
+LECTS["apc"]["alone"] = {"name": "attributive", "rulesets": {3: "unit-m-nouns", 11: "teen-m-attributive"}, "last": 19, "source": (
     COWELL + ", p. 170, \"Numeral construct forms\": \"The cardinal numerals between three and nineteen have special kinds of "
     "construct forms.\" The table gives the absolute form and the construct form, here with ʕ and ʔ for the two letters "
     "that the page prints for them: tlāte, tlətt (\"Pal. and Leb.: tlatt\"); ʔarbʕa, ʔarbaʕ; xamse, xams; sətte, sətt; sabʕa, "
-    "sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r. The page has no Arabic letters: "
-    "the spellings are those of the rule set of the words. The variant holds 3 to 10 only, and the construct forms of 11 "
-    "to 19 on the page are not in it")}
+    "sab(ə)ʕ; tmānye, tmənn (\"Leb. tmann, Pal. tam(ə)n\"); təsʕa, təs(ə)ʕ; ʕašara, ʕaš(ə)r; ʔidaʕ(ə)š or ḥdaʕ(ə)š, ʔidaʕšar, ḥdaʕšar; "
+    "ṭnaʕ(ə)š, ṭnaʕšar; tləṭṭaʕ(ə)š, tləṭṭaʕšar; ʔarba(ʕ)ṭaʕ(ə)š, ʔarba(ʕ)ṭaʕšar; xamsṭaʕ(ə)š, xamsṭaʕšar; ṣəṭṭaʕ(ə)š, "
+    "ṣəṭṭaʕšar; saba(ʕ)ṭaʕ(ə)š, saba(ʕ)ṭaʕšar; tmənṭaʕ(ə)š, tmənṭaʕšar; təsa(ʕ)ṭaʕ(ə)š, təsa(ʕ)ṭaʕšar. The page has no Arabic "
+    "letters: the spellings are those of the rule sets of the words. A part word is a noun too: p. 318 has \"tlatt ərbāʕ "
+    "'three fourths'\"")}
 
 # The rule sets of ar that hold the words of a value, by the start of their name.
 UNITS = re.compile(r"(unit|teen)-m(-o)?$")
@@ -451,7 +453,7 @@ def build(lect: str) -> dict:
     if "alone" in spec:
         sets, block["forms"] = alone(lect, spec, {**ar["rulesets"], **rulesets}, names, block.get("forms", ar["forms"]))
         rulesets.update(sets)
-        low, high = spec["alone"]["values"]
+        low, high = min(spec["alone"]["rulesets"]), spec["alone"]["last"]
         block["source"] += (f". The spelling named {spec['alone']['name']} is for the numbers {low} to {high} alone, and the block holds the "
                             "forms of ar with that spelling as the last one of each list of the cardinal form")
     return block
@@ -499,18 +501,19 @@ def alone(lect: str, spec: dict, rulesets: dict, names: dict, forms: dict) -> tu
     the cardinal form gets a rule set that reads the values of the spelling in the rule set of its words and each other
     number in that first rule set. The list gets it as its last spelling."""
     only = spec["alone"]
-    low, high = only["values"]
-    words = names[only["ruleset"]]
+    words = {low: names[ruleset] for low, ruleset in only["rulesets"].items()}
     sets, forms = {}, json.loads(json.dumps(forms))
     for variants in _lists(forms["cardinal"]):
         root = variants[0]["ruleset"]
         name = root.removesuffix("-o") + f"-{only['name']}" + "-o" * root.endswith("-o")
         minus = next(rule["text"] for rule in rulesets[root]["rules"] if rule["value"] == "-x")
-        sets[name] = {"source": (f"{spec['name']} ({lect}): the rule set {root}, and for {low} to {high} the rule set {words}. "
-                                 + only["source"]),
+        sets[name] = {"source": (f"{spec['name']} ({lect}): the rule set {root}, and "
+                                 + "".join(f"from {low} the rule set {n}, " for low, n in words.items())
+                                 + f"up to {only['last']}. " + only["source"]),
                       "rules": [{"value": "-x", "text": minus.replace("→→", f"→%{root}→")}, {"value": "0", "text": f"=%{root}=;"},
-                                {"value": str(low), "text": f"=%{words}=;"}, {"value": str(high + 1), "text": f"=%{root}=;"}]}
-        variants.append({"ruleset": name, "reason": "variant_spelling", "names": [only["name"]]})
+                                *({"value": str(low), "text": f"=%{n}=;"} for low, n in words.items()),
+                                {"value": str(only["last"] + 1), "text": f"=%{root}=;"}]}
+        variants.append({"ruleset": name, "reason": "variant_spelling", "names": [only["name"]], "whole_only": True})
     return sets, forms
 
 

@@ -1,8 +1,10 @@
 """The Portuguese writer joins the two rightmost classes with "e" when the last one is below 100 or a
 round hundred (Gramática do Português, p. 932/933: «2 300 000 – dois milhões e trezentos mil»,
 «2 007 000 – dois milhões e sete mil»). The expected words are those of CLDR RBNF pt and pt_PT, but for
-2345000 and 1234500, where CLDR writes an "e" that the grammar omits («2 236 321 – dois milhões,
-duzentos e trinta e seis mil trezentos e vinte e um»)."""
+four rows: 2345000 and 1234500, pt-PT 1001500000000 and pt-BR 1002345000000. In 2345000, 1234500 and 1002345000000
+CLDR writes an "e" that the grammar omits («2 236 321 – dois milhões, duzentos e trinta e seis mil trezentos e vinte
+e um»). In 1001500000000 the count of millions is "mil e quinhentos", as in «mil e quinhentos milhões de dólares»
+(CETEMPúblico 2.0, ext15536), and CLDR has a class "mil milhões" of its own."""
 import pytest
 
 from numtag import spell, tag_numbers

@@ -166,3 +166,15 @@ def test_the_words_stop_below_ten_to_the_24(lang):
     with pytest.raises(OutOfRangeError) as caught:
         spell("1000000000000000000000000", lang)
     assert caught.value.maximum == "9" * 24
+
+
+def test_a_list_of_variant_names_is_an_error():
+    with pytest.raises(ValueError, match=r"^variant is a name or a tuple of names, not \['joined'\]$"):
+        spell("500", "ar", variant=["joined"])
+
+
+@pytest.mark.xfail(strict=True, reason="https://github.com/TigreGotico/numtag/issues/994")
+@pytest.mark.parametrize(("value", "words"), [("103000", "مئة وثلاثة آلاف"), ("110000", "مئة وعشرة آلاف")])
+def test_the_last_numeral_of_a_count_governs_the_scale_noun(value, words):
+    # Wright, vol. 2, §104 p. 239: "the noun denoting the things numbered falls under the government of the last numeral"
+    assert text(value) == words

@@ -65,7 +65,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | afb | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | am | no reader | | | | |
 | an | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
-| apc | 216/216 | 60/66 | 123/128 | 8/8 | 6/6 |
+| apc | 225/225 | 60/66 | 123/128 | 4/4 | 5/5 |
 | ar | 309/309 | 60/66 | 82/87 | 8/8 | 7/7 |
 | arq | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | ars | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
@@ -104,7 +104,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | lo | no reader | | | | |
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
-| mt | 238/244 | none (34 not written) | none (82 not written) | 7/8 | 8/8 |
+| mt | 238/244 | none (34 not written) | none (82 not written) | 4/4 | 7/7 |
 | mwl | 207/207 | 16/16 (24 not written) | 85/85 | 4/4 | 5/5 |
 | my | no reader | | | | |
 | nb | 211/211 | 34/34 | 103/103 | 7/7 | 6/6 |

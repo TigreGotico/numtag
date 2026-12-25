@@ -115,16 +115,16 @@
    "share": 97.2
   },
   {
-   "lang": "mt",
-   "spellings": 260,
-   "failures": 7,
-   "share": 97.3
-  },
-  {
    "lang": "apc",
-   "spellings": 424,
+   "spellings": 428,
    "failures": 11,
    "share": 97.4
+  },
+  {
+   "lang": "mt",
+   "spellings": 255,
+   "failures": 6,
+   "share": 97.6
   },
   {
    "lang": "ar",

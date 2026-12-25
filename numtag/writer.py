@@ -481,6 +481,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         words = [decimal_word]
     late_names = _late_names(writer) if form is SpokenForm.CARDINAL else ()  # names of spellings that come after the rule sets
     if variant is not None:
+        if not isinstance(variant, (str, tuple)):
+            raise ValueError(f"variant is a name or a tuple of names, not {variant!r}")
         names = {n for v in variants for n in v.get("names", ())}
         for name in variant if isinstance(variant, tuple) else (variant,):
             if name not in names and name not in late_names:
@@ -506,6 +508,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
 
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for each in variants:
+            if "whole_only" in each and (form is SpokenForm.DIGITS or "/" not in value and _split(value)[2]):
+                continue
             try:
                 text = _speak(writer, each["ruleset"], value, form, places, scientific, read, spec, word, case,
                               maximum)

@@ -594,7 +594,7 @@ It returns every accepted spelling of `value` in the language, best first. The f
 'خمسة وأربعون'
 ```
 
-`variant` also takes a tuple of names. `spell` then returns the spellings that hold each name. The names apply in order, and a name that no spelling left holds is skipped. A name that the form does not have raises `UnsupportedFormError`, as a single name does.
+`variant` also takes a tuple of names. `spell` then returns the spellings that hold each name. The names apply in order, and a name that no spelling left holds is skipped. A name that the form does not have raises `UnsupportedFormError`, as a single name does. A list, or any other type, raises `ValueError`.
 
 ```python
 >>> spell("2000000000300", "ar", variant=("joined", "yaa"), first=True)[0].text
@@ -603,7 +603,7 @@ It returns every accepted spelling of `value` in the language, best first. The f
 'ألفان وثلاثمئة'
 ```
 
-`decimal_word` names the word between the whole part and the decimals. It is one of the decimal words of the lexicon: the first one, which is the default, or one of the others. Any other word raises `UnsupportedFormError` with `missing == "decimal"`, and the message lists the words of the lexicon. A lexicon with one decimal word takes that word only.
+`decimal_word` names the word between the whole part and the decimals. It is one of the decimal words of the lexicon: the first one, which is the default, or one of the others. Any other word raises `UnsupportedFormError` with `missing == "decimal"`, and the message lists the words of the lexicon. A lexicon with one decimal word takes that word only. In `ru`, `uk`, `cs`, `sl` and `gl` the default reading of decimals is a fraction of a power of ten, which has no decimal word, so `decimal_word` does not change the first spelling: use it with `decimals="digits"` or `decimals="number"`.
 
 ```python
 >>> spell("2.5", "ar", decimal_word="فاصلة", first=True)[0].text

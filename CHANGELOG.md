@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.34.1a1](https://github.com/TigreGotico/numtag/tree/4.34.1a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.0a2...4.34.1a1)
+
+**Merged pull requests:**
+
+- fix: number words of uk, mwl, pt, it and es follow their printed sources [\#970](https://github.com/TigreGotico/numtag/pull/970) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.34.0a2](https://github.com/TigreGotico/numtag/tree/4.34.0a2) (2026-12-24)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.0a1...4.34.0a2)
+
 ## [4.34.0a1](https://github.com/TigreGotico/numtag/tree/4.34.0a1) (2026-12-24)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.5a1...4.34.0a1)
@@ -703,10 +715,6 @@
 ## [1.15.1a1](https://github.com/TigreGotico/numtag/tree/1.15.1a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.15.0a1...1.15.1a1)
-
-**Merged pull requests:**
-
-- fix: a count and a plural ordinal above ten are a fraction [\#659](https://github.com/TigreGotico/numtag/pull/659) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.15.0a1](https://github.com/TigreGotico/numtag/tree/1.15.0a1) (2026-12-05)
 
