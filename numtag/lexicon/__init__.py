@@ -22,7 +22,7 @@ import json
 import re
 import unicodedata
 from collections.abc import Iterable
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from enum import Enum
 from functools import cache, cached_property
 from pathlib import Path
@@ -201,79 +201,90 @@ class Entry:
     context: tuple[Cue, ...] = ()
 
 
-@dataclass(frozen=True)
+def _setting(convert=lambda value: value, **default):
+    """The field of a setting: ``convert`` makes its value from the JSON value."""
+    return field(metadata={"convert": convert, **default})
+
+
+@dataclass(frozen=True, kw_only=True)
 class Lexicon:
+    """The words and settings of a language, as the grammar reads them.
+
+    ``name: type = _setting(convert, default=value)`` reads the setting ``name`` of the file. With no ``default``
+    every lexicon holds the setting. ``convert`` is left out where the field holds the JSON value itself.
+    ``load`` fills each other field.
+    """
     lang: str
     scale: Scale
-    group_mark: str
-    decimal_mark: str
+    group_mark: str = _setting()
+    decimal_mark: str = _setting()
     # Digits may also be grouped by a space ("1 000 000").
-    space_groups: bool
-    plural_scale_needs_count: bool
-    scale_noun_agrees: bool
-    joiner_tens_units: Joiner
-    joiner_after_hundred: Joiner
-    joiner_between_groups: Joiner
+    space_groups: bool = _setting()
+    plural_scale_needs_count: bool = _setting()
+    scale_noun_agrees: bool = _setting()
+    joiner_tens_units: Joiner = _setting(Joiner)
+    joiner_after_hundred: Joiner = _setting(Joiner)
+    joiner_between_groups: Joiner = _setting(Joiner)
     # "mil e quinhentos": a round hundred may follow the joiner after a thousand.
-    joiner_before_round_hundred: bool
+    joiner_before_round_hundred: bool = _setting()
     # "mil e duzentos": the joiner before a last group below a hundred or a
     # round hundred; where it is required, "mil duzentos" is two numbers.
-    joiner_before_last_group: Joiner
+    joiner_before_last_group: Joiner = _setting(Joiner)
     # "dois milhões, duzentos e trinta e seis mil": a comma may follow a
     # scale word between two classes of one number.
-    comma_between_classes: bool
+    comma_between_classes: bool = _setting()
     # "every_word": "vigésimo primeiro"; "last_word": "twenty-first".
-    ordinal_style: str
-    tens_order: TensOrder
+    ordinal_style: str = _setting()
+    tens_order: TensOrder = _setting(TensOrder, default=TensOrder.TEN_UNIT)
     # The joiner between a unit and the ten after it ("und" in "einundzwanzig").
-    joiner_unit_ten: Joiner
+    joiner_unit_ten: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
     # A unit before the ten is one written word with it: "zwei und vierzig" is two numbers.
-    unit_ten_one_word: bool
+    unit_ten_one_word: bool = _setting(default=False)
     # A count of one before an ordinal scale word makes a fraction ("um milésimo").
-    one_before_ordinal_scale_is_fraction: bool
-    scale_ordinal_after_count: bool
+    one_before_ordinal_scale_is_fraction: bool = _setting(default=True)
+    scale_ordinal_after_count: bool = _setting(default=False)
     # Ordinal values that stay ordinals before a part noun (hi "दूसरा भाग").
-    part_noun_skips_ordinals: frozenset[str]
+    part_noun_skips_ordinals: frozenset[str] = _setting(frozenset, default=[])
     # The joiner before an ordinal word stands where it stands before the
     # cardinal word in that place, and none before a scale ordinal: "tjue og
     # tredje" is 20 and 3rd, "hundre og femte" is 105th.
-    ordinal_joiner_by_place: bool
+    ordinal_joiner_by_place: bool = _setting(default=False)
     # A unit ordinal after "ten" adds to it ("ten fifth" is 15th); where the
     # teen ordinals are words of their own, it does not ("zehn dritte").
-    ten_joins_unit_ordinal: bool
+    ten_joins_unit_ordinal: bool = _setting(default=True)
     # A hundred word after a group of a hundred or more starts the next group
     # ("tusind hundrede" is 1100), as the hundred word names 100 alone.
-    bare_hundred_after_scale: bool
+    bare_hundred_after_scale: bool = _setting(default=False)
     # A hundred or ten multiplier after a group of thousands starts the next
     # group and counts no group ("bin yüz" is 1100, not 100000).
-    small_multiplier_starts_group: bool
+    small_multiplier_starts_group: bool = _setting(default=False)
     # A hundred multiplier takes no count of a thousand or more ("dvou
     # tisíc sta" is 2100).
-    hundred_counts_below_thousand: bool
+    hundred_counts_below_thousand: bool = _setting(default=False)
     # A scale word stands before its count: sw "elfu tano" is 5000.
-    scale_before_count: bool
+    scale_before_count: bool = _setting(default=False)
     # Number words written together as one word ("zweihundert",
     # "kaksikymmentäviisi"): the tokenizer splits the word into the chain of
     # number words it is made of.
-    compound_words: bool
+    compound_words: bool = _setting(default=False)
     # Two parts of a compound share a doubled letter ("ettusen" is "ett" and "tusen").
-    compound_shared_letter: bool
+    compound_shared_letter: bool = _setting(default=False)
     # A word that holds a character of ``word_chars`` and whose pieces are all
     # number words reads as those words.
-    compound_at_word_chars: bool
+    compound_at_word_chars: bool = _setting(default=False)
     # A part word after zero is a fraction of value 0.
-    zero_counts_parts: bool
+    zero_counts_parts: bool = _setting(default=False)
     # A second decimal mark, read where one or two digits follow it and a
     # scale word, a percent or a currency sign marks the number ("55,5 مليار").
-    alternative_decimal_mark: str
+    alternative_decimal_mark: str = _setting(default="")
     # A period after digits makes an ordinal ("am 3. Mai") when a cue shows
     # it: a word before the digits ("zum 1000. Mal"), with
     # period_ordinal_lowercase any lower-case word after it ("17. mai"), or
     # a number of at most period_ordinal_free_digits digits.
-    period_ordinals: bool
-    period_ordinal_lowercase: bool
+    period_ordinals: bool = _setting(default=False)
+    period_ordinal_lowercase: bool = _setting(default=False)
     # A number of at most this many digits needs no cue ("3. Platz").
-    period_ordinal_free_digits: int
+    period_ordinal_free_digits: int = _setting(default=0)
     # The marks that may stand between digits and an ordinal suffix ("." in "1.º").
     ordinal_suffix_marks: frozenset[str]
     readings: dict[str, tuple[Entry, ...]]
@@ -361,39 +372,39 @@ class Lexicon:
     # fr "d": a suffix that reads only as written ("2d", no "2D").
     ordinal_suffix_cased: dict[str, str] = field(default_factory=dict)
     # The letters I and İ are two letters with the lower-case forms ı and i.
-    dotted_i: bool = False
+    dotted_i: bool = _setting(default=False)
     # A denominator after a numerator above one takes its plural form
     # ("dois terços"); False where it keeps one form ("két harmad").
-    fraction_agreement: bool = True
+    fraction_agreement: bool = _setting(default=True)
     # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
-    whole_count_before_part: bool = False
+    whole_count_before_part: bool = _setting(default=False)
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
-    fraction_one_ending_is_singular: bool = False
+    fraction_one_ending_is_singular: bool = _setting(default=False)
     # A plural ordinal that the count and the ordinal word compose stays the
     # ordinal, not the fraction ("двадцать третьих" is the 23rd, "десять третьих" is 10/3).
-    ordinal_composes_by_place: bool = False
+    ordinal_composes_by_place: bool = _setting(default=False)
     # A count below a thousand that a space sets apart from a part word is its numerator, not a part
     # of one ordinal (fy "trije hûndertste" is 3/100, "trijehûndertste" 300th).
-    spaced_count_names_parts: bool = False
+    spaced_count_names_parts: bool = _setting(default=False)
     # After a decimal marker a numerator and a power-of-ten denominator
     # give the decimals ("öt egész két tized" is 5.2).
-    decimal_fraction: bool = False
+    decimal_fraction: bool = _setting(default=False)
     # A count glued to the part word of a hundred or more multiplies it, as
     # it multiplies the scale word ("kétszázad" is 1/200, as "kétszáz" is 200).
-    glued_denominators: bool = False
+    glued_denominators: bool = _setting(default=False)
     # With glued_denominators: the count of ten, a hundred or a thousand stands apart from the part word
     # ("dez milésimas" is 1/10000).
-    spaced_denominator_counts: bool = False
+    spaced_denominator_counts: bool = _setting(default=False)
     # The glued part word with no number before it is one part of the
     # product ("háromszázad" is 1/300); False where it names no number.
-    glued_denominator_alone: bool = False
+    glued_denominator_alone: bool = _setting(default=False)
     # The lone reading has a second meaning, the count of parts, and has the
     # score of a homograph ("háromszázad másodperc" as 3/100).
-    glued_denominator_alone_ambiguous: bool = False
+    glued_denominator_alone_ambiguous: bool = _setting(default=False)
     # A period right after a digit string makes it an ordinal when a
     # lower-case word or a digit follows ("a 2. emelet").
-    dot_ordinal: bool = False
+    dot_ordinal: bool = _setting(default=False)
     # Marks that glue a case ending to a digit string ("5-öt", "5'te").
     digit_suffix_marks: frozenset[str] = frozenset()
     # Month names before which the period after digits ends the year of a
@@ -412,7 +423,7 @@ class Lexicon:
     clock_abbreviation: frozenset[str] = frozenset()
     # Spanish: an hour and minutes with a point are a decimal unless a clock
     # word stands beside them; elsewhere only an hour of "0" is.
-    point_decimal: bool = False
+    point_decimal: bool = _setting(default=False)
     # A word between a numerator and a denominator cardinal, as "a/b" is
     # read aloud: eu "zati" in "hiru zati lau" (3/4).
     # An item may hold several words (ar "أجزاء من").
@@ -436,12 +447,12 @@ class Lexicon:
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
     # A half after any scale word is half of that scale ("אלף וחצי" is 1500).
-    half_of_scale: bool = False
+    half_of_scale: bool = _setting(default=False)
     # A half right before a number names the half hour before that hour:
     # German "halb drei" is 2:30, so the half is no number of its own.
-    clock_half: bool = False
+    clock_half: bool = _setting(default=False)
     # "dois e meio": numbers_to_digits writes the counts of a fraction in digits and keeps its fraction words.
-    fraction_words_kept: bool = False
+    fraction_words_kept: bool = _setting(default=False)
     # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
     clock_colon_after: tuple[str, ...] = ()
     # "e media" after "ás cinco": a word or phrase that names the half hour, which numbers_to_digits keeps.
@@ -452,54 +463,54 @@ class Lexicon:
     inverted_tens: Joiner | None = None
     # A compound number word splits only into words with a role inside a
     # cardinal or an ordinal, and the joiners ("petin|dvajset" is no split).
-    compound_parts_by_role: bool = False
+    compound_parts_by_role: bool = _setting(default=False)
     # The suffixes that make a denominator of a cardinal in one word (es "avos" in "treintaidosavos"), and the
     # letters that stand for the joiner inside that word ("i" for "y").
     denominator_suffixes: frozenset[str] = frozenset()
-    denominator_suffix_joiner: str = ""
+    denominator_suffix_joiner: str = _setting(default="")
     # zh "三分之一": a particle between the denominator before it and the numerator after it.
     denominator_first_particles: tuple[str, ...] = ()
     # "дюжина яиц": a singular collective or fraction noun alone counts one.
-    bare_noun_counts_one: bool = False
+    bare_noun_counts_one: bool = _setting(default=False)
     # "две целых пять десятых": after a decimal marker, a fraction whose
     # denominator is a power of ten gives the decimals.
-    decimal_fractions: bool = False
+    decimal_fractions: bool = _setting(default=False)
     # "две цяло и пет": the joiner after a decimal marker.
-    joiner_after_decimal_marker: Joiner = Joiner.NEVER
+    joiner_after_decimal_marker: Joiner = _setting(Joiner, default=Joiner.NEVER)
     # ko "삼점일사" is 3.14, and "십 점 이십 점" is two scores: the decimal marker reads only inside a word.
-    decimal_marker_glued: bool = False
+    decimal_marker_glued: bool = _setting(default=False)
     # Marks that join letters into one word ("п'ять").
     word_apostrophes: frozenset[str] = frozenset()
     # Where the joiner may go before a half or a fraction after a whole
     # ("dua setengah", "tiga dua-pertiga", "two and a half").
-    joiner_before_half: Joiner = Joiner.REQUIRED
+    joiner_before_half: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
     # The joiner between two groups stands only between a thousand and a one
     # ("mil y una"); before any other group, the parts are two numbers.
-    joiner_thousand_one_only: bool = False
+    joiner_thousand_one_only: bool = _setting(default=False)
     # Where joiner_thousand_one_only holds, the joiner also stands between
     # the thousands and a group of hundreds ("mil y quinientos"), except
     # after a range cue, where it joins the two limits.
-    joiner_thousand_hundreds: bool = False
+    joiner_thousand_hundreds: bool = _setting(default=False)
     # The joiner stands between a hundred word with no count and a one that
     # starts no longer number, whatever joiner_after_hundred says: fr "cent
     # et un" is 101, "deux cent et un" is two numbers, and "cent et un
     # million" is 100 and a million.
-    joiner_after_hundred_one: bool = False
+    joiner_after_hundred_one: bool = _setting(default=False)
     # The joiner and a one, glued to a hundred word or to a thousand word and
     # closing the word, are part of the number whatever the joiner_* settings
     # say: de "hundertundeinen" is 101. With spaces they follow those settings.
-    joiner_glued_one: bool = False
-    half_unit_hyphen: bool = False
+    joiner_glued_one: bool = _setting(default=False)
+    half_unit_hyphen: bool = _setting(default=False)
     # A percent phrase names the percent sign with no number before it too:
     # "tanto por ciento" holds no 100.
-    percent_phrase_is_no_number: bool = False
+    percent_phrase_is_no_number: bool = _setting(default=False)
     # A plural part word that is also a plural ordinal form takes no count
     # in digits: "3 пятых класса" is three fifth-grade classes, and a
     # fraction in digits is written "3/5".
-    ordinal_form_part_takes_no_digits: bool = False
+    ordinal_form_part_takes_no_digits: bool = _setting(default=False)
     # A part word after the joiner takes an article: "six and a quarter",
     # never "six and quarter" ("forty and eighth" is 40 and 8th).
-    part_after_joiner_needs_article: bool = False
+    part_after_joiner_needs_article: bool = _setting(default=False)
     # Number words of several words, as tuples of their words ("quatre-vingts").
     phrases: frozenset[tuple[str, ...]] = frozenset()
     # "de" in "douăzeci de mii": a word between a count and its scale word.
@@ -531,22 +542,22 @@ class Lexicon:
     # "a" in "a noua": the word before an ordinal that needs an article.
     ordinal_articles: frozenset[str] = frozenset()
     # The article follows its noun ("etxe bat"), so it is weak after a word.
-    article_after_noun: bool = False
+    article_after_noun: bool = _setting(default=False)
     # A fraction word after a scale word takes a part of it ("milioi erdi
     # bat" is 500000, "hiru milioi laurden" 750000).
-    fraction_after_scale: bool = False
+    fraction_after_scale: bool = _setting(default=False)
     # A fraction below one, with its own count, glued to the whole number
     # before it adds to it ("zweieinviertel" is 2.25).
-    part_glued_to_whole: bool = False
+    part_glued_to_whole: bool = _setting(default=False)
     # A fraction before "de" and a scale noun takes that part of it ("um
     # quarto de milhão" is 250000, "a quarter of a million" the same).
-    fraction_of_scale: bool = False
+    fraction_of_scale: bool = _setting(default=False)
     # Words written in several parts ("dètz-e-sèt", "bint'i un"): the
     # tokenizer reads each as one token.
     compounds: frozenset[str] = frozenset()
     # A script with no space between words (zh, ja): the tokenizer cuts each
     # run of letters at the number words and ``unspaced_words``, longest first.
-    word_spaces: bool = True
+    word_spaces: bool = _setting(default=True)
     unspaced_words: frozenset[str] = frozenset()
     # The cues of each ``unspaced_cued_word``; a "number" cue keeps the word
     # from being cut whole ("周三" in "每周三次").
@@ -564,10 +575,10 @@ class Lexicon:
     homograph_endings: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # zh "一百零五": the joiner stands where a place is skipped, so "一百五"
     # is no 105.
-    joiner_marks_gap: bool = False
+    joiner_marks_gap: bool = _setting(default=False)
     # zh "一百五" is 150: a lone digit after a place word of 100 or more
     # takes the next lower place.
-    last_place_abbreviated: bool = False
+    last_place_abbreviated: bool = _setting(default=False)
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
     roman_series_nouns: frozenset[str] = frozenset()
@@ -581,20 +592,20 @@ class Lexicon:
     # "I" is a pronoun: a series noun before a single letter or a numeral
     # that is also a word counts only in title case ("Part I", not "the
     # part I like").
-    roman_pronoun_letters: bool = False
+    roman_pronoun_letters: bool = _setting(default=False)
     # A title-case word before a numeral is a cue ("Luís XIV"), unless the
     # language writes every noun in title case ("Größe XIV").
-    roman_title_case_cue: bool = True
+    roman_title_case_cue: bool = _setting(default=True)
     # An ordinal suffix of the language in lower case glued to an upper-case
     # numeral makes it an ordinal ("XIXe", "Ier").
-    roman_ordinal_suffix: bool = False
+    roman_ordinal_suffix: bool = _setting(default=False)
     # fr-CH "’": other characters that group digits as group_mark does ("1’234").
-    group_mark_forms: str = ""
+    group_mark_forms: str = _setting(default="")
     # "indian": a group of three digits, then groups of two ("1,00,000").
-    digit_grouping: str = "thousands"
+    digit_grouping: str = _setting(default="thousands")
     # The largest scale whose cardinal counts a larger scale word: hi 5, so
     # "एक लाख खरब" is 10^5 x 10^11.
-    cardinal_count_top: int = 3
+    cardinal_count_top: int = _setting(default=3)
 
     def definite(self, token: Token) -> bool:
         """True when the word has the article: read off as a prefix, or the first letters of a number word
@@ -784,70 +795,12 @@ def _group_by_role(readings: dict[str, tuple[Entry, ...]],
     return {word: {role: tuple(entries) for role, entries in roles.items()} for word, roles in found.items()}
 
 
-# Settings and word lists that a lexicon may leave out, with the value each then has.
+SETTING_FIELDS = {f.name: f.metadata for f in fields(Lexicon) if f.metadata}
+# Settings and word lists that a lexicon may leave out, with the value each then has. A setting that stands here
+# by its name fills no field alone: ``load`` or ``_script`` combines it with others.
 DEFAULT_SETTINGS = {
-    "tens_order": TensOrder.TEN_UNIT.value,
-    "joiner_unit_ten": Joiner.REQUIRED.value,
-    "one_before_ordinal_scale_is_fraction": True,
-    "scale_ordinal_after_count": False,
-    "part_noun_skips_ordinals": [],
-    "ordinal_joiner_by_place": False,
-    "ten_joins_unit_ordinal": True,
-    "bare_hundred_after_scale": False,
-    "small_multiplier_starts_group": False,
-    "hundred_counts_below_thousand": False,
-    "scale_before_count": False,
-    "compound_words": False,
-    "compound_shared_letter": False,
-    "compound_at_word_chars": False,
-    "zero_counts_parts": False,
-    "alternative_decimal_mark": "",
-    "period_ordinals": False,
-    "period_ordinal_lowercase": False,
-    "period_ordinal_free_digits": 0,
-    "unit_ten_one_word": False,
+    **{name: spec["default"] for name, spec in SETTING_FIELDS.items() if "default" in spec},
     "ordinal_suffix_marks": ["", "."],
-    "roman_pronoun_letters": False,
-    "roman_title_case_cue": True,
-    "roman_ordinal_suffix": False,
-    "group_mark_forms": "",
-    "digit_grouping": "thousands",
-    "cardinal_count_top": 3,
-    "dotted_i": False,
-    "fraction_agreement": True,
-    "whole_count_before_part": False,
-    "fraction_one_ending_is_singular": False,
-    "ordinal_composes_by_place": False,
-    "spaced_count_names_parts": False,
-    "decimal_fraction": False,
-    "glued_denominators": False,
-    "spaced_denominator_counts": False,
-    "glued_denominator_alone": False,
-    "glued_denominator_alone_ambiguous": False,
-    "dot_ordinal": False,
-    "point_decimal": False,
-    "half_of_scale": False,
-    "clock_half": False,
-    "fraction_words_kept": False,
-    "compound_parts_by_role": False,
-    "denominator_suffix_joiner": "",
-    "bare_noun_counts_one": False,
-    "decimal_fractions": False,
-    "joiner_after_decimal_marker": Joiner.NEVER.value,
-    "decimal_marker_glued": False,
-    "joiner_before_half": Joiner.REQUIRED.value,
-    "part_after_joiner_needs_article": False,
-    "ordinal_form_part_takes_no_digits": False,
-    "joiner_thousand_one_only": False,
-    "joiner_thousand_hundreds": False,
-    "joiner_after_hundred_one": False,
-    "joiner_glued_one": False,
-    "half_unit_hyphen": False,
-    "percent_phrase_is_no_number": False,
-    "article_after_noun": False,
-    "fraction_after_scale": False,
-    "part_glued_to_whole": False,
-    "fraction_of_scale": False,
     "inverted_tens": None,
     "inflection_position": "every",
     "native_digits": None,
@@ -857,9 +810,6 @@ DEFAULT_SETTINGS = {
     "word_chars": "",
     "bidi_controls": False,
     "clitic_min_rest": 1,
-    "word_spaces": True,
-    "joiner_marks_gap": False,
-    "last_place_abbreviated": False,
     "default_case": {},
 }
 DEFAULT_WORDS = {
@@ -928,10 +878,7 @@ DEFAULT_WORDS = {
     "whole_marker": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
-REQUIRED_SETTINGS = frozenset((
-    "scale", "group_mark", "decimal_mark", "space_groups", "plural_scale_needs_count", "scale_noun_agrees",
-    "joiner_tens_units", "joiner_after_hundred", "joiner_between_groups", "joiner_before_round_hundred",
-    "joiner_before_last_group", "comma_between_classes", "ordinal_style"))
+REQUIRED_SETTINGS = frozenset(("scale", *(name for name, spec in SETTING_FIELDS.items() if "default" not in spec)))
 REQUIRED_WORDS = frozenset((
     "joiner", "decimal_marker", "minus", "minus_idioms", "article_one", "of", "denominator_particle",
     "fraction_of", "class_noun", "half_unit", "abbreviation", "lone_decimal_mark", "range_cue"))
@@ -1245,6 +1192,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     data = _read(lang)
     if "words" not in data:
         raise UnsupportedLanguageError(f"no reader for language {lang!r}: its lexicon holds a writer only")
+    for section, required in (("settings", REQUIRED_SETTINGS), ("words", REQUIRED_WORDS)):
+        if missing := sorted(required - data[section].keys()):
+            raise ValueError(f"{lang}: the {section} have no {', '.join(map(repr, missing))}")
     settings = _settings(data)
     raw_words = {**DEFAULT_WORDS, **{key: item["value"] for key, item in data["words"].items()}}
     script = _script(settings, raw_words)
@@ -1388,37 +1338,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
 
     return Lexicon(
         lang=lang, scale=scale,
-        group_mark=settings["group_mark"], decimal_mark=settings["decimal_mark"],
-        space_groups=settings["space_groups"],
-        plural_scale_needs_count=settings["plural_scale_needs_count"],
-        scale_noun_agrees=settings["scale_noun_agrees"],
-        joiner_tens_units=Joiner(settings["joiner_tens_units"]),
-        joiner_after_hundred=Joiner(settings["joiner_after_hundred"]),
-        joiner_between_groups=Joiner(settings["joiner_between_groups"]),
-        joiner_before_round_hundred=settings["joiner_before_round_hundred"],
-        joiner_before_last_group=Joiner(settings["joiner_before_last_group"]),
-        comma_between_classes=settings["comma_between_classes"],
-        ordinal_style=settings["ordinal_style"],
-        tens_order=TensOrder(settings["tens_order"]),
-        joiner_unit_ten=Joiner(settings["joiner_unit_ten"]),
-        unit_ten_one_word=settings["unit_ten_one_word"],
-        one_before_ordinal_scale_is_fraction=settings["one_before_ordinal_scale_is_fraction"],
-        scale_ordinal_after_count=settings["scale_ordinal_after_count"],
-        part_noun_skips_ordinals=frozenset(settings["part_noun_skips_ordinals"]),
-        ordinal_joiner_by_place=settings["ordinal_joiner_by_place"],
-        ten_joins_unit_ordinal=settings["ten_joins_unit_ordinal"],
-        bare_hundred_after_scale=settings["bare_hundred_after_scale"],
-        small_multiplier_starts_group=settings["small_multiplier_starts_group"],
-        hundred_counts_below_thousand=settings["hundred_counts_below_thousand"],
-        scale_before_count=settings["scale_before_count"],
-        compound_words=settings["compound_words"],
-        compound_shared_letter=settings["compound_shared_letter"],
-        compound_at_word_chars=settings["compound_at_word_chars"],
-        zero_counts_parts=settings["zero_counts_parts"],
-        alternative_decimal_mark=settings["alternative_decimal_mark"],
-        period_ordinals=settings["period_ordinals"],
-        period_ordinal_lowercase=settings["period_ordinal_lowercase"],
-        period_ordinal_free_digits=settings["period_ordinal_free_digits"],
+        **{name: spec["convert"](settings[name]) for name, spec in SETTING_FIELDS.items()},
         ordinal_suffix_marks=frozenset(settings["ordinal_suffix_marks"]) | frozenset(words["ordinal_suffix_mark"]),
         readings={w: tuple(e) for w, e in readings.items()},
         joiners=frozenset(words["joiner"]),
@@ -1444,7 +1364,6 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         denominator_particles=frozenset(words["denominator_particle"])
         | {SUFFIX_MARK + suffix for suffix in words["denominator_suffix"]},
         denominator_suffixes=frozenset(words["denominator_suffix"]),
-        denominator_suffix_joiner=settings["denominator_suffix_joiner"],
         denominator_first_particles=tuple(fold(w) for w in words["denominator_first_particle"]),
         fraction_of_words=frozenset(words["fraction_of"]),
         class_nouns=frozenset(words["class_noun"]),
@@ -1465,23 +1384,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffixes=suffixes,
         ordinal_suffix_after=suffix_after,
         ordinal_suffix_cased=suffix_cased,
-        dotted_i=settings["dotted_i"],
-        fraction_agreement=settings["fraction_agreement"],
-        whole_count_before_part=settings["whole_count_before_part"],
-        fraction_one_ending_is_singular=settings["fraction_one_ending_is_singular"],
-        ordinal_composes_by_place=settings["ordinal_composes_by_place"],
-        spaced_count_names_parts=settings["spaced_count_names_parts"],
-        decimal_fraction=settings["decimal_fraction"],
-        glued_denominators=settings["glued_denominators"],
-        spaced_denominator_counts=settings["spaced_denominator_counts"],
-        glued_denominator_alone=settings["glued_denominator_alone"],
-        glued_denominator_alone_ambiguous=settings["glued_denominator_alone_ambiguous"],
-        dot_ordinal=settings["dot_ordinal"],
         digit_suffix_marks=frozenset(words["digit_suffix_mark"]),
         date_months=frozenset(w.casefold() for w in words["date_month"]),
         clock_before=frozenset(w.casefold() for w in (*words["clock_before"], *words["clock_abbreviation"])),
         clock_abbreviation=frozenset(w.casefold() for w in words["clock_abbreviation"]),
-        point_decimal=settings["point_decimal"],
         clock_after=frozenset(w.casefold() for w in words["clock_after"]),
         ambiguous_words=frozenset(ambiguous_words),
         ordinal_particles=frozenset(words["ordinal_particle"]),
@@ -1494,28 +1400,11 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         fraction_per_hundred=frozenset(words["fraction_per_hundred"]),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
-        half_of_scale=settings["half_of_scale"],
-        clock_half=settings["clock_half"],
-        fraction_words_kept=settings["fraction_words_kept"],
         clock_colon_after=tuple(words["clock_colon_after"]),
         half_hour=tuple(words["half_hour"]),
         script=script,
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
-        compound_parts_by_role=settings["compound_parts_by_role"],
-        bare_noun_counts_one=settings["bare_noun_counts_one"],
-        decimal_fractions=settings["decimal_fractions"],
-        joiner_after_decimal_marker=Joiner(settings["joiner_after_decimal_marker"]),
-        decimal_marker_glued=settings["decimal_marker_glued"],
         word_apostrophes=frozenset(words["word_apostrophe"]),
-        joiner_before_half=Joiner(settings["joiner_before_half"]),
-        part_after_joiner_needs_article=settings["part_after_joiner_needs_article"],
-        ordinal_form_part_takes_no_digits=settings["ordinal_form_part_takes_no_digits"],
-        joiner_thousand_one_only=settings["joiner_thousand_one_only"],
-        joiner_thousand_hundreds=settings["joiner_thousand_hundreds"],
-        joiner_after_hundred_one=settings["joiner_after_hundred_one"],
-        joiner_glued_one=settings["joiner_glued_one"],
-        half_unit_hyphen=settings["half_unit_hyphen"],
-        percent_phrase_is_no_number=settings["percent_phrase_is_no_number"],
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
         count_of=frozenset(words["count_of"]),
         one_after_noun=frozenset(words["one_after_noun"]),
@@ -1527,14 +1416,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),
         partitive_cues=frozenset(fold(w) for w in words["partitive_cue"]),
         ordinal_articles=frozenset(words["ordinal_article"]),
-        article_after_noun=settings["article_after_noun"],
-        fraction_after_scale=settings["fraction_after_scale"],
-        part_glued_to_whole=settings["part_glued_to_whole"],
-        fraction_of_scale=settings["fraction_of_scale"],
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
-        joiner_marks_gap=settings["joiner_marks_gap"],
-        last_place_abbreviated=settings["last_place_abbreviated"],
-        word_spaces=settings["word_spaces"],
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
         unspaced_cues=word_cues("unspaced_cued_word") | word_cues("cued_number"),
         homograph_cues=word_cues("homograph_number"),
@@ -1546,12 +1428,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         roman_titles=frozenset(words["roman_title"]),
         roman_words=frozenset(words["roman_word"]),
         roman_lower_words=frozenset(words["roman_lower_word"]),
-        roman_pronoun_letters=settings["roman_pronoun_letters"],
-        roman_title_case_cue=settings["roman_title_case_cue"],
-        roman_ordinal_suffix=settings["roman_ordinal_suffix"],
-        group_mark_forms=settings["group_mark_forms"],
-        digit_grouping=settings["digit_grouping"],
-        cardinal_count_top=settings["cardinal_count_top"],
+
     )
 
 
