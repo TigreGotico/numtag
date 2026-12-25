@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.42.0a1](https://github.com/TigreGotico/numtag/tree/4.42.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a5...4.42.0a1)
+
+**Merged pull requests:**
+
+- feat\(lb\): read and write Luxembourgish numbers [\#1007](https://github.com/TigreGotico/numtag/pull/1007) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.41.2a5](https://github.com/TigreGotico/numtag/tree/4.41.2a5) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a4...4.41.2a5)
@@ -701,10 +709,6 @@
 ## [4.0.3a1](https://github.com/TigreGotico/numtag/tree/4.0.3a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.2a1...4.0.3a1)
-
-**Merged pull requests:**
-
-- fix\(nl,pt-BR,it\): offer the spellings of four tied benchmark cells [\#700](https://github.com/TigreGotico/numtag/pull/700) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.2a1](https://github.com/TigreGotico/numtag/tree/4.0.2a1) (2026-12-06)
 
