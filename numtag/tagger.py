@@ -317,7 +317,7 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     runs: list[list[Token]] = []
     for token in tokens:
         if runs and not _opens_number(lexicon, runs[-1][-1], token) and (
-                token.links_to_previous() or _comma_between_classes(lexicon, runs[-1][-1], token)
+                token.links_to_previous() or _comma_between_classes(lexicon, runs[-1], token)
                      or _minus_before_clitic(lexicon, runs[-1][-1], token)
                      or _clock_word_joins(lexicon, runs[-1][-1], token)):
             runs[-1].append(token)
@@ -345,16 +345,22 @@ def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:
     return previous.is_digits and token.gap == "" and token.norm in lexicon.clock_after
 
 
-def _comma_between_classes(lexicon: Lexicon, previous: Token, token: Token) -> bool:
+def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> bool:
     """The classes go from the largest down, so the class after the comma
     is smaller: "dois milhões, mil e quinhentos" is one number, and "dois
     mil, milhões de pessoas" is two thousand and then a noun phrase."""
+    previous = run[-1]
     if not (lexicon.comma_between_classes and token.gap.startswith(",") and token.gap[1:].isspace()
             and not previous.is_digits and not token.is_digits):
         return False
     classes = ("scale_numeral", "scale_noun")
-    scales = [e.exponent for e in lexicon.readings.get(previous.norm, ()) if e.role in classes]
     after = lexicon.readings.get(token.norm, ())
+    if lexicon.scale_before_count:
+        # "elfu mia moja, mia mbili": the count stands between the scale word and the comma
+        if not (previous.is_digits or lexicon.readings.get(previous.norm)) or not any(e.role in (*classes, "hundred") for e in after):
+            return False
+        previous = next((t for t in reversed(run) if any(e.role in classes for e in lexicon.readings.get(t.norm, ()))), previous)
+    scales = [e.exponent for e in lexicon.readings.get(previous.norm, ()) if e.role in classes]
     return bool(scales) and any(e.role != "half" for e in after) \
         and all(e.exponent < max(scales) for e in after if e.role in classes)
 
@@ -395,6 +401,10 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             i += 1
             continue
         best = max(parses, key=lambda p: p.end)
+        # "gari lina kasoro tatu": the car has three defects
+        if negative and run[i].norm in lexicon.minus_alone and not (
+                i == 0 and best.end == len(run) and stripped.rstrip(".!?") == text[run[0].start:run[-1].end]):
+            negative, i = False, start
         # a cued word beside a denominator-first particle is a number only inside the whole fraction
         if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
                 and (number_grammar.particle_end(best.end) is not None

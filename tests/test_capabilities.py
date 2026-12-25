@@ -10,7 +10,7 @@ from numtag import (NoWriterError, UnsupportedFormError, UnsupportedLanguageErro
                     tag_numbers, writer_languages)
 
 # The writer-only lexicons: CLDR RBNF writers with no reader (scripts/writer_rbnf.py).
-WRITER_ONLY = {"af", "am", "fil", "hy", "ka", "kk", "km", "lo", "my", "th"}
+WRITER_ONLY = {"af", "am", "fil", "ga", "hy", "ka", "kk", "km", "lo", "my", "th"}
 
 
 def test_the_language_lists():

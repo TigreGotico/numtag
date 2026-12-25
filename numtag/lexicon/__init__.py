@@ -30,7 +30,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 39
+FORMAT_VERSION = 40
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -246,6 +246,8 @@ class Lexicon:
     # A hundred multiplier takes no count of a thousand or more ("dvou
     # tisíc sta" is 2100).
     hundred_counts_below_thousand: bool
+    # A scale word stands before its count: sw "elfu tano" is 5000.
+    scale_before_count: bool
     # Number words written together as one word ("zweihundert",
     # "kaksikymmentäviisi"): the tokenizer splits the word into the chain of
     # number words it is made of.
@@ -281,6 +283,8 @@ class Lexicon:
     whole_part_nouns: frozenset[str]
     minus_words: frozenset[str]
     minus_idioms: tuple[tuple[str, ...], ...]
+    # A minus word that is also a noun: a sign only where the number is the whole text.
+    minus_alone: frozenset[str]
     # Clitic prefixes that are the definite article, not a preposition.
     article_prefixes: frozenset[str]
     # "per cent" in "vint per cent": a phrase whose last word is a number
@@ -422,6 +426,8 @@ class Lexicon:
     fraction_per_hundred: frozenset[str] = frozenset()
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
     ordinal_particles: frozenset[str] = frozenset()
+    # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
+    year_nouns: frozenset[str] = frozenset()
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -736,6 +742,7 @@ DEFAULT_SETTINGS = {
     "bare_hundred_after_scale": False,
     "small_multiplier_starts_group": False,
     "hundred_counts_below_thousand": False,
+    "scale_before_count": False,
     "compound_words": False,
     "compound_shared_letter": False,
     "compound_at_word_chars": False,
@@ -828,6 +835,8 @@ DEFAULT_WORDS = {
     "clock_colon_after": [],
     "half_hour": [],
     "ordinal_particle": [],
+    "year_noun": [],
+    "minus_alone": [],
     "fraction_over": [],
     "fraction_over_one": [],
     "fraction_over_two": [],
@@ -877,7 +886,7 @@ WRITER_KEYS = frozenset(("source", "rulesets", "forms", "decimal", "scientific",
 RULESET_KEYS = frozenset(("source", "rules"))
 RULE_KEYS = frozenset(("value", "radix", "text", "round", "source"))
 FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scale"))
-VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names"))
+VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names", "whole_only"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
 DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
                           "fraction_limit", "source"))
@@ -1052,6 +1061,8 @@ def _check_writer(lang: str, writer: dict) -> None:
                 if names is not None and not (isinstance(names, list) and names and all(
                         isinstance(word, str) and word.isascii() and word.isalpha() and word.islower() for word in names)):
                     raise ValueError(f"{lang}: form {name!r}: 'names' is a non-empty list of lower-case words")
+                if "whole_only" in variant and (variant["whole_only"] is not True or variant is variants[0]):
+                    raise ValueError(f"{lang}: form {name!r}: 'whole_only' is true, on a variant after the first")
                 if variant["ruleset"] not in writer["rulesets"]:
                     raise ValueError(f"{lang}: form {name!r} names the unknown rule set {variant['ruleset']!r}")
     _refuse(lang, "decimal", writer["decimal"], DECIMAL_KEYS)
@@ -1324,6 +1335,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         bare_hundred_after_scale=settings["bare_hundred_after_scale"],
         small_multiplier_starts_group=settings["small_multiplier_starts_group"],
         hundred_counts_below_thousand=settings["hundred_counts_below_thousand"],
+        scale_before_count=settings["scale_before_count"],
         compound_words=settings["compound_words"],
         compound_shared_letter=settings["compound_shared_letter"],
         compound_at_word_chars=settings["compound_at_word_chars"],
@@ -1341,6 +1353,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         whole_part_nouns=frozenset(words["whole_part_noun"]),
         minus_words=frozenset(words["minus"]),
         minus_idioms=tuple(tuple(p.split()) for p in words["minus_idioms"]),
+        minus_alone=frozenset(words["minus_alone"]),
         article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
         negative_particles=frozenset(words["negative_particle"]),
         number_nouns=frozenset(words["number_noun"]),
@@ -1397,6 +1410,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         clock_after=frozenset(w.casefold() for w in words["clock_after"]),
         ambiguous_words=frozenset(ambiguous_words),
         ordinal_particles=frozenset(words["ordinal_particle"]),
+        year_nouns=frozenset(words["year_noun"]),
         fraction_over=tuple(tuple(p.split()) for p in words["fraction_over"]),
         fraction_over_one=tuple(tuple(p.split()) for p in words["fraction_over_one"]),
         fraction_over_two=tuple(tuple(p.split()) for p in words["fraction_over_two"]),

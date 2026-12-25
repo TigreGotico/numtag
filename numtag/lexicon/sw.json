@@ -1,0 +1,669 @@
+{
+  "format_version": 40,
+ "settings": {
+  "scale": {
+   "value": "short",
+   "source": "Wikipedia ya Kiswahili, page «Bilioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Bilioni.wikitext): \"Inafuata 999,999,999 na kufuatwa na 1,000,000,001.\" CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"bilioni ←←[, →→];\" is the rule 1000000000."
+  },
+  "group_mark": {
+   "value": ",",
+   "source": "CLDR 49 numbers, cldr-numbers-full/main/sw/numbers.json (Papers/Reference/Standards/cldr49_sw_numbers.json): the latn group symbol is a comma. Wikipedia ya Kiswahili, page «Milioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Milioni.wikitext): \"inafuata 999,999\"."
+  },
+  "decimal_mark": {
+   "value": ".",
+   "source": "CLDR 49 numbers, cldr-numbers-full/main/sw/numbers.json (Papers/Reference/Standards/cldr49_sw_numbers.json): the latn decimal symbol is a period."
+  },
+  "space_groups": {
+   "value": false,
+   "source": "CLDR 49 numbers, cldr-numbers-full/main/sw/numbers.json (Papers/Reference/Standards/cldr49_sw_numbers.json): the latn group symbol is a comma, so a space between digits ends a number."
+  },
+  "plural_scale_needs_count": {
+   "value": false,
+   "source": "Structural, no external source: the scale words of this lexicon have one form."
+  },
+  "scale_noun_agrees": {
+   "value": false,
+   "source": "Structural, no external source: the scale words of this lexicon have one form."
+  },
+  "joiner_tens_units": {
+   "value": "required",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 63, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"ishirini na moja\", for 21. CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"ishirini[ na →→];\" is the rule 20."
+  },
+  "joiner_after_hundred": {
+   "value": "optional",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 148, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"mia saba na hamsini hivi\", with the joiner. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 101, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Shilingi mia mbili harsini, 250 shillings\", with no joiner («harsini» is the OCR text of «hamsini»). Wikipedia ya Kiswahili, page «Elfu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu.wikitext): \"Mia tisa tisini na tisa|999\"."
+  },
+  "joiner_between_groups": {
+   "value": "optional",
+   "source": "Wikipedia ya Kiswahili, page «UNAMIR» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_UNAMIR.wikitext): \"elfu nne na mia tano\", with the joiner. Wikipedia ya Kiswahili, page «Elfu moja mia mbili na thelathini» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu_moja_mia_mbili_na_thelathini.wikitext): \"Elfu moja mia mbili na thelathini\", for 1230, with no joiner."
+  },
+  "joiner_before_round_hundred": {
+   "value": true,
+   "source": "Wikipedia ya Kiswahili, page «Elfu moja na mia moja» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu_moja_na_mia_moja.wikitext): \"Elfu moja na mia moja\" is the page of 1100."
+  },
+  "joiner_before_last_group": {
+   "value": "optional",
+   "source": "Wikipedia ya Kiswahili, page «Elfu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu.wikitext): \"Elfu moja na moja|1001\", with the joiner. CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000, with a comma and no joiner."
+  },
+  "comma_between_classes": {
+   "value": true,
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000 and \"milioni ←←[, →→];\" the rule 1000000: a comma links two classes of one number."
+  },
+  "scale_before_count": {
+   "value": true,
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), p. 91: \"The common word is the Arabic elfu. This is used in the same way as mia\", and \"elfu tatu is three thousand\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000. Wikipedia ya Kiswahili, page «Nepal» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Nepal.wikitext): \"takriban milioni 31\", with digits. Wikipedia ya Kiswahili, page «Milioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Milioni.wikitext): \"kuanzia milioni elfu moja au 10\": the count of «milioni» holds «elfu». Wikipedia ya Kiswahili, page «Laki» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Laki.wikitext): \"wakazi laki tano, yaani [[mia]] [[tano]] [[elfu]]\": a scale word with no count after it takes the count before it, 500 x 1000."
+  },
+  "half_of_scale": {
+   "value": true,
+   "source": "Wikipedia ya Kiswahili, page «Laki» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Laki.wikitext): \"Namba 650,000 inaweza kusomwa\" \"laki sita na nusu\": half of the scale word."
+  },
+  "ordinal_style": {
+   "value": "last_word",
+   "source": "Structural, no external source: the ordinals of this lexicon are single words."
+  }
+ },
+ "words": {
+  "joiner": {
+   "value": [
+    "na"
+   ],
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Ishirini na tano\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"kumi[ na →→];\" is the rule 10."
+  },
+  "decimal_marker": {
+   "value": [
+    "nukta"
+   ],
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"←← nukta →→;\" is the rule of a number with decimals."
+  },
+  "minus": {
+   "value": [
+    "kasoro",
+    "hasi"
+   ],
+   "source": "Wikipedia ya Kiswahili, page «Namba hasi» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Namba_hasi.wikitext): \"ni [[namba halisi]] ambayo ni pungufu ya [[namba]] 0\": «hasi» is negative. CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"kasoro →→;\" is the rule of a negative number. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Kasoro, less by.\""
+  },
+  "minus_idioms": {
+   "value": [],
+   "source": "This lexicon lists no Swahili idiom that puts «kasoro» before a positive number."
+  },
+  "minus_alone": {
+   "value": [
+    "kasoro"
+   ],
+   "source": "Madan 1903, Swahili-English Dictionary, entry «Kasoro», the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/madan1903_swahili_english_dictionary_djvu.txt): \"less (by), short (by).\" and \"n., defect, blemish.\": the word is also a noun."
+  },
+  "year_noun": {
+   "value": [
+    "mwaka"
+   ],
+   "source": "Wikipedia ya Kiswahili, page «Chuo Kikuu cha Kenyatta» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Chuo_Kikuu_cha_Kenyatta.wikitext): \"mnamo mwaka wa 1965\": in the year 1965, and no ordinal."
+  },
+  "half_hour": {
+   "value": [
+    "nusu"
+   ],
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, Foreign Service Institute, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"saa moja na nusu asubuhi\", half past seven in the morning."
+  },
+  "number_name": {
+   "value": [
+    "moja kwa moja",
+    "usiku wa manane"
+   ],
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 88, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"kushoto, na nenda moja kwa moja. and go straight ahead.\": an adverb. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"wa manane, the dead of\" night."
+  },
+  "article_one": {
+   "value": [],
+   "source": "Structural, no external source: no source read names an article that is also the number one."
+  },
+  "of": {
+   "value": [],
+   "source": "This lexicon lists no word after which a plural noun multiplies a scale noun."
+  },
+  "fraction_of": {
+   "value": [],
+   "source": "This lexicon lists no fraction word."
+  },
+  "denominator_particle": {
+   "value": [],
+   "source": "This lexicon lists no fraction word."
+  },
+  "class_noun": {
+   "value": [],
+   "source": "This lexicon lists no noun that names a digit class after a collective."
+  },
+  "half_unit": {
+   "value": [],
+   "source": "This lexicon lists no unit that a half before it halves."
+  },
+  "abbreviation": {
+   "value": [],
+   "source": "This lexicon lists no number word that a period makes an abbreviation."
+  },
+  "lone_decimal_mark": {
+   "value": [
+    "."
+   ],
+   "source": "CLDR 49 numbers, cldr-numbers-full/main/sw/numbers.json (Papers/Reference/Standards/cldr49_sw_numbers.json): the latn decimal symbol is a period."
+  },
+  "range_cue": {
+   "value": [],
+   "source": "This lexicon lists no word that opens a range."
+  },
+  "ordinal_particle": {
+   "value": [
+    "wa",
+    "cha",
+    "la"
+   ],
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"The Ordinal numbers are expressed by the use of the variable particle -a.\", with \"The third man, mtu wa tatu.\", \"The fourth house, nyumba ya 'nne.\" and \"The fifth chair, kiti cha tano.\" CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"wa =%spellout-cardinal=;\" is the rule 3 of %spellout-ordinal. Stevick, Mlela and Njenga 1968, Swahili Basic Course, Foreign Service Institute, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"darasa la saba. studying the seventh grade.\". Wikipedia ya Kiswahili, page «UNAMIR» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_UNAMIR.wikitext): \"wanajeshi zaidi ya elfu nne\", more than 4000: «ya» also stands before a cardinal, so it is not in the list."
+  }
+ },
+ "inflection": {},
+ "entries": [
+  {
+   "word": "sifuri",
+   "role": "unit",
+   "value": "0",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"sifuri;\" is the rule 0. Wikipedia ya Kiswahili, page «Sifuri» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Sifuri.wikitext): \"Kwa kawaida inaandikwa\", before the digit 0."
+  },
+  {
+   "word": "sufuri",
+   "role": "unit",
+   "value": "0",
+   "source": "Wikipedia ya Kiswahili, page «Sifuri» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Sifuri.wikitext): \"Sifuri (au sufuri kutoka\": a second spelling of the word of 0."
+  },
+  {
+   "word": "ziro",
+   "role": "unit",
+   "value": "0",
+   "source": "Wikipedia ya Kiswahili, page «Sifuri» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Sifuri.wikitext): \"namba hiyo inaitwa pia ziro\"."
+  },
+  {
+   "word": "moja",
+   "role": "unit",
+   "value": "1",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"moja;\" is the rule 1. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tatu na moja ni nne\"."
+  },
+  {
+   "word": "mbili",
+   "role": "unit",
+   "value": "2",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mbili;\" is the rule 2. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tatu na mbili ni tano\"."
+  },
+  {
+   "word": "tatu",
+   "role": "unit",
+   "value": "3",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"tatu;\" is the rule 3. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tatu na mbili ni tano\"."
+  },
+  {
+   "word": "nne",
+   "role": "unit",
+   "value": "4",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"nne;\" is the rule 4. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tatu na moja ni nne\"."
+  },
+  {
+   "word": "tano",
+   "role": "unit",
+   "value": "5",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"tano;\" is the rule 5. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Nne na moja ni tano\"."
+  },
+  {
+   "word": "sita",
+   "role": "unit",
+   "value": "6",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"sita;\" is the rule 6. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tano na moja ni sita\"."
+  },
+  {
+   "word": "saba",
+   "role": "unit",
+   "value": "7",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"saba;\" is the rule 7. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Sita na moja ni saba\"."
+  },
+  {
+   "word": "nane",
+   "role": "unit",
+   "value": "8",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"nane;\" is the rule 8. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Saba na moja ni nane\"."
+  },
+  {
+   "word": "tisa",
+   "role": "unit",
+   "value": "9",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"tisa;\" is the rule 9. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Nane na moja ni tisa\"."
+  },
+  {
+   "word": "kumi",
+   "role": "ten",
+   "value": "10",
+   "takes_unit": true,
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"kumi[ na →→];\" is the rule 10. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tisa na moja ni kumi\", and \"Kumi na tano\" for 15."
+  },
+  {
+   "word": "ishirini",
+   "role": "ten",
+   "value": "20",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"ishirini[ na →→];\" is the rule 20. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Kumi na tano, na tano ni ishirini\"."
+  },
+  {
+   "word": "thelathini",
+   "role": "ten",
+   "value": "30",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"thelathini[ na →→];\" is the rule 30. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Ishirini na kumi ni thelathini\"."
+  },
+  {
+   "word": "arobaini",
+   "role": "ten",
+   "value": "40",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"arobaini[ na →→];\" is the rule 40. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Thelathini na kumi ni arobaini\"."
+  },
+  {
+   "word": "hamsini",
+   "role": "ten",
+   "value": "50",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"hamsini[ na →→];\" is the rule 50. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Arobaini na kumi ni hamsini\"."
+  },
+  {
+   "word": "sitini",
+   "role": "ten",
+   "value": "60",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"sitini[ na →→];\" is the rule 60. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Hamsini na kumi ni sitini\"."
+  },
+  {
+   "word": "sabini",
+   "role": "ten",
+   "value": "70",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"sabini[ na →→];\" is the rule 70. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Sitini na kumi ni sabini\"."
+  },
+  {
+   "word": "themanini",
+   "role": "ten",
+   "value": "80",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"themanini[ na →→];\" is the rule 80. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Sabini na kumi ni themanini\"."
+  },
+  {
+   "word": "tisini",
+   "role": "ten",
+   "value": "90",
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"tisini[ na →→];\" is the rule 90. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Themanini na kumi ni tisini\"."
+  },
+  {
+   "word": "mmoja",
+   "role": "unit",
+   "value": "1",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"One man, mtu mmoja.\""
+  },
+  {
+   "word": "wawili",
+   "role": "unit",
+   "value": "2",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Two good men, watu wema wawili.\""
+  },
+  {
+   "word": "watatu",
+   "role": "unit",
+   "value": "3",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 55, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Nina watoto watatu. I have three,\"."
+  },
+  {
+   "word": "wanne",
+   "role": "unit",
+   "value": "4",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Ndiyo, tunao wanne. Yes, we have four of them.\""
+  },
+  {
+   "word": "watano",
+   "role": "unit",
+   "value": "5",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Ndiyo, tunao watano. Yes, we have five of them.\""
+  },
+  {
+   "word": "wanane",
+   "role": "unit",
+   "value": "8",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"wanane\" stands in the row of eight, after \"5. watano\"."
+  },
+  {
+   "word": "kimoja",
+   "role": "unit",
+   "value": "1",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 46, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Sahani mbili, vikombe vitatu, Two plates, three cups, one saucer,\", then \"kisahani kimoja\"."
+  },
+  {
+   "word": "viwili",
+   "role": "unit",
+   "value": "2",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 47, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Vikombe viwili vimeanguka\". Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 69, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): the drill of 15 and 25 reads \"vitabu kumi na vitano\" and \"vitabu ishirini na vitano\", so the unit of a larger number agrees too."
+  },
+  {
+   "word": "vitatu",
+   "role": "unit",
+   "value": "3",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 46, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Sahani mbili, vikombe vitatu, Two plates, three cups, one saucer,\"."
+  },
+  {
+   "word": "vinne",
+   "role": "unit",
+   "value": "4",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 47, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Vilikuwa vinne.\" Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"vinne\" stands in the row \"4. wanne\"."
+  },
+  {
+   "word": "vitano",
+   "role": "unit",
+   "value": "5",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 69, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"vitabu ishirini na vitano\" is the line of 25."
+  },
+  {
+   "word": "vinane",
+   "role": "unit",
+   "value": "8",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"vinane\" stands in the row of eight, after \"vitano\"."
+  },
+  {
+   "word": "miwili",
+   "role": "unit",
+   "value": "2",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Nimenunua mikate miwili. I have bought two loaves of bread.\""
+  },
+  {
+   "word": "mitatu",
+   "role": "unit",
+   "value": "3",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 55, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Ana miaka kumi na mitatu sasa. Thirteen.\""
+  },
+  {
+   "word": "minne",
+   "role": "unit",
+   "value": "4",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"La, tunayo minne tayari.\" The stem is that of Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"4. wanne\"."
+  },
+  {
+   "word": "mitano",
+   "role": "unit",
+   "value": "5",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 39, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"miaka mitano\"."
+  },
+  {
+   "word": "minane",
+   "role": "unit",
+   "value": "8",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 55, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"My eldest child is eight years\", beside \"minane\"."
+  },
+  {
+   "word": "mawili",
+   "role": "unit",
+   "value": "2",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"mawili Nimenunua machungwa\", with the gloss \"two oranges.\""
+  },
+  {
+   "word": "matatu",
+   "role": "unit",
+   "value": "3",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"matatu marine matano\" is the list of the drill («marine» is the OCR text of «manne»)."
+  },
+  {
+   "word": "manne",
+   "role": "unit",
+   "value": "4",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"4. manne\". Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 80, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"madarasa ya kwanza manne tu\"."
+  },
+  {
+   "word": "matano",
+   "role": "unit",
+   "value": "5",
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 24, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Kimenunua matano. I bought five,\"."
+  },
+  {
+   "word": "manane",
+   "role": "unit",
+   "value": "8",
+   "weak_after": [
+    "wa"
+   ],
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), the table of the numerals with each class of noun: \"8. manane\". Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"wa manane, the dead of\" night: after «wa» the word names a time of the night."
+  },
+  {
+   "word": "mia",
+   "role": "hundred",
+   "value": "100",
+   "context": [
+    {
+     "next": [
+      "kadhaa",
+      "chache"
+     ],
+     "then": "word",
+     "source": "Wikipedia ya Kiswahili, page «Nepal» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Nepal.wikitext): \"kwa milenia kadhaa\", for several millennia. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"-chache, lew, little, not many\" (few): with these words «mia» is an amount with no exact number."
+    }
+   ],
+   "source": "Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Tisini na kumi ni mia\". Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 69, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"vitabu mia (moja) na\": the count one may be left out."
+  },
+  {
+   "word": "makumi-mawili",
+   "role": "ten",
+   "value": "20",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-matatu",
+   "role": "ten",
+   "value": "30",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-manne",
+   "role": "ten",
+   "value": "40",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-matano",
+   "role": "ten",
+   "value": "50",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-sita",
+   "role": "ten",
+   "value": "60",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-saba",
+   "role": "ten",
+   "value": "70",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "makumi-manane",
+   "role": "ten",
+   "value": "80",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Makumi mawili, two tens, i.e., twenty.\" and \"The intermediate numbers are expressed in the pure Swahili by adding na moja, na mbili, &c.\": the older names of the tens, a plural of «kumi» and its count. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-moja",
+   "role": "hundred",
+   "value": "100",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-mbili",
+   "role": "hundred",
+   "value": "200",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-tatu",
+   "role": "hundred",
+   "value": "300",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-nne",
+   "role": "hundred",
+   "value": "400",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-tano",
+   "role": "hundred",
+   "value": "500",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-sita",
+   "role": "hundred",
+   "value": "600",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-saba",
+   "role": "hundred",
+   "value": "700",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-nane",
+   "role": "hundred",
+   "value": "800",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "mia-tisa",
+   "role": "hundred",
+   "value": "900",
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"the Arabic mia is universally employed, and for several hundreds the numeral follows it\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"mia ←←[ na →→];\" is the rule 100. The hyphens of this entry are spaces in a text."
+  },
+  {
+   "word": "elfu",
+   "role": "scale_numeral",
+   "value": 3,
+   "context": [
+    {
+     "next": [
+      "kadhaa",
+      "chache"
+     ],
+     "then": "word",
+     "source": "Wikipedia ya Kiswahili, page «Nepal» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Nepal.wikitext): \"kwa milenia kadhaa\", for several millennia. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"-chache, lew, little, not many\" (few): with these words «elfu» is an amount with no exact number."
+    }
+   ],
+   "source": "Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt), p. 91: \"The common word is the Arabic elfu. This is used in the same way as mia\", and \"elfu tatu is three thousand\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000. CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000, and the count ←← may be ten or more. Wikipedia ya Kiswahili, page «Uwanja wa michezo wa Randi» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Uwanja_wa_michezo_wa_Randi.wikitext): \"watu elfu kumi na tano(15,000)\". Wikipedia ya Kiswahili, page «Uwanja wa michezo wa Orlando» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Uwanja_wa_michezo_wa_Orlando.wikitext): \"elfu ishirini na nne (24,000)\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"elfu ←←[, →→];\" is the rule 1000, and the count ←← may be ten or more. Wikipedia ya Kiswahili, page «Uwanja wa michezo wa Randi» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Uwanja_wa_michezo_wa_Randi.wikitext): \"watu elfu kumi na tano(15,000)\". Wikipedia ya Kiswahili, page «Uwanja wa michezo wa Orlando» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Uwanja_wa_michezo_wa_Orlando.wikitext): \"elfu ishirini na nne (24,000)\". Wikipedia ya Kiswahili, page «Chuo Kikuu cha Kenyatta» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Chuo_Kikuu_cha_Kenyatta.wikitext): \"wanafunzi takriban elfu ishirini na wanne\", and Wikipedia ya Kiswahili, page «Ugaidi Kusini kwa Sahara» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Ugaidi_Kusini_kwa_Sahara.wikitext): \"elfu sitini na mmoja\": the unit agrees with the noun. Wikipedia ya Kiswahili, page «Elfu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu.wikitext): \"Miaka elfu inaitwa\", a thousand years: the word alone is 1000."
+  },
+  {
+   "word": "alfu",
+   "role": "scale_noun",
+   "value": 3,
+   "source": "Wikipedia ya Kiswahili, page «Elfu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu.wikitext): \"na kutamkwa pia '''alfu'''\", a second pronunciation of «elfu». It takes a count here."
+  },
+  {
+   "word": "laki",
+   "role": "scale_noun",
+   "value": 5,
+   "source": "Wikipedia ya Kiswahili, page «Laki» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Laki.wikitext): \"100,000, ambayo inafuata 99,999 na kufuatwa na 100,001\", and \"[[Mji]] una wakazi laki tano\". Wikipedia ya Kiswahili, page «Ugaidi Kusini kwa Sahara» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Ugaidi_Kusini_kwa_Sahara.wikitext): \"watu laki moja na elfu arobaini\"."
+  },
+  {
+   "word": "milioni",
+   "role": "scale_noun",
+   "rank": 1,
+   "source": "Wikipedia ya Kiswahili, page «Milioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Milioni.wikitext): \"ambayo inafuata 999,999 na kutangulia 1,000,001\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"milioni ←←[, →→];\" is the rule 1000000. CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"milioni ←←[, →→];\" is the rule 1000000, and the count ←← may be ten or more. Wikipedia ya Kiswahili, page «Rong Fu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Rong_Fu.wikitext): \"dola za kimarekani milioni kumi na moja\". Wikipedia ya Kiswahili, page «Milioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Milioni.wikitext): \"kuanzia milioni elfu moja au 10\", a thousand million."
+  },
+  {
+   "word": "bilioni",
+   "role": "scale_noun",
+   "rank": 2,
+   "source": "Wikipedia ya Kiswahili, page «Bilioni» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Bilioni.wikitext): \"na kuandikwa '''1,000,000,000'''\". CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"bilioni ←←[, →→];\" is the rule 1000000000."
+  },
+  {
+   "word": "trilioni",
+   "role": "scale_noun",
+   "rank": 3,
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"trilioni ←←[, →→];\" is the rule 1000000000000."
+  },
+  {
+   "word": "kvadrilioni",
+   "role": "scale_noun",
+   "rank": 4,
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"kvadrilioni ←←[, →→];\" is the rule 1000000000000000."
+  },
+  {
+   "word": "nusu",
+   "role": "half",
+   "ambiguous": true,
+   "source": "Wikipedia ya Kiswahili, page «Laki» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Laki.wikitext): \"Namba 650,000 inaweza kusomwa\" \"laki sita na nusu\". Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, Swahili-English word list, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Nuss, or Nusu, or Nussu, half.\" Alone the word also starts a compound noun, so it is ambiguous."
+  },
+  {
+   "word": "kwanza",
+   "role": "ordinal",
+   "value": "1",
+   "ambiguous": true,
+   "number_after": [
+    "wa",
+    "ya",
+    "cha",
+    "la"
+   ],
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"kwanza;\" is the rule 1 of %spellout-ordinal. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"-a kwanza\" is the first. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 72, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Lazima ulipe robo ya gharama kwanza.\": with no particle before it the word is also the adverb «first». Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"The third man, mtu wa tatu.\", \"The fourth house, nyumba ya 'nne.\", \"The fifth chair, kiti cha tano.\" give the particle with three classes."
+  },
+  {
+   "word": "pili",
+   "role": "ordinal",
+   "value": "2",
+   "weak_before": [
+    "pili"
+   ],
+   "weak_after": [
+    "pili"
+   ],
+   "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"pili;\" is the rule 2 of %spellout-ordinal. Steere 1894, A Handbook of the Swahili Language as Spoken at Zanzibar, fourth edition, chapter \"ADJECTIVES AND NUMERALS\", the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Second, -a pili.\" Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 89, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Orofa ya pili ndio ofisi ya Balozi\". Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 35, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"pilipili (N) pepper\": the word doubled is a noun."
+  }
+ ],
+  "writer": {
+    "source": "CLDR RBNF sw.xml (CLDR version 47) (scripts/cldr/sw.xml). %spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other class. CLDR RBNF has no fraction rules, so the block has no fraction reading",
+    "rulesets": {
+      "spellout-cardinal": {"source": "CLDR RBNF sw.xml (CLDR version 47), %spellout-cardinal, without the decimal rule, the special rules and the digit fallback; the rules with a source of their own replace or join the CLDR rules", "rules": [
+        {"value": "-x", "text": "kasoro →→;"},
+        {"value": "0", "text": "sifuri;"},
+        {"value": "1", "text": "moja;"},
+        {"value": "2", "text": "mbili;"},
+        {"value": "3", "text": "tatu;"},
+        {"value": "4", "text": "nne;"},
+        {"value": "5", "text": "tano;"},
+        {"value": "6", "text": "sita;"},
+        {"value": "7", "text": "saba;"},
+        {"value": "8", "text": "nane;"},
+        {"value": "9", "text": "tisa;"},
+        {"value": "10", "text": "kumi[ na →→];"},
+        {"value": "20", "text": "ishirini[ na →→];"},
+        {"value": "30", "text": "thelathini[ na →→];"},
+        {"value": "40", "text": "arobaini[ na →→];"},
+        {"value": "50", "text": "hamsini[ na →→];"},
+        {"value": "60", "text": "sitini[ na →→];"},
+        {"value": "70", "text": "sabini[ na →→];"},
+        {"value": "80", "text": "themanini[ na →→];"},
+        {"value": "90", "text": "tisini[ na →→];"},
+        {"value": "100", "text": "mia ←←[ na →→];"},
+        {"value": "1000", "text": "elfu ←←[→%thousand-rest→];", "source": "From 1001 to 9999 a last part below 100 follows «na», and a hundred keeps the comma of the CLDR rule \"1000: elfu ←←[, →→];\". Wikipedia ya Kiswahili, page «Ugaidi Kusini kwa Sahara» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Ugaidi_Kusini_kwa_Sahara.wikitext): \"elfu mbili na sita (2006)\", \"elfu mbili na kumi na moja (2011)\". Wikipedia ya Kiswahili, page «Elfu» (Papers/Languages/Niger-Congo/Bantu/Swahili/swwiki_Elfu.wikitext): \"Elfu moja na moja|1001\"."},
+        {"value": "10000", "text": "elfu ←←[, →→];", "radix": 1000, "source": "The CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 to 9 there."},
+        {"value": "1000000", "text": "milioni ←←[, →→];"},
+        {"value": "1000000000", "text": "bilioni ←←[, →→];"},
+        {"value": "1000000000000", "text": "trilioni ←←[, →→];"},
+        {"value": "1000000000000000", "text": "kvadrilioni ←←[, →→];"}
+      ]},
+      "spellout-ordinal": {"source": "CLDR RBNF sw.xml (CLDR version 47), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback", "rules": [
+        {"value": "-x", "text": "wa kasoro →%spellout-cardinal→;"},
+        {"value": "0", "text": "wa sifuri;"},
+        {"value": "1", "text": "kwanza;"},
+        {"value": "2", "text": "pili;"},
+        {"value": "3", "text": "wa =%spellout-cardinal=;"}
+      ]},
+      "thousand-rest": {"source": "Not a CLDR rule set. It holds the text between the thousands and the rest of a number", "rules": [
+        {"value": "1", "text": " na =%spellout-cardinal=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
+        {"value": "100", "text": ", =%spellout-cardinal=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
+      ]}
+    },
+    "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF sw.xml (CLDR version 47), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF sw.xml (CLDR version 47), %spellout-ordinal"}], "maximum": "999999999999999999"}},
+    "decimal": {"word": "nukta", "places": 3, "read": "digits", "source": "CLDR RBNF sw.xml (CLDR version 47), %spellout-cardinal \"x.x: ←← nukta →→;\": the whole part, the word, then each decimal digit. The writer puts a space between the parts."},
+    "fraction": null
+  }
+}

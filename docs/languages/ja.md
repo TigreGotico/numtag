@@ -43,4 +43,4 @@ Other such words are "一般", "一時停止", "千葉", "四国", "九州" and 
 [../known-defects.md](../known-defects.md) lists wrong Japanese readings and spellings, with their issues. The list is not complete.
 
 ---
-[← Chinese](zh.md) · [Home](../index.md) · [Vietnamese →](vi.md)
+[← Chinese](zh.md) · [Home](../index.md) · [Swahili →](sw.md)

@@ -227,6 +227,10 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     pytest.param("bà ấy năm tư tuổi", ["54"], id="54, and the fourth year"),
     pytest.param("năm một chín bảy lăm", ["1975"], id="a year in digits"),
     pytest.param("hai trăm nghìn một trăm gam", ["200000", "100"], id="a price and a hundred"),
+    pytest.param("phòng hai trăm một", ["201"], id="a room number with no lẻ"),
+    pytest.param("xe buýt số một trăm bốn", ["104"], id="a route number with no lẻ"),
+    pytest.param("ba mươi tám độ rưỡi", ["38.5"], id="rưỡi after the degree"),
+    pytest.param("năm triệu chứng", ["5"], id="năm before a name of name_after_number"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
@@ -441,6 +445,8 @@ def test_a_price_and_a_count_is_not_sure(text, number, value):
 
 @pytest.mark.parametrize("text, value", [
     ("một triệu hai", "1200000"), ("một triệu hai đồng", "1200000"), ("một triệu hai mỗi tháng", "1200000"), ("năm trăm tư vé", "540"),
+    # vtudien.com: «nhé» "Từ đặt ở cuối câu", «ạ» "Em chào thầy ạ", «được» "làm được"; Vietnamese Wiktionary: «nha» "Nhé"
+    ("một triệu hai nhé", "1200000"), ("một triệu hai ạ", "1200000"), ("một triệu hai nha", "1200000"), ("một triệu hai được không", "1200000"),
     ("năm hai nghìn hai mươi mốt dịch bùng phát", "2021"), ("hai nghìn không trăm hai mươi người", "2020"), ("một triệu mười nghìn đồng", "1010000"),
 ])
 def test_a_price_with_no_count_after_it_is_sure(text, value):
