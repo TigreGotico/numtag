@@ -664,8 +664,39 @@ class TestOpenIssues(unittest.TestCase):
     def test_croatian_desetak_before_a_scale_word(self):
         self.assertEqual(read("desetak milijuna", "hr"), [])
 
-    def test_ukrainian_quadrillion(self):
-        self.assertEqual(read("один квадрильйон", "uk"), [("один квадрильйон", "1000000000000000", C)])
+    def test_ukrainian_bilyon_is_a_thousand_million(self):
+        # СУМ-11, т. 1 (1970), p. 186: «Назва числа 1 000 000 000»; the long scale of a caller gives 10^12
+        for text, count in (("один більйон", "1"), ("два більйони", "2"), ("п'ять більйонів", "5"),
+                            ("одному більйону", "1"), ("двома більйонами", "2"), ("двох більйонах", "2")):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "uk"), [(text, count + "0" * 9, C)])
+                self.assertEqual(read(text, "uk", scale=Scale.LONG), [(text, count + "0" * 12, C)])
+        self.assertEqual(read("3 більйони гривень", "uk"), [("3 більйони", "3000000000", C)])
+        # 10^9 + 200 x 10^6 = 1200000000
+        self.assertEqual(read("один більйон двісті мільйонів", "uk"),
+                         [("один більйон двісті мільйонів", "1200000000", C)])
+        self.assertEqual(read("більйонний", "uk"), [("більйонний", "1000000000", O)])
+
+    def test_ukrainian_bilyard_is_a_scale_word(self):
+        # CLDR RBNF uk writes «більярд» for 10^15
+        for scale in (Scale.SHORT, Scale.LONG):
+            self.assertEqual(read("сім більярдів", "uk", scale=scale), [("сім більярдів", "7" + "0" * 15, C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#975: uk: «більярд», the game, reads as 10^15")
+    def test_ukrainian_bilyard_is_a_game(self):
+        # СУМ-20, «більярд»: «Гра кулями на спеціально обладнаному столі», with no number sense
+        self.assertEqual(read("Він грає в більярд.", "uk"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#975: uk: «більярдний», of the game, reads as an ordinal")
+    def test_ukrainian_bilyard_table_is_no_ordinal(self):
+        self.assertEqual(read("більярдний стіл", "uk"), [])
+
+    def test_ukrainian_scale_words_of_the_school_book(self):
+        # Кравчук, Янченко, «Математика 5» (2022), p. 31
+        for text, zeros in (("один мільярд", 9), ("один трильйон", 12), ("один квадрильйон", 15),
+                            ("один квінтильйон", 18)):
+            with self.subTest(text=text):
+                self.assertEqual(read(text, "uk"), [(text, "1" + "0" * zeros, C)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/270")
     def test_slovene_eni_is_some(self):

@@ -40,29 +40,37 @@ ADENDA = ("M. B. Ferreira, \"Resposta a uma recensão crítica\", Revista de Fil
           "primeira, que elimina os acentos circunflexos\". So the block writes "
           "\"siete\", \"nuobe\", \"dezassiete\", \"dezanuobe\", \"bint'i nuobe\", \"duzientos\", \"trezientos\", "
           "\"quenhientos\", \"cientos\" and \"cientas\", as native usage does (frolesmirandesas, \"Bien hais, Ana "
-          "Sofie\": \"a las nuobe i meia de la nuite\"). SILVER: the one word \"nuobecientos\" (\"nuobecientas\"), "
-          "as \"duzientos\" and \"trezientos\". The 1999 forms with the circumflex (" + CONV_DIPHTHONGS + ") stay in "
+          "Sofie\": \"a las nuobe i meia de la nuite\"). The 1999 forms with the circumflex (" + CONV_DIPHTHONGS + ") stay in "
           "the lexicon for the reader")
 CORPUS = ("occurrences counted with `git grep -o -i <form>` in TigreGotico/pt2mirandese at commit "
           "8fd8c5f8862fc77f32a316abc2d80148e1b48f0a, over gold/wikipedia_backtranslated.tsv and "
           "gold/wikipedia_mined.tsv together")
-ONE_WORD_SOURCE = ("SILVER: the hundreds 400 to 900 are one word (\"quatrocientos\", \"quenhientos\", \"seicientos\", "
-                   "\"sietecientos\", \"uitocientos\", \"nuobecientos\"), as \"duzientos\" and \"trezientos\". No printed "
-                   "rule gives it; the basis is the " + CORPUS + ": \"duzientos\" 36 against 0 for \"dous cientos\", "
-                   "\"trezientos\" 26 against 2 for \"trés cientos\", \"quatrocientos\" 8 against 1 for \"quatro cientos\", "
-                   "\"quenhientos\" 13 against 0 for \"cinco cientos\", \"seicientos\" 7 against 0 for \"seis cientos\", "
-                   "\"sietecientos\" 4 against 0 for \"siete cientos\", \"uitocientos\" 1 against 0 for \"uito cientos\", "
-                   "\"nuobecientos\" 7 against 1 for \"nuobe cientos\". The two-word forms (\"quatro cientos\", "
-                   "\"quatro ciêntos\") stay in the lexicon for the reader")
-FEMININE_SOURCE = ("SILVER: the feminine hundreds are one word, \"duzientas\", \"trezientas\" and \"quatrocientas\" to "
-                   "\"nuobecientas\": unattested in the corpora checked; by analogy with duzientos, trezientos and "
-                   "nuobecientas. The " + CORPUS + " give 0 for \"duzientas\", \"trezientas\", \"dues cientas\" and "
-                   "\"trés cientas\". \"dues cientas\" and \"trés cientas\" stay in the lexicon for the reader")
+FERREIRA = ("Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), "
+            "sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md)")
+F_HUNDREDS = (FERREIRA + ", I.1: \"quatrecientos / quatecientos / quatro cientos\", \"quenhientos / cinco cientos\", "
+              "\"seicientos / seis cientos\", \"sietecientos / siete cientos\", \"uitecientos / uito cientos\", "
+              "\"nuobecientos / nuobe cientos\"; the forms in two words \"solo se úsan quando se quier andicar un númaro "
+              "cierto an cientos, mas yá nun se úsan se metir tamien dezenas i ounidades\": \"seis cientos [600]\", "
+              "\"seicientos i trinta i siete [637]\"")
+VASC_400 = ("J. Leite de Vasconcellos, Estudos de Philologia Mirandesa, vol. 1 (1900), printed page 348 (Papers/Languages/"
+            "Iberian/Mirandese/nm_vasconcelos1900_v1_p348_pdf372_centenas.png, read from the page image): \"duzientos, "
+            "-as\", \"trezientos, -as\", \"quatrocientos, -as\" (phonetic letters simplified)")
+HUNDRED_SOURCE = ("A round hundred from 400 is two words, as the Convenção prints it, and one word before tens or units: "
+                  + F_HUNDREDS + ". The one word is the second spelling of a round hundred. CONFLICT: the "
+                  + CORPUS + " have the one word for the round hundreds too: \"quatrocientos\" 8 against \"quatro cientos\" 1, "
+                  "\"quenhientos\" 13 against \"cinco cientos\" 0, \"seicientos\" 7 against \"seis cientos\" 0, "
+                  "\"sietecientos\" 4 against \"siete cientos\" 0, \"uitecientos\" 8 against \"uito cientos\" 0, "
+                  "\"nuobecientos\" 7 against \"nuobe cientos\" 1. A count of thousands or of a "
+                  "scale noun takes the one word: Ferreira, I.1.iv: \"dous milhones uitecientos mil i nobenta i siete\". The "
+                  "one word for 400 is \"quatrocientos\": " + VASC_400 + " and the same corpus. The reader also "
+                  "reads \"quatrecientos\", \"quatecientos\" and \"uitocientos\"")
+FEMININE_SOURCE = (FERREIRA + ", I.2.ii: \"Barían an género\" the hundreds from 200: \"duzientos/duzientas, "
+                   "trezientos/trezientas\", \"quenhientos/quenhientas\", \"sietecientos/sietecientas, "
+                   "uitecientos/uitecientas\"; " + VASC_400 + ". SILVER: the feminine of a hundred in two words "
+                   "(\"quatro cientas\")")
 SILVER = ("SILVER: no saved source prints these forms; the lexicon entries cite ovos-number-parser "
           "(tests/test_number_parser_mwl.py: \"zero\", \"dous milhones\", \"mil milhones\", \"un bilion\") and Omniglot, "
           "\"Numbers in Mirandese\"")
-FERREIRA = ("Amadeu Ferreira, \"Ls numarales\", lesson of the curso de lhéngua i cultura mirandesa de l SAL (2008), "
-            "sendim.net/gramatica/numarales (Papers/Languages/Iberian/Mirandese/sendim_gramatica/numarales.md)")
 F_ORD = (FERREIRA + ", II.1: \"Ls numarales ourdinales son mui pouco ousados an mirandés [...], a nun ser ls purmeiros "
          "dieç númaros. Tratando-se dun númaro ourdinal mais grande do que dieç son ousados ls numarales cardinales cula "
          "mesma funcion\"; \"purmeiro / prumeiro / primeiro\", \"segundo\", \"treceiro / terceiro\", \"quarto\", "
@@ -87,7 +95,8 @@ UNITS = ("zero un dous trés quatro cinco seis siete uito nuobe dieç onze doze 
          "dezuito dezanuobe binte").split()
 TENS = "trinta quarenta cinquenta sessenta setenta uitenta nobenta".split()
 HUNDREDS = "duzientos trezientos".split()
-ONE_WORD = "quatrocientos quenhientos seicientos sietecientos uitocientos nuobecientos".split()
+ONE_WORD = "quatrocientos quenhientos seicientos sietecientos uitecientos nuobecientos".split()
+TWO_WORDS = "quatro cinco seis siete uito nuobe".split()
 TOP = 2
 SCALES = {1: ("milhon", "milhones"), 2: ("bilion", "biliones")}
 
@@ -99,33 +108,41 @@ def R(value, text, source=None):
     return rule
 
 
-def cardinal(name, feminine=False, ua=False):
-    """A rule set for the cardinals, and the rule set `join-<name>` for the rest after "mil"."""
+def cardinal(name, feminine=False, ua=False, one_word=False):
+    """A rule set for the cardinals, and the rule set `join-<name>` for the rest after "mil". With `one_word`, a round
+    hundred from 400 is one word, the form of a count before "mil" or a scale noun."""
+    name += "-one-word" if one_word else ""
     one, two = ("ua" if ua else "ũa", "dues") if feminine else ("un", "dous")
     units = UNITS[:]
     units[1], units[2] = one, two
-    hundreds = HUNDREDS + ONE_WORD
-    if feminine:
-        hundreds = [w[:-2] + "as" for w in HUNDREDS + ONE_WORD]
+    end = "as" if feminine else "os"
     rules = [R("-x", "menos →→")] + [R(i, w) for i, w in enumerate(units)]
     rules += [R(21, "bint'i →→"), R(28, "bint' uito"), R(29, "bint'i nuobe")]
     rules += [R(30 + 10 * i, f"{w}[ i →→]") for i, w in enumerate(TENS)]
     rules += [R(100, "cien"), R(101, "ciento i →→")]
-    rules += [R(200 + 100 * i, f"{w}[ i →→]") for i, w in enumerate(hundreds)]
-    rules += [R(1000, f"mil[ →%join-{name}→]"), R(2000, f"←%{name}← mil[ →%join-{name}→]")]
+    rules += [R(200 + 100 * i, f"{w[:-2]}{end}[ i →→]") for i, w in enumerate(HUNDREDS)]
+    for i, (joined, count) in enumerate(zip(ONE_WORD, TWO_WORDS)):
+        joined = joined[:-2] + end
+        rules += [R(400 + 100 * i, joined if one_word else f"{count} cient{end}"), R(401 + 100 * i, f"{joined} i →→")]
+    count = name if one_word else f"{name}-one-word"
+    rules += [R(1000, f"mil[→%join-{name}→]"), R(2000, f"←%{count}← mil[→%join-{name}→]")]
     for rank, (sing, plur) in SCALES.items():
-        rules += [R(10 ** (6 * rank), f"un {sing}[ i →→]"), R(2 * 10 ** (6 * rank), f"←%cardinal-m← {plur}[ i →→]")]
-    join = [R(1, f"i =%{name}="), R(100, f"=%{name}=")]
+        rules += [R(10 ** (6 * rank), f"un {sing}[ i →→]"),
+                  R(2 * 10 ** (6 * rank), f"←%cardinal-m-one-word← {plur}[ i →→]")]
+    join = [R(1, f" i =%{name}="), R(100, f"→%join-hundred→=%{name}=")]
     return name, rules, f"join-{name}", join
 
 
-specs = [cardinal("cardinal-m"),
-         cardinal("cardinal-f", feminine=True), cardinal("cardinal-f-ua", feminine=True, ua=True)]
-JOIN = ("The rest after \"mil\" takes \"i\" below 100 (\"mil i un\" is SILVER) and none from 100: " + ONP +
-        " (\"mil cinco cientos\", \"mil duzientos i trinta i quatro\" have no \"i\" after \"mil\")")
+GENDERS = {"cardinal-m": {}, "cardinal-f": {"feminine": True}, "cardinal-f-ua": {"feminine": True, "ua": True}}
+specs = [cardinal(name, one_word=one_word, **kw) for name, kw in GENDERS.items() for one_word in (False, True)]
+JOIN = ("The rest after \"mil\" takes \"i\" when it is below 100 (\"mil i un\" is SILVER) or a round hundred, and none when "
+        "tens or units follow the hundred: " + FERREIRA + ", I.1.iv: \"nun se usa antre ls miles i ls cientos, mas solo se "
+        "tubir ounidades a seguir: mil duzientos i trinta i trés; quatro mil seicientos i binte dous. [Mas yá se diç: mil i "
+        "duzientos, porque nun hai ounidades a seguir als cientos]\". CONFLICT: " + ONP + " has \"mil cinco cientos\", with "
+        "no \"i\"; the reader reads both. SILVER: \"mil i cien\", by the same rule")
 M_SOURCE = (CONV + ". " + ONP + ". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred "
             "and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms "
-            "with no circumflex. " + ONE_WORD_SOURCE + ". 100 is \"cien\", and 101 to 199 begin \"ciento i\" "
+            "with no circumflex. " + HUNDRED_SOURCE + ". 100 is \"cien\", and 101 to 199 begin \"ciento i\" "
             "(the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). " + JOIN + ". \"i\" "
             "stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no "
             "round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", "
@@ -135,15 +152,16 @@ SOURCES = {
     "cardinal-f": (CONV + ". The feminine of \"un\" is \"ũa\" and of \"dous\" is \"dues\", in the compounds too (21 and 22 "
                    "printed). " + FEMININE_SOURCE + ". SILVER: the feminine count before \"mil\" (\"dues mil\") is no printed "
                    "form. A count before a scale noun is masculine, as "
-                   "the noun is. " + ADENDA + ". " + ONE_WORD_SOURCE + ". " + JOIN),
+                   "the noun is. " + ADENDA + ". " + HUNDRED_SOURCE + ". " + JOIN),
     "cardinal-f-ua": (CONV + ". The Convenção, \"Representação da nasalidade\" (PDF page 19): \"Se isso não for "
                       "possível por dificuldades técnicas, admite-se a sua omissão.\" so \"ua\" is \"ũa\" without the "
-                      "tilde. The rest is the set cardinal-f, SILVER for the feminine of a hundred and before \"mil\""),
+                      "tilde. The rest is the set cardinal-f, SILVER for the feminine before \"mil\""),
 }
 rulesets = {}
 for name, rules, join_name, join in specs:
-    rulesets[name] = {"source": SOURCES[name], "rules": rules}
+    rulesets[name] = {"source": SOURCES[name.removesuffix("-one-word")], "rules": rules}
     rulesets[join_name] = {"source": JOIN, "rules": join}
+rulesets["join-hundred"] = {"source": JOIN, "rules": [R(0, " i "), R(1, " ")]}
 ORDINALS = {
     "ordinal-m": ("purmeiro segundo terceiro quarto quinto sesto sétimo uitabo nono décimo",
                   F_ORD + "; " + VASC + ". Past ten the cardinal stands in place of the ordinal, so the set stops at 10. "
@@ -163,10 +181,16 @@ maximum = "9" * (6 * TOP + 6)
 ORDINAL = {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"},
                          {"ruleset": "ordinal-m-alt", "reason": "variant_spelling"}],
            "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}]}
-forms = {"cardinal": {"variants": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                      "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}],
-                                 "feminine": [{"ruleset": "cardinal-f", "reason": "standard"},
-                                              {"ruleset": "cardinal-f-ua", "reason": "variant_spelling"}]},
+
+
+def variants(*names):
+    """The rule sets of a cardinal: the round hundreds in two words first, then in one word."""
+    return [{"ruleset": name + end, "reason": "variant_spelling" if end or name != names[0] else "standard"}
+            for name in names for end in ("", "-one-word")]
+
+
+forms = {"cardinal": {"variants": variants("cardinal-m"),
+                      "gender": {"masculine": variants("cardinal-m"), "feminine": variants("cardinal-f", "cardinal-f-ua")},
                       "maximum": maximum},
          "ordinal": {"variants": ORDINAL["masculine"], "gender": ORDINAL, "minimum": "1", "maximum": "10"}}
 block = {
