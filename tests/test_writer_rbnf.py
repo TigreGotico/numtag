@@ -354,10 +354,14 @@ class TestWelsh(unittest.TestCase):
                          ["dau gant a dwy", "tri chant a thair", "pedwar cant a phedair", "pum cant a thri deg pedair"])
 
     def test_the_vigesimal_variant_after_a_hundred(self):
-        # "101, cant ac un", Morris Jones, § 154 i (1); "mil naw cant a phedwar ugain" and "dwy fil a thri ar hugain",
-        # Arddulliadur
-        written = {"101": "cant ac un", "980": "naw cant a phedwar ugain", "223": "dau gant a thri ar hugain",
-                   "120": "cant ac ugain", "150": "cant a hanner cant", "315": "tri chant a phymtheg"}
+        # 101: "cant ac un", Morris Jones, § 154 i (1). 980 and the 23 of 223: "mil naw cant a phedwar ugain" and "dwy fil a
+        # thri ar hugain", Arddulliadur. Geiriadur Prifysgol Cymru: 112 "cant a deuddeg", «cant»; 153 "cant a ’thri ar ddec a
+        # daugain", «saith»; 625 "chwech cant a phumb ar hugain", «pump», in the spelling of today.
+        printed = {"101": "cant ac un", "980": "naw cant a phedwar ugain", "223": "dau gant a thri ar hugain",
+                   "112": "cant a deuddeg", "153": "cant a thri ar ddeg a deugain", "625": "chwe chant a phump ar hugain"}
+        self.assertEqual(texts("cy", list(printed), variant="vigesimal"), list(printed.values()))
+        # by the same rule, with no printed example (SILVER)
+        written = {"120": "cant ac ugain", "150": "cant a hanner cant", "315": "tri chant a phymtheg"}
         self.assertEqual(texts("cy", list(written), variant="vigesimal"), list(written.values()))
 
     def test_the_cardinal_stops_at_999(self):

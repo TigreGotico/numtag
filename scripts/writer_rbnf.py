@@ -130,6 +130,12 @@ CY_AND = (f"the conjunction is «ac» before a vowel and before «wyth», and «
           f"other words. {CY_COURSE}: \"ac un\", \"ac wyth deg saith\", \"a phum deg pum\", \"a chwech\", \"a dau ddeg wyth\". "
           f"{CY_STYLE}: \"dwy fil a thri ar hugain\", \"mil naw cant a phedwar ugain\", \"ac ugain\"")
 
+CY_VIGESIMAL_HUNDREDS = (
+    f"{CY_AND}. {CY_GRAMMAR}: \"101, cant ac un\". {CY_GPC}, «cant»: \"cant a deuddeg o bwysi\" (112); «saith»: \"cant a ’thri ar "
+    "ddec a daugain\" (153, from 1567); «pump»: \"chwech cant a phumb ar hugain\" (625, from 1693). SILVER: 110 to 199 follow the "
+    f"rule of 101. {CY_GRAMMAR} prints \"120, chwech ugain, chweugain\" and \"140, saith ugain, etc.\", {CY_GPC}, «ugain», lists "
+    "«wyth ugain» (160) and «naw ugain» (180), and no source that was read prints 150")
+
 
 def cy_and(gender: str, two: str, three: str, four: str) -> tuple:
     """The part of 1 to 99 after a hundred, with its conjunction."""
@@ -172,7 +178,7 @@ TABLE = {
                ("40", "deugain;"), ("41", "→→ a deugain;", "20"), ("50", "hanner cant;"), ("51", "→→ a deugain;", "20"),
                ("60", "trigain;"), ("61", "→→ a thrigain;", "20"), ("80", "pedwar ugain;"),
                ("81", "→→ a phedwar ugain;", "20"), *cy_hundreds("and-vigesimal", "cant")]),
-               "and-vigesimal": (f"{CY_AND}. {CY_GRAMMAR}: \"101, cant ac un\"", [
+               "and-vigesimal": (CY_VIGESIMAL_HUNDREDS, [
                    ("1", "' ac un;"), ("2", "' a dau;"), ("3", "' a thri;"), ("4", "' a phedwar;"), ("5", "' a phump;"),
                    ("6", "' a =%vigesimal=;"), ("8", "' ac wyth;"), ("9", "' a =%vigesimal=;"), ("11", "' ac un ar ddeg;"),
                    ("12", "' a deuddeg;"), ("13", "' a thri ar ddeg;"), ("14", "' a phedwar ar ddeg;"), ("15", "' a phymtheg;"),
