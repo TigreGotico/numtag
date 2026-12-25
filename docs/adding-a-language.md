@@ -250,7 +250,8 @@ Two branches that each add a language change the same count lines and the same p
 4. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
 5. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
 6. `docs/index.md`: write the number of lexicons, and the number and the list of the lexicons that have no reader.
-7. After `scripts/regen.py`, copy the numbers of the figures into `docs/index.md` and `docs/round-trip.md`. `tests/test_figures.py` checks them.
+7. For a language that has a reader, keep the entries of both branches in these places too: the number of checked languages in `test_every_writer_maximum_reads_back_as_one_mention` of `tests/test_errors.py`, `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
+8. After `scripts/regen.py`, copy the numbers of the figures into `docs/index.md` and `docs/round-trip.md`. `tests/test_figures.py` checks them.
 
 ## Engine features
 

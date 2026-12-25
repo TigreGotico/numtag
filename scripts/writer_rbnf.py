@@ -104,7 +104,10 @@ GA_LARGE = (f"{GA_GRAMMAR}, § 9.2.3 (b), p. 144, the system of the counting num
             "\"fiche míle; tríocha milliún\". The CLDR rules write «fiche is ceithre mhíle» for 24000, which the grammar does not "
             "print")
 GA_SEPARATOR = (f"{GA_GRAMMAR}, table 9D, p. 143: \"1,001 míle a haon\" and \"1,126 míle, céad fiche a sé\"; table 9E, p. 144: "
-                "\"74,048 seachtó a ceathair míle, daichead a hocht\": a last part below 20 has no comma")
+                "\"74,048 seachtó a ceathair míle, daichead a hocht\"; table 9Z, p. 166, for 1/3,234,567: \"an trí mhilliún, dhá "
+                "chéad tríocha is ceithre mhíle, cúig chéad seasca seachtú cuid\", with a comma after «milliún» too. SILVER: a "
+                "last part below 20 has no comma and one from 20 has it, a limit that these examples show and no page states. "
+                "§ 9.6.4, p. 167, prints 500,043 with no comma: \"cúig chéad míle daichead a trí\"")
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source) for a later variant), the scale and its reason (writer-only lexicons), word replacements
