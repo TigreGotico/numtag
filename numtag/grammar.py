@@ -1702,6 +1702,11 @@ class Grammar:
                 for part in self._plural_ordinal_parts(i, end, numerator):
                     (later if part.end - 1 in plain_ends and self._readings(part.end - 1, "denominator")
                      and not (end - i > 1 and numerator.endswith("00")) else found).append(part)
+            # el «ένα δέκατο τρίτο»: one before a singular ten ordinal that takes the unit ordinal after it
+            if numerator == "1" and not glued:
+                found += [Parse(p.end, Rational("1", _whole(p.value)), ambiguous=not self._ends_part(p.end),
+                                parts=count + below(end, p.end, _whole(p.value)))
+                          for p in self.ordinals(end) if self._ends_in_one_part(end, p.end)]
             # "one twenty-first", "un onzième": where an article marks the ordinal, a count of one before
             # an ordinal above ten with no denominator word names one part, as in "one hundredth", when
             # the words end there. Before a noun or "of" the ordinal stays ("a twenty-first birthday",
@@ -1785,6 +1790,14 @@ class Grammar:
                 for p in self.ordinals(end)
                 if p.value.is_whole() and not p.ambiguous and self._part_ordinal(p.end - 1, numerator)
                 and _above_ten(_whole(p.value)) and not self._ten_takes_no_unit(end, p.end)]
+
+    def _ends_in_one_part(self, i: int, end: int) -> bool:
+        """The last two words of an ordinal are a ten with ``takes_units`` and a unit, both singular: el
+        «εικοστό πρώτο». «εικοστό πρώτων» (a twentieth of raw ...) has a genitive."""
+        return end - i > 1 and any(
+            unit.value in ten.takes_units and not (unit.gender or unit.plural or unit.case)
+            for ten in self._readings(end - 2, "ordinal") if not ten.gender
+            for unit in self._readings(end - 1, "ordinal"))
 
     def _ten_takes_no_unit(self, i: int, end: int) -> bool:
         """A ten ordinal with ``takes_units`` stands before another unit: el «δέκατα πρώτα» is no 11th part."""

@@ -82,9 +82,14 @@ def ordinal(name, first):
                 rules += [R(10 ** exponent, f"[en ]{singular}→%{name}-te→"),
                           R(2 * 10 ** exponent, f"←%cardinal-c← {singular}→%{name}-teer→")]
         sets.append((own, rules))
+    # After a scale word the count of a lower scale word stays: "tre miljarder en miljonte" is no 3 x 10^15.
+    after = [R(0, f"=%{name}=")]
+    for exponent, singular, _ in SCALES:
+        after += [R(10 ** exponent, f"en {singular}→%{name}-te→"), R(2 * 10 ** exponent, f"=%{name}=")]
     return sets + [(f"{name}-nde", [R(0, "nde"), R(1, f"=%{name}=")]),
-                   (f"{name}-de", [R(0, "de"), R(1, f"=%{name}-in=")]), (f"{name}-te", [R(0, "te"), R(1, f" =%{name}=")]),
-                   (f"{name}-teer", [R(0, "te"), R(1, f"er =%{name}=")])]
+                   (f"{name}-de", [R(0, "de"), R(1, f"=%{name}-in=")]), (f"{name}-after", after),
+                   (f"{name}-te", [R(0, "te"), R(1, f" =%{name}-after=")]),
+                   (f"{name}-teer", [R(0, "te"), R(1, f"er =%{name}-after=")])]
 
 
 def denominator():

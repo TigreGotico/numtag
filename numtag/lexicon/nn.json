@@ -1312,13 +1312,28 @@
         {"value": "0", "text": "ende;"},
         {"value": "1", "text": "en og =%ordinal=;"}
       ]},
+      "ordinal-after": {"source": "a part of ordinal", "rules": [
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1000000", "text": "ein million→%ordinal-scale→;"},
+        {"value": "2000000", "text": "=%ordinal=;"},
+        {"value": "1000000000", "text": "ein milliard→%ordinal-scale→;"},
+        {"value": "2000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000", "text": "ein billion→%ordinal-scale→;"},
+        {"value": "2000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000", "text": "ein billiard→%ordinal-scale→;"},
+        {"value": "2000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000", "text": "ein trillion→%ordinal-scale→;"},
+        {"value": "2000000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000000", "text": "ein trilliard→%ordinal-scale→;"},
+        {"value": "2000000000000000000000", "text": "=%ordinal=;"}
+      ]},
       "ordinal-scale": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal=;"}
+        {"value": "1", "text": " =%ordinal-after=;"}
       ]},
       "ordinal-scales": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "ar =%ordinal=;"}
+        {"value": "1", "text": "ar =%ordinal-after=;"}
       ]},
       "ordinal-accent": {"source": "Språkrådet, «Aksentteikn» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_aksentteikn.html): \"Vi kan bruke aksentteikn for å skilje den ubundne artikkelen ein/en frå talordet éin/én.\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1380,13 +1395,28 @@
         {"value": "0", "text": "ende;"},
         {"value": "1", "text": "en og =%ordinal-accent=;"}
       ]},
+      "ordinal-accent-after": {"source": "a part of ordinal-accent", "rules": [
+        {"value": "0", "text": "=%ordinal-accent=;"},
+        {"value": "1000000", "text": "éin million→%ordinal-accent-scale→;"},
+        {"value": "2000000", "text": "=%ordinal-accent=;"},
+        {"value": "1000000000", "text": "éin milliard→%ordinal-accent-scale→;"},
+        {"value": "2000000000", "text": "=%ordinal-accent=;"},
+        {"value": "1000000000000", "text": "éin billion→%ordinal-accent-scale→;"},
+        {"value": "2000000000000", "text": "=%ordinal-accent=;"},
+        {"value": "1000000000000000", "text": "éin billiard→%ordinal-accent-scale→;"},
+        {"value": "2000000000000000", "text": "=%ordinal-accent=;"},
+        {"value": "1000000000000000000", "text": "éin trillion→%ordinal-accent-scale→;"},
+        {"value": "2000000000000000000", "text": "=%ordinal-accent=;"},
+        {"value": "1000000000000000000000", "text": "éin trilliard→%ordinal-accent-scale→;"},
+        {"value": "2000000000000000000000", "text": "=%ordinal-accent=;"}
+      ]},
       "ordinal-accent-scale": {"source": "a part of ordinal-accent", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal-accent=;"}
+        {"value": "1", "text": " =%ordinal-accent-after=;"}
       ]},
       "ordinal-accent-scales": {"source": "a part of ordinal-accent", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "ar =%ordinal-accent=;"}
+        {"value": "1", "text": "ar =%ordinal-accent-after=;"}
       ]},
       "denominator": {"source": "Språkrådet, «Tredjedel, tredel, fjerdedel, firedel og så vidare» (Papers/Languages/Germanic/Norwegian Nynorsk/sprakradet_tredjedel-tredel-fjerdedel-firedel.html): \"Åttedel og åttandedel er heilt jamstilte former, som tredel og tredjedel, firedel og fjerdedel\", \"No er trettendel og trettandedel osb. valfrie former.\"; Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «tredel»: \"ein tredel av løna\", plural \"tredelar\"; the writer takes the cardinal form, the first form of each pair. SILVER: \"ein halv\" and \"tre halve\"; a denominator from 100 is one word with \"og\" (\"hundreogeindel\"), as in Bokmål; no saved example", "rules": [
         {"value": "2", "text": "todel;"},

@@ -1193,13 +1193,28 @@
         {"value": "0", "text": "de;"},
         {"value": "1", "text": "=%ordinal-in=;"}
       ]},
+      "ordinal-after": {"source": "a part of ordinal", "rules": [
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1000000", "text": "en miljon→%ordinal-te→;"},
+        {"value": "2000000", "text": "=%ordinal=;"},
+        {"value": "1000000000", "text": "en miljard→%ordinal-te→;"},
+        {"value": "2000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000", "text": "en biljon→%ordinal-te→;"},
+        {"value": "2000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000", "text": "en biljard→%ordinal-te→;"},
+        {"value": "2000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000", "text": "en triljon→%ordinal-te→;"},
+        {"value": "2000000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000000", "text": "en triljard→%ordinal-te→;"},
+        {"value": "2000000000000000000000", "text": "=%ordinal=;"}
+      ]},
       "ordinal-te": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal=;"}
+        {"value": "1", "text": " =%ordinal-after=;"}
       ]},
       "ordinal-teer": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "er =%ordinal=;"}
+        {"value": "1", "text": "er =%ordinal-after=;"}
       ]},
       "ordinal-m": {"source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1), %spellout-ordinal-masculine: \"1: förste;\", \"2: andre;\"", "rules": [
         {"value": "-x", "text": "minus →→;"},
@@ -1282,13 +1297,28 @@
         {"value": "0", "text": "de;"},
         {"value": "1", "text": "=%ordinal-m-in=;"}
       ]},
+      "ordinal-m-after": {"source": "a part of ordinal-m", "rules": [
+        {"value": "0", "text": "=%ordinal-m=;"},
+        {"value": "1000000", "text": "en miljon→%ordinal-m-te→;"},
+        {"value": "2000000", "text": "=%ordinal-m=;"},
+        {"value": "1000000000", "text": "en miljard→%ordinal-m-te→;"},
+        {"value": "2000000000", "text": "=%ordinal-m=;"},
+        {"value": "1000000000000", "text": "en biljon→%ordinal-m-te→;"},
+        {"value": "2000000000000", "text": "=%ordinal-m=;"},
+        {"value": "1000000000000000", "text": "en biljard→%ordinal-m-te→;"},
+        {"value": "2000000000000000", "text": "=%ordinal-m=;"},
+        {"value": "1000000000000000000", "text": "en triljon→%ordinal-m-te→;"},
+        {"value": "2000000000000000000", "text": "=%ordinal-m=;"},
+        {"value": "1000000000000000000000", "text": "en triljard→%ordinal-m-te→;"},
+        {"value": "2000000000000000000000", "text": "=%ordinal-m=;"}
+      ]},
       "ordinal-m-te": {"source": "a part of ordinal-m", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": " =%ordinal-m=;"}
+        {"value": "1", "text": " =%ordinal-m-after=;"}
       ]},
       "ordinal-m-teer": {"source": "a part of ordinal-m", "rules": [
         {"value": "0", "text": "te;"},
-        {"value": "1", "text": "er =%ordinal-m=;"}
+        {"value": "1", "text": "er =%ordinal-m-after=;"}
       ]},
       "denominator": {"source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\", \"For those ordinal numbers that are three syllables or longer and end in -de , that suffix is usually dropped in favour of -del(ar)\", \"1 ⁄ 2 en halv (\"one half\") 1 ⁄ 3 en tredjedel 3 ⁄ 4 tre fjärdedelar\". SILVER: en.wikipedia only; \"tre halva\" is not shown", "rules": [
         {"value": "1", "text": "=%ordinal-in=del;"},

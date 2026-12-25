@@ -1136,7 +1136,22 @@
       ]},
       "ordinal-thousand": {"source": "a part of ordinal", "rules": [
         {"value": "0", "text": "ste;"},
-        {"value": "1", "text": " =%ordinal=;"}
+        {"value": "1", "text": " =%ordinal-after=;"}
+      ]},
+      "ordinal-after": {"source": "a part of ordinal", "rules": [
+        {"value": "0", "text": "=%ordinal=;"},
+        {"value": "1000000", "text": "één miljoen→%ordinal-thousand→;"},
+        {"value": "2000000", "text": "=%ordinal=;"},
+        {"value": "1000000000", "text": "één miljard→%ordinal-thousand→;"},
+        {"value": "2000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000", "text": "één biljoen→%ordinal-thousand→;"},
+        {"value": "2000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000", "text": "één biljard→%ordinal-thousand→;"},
+        {"value": "2000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000", "text": "één triljoen→%ordinal-thousand→;"},
+        {"value": "2000000000000000000", "text": "=%ordinal=;"},
+        {"value": "1000000000000000000000", "text": "één triljard→%ordinal-thousand→;"},
+        {"value": "2000000000000000000000", "text": "=%ordinal=;"}
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "stressed", "reason": "standard"}, {"ruleset": "cardinal", "reason": "variant_spelling"}, {"ruleset": "hundreds-year", "reason": "variant_spelling"}], "maximum": "999999999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"}, {"ruleset": "hundreds-ordinal", "reason": "variant_spelling"}], "minimum": "0", "maximum": "999999999999999999999999"}},

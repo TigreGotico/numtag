@@ -55,12 +55,6 @@
    "share": 90.9
   },
   {
-   "lang": "el",
-   "spellings": 333,
-   "failures": 25,
-   "share": 92.5
-  },
-  {
    "lang": "eu",
    "spellings": 332,
    "failures": 19,
@@ -249,6 +243,12 @@
   {
    "lang": "cs",
    "spellings": 332,
+   "failures": 0,
+   "share": 100.0
+  },
+  {
+   "lang": "el",
+   "spellings": 333,
    "failures": 0,
    "share": 100.0
   },
