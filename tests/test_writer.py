@@ -3296,6 +3296,13 @@ class TestExtends(unittest.TestCase):
         self.assertEqual(spell("21", "variant")[0].text, "dua puluh satu")
         self.assertEqual(writer_module.writer_block("variant"), _file("id")["writer"])
 
+    def test_the_first_spelling_reads_the_file_and_its_base_once(self):
+        variants = Variants(self)
+        variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "id"})
+        with mock.patch.object(lexicon_module, "_read", wraps=lexicon_module._read) as read:
+            spell("21", "variant")
+        self.assertEqual([call.args for call in read.call_args_list], [("variant",), ("id",)])
+
     def test_a_writer_of_the_file_replaces_the_writer_of_its_base(self):
         variants = Variants(self)
         variants.write("variant", {"format_version": lexicon_module.FORMAT_VERSION, "extends": "id", "writer": _file("ms")["writer"]})
