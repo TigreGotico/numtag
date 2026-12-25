@@ -1,7 +1,7 @@
 {
  "harness": "scripts/writers_summary.py",
  "source": "tests/golden/onp-writers.jsonl.gz",
- "source_sha256": "90727438c985a90351cfa99cf6797b4f994c7d40dc5252bb3be685be6026a566",
+ "source_sha256": "c6696ae5fcadd5beb5e8809f82f78947bff098d0ee7045f385eebe99ea9c307a",
  "rows": [
   {
    "lang": "af",
@@ -230,6 +230,12 @@
    "n": 1301,
    "agree": 1120,
    "first_form_agree": 1120
+  },
+  {
+   "lang": "lv",
+   "n": 1301,
+   "agree": 1260,
+   "first_form_agree": 1260
   },
   {
    "lang": "ms",
