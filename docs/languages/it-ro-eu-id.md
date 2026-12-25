@@ -12,7 +12,7 @@ numtag reads Italian, Romanian, Basque, Indonesian and Malay. [fr.md](fr.md) giv
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
-| Italian | every `it` tag | `numtag/lexicon/it.json` | long | 194 | 191 |
+| Italian | every `it` tag | `numtag/lexicon/it.json` | long | 194 | 192 |
 | Romanian | every `ro` tag | `numtag/lexicon/ro.json` | long | 164 | 164 |
 | Basque | every `eu` tag | `numtag/lexicon/eu.json` | long | 168 | 168 |
 | Indonesian | every `id` tag | `numtag/lexicon/id.json` | short | 175 | 174 |

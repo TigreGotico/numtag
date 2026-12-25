@@ -19,7 +19,6 @@ def words(text, lang):
     return [(m.text, m.value) for m in tag_numbers(text, lang)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#911: it: «prima di» (before) reads the ordinal 1")
 def test_prima_di_is_no_number():
     # Treccani, «prima» 1, 1.b: «Seguito dalla prep. di, acquista funzione di locuz. prepositiva e introduce complementi di tempo»
     assert words("Chiamami prima di cena.", "it") == []
