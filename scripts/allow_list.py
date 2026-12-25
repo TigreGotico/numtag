@@ -2242,6 +2242,7 @@ SRC.update({
  "el_above_maximum": "ovos-number-parser writes a number from 10^18 with a repeated scale word or as a power of ten; numtag raises ValueError for a whole number above 10^18 - 1, the largest value that its scale words name.",
  "el_ordinal_above_maximum": "ovos-number-parser writes the ordinal of 10^6 as «εκατομμυριοστός»; numtag raises ValueError for an ordinal above 9999.",
  "el_large_scale": "numtag writes 10^15 up to 10^18 - 1 as a count of «τρισεκατομμύρια» («χίλια τρισεκατομμύρια»); ovos-number-parser counts «δισεκατομμύρια» («ένα εκατομμύριο δισεκατομμύρια»). CLDR RBNF el and en.wiktionary Appendix:Greek numerals name 10^15 «τετράκις εκατομμύριο», which no reader entry covers.",
+ "el_fraction_ten_thousands": "el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; ovos-number-parser raises ValueError for a denominator above 1000 that is not a scale word.",
  "el_fraction_thousands": "CLDR RBNF el, %spellout-ordinal-neuter: \"2000: δισχιλιοστό[ →→];\"; ovos-number-parser raises ValueError for a denominator above 1000 that is not a scale word, numtag writes it up to 9999.",
  "el_zero_denominator": "numtag docs/values.md: \"A fraction with a zero denominator has no value\"; spell raises ValueError, where ovos-number-parser raises ZeroDivisionError.",
 })
@@ -2286,6 +2287,7 @@ def category_el(row, got):
         top, bottom = (int(x) for x in row["arg"].split("/"))
         if bottom == 0: return "el_zero_denominator" if got == {"err": "ValueError"} else None
         if mine is None: return "el_fraction_large" if out is not None and abs(bottom) >= 10000 else None
+        if out is None and abs(bottom) in (10 ** 4, 10 ** 5): return "el_fraction_ten_thousands"
         if out is None: return "el_fraction_thousands" if 1000 < abs(bottom) < 10000 else None
         onp, words = out.split(), mine.split()
         if onp[0] == "μείον": onp, words = onp[1:], words[1:]

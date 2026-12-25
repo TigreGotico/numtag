@@ -87,3 +87,13 @@ def test_el_a_count_of_one_and_an_ordinal_stay_apart():
 def test_el_zero_parts():
     # a whole value is a cardinal, as he «אפס חמישיות»
     assert read("μηδέν πέμπτα", "el") == [("μηδέν πέμπτα", "0", "cardinal")]
+
+
+def test_el_ten_thousandths_and_hundred_thousandths():
+    # el.wikipedia, «Δύναμη του 10»: 10^-4 «δεκάκις χιλιοστό», 10^-5 «εκατοντάκις χιλιοστό»
+    for value, words, total in (("1/10000", "ένα δεκάκις χιλιοστό", "0.0001"), ("1/100000", "ένα εκατοντάκις χιλιοστό", "0.00001"),
+                                ("3/10000", "τρία δεκάκις χιλιοστά", "0.0003")):
+        assert spell(value, "el")[0].text == words
+        assert read(words, "el") == [(words, total, F)]
+    with pytest.raises(UnsupportedFormError):
+        spell("1/10001", "el")

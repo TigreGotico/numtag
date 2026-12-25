@@ -36,7 +36,7 @@ Of 24930 spellings that `spell` writes in the 71 languages that numtag also read
 
 These limits apply:
 
-- 2386 source fields in 34 of the 83 lexicons are SILVER: no saved source gives the word or rule. A further 2270 source fields in 63 lexicons cite a source and mark one part SILVER.
+- 2386 source fields in 34 of the 83 lexicons are SILVER: no saved source gives the word or rule. A further 2276 source fields in 63 lexicons cite a source and mark one part SILVER.
 - 12 lexicons have no reader: af, am, cy, fil, ga, hy, ka, kk, km, lo, my, th. They are writer-only lexicons from CLDR RBNF ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)). `tag_numbers` raises `UnsupportedLanguageError` for them, and `capabilities` gives `reader` False.
 
 ## Scope

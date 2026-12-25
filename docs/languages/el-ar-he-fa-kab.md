@@ -330,9 +330,13 @@ After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέ
 [('ένα δέκατο πέμπτο', 0.4)]
 >>> read('το ένα, δέκατο τρίτο το άλλο', 'el')
 [('ένα', '1'), ('δέκατο τρίτο', '13')]
+>>> read('ένα δεκάκις χιλιοστό', 'el')
+[('ένα δεκάκις χιλιοστό', '0.0001')]
 ```
 
 > el.wikipedia «Σημαία της Νότιας Αφρικής» rev 11798568: "Κάθε περιχείλωση έχει πλάτος ένα δέκατο πέμπτο του πλάτους της σημαίας."
+
+> el.wikipedia «Δύναμη του 10» rev 11550596, the table row of 10^-4: "δεκάκις χιλιοστό"
 
 ## Hebrew scale words, ordinals above ten and fractions over ten
 
