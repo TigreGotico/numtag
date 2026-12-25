@@ -9,7 +9,7 @@ from pathlib import Path
 
 from numtag import lexicon as lexicon_module, tag_numbers
 from numtag.lexicon import Joiner, load
-from numtag.tagger import lexicon_name
+from numtag.tagger import _tokenize, lexicon_name
 
 SLAVIC = ("ru", "uk", "bg", "pl", "cs", "sk", "sl", "hr")
 
@@ -159,6 +159,17 @@ class TestLexiconFiles(unittest.TestCase):
     def test_portuguese_and_english_take_a_comma_between_classes(self):
         self.assertEqual({lang: load(lang).comma_between_classes for lang in ("en", "pt-BR", "pt-PT")},
                          {"en": True, "pt-BR": True, "pt-PT": True})
+
+    def test_a_name_is_found_at_its_first_word_only_when_all_its_words_follow(self):
+        vi = load("vi")
+        for text, i, field, name in (("ba tư vấn viên", 1, "names_after_number", ("tư", "vấn", "viên")),
+                                     ("ba tư vấn", 1, "names_after_number", None),  # the last word is missing
+                                     ("ba tư vấn viên", 2, "names_after_number", None),
+                                     ("đi ba lan", 1, "number_names", ("ba", "lan")),
+                                     ("đi ba lan", 1, "names_after_number", None),
+                                     ("đi ba lan", 3, "number_names", None)):
+            with self.subTest(text=text, i=i, field=field):
+                self.assertEqual(vi.name_at(field, _tokenize(text, vi), i), name)
 
     def test_an_unknown_language_is_refused(self):
         with self.assertRaises(ValueError):

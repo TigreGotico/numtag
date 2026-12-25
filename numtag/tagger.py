@@ -374,7 +374,7 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
     count_end = -1  # the run index after the last sure cardinal
     i = 0
     while i < len(run):
-        name = next((n for n in lexicon.number_names if tuple(t.norm for t in run[i:i + len(n)]) == n), None)
+        name = lexicon.name_at("number_names", run, i)
         if name:
             # "سه شنبه" is Tuesday: a name holds no number
             i += len(name)
