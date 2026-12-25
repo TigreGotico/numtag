@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.41.0a1](https://github.com/TigreGotico/numtag/tree/4.41.0a1) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a2...4.41.0a1)
+
+**Merged pull requests:**
+
+- feat: Vietnamese lexicon with a CLDR writer and a reader for the unambiguous forms [\#990](https://github.com/TigreGotico/numtag/pull/990) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.40.0a2](https://github.com/TigreGotico/numtag/tree/4.40.0a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a1...4.40.0a2)
@@ -713,10 +721,6 @@
 ## [1.17.0a2](https://github.com/TigreGotico/numtag/tree/1.17.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.17.0a1...1.17.0a2)
-
-**Merged pull requests:**
-
-- test: pin numtag-benchmark at 52dd73eb, strict xfails for 669 and 670 [\#671](https://github.com/TigreGotico/numtag/pull/671) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.17.0a1](https://github.com/TigreGotico/numtag/tree/1.17.0a1) (2026-12-05)
 
