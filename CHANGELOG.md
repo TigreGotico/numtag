@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.40.0a2](https://github.com/TigreGotico/numtag/tree/4.40.0a2) (2026-12-25)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a1...4.40.0a2)
+
+**Merged pull requests:**
+
+- docs: the parts of a number whose scale stands before its count [\#999](https://github.com/TigreGotico/numtag/pull/999) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.40.0a1](https://github.com/TigreGotico/numtag/tree/4.40.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.39.0a1...4.40.0a1)
@@ -717,10 +725,6 @@
 ## [1.16.4a1](https://github.com/TigreGotico/numtag/tree/1.16.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/1.16.3a1...1.16.4a1)
-
-**Merged pull requests:**
-
-- fix\(zh,ja\): read a fraction with the denominator first [\#668](https://github.com/TigreGotico/numtag/pull/668) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [1.16.3a1](https://github.com/TigreGotico/numtag/tree/1.16.3a1) (2026-12-05)
 
