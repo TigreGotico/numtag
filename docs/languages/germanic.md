@@ -170,7 +170,7 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 
 ## German "Halbe" after a count
 
-"Halbe" is the part word of 2, as "Drittel" is of 3, so "fünf Halbe" is 5/2. The same word is an adjective before a noun: "drei halbe Brote" are three pieces and not 1.5. So the count joins the word only where the words end or before punctuation. In a longer sentence the two readings look the same, and numtag gives two numbers. "Halbe" is also half a litre of beer, so "Drei Halbe, bitte!" is 1.5 litres.
+"Halbe" is the part word of 2, as "Drittel" is of 3, so "fünf Halbe" is 5/2. The same word is an adjective before a noun: "drei halbe Brote" are three pieces and not 1.5. So the count joins the word only at the end of the words: at the end of the text, or before a mark that ends a clause. Before a comma, a bracket or a quotation mark, the capital decides. "Drei Halbe, bitte!" names the noun, and "drei halbe, trockene Brote" has two adjectives. A slash does not end the words. In a longer sentence the two readings look the same, and numtag gives two numbers. "Halbe" is also half a litre of beer, so "Drei Halbe, bitte!" is 1.5 litres.
 
 ```python
 >>> read("Das macht fünf Halbe.", "de")
