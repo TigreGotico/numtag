@@ -1514,11 +1514,18 @@ class Grammar:
                 for k in range(last.end, j))
             # the whole part before the joiner makes the fraction clear: "três e um quarto"
             lone = self._lone_glued_denominator(j)
+            fractions = self.fractions(j)
+            if j < len(self.tokens) and self.tokens[j].glued:
+                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word, so it is no mixed number
+                fractions = [f for f in fractions if all(t.glued for t in self.tokens[j:f.end])]
+            if self.lex.whole_count_before_part and j > last.end and run[0].exponent:
+                # "tusen og to halve" is 1002/2
+                fractions = [f for f in fractions if _less(f.value, ONE)]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1
                               and f.value.denominator.rstrip("0") == "1")
-                      for f in self.fractions(j)]
+                      for f in fractions]
             # sw "mbili na robo" is 2 1/4
             found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
                       for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
@@ -1743,7 +1750,7 @@ class Grammar:
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
         """A count of zero, or from a thousand to below a million, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
-        1000/3. A count with a joiner stays a mixed number. A part word that
+        1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
         is also an ordinal form is left to the ordinal ("tuhannesta
         neljännestä" is 1004th), and a part word after punctuation starts a new
         phrase. After a partitive cue in the clause, a count of a thousand or
@@ -1764,13 +1771,14 @@ class Grammar:
         found = []
         for end, numerator in counts:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
-                    or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
+                    or any(t.is_digits for t in self.tokens[i:end]):
                 continue
+            rest = self._joined_rest(i, end)
             # "två tusen tre hundradelar": the last word is a count of its own
             word = end - 1
             while self.tokens[word].glued:
                 word -= 1
-            if self.lex.small_count_apart_counts_parts and word > i \
+            if self.lex.small_count_apart_counts_parts and word > i and not self._is_word(word - 1, self.lex.joiners) \
                     and any(stop == end and len(value) <= 2 for stop, value in self.small(word, nonzero=True)):
                 continue
             # "tusen halva priser": before a noun the half is an adjective
@@ -1788,8 +1796,18 @@ class Grammar:
                       for stop, value, ambiguous in denominators
                       # a common noun takes a thousand things, not a thousand parts
                       if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      # "tusen og to hundredeler" is 1000 and 2/100, "tusen og to halve" 1002/2
+                      and not (rest and _less(Rational(rest), Rational(value)))
                       and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
         return found
+
+    def _joined_rest(self, i: int, end: int) -> str | None:
+        """The count below a thousand from the last joiner between ``i`` and ``end`` to ``end``: "2" in "tusen og to".
+        A joiner inside a written word does not count."""
+        for k in range(end - 1, i, -1):
+            if not self.tokens[k].glued and self._is_word(k, self.lex.joiners):
+                return next((value for stop, value in self.small(k + 1, nonzero=True) if stop == end), None)
+        return None
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
         """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph
