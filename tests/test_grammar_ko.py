@@ -359,7 +359,9 @@ def test_a_number_that_the_reader_misses(text, values):
     ("만 이십 세", ["20"]), ("만 이십 세 이상", ["20"]), ("만 열여덟 살", ["18"]), ("만 5세 아동", ["5"]),
     ("만 육십오 세부터", ["65"]), ("올해 만 서른다섯 살이다", ["35"]),
     # no age: 10000 + 20 won, and 10000 + 20 people
-    ("만 이십 원", ["10020"]), ("만 이십 명", ["10020"])])
+    ("만 이십 원", ["10020"]), ("만 이십 명", ["10020"]),
+    # 15000 years: no age of a person
+    ("만 오천 살 먹은 나무", ["15000"]), ("만 이천 세", ["12000"]), ("만 세 살", [])])
 def test_man_before_an_age_is_the_word_for_full_years(text, values):
     assert [v for _, v, _ in ko(text)] == values
 

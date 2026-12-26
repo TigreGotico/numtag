@@ -253,17 +253,37 @@ def test_a_family_word_a_ripe_fruit_and_a_name_are_no_number(text):
     assert numbers_to_digits(text, "vi") == text
 
 
-@pytest.mark.parametrize("text", ["gọi cho ba", "xe của ba", "ba nói", "Ba ơi, ba đang ở đâu?", "ba đi làm", "ba với mẹ",
-                                  "Tôi đến một mình"])
-def test_the_father_and_alone_are_no_number(text):
-    # vtudien.com, «ba»: "Cha."; «lẻ»: "Riêng một mình", "Trơ trọi một mình"
+# vtudien.com, «ba»: "Cha."; «lẻ»: "Riêng một mình", "Trơ trọi một mình"
+@pytest.mark.parametrize("text", ["ba nói", "Ba nói đúng rồi", "Ba ơi, mở cửa"])
+def test_the_father_who_speaks_is_no_number(text):
     assert vi(text) == []
 
 
-@pytest.mark.parametrize("text, values", [("cho ba người", ["3"]), ("nhà của ba người", ["3"]), ("phòng ba đang bận", ["3"]),
-                                          ("ba với ba là sáu", ["3", "3", "6"]), ("mười một mình", ["11"]),
-                                          ("Kim đồng hồ chỉ năm giờ.", ["5"]), ("đợi năm phút", ["5"])])
-def test_a_number_beside_a_homograph(text, values):
+@pytest.mark.parametrize("text, found", [
+    ("gọi cho ba", ("ba", "3")), ("xe của ba", ("ba", "3")), ("ba đi làm", ("ba", "3")), ("hôm nay ba đi làm", ("ba", "3")),
+    ("ba với mẹ", ("ba", "3")), ("ba đang ngủ", ("ba", "3")), ("Tôi đến một mình", ("một", "1")), ("Trơ trọi một mình", ("một", "1"))])
+def test_the_father_and_alone_are_no_sure_number(text, found):
+    assert sure(text, "vi") == [(*found, 0.4)]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("sáu chia cho ba", ["6", "3"]), ("mười hai chia cho ba?", ["12", "3"]), ("số này chia hết cho ba", ["3"]),
+    ("chín là bội số của ba", ["9", "3"]), ("căn bậc hai của ba", ["2", "3"]), ("bình phương của ba", ["3"])])
+def test_a_division_by_three_keeps_its_number(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text, found", [
+    ("Tháng ba đi làm lại", ("ba", "3")), ("cả ba đi làm", ("ba", "3")), ("tháng một mình đi Đà Lạt", ("một", "1")),
+    ("cho ba người", ("ba", "3")), ("nhà của ba người", ("ba", "3")), ("phòng ba đang bận", ("ba", "3")),
+    ("mười một mình", ("mười một", "11")), ("Kim đồng hồ chỉ năm giờ.", ("năm", "5")), ("đợi năm phút", ("năm", "5"))])
+def test_a_number_beside_a_homograph_is_sure(text, found):
+    assert sure(text, "vi") == [(*found, 1.0)]
+
+
+@pytest.mark.parametrize("text, values", [("ba với ba là sáu", ["3", "3", "6"]), ("hai năm giờ mới gặp", ["2"]),
+                                          ("mười năm giờ đã khác", ["10"]), ("hai giờ năm phút", ["2", "5"])])
+def test_the_numbers_of_a_sum_and_of_years(text, values):
     assert [v for _, v, _ in vi(text)] == values
 
 

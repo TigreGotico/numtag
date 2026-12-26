@@ -380,7 +380,9 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             # "سه شنبه" is Tuesday: a name holds no number
             i += len(name)
             continue
-        if run[i].norm in lexicon.full_years and _before_an_age(text, lexicon, run, i + 1):
+        # "만 오천 살" (15000 years) is no age of a person
+        if run[i].norm in lexicon.full_years and _before_an_age(text, lexicon, run, i + 1) \
+                and all(len(p.value.numerator) <= 3 for p in grammar.numbers(i + 1)):
             i += 1
             continue
         negative = _is_minus(grammar, lexicon, run, i)

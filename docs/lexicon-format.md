@@ -152,7 +152,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | List | Required | What the engine does | Example |
 |---|---|---|---|
 | `abbreviation` | yes | Number words that a period makes an abbreviation ("3 dez. 2025"). | pt-PT: `["dez"]` |
-| `age_noun` | no | Units of age. With `full_years`: the word of that list is no number before a number and one of these units. | ko: `["세", "살"]` |
+| `age_noun` | no | Units of age. With `full_years`: the word of that list is no number before a number below 1000 and one of these units. | ko: `["세", "살"]` |
 | `and_a_half` | no | Words that add a half to the number before them ("einhalb" in "zweieinhalb"). An item may hold several words with spaces between them (lv "divi ar pusi" is 2.5). | de: `["einhalb"]` |
 | `article_needs_noun` | no | An article that alone at the end of a clause is no numeral ("Er lud mich ein."). | de: `["ein", "eines"]` |
 | `article_one` | yes | Articles that also mean one ("um", "a"). | pt-PT: `["um", "uma"]` |

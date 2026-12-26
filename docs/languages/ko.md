@@ -89,7 +89,7 @@ The end of a number word can also be a common word, and the lexicon decides it b
 - "이" after a scale word or after "점" is 2 before a unit noun. It is also the particle of the subject, so "오천만이 산다" (50 million live there) reads with 0.4.
 - "세" after "백" is 3 before a unit noun and in "백세 번째" (103rd). In a sentence it is the unit noun for years of age, so "백세 시대" holds no number.
 
-Before an age, "만" is the word for full years: "만 18세" holds only 18, "만 이십 세" only 20 and "만 5세" only 5. "만 이십 명" is 10020 people. A noun that starts with a scale word and stands after digits is no scale word: "3조건" (three conditions) holds 3.
+Before an age, "만" is the word for full years: "만 18세" holds only 18, "만 이십 세" only 20 and "만 5세" only 5. "만 이십 명" is 10020 people, and "만 오천 살" is 15000 years, because no age reaches 1000. A noun that starts with a scale word and stands after digits is no scale word: "3조건" (three conditions) holds 3.
 
 "백", "천" and "만" alone are numbers. Before a unit noun of 한글 맞춤법 제43항 ("원", "명", "번") the confidence is 1.0. Elsewhere it is 0.4, with the reason `homograph`.
 
