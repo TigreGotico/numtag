@@ -1,0 +1,100 @@
+"""A count of a thousand or more before a part word in de, sv, nb and nn. Each value is count over parts, by hand or
+from the pair that the writer got."""
+from fractions import Fraction
+
+import pytest
+
+from numtag import spell, tag_numbers
+
+# counts that the writer gives with no joiner in them
+COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
+          "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
+JOINED = "https://github.com/TigreGotico/numtag/issues/1036"
+HALBE = "https://github.com/TigreGotico/numtag/issues/915"
+MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
+
+
+def read(text, lang):
+    return [(m.text, m.value) for m in tag_numbers(text, lang)]
+
+
+@pytest.mark.parametrize("lang, parts", [
+    pytest.param(lang, parts, marks=[pytest.mark.xfail(strict=True, raises=AssertionError, reason=HALBE)] * (lang == "de" and parts == 2))
+    for lang in COUNTS for parts in range(2, 21)])
+def test_the_written_fraction_reads_back(lang, parts):
+    for count in COUNTS[lang]:
+        text = spell(f"{count}/{parts}", lang)[0].text
+        assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, parts))]
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    ("de", "Das sind zweitausend Hundertstel.", [("zweitausend Hundertstel", "20")]),
+    ("de", "Tausend Achtel ergeben hundertfünfundzwanzig.", [("Tausend Achtel", "125"), ("hundertfünfundzwanzig", "125")]),
+    ("sv", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
+    ("nb", "Det blir tusen femtedeler.", [("tusen femtedeler", "200")]),
+    ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
+    ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
+])
+def test_in_a_sentence(lang, text, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    # issue 479
+    ("sv", "två tusen tre hundradelar", [("två tusen", "2000"), ("tre hundradelar", "0.03")]),
+    ("nb", "ett tusen to hundredeler", [("ett tusen", "1000"), ("to hundredeler", "0.02")]),
+    ("nn", "eitt tusen to hundredelar", [("eitt tusen", "1000"), ("to hundredelar", "0.02")]),
+    ("de", "Er lief die tausend Meter in drei Hundertstel Sekunden mehr.", [("tausend", "1000"), ("drei Hundertstel", "0.03")]),
+    # an adjective before its noun
+    ("sv", "tusen halva priser", [("tusen", "1000"), ("halva", "0.5")]),
+    ("nb", "tusen halve priser", [("tusen", "1000"), ("halve", "0.5")]),
+    ("de", "tausend halbe Brote", [("tausend", "1000"), ("halbe", "0.5")]),
+    ("sv", "två halva", [("två halva", "1")]),
+    # an ordinal, a count with a unit, a half hour, a year
+    ("de", "am siebten Mai", [("siebten", "7")]),
+    ("de", "um halb drei", [("drei", "3")]),
+    ("de", "zweitausend Meter", [("zweitausend", "2000")]),
+    ("sv", "tusen delar", [("tusen", "1000")]),
+    ("sv", "den tusende delen", [("tusende", "1000")]),
+    ("de", "Im Jahr zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("sv", "år tvåtusen tredjedelar", [("tvåtusen", "2000")]),
+    ("de", "des Jahres zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("de", "seit den Jahren zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("de", "anno zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("sv", "året tvåtusen tredjedelar av rösterna", [("tvåtusen", "2000")]),
+    ("sv", "åren tvåtusen tredjedelar", [("tvåtusen", "2000")]),
+    ("nb", "årene to tusen tredjedeler", [("to tusen", "2000")]),
+    ("nn", "åra to tusen tredjedelar", [("to tusen", "2000")]),
+])
+def test_what_stays_apart(lang, text, expected):
+    assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("lang, count", [
+    pytest.param("de", 21000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    pytest.param("de", 810842, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    pytest.param("nb", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    pytest.param("nn", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    *(pytest.param(lang, 1000000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=MILLION))
+      for lang in COUNTS)])
+def test_a_joined_count_or_a_million_reads_back(lang, count):
+    text = spell(f"{count}/7", lang)[0].text
+    assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, 7))]
+
+
+@pytest.mark.parametrize("lang, text", [
+    ("hu", "öt és ezer harmad"), ("fi", "viisi ja tuhat kolmasosaa"), ("et", "viis ja tuhat kolmandikku"),
+    ("sk", "päť a tisíc tretín"), ("hr", "pet i tisuću trećina")])
+def test_a_mixed_number_with_a_thousand_parts(lang, text):
+    # 5 + 1000/3
+    assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(1015, 3))]
+
+
+@pytest.mark.parametrize("lang, text", [("fi", "viisi ja nolla kolmasosaa"), ("sk", "päť a nula tretín")])
+def test_a_mixed_number_with_no_parts(lang, text):
+    assert read(text, lang) == [(text, "5")]
+
+
+def test_a_count_with_a_joiner_inside_is_not_cut():
+    # 22000, not 20 + 2000/3
+    assert ("dvadeset i dvije tisuće", "22000") in read("dvadeset i dvije tisuće trećina", "hr")

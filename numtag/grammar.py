@@ -1785,7 +1785,14 @@ class Grammar:
         is also an ordinal form is left to the ordinal ("tuhannesta
         neljännestä" is 1004th), and a part word after punctuation starts a new
         phrase. After a partitive cue in the clause, a count of a thousand or
-        more is the whole that the part is taken of."""
+        more is the whole that the part is taken of. Where the orthography joins a
+        small count to the thousand, a small count that stands apart counts the
+        parts alone."""
+        # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
+        # "öt és | ezer harmad" is 5 and 1000/3
+        if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
+                  and any(run[-1].end > i for run in self.cardinals(i - 2))):
+            return []
         start = i
         while start and self.tokens[start].links_to_previous():
             start -= 1
@@ -1798,6 +1805,16 @@ class Grammar:
         for end, numerator in counts:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
                     or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
+                continue
+            # "två tusen tre hundradelar": the last word is a count of its own
+            word = end - 1
+            while self.tokens[word].glued:
+                word -= 1
+            if self.lex.small_count_apart_counts_parts and word > i \
+                    and any(stop == end and len(value) <= 2 for stop, value in self.small(word, nonzero=True)):
+                continue
+            # "tusen halva priser": before a noun the half is an adjective
+            if self._readings(end, "half") and not self._ends_part(end + 1):
                 continue
             denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
                             if not self.lex.fraction_agreement or e.invariant

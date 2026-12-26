@@ -1,5 +1,5 @@
 {
-  "format_version": 44,
+  "format_version": 45,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sk renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Slovak counts in the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 753: \"nula pätín\" is 0/5, as \"päť pätín\" is 5/5. A count of a thousand or more reads the same way."},
