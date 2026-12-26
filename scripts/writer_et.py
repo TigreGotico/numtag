@@ -80,6 +80,8 @@ def tm(*texts: str) -> str:
     return TM + "; ".join(quote(TM_T, t) for t in texts)
 
 
+EKSS_BILJARD = ("EKSS 2009 (" + PAPERS + "eki_ekss_biljard.html), entry «biljard»: "
+                "\"10 15 Soomes, Saksamaal ja Suurbritannias; Eestis kvadriljon\"")
 JOINED = ekk("rule O 43, p. 103",
              "Eelneva arvsõnaga kokku kirjutatakse sõnad -teist(kümmend), -kümmend ja -sada: kolmteist, "
              "seitseteistkümmend, viiskümmend, kaheksakümmend, kakssada, üheksasada.",
@@ -100,16 +102,19 @@ SCALE = (ekk("rule O 43, p. 103", "kaks miljardit kaheksasada kolmkümmend seits
                 "2000000000: << miljardit[ >>];")
          + ": a scale word has its count, «üks miljon», and the partitive after a count above 1. CLDR has «biljon» for "
          "10^12, a sense that EKI ühendsõnastik 2026, entry «biljon», marks as dated: " + quote("eki_sonaveeb_biljon.txt", "vananenud (Inglismaal ja Mandri-Euroopas:) miljon miljonit (10 12 )")
-         + ". CLDR has «biljard» for 10^15; no saved Estonian dictionary has the word (ÕS 2018 gives only «piljard», a pool "
-         "game), and the reader does not read it, so 10^15 is «tuhat triljonit»")
+         + ". 10^15 is «kvadriljon»: " + EKSS_BILJARD + "; the partitive «kvadriljonit»: "
+         + eki("kvadriljon", "kvadriljon kvadriljoni d kvadriljoni kvadriljoni te kvadriljoni t"))
+LONG_NOTE = ("In the long scale the word of 10^12 is «biljon»: " + eki("biljon", "miljon miljonit (10 12 )") + "; "
+             + cldr("1000000000000: << biljon[ >>];", "2000000000000: << biljonit[ >>];") + ". CLDR has «biljard» for 10^15, "
+             "which is no word of Estonian: " + EKSS_BILJARD + ". The reader does not read it, so 10^15 is «tuhat biljonit»")
 BARE = (ak("11", "miljon ehk 106") + "; " + ak("43", "1 291 720 (ühe miljoni kahesaja üheksakümne ühe tuhande seitsmesaja "
         "kahekümne) euro") + "; " + ekk("p. 598", "ligi miljon sõdurit ja ohvitseri") + "; "
         + ekk("rule O 43, p. 103", "mõni miljon") + "; " + wikt("miljon", "Cardinal : miljon") + "; "
         + wikt("miljard", "Cardinal : miljard") + ": a scale word alone names 10^6, and a count of 1 before it is optional "
         "as before «tuhat» and «sada»: the variant «miljon» has no count, the standard «üks miljon» has it (CLDR and the "
-        "genitive «ühe miljoni» in Arvukirjutus p. 43). SILVER: no saved text prints «miljard» or «triljon» as a bare "
+        "genitive «ühe miljoni» in Arvukirjutus p. 43). SILVER: no saved text prints «miljard», «triljon», «kvadriljon» or «biljon» as a bare "
         "cardinal in running text; the writer takes "
-        "«miljard» and «triljon» after the pattern of «miljon»")
+        "them after the pattern of «miljon»")
 NEGATIVE = cldr("-x: miinus >>;")
 ORDINAL = (ekk("rule O 43, p. 103", "tuhande üheksasaja viiekümne üheksas aasta",
                "Kokkukirjutuse eeskujuks on muude tuletiste kirjutamine. Lahkukirjutuse puhul laienevad põhiarvsõnade "
@@ -141,7 +146,7 @@ ORD_RANGE = ("The ordinal of a scale word: " + tm("Järgarvsõnade tüve lõpus 
              + ekk("rule O 43, p. 103", "kolm miljonit kolmemiljones, kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, "
                    "kolme miljondik, kolme miljoni(li)ne") + "; "
              + wikt("miljon", "Ordinal : miljones") + "; " + wikt("miljard", "Ordinal : miljardes")
-             + ". SILVER: no saved text prints «triljones»; it follows the pattern of «miljones»")
+             + ". SILVER: no saved text prints «triljones», «kvadriljones» or «biljones»; each follows the pattern of «miljones»")
 ORD_JOINED = ekk("rule O 43, p. 103", "Nii kokku kui ka lahku võib kirjutada:", "kaks tuhat kahetuhandes, kahetuhandik, "
                  "kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe tuhande(li)ne", "kolm miljonit kolmemiljones, "
                  "kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, kolme miljondik, kolme miljoni(li)ne") \
@@ -174,7 +179,7 @@ PARTS = (ak("45", "Kui tahetakse kirjutada murdarvu sõnadega, siis soovitan kir
          + ". The part word is the ordinal with «-ndik» in the place of «-s» (viies, viiendik); the scale words take «-dik» "
          "(«tuhandik», «miljondik»). A count of 2 to 9 before «tuhandik», «miljondik» or «miljardik» is one word with it: "
          + ekk("rule O 43, p. 103", "kahetuhandes, kahetuhandik, kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe "
-               "tuhande(li)ne") + ". SILVER: no saved text prints «triljondik», the teens «kolmeteistkümnendik» to "
+               "tuhande(li)ne") + ". SILVER: no saved text prints «triljondik» or «kvadriljondik», the teens «kolmeteistkümnendik» to "
          "«üheksateistkümnendik», «kahekümnendik» to «üheksakümnendik», «kahesajandik» to «üheksasajandik», «kolmetuhandik» to "
          "«üheksatuhandik», «kahemiljondik» (the source prints «kolmemiljondik») and «kahemiljardik» to «üheksamiljardik»; "
          "each follows the pattern of the printed forms")
@@ -196,7 +201,7 @@ HALVES = (os_("pool", "Kolm ja pool aastat", "Pool+sada aastat = pool sajandit")
           "no saved text; no saved text prints an even n/2 as a whole number, so the writer refuses it. "
           "«poolteist» is the word for 3/2")
 PART_NOTE = ("The writer has a part word of one word for the denominators 3 to 19, the tens and the hundreds to 900, 1000 to "
-             "9000, 10^6 to 9x10^6, 10^9 to 9x10^9 and 10^12. The reader reads no part word of several words, such as "
+             "9000, 10^6 to 9x10^6, 10^9 to 9x10^9, 10^12 and 10^15. The reader reads no part word of several words, such as "
              "«kahekümne kolmandik» or «kahe tuhandik» (Rehemaa, Arvukirjutus p. 45 prints «viis kaheteistkümnendikku», "
              "and EKK p. 103 «kahe tuhandik»), so the writer has no rule for any other denominator and raises "
              "UnsupportedFormError (numtag issue 773). Of those denominators none has a count of 1 or 2 as last part "
@@ -212,18 +217,20 @@ PART_STEMS = {3: "kolman", 4: "neljan", 5: "viien", 6: "kuuen", 7: "seitsmen", 8
 # 10^exponent, the word after 1, the partitive after a larger count, the genitive, the ordinal, the part word
 SCALES = [(6, "miljon", "miljonit", "miljoni", "miljones", "miljondik"),
           (9, "miljard", "miljardit", "miljardi", "miljardes", "miljardik"),
-          (12, "triljon", "triljonit", "triljoni", "triljones", "triljondik")]
+          (12, "triljon", "triljonit", "triljoni", "triljones", "triljondik"),
+          (15, "kvadriljon", "kvadriljonit", "kvadriljoni", "kvadriljones", "kvadriljondik")]
+LONG = SCALES[:2] + [(12, "biljon", "biljonit", "biljoni", "biljones", "biljondik")]
 MAXIMUM = "9" * 18
 
 
-def cardinal(name, one_hundred, one_scale):
+def cardinal(name, one_hundred, one_scale, scales=SCALES):
     """``one_hundred`` writes the one before «sada» and «tuhat», ``one_scale`` before «miljon» and the larger words."""
     rules = [R("-x", "miinus →→", NEGATIVE)]
     rules += [R(i, w, COMPOUND if i == 1 else None) for i, w in enumerate(UNITS)]
     rules += [R(10, "kümme"), R(11, "→→teist"), R(20, "←←kümmend[ →→]")]
     rules += [R(100, "←←sada[ →→]" if one_hundred else "sada[ →→]", ONE if one_hundred else None), R(200, "←←sada[ →→]")]
     rules += [R(1000, "←← tuhat[ →→]" if one_hundred else "tuhat[ →→]"), R(2000, "←← tuhat[ →→]")]
-    for e, one, other, *_ in SCALES:
+    for e, one, other, *_ in scales:
         rules += [R(10 ** e, f"←← {one}[ →→]" if one_scale else f"{one}[ →→]", SCALE if e == 6 else None),
                   R(2 * 10 ** e, f"←← {other}[ →→]")]
     return name, rules
@@ -237,30 +244,30 @@ def genitive():
     return "genitive", rules
 
 
-def ordinal():
+def ordinal(name="ordinal", scales=SCALES):
     rules = [R(0, "nullis", ORD_ZERO)]
     rules += [R(i, w, ORDINAL if i == 1 else None) for i, w in enumerate(ORD_UNITS) if i]
     rules += [R(10, "kümnes"), R(11, "→%genitive→teistkümnes")]
-    rules += [R(20, "[←%genitive←kümne →%ordinal→|←%genitive←kümnes]")]
-    rules += [R(100, "[saja →%ordinal→|sajas]"), R(200, "[←%genitive←saja →%ordinal→|←%genitive←sajas]")]
-    rules += [R(1000, "[tuhande →%ordinal→|tuhandes]"),
-              R(2000, "[←%genitive← tuhande →%ordinal→|←%genitive← tuhandes]")]
-    for e, _, _, gen, ordinal_word, _ in SCALES:
-        rules += [R(10 ** e, f"[{gen} →%ordinal→|{ordinal_word}]", ORD_RANGE if e == 6 else None),
-                  R(2 * 10 ** e, f"[←%genitive← {gen} →%ordinal→|←%genitive← {ordinal_word}]")]
-    return "ordinal", rules
+    rules += [R(20, f"[←%genitive←kümne →%{name}→|←%genitive←kümnes]")]
+    rules += [R(100, f"[saja →%{name}→|sajas]"), R(200, f"[←%genitive←saja →%{name}→|←%genitive←sajas]")]
+    rules += [R(1000, f"[tuhande →%{name}→|tuhandes]"),
+              R(2000, f"[←%genitive← tuhande →%{name}→|←%genitive← tuhandes]")]
+    for e, _, _, gen, ordinal_word, _ in scales:
+        rules += [R(10 ** e, f"[{gen} →%{name}→|{ordinal_word}]", ORD_RANGE if e == 6 else None),
+                  R(2 * 10 ** e, f"[←%genitive← {gen} →%{name}→|←%genitive← {ordinal_word}]")]
+    return name, rules
 
 
-def ordinal_joined():
+def ordinal_joined(name="ordinal-joined", ordinal_name="ordinal"):
     """The ordinal of a round count from 2 to 9 of thousands, millions or milliards as one word: kahetuhandes."""
-    rules = [R(0, "=%ordinal=")]
+    rules = [R(0, f"=%{ordinal_name}=")]
     scales = [(3, "tuhande", "tuhandes")] + [(e, gen, ordinal_word) for e, _, _, gen, ordinal_word, _ in SCALES[:2]]
     for e, gen, ordinal_word in scales:
         for count in range(2, 10):
-            rules.append(R(count * 10 ** e, f"[{GENITIVE[count]} {gen} →%ordinal→|{GENITIVE[count]}{ordinal_word}]",
+            rules.append(R(count * 10 ** e, f"[{GENITIVE[count]} {gen} →%{ordinal_name}→|{GENITIVE[count]}{ordinal_word}]",
                            ORD_JOINED if (e, count) in ((3, 2), (6, 3)) else None))
-        rules.append(R(10 ** (e + 1), "=%ordinal="))
-    return "ordinal-joined", rules
+        rules.append(R(10 ** (e + 1), f"=%{ordinal_name}="))
+    return name, rules
 
 
 def part_words() -> dict[int, str]:
@@ -295,10 +302,15 @@ def veerand(name, word):
 
 sets = [cardinal("cardinal", False, True), cardinal("cardinal-one", True, True), cardinal("cardinal-bare", False, False),
         genitive(), ordinal(), ordinal_joined(), part("part-one", ""), part("part-other", "ku"),
-        veerand("veerand-one", "veerand"), veerand("veerand-other", "veerandit"), ("no-part", [])]
+        veerand("veerand-one", "veerand"), veerand("veerand-other", "veerandit"), ("no-part", []),
+        cardinal("cardinal-long", False, True, LONG), cardinal("cardinal-one-long", True, True, LONG),
+        cardinal("cardinal-bare-long", False, False, LONG), ordinal("ordinal-long", LONG),
+        ordinal_joined("ordinal-joined-long", "ordinal-long")]
 
 
 def ruleset_source(name):
+    if name.endswith("-long"):
+        return ruleset_source(name.removesuffix("-long")) + ". " + LONG_NOTE
     if name == "no-part":
         return "A rule set with no rule: a denominator that has no word raises. " + PART_NOTE
     if name.startswith("veerand"):
@@ -314,18 +326,24 @@ def ruleset_source(name):
     return COMPOUND + ". " + SILVER_CARD + ". " + SCALE + (". " + ONE if name.endswith("one") else "")
 
 
+def cardinal_form(scale):
+    return {"variants": [{"ruleset": "cardinal" + scale, "reason": "standard"},
+                         {"ruleset": "cardinal-one" + scale, "reason": "variant_spelling", "source": ONE},
+                         {"ruleset": "cardinal-bare" + scale, "reason": "variant_spelling", "source": BARE}],
+            "maximum": MAXIMUM}
+
+
+def ordinal_form(scale):
+    return {"variants": [{"ruleset": "ordinal" + scale, "reason": "standard"},
+                         {"ruleset": "ordinal-joined" + scale, "reason": "variant_spelling", "source": ORD_JOINED}],
+            "minimum": "0", "maximum": MAXIMUM}
+
+
 block = {
-    "source": JOINED + "; " + CLDR + ". The word for 10^12 is «triljon» (EKI ühendsõnastik 2026).",
+    "source": JOINED + "; " + CLDR + ". The scale is short: 10^12 is «triljon» and 10^15 «kvadriljon» (EKI ühendsõnastik 2026, EKSS 2009).",
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
-    "forms": {
-        "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},
-                                  {"ruleset": "cardinal-one", "reason": "variant_spelling", "source": ONE},
-                                  {"ruleset": "cardinal-bare", "reason": "variant_spelling", "source": BARE}],
-                     "maximum": MAXIMUM},
-        "ordinal": {"variants": [{"ruleset": "ordinal", "reason": "standard"},
-                                 {"ruleset": "ordinal-joined", "reason": "variant_spelling", "source": ORD_JOINED}],
-                    "minimum": "0", "maximum": MAXIMUM},
-    },
+    "forms": {"cardinal": {**cardinal_form(""), "scale": {"long": cardinal_form("-long")}},
+              "ordinal": {**ordinal_form(""), "scale": {"long": ordinal_form("-long")}}},
     "decimal": {"word": "koma", "places": 3, "read": "digits", "source": DECIMAL},
     "fraction": {"mixed": False, "limit": 10, "single": "üks {denominator}", "named": {},
                  "words": {"1/2": "pool", "3/2": "poolteist"},
