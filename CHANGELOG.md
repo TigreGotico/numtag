@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.42.0a2](https://github.com/TigreGotico/numtag/tree/4.42.0a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.0a1...4.42.0a2)
+
+**Merged pull requests:**
+
+- refactor: each setting of Lexicon is one line, with its converter and default [\#1015](https://github.com/TigreGotico/numtag/pull/1015) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read Greek part words with a hundred, and zero parts of two words [\#1012](https://github.com/TigreGotico/numtag/pull/1012) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.42.0a1](https://github.com/TigreGotico/numtag/tree/4.42.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a5...4.42.0a1)
@@ -701,10 +710,6 @@
 ## [4.1.0a1](https://github.com/TigreGotico/numtag/tree/4.1.0a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.0.3a1...4.1.0a1)
-
-**Merged pull requests:**
-
-- feat\(tr\): fractions \(«üçte bir», «yarım»\) [\#710](https://github.com/TigreGotico/numtag/pull/710) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.0.3a1](https://github.com/TigreGotico/numtag/tree/4.0.3a1) (2026-12-06)
 
