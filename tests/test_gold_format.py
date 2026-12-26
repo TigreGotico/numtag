@@ -16,7 +16,7 @@ _spec.loader.exec_module(check_gold)
 #: the fewest rows each language's gold file holds
 MIN_ROWS = {"pt-PT": 400, "pt-BR": 400, "en": 400,
             "de": 150, "nl": 150, "fy": 150, "da": 150, "sv": 150, "nb": 150, "nn": 150}
-LANGUAGES = tuple(MIN_ROWS)
+GOLD_FILES = sorted(GOLD_DIR.glob("*.jsonl"))
 
 
 def _row(text, *mentions, source="arithmetic"):
@@ -28,19 +28,22 @@ def _m(start, end, value, kind="cardinal", **extra):
 
 
 class TestGoldFiles(unittest.TestCase):
-    def test_every_language_file_passes(self):
-        for lang in LANGUAGES:
-            with self.subTest(lang=lang):
-                n_in, errors = check_gold.check_file(GOLD_DIR / f"{lang}.jsonl")
+    def test_every_gold_file_passes(self):
+        for path in GOLD_FILES:
+            with self.subTest(file=path.name):
+                n_in, errors = check_gold.check_file(path)
                 self.assertEqual(errors, [])
-                self.assertGreaterEqual(n_in, MIN_ROWS[lang])
+                self.assertGreaterEqual(n_in, MIN_ROWS.get(path.stem, 1))
 
-    def test_no_text_is_repeated_in_a_file(self):
-        for lang in LANGUAGES:
-            with self.subTest(lang=lang):
-                lines = (GOLD_DIR / f"{lang}.jsonl").read_text(encoding="utf-8").splitlines()
-                texts = [json.loads(line)["text"] for line in lines]
-                self.assertEqual(len(texts), len(set(texts)))
+    def test_each_language_with_a_count_has_a_file(self):
+        self.assertLessEqual(set(MIN_ROWS), {path.stem for path in GOLD_FILES})
+
+    def test_the_checker_with_no_argument_passes_each_file(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            status = check_gold.main([])
+        self.assertEqual(status, 0, out.getvalue())
+        self.assertEqual([line.split(":")[0] for line in out.getvalue().splitlines()], [path.name for path in GOLD_FILES])
 
 
 class TestPrefixedSpans(unittest.TestCase):
@@ -195,6 +198,26 @@ class TestCheckerRefusesBadRows(unittest.TestCase):
     def test_fraction_kind_with_a_decimal_mark(self):
         with self.assertRaises(AssertionError):
             check_gold.check_row(_row("dois vírgula cinco", _m(0, 18, "2.5", "fraction")), "pt-PT")
+
+    def test_a_decimal_word_marks_a_decimal_and_no_fraction(self):
+        for lang, text, value in (
+                ("bn", "দুই দশমিক পাঁচ", "2.5"), ("mwr", "दो दसमलव पांच", "2.5"),
+                ("gl", "dezaseis unidades e setecentas vinte e cinco milésimas", "16.725"),
+                ("ru", "две целых пять десятых", "2.5"), ("ru", "одна целая три десятитысячных", "1.0003")):
+            with self.subTest(text=text):
+                check_gold.check_row(_row(text, _m(0, len(text), value, "decimal")), lang)
+                with self.assertRaises(AssertionError):
+                    check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), lang)
+
+    def test_a_russian_whole_part_before_a_common_fraction_is_no_decimal(self):
+        # 2 + 3/5, 2 + 1/3 and 2 + 3/50
+        for text, value in (("две целых три пятых", "2.6"), ("две целых одна треть", "7/3"),
+                            ("две целых три пятидесятых", "2.06")):
+            with self.subTest(text=text):
+                check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), "ru")
+                if "/" not in value:
+                    with self.assertRaises(AssertionError):
+                        check_gold.check_row(_row(text, _m(0, len(text), value, "decimal")), "ru")
 
     def test_a_repeated_text_is_reported_by_the_file_check(self):
         with tempfile.TemporaryDirectory() as tmp:

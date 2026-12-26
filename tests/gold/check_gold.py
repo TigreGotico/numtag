@@ -40,11 +40,21 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "it": (",", "virgola"), "ro": (",", "virgulă", "virgula"), "eu": (",", "koma"),
                  "id": (",", "koma", "titik"), "sq": (",", "presje"), "eo": (",", "komo"), "hi": (".", "दशमलव"), "ne": (".", "दशमलव"),
                  "ms": (".", "perpuluhan"),
-                 "es": (",", "coma", "punto"), "gl": (",", "coma"), "ca": (",", "coma"),
+                 "es": (",", "coma", "punto"), "gl": (",", "coma", "unidade", "unidades"), "ca": (",", "coma"),
                  "ast": (",", "coma", "puntu"), "an": (",", "coma"), "oc": (",", "virgula"),
                  "mwl": (",", "bírgula", "birgula", "ponto"),
                  "lt": (",", "kablelis"), "lv": (",", "komats"), "sw": (".", "nukta"),
-                 "mt": (".", "punt")}
+                 "mt": (".", "punt"),
+                 # CLDR 49.0.0 bn numbers.json: decimal "."; CLDR rbnf bn.xml: "x.x: << দশমিক >>;"
+                 "bn": (".", "দশমিক"),
+                 # CLDR has no mwr locale, so mwr takes the "." of hi; Lalas, Rājasthānī Sabad Kos: "दसमलव";
+                 # दशमलव is the Hindi word
+                 "mwr": (".", "दशमलव", "दसमलव")}
+#: The words after a whole part that stand before a decimal and also before a common fraction, and the denominators
+#: that make the number a decimal. Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; the denominators are
+#: the forms of 10, 100, 10^3, 10^6 and 10^9 in CLDR rbnf ru.xml, %spellout-ordinal-feminine and its cases.
+WHOLE_PART_WORDS = {"ru": {"целых", "целая", "целой"}}
+DECIMAL_DENOMINATOR = {"ru": re.compile(r"(десяти|сто)?(десят|сот|тысячн|миллионн|миллиардн)(ая|ой|ую|ые|ых|ым|ыми)")}
 
 
 def _is_edge_noise(ch: str) -> bool:
@@ -73,6 +83,15 @@ def _is_lexicon_word(text: str, start: int, lang: str) -> bool:
         end += 1
     lexicon = load(lang)
     return lexicon.script.fold(text[start:end]) in lexicon.number_words
+
+
+def _has_decimal_mark(span: str, lang: str) -> bool:
+    # \w leaves out the vowel signs of Bengali and Devanagari, so a word is what stands between the marks
+    words = re.findall(r"[^\s.,٫'’\u200c-]+|[.,٫]", span.lower())
+    marks = {mark for mark in DECIMAL_MARKS[lang] if mark in words}
+    if marks and marks <= WHOLE_PART_WORDS.get(lang, set()):
+        return bool(DECIMAL_DENOMINATOR[lang].fullmatch(words[-1]))
+    return bool(marks)
 
 
 def check_value(value, kind) -> None:
@@ -131,9 +150,7 @@ def check_row(row, lang: str = "") -> None:
                     and text[start - 2].isdigit()), f"span {span!r} starts after a digit mark"
         check_value(m["value"], m["kind"])
         if lang in DECIMAL_MARKS and m["kind"] in ("decimal", "fraction"):
-            words = re.findall(r"\w+|[.,٫]", span.lower())
-            marked = any(mark in words for mark in DECIMAL_MARKS[lang])
-            assert marked == (m["kind"] == "decimal"), \
+            assert _has_decimal_mark(span, lang) == (m["kind"] == "decimal"), \
                 f"span {span!r} is {m['kind']}, but a decimal is exactly the kind with a decimal mark"
         if "low_confidence" in m:
             assert m["low_confidence"] is True, "low_confidence is present only as true"
