@@ -1,6 +1,7 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
 import json
 import unicodedata
+import re
 from dataclasses import replace
 from functools import cache, lru_cache
 from pathlib import Path
@@ -352,6 +353,20 @@ def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> 
         and all(e.exponent < max(scales) for e in after if e.role in classes)
 
 
+def _before_an_age(text: str, lexicon: Lexicon, run: list[Token], i: int) -> bool:
+    """A number and a word of ``age_nouns`` stand at ``i``: "이십 세", "5세"."""
+    if i < len(run) and run[i].is_digits:
+        # a word glued to digits is no token of the run
+        noun = re.match(r"\w+", text[run[i].end:])
+        return bool(noun) and noun.group() in lexicon.age_nouns
+    for k in range(i, len(run)):
+        if k > i and run[k].norm in lexicon.age_nouns:
+            return True
+        if run[k].norm not in lexicon.readings:
+            return False
+    return False
+
+
 def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     grammar = Grammar(lexicon, run)
     stripped = text.strip()
@@ -364,6 +379,9 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         if name:
             # "سه شنبه" is Tuesday: a name holds no number
             i += len(name)
+            continue
+        if run[i].norm in lexicon.full_years and _before_an_age(text, lexicon, run, i + 1):
+            i += 1
             continue
         negative = _is_minus(grammar, lexicon, run, i)
         start = i + 1 if negative else i

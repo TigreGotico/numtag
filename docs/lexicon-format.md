@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `41`. Required. |
+| `format_version` | The integer `42`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 41. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 42. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -152,6 +152,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | List | Required | What the engine does | Example |
 |---|---|---|---|
 | `abbreviation` | yes | Number words that a period makes an abbreviation ("3 dez. 2025"). | pt-PT: `["dez"]` |
+| `age_noun` | no | Units of age. With `full_years`: the word of that list is no number before a number and one of these units. | ko: `["세", "살"]` |
 | `and_a_half` | no | Words that add a half to the number before them ("einhalb" in "zweieinhalb"). An item may hold several words with spaces between them (lv "divi ar pusi" is 2.5). | de: `["einhalb"]` |
 | `article_needs_noun` | no | An article that alone at the end of a clause is no numeral ("Er lud mich ein."). | de: `["ein", "eines"]` |
 | `article_one` | yes | Articles that also mean one ("um", "a"). | pt-PT: `["um", "uma"]` |
@@ -174,6 +175,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `fraction_parts_of` | no | A word after a denominator cardinal, before the numerator cardinal and a `fraction_part` word ("তিন ভাগের দুই ভাগ" is 2/3). An item may hold several words with spaces between them (hi "भागों में से"). | bn: `["ভাগের"]` |
 | `fraction_part` | no | The word after the numerator of a `fraction_parts_of` or `fraction_per_hundred` fraction. The fraction needs it. | bn: `["ভাগ"]` |
 | `fraction_per_hundred` | no | A word for a denominator of 100 before the numerator cardinal and a `fraction_part` word ("শতকরা দশ ভাগ" is 10/100). | bn: `["শতকরা"]` |
+| `full_years` | no | A scale word that also means "full" before an age: "만 이십 세" is a full 20 years, not 10020. | ko: `["만"]` |
 | `half_hour` | no | A word or a phrase that names the half hour after an hour. A fraction that ends in one keeps its fraction words in `numbers_to_digits` ("ás cinco e media" is "ás 5 e media"), so a date reader finds the half hour. | fr-FR: `["demie", "midi et demi", "minuit et demi"]` |
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |
 | `joiner` | yes | The word that joins parts of a number ("e", "and"). | pt-PT: `["e"]` |

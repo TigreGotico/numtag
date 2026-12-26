@@ -33,7 +33,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold, tok
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 41
+FORMAT_VERSION = 42
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -470,6 +470,9 @@ class Lexicon:
     ordinal_particles_after_noun: frozenset[str] = _words("ordinal_particle_after_noun", default=[])
     # "nyumba" in "nyumba ya nne": a noun of things that stand in an order.
     ordinal_nouns: frozenset[str] = _words("ordinal_noun", default=[])
+    # "만" in "만 이십 세" (a full 20 years): the scale word is no number before an age, a number and a word of age_noun.
+    full_years: frozenset[str] = _words("full_years", default=[])
+    age_nouns: frozenset[str] = _words("age_noun", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
     year_nouns: frozenset[str] = _words("year_noun", default=[])
     # Values whose ordinal has a bound form for compounds: in ar "الحادي

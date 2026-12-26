@@ -1,5 +1,5 @@
 {
-  "format_version": 41,
+  "format_version": 42,
  "settings": {
   "scale": {
    "value": "short",
@@ -295,6 +295,20 @@
    "role": "unit",
    "value": "9",
    "source": "CLDR 47 RBNF, common/rbnf/sw.xml (Papers/Reference/Standards/cldr47_rbnf_sw.xml): \"tisa;\" is the rule 9. Stevick, Mlela and Njenga 1968, Swahili Basic Course, second edition (Foreign Service Institute), unit 85, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/stevick_mlela_njenga1968_fsi_swahili_basic_course_2nd_ed_djvu.txt): \"Nane na moja ni tisa\"."
+  },
+  {
+   "word": "kenda",
+   "role": "unit",
+   "value": "9",
+   "ambiguous": true,
+   "context": [
+    {
+     "next": ["zangu", "zako", "zake", "zetu", "zenu", "zao"],
+     "then": "word",
+     "source": "Madan 1903, Swahili-English Dictionary, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/madan1903_swahili_english_dictionary_djvu.txt): \"Kenda, v. for kaenda, he has gone\", \"Kenda zake\": before these words it is the verb."
+    }
+   ],
+   "source": "Madan 1903, Swahili-English Dictionary, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/madan1903_swahili_english_dictionary_djvu.txt): \"Kenda, n. and a., nine.\", \"Kenda, v. for kaenda, he has gone\". Steere 1894, A Handbook of the Swahili Language, the OCR text of the scan (Papers/Languages/Niger-Congo/Bantu/Swahili/steere1894_handbook_swahili_language_djvu.txt): \"Kenda, nine.\"."
   },
   {
    "word": "kumi",

@@ -217,7 +217,6 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
 @pytest.mark.parametrize("text, values", [
     pytest.param("nhà có năm người", ["5"], id="lone năm"),
     pytest.param("không", ["0"], id="lone không"),
-    pytest.param("năm giờ chiều", ["5"], id="năm before a noun"),
     pytest.param("trăm sáu", ["160"], id="trăm with no count"),
     pytest.param("hăm sáu", ["26"], id="hăm"),
     pytest.param("băm sáu", ["36"], id="băm"),
@@ -238,8 +237,8 @@ def test_a_number_that_the_reader_misses(text, values):
 
 
 # vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "phải suy nghĩ cho thật chín rồi hãy làm"; vtudien.com, «năm ba»: "Vài ba".
-@pytest.mark.parametrize("text", ["gọi cho ba", "ba nói", "ba đi làm", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
-                                  "một trăm mấy", "hai chục mấy", "ông ba", "ba với mẹ", "ba và con"])
+@pytest.mark.parametrize("text", ["phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
+                                  "một trăm mấy", "hai chục mấy", "ông ba", "ba và con", "hôm qua ba nói"])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes a common word for a number")
 def test_a_common_word_that_the_reader_takes_for_a_number(text):
     assert vi(text) == []
@@ -252,6 +251,20 @@ def test_a_common_word_that_the_reader_takes_for_a_number(text):
 def test_a_family_word_a_ripe_fruit_and_a_name_are_no_number(text):
     assert vi(text) == []
     assert numbers_to_digits(text, "vi") == text
+
+
+@pytest.mark.parametrize("text", ["gọi cho ba", "xe của ba", "ba nói", "Ba ơi, ba đang ở đâu?", "ba đi làm", "ba với mẹ",
+                                  "Tôi đến một mình"])
+def test_the_father_and_alone_are_no_number(text):
+    # vtudien.com, «ba»: "Cha."; «lẻ»: "Riêng một mình", "Trơ trọi một mình"
+    assert vi(text) == []
+
+
+@pytest.mark.parametrize("text, values", [("cho ba người", ["3"]), ("nhà của ba người", ["3"]), ("phòng ba đang bận", ["3"]),
+                                          ("ba với ba là sáu", ["3", "3", "6"]), ("mười một mình", ["11"]),
+                                          ("Kim đồng hồ chỉ năm giờ.", ["5"]), ("đợi năm phút", ["5"])])
+def test_a_number_beside_a_homograph(text, values):
+    assert [v for _, v, _ in vi(text)] == values
 
 
 def test_ba_em_has_two_meanings():
