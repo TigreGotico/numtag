@@ -1235,6 +1235,20 @@ class TestGalician(unittest.TestCase):
                           "sete trescentos corenta e cincoavos", "tres milésimos"])
 
 
+@pytest.mark.parametrize("places", [-1, -2, -1000])
+@pytest.mark.parametrize("value, expected", [
+    (982, "one times ten to the power of three"),
+    (4000, "four times ten to the power of three"),
+    (-982, "minus one times ten to the power of three"),
+    ("0.004", "four times ten to the power of minus three"),
+    (0, "zero"),
+])
+def test_scientific_negative_places(value, expected, places):
+    control = spell(value, "en", scientific=True, places=0)
+    assert control[0].text == expected
+    assert spell(value, "en", scientific=True, places=places) == control
+
+
 class TestEnglish(unittest.TestCase):
     """OALD «and» and «billion», GPO Style Manual 6.36 and 12.20, CLDR RBNF en."""
 
