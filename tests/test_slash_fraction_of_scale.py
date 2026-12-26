@@ -8,7 +8,7 @@ from numtag import Form, Kind, Role, Scale, tag_numbers
 @pytest.mark.parametrize("text, lang, found, value", [
     ("1/2 million", "en", "1/2 million", "500000"), ("3/4 billion people", "en", "3/4 billion", "750000000"),
     ("about 2 1/2 million users", "en", "2 1/2 million", "2500000"), ("a 1/2-million grant", "en", "1/2-million", "500000"),
-    ("1/2 bn", "en", "1/2 bn", "500000000"), ("$1/2 bn", "en", "1/2 bn", "500000000"), ("$1/2m", "en", "1/2m", "500000"),
+    ("1/2 bn", "en", "1/2 bn", "500000000"), ("$1/2 bn", "en", "1/2 bn", "500000000"), ("$1/2 BN", "en", "1/2 BN", "500000000"),
     ("1/2 Million Euro", "de", "1/2 Million", "500000"), ("3/4 Mio. Euro", "de", "3/4 Mio.", "750000"),
     ("2 1/2 Millionen", "de", "2 1/2 Millionen", "2500000"), ("1/2 thousand", "en", "1/2 thousand", "500"),
     ("1/2 million d'euros", "fr", "1/2 million", "500000"), ("1/2 milliard d'euros", "fr", "1/2 milliard", "500000000"),
@@ -17,7 +17,8 @@ from numtag import Form, Kind, Role, Scale, tag_numbers
     ("1/2 million kroner", "da", "1/2 million", "500000"), ("1/2 miljon kronor", "sv", "1/2 miljon", "500000"),
     ("1/2 miljoonaa euroa", "fi", "1/2 miljoonaa", "500000"), ("1/2 miliona ludzi", "pl", "1/2 miliona", "500000"),
     ("1/2 миллиона рублей", "ru", "1/2 миллиона", "500000"), ("1/2 млн рублей", "ru", "1/2 млн", "500000"),
-    ("1/2 milyon lira", "tr", "1/2 milyon", "500000"),
+    ("1/2 milyon lira", "tr", "1/2 milyon", "500000"), ("1/2 Tsd. Euro", "de", "1/2 Tsd.", "500"), ("3/4 tis. Kč", "cs", "3/4 tis.", "750"),
+    ("1/2 tys. zł", "pl", "1/2 tys.", "500"), ("1/2 тыс. рублей", "ru", "1/2 тыс.", "500"),
 ])
 def test_a_slash_fraction_counts_the_scale_word(text, lang, found, value):
     assert [m for m in sure(text, lang) if m[0] != "a"] == [(found, value, 1.0)]
@@ -27,6 +28,9 @@ def test_a_slash_fraction_counts_the_scale_word(text, lang, found, value):
     ("24/7 million", "en", ["24", "7000000"]), ("03/04 million", "en", ["3", "4000000"]), ("1/2/3 million", "en", ["1", "2", "3000000"]),
     ("1/2 the million", "en", ["0.5"]), ("1/2, million", "en", ["0.5"]), ("1/2 cup", "en", ["0.5"]), ("$1/2 m", "en", ["0.5"]),
     ("1/2 m", "en", ["0.5"]), ("1 million 1/2 million", "en", ["1000000", "500000"]),
+    # a price for a length
+    ("The cable costs £15/2m", "en", ["15", "2"]), ("€12/5m cable", "en", ["12", "5"]), ("£1/2m cable", "en", ["0.5"]), ("$3/4m", "en", ["0.75"]),
+    ("$15/2bn", "en", ["15", "2"]), ("24/7 bn", "en", ["24", "7"]), ("03/04 bn", "en", ["3", "4"]), ("1/2/3 bn", "en", ["1", "2", "3"]),
     # a date and a thousand people
     ("el 3/4 mil personas", "es", ["3", "4000"]),
 ])

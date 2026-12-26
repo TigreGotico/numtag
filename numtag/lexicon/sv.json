@@ -1,6 +1,14 @@
 {
   "format_version": 46,
  "settings": {
+  "whole_count_before_part": {
+   "value": true,
+   "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tusen tredjedelar\" is 1000/3, as \"två tredjedelar\" is 2/3."
+  },
+  "small_count_apart_counts_parts": {
+   "value": true,
+   "source": "Isof, Frågelådan 27138 (Papers/Languages/Germanic/Swedish/isof_frageladan_27138_femhundra_eller_fem_hundra.txt): \"Men hundratal och tusental kan även skrivas i två ord\"; \"Övriga tal skrivs ihop: tjugofem, femtusentrettio.\" So a small count apart from the thousand is a number of its own."
+  },
   "scale": {
    "value": "long",
    "source": "Swedish uses the long scale: CLDR RBNF sv (unicode-rbnf 2.4.1 data, sv.xml), %spellout-numbering: \"1000000000: en miljard[ →→]\", \"1000000000000: en biljon[ →→]\", \"1000000000000000: en biljard[ →→]\""
@@ -85,6 +93,10 @@
   }
  },
  "words": {
+  "partitive_cue": {
+   "value": ["år", "års", "året", "årets", "åren", "årens"],
+   "source": "This rule is structural, with no outside source: after a form of \"år\" (year) a count of thousands is a year, so in \"år tvåtusen tredjedelar\" the part word stands alone."
+  },
   "joiner": {
    "value": [
     "och"

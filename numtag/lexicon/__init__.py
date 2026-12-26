@@ -37,6 +37,8 @@ _HERE = Path(__file__).parent
 FORMAT_VERSION = 46
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
+# A word in the text of a writer rule.
+WRITTEN_WORD = re.compile(r"[^\W\d_]+")
 # The cue classes that need no word list.
 BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@word", "@end")
 
@@ -416,6 +418,8 @@ class Lexicon:
     fraction_agreement: bool = _setting(default=True)
     # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
     whole_count_before_part: bool = _setting(default=False)
+    # With whole_count_before_part: "två tusen tre hundradelar" is 2000 and 3/100, "tvåtusentre hundradelar" 2003/100.
+    small_count_apart_counts_parts: bool = _setting(default=False)
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
     fraction_one_ending_is_singular: bool = _setting(default=False)
@@ -488,6 +492,10 @@ class Lexicon:
     age_nouns: frozenset[str] = _words("age_noun", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
     year_nouns: frozenset[str] = _words("year_noun", default=[])
+    # The powers of ten of the scale words that the writer of the language uses.
+    written_scales: frozenset[int] = frozenset()
+    # The powers of ten whose scale word has a dual: ar "مليونان" is two million.
+    dual_scales: frozenset[int] = frozenset()
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -1365,6 +1373,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         else:
             raise ValueError(f"{lang}: unknown role {role!r} for {spec['word']!r}")
 
+    # A word that only the reader knows does not count: eu reads "miliar" and writes "mila milioi".
+    written = {fold(script.fold(w)) for ruleset in (data.get("writer") or {}).get("rulesets", {}).values()
+               for rule in ruleset["rules"] for w in WRITTEN_WORD.findall(rule["text"])}
+
     return Lexicon(
         lang=lang, scale=scale,
         **{name: _setting_value(lang, name, settings[name]) for name in SETTING_FIELDS},
@@ -1380,6 +1392,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         clock_before=frozenset(words["clock_before"] + words["clock_abbreviation"]),
         ambiguous_words=frozenset(ambiguous_words),
+        written_scales=frozenset(e.exponent for w in written for e in readings.get(w, ()) if e.role in SCALE_ROLES),
+        dual_scales=frozenset(e.exponent for es in readings.values() for e in es if e.role in SCALE_ROLES and e.count == "2"),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
         script=script,
