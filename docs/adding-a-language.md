@@ -250,7 +250,8 @@ Two branches that each add a language change the same lists and the same packed 
 2. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
 3. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
 4. For a language that has a reader, keep the entries of both branches in these places too: `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
-5. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
+5. For a lexicon with a reader and no writer, `docs/index.md` needs the sentence "1 lexicons have no writer: <lang>." in its list of limits. The figures step stops when the page does not have it. Add the sentence by hand, and the step keeps the number and the names correct. Delete it by hand when each lexicon has a writer.
+6. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
 
 ## Engine features
 
