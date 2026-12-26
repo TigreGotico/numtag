@@ -252,7 +252,7 @@ Norwegian Nynorsk, long scale:
 
 > Norwegian Nynorsk uses the long scale: CLDR RBNF nn (unicode-rbnf 2.4.1 data, nn.xml), %spellout-cardinal-reale: "1000000000: éin milliard[ →→]", "1000000000000: éin billion[ →→]"
 
-Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
 ```python
 >>> from numtag import tag_vague_quantities
@@ -326,6 +326,25 @@ A year before a part word stays apart when a word for the year is in the clause:
 ```
 
 > Duden, Rechtschreibregeln, "Getrennt- und Zusammenschreibung", D 65: "In Buchstaben geschriebene Zahlen schreibt man zusammen, wenn sie kleiner als eine Million sind" ("neunzehnhundertneunundneunzig"). Isof, Frågelådan 27138: "Övriga tal skrivs ihop: tjugofem, femtusentrettio."
+
+## A joiner before a part word
+
+A joiner before a count and a part word has two readings: the mixed number "zwei und drei Viertel" is 2 and 3/4, and in "tusen og to halve" the "og" is inside the count 1002. The count after the joiner decides. When it is below the number of parts, the number is mixed. When it is not, the whole count is over the parts. Inside a written word, the whole count is over the parts where that count reads: "achthundertzweiundvierzig Siebtel" is 842/7. So the space matters in Norwegian: "tusen og to hundredeler" is 1000.02, and "tusenogto hundredeler" is 1002/100. Where it does not read, the number is mixed: "zweiunddrei Viertel" is 2 and 3/4.
+
+```python
+>>> read("zwei und drei Viertel", "de")
+[('zwei und drei Viertel', '2.75')]
+>>> read("achthundertzweiundvierzig Siebtel", "de")
+[('achthundertzweiundvierzig Siebtel', '842/7')]
+>>> read("tusen og to hundredeler", "nb")
+[('tusen og to hundredeler', '1000.02')]
+>>> read("tusenogto hundredeler", "nb")
+[('tusenogto hundredeler', '10.02')]
+>>> read("tusen og to halve", "nb")
+[('tusen og to halve', '501')]
+```
+
+This ruling is structural: a mixed number has a proper fraction after its whole part. For "og" inside a count, Språkrådet, "Tall, tid og dato": "totusenogfjorten"; Bokmålsordboka, article 24562: "hundre og én".
 
 ## English denominators of several words
 

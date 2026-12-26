@@ -6,6 +6,8 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 from typing import TYPE_CHECKING
 
+from numtag import digits
+
 if TYPE_CHECKING:
     from numtag.lexicon import Lexicon
 
@@ -353,22 +355,36 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     """The token of a short scale word right behind the digits that end ``tokens`` ("3 Mio.", "$3bn"), read as the scale
     word that it names. The token holds the period of the lexicon word, and the period ends the run."""
     start, end = match.span()
-    # "€15m2" is a price for a square metre, and the digits after a slash are a denominator: "1/2 bn"
-    if gap and not (len(gap) == 1 and gap.isspace()) or text[end:end + 1].isdigit() or tokens[-1].gap == "/":
+    # "€15m2" is a price for a square metre
+    if gap and not (len(gap) == 1 and gap.isspace()) or text[end:end + 1].isdigit():
         return None
     key = fold(lexicon.script.fold(match.group()))
     dotted = lexicon.scale_abbreviations.get(key + ".", ()) if text[end:end + 1] == "." else ()
     forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
     if not forms:
         return None
+    fraction = tokens[-1].gap == "/"
+    # "£15/2m" and "£1/2m" are prices for a length
+    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap == "/" or not proper_fraction(text, *tokens[-2:])):
+        return None
+    # the sign of a fraction stands before its numerator: "$1/2 BN"
+    number = tokens[:-1] if fraction else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
-    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and _priced_before(text, tokens, lexicon)
+    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and _priced_before(text, number, lexicon)
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
         if priced or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
+
+
+def proper_fraction(text: str, top: Token, bottom: Token) -> bool:
+    """The terms around a slash are a fraction below one. A leading zero is a date ("03/04"), and a sign that is no part
+    of the numerator joins it to the text before ("5-1/2")."""
+    terms = top.latin.lstrip(SIGNS), bottom.latin
+    return all(t.isdigit() and t[0] != "0" for t in terms) and digits.compare(*terms) < 0 \
+        and not text.endswith(tuple(SIGNS), 0, top.start)
 
 
 def _digit_scales(match: re.Match, lexicon: "Lexicon") -> list[Token]:
@@ -526,12 +542,20 @@ def _split_unspaced(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
             rest = script.fold(tokens[index + 1].text)
         # across a space a cue sees the word before only for a word that ends there: "一 百", not "五 百姓"
         prev = found[-1].norm if found and (linked or spaced and not rest) else None
+        # a scale word counts a digit string of any length, so its cue sees the last digit: "10兆", "1.5兆"
+        counted = linked and bool(found) and found[-1].is_digits and any(e.role == "scale_numeral" for e in lexicon.readings.get(key, ()))
+        if counted:
+            prev = prev[-1]
+            if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "":
+                rest = tokens[index + 1].norm  # "1京2000兆"
+                if index + 2 < len(tokens) and tokens[index + 2].gap == "":
+                    rest += script.fold(tokens[index + 2].text)
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
                     and (cue.next is None or any(_starts(rest, w) for w in cue.next)
                          # "@end": the numeral and this word are the whole text
-                         or "@end" in cue.next and not rest and len(tokens) == 1 and all(c in cue.prev for c in before))):
+                         or "@end" in cue.next and not rest and len(tokens) == 1 + counted and all(c in cue.prev for c in before))):
                 return cue.then != "number"
         return True
 

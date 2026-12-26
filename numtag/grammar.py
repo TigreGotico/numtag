@@ -1519,9 +1519,6 @@ class Grammar:
             # "hundrede og en halv": an article at the end of the whole belongs to the part
             if j == last.end and self._is_word(j - 1, self.lex.articles):
                 continue
-            # a count in one word is one count: "en trijeentweintich fjirde" has no part "tweintich fjirde"
-            if self.lex.spaced_count_names_parts and j < len(self.tokens) and self.tokens[j].glued:
-                continue
             # "três e um quarto"; "три целых и шесть седьмых" has the marker before the joiner
             parts = _run_parts(run) + tuple(
                 (Role.DECIMAL_MARK if self._is_word(k, self.lex.decimal_markers | self.lex.whole_part_nouns)
@@ -1529,11 +1526,25 @@ class Grammar:
                 for k in range(last.end, j))
             # the whole part before the joiner makes the fraction clear: "três e um quarto"
             lone = self._lone_glued_denominator(j)
+            fractions = self.fractions(j)
+            start = run[0].start
+            if j < len(self.tokens) and self.tokens[j].glued:
+                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts,
+                # also after a whole part: fy "hûndert en trije|entweintich fjirde" is 100 and 23/4
+                word = j
+                while self.tokens[word].glued:
+                    word -= 1
+                whole = {f.end for k in {start, word} for f in self.fractions(k)}
+                fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]
+            elif self.lex.whole_count_before_part and j > last.end:
+                # "tusen og to halve" is 1002/2
+                whole = {f.end for f in self._zero_and_thousand_parts(start)}
+                fractions = [f for f in fractions if f.end not in whole]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1
                               and f.value.denominator.rstrip("0") == "1")
-                      for f in self.fractions(j)]
+                      for f in fractions]
             # sw "mbili na robo" is 2 1/4
             found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
                       for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
@@ -1556,7 +1567,8 @@ class Grammar:
     def case_fraction_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"üçte bir" is 1/3: a cardinal whose last word is a case form that
         names the parts, and after it a count of parts below that number, so
-        "ikide yüz" (at two, a hundred) is no fraction."""
+        "ikide yüz" (at two, a hundred) is no fraction. The count is the longest
+        one: "on ikide on iki" is 12 and 12, not 10/12 and 2."""
         last = run[-1]
         at = last.end - 1
         if last.decimal or not any(e.fraction_case for e in self._entries(at)):
@@ -1564,10 +1576,32 @@ class Grammar:
         shares = _sum(run)
         if _whole(shares) in ("0", "1"):
             return []
-        denominator = _piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+        if (count := self._part_count(last.end, shares)) is None:
+            return []
+        end, numerator = count
         return [Parse(end, Rational(numerator, shares.canonical()), parts_at=at,
-                      parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
-                for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
+                      parts=_piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+                      + _piece(Role.COUNT, last.end, end, Rational(numerator)))]
+
+    def _part_count(self, i: int, shares: Rational) -> tuple[int, str] | None:
+        """(end, value) of the count of parts in words from ``i``, below ``shares``. A case form ends it: "üçte ikisi
+        yüz liradan az" is 2/3 and 100. So does "bir" before a word that needs no one: "ikide bir bin lira"."""
+        limit, wholes = i, self.small(i, nonzero=True) + self._whole_numbers(i)
+        while limit < len(self.tokens) and not self.tokens[limit].is_digits and (entries := self._entries(limit)):
+            if limit == i + 1 and any(e.role == "hundred" or e.exponent == THOUSAND for e in entries) \
+                    and any(e.value == "1" for e in self._readings(i, "unit")):
+                break
+            if any(e.fraction_case for e in entries) and limit > i and self.starts_number(limit + 1):
+                # the parts of the next fraction: "üçte iki | binde bir", "üçte iki | yüz binde bir"
+                if any(e.role in ("unit", "ten") for e in entries) and any(end > limit for end, _ in wholes):
+                    return None
+                wholes = [(end, value) for end, value in wholes if _less(Rational(value), shares)]
+                break
+            limit += 1
+            if self.closes(limit - 1):
+                break
+        end, value = max((w for w in wholes if w[0] <= limit), default=(i, "0"))
+        return (end, value) if value != "0" and _less(Rational(value), shares) else None
 
     def particle_end(self, i: int) -> int | None:
         """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
@@ -1758,7 +1792,7 @@ class Grammar:
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
         """A count of zero, or from a thousand to below a million, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
-        1000/3. A count with a joiner stays a mixed number. A part word that
+        1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
         is also an ordinal form is left to the ordinal ("tuhannesta
         neljännestä" is 1004th), and a part word after punctuation starts a new
         phrase. After a partitive cue in the clause, a count of a thousand or
@@ -1766,9 +1800,10 @@ class Grammar:
         small count to the thousand, a small count that stands apart counts the
         parts alone."""
         # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
-        # "öt és | ezer harmad" is 5 and 1000/3
+        # "öt és | ezer harmad" is 5 and 1000/3, and "ein und | zwanzig tausend Drittel" can be 21000/3
         if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
-                  and any(run[-1].end > i for run in self.cardinals(i - 2))):
+                  and (any(run[-1].end > i for run in self.cardinals(i - 2))
+                       or self.lex.tens_order != TensOrder.TEN_UNIT and self._readings(i, "ten") and self._readings(i - 2, "unit"))):
             return []
         start = i
         while start and self.tokens[start].links_to_previous():
@@ -1781,13 +1816,14 @@ class Grammar:
         found = []
         for end, numerator in counts:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
-                    or any(t.is_digits or t.norm in self.lex.joiners for t in self.tokens[i:end]):
+                    or any(t.is_digits for t in self.tokens[i:end]):
                 continue
+            rest = self._joined_rest(i, end)
             # "två tusen tre hundradelar": the last word is a count of its own
             word = end - 1
             while self.tokens[word].glued:
                 word -= 1
-            if self.lex.small_count_apart_counts_parts and word > i \
+            if self.lex.small_count_apart_counts_parts and word > i and not self._is_word(word - 1, self.lex.joiners) \
                     and any(stop == end and len(value) <= 2 for stop, value in self.small(word, nonzero=True)):
                 continue
             # "tusen halva priser": before a noun the half is an adjective
@@ -1805,8 +1841,18 @@ class Grammar:
                       for stop, value, ambiguous in denominators
                       # a common noun takes a thousand things, not a thousand parts
                       if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      # "tusen og to hundredeler" is 1000 and 2/100, "tusen og to halve" 1002/2
+                      and not (rest and _less(Rational(rest), Rational(value)))
                       and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
         return found
+
+    def _joined_rest(self, i: int, end: int) -> str | None:
+        """The count below a thousand from the last joiner between ``i`` and ``end`` to ``end``: "2" in "tusen og to".
+        A joiner inside a written word does not count."""
+        for k in range(end - 1, i, -1):
+            if not self.tokens[k].glued and self._is_word(k, self.lex.joiners):
+                return next((value for stop, value in self.small(k + 1, nonzero=True) if stop == end), None)
+        return None
 
     def _plural_ordinal_parts(self, i: int, end: int, numerator: str) -> list[Parse]:
         """The count from ``i`` to ``end`` over a plural ordinal of several words after it. A homograph

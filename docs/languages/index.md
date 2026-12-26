@@ -74,7 +74,7 @@ The leader languages are the languages that a native speaker of the project revi
 | `hu` | yes | yes | yes | yes | 197 | 195 | 99.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `hy` | no reader | no | no | yes | - | - | - |  |
 | `id` | yes | yes | yes | yes | 175 | 174 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `ja` | yes | yes | no | yes | 152 | 152 | 100.0% | [ja.md](ja.md) |
+| `ja` | yes | yes | no | yes | 155 | 155 | 100.0% | [ja.md](ja.md) |
 | `ka` | no reader | no | no | yes | - | - | - |  |
 | `kk` | no reader | no | no | yes | - | - | - |  |
 | `km` | no reader | no | no | yes | - | - | - |  |
@@ -96,7 +96,7 @@ The leader languages are the languages that a native speaker of the project revi
 | `ru` | yes | yes | yes | yes | 229 | 228 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | yes | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | yes | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
-| `sq` | yes | no | no | yes | 170 | 170 | 100.0% |  |
+| `sq` | yes | no | no | yes | 183 | 183 | 100.0% |  |
 | `sr` | yes | yes | yes | yes | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |

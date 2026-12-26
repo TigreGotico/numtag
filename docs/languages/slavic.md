@@ -206,7 +206,7 @@ Ukrainian and Czech also name the higher powers. A name in "-ильйон" or "-
 [('jeden trilion jedna', '1000000000000000001')]
 ```
 
-Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
 ## Bulgarian numbers with no noun
 
