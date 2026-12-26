@@ -260,13 +260,23 @@ Two branches that each add a language change the same count lines and the same p
 
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
 
-A new setting has a line in three places:
+A new setting or word list has a line in three places:
 
-- a field of the class `Lexicon` in `numtag/lexicon/__init__.py`, which gives the name, the type and the default
+- a field of the class `Lexicon` in `numtag/lexicon/__init__.py`, which gives the key, the type and the default
 - `numtag/lexicon.schema.json`
-- the table of [lexicon-format.md](lexicon-format.md#settings), which says what the engine does
+- the table of [settings](lexicon-format.md#settings) or of [word lists](lexicon-format.md#word-lists), which says what the engine does
 
-`tests/test_lexicon_format.py` compares the names and the defaults of the three places, and it names a setting that one of them does not have.
+Three fields of the class, as an example:
+
+```text
+clock_half: bool = _setting(default=False)
+joiner_unit_ten: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
+part_nouns: frozenset[str] = _words("part_noun", default=[])
+```
+
+The first argument of `_setting` makes the value of the field from the JSON value. A setting or a word list with no `default` is required in every lexicon.
+
+`tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 
 ---
 [← Luxembourgish](languages/lb.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

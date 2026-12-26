@@ -206,13 +206,35 @@ def _setting(convert=lambda value: value, **default):
     return field(metadata={"convert": convert, **default})
 
 
+def _words(key: str, convert=frozenset, **default):
+    """The field of the word list ``key``: ``convert`` makes its value from the list of words."""
+    return field(metadata={"list": key, "convert": convert, **default})
+
+
+def _folded(words: list[str]) -> frozenset[str]:
+    return frozenset(map(fold, words))
+
+
+def _casefolded(words: list[str]) -> frozenset[str]:
+    return frozenset(w.casefold() for w in words)
+
+
+def _phrases(phrases: list[str]) -> tuple[tuple[str, ...], ...]:
+    return tuple(tuple(p.split()) for p in phrases)
+
+
+def _folded_phrases(phrases: list[str]) -> tuple[tuple[str, ...], ...]:
+    return tuple(tuple(map(fold, p.split())) for p in phrases)
+
+
 @dataclass(frozen=True, kw_only=True)
 class Lexicon:
     """The words and settings of a language, as the grammar reads them.
 
     ``name: type = _setting(convert, default=value)`` reads the setting ``name`` of the file. With no ``default``
     every lexicon holds the setting. ``convert`` is left out where the field holds the JSON value itself.
-    ``load`` fills each other field.
+    ``_words("key", convert, default=[])`` reads the word list ``key`` in the same way, and ``convert`` is left out
+    where the field is the set of its words. ``load`` fills each other field.
     """
     lang: str
     scale: Scale
@@ -288,84 +310,84 @@ class Lexicon:
     # The marks that may stand between digits and an ordinal suffix ("." in "1.º").
     ordinal_suffix_marks: frozenset[str]
     readings: dict[str, tuple[Entry, ...]]
-    joiners: frozenset[str]
-    decimal_markers: frozenset[str]
+    joiners: frozenset[str] = _words("joiner")
+    decimal_markers: frozenset[str] = _words("decimal_marker")
     # "цяло" in "две цяло и пет десети": a decimal marker that names the whole part.
-    whole_markers: frozenset[str]
+    whole_markers: frozenset[str] = _words("whole_marker", default=[])
     # "deux unités et quinze centièmes": a word that joins a whole number to a decimal fraction only.
-    decimal_unit_words: frozenset[str]
+    decimal_unit_words: frozenset[str] = _words("decimal_unit_word", _folded, default=[])
     # "unitate" in "hogeita lau unitate eta bost hamarren": a noun that ends the whole part before a fraction.
-    whole_part_nouns: frozenset[str]
-    minus_words: frozenset[str]
-    minus_idioms: tuple[tuple[str, ...], ...]
+    whole_part_nouns: frozenset[str] = _words("whole_part_noun", default=[])
+    minus_words: frozenset[str] = _words("minus")
+    minus_idioms: tuple[tuple[str, ...], ...] = _words("minus_idioms", _phrases)
     # A minus word that is also a noun: a sign only where the number is the whole text.
-    minus_alone: frozenset[str]
+    minus_alone: frozenset[str] = _words("minus_alone", default=[])
     # Clitic prefixes that are the definite article, not a preposition.
-    article_prefixes: frozenset[str]
+    article_prefixes: frozenset[str] = _words("article_prefix", _folded, default=[])
     # "per cent" in "vint per cent": a phrase whose last word is a number
     # word but names the percent sign after a number.
-    percent_phrases: tuple[tuple[str, ...], ...]
+    percent_phrases: tuple[tuple[str, ...], ...] = _words("percent_phrase", _folded_phrases, default=[])
     # "ни" in "ни одного": a particle that makes the word for one after it
     # a negative pronoun, "not a single".
-    negative_particles: frozenset[str]
+    negative_particles: frozenset[str] = _words("negative_particle", default=[])
     # "número" in "o número um": a noun that names a number, so the article
     # word after it is the number.
-    number_nouns: frozenset[str]
+    number_nouns: frozenset[str] = _words("number_noun", default=[])
     # fa "سه شنبه" (Tuesday): a name whose first word is a number word, and
     # that names no number.
-    number_names: tuple[tuple[str, ...], ...]
+    number_names: tuple[tuple[str, ...], ...] = _words("number_name", _folded_phrases, default=[])
     # vi "tư liệu" (documents), "triệu phú" (millionaire): a name whose first word ends no number of several words.
-    names_after_number: tuple[tuple[str, ...], ...]
+    names_after_number: tuple[tuple[str, ...], ...] = _words("name_after_number", _folded_phrases, default=[])
     # vi "tư thế" (posture): the same, but not after a ten word: "hai tư thế" is 2, and "hai mươi tư bản" is 24 copies.
-    names_after_unit: tuple[tuple[str, ...], ...]
+    names_after_unit: tuple[tuple[str, ...], ...] = _words("name_after_unit", _folded_phrases, default=[])
     # vi "nhân viên" (employee): "hai tư nhân viên" is 24 employees, and does not hold the name "tư nhân".
-    nouns_after_number: tuple[tuple[str, ...], ...]
+    nouns_after_number: tuple[tuple[str, ...], ...] = _words("noun_after_number", _folded_phrases, default=[])
     # The words after which the short form stays sure: vi "một triệu hai mỗi tháng". Before another word it is not
     # sure, because "một triệu hai vé" is also a million for two tickets. Empty: the short form is always sure.
-    after_short_form: frozenset[str]
+    after_short_form: frozenset[str] = _words("after_short_form", _folded, default=[])
     # Words as written that are ordinals where they stand alone and counts
     # inside a longer number (he "השני").
     lone_ordinals: frozenset[str]
-    articles: frozenset[str]
-    of_words: frozenset[str]
+    articles: frozenset[str] = _words("article_one")
+    of_words: frozenset[str] = _words("of")
     denominator_particles: frozenset[str]
     # "um terço de dúzia": the word between a fraction and a collective.
-    fraction_of_words: frozenset[str]
+    fraction_of_words: frozenset[str] = _words("fraction_of")
     # "milhar" in "duas dezenas de milhar": a singular noun that names a class.
-    class_nouns: frozenset[str]
+    class_nouns: frozenset[str] = _words("class_noun")
     # "quilo" in "meio quilo": a unit that a half before it halves.
-    half_units: frozenset[str]
+    half_units: frozenset[str] = _words("half_unit")
     # "dez" in "3 dez. 2025": a word that a period makes an abbreviation.
-    abbreviations: frozenset[str]
+    abbreviations: frozenset[str] = _words("abbreviation")
     # "." in ".5": a mark that makes the digits after it decimals.
-    lone_decimal_marks: frozenset[str]
+    lone_decimal_marks: frozenset[str] = _words("lone_decimal_mark")
     # "einhalb" in "zweieinhalb": a word that adds a half to the number before it.
-    and_a_half: frozenset[str]
-    range_cues: frozenset[str]
+    and_a_half: frozenset[str] = _words("and_a_half", _casefolded, default=[])
+    range_cues: frozenset[str] = _words("range_cue")
     # "yüzde" in "yüzde yüz": a percent word before the number, which then is the amount, never a homograph.
-    percent_before: frozenset[str]
+    percent_before: frozenset[str] = _words("percent_before", default=[])
     # "birkaç" in "birkaç on bin": a vague word whose count after it is part of the vague quantity.
-    vague_before_count: frozenset[str]
+    vague_before_count: frozenset[str] = _words("vague_before_count", default=[])
     # "binlerce" in "yüz binlerce": a vague word whose count before it is part of the vague quantity.
-    vague_after_count: frozenset[str]
+    vague_after_count: frozenset[str] = _words("vague_after_count", default=[])
     # "on" in "on binlerce": the first word of a count that a vague word takes.
-    vague_count: frozenset[str]
+    vague_count: frozenset[str] = _words("vague_count", default=[])
     # "zum" in "zum 1000. Mal": a word before digits that makes their period an ordinal mark.
-    period_ordinal_before: frozenset[str]
+    period_ordinal_before: frozenset[str] = _words("period_ordinal_before", _casefolded, default=[])
     # "ein" in "Er lud mich ein.": an article that alone at the end of a
     # clause is no numeral.
-    article_needs_noun: frozenset[str]
+    article_needs_noun: frozenset[str] = _words("article_needs_noun", default=[])
     # "do" in "um quinto do bolo": a word after an article and a word that is
     # both a denominator and an ordinal that keeps the fraction. Any other
     # word there makes the ordinal ("um quinto andar"). Empty: always the
     # fraction.
-    partitives: frozenset[str]
+    partitives: frozenset[str] = _words("partitive", default=[])
     # "parte" in "a décima parte": a noun that makes the ordinal before it a
     # fraction.
-    part_nouns: frozenset[str]
+    part_nouns: frozenset[str] = _words("part_noun", default=[])
     # "hét" in "öt hét" (five weeks): a number word that, right after a sure
     # cardinal, is the noun that the cardinal counts.
-    nouns_after_count: frozenset[str]
+    nouns_after_count: frozenset[str] = _words("noun_after_count", default=[])
     ordinal_suffixes: dict[str, str | None] = field(default_factory=dict)
     # fr "er": a suffix that follows only these digit strings ("1er", no "3er").
     ordinal_suffix_after: dict[str, frozenset[str]] = field(default_factory=dict)
@@ -406,10 +428,10 @@ class Lexicon:
     # lower-case word or a digit follows ("a 2. emelet").
     dot_ordinal: bool = _setting(default=False)
     # Marks that glue a case ending to a digit string ("5-öt", "5'te").
-    digit_suffix_marks: frozenset[str] = frozenset()
+    digit_suffix_marks: frozenset[str] = _words("digit_suffix_mark", default=[])
     # Month names before which the period after digits ends the year of a
     # date, not an ordinal ("2008. február").
-    date_months: frozenset[str] = frozenset()
+    date_months: frozenset[str] = _words("date_month", _casefolded, default=[])
     # Every form an entry lists as having a common meaning that is no
     # number, also a number written as one word ("üksteist", each other).
     ambiguous_words: frozenset[str] = frozenset()
@@ -417,32 +439,32 @@ class Lexicon:
     # point, which then read as a time and no number.
     clock_before: frozenset[str] = frozenset()
     # "Uhr" in "14.30 Uhr": the same, as a word after them.
-    clock_after: frozenset[str] = frozenset()
+    clock_after: frozenset[str] = _words("clock_after", _casefolded, default=[])
     # "kl" in "kl. 14.30": a clock word that is an abbreviation, so its period
     # joins it to the digits after it. It is also a clock_before word.
-    clock_abbreviation: frozenset[str] = frozenset()
+    clock_abbreviation: frozenset[str] = _words("clock_abbreviation", _casefolded, default=[])
     # Spanish: an hour and minutes with a point are a decimal unless a clock
     # word stands beside them; elsewhere only an hour of "0" is.
     point_decimal: bool = _setting(default=False)
     # A word between a numerator and a denominator cardinal, as "a/b" is
     # read aloud: eu "zati" in "hiru zati lau" (3/4).
     # An item may hold several words (ar "أجزاء من").
-    fraction_over: tuple[tuple[str, ...], ...] = ()
+    fraction_over: tuple[tuple[str, ...], ...] = _words("fraction_over", _phrases, default=[])
     # A phrase that stands for the numerator itself, before the denominator
     # cardinal: ar "جزء من" is one part of it, "جزءان من" two parts.
-    fraction_over_one: tuple[tuple[str, ...], ...] = ()
-    fraction_over_two: tuple[tuple[str, ...], ...] = ()
+    fraction_over_one: tuple[tuple[str, ...], ...] = _words("fraction_over_one", _phrases, default=[])
+    fraction_over_two: tuple[tuple[str, ...], ...] = _words("fraction_over_two", _phrases, default=[])
     # Denominator first: bn "ভাগের" after the denominator cardinal and "ভাগ"
     # after the numerator, "তিন ভাগের দুই ভাগ" (2/3); "শতকরা" stands for a
     # denominator of 100 before the numerator, "শতকরা দশ ভাগ" (10/100).
     # A parts-of entry may hold several words (hi "भागों में से").
-    fraction_parts_of: tuple[tuple[str, ...], ...] = ()
-    fraction_part: frozenset[str] = frozenset()
-    fraction_per_hundred: frozenset[str] = frozenset()
+    fraction_parts_of: tuple[tuple[str, ...], ...] = _words("fraction_parts_of", _phrases, default=[])
+    fraction_part: frozenset[str] = _words("fraction_part", default=[])
+    fraction_per_hundred: frozenset[str] = _words("fraction_per_hundred", default=[])
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
-    ordinal_particles: frozenset[str] = frozenset()
+    ordinal_particles: frozenset[str] = _words("ordinal_particle", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
-    year_nouns: frozenset[str] = frozenset()
+    year_nouns: frozenset[str] = _words("year_noun", default=[])
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -454,9 +476,9 @@ class Lexicon:
     # "dois e meio": numbers_to_digits writes the counts of a fraction in digits and keeps its fraction words.
     fraction_words_kept: bool = _setting(default=False)
     # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
-    clock_colon_after: tuple[str, ...] = ()
+    clock_colon_after: tuple[str, ...] = _words("clock_colon_after", tuple, default=[])
     # "e media" after "ás cinco": a word or phrase that names the half hour, which numbers_to_digits keeps.
-    half_hour: tuple[str, ...] = ()
+    half_hour: tuple[str, ...] = _words("half_hour", tuple, default=[])
     script: Script = Script()
     # "petindvajset", "pětadvacet": a unit, then the joiner as this policy
     # says, then a round ten, all parts of one compound word.
@@ -466,7 +488,7 @@ class Lexicon:
     compound_parts_by_role: bool = _setting(default=False)
     # The suffixes that make a denominator of a cardinal in one word (es "avos" in "treintaidosavos"), and the
     # letters that stand for the joiner inside that word ("i" for "y").
-    denominator_suffixes: frozenset[str] = frozenset()
+    denominator_suffixes: frozenset[str] = _words("denominator_suffix", default=[])
     denominator_suffix_joiner: str = _setting(default="")
     # zh "三分之一": a particle between the denominator before it and the numerator after it.
     denominator_first_particles: tuple[str, ...] = ()
@@ -480,7 +502,7 @@ class Lexicon:
     # ko "삼점일사" is 3.14, and "십 점 이십 점" is two scores: the decimal marker reads only inside a word.
     decimal_marker_glued: bool = _setting(default=False)
     # Marks that join letters into one word ("п'ять").
-    word_apostrophes: frozenset[str] = frozenset()
+    word_apostrophes: frozenset[str] = _words("word_apostrophe", default=[])
     # Where the joiner may go before a half or a fraction after a whole
     # ("dua setengah", "tiga dua-pertiga", "two and a half").
     joiner_before_half: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
@@ -514,9 +536,9 @@ class Lexicon:
     # Number words of several words, as tuples of their words ("quatre-vingts").
     phrases: frozenset[tuple[str, ...]] = frozenset()
     # "de" in "douăzeci de mii": a word between a count and its scale word.
-    count_of: frozenset[str] = frozenset()
+    count_of: frozenset[str] = _words("count_of", default=[])
     # "bat" in "milioi bat": a word after a noun that counts one of it.
-    one_after_noun: frozenset[str] = frozenset()
+    one_after_noun: frozenset[str] = _words("one_after_noun", default=[])
     # "nekoliko" in "nekoliko milijuna ljudi": a word of vague quantity. Right
     # before a scale word it takes the place of a count, so the scale word
     # names no number. Entries of the role "vague_quantifier" fill the map: the
@@ -531,16 +553,16 @@ class Lexicon:
     vague_silent: frozenset[tuple[str, ...]] = frozenset()
     # "of" in "thousands of millions": a word that joins a plural scale word to
     # the scale word that it counts.
-    vague_of: frozenset[str] = frozenset()
+    vague_of: frozenset[str] = _words("vague_of", _folded, default=[])
     # "je" in "nekoliko je tisuća": a clitic that may stand between a vague
     # quantifier and the scale word.
-    vague_clitics: frozenset[str] = frozenset()
+    vague_clitics: frozenset[str] = _words("vague_clitic", _folded, default=[])
     # "nekoliko" in "nekoliko sto tisuća": a vague word that counts the hundred after it.
-    vague_hundred_counters: frozenset[str] = frozenset()
+    vague_hundred_counters: frozenset[str] = _words("vague_hundred_counter", _folded, default=[])
     # "od" in "od pet tisuća trećina": after it in a clause, a thousands count takes no part word.
-    partitive_cues: frozenset[str] = frozenset()
+    partitive_cues: frozenset[str] = _words("partitive_cue", _folded, default=[])
     # "a" in "a noua": the word before an ordinal that needs an article.
-    ordinal_articles: frozenset[str] = frozenset()
+    ordinal_articles: frozenset[str] = _words("ordinal_article", default=[])
     # The article follows its noun ("etxe bat"), so it is weak after a word.
     article_after_noun: bool = _setting(default=False)
     # A fraction word after a scale word takes a part of it ("milioi erdi
@@ -564,11 +586,11 @@ class Lexicon:
     unspaced_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # Number words that read alone only after a "number" cue of
     # ``unspaced_cues`` ("百" in "百余人", not in "百姓").
-    cued_numbers: frozenset[str] = frozenset()
+    cued_numbers: frozenset[str] = _words("cued_number", _folded, default=[])
     # ko "3만" is 30000: the scale words that digits take with no space, and the words that start with one
     # and are no scale word ("5조각" is five pieces).
-    digit_scale_words: frozenset[str] = frozenset()
-    digit_scale_exceptions: frozenset[str] = frozenset()
+    digit_scale_words: frozenset[str] = _words("digit_scale_word", default=[])
+    digit_scale_exceptions: frozenset[str] = _words("digit_scale_exception", default=[])
     # ko "구조" is 9 x 10^12 and "rescue": the cues of a number in one word that is also a common word.
     homograph_cues: dict[str, tuple[Cue, ...]] = field(default_factory=dict)
     # ko "백만이" is 1000002, and "a million" with a particle: the same cues by the end of the last word of a number.
@@ -581,14 +603,14 @@ class Lexicon:
     last_place_abbreviated: bool = _setting(default=False)
     # "século" in "século XIX": a noun that marks a place in a series, so
     # the Roman numeral beside it is an ordinal.
-    roman_series_nouns: frozenset[str] = frozenset()
+    roman_series_nouns: frozenset[str] = _words("roman_series_noun", default=[])
     # "rei" in "o rei Luís I": a regnal title before a name.
-    roman_titles: frozenset[str] = frozenset()
+    roman_titles: frozenset[str] = _words("roman_title", default=[])
     # "CD", "MIX": a Roman numeral that is also a word or a common
     # abbreviation, which reads only after a strong cue.
-    roman_words: frozenset[str] = frozenset()
+    roman_words: frozenset[str] = _words("roman_word", default=[])
     # pt "vi": a word only in lower case, so "Felipe VI" reads like any numeral.
-    roman_lower_words: frozenset[str] = frozenset()
+    roman_lower_words: frozenset[str] = _words("roman_lower_word", default=[])
     # "I" is a pronoun: a series noun before a single letter or a numeral
     # that is also a word counts only in title case ("Part I", not "the
     # part I like").
@@ -795,9 +817,10 @@ def _group_by_role(readings: dict[str, tuple[Entry, ...]],
     return {word: {role: tuple(entries) for role, entries in roles.items()} for word, roles in found.items()}
 
 
-SETTING_FIELDS = {f.name: f.metadata for f in fields(Lexicon) if f.metadata}
-# Settings and word lists that a lexicon may leave out, with the value each then has. A setting that stands here
-# by its name fills no field alone: ``load`` or ``_script`` combines it with others.
+SETTING_FIELDS = {f.name: f.metadata for f in fields(Lexicon) if f.metadata and "list" not in f.metadata}
+WORD_FIELDS = {f.metadata["list"]: f for f in fields(Lexicon) if "list" in f.metadata}
+# Settings and word lists that a lexicon may leave out, with the value each then has. A key that stands here by
+# its name fills no field alone: ``load`` or ``_script`` combines it with others.
 DEFAULT_SETTINGS = {
     **{name: spec["default"] for name, spec in SETTING_FIELDS.items() if "default" in spec},
     "ordinal_suffix_marks": ["", "."],
@@ -813,75 +836,21 @@ DEFAULT_SETTINGS = {
     "default_case": {},
 }
 DEFAULT_WORDS = {
-    "and_a_half": [],
-    "period_ordinal_before": [],
-    "article_needs_noun": [],
-    "partitive": [],
-    "part_noun": [],
-    "percent_phrase": [],
-    "negative_particle": [],
-    "noun_after_count": [],
-    "number_noun": [],
-    "decimal_unit_word": [],
-    "denominator_suffix": [],
+    **{key: f.metadata["default"] for key, f in WORD_FIELDS.items() if "default" in f.metadata},
     "denominator_first_particle": [],
-    "number_name": [],
-    "name_after_number": [],
-    "name_after_unit": [],
-    "noun_after_number": [],
-    "after_short_form": [],
     "lone_ordinal": [],
-    "percent_before": [],
-    "digit_suffix_mark": [],
-    "date_month": [],
     "clock_before": [],
-    "clock_abbreviation": [],
-    "clock_after": [],
-    "clock_colon_after": [],
-    "half_hour": [],
-    "ordinal_particle": [],
-    "year_noun": [],
-    "minus_alone": [],
-    "fraction_over": [],
-    "fraction_over_one": [],
-    "fraction_over_two": [],
-    "fraction_parts_of": [],
-    "fraction_part": [],
-    "fraction_per_hundred": [],
-    "word_apostrophe": [],
-    "count_of": [],
-    "one_after_noun": [],
-    "vague_clitic": [],
-    "vague_of": [],
-    "vague_hundred_counter": [],
-    "partitive_cue": [],
-    "ordinal_article": [],
-    "roman_series_noun": [],
-    "roman_title": [],
-    "roman_word": [],
-    "roman_lower_word": [],
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
-    "article_prefix": [],
     "clitic_prefix": [],
     "unspaced_word": [],
     "unspaced_cued_word": [],
-    "cued_number": [],
-    "digit_scale_word": [],
-    "digit_scale_exception": [],
     "homograph_number": [],
     "homograph_ending": [],
-    "whole_part_noun": [],
-    "vague_before_count": [],
-    "vague_after_count": [],
-    "vague_count": [],
-    "whole_marker": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
 REQUIRED_SETTINGS = frozenset(("scale", *(name for name, spec in SETTING_FIELDS.items() if "default" not in spec)))
-REQUIRED_WORDS = frozenset((
-    "joiner", "decimal_marker", "minus", "minus_idioms", "article_one", "of", "denominator_particle",
-    "fraction_of", "class_noun", "half_unit", "abbreviation", "lone_decimal_mark", "range_cue"))
+REQUIRED_WORDS = frozenset(("denominator_particle", *(key for key, f in WORD_FIELDS.items() if "default" not in f.metadata)))
 SETTINGS = REQUIRED_SETTINGS | frozenset(DEFAULT_SETTINGS)
 # The settings of a writer-only lexicon: a file with no "extends" and no "words" holds these and a writer block.
 WRITER_ONLY_SETTINGS = frozenset(("scale", "decimal_mark", "group_mark"))
@@ -1339,96 +1308,31 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     return Lexicon(
         lang=lang, scale=scale,
         **{name: spec["convert"](settings[name]) for name, spec in SETTING_FIELDS.items()},
+        **{f.name: f.metadata["convert"](words[key]) for key, f in WORD_FIELDS.items()},
         ordinal_suffix_marks=frozenset(settings["ordinal_suffix_marks"]) | frozenset(words["ordinal_suffix_mark"]),
         readings={w: tuple(e) for w, e in readings.items()},
-        joiners=frozenset(words["joiner"]),
-        decimal_markers=frozenset(words["decimal_marker"]),
-        whole_markers=frozenset(words["whole_marker"]),
-        decimal_unit_words=frozenset(fold(w) for w in words["decimal_unit_word"]),
-        whole_part_nouns=frozenset(words["whole_part_noun"]),
-        minus_words=frozenset(words["minus"]),
-        minus_idioms=tuple(tuple(p.split()) for p in words["minus_idioms"]),
-        minus_alone=frozenset(words["minus_alone"]),
-        article_prefixes=frozenset(fold(p) for p in words["article_prefix"]),
-        negative_particles=frozenset(words["negative_particle"]),
-        number_nouns=frozenset(words["number_noun"]),
         lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
-        number_names=tuple(tuple(fold(w) for w in p.split()) for p in words["number_name"]),
-        names_after_number=tuple(tuple(fold(w) for w in p.split()) for p in words["name_after_number"]),
-        names_after_unit=tuple(tuple(fold(w) for w in p.split()) for p in words["name_after_unit"]),
-        nouns_after_number=tuple(tuple(fold(w) for w in p.split()) for p in words["noun_after_number"]),
-        after_short_form=frozenset(fold(w) for w in words["after_short_form"]),
-        percent_phrases=tuple(tuple(fold(w) for w in p.split()) for p in words["percent_phrase"]),
-        articles=frozenset(words["article_one"]),
-        of_words=frozenset(words["of"]),
         denominator_particles=frozenset(words["denominator_particle"])
         | {SUFFIX_MARK + suffix for suffix in words["denominator_suffix"]},
-        denominator_suffixes=frozenset(words["denominator_suffix"]),
         denominator_first_particles=tuple(fold(w) for w in words["denominator_first_particle"]),
-        fraction_of_words=frozenset(words["fraction_of"]),
-        class_nouns=frozenset(words["class_noun"]),
-        half_units=frozenset(words["half_unit"]),
-        abbreviations=frozenset(words["abbreviation"]),
-        lone_decimal_marks=frozenset(words["lone_decimal_mark"]),
-        and_a_half=frozenset(w.casefold() for w in words["and_a_half"]),
-        range_cues=frozenset(words["range_cue"]),
-        percent_before=frozenset(words["percent_before"]),
-        vague_before_count=frozenset(words["vague_before_count"]),
-        vague_after_count=frozenset(words["vague_after_count"]),
-        vague_count=frozenset(words["vague_count"]),
-        period_ordinal_before=frozenset(w.casefold() for w in words["period_ordinal_before"]),
-        article_needs_noun=frozenset(words["article_needs_noun"]),
-        partitives=frozenset(words["partitive"]),
-        part_nouns=frozenset(words["part_noun"]),
-        nouns_after_count=frozenset(words["noun_after_count"]),
         ordinal_suffixes=suffixes,
         ordinal_suffix_after=suffix_after,
         ordinal_suffix_cased=suffix_cased,
-        digit_suffix_marks=frozenset(words["digit_suffix_mark"]),
-        date_months=frozenset(w.casefold() for w in words["date_month"]),
         clock_before=frozenset(w.casefold() for w in (*words["clock_before"], *words["clock_abbreviation"])),
-        clock_abbreviation=frozenset(w.casefold() for w in words["clock_abbreviation"]),
-        clock_after=frozenset(w.casefold() for w in words["clock_after"]),
         ambiguous_words=frozenset(ambiguous_words),
-        ordinal_particles=frozenset(words["ordinal_particle"]),
-        year_nouns=frozenset(words["year_noun"]),
-        fraction_over=tuple(tuple(p.split()) for p in words["fraction_over"]),
-        fraction_over_one=tuple(tuple(p.split()) for p in words["fraction_over_one"]),
-        fraction_over_two=tuple(tuple(p.split()) for p in words["fraction_over_two"]),
-        fraction_parts_of=tuple(tuple(p.split()) for p in words["fraction_parts_of"]),
-        fraction_part=frozenset(words["fraction_part"]),
-        fraction_per_hundred=frozenset(words["fraction_per_hundred"]),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
-        clock_colon_after=tuple(words["clock_colon_after"]),
-        half_hour=tuple(words["half_hour"]),
         script=script,
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
-        word_apostrophes=frozenset(words["word_apostrophe"]),
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
-        count_of=frozenset(words["count_of"]),
-        one_after_noun=frozenset(words["one_after_noun"]),
         vague_quantifiers=vague_quantifiers,
         vague_not_after=vague_not_after,
         vague_silent=frozenset(vague_silent),
-        vague_of=frozenset(fold(w) for w in words["vague_of"]),
-        vague_clitics=frozenset(fold(w) for w in words["vague_clitic"]),
-        vague_hundred_counters=frozenset(fold(w) for w in words["vague_hundred_counter"]),
-        partitive_cues=frozenset(fold(w) for w in words["partitive_cue"]),
-        ordinal_articles=frozenset(words["ordinal_article"]),
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),
         unspaced_words=frozenset(fold(w) for w in words["unspaced_word"] + words["unspaced_cued_word"]),
         unspaced_cues=word_cues("unspaced_cued_word") | word_cues("cued_number"),
         homograph_cues=word_cues("homograph_number"),
         homograph_endings=word_cues("homograph_ending"),
-        digit_scale_words=frozenset(words["digit_scale_word"]),
-        digit_scale_exceptions=frozenset(words["digit_scale_exception"]),
-        cued_numbers=frozenset(fold(w) for w in words["cued_number"]),
-        roman_series_nouns=frozenset(words["roman_series_noun"]),
-        roman_titles=frozenset(words["roman_title"]),
-        roman_words=frozenset(words["roman_word"]),
-        roman_lower_words=frozenset(words["roman_lower_word"]),
-
     )
 
 

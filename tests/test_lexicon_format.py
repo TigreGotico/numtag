@@ -4,8 +4,9 @@ import json
 import re
 import tempfile
 import unittest
-from dataclasses import replace
+from dataclasses import fields, replace
 from pathlib import Path
+from typing import get_origin
 from unittest import mock
 
 import jsonschema
@@ -15,7 +16,7 @@ import numtag
 from numtag import lexicon as lexicon_module
 from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, FORMAT_VERSION, INFLECTION_KEYS,
                             REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORDS,
-                            WRITER_ONLY_SETTINGS, UnsupportedLanguageError, load)
+                            WRITER_ONLY_SETTINGS, Lexicon, UnsupportedLanguageError, load)
 from numtag import tagger as tagger_module
 from numtag.tagger import lexicon_name
 
@@ -94,6 +95,15 @@ class TestSchema(unittest.TestCase):
                 with self.subTest(required=key):
                     self.assertNotIn("default", properties[key]["properties"]["value"])
 
+    def test_the_converter_of_a_field_gives_the_type_of_the_field(self):
+        english = _file("en")
+        for f in fields(Lexicon):
+            if f.metadata:
+                section, key = ("words", f.metadata["list"]) if "list" in f.metadata else ("settings", f.name)
+                value = f.metadata["default"] if "default" in f.metadata else english[section][key]["value"]
+                with self.subTest(field=f.name):  # the JSON value of an Enum is a str
+                    self.assertIsInstance(f.metadata["convert"](json.loads(json.dumps(value))), get_origin(f.type) or f.type)
+
     def test_the_schema_names_the_entry_keys_of_each_role(self):
         entry = SCHEMA["properties"]["entries"]["items"]
         self.assertEqual(set(entry["properties"]), set().union(*ENTRY_KEYS.values(), SCALE_OF_KEYS))
@@ -155,6 +165,12 @@ class TestSpecPage(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertEqual(default, "required" if key in REQUIRED_SETTINGS else
                                  "none" if value is None else f"`{json.dumps(value)}`")
+
+    def test_the_spec_page_names_each_word_list_and_says_whether_it_is_required(self):
+        page = (ROOT / "docs" / "lexicon-format.md").read_text(encoding="utf-8")
+        table = page.partition("\n## Word lists\n")[2].partition("\n## ")[0]
+        shown = dict(re.findall(r"^\| `(\w+)` \| (yes|no) \|", table, re.MULTILINE))
+        self.assertEqual(shown, {key: "yes" if key in REQUIRED_WORDS else "no" for key in WORDS})
 
 
 class TestVersion(unittest.TestCase):
