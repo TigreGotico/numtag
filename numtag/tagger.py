@@ -89,7 +89,7 @@ def _rejoin(text: str, tokens: list[Token], lexicon: Lexicon) -> list[Token]:
     found = []
     for group in groups:
         start, end = group[0].start, group[-1].end
-        if len(group) > 1 and [m.char_span for m in _tag_run(text, lexicon, group)] != [(start, end)]:
+        if len(group) > 1 and [m.char_span for m in _tag_run(text, text, lexicon, group)] != [(start, end)]:
             group = [Token(text[start:end], start, end, False, group[0].gap, key=lexicon.script.fold(text[start:end]))]
         found += group
     return found
@@ -128,7 +128,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
                  for k, t in enumerate(tokens)]
         mentions: list[NumberMention] = []
         for run in _runs(words, lexicon):
-            mentions += _tag_run(original, lexicon, run)
+            mentions += _tag_run(text, original, lexicon, run)
         # a short word that ends its mention joined no word after it ("ناقص الست", "مئة والست"): it is a word
         unjoined = {k for k in short if k not in alone and not any(
             m.char_span[0] <= tokens[k].start and tokens[k].end < m.char_span[1] for m in mentions)}
@@ -345,7 +345,8 @@ def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> 
         and all(e.exponent < max(scales) for e in after if e.role in classes)
 
 
-def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
+def _tag_run(text: str, original: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
+    """The numbers of ``run``. The tokens are from ``text``, and a mention shows ``original``, the text as written."""
     grammar = Grammar(lexicon, run)
     whole = text.strip()
     mentions = []
@@ -391,7 +392,7 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
             continue
         alone = whole == text[run[start].start:run[start].end]
         reason = _reason(reader, lexicon, run, start, best, alone=alone, signed=negative, cue=cue)
-        mentions.append(_mention(text, lexicon, run, i, start, best, reason, signed))
+        mentions.append(_mention(original, lexicon, run, i, start, best, reason, signed))
         count_end = best.end if mentions[-1].kind == Kind.CARDINAL and reason is None else -1
         i = number_end = best.end
     return mentions
@@ -400,7 +401,8 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
 def _may_start(lexicon: Lexicon, token: Token) -> bool:
     word = token.norm
     return (token.is_digits or word in lexicon.readings or word in lexicon.articles or word in lexicon.ordinal_particles
-            or word in lexicon.fraction_per_hundred or word in lexicon.fraction_over_starts)
+            or word in lexicon.ordinal_particles_after_noun or word in lexicon.fraction_per_hundred
+            or word in lexicon.fraction_over_starts)
 
 
 def _longest_number(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int) -> Parse | None:

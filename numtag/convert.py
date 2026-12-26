@@ -22,6 +22,7 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     phrases = "|".join(re.escape(phrase) for phrase in lexicon.half_hour)
     half_hours = re.compile(rf"\b(?:{phrases})\b", re.IGNORECASE).finditer(underscores_as_spaces(text)) if phrases else ()
     half_hour_ends = {found.end() for found in half_hours}
+    eastern = eastern_table(lexicon)
     out, at = [], 0
     for mention in tag_numbers(text, lang, scale=scale, native_digits=True):
         value = mention.number
@@ -30,7 +31,7 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
         start, end = mention.char_span
         words = text[start:end]
         if mention.form is Form.DIGITS and not any(char.isalpha() for char in words):
-            written = words.translate(eastern_table(lexicon))
+            written = words.translate(eastern)
         elif mention.kind is Kind.ORDINAL and not ordinals:
             continue
         elif mention.kind is Kind.FRACTION and (lexicon.fraction_words_kept or end in half_hour_ends) \
@@ -62,7 +63,12 @@ def _one(text: str, lang: str, scale, kind: Kind):
 def _fraction_words(text: str, lang: str, scale) -> str:
     """The words of a fraction with each count in digits and each fraction word kept: "dois milhões e um
     quarto" is "2000000 e 1 quarto", "doze vinte e cinco avos" is "12 25 avos"."""
-    joiners = "|".join(re.escape(word) for word in sorted(lexicon_of(lang, scale).joiners, key=len, reverse=True))
+    lexicon = lexicon_of(lang, scale)
+    tails = "|".join(r"\s+".join(map(re.escape, phrase)) for phrase in lexicon.less_a_quarter + lexicon.and_a_half)
+    tail = re.search(rf"\s+(?:{tails})$", text, re.IGNORECASE) if tails else None
+    if tail:  # "kumi na mbili kasoro robo" is "12 kasoro robo": the words change the whole number before them
+        return numbers_to_digits(text[:tail.start()], lang, scale=scale) + tail[0]
+    joiners = "|".join(re.escape(word) for word in sorted(lexicon.joiners, key=len, reverse=True))
     found = list(re.finditer(rf" (?:{joiners}) ", text)) if joiners else []
     last = found[-1] if found else None
     if last and _one(text[last.end():], lang, scale, Kind.FRACTION):

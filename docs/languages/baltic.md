@@ -13,7 +13,7 @@ numtag reads Lithuanian and Latvian. Lithuanian declines its numbers. A cardinal
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Lithuanian | every `lt` tag | `numtag/lexicon/lt.json` | short | 167 | 167 |
-| Latvian | every `lv` tag | `numtag/lexicon/lv.json` | short | 186 | 184 |
+| Latvian | every `lv` tag | `numtag/lexicon/lv.json` | short | 191 | 189 |
 
 The gold rows are in `tests/gold/lt.jsonl` and `tests/gold/lv.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
 
@@ -86,6 +86,17 @@ The accusative singular "simtu" is 100. The same form is the genitive plural aft
 >>> read('Tas maksā vairāku simtu eiro.', 'lv')
 []
 ```
+
+"ar pus" and "ar pusi" add a half to the number before them, and so does the ending "-arpus" of a compound.
+
+```python
+>>> read('sešus ar pusi gadus ilgajā ceļojumā', 'lv')
+[('sešus ar pusi', '6.5')]
+>>> read('divarpus gadi', 'lv')
+[('divarpus', '2.5')]
+```
+
+> Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page "Skaitļa vārdi": "divarpus, piecarpus", "divi ar pus, pieci ar pus".
 
 An ordinal takes the endings of the definite adjective, and only the last word of an ordinal is ordinal. A period after digits makes an ordinal.
 

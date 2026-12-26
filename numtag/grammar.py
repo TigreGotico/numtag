@@ -37,6 +37,7 @@ _NO_ROLES: dict[str, tuple[Entry, ...]] = {}
 ZERO = Rational("0")
 ONE = Rational("1")
 HALF = Rational("1", "2")
+LESS_A_QUARTER = Rational("1", "4", True)
 # The power of ten of "mil" and "thousand": the only scale whose cardinal
 # counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
@@ -1272,11 +1273,15 @@ class Grammar:
 
     # Tails after a cardinal -------------------------------------------
 
+    def _phrases_at(self, i: int, phrases: tuple[tuple[str, ...], ...], role: Role, value: Rational) -> list[tuple[Pieces, int]]:
+        """The part and end of each of ``phrases`` at ``i``: one part of ``value``."""
+        return [(_piece(role, i, i + len(phrase), value), i + len(phrase)) for phrase in phrases if self._is_phrase(i, phrase)]
+
     def _halves_after(self, i: int) -> list[tuple[Pieces, int]]:
-        """Parts and end of "e meia", "and a half", "einhalb" and a bound
-        half ("buçuk") at ``i``."""
+        """Parts and end of "e meia", "and a half", "einhalb", "ar pusi" and a
+        bound half ("buçuk") at ``i``."""
         alone = _piece(Role.HALF, i, i + 1, HALF)
-        found = [(alone, i + 1)] if self._is_word(i, self.lex.and_a_half) else []
+        found = self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF)
         for j in self._after_joiner(i, self.lex.joiner_before_half):
             k = j + 1 if self._is_word(j, self.lex.articles) else j
             # "hundrede og en halv": an article at the end of the whole belongs to the half
@@ -1299,8 +1304,9 @@ class Grammar:
     def _lone_half(self, i: int) -> tuple[Pieces, int] | None:
         """Parts and end of "e meia" / "and a half" / "einhalb" at ``i`` when
         no number word follows."""
-        if self._is_word(i, self.lex.and_a_half) and not self.starts_number(i + 1):
-            return _piece(Role.HALF, i, i + 1, HALF), i + 1
+        for parts, end in self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF):
+            if not self.starts_number(end):
+                return parts, end
         for parts, end in self._halves_after(i):
             # "um milhão e meio quilo": the half is half a kilo
             # vi "một triệu rưỡi một tháng" is 1500000 for one month
@@ -1433,6 +1439,14 @@ class Grammar:
             return [Parse(end, prefix + group, parts=parts)] + self._of(group, end, prefix=prefix, parts=parts)
         return [Parse(end, _sum(run) + self._half_of(last.count, last.end), parts=parts)]
 
+    def quarter_less_tail(self, run: tuple[Group, ...]) -> list[Parse]:
+        """"saa nne kasoro robo" is 4 - 1/4, and "milioni mbili kasoro robo" 2 000 000 less a quarter of a million."""
+        last = run[-1]
+        if last.decimal:
+            return []
+        return [Parse(end, _sum(run) + LESS_A_QUARTER.scaled(last.unit), parts=_run_parts(run) + part)
+                for part, end in self._phrases_at(last.end, self.lex.less_a_quarter, Role.COUNT, LESS_A_QUARTER)]
+
     def decimal_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"um milhão vírgula cinco" is 1000000.5."""
         last = run[-1]
@@ -1473,6 +1487,8 @@ class Grammar:
         if last.decimal:
             return []
         found = []
+        # sw "milioni mbili na robo tatu" is 2 750 000, as "milioni mbili na nusu" is 2 500 000
+        part_of = ONE.scaled(last.unit if self.lex.scale_before_count and self.lex.half_of_scale else 0)
         starts = self._after_joiner(last.end, self.lex.joiner_before_half)
         if self.lex.joiner_after_decimal_marker != Joiner.NEVER and self._is_word(last.end, self.lex.decimal_markers):
             # "три целых и шесть седьмых": the whole part, its marker, a joiner and a fraction
@@ -1498,11 +1514,14 @@ class Grammar:
                 for k in range(last.end, j))
             # the whole part before the joiner makes the fraction clear: "três e um quarto"
             lone = self._lone_glued_denominator(j)
-            found += [replace(f, value=_sum(run) + f.value, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
+            found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1
                               and f.value.denominator.rstrip("0") == "1")
                       for f in self.fractions(j)]
+            # sw "mbili na robo" is 2 1/4
+            found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
+                      for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
             # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
             # also keeps "meio quilo" apart from the whole
             if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half"):
@@ -1851,9 +1870,10 @@ class Grammar:
         denominator. With no count after it the word is no number, as in the
         clock phrase "hirurak eta bostetik"."""
         found = []
-        # "hogeita bostetik bi" is 2/25: a number before the word belongs to the denominator
+        # "hogeita bostetik bi" is 2/25: a number before the word belongs to the denominator, but not before
+        # a part noun that is also a fraction alone: "mbili na robo tatu" is 2 3/4
         number_words = self.lex.number_words
-        if i and (self.tokens[i - 1].is_digits or self.tokens[i - 1].norm in number_words):
+        if i and not self._readings(i, "fraction") and (self.tokens[i - 1].is_digits or self.tokens[i - 1].norm in number_words):
             return found
         for entry in self._readings(i, "ablative_denominator"):
             denominator = Rational(entry.value)
@@ -2417,11 +2437,15 @@ class Grammar:
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         # "mwaka wa 1984" is the year 1984, and "mwaka wa tatu" the third year
-        if self._is_word(i, self.lex.ordinal_particles):
-            after_year = self._is_word(i - 1, self.lex.year_nouns)
+        # "nyumba ya nne" is the fourth house, and "zaidi ya nne" more than four
+        # "nyumba ya milioni hamsini" is a house for 50 million, and "albamu ya 1994" the album of that year
+        after_noun = self._is_word(i, self.lex.ordinal_particles_after_noun) \
+            and (i == 0 or self._is_word(i - 1, self.lex.ordinal_nouns))
+        if after_noun or self._is_word(i, self.lex.ordinal_particles):
+            short = after_noun or self._is_word(i - 1, self.lex.year_nouns)
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))
                       for run in self.cardinals(i + 1) if not run[-1].decimal
-                      and not (after_year and len(_whole(_sum(run))) > 3)]
+                      and not (short and len(_whole(_sum(run))) > 3)]
             found += [Parse(i + 2, Rational(e.value), Kind.ORDINAL, parts=_piece(Role.COUNT, i, i + 2, Rational(e.value)))
                       for e in self._readings(i + 1, "unit") if e.cued]
         for e in self._readings(i, "unit"):
@@ -2472,7 +2496,7 @@ class Grammar:
             found += self.collective_tail(run) + self.of_tail(run) + self.half_tail(run)
             found += self.decimal_tail(run) + self.fraction_tail(run) + self.half_collective_tail(run)
             found += self.decimal_count_tail(run)
-            found += self.case_fraction_tail(run)
+            found += self.case_fraction_tail(run) + self.quarter_less_tail(run)
             found += self.denominator_first_tail(run)
         # "jedna stotina" is also 1/100: the word for one rests on the homograph, as an article does
         if weak := [Rational(e.value) for e in self._readings(i + 1, "collective") if e.ambiguous]:

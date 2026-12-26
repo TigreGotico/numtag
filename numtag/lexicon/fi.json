@@ -1,5 +1,5 @@
 {
-  "format_version": 40,
+  "format_version": 41,
   "settings": {
     "scale": {"value": "long", "source": "Wiktionary, \"biljoona\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-fi-biljoona.wikitext): \"[[trillion]] {{q|short scale}}, [[billion]] {{q|long scale}}, 10<sup>12</sup>\"; Wiktionary, \"miljardi\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-fi-miljardi.wikitext): \"[[billion]] {{q|short scale}}, [[milliard]] {{q|long scale}}, 10<sup>9</sup>\"; CLDR 48 RBNF fi %spellout-cardinal and its ten case rulesets (genitive, partitive, essive, translative, inessive, elative, illative, adessive, ablative, allative), ICU 78 rendering of 1000000000000: \"yksi biljoona\", \"yhden biljoonan\", \"yhtä biljoonaa\", \"yhtenä biljoonana\", \"yhdeksi biljoonaksi\", \"yhdessä biljoonassa\", \"yhdestä biljoonasta\", \"yhteen biljoonaan\", \"yhdellä biljoonalla\", \"yhdeltä biljoonalta\", \"yhdelle biljoonalle\""},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issues 771 and 820: \"nolla viidesosaa\" is 0/5 and \"tuhat yksi kolmasosaa\" 1001/3, as \"kolme neljäsosaa\" is 3/4."},

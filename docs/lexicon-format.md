@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `40`. Required. |
+| `format_version` | The integer `41`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 40. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 41. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -152,7 +152,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | List | Required | What the engine does | Example |
 |---|---|---|---|
 | `abbreviation` | yes | Number words that a period makes an abbreviation ("3 dez. 2025"). | pt-PT: `["dez"]` |
-| `and_a_half` | no | A word that adds a half to the number before it ("einhalb" in "zweieinhalb"). | de: `["einhalb"]` |
+| `and_a_half` | no | Words that add a half to the number before them ("einhalb" in "zweieinhalb"). An item may hold several words with spaces between them (lv "divi ar pusi" is 2.5). | de: `["einhalb"]` |
 | `article_needs_noun` | no | An article that alone at the end of a clause is no numeral ("Er lud mich ein."). | de: `["ein", "eines"]` |
 | `article_one` | yes | Articles that also mean one ("um", "a"). | pt-PT: `["um", "uma"]` |
 | `class_noun` | yes | A singular noun that names a class after a collective ("milhar"). | pt-PT: `["milhar"]` |
@@ -178,6 +178,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |
 | `joiner` | yes | The word that joins parts of a number ("e", "and"). | pt-PT: `["e"]` |
 | `joiner_prefix` | no | A prefix glued to a number word that is the joiner (ar "و" in "وعشرون"). | ar: `["و"]` |
+| `less_a_quarter` | no | Words that take a quarter from the number before them ("saa nne kasoro robo" is 3.75). After a scale word they take a quarter of its unit. An item may hold several words. | sw: `["kasoro robo", "kasorobo"]` |
 | `lone_decimal_mark` | yes | Marks that make the digits after them decimals at the start of a number (".5"). | pt-PT: `[",", "."]` |
 | `minus` | yes | The words that make a number negative. | pt-PT: `["menos"]` |
 | `article_prefix` | no | A clitic prefix that is the definite article. A minus word before it still makes the number negative (ar "ناقص الألف"), and the group words and the ordinal word of one number agree in it ("المئة والثالثة"). | ar: `["ال"]` |
@@ -195,7 +196,9 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `of` | yes | The word after which a plural noun multiplies a scale noun ("de"). | pt-PT: `["de"]` |
 | `one_after_noun` | no | A word after a noun that counts one of it (eu "bat" in "milioi bat"). | eu: `["bat"]` |
 | `ordinal_article` | no | The word before an ordinal that needs an article (ro "a" in "a noua"). | en: `["the"]` |
+| `ordinal_noun` | no | Nouns of things that stand in an order, for `ordinal_particle_after_noun`. | sw: `["siku", "nyumba"]` |
 | `ordinal_particle` | no | A word that makes the cardinal after it an ordinal ("wis sin"). | kab: `["wis", "tis", "wiss"]` |
+| `ordinal_particle_after_noun` | no | A word of the kind of `ordinal_particle` that also stands before an amount. It makes an ordinal only after a word of `ordinal_noun`, or with no word before it ("nyumba ya nne" is the fourth house, "zaidi ya nne" more than four). A number of 1000 or more is a price or a year, and no ordinal. | sw: `["ya"]` |
 | `ordinal_suffix_mark` | no | Marks that may stand between digits and an ordinal suffix. They join the `ordinal_suffix_marks` setting. | ru: `["-"]` |
 | `part_noun` | no | A noun that makes the ordinal before it a fraction ("a décima parte"). | pt-PT: `["parte", "partes"]` |
 | `partitive` | no | A word after an article and a word that is both a denominator and an ordinal that keeps the fraction ("um quinto do bolo"). Any other word there makes the ordinal. An empty list always reads the fraction. | pt-PT: `["de", "do", "da"]` |
@@ -254,7 +257,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `collective` | value | A group: "dúzia" is "12". |
 | `article_collective` | value | A collective that only the article counts (en "a couple", never "one couple"). |
 | `denominator` | value or scale_of | A part word: "terço" is "3". |
-| `ablative_denominator` | value | A denominator in the ablative, with the count after it: eu "hamarretik zazpi" is 7/10. |
+| `ablative_denominator` | value | A denominator with the count after it: eu "hamarretik zazpi" is 7/10, sw "robo tatu" 3/4. A number right before the word belongs to the denominator, but not where the word also has the role `fraction`: sw "mbili na robo tatu" is 2 3/4. |
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |
 | `decimal_zero` | value | A word that is a digit only after a decimal marker: en "oh" is "0". With `ambiguous`, the word is also a noun, so a number with two decimals or more that ends in it keeps `Reason.HOMOGRAPH`: vi "năm" is "5" and "year". |

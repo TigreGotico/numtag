@@ -1,5 +1,5 @@
 {
-  "format_version": 40,
+  "format_version": 41,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF hy.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←← միլիար[ →→];\", \"1000000000000: ←← բիլիօն[ →→];\": «միլիար» is 10^9 and «բիլիօն» 10^12, the long scale."},
     "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/hy.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},

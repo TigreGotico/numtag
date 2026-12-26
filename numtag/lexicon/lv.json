@@ -1,5 +1,5 @@
 {
-  "format_version": 40,
+  "format_version": 41,
  "settings": {
   "scale": {
    "value": "short",
@@ -116,6 +116,13 @@
   "abbreviation": {
    "value": [],
    "source": "This lexicon lists no number word that a period makes an abbreviation."
+  },
+  "and_a_half": {
+   "value": [
+    "ar pus",
+    "ar pusi"
+   ],
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"divi ar pus, pieci ar pus\". Tēzaurs.lv, \"biljons\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_biljons.txt): \"sešus ar pusi gadus ilgajā ceļojumā\"."
   },
   "lone_decimal_mark": {
    "value": [
@@ -3379,6 +3386,54 @@
    "value": "1000",
    "plural": true,
    "source": "Tēzaurs.lv, \"tūkstošdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_tūkstošdaļa.txt): \"Nom. tūkstošdaļa tūkstošdaļas Ģen. tūkstošdaļas tūkstošdaļu Dat. tūkstošdaļai tūkstošdaļām Akuz. tūkstošdaļu tūkstošdaļas Lok. tūkstošdaļā tūkstošdaļās\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumus darina, saistot kārtas skaitļa vārdu un lietvārdu daļa\". The noun declines as «sestdaļa»: Tēzaurs.lv, \"sestdaļa\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_sestdaļa.txt): \"Nom. sestdaļa sestdaļas Ģen. sestdaļas sestdaļu Dat. sestdaļai sestdaļām Akuz. sestdaļu sestdaļas Lok. sestdaļā sestdaļās\"."
+  },
+  {
+   "word": "divarpus",
+   "role": "unit_and_half",
+   "value": "2",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "trīsarpus",
+   "role": "unit_and_half",
+   "value": "3",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "četrarpus",
+   "role": "unit_and_half",
+   "value": "4",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "piecarpus",
+   "role": "unit_and_half",
+   "value": "5",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "sešarpus",
+   "role": "unit_and_half",
+   "value": "6",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "septiņarpus",
+   "role": "unit_and_half",
+   "value": "7",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "astoņarpus",
+   "role": "unit_and_half",
+   "value": "8",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
+  },
+  {
+   "word": "deviņarpus",
+   "role": "unit_and_half",
+   "value": "9",
+   "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Daļskaitļu nosaukumos pirmajā daļā var būt pamata skaitļa vārds un otrajā - arpus\", with \"divarpus, piecarpus\"."
   },
   {
    "word": "puse",

@@ -33,7 +33,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 40
+FORMAT_VERSION = 41
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
@@ -362,8 +362,10 @@ class Lexicon:
     abbreviations: frozenset[str] = _words("abbreviation")
     # "." in ".5": a mark that makes the digits after it decimals.
     lone_decimal_marks: frozenset[str] = _words("lone_decimal_mark")
-    # "einhalb" in "zweieinhalb": a word that adds a half to the number before it.
-    and_a_half: frozenset[str] = _words("and_a_half", default=[])
+    # "einhalb" in "zweieinhalb", "ar pusi" in "divi ar pusi": words that add a half to the number before them.
+    and_a_half: tuple[tuple[str, ...], ...] = _words("and_a_half", _folded_phrases, default=[])
+    # "kasoro robo" in "saa nne kasoro robo": words that take a quarter from the number before them.
+    less_a_quarter: tuple[tuple[str, ...], ...] = _words("less_a_quarter", _folded_phrases, default=[])
     range_cues: frozenset[str] = _words("range_cue")
     # "yüzde" in "yüzde yüz": a percent word before the number, which then is the amount, never a homograph.
     percent_before: frozenset[str] = _words("percent_before", default=[])
@@ -464,6 +466,10 @@ class Lexicon:
     fraction_per_hundred: frozenset[str] = _words("fraction_per_hundred", default=[])
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
     ordinal_particles: frozenset[str] = _words("ordinal_particle", default=[])
+    # "ya" in "nyumba ya nne": an ordinal particle only after a word of ordinal_noun, or with no word before it.
+    ordinal_particles_after_noun: frozenset[str] = _words("ordinal_particle_after_noun", default=[])
+    # "nyumba" in "nyumba ya nne": a noun of things that stand in an order.
+    ordinal_nouns: frozenset[str] = _words("ordinal_noun", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
     year_nouns: frozenset[str] = _words("year_noun", default=[])
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
@@ -722,7 +728,7 @@ class Lexicon:
     @cached_property
     def number_words(self) -> frozenset[str]:
         """Every word that may be part of a number."""
-        return frozenset(self.readings) | self.joiners | self.and_a_half \
+        return frozenset(self.readings) | self.joiners | {word for phrase in self.and_a_half for word in phrase} \
             | (self.decimal_markers if self.decimal_marker_glued else frozenset())
 
     @cached_property
