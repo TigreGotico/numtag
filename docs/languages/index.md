@@ -74,7 +74,7 @@ The leader languages are the languages that a native speaker of the project revi
 | `hu` | yes | yes | yes | yes | 197 | 195 | 99.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `hy` | no reader | no | no | yes | - | - | - |  |
 | `id` | yes | yes | yes | yes | 175 | 174 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `ja` | yes | yes | no | yes | 152 | 152 | 100.0% | [ja.md](ja.md) |
+| `ja` | yes | yes | no | yes | 155 | 155 | 100.0% | [ja.md](ja.md) |
 | `ka` | no reader | no | no | yes | - | - | - |  |
 | `kk` | no reader | no | no | yes | - | - | - |  |
 | `km` | no reader | no | no | yes | - | - | - |  |

@@ -475,12 +475,20 @@ def _split_unspaced(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
             rest = script.fold(tokens[index + 1].text)
         # across a space a cue sees the word before only for a word that ends there: "一 百", not "五 百姓"
         prev = found[-1].norm if found and (linked or spaced and not rest) else None
+        # a scale word counts a digit string of any length, so its cue sees the last digit: "10兆", "1.5兆"
+        counted = linked and bool(found) and found[-1].is_digits and any(e.role == "scale_numeral" for e in lexicon.readings.get(key, ()))
+        if counted:
+            prev = prev[-1]
+            if not rest and index + 1 < len(tokens) and tokens[index + 1].gap == "":
+                rest = tokens[index + 1].norm  # "1京2000兆"
+                if index + 2 < len(tokens) and tokens[index + 2].gap == "":
+                    rest += script.fold(tokens[index + 2].text)
         for cue in cues.get(key, ()):
             # a cue of two letters or more is the end of the text before the word: "分之" before "百"
             if ((cue.prev is None or prev in cue.prev or any(len(w) > 1 and before.endswith(w) for w in cue.prev))
                     and (cue.next is None or any(_starts(rest, w) for w in cue.next)
                          # "@end": the numeral and this word are the whole text
-                         or "@end" in cue.next and not rest and len(tokens) == 1 and all(c in cue.prev for c in before))):
+                         or "@end" in cue.next and not rest and len(tokens) == 1 + counted and all(c in cue.prev for c in before))):
                 return cue.then != "number"
         return True
 

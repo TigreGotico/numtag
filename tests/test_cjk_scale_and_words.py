@@ -138,3 +138,31 @@ def test_ja_ordinals_stop_below_kei():
 ])
 def test_full_width_sign_and_percent(lang, text, values):
     assert [v for _, v in read(text, lang)] == values
+
+
+# 兆 and 京 count a digit string of any length, with or without decimals: digits x 10^12 and digits x 10^16
+@pytest.mark.parametrize("lang, text, mentions", [
+    ("ja", "予算は1.5兆円です。", [("1.5兆", "1500000000000")]), ("ja", "0.5兆円", [("0.5兆", "500000000000")]),
+    ("ja", "10兆円", [("10兆", "10000000000000")]), ("ja", "約105兆", [("105兆", "105000000000000")]),
+    ("ja", "1,200兆円", [("1,200兆", "1200000000000000")]), ("ja", "１．５兆円", [("１．５兆", "1500000000000")]),
+    ("ja", "10兆2000億円", [("10兆2000億", "10200000000000")]), ("ja", "2京", [("2京", "20000000000000000")]),
+    ("ja", "10京", [("10京", "100000000000000000")]), ("ja", "1.5京円", [("1.5京", "15000000000000000")]),
+    ("ja", "1京2000兆円", [("1京2000兆", "12000000000000000")]),
+    ("ja", "100兆分の1", [("100兆分の1", "0.00000000000001")]),
+    ("zh", "1.5兆元", [("1.5兆", "1500000000000")]), ("zh", "10兆美元", [("10兆", "10000000000000")]),
+    ("zh", "1.5京元", [("1.5京", "15000000000000000")]), ("zh", "2京", [("2京", "20000000000000000")]),
+    ("zh", "1京2000兆元", [("1京2000兆", "12000000000000000")]),
+])
+def test_a_digit_string_counts_cho_and_kei(lang, text, mentions):
+    assert read(text, lang) == mentions
+
+
+# digits do not turn a word that starts with 兆 or 京 into a scale word
+@pytest.mark.parametrize("lang, text, values", [
+    ("ja", "10兆候", ["10"]), ("ja", "2京橋", ["2"]), ("ja", "国道2京", ["2"]), ("ja", "2020京都", ["2020"]),
+    ("ja", "10京都府", ["10"]), ("ja", "2020京阪", ["2020"]),
+    ("zh", "1.5兆瓦", ["1.5"]), ("zh", "100兆宽带", ["100"]), ("zh", "2020京城", ["2020"]),
+    ("zh", "周三15次", ["15"]),
+])
+def test_digits_before_a_word_that_starts_with_cho_or_kei(lang, text, values):
+    assert [v for _, v in read(text, lang)] == values
