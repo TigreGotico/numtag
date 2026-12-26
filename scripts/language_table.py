@@ -1,15 +1,20 @@
 """Write docs/languages/index.md, the support table, from the lexicons and benchmarks/results.json.
 
-usage: python scripts/language_table.py [--measure] [--check]
---measure  runs tag_numbers over tests/gold/*.jsonl and writes benchmarks/results.json.
+usage: python scripts/language_table.py [--measure [--allow-fewer LANG ...]] [--check]
+--measure  runs tag_numbers over tests/gold/*.jsonl and writes benchmarks/results.json. A gold set with fewer rows than
+           the file has stops the script, unless --allow-fewer names its language.
 --check    compares the files with what the script writes and changes nothing.
 A row scores as in tests/test_gold.py.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from row_counts import refuse_fewer  # noqa: E402
+
 LEXICONS = ROOT / "numtag" / "lexicon"
 GOLD = ROOT / "tests" / "gold"
 RESULTS = ROOT / "benchmarks" / "results.json"
@@ -120,17 +125,22 @@ def render(results: dict) -> str:
 
 
 def main() -> int:
-    check = "--check" in sys.argv
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--measure", action="store_true", help="count the gold rows again")
+    parser.add_argument("--check", action="store_true", help="change nothing; exit 1 when a file differs")
+    parser.add_argument("--allow-fewer", nargs="+", metavar="LANG", default=[], help="languages that may lose rows")
+    args = parser.parse_args()
     outputs = {}
-    if "--measure" in sys.argv:
-        outputs[RESULTS] = json.dumps(measure(), indent=1, sort_keys=True) + "\n"
-        results = json.loads(outputs[RESULTS])
-    else:
-        results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    if args.measure:
+        stored, results = results, measure()
+        refuse_fewer({lang: row["rows"] for lang, row in stored.items()},
+                     {lang: row["rows"] for lang, row in results.items()}, args.allow_fewer)
+        outputs[RESULTS] = json.dumps(results, indent=1, sort_keys=True) + "\n"
     outputs[PAGE] = render(results)
     stale = [path for path, text in outputs.items()
              if not path.exists() or path.read_text(encoding="utf-8") != text]
-    if check:
+    if args.check:
         for path in stale:
             print(f"{path.relative_to(ROOT)} differs from what scripts/language_table.py writes")
         return 1 if stale else 0

@@ -650,6 +650,9 @@ class TestGolden(unittest.TestCase):
         langs = {row["lang"] for row in rows}
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
+        # a row script that did not run leaves its writer with no row
+        self.assertEqual(set(WRITERS) - langs, set("acw aeb afb apc arq ars ary arz bn ca-ES-valencia de-CH de-LI en-US hi ja mwr ne "
+                                                   "sr-Latn vi zh".split()))
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 

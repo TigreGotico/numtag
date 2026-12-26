@@ -240,11 +240,11 @@ python scripts/regen.py
 
 It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/` with the sentences of `docs/index.md`, `docs/round-trip.md`, `docs/benchmarks.md` and `docs/languages/index.md` that hold their numbers, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the PNG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
 
-`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. A step that counts rows stops when a language has fewer writer rows or gold rows than `benchmarks/writers_summary.json` or `benchmarks/results.json` has, and it names the language and both numbers. If you removed the rows on purpose, name the languages: `python scripts/regen.py --allow-fewer <lang>`. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ### After a merge with another new language
 
-Two branches that each add a language change the same lists and the same packed file. `scripts/regen.py` does not repair these places. After the merge of `dev` into your branch, do these steps, and then run `scripts/regen.py`:
+Two branches that each add a language change the same lists and the same packed file. `scripts/regen.py` does not repair the places in this list. When git reports a conflict in a generated file, take the file of `dev`, and `scripts/regen.py` writes the entries of your language again. After the merge of `dev` into your branch, do these steps, and then run `scripts/regen.py`:
 
 1. `tests/golden/onp-writers.jsonl.gz`: take the file of `dev`. In a venv with ovos-number-parser, run `python scripts/onp_rbnf_rows.py <lang>`, or the row script of your language.
 2. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
