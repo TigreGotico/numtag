@@ -20,6 +20,8 @@ import subprocess
 import sys
 import unittest
 from collections import Counter
+from importlib import import_module
+from operator import attrgetter
 from pathlib import Path
 from unittest import mock
 
@@ -205,6 +207,22 @@ class TestKnownDefects(unittest.TestCase):
         listed = Counter(re.findall(r"\| `(tests/[^`]+)` \|$", page, re.M))
         self.assertGreater(sum(collected.values()), 0)
         self.assertEqual(collected, listed, "run python scripts/known_defects.py")
+
+
+class TestContributorPages(unittest.TestCase):
+    def test_the_map_of_agents_md_names_each_module_and_no_missing_file(self):
+        rows = re.findall(r"^\| (`.+?) \|", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), re.M)
+        paths = [path.replace("<lang>", "es") for row in rows for path in re.findall(r"`([^`]+)`", row)]
+        self.assertEqual([path for path in paths if not any(ROOT.glob(path))], [])
+        modules = {path.relative_to(ROOT).as_posix() for path in (ROOT / "numtag").rglob("*.py")}
+        self.assertEqual(modules - set(paths), {"numtag/version.py"})
+
+    def test_each_function_that_design_md_names_is_in_the_code(self):
+        names = re.findall(r"`([a-z]+)\.((?!py`)[\w.]+)`", (ROOT / "docs" / "design.md").read_text(encoding="utf-8"))
+        self.assertGreater(len(names), 20)
+        for module, name in names:
+            with self.subTest(name=f"{module}.{name}"):
+                attrgetter(name)(import_module(f"numtag.{module}"))
 
 
 class TestGoldCounts(unittest.TestCase):

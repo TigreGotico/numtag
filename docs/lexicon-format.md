@@ -292,7 +292,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `weak_forms` | list of strings | none | The forms that the keys `weak_at_end`, `joined_count`, `weak_after` and `weak_before` apply to. Without it they apply to every form. | hu: `{"word": "hat", "role": "unit", "weak_forms": ["hat"]}` |
 | `gender` | `masculine`, `feminine` or `neuter` | none | The gender that the form shows. | pt-PT: `{"word": "um", "role": "unit", "gender": "masculine"}` |
 | `plural` | boolean | `false` | The form is plural ("dúzias", "milhões"). | pt-PT: `{"word": "milhares", "role": "scale_noun", "plural": true}` |
-| `ambiguous` | boolean | `false` | The word has a common meaning that is no number. A number that rests on it gets the confidence 0.4. | pt-PT: `{"word": "meio", "role": "half", "ambiguous": true}` |
+| `ambiguous` | boolean | `false` | The word has a common meaning that is no number. A number that rests on it gets the confidence 0.4. An ordinal scale word is weak only with no count before it: sl "tisoče" is also a plural noun, and "dvatisoče" is the ordinal 2000. | pt-PT: `{"word": "meio", "role": "half", "ambiguous": true}` |
 | `part` | boolean | `false` | The word is read only as a piece of a longer word that the tokenizer splits ("vent" in "ventuno"). | it: `{"word": "tré", "role": "unit", "part": true}` |
 | `ordinal` | boolean | `false` | The form names a place in a sequence ("viides"). A number whose last word is ordinal is an ordinal. | fi: `{"word": "nollas", "role": "unit", "ordinal": true}` |
 | `final` | boolean | `false` | A case ending or a suffix closes the number ("beşte"): no word of the number follows the form. | hu: `{"word": "első", "role": "unit", "final": true}` |
@@ -305,16 +305,16 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `needs_joiner` | boolean | `false` | On a `unit`: right after a hundred or a scale word, with no joiner between them, the form starts a new number. It still counts a scale word after it. | vi: `{"word": "một", "role": "unit", "value": "1", "needs_joiner": true}`: "mười triệu một tháng" (ten million a month) is 10000000 and 1, "một trăm lẻ một" is 101, and "hai trăm một nghìn" is 201000 |
 | `takes_unit` | boolean | `false` | A ten that takes a unit after it although it is not a round ten from twenty up ("on beş"). | tr: `{"word": "on", "role": "ten", "takes_unit": true}` |
 | `takes_units` | list of strings | `[]` | A ten that takes only these units after it, past the joiner: "diez y seis" is 16, and "diez y uno" is no number. An `ordinal` ten or hundred joins one of these ordinals in a denominator after a count: el «ένα δέκατο τρίτο» is 1/13, and «ένα δέκατο πρώτο» is 1/10 and an ordinal. | es: `{"word": "diez", "role": "ten", "takes_units": ["6", "7", "8", "9"]}` |
-| `case` | list of strings | `[]` | The grammatical cases that the form stands in. A ten with no nominative form takes only a unit that shares a case with it. A unit ordinal with a case ends no denominator after an `ordinal` ten with `takes_units`: el «ένα εικοστό πρώτων». | ru: `{"word": "один", "role": "unit", "case": ["accusative", "nominative"]}` |
+| `case` | list of strings | `[]` | The grammatical cases that the form stands in. A ten with no nominative form takes only a unit that shares a case with it: ru "двадцати девяти" is 29, and "без двадцати девять" is 20 and 9. A ten with a nominative form takes any unit. A unit ordinal with a case ends no denominator after an `ordinal` ten with `takes_units`: el «ένα εικοστό πρώτων». | ru: `{"word": "один", "role": "unit", "case": ["accusative", "nominative"]}` |
 | `ordinal_unit` | boolean | `false` | A teen that also follows the ordinal form of its unit (fi "yhdes" "toista" is 11th). | fi: `{"word": "toista", "role": "teen", "ordinal_unit": true}` |
 | `numerator` | string | `""` | A denominator that stands alone as this numerator over it (ar "ربع" is 1/4). | ar: `{"word": "ثلث", "role": "denominator", "numerator": "1"}` |
-| `weak_alone` | boolean | `false` | A denominator that also names one part alone, with no count and no article, at the confidence of a homograph (eu "laurden"). On a scale entry, the scale word reads only when another number word follows it in the same number. Alone, it gives no mention (ru "тысячи двухсот" is 1200, "тысячи людей" holds no number). | eu: `{"word": "heren", "role": "denominator", "weak_alone": true}` |
+| `weak_alone` | boolean | `false` | A denominator that also names one part alone, with no count and no article, at the confidence of a homograph (eu "laurden"). A number, a decimal marker or a joiner before the word cancels it. On a scale entry, the scale word reads only when another number word follows it in the same number. Alone, it gives no mention (ru "тысячи двухсот" is 1200, "тысячи людей" holds no number). | eu: `{"word": "heren", "role": "denominator", "weak_alone": true}` |
 | `invariant` | boolean | `false` | A denominator with one form for every numerator (fa "سوم" in "دو سوم"). | fr-FR: `{"word": "tiers", "role": "denominator", "invariant": true}` |
-| `cardinal` | string | `""` | On a `denominator`: the cardinal word that it ends in when its last word takes a suffix (eu "hamarren" has "hamar"). | eu: `{"word": "bosten", "role": "denominator", "cardinal": "bost"}` |
+| `cardinal` | string | `""` | On a `denominator`: the cardinal word that it ends in when its last word takes a suffix (eu "hamarren" has "hamar"). So "hogeita hamarren bat" is one part of 30, with the confidence 0.4, because "-(r)en bat" also means "about". | eu: `{"word": "bosten", "role": "denominator", "cardinal": "bost"}` |
 | `teens` | boolean | `false` | A ten that takes a number from ten to nineteen after it, as well as a unit ("soixante-dix" is 70). | fr-FR: `{"word": "soixante", "role": "ten", "teens": true}` |
 | `after_article` | boolean | `false` | An ordinal read only after an ordinal article ("a noua", not "noua clădire"). | mt: `{"word": "ħames", "role": "ordinal", "after_article": true}` |
 | `weak_at_end` | boolean | `false` | A word with a common meaning that ends a phrase, as an adjective after its noun (fr "neuf"). It is weak when no word follows it. | hu: `{"word": "hat", "role": "unit", "weak_at_end": true}` |
-| `joined_count` | boolean | `false` | With `weak_at_end`: a joiner that a number follows does not end the clause (hu "hat és hét"). | hu: `{"word": "hat", "role": "unit", "joined_count": true}` |
+| `joined_count` | boolean | `false` | With `weak_at_end`: a joiner that a number follows does not end the clause (hu "hat és hét"). An article, an ordinal or a form with another meaning after the joiner is no number here. | hu: `{"word": "hat", "role": "unit", "joined_count": true}` |
 | `weak_after` | list of strings | `[]` | Words before which the word is weak (hu "nem hat"). | hu: `{"word": "hat", "role": "unit", "weak_after": ["nem"]}` |
 | `weak_before` | list of strings | `[]` | Words after which the word is weak (hu "hat rám"). | hu: `{"word": "hat", "role": "unit", "weak_before": ["rám", "rád", "rá", "ránk", "rátok", "rájuk"]}` |
 | `standalone` | boolean | `false` | An ordinal that is never the last word of a longer ordinal: fr "premier". Only a hyphen joins it to a number before it. | fr-FR: `{"word": "premier", "role": "ordinal", "standalone": true}` |
@@ -362,6 +362,23 @@ The verdicts:
 When no cue matches, the usual rules decide. Keep each `word` cue narrow and cite it: a wrong `word` cue removes a true number.
 
 The older keys read as cues, after the cues of `context`: `number_after: [w]` is `{"prev": [w], "then": "number"}`, `weak_after: [w]` is `{"prev": [w], "then": "homograph"}`, and `weak_before: [w]` is `{"next": [w], "then": "homograph"}`. The keys `weak_at_end` and `joined_count` stay as they are.
+
+### Vague quantifiers
+
+The `vague_quantifier` entries list the words that state an amount with no exact number, such as "nekoliko" or "several". The `word` may hold several words ("a lot"). They have two effects: `tag_vague_quantities` reports them ([vague-quantities.md](vague-quantities.md)), and they stop a scale word after them from being a number.
+
+A scale word, a collective or a hundred word worth one hundred right after such a word reads no number: "nekoliko milijuna ljudi" and "birkaç yüz kişi" hold no number. These cases decide the rest:
+
+| Case | Example |
+|---|---|
+| A hundred word that takes no count reads when it goes on as a number, in a bound form or before a scale word. | "alguns cento e vinte" is 120, "algumas cem mil" is 100000 |
+| A plural scale word of the list counts only the scale word after its `of` word. | "centenas de milhar" holds no number, "dezenas mil" reads "mil" |
+| The effect goes through a chain of scale words, and past a word of `vague_clitic`. Punctuation ends it. | "nekoliko stotina tisuća", "nekoliko je tisuća" |
+| A number word before the vague word cancels it. | "milijun više milijun" is two numbers, because "više" means "plus" there |
+| A digit string cancels it only before a plural scale word. | "3 milhões mil" is two numbers |
+| A group that a joiner adds after the scale words keeps the number. | "alguns mil e duzentos" is 1200 |
+
+An entry whose word is a plural scale word or collective of the lexicon ("millions", "dezenas") gives a magnitude with the scale of that word. Every other entry gives an amount.
 
 ## The writer block
 
