@@ -8,6 +8,8 @@ from numtag import spell, tag_numbers
 
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
+          "da": (1000, 2003, 5000, 12000, 120700), "en": (1000, 1100, 2003, 5000, 12000, 21000, 120700),
+          "lb": (1000, 5000, 12000, 21000), "cs": (1000, 5000, 12000, 120700), "sl": (1000, 5000, 12000, 21000),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
 HALBE = "https://github.com/TigreGotico/numtag/issues/915"
 MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
@@ -33,6 +35,12 @@ def test_the_written_fraction_reads_back(lang, parts):
     ("nb", "Det blir tusen femtedeler.", [("tusen femtedeler", "200")]),
     ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
     ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
+    ("en", "Two thousand and three thirds is about 668.", [("Two thousand and three thirds", "2003/3"), ("668", "668")]),
+    ("en", "It cost five thousand quarters.", [("five thousand quarters", "1250")]),
+    ("da", "Det er tusind tredjedele.", [("tusind tredjedele", "1000/3")]),
+    ("cs", "Je to pět tisíc desetin.", [("pět tisíc desetin", "500")]),
+    ("sl", "To je tisoč četrtin.", [("tisoč četrtin", "250")]),
+    ("lb", "Dat sinn dausend Véierel.", [("dausend Véierel", "250")]),
 ])
 def test_in_a_sentence(lang, text, expected):
     assert read(text, lang) == expected
@@ -44,6 +52,18 @@ def test_in_a_sentence(lang, text, expected):
     ("nb", "ett tusen to hundredeler", [("ett tusen", "1000"), ("to hundredeler", "0.02")]),
     ("nn", "eitt tusen to hundredelar", [("eitt tusen", "1000"), ("to hundredelar", "0.02")]),
     ("de", "Er lief die tausend Meter in drei Hundertstel Sekunden mehr.", [("tausend", "1000"), ("drei Hundertstel", "0.03")]),
+    ("en", "one thousand two hundredths", [("one thousand", "1000"), ("two hundredths", "0.02")]),
+    ("cs", "tisíc dva setiny", [("tisíc", "1000"), ("dva setiny", "0.02")]),
+    ("sl", "tisoč dve tretjini", [("tisoč", "1000"), ("dve tretjini", "2/3")]),
+    ("lb", "dausend zwee Drëttel", [("dausend", "1000"), ("zwee Drëttel", "2/3")]),
+    # an ordinal, a second, a year
+    ("en", "two thousand seconds", [("two thousand", "2000")]),
+    ("en", "ten thousand fifth graders", [("ten thousand fifth", "10005")]),
+    ("en", "in the year two thousand thirds of the votes", [("two thousand", "2000")]),
+    ("da", "i år to tusind tredjedele", [("to tusind", "2000")]),
+    ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
+    ("sl", "leta dva tisoč tretjin", [("dva tisoč", "2000")]),
+    ("lb", "am Joer zweedausend Drëttel", [("zweedausend", "2000")]),
     # an adjective before its noun
     ("sv", "tusen halva priser", [("tusen", "1000"), ("halva", "0.5")]),
     ("nb", "tusen halve priser", [("tusen", "1000"), ("halve", "0.5")]),

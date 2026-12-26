@@ -2,6 +2,8 @@
   "format_version": 46,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sl renders 10^9 as \"ena milijarda\" and 10^12 as \"en bilijon\": Slovene counts in the long scale."},
+    "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tisoč tretjin\" is 1000/3, as \"dve tretjini\" is 2/3."},
+    "small_count_apart_counts_parts": {"value": true, "source": "Structural, with no outside source: \"tisoč dve stotini\" is 1000 and 2/100 or 1002/100, and the two numbers are the reading that loses nothing."},
     "group_mark": {"value": ".", "source": "CLDR common/main/sl.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/sl.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},
     "space_groups": {"value": false, "source": "CLDR common/main/sl.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot, not a space, so a space between digit strings separates two numbers."},
@@ -22,6 +24,7 @@
     "decimal_fractions": {"value": true, "source": "CLDR RBNF sl renders 2.5 as \"dve celi pet\", with the decimal digits as a cardinal. The decimals may also be a fraction whose denominator is a power of ten: Slovar slovenskega knjižnega jezika (SSKJ², Fran), \"stotinka\" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): \"mat. ena cela, pet stotink 1,05\"."}
   },
   "words": {
+    "partitive_cue": {"value": ["leto", "leta", "letu", "letom", "let", "letih"], "source": "This rule is structural, with no outside source: after a form of \"leto\" (year) a count of thousands is a year, so in \"leta dva tisoč tretjine\" the part word stands alone."},
     "joiner": {"value": ["in"], "source": "CLDR RBNF sl: \"20: [>%spellout-cardinal-masculine-accusative>in]dvajset;\": \"in\" joins the unit to the ten. \"in\" also joins a half to a whole: a paraphrase, with no page quote."},
     "decimal_marker": {"value": ["cela", "celi", "cele", "celih"], "source": "CLDR RBNF sl: \"x.x: << $(cardinal,one{cela}two{celi}few{cele}other{celih})$ >>;\"."},
     "minus": {"value": ["minus"], "source": "CLDR RBNF sl: \"-x: minus >>;\"."},
