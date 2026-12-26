@@ -112,7 +112,7 @@ No check asks GitHub if the issue is open.
 ## Defects
 
 """
-FOOT = "\n---\n[← Round trip](round-trip.md) · [Home](index.md)\n"
+FOOT = "\n---\n[← Round trip](round-trip.md) · [Home](index.md) · [Supported languages →](languages/index.md)\n"
 
 
 def plain(value):

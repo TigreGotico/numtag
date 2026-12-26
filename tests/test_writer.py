@@ -3728,6 +3728,14 @@ class TestMention(unittest.TestCase):
         self.assertEqual(tag_numbers("dua", "id-ID")[0].lang, "id")
         self.assertEqual(tag_numbers("duas", "pt")[0].lang, "pt-PT")
 
+    def test_a_roman_numeral_names_its_lexicon_and_speaks(self):
+        for text, tag, lexicon, spoken in (("Louis XIV", "en-GB", "en", "fourteenth"),
+                                           ("capítulo XIV", "pt", "pt-PT", "décimo quarto")):
+            mention, = tag_numbers(text, tag)
+            with self.subTest(text=text):
+                self.assertEqual((mention.text, mention.value, mention.lang), ("XIV", "14", lexicon))
+                self.assertEqual(mention.spoken()[0].text, spoken)
+
     def test_the_language_is_out_of_equality_and_repr(self):
         mention = tag_numbers("dua", "id")[0]
         self.assertEqual(mention, numtag.NumberMention(mention.char_span, "dua", "2", Kind.CARDINAL, mention.form))

@@ -80,4 +80,4 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Number words that are also nouns | [reading-rules.md](reading-rules.md#number-words-that-are-also-nouns) |
 
 ---
-[← Where a number starts and ends](reading-rules.md) · [Home](index.md) · [Supported languages →](languages/index.md)
+[← Where a number starts and ends](reading-rules.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)

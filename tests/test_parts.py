@@ -1,4 +1,4 @@
-"""The parts of a mention: docs/api.md, "Part" and "Role"."""
+"""The parts of a mention: docs/parts.md."""
 import json
 import unittest
 from fractions import Fraction

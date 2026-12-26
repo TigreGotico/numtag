@@ -27,9 +27,10 @@ from unittest import mock
 
 import numtag
 import numtag.tagger
-from numtag.tagger import lexicon_name
+from numtag.tagger import lexicon_name, lexicon_of
+from numtag.writer import _writer
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 #: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
 FILES = ([ROOT / name for name in os.environ["DOCS_FILES"].split()] if os.environ.get("DOCS_FILES")
          else [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))])
@@ -223,6 +224,80 @@ class TestContributorPages(unittest.TestCase):
         for module, name in names:
             with self.subTest(name=f"{module}.{name}"):
                 attrgetter(name)(import_module(f"numtag.{module}"))
+
+
+class TestReadingOrder(unittest.TestCase):
+    """docs/index.md lists each page once, and the footer of each page links the pages before and after it there."""
+    DOCS = ROOT / "docs"
+
+    def test_the_index_lists_each_page(self):
+        pages = [str(path.relative_to(self.DOCS)) for path in self.DOCS.rglob("*.md") if path != self.DOCS / "index.md"]
+        self.assertEqual(sorted(self.rows()), sorted(pages))
+
+    def test_each_footer_links_its_neighbours(self):
+        order = self.rows()
+        for before, page, after in zip([None, *order], order, [*order[1:], None]):
+            with self.subTest(page=page):
+                path = self.DOCS / page
+                footer = path.read_text(encoding="utf-8").rstrip().rpartition("\n---\n")[2]
+                links = [(path.parent / link).resolve() for link in re.findall(r"\]\(([^)]+)\)", footer)]
+                self.assertEqual(links, [self.DOCS / name for name in (before, "index.md", after) if name])
+
+    def rows(self) -> list[str]:
+        return re.findall(r"^\| \[[^]]*\]\(([^)]+)\)", (self.DOCS / "index.md").read_text(encoding="utf-8"), re.M)
+
+
+class TestPublicNames(unittest.TestCase):
+    def test_the_reference_has_a_heading_or_an_error_row_for_each_name(self):
+        page = (ROOT / "docs" / "api.md").read_text(encoding="utf-8")
+        named = set(re.findall(r"\w+", " ".join(re.findall(r"^## (.*)$", page, re.M))))
+        errors = {name for name in numtag.__all__ if name.endswith("Error")}
+        self.assertEqual(set(numtag.__all__) - errors - named, set())
+        guide = (ROOT / "docs" / "errors.md").read_text(encoding="utf-8")
+        self.assertEqual({name for name in errors if f"| `{name}` |" not in guide}, set())
+
+
+class TestLanguageLists(unittest.TestCase):
+    """Each list of languages in the guides names the languages whose lexicon has the setting or the words."""
+    NAMES = {
+        "an": "Aragonese", "ar": "Arabic", "ast": "Asturian", "bn": "Bengali", "ca": "Catalan", "cs": "Czech", "de": "German",
+        "en": "English", "eo": "Esperanto", "es": "Spanish", "fa": "Persian", "fr": "French", "gl": "Galician", "hi": "Hindi",
+        "hr": "Croatian", "hu": "Hungarian", "it": "Italian", "ja": "Japanese", "lb": "Luxembourgish", "lt": "Lithuanian",
+        "lv": "Latvian", "ms": "Malay", "mwr": "Marwari", "ne": "Nepali", "nl": "Dutch", "oc": "Occitan", "pt": "Portuguese",
+        "ru": "Russian", "sl": "Slovene", "sr": "Serbian", "sw": "Swahili", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese",
+        **dict.fromkeys(("acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz"), "Arabic")}
+    #: (page, the text around the list, whether a lexicon belongs in the list)
+    READER = [
+        ("vague-quantities.md", "These languages have vague words: {}.", lambda lex: lex.vague_quantifiers),
+        ("vague-quantities.md", '"een paar": {}.', lambda lex: len(lex.vague_quantifiers) == 1),
+        ("other-views.md", '"2 e meio" | {} |', lambda lex: lex.fraction_words_kept),
+        ("other-views.md", '"5 heures et demie" | {} |', lambda lex: lex.half_hour),
+        ("other-views.md", '"um 13:30 Uhr" | {} |', lambda lex: lex.clock_colon_after),
+        ("other-views.md", "\n{} also read the digits of their own script", lambda lex: lex.script.digit_table),
+        ("roman-numerals.md", "\n{} write every noun in title case", lambda lex: not lex.roman_title_case_cue),
+        ("roman-numerals.md", "- Series nouns: {}.", lambda lex: lex.roman_series_nouns),
+        ("roman-numerals.md", "- Regnal titles: {}.", lambda lex: lex.roman_titles),
+        ("roman-numerals.md", "- Ordinal suffixes: {}.", lambda lex: lex.roman_ordinal_suffix),
+        ("api.md", "In {}, a comma after a scale word", lambda lex: lex.comma_between_classes),
+    ]
+    WRITER = [
+        ("writing-numbers.md", "These languages have year rules: {}.", lambda writer: "year" in writer.forms),
+        ("writing-numbers.md", "In {} the default reading of decimals is a fraction",
+         lambda writer: writer.decimal.get("read") == "fraction"),
+    ]
+
+    def test_each_list_names_the_languages_of_the_lexicons(self):
+        for rows, tags, load in ((self.READER, numtag.languages(), lexicon_of), (self.WRITER, numtag.writer_languages(), _writer)):
+            for page, around, belongs in rows:
+                found = sorted({self.NAMES.get(tag.split("-")[0], tag) for tag in tags if belongs(load(tag))})
+                names = " and ".join(filter(None, [", ".join(found[:-1]), found[-1]]))
+                with self.subTest(page=page, around=around):
+                    sentence = around.replace("{}", names)
+                    if sentence not in (ROOT / "docs" / page).read_text(encoding="utf-8"):
+                        self.fail(f"docs/{page} does not hold: {sentence.strip()}")
+
+    def test_every_writer_reads_three_decimals_by_default(self):
+        self.assertEqual({_writer(tag).decimal["places"] for tag in numtag.writer_languages()}, {3})
 
 
 class TestGoldCounts(unittest.TestCase):

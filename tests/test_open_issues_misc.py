@@ -78,3 +78,23 @@ def test_hu_a_count_of_a_thousand_or_more_counts_quarters(text, value):
 ])
 def test_hu_a_count_before_a_part_word_is_a_fraction(text, value):
     assert words(text, "hu") == [(text, value)]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1030: a short scale word reads as the number before it")
+@pytest.mark.parametrize("text, lang, value", [
+    # 3 x 10^9, 3 x 10^6 and 5 x 10^6
+    ("Sales rose to $3bn.", "en", "3000000000"), ("Es kostet 3 Mio. Euro.", "de", "3000000"),
+    ("Costa 5 mln di euro.", "it", "5000000"),
+])
+def test_a_short_scale_word_multiplies_the_number_before_it(text, lang, value):
+    assert values(text, lang) == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#636: a Unicode fraction character reads no fraction")
+@pytest.mark.parametrize("text, lang, mention", [
+    # 2 + 1/2 and 1 + 1/2
+    ("Add 2½ cups of milk.", "en", ("2½", "2.5")), ("Add ½ cup of oil.", "en", ("½", "0.5")),
+    ("Il faut 1½ tasse de lait.", "fr", ("1½", "1.5")),
+])
+def test_a_fraction_character_is_a_fraction(text, lang, mention):
+    assert words(text, lang) == [mention]

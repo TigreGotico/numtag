@@ -294,4 +294,4 @@ Some number words are also a noun that a count takes. Right after a sure cardina
 > Wikipedia, "Hungarian noun phrase": "Therefore, the plural is not used with numerals or quantity expressions." TLFi (CNRTL), "second": "Second et deuxième peuvent être empl. l'un à la place de l'autre, sauf dans les syntagmes figés, les loc. et les adj. numéraux ordinaux comp. (où second n'est jamais empl.)".
 
 ---
-[← Confidence and homographs](confidence-and-homographs.md) · [Home](index.md) · [Rulings →](rulings.md)
+[← API reference](api.md) · [Home](index.md) · [Rulings →](rulings.md)

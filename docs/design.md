@@ -61,7 +61,7 @@ flowchart TD
 
 `tokenize.tokenize` splits the text into words and digit strings. Each token keeps its character offsets and its gap, which is the text between it and the token before it. Punctuation is never a token. It shows only in the gaps.
 
-A digit string keeps its group and decimal marks ("1.000.000,5"). A minus sign belongs to it only at the start of a word, so "-5" is negative and "5-7" is two numbers.
+A digit string keeps its group and decimal marks ("1.000.000,5") and its ordinal suffix ("21st"). A minus sign belongs to it only at the start of a word, so "-5" is negative and "5-7" is two numbers.
 
 These pieces of a text give no token:
 
@@ -88,7 +88,6 @@ A lexicon can tell the tokenizer to split a word further:
 | A compound into number words | de "einundzwanzig" | the number words and the joiners |
 | A text with no spaces into number words | ja "三百円" | `word_spaces` |
 | A joiner or an article off the front of a word | ar "وعشرون" | the prefix lists |
-| An ordinal suffix off a digit string | "21st" | `ordinal_suffix` entries |
 
 ```python
 >>> from numtag.tagger import lexicon_of
@@ -107,7 +106,7 @@ A part of a word is `glued` to the part before it. A number never starts or ends
 
 ### Runs
 
-A run is a stretch of tokens with only spaces or hyphens between them. A number never crosses punctuation, so `tagger._runs` cuts the tokens into runs and each run is read on its own. Two marks can stand inside a run. One is a comma between two classes of one number, where the setting `comma_between_classes` allows it. The other is the period between a clock word and its digits: da "kl. 14.30".
+A run is a stretch of tokens with only spaces or hyphens between them. A number never crosses punctuation, so `tagger._runs` cuts the tokens into runs and each run is read on its own. Two marks can stand inside a run. One is a comma between two classes of one number, where the setting `comma_between_classes` allows it. The other is the period between a clock word and its digits. The clock word then shows that da "kl. 14.30" is a time and no number.
 
 ```python
 >>> read("Vieram três, quatro e cinco.")
@@ -229,4 +228,4 @@ numtag holds no model and no random state. The output depends only on the text, 
 Two mentions are equal when their span, text, value, kind, form, gender and number scale are equal. The confidence, the reasons, the parts and the language do not count, so a test can compare readings without them.
 
 ---
-[← The lexicon format](lexicon-format.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)
+[← The lexicon format](lexicon-format.md) · [Home](index.md)

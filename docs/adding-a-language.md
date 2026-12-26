@@ -168,9 +168,23 @@ A change to a gold row, a lexicon or a writer rule can leave a generated file ou
 python scripts/regen.py
 ```
 
-It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/` with the sentences of `docs/index.md`, `docs/round-trip.md`, `docs/benchmarks.md` and `docs/languages/index.md` that hold their numbers, and the revision of each lexicon that has no `writer` block, in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the PNG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
+It runs the steps in the order of this table, and prints the number of changed files and the time for each step. `--only <step>` runs one step.
 
-`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. A step that counts rows stops when a language has fewer writer rows or gold rows than `benchmarks/writers_summary.json` or `benchmarks/results.json` has, and it names the language and both numbers. If you removed the rows on purpose, name the languages: `python scripts/regen.py --allow-fewer <lang>`. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
+| Step | Writes |
+|---|---|
+| `writer-blocks` | The `writer` block of each lexicon |
+| `allow-lists` | `tests/golden/onp-writers-allow/` |
+| `writers-summary` | `benchmarks/writers_summary.json` |
+| `golden-readings` | `tests/golden/readings.jsonl.gz` |
+| `language-table` | `benchmarks/results.json` and `docs/languages/index.md` |
+| `roundtrip` | `benchmarks/roundtrip.json` and `docs/round-trip.md` |
+| `figures` | The figures of `docs/img/`, and the sentences of the pages of `docs/` that hold their numbers. Without matplotlib, it writes the JSON data and not the PNG files. |
+| `revisions` | `tests/golden/revisions/`, with the revision of each lexicon that has no `writer` block |
+| `known-defects` | `docs/known-defects.md` |
+
+No step writes the floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json`.
+
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. A step that counts rows stops when a language has fewer writer rows or gold rows than `benchmarks/writers_summary.json` or `benchmarks/results.json` has, and it names the language and both numbers. If you removed the rows on purpose, name the languages: `python scripts/regen.py --allow-fewer <lang>`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ### After a merge with another new language
 
@@ -180,7 +194,7 @@ Two branches that each add a language change the same lists and the same packed 
 2. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
 3. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
 4. For a language that has a reader, keep the entries of both branches in these places too: `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
-5. For a lexicon with a reader and no writer, `docs/index.md` needs the sentence "1 lexicons have no writer: <lang>." in its list of limits. The figures step stops when the page does not have it. Add the sentence by hand, and the step keeps the number and the names correct. Delete it by hand when each lexicon has a writer.
+5. For a lexicon with a reader and no writer, `docs/limits.md` needs the sentence "1 lexicons have no writer: <lang>." in its section "Languages with no reader". The figures step stops when the page does not have it. Add the sentence by hand, and the step keeps the number and the names correct. Delete it by hand when each lexicon has a writer.
 6. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
 
 ## Engine features
