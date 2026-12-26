@@ -397,7 +397,7 @@ def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMentio
         signed = _signed(run[start])
         norm = run[start].norm
         if not (run[start].is_digits or norm in lexicon.readings or norm in lexicon.articles
-                or norm in lexicon.ordinal_particles | lexicon.small_ordinal_particles or norm in lexicon.fraction_per_hundred
+                or norm in lexicon.ordinal_particles | lexicon.ordinal_particles_after_noun or norm in lexicon.fraction_per_hundred
                 or norm in lexicon.fraction_over_starts):
             i += 1
             continue

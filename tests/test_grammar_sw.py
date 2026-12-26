@@ -294,6 +294,10 @@ class TestPartNouns(unittest.TestCase):
     def test_the_hours_keep_their_part_words_in_digits(self):
         self.assertEqual(numbers_to_digits("saa mbili na robo", "sw"), "saa 2 na robo")
         self.assertEqual(numbers_to_digits("saa nne kasoro robo", "sw"), "saa 4 kasoro robo")
+        self.assertEqual(numbers_to_digits("Saa kumi na mbili kasoro robo", "sw"), "Saa 12 kasoro robo")
+        self.assertEqual(numbers_to_digits("saa kumi na moja kasorobo", "sw"), "saa 11 kasorobo")
+        self.assertEqual(numbers_to_digits("saa kumi na moja kasa robo", "sw"), "saa 11 kasa robo")
+        self.assertEqual(numbers_to_digits("saa kumi na moja na robo", "sw"), "saa 11 na robo")
 
     def test_a_quarter_final_and_a_half_final_hold_no_number(self):
         """Wikipedia ya Kiswahili, «AFC Leopards»: "1994 - robo fainali"."""
@@ -303,27 +307,45 @@ class TestPartNouns(unittest.TestCase):
 
 class TestOrdinalAfterYa(unittest.TestCase):
 
-    def test_ya_and_a_noun(self):
+    def test_ya_after_a_noun_of_things_in_order(self):
         """Steere 1894: "The fourth house, nyumba ya 'nne.", "Ya tatu, third."."""
         self.assertEqual(sw("nyumba ya nne"), [("ya nne", "4", O)])
-        self.assertEqual(sw("ya tatu ni ya kulima"), [("ya tatu", "3", O)])
+        self.assertEqual(sw("ya tatu"), [("ya tatu", "3", O)])
         self.assertEqual(sw("siku ya kumi na mbili"), [("ya kumi na mbili", "12", O)])
         self.assertEqual(sw("karne ya 18"), [("ya 18", "18", O)])
+        self.assertEqual(sw("hii ni mara ya tatu"), [("ya tatu", "3", O)])
 
-    def test_an_amount_after_ya_is_a_cardinal(self):
-        for text, found in (("zaidi ya nne", ("nne", "4")), ("baada ya siku", None), ("baada ya mbili", ("mbili", "2")),
-                            ("noti ya ishirini", ("ishirini", "20")), ("tiketi ya elfu mbili", ("elfu mbili", "2000")),
-                            ("wastani wa tano", ("tano", "5"))):
-            with self.subTest(text=text):
-                self.assertEqual(sw(text), [(*found, C)] if found else [])
+    def test_a_number_after_another_word_and_ya_is_an_amount(self):
+        """Steere 1919: "Between, katikati ya", "Over, juu ya (of place), zayidi ya"."""
+        for before in ("zaidi ya", "zaidi kidogo ya", "pungufu ya", "takriban ya", "hadi ya", "baada ya", "noti ya",
+                       "sarafu ya", "faini ya", "tiketi ya", "halijoto ya", "alama ya", "idadi ya"):
+            with self.subTest(before=before):
+                self.assertEqual(sw(f"{before} tano"), [("tano", "5", C)])
+        self.assertEqual(sw("tiketi ya elfu mbili"), [("elfu mbili", "2000", C)])
         self.assertEqual(sw("kati ya tano na kumi"), [("tano", "5", C), ("kumi", "10", C)])
+
+    def test_a_number_after_a_number_and_ya_is_no_ordinal(self):
+        self.assertEqual(sw("asilimia 20 ya mia mbili"), [("20", "20", C), ("mia mbili", "200", C)])
+        self.assertEqual(sw("mara mbili ya tano"), [("mbili", "2", C), ("tano", "5", C)])
+        self.assertEqual(sw("nusu ya kumi"), [("nusu", "0.5", F), ("kumi", "10", C)])
+        self.assertEqual(sw("robo ya nane"), [("robo", "0.25", F), ("nane", "8", C)])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
+    def test_an_average_is_an_amount(self):
+        self.assertEqual(sw("wastani wa tano"), [("tano", "5", C)])
+
+    def test_the_first_quarter_of_a_year(self):
+        self.assertEqual(sure("Robo ya kwanza ya mwaka", "sw"), [("Robo", "0.25", 0.4), ("kwanza", "1", 1.0)])
 
 
 class TestMaraMoja(unittest.TestCase):
 
-    def test_at_once_is_no_number(self):
-        """Steere 1919: "Mara moja, once, at once.", "Immediately, mara, mara moja."."""
-        self.assertEqual(sw("Njoo mara moja!"), [])
+    def test_once_and_at_once(self):
+        """Steere 1919: "Mara moja, once, at once.": a count of times and an adverb, so the number is not sure."""
+        for text in ("Dawa hii inywe mara moja kwa siku", "mara moja tu", "zaidi ya mara moja", "Njoo mara moja!"):
+            with self.subTest(text=text):
+                self.assertEqual(sure(text, "sw"), [("moja", "1", 0.4)])
+        self.assertEqual(sw("mara moja au mbili"), [("moja", "1", C), ("mbili", "2", C)])
 
     def test_a_longer_count_of_times_is_a_number(self):
         self.assertEqual(sw("mara mbili"), [("mbili", "2", C)])

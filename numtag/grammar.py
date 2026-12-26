@@ -302,9 +302,6 @@ class Grammar:
         return i + len(phrase) <= len(self.tokens) and all(
             not token.is_digits and token.norm == word for token, word in zip(self.tokens[i:], phrase))
 
-    def _ends_an_amount_phrase(self, i: int) -> bool:
-        return any(i + 1 >= len(phrase) and self._is_phrase(i + 1 - len(phrase), phrase) for phrase in self.lex.amount_phrases)
-
     def _after_vague(self, i: int) -> bool:
         """A vague quantity ("nekoliko") stands before position ``i``: right
         before it, with one clitic between, or before a scale word or
@@ -2446,12 +2443,12 @@ class Grammar:
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         # "mwaka wa 1984" is the year 1984, and "mwaka wa tatu" the third year
         # "nyumba ya nne" is the fourth house, and "zaidi ya nne" more than four
-        small = self._is_word(i, self.lex.small_ordinal_particles)
-        if (small or self._is_word(i, self.lex.ordinal_particles)) and not self._ends_an_amount_phrase(i):
-            top = 3 if self._is_word(i - 1, self.lex.year_nouns) else 2 if small else None
+        if self._is_word(i, self.lex.ordinal_particles) or self._is_word(i, self.lex.ordinal_particles_after_noun) \
+                and (i == 0 or self._is_word(i - 1, self.lex.ordinal_nouns)):
+            after_year = self._is_word(i - 1, self.lex.year_nouns)
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))
                       for run in self.cardinals(i + 1) if not run[-1].decimal
-                      and (top is None or len(_whole(_sum(run))) <= top)]
+                      and not (after_year and len(_whole(_sum(run))) > 3)]
             found += [Parse(i + 2, Rational(e.value), Kind.ORDINAL, parts=_piece(Role.COUNT, i, i + 2, Rational(e.value)))
                       for e in self._readings(i + 1, "unit") if e.cued]
         for e in self._readings(i, "unit"):

@@ -466,10 +466,10 @@ class Lexicon:
     fraction_per_hundred: frozenset[str] = _words("fraction_per_hundred", default=[])
     # "wis" in "wis sin": a word that makes the cardinal after it an ordinal.
     ordinal_particles: frozenset[str] = _words("ordinal_particle", default=[])
-    # "ya" in "nyumba ya nne": an ordinal particle only before a cardinal below a hundred.
-    small_ordinal_particles: frozenset[str] = _words("small_ordinal_particle", default=[])
-    # "zaidi ya" in "zaidi ya nne" (more than four): the number after the phrase is an amount, no ordinal.
-    amount_phrases: tuple[tuple[str, ...], ...] = _words("amount_phrase", _folded_phrases, default=[])
+    # "ya" in "nyumba ya nne": an ordinal particle only after a word of ordinal_noun, or with no word before it.
+    ordinal_particles_after_noun: frozenset[str] = _words("ordinal_particle_after_noun", default=[])
+    # "nyumba" in "nyumba ya nne": a noun of things that stand in an order.
+    ordinal_nouns: frozenset[str] = _words("ordinal_noun", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
     year_nouns: frozenset[str] = _words("year_noun", default=[])
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
