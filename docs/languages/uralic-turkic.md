@@ -106,7 +106,7 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr and sk), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+With the `whole_count_before_part` setting of the lexicon (fi, et, hu, hr, sk, de, sv, nb and nn), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
 
 These counts stay apart:
 
@@ -115,8 +115,10 @@ These counts stay apart:
 - A count with a joiner word in it, which leaves the mixed number.
 - A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
 - A count before a part word after punctuation.
-- A count of 1000 or more before a part word that is also a common noun, as "század" (century) or "desetina".
-- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko").
+- A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250.
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, nb and nn "år", each in all its forms).
+- A count of 1000 or more before a half that is an adjective before its noun. Swedish "tusen halva priser" has no 500 in it.
+- With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)).
 
 Not all part words of a language join a count of zero. Hungarian "nulla tizenegyed", Finnish "nolla kahdeskymmenesosaa" and Croatian "nula desetina" read the zero alone.
 
