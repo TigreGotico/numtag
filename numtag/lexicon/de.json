@@ -1,5 +1,5 @@
 {
-  "format_version": 46,
+  "format_version": 47,
  "settings": {
   "whole_count_before_part": {
    "value": true,
@@ -667,6 +667,14 @@
    "role": "denominator",
    "value": "2",
    "source": "\"ein halb\", \"ein halbes Brot\" is 1/2: Duden, \"halb\": \"die Hälfte von etwas umfassend\""
+  },
+  {
+   "word": "halbe",
+   "role": "denominator",
+   "value": "2",
+   "plural": true,
+   "ambiguous": true,
+   "source": "Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024), § 56: see the writer block of this lexicon, which writes \"fünf Halbe\" for 5/2. Before a noun the word is the adjective: DWDS, \"halb\": \"bezeichnet den einen von zwei gleichen Teilen eines Ganzen\". Duden, \"Halbe\": \"halber Liter\" of beer, so three of them are 1.5 litres."
   },
   {
    "word": "halbe",
