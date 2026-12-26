@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a8](https://github.com/TigreGotico/numtag/tree/5.0.0a8) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a7...5.0.0a8)
+
+**Merged pull requests:**
+
+- refactor: tokenize reads its settings from the lexicon [\#1024](https://github.com/TigreGotico/numtag/pull/1024) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a7](https://github.com/TigreGotico/numtag/tree/5.0.0a7) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a6...5.0.0a7)
@@ -713,10 +721,6 @@
 ## [4.5.0a1](https://github.com/TigreGotico/numtag/tree/4.5.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.4.0a1...4.5.0a1)
-
-**Merged pull requests:**
-
-- feat: Bulgarian writer [\#743](https://github.com/TigreGotico/numtag/pull/743) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.4.0a1](https://github.com/TigreGotico/numtag/tree/4.4.0a1) (2026-12-07)
 
