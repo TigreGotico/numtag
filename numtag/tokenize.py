@@ -1,6 +1,7 @@
 """Split a text into words and digit strings, each with its character offsets."""
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 from typing import TYPE_CHECKING
@@ -260,60 +261,65 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
     with a digit that the script does not read or glued to the end of a word ("mp3"), a number in E notation, and a case
     ending glued to digits ("5-öt", "5'te")."""
     tokens: list[Token] = []
-    previous_end = 0
+    read = 0  # the end of the last token, or of the characters read after it that give none
     matches = list(lexicon.token_pattern.finditer(scan))
-    skip_until = -1
     for index, match in enumerate(matches):
         start, end = match.span()
-        if start < skip_until:
+        if start < read:  # the suffix or the exponent of the digits before it
             continue
         previous = tokens[-1] if tokens else None
-        if match.lastgroup == "word":
-            if match.group().casefold() in lexicon.abbreviations and _abbreviated(scan, end):
-                continue
-            gap = scan[previous_end:start]
-            if previous and previous.is_digits and not previous.suffix and previous.end == previous_end \
+        if match.lastgroup == "digits":
+            token, read = _digit_token(text, scan, matches, index, read, previous, lexicon)
+            if token:
+                tokens.append(token)
+        elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
+            gap = scan[read:start]
+            if previous and previous.is_digits and not previous.suffix and previous.end == read \
                     and gap in lexicon.digit_suffix_marks:
                 if gap == "" and (scales := _digit_scales(match, lexicon)):
                     tokens += scales
-                    previous_end = scales[-1].end
-                continue
-            tokens += _word_tokens(text, start, end, gap, previous, lexicon)
-            previous_end = end
-            continue
-        latin = _latin_digits(match.group(), lexicon)
-        if latin is None:
-            continue
-        unsigned = latin.lstrip(SIGNS)
-        if unsigned[0] in ".," and not (unsigned[0] in lexicon.lone_decimal_marks and _LONE_MARK.fullmatch(unsigned)):
-            cut = len(latin) - len(unsigned) + 1
-            start += cut
-            latin = latin[cut:]
-        gap = scan[previous_end:start]
-        glued = previous is not None and gap == "" and not previous.is_digits
-        if glued and not _links_digits(previous, lexicon):
-            previous_end = end
-            continue
-        if exponent := _EXPONENT.match(scan, end):
-            previous_end = skip_until = exponent.end()
-            continue  # "1e5" and "2.5e-3" are numbers in E notation, no 1 and no 1st
-        suffix = _ordinal_suffix(scan, matches, index, latin, lexicon)
-        if suffix:
-            skip_until = matches[index + 1].end()
-            latin += text[end:skip_until]
-            end = skip_until
-        elif lexicon.dot_ordinal and _dot_ordinal(text, end, lexicon.date_months):
-            suffix = "."  # the period stays outside the span, as punctuation
-        period = not suffix and (
-            lexicon.period_ordinals and match.group().isdigit() and _period_ordinal(text, start, end, lexicon)
-            or lexicon.decimal_mark != "." and _DAY_MONTH.fullmatch(latin) is not None
-            and _DAY_MONTH_END.match(text, end) is not None)
-        word = text[start:end]
-        tokens.append(Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
-                            key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
-                            measured=_measured(text, start, end)))
-        previous_end = end
+                    read = scales[-1].end
+            else:
+                tokens += _word_tokens(text, start, end, gap, previous, lexicon)
+                read = end
     return tokens
+
+
+def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read: int, previous: Token | None,
+                 lexicon: "Lexicon") -> tuple[Token | None, int]:
+    """The token of a digit string, with its ordinal suffix, or None where the digits are no number; and the end of the
+    characters that are read."""
+    run = matches[index].group()
+    start, end = matches[index].span()
+    latin = _latin_digits(run, lexicon)
+    if latin is None:
+        return None, read
+    unsigned = latin.lstrip(SIGNS)
+    if unsigned[0] in ".," and not (unsigned[0] in lexicon.lone_decimal_marks and _LONE_MARK.fullmatch(unsigned)):
+        cut = len(latin) - len(unsigned) + 1
+        start += cut
+        latin = latin[cut:]
+    gap = scan[read:start]
+    glued = previous is not None and gap == "" and not previous.is_digits
+    if glued and not _links_digits(previous, lexicon):
+        return None, end
+    if exponent := _EXPONENT.match(scan, end):
+        return None, exponent.end()  # "1e5" and "2.5e-3" are numbers in E notation, no 1 and no 1st
+    suffix = _ordinal_suffix(scan, matches, index, latin, lexicon)
+    if suffix:
+        suffix_end = matches[index + 1].end()
+        latin += text[end:suffix_end]
+        end = suffix_end
+    elif lexicon.dot_ordinal and _dot_ordinal(text, end, lexicon.date_months):
+        suffix = "."  # the period stays outside the span, as punctuation
+    period = not suffix and (
+        lexicon.period_ordinals and run.isdigit() and _period_ordinal(text, start, end, lexicon)
+        or lexicon.decimal_mark != "." and _DAY_MONTH.fullmatch(latin) is not None
+        and _DAY_MONTH_END.match(text, end) is not None)
+    word = text[start:end]
+    return Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
+                 key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
+                 measured=_measured(text, start, end)), end
 
 
 def _latin_digits(run: str, lexicon: "Lexicon") -> str | None:
@@ -381,23 +387,21 @@ def _word_tokens(text: str, start: int, end: int, gap: str, previous: Token | No
 
     if lexicon.compound_parts and lookup not in lexicon.compound_parts and lookup not in number_words:
         source = folded if lexicon.dotted_i else letters.translate(_APOSTROPHES)
-        if len(source) == len(letters) and (parts := _split_compound(
-                source, lexicon.compound_parts, lexicon.longest_compound_part, lexicon.joiners, lexicon.compound_last_parts,
-                lexicon.compound_shared_letter, script.fold if script.letter_folds else str.casefold)):
+        if len(source) == len(letters) and (parts := _split_compound(source, lexicon.compound_word)):
             return [Token(*span(a, b), False, "" if n else gap, glued=n > 0, folded=source[a:b].casefold(), part=True,
                           key=None if script == DEFAULT_SCRIPT else script.fold(span(a, b)[0]))
                     for n, (a, b) in enumerate(parts)]
     split = []
-    if lexicon.denominator_suffixes and len(lookup) == len(letters):
+    if lexicon.compound_at_word_chars and any(mark in letters for mark in script.word_chars) \
+            and script.fold(letters) not in number_words:
+        split = _split_at_marks(letters, lexicon)
+    if not split and lexicon.denominator_suffixes and len(lookup) == len(letters):
         split = _split_fused(lookup, lexicon)
         # a suffix word of the lexicon splits only after a number word, into a cardinal as it is written:
         # "cento onceavos" is 111 parts, "un millonavu" is the word of the lexicon
         if lookup in number_words and not (previous and gap.isspace() and previous.norm in number_words
                                            and all(lookup[a:b] == norm for a, b, norm in split[:-1])):
             split = []
-    if lexicon.compound_at_word_chars and any(mark in letters for mark in script.word_chars) \
-            and script.fold(letters) not in number_words:
-        split = _split_at_marks(letters, lexicon) or split
     if split:
         # each part reads as a word of its own: the gap is a space, the span is the part
         return [Token(*span(a, b), False, " " if n else gap, folded=norm) for n, (a, b, norm) in enumerate(split)]
@@ -608,28 +612,38 @@ def _joiner_split(token: Token, lexicon: "Lexicon") -> tuple[Token, Token] | Non
     return None
 
 
-def _split_compound(word: str, parts: frozenset[str], longest: int, inner: frozenset[str],
-                    last: frozenset[str] = frozenset(), shared_letter: bool = False, key=str.casefold) -> list[tuple[int, int]]:
-    """The offsets of the fewest parts that ``word`` splits into, each one in
-    ``parts``, of at most ``longest`` letters, after ``key`` folds it, no ``inner`` part at either end and no
-    ``last`` part before the end; [] when
-    it splits in no way. Among splits with as many parts, the one with the
-    longest last part wins. With ``shared_letter``, a part that ends in a
-    double letter shares its last letter with the next part ("ettusen" is
-    "ett" and "tusen"), so the two parts overlap by one letter."""
+@dataclass(frozen=True)
+class CompoundWord:
+    """How a word splits: ``key`` folds each part before the lookup in ``parts``, an ``inner`` part ("und") stands at
+    neither end, and a ``last`` part only at the end. With ``shared_letter``, a part that ends in a double letter shares
+    its last letter with the next part ("ettusen" is "ett" and "tusen"), so the two parts overlap by one letter."""
+    parts: frozenset[str]
+    inner: frozenset[str]
+    last: frozenset[str] = frozenset()
+    shared_letter: bool = False
+    key: Callable[[str], str] = str.casefold
+
+    @cached_property
+    def longest(self) -> int:
+        return max(map(len, self.parts), default=0)
+
+
+def _split_compound(word: str, compound: CompoundWord) -> list[tuple[int, int]]:
+    """The offsets of the fewest parts that ``word`` splits into; [] when it splits in no way. Among splits with as many
+    parts, the one with the longest last part wins."""
     # best[k]: the fewest parts that cover word[:k], as a list of offsets
     best: dict[int, list[tuple[int, int]]] = {0: []}
     for covered in range(len(word)):
         if covered not in best:
             continue
         starts = [covered]
-        if shared_letter and covered >= 2 and word[covered - 1] == word[covered - 2]:
+        if compound.shared_letter and covered >= 2 and word[covered - 1] == word[covered - 2]:
             starts.append(covered - 1)
         for start in starts:
-            for end in range(min(len(word), start + longest), covered, -1):
-                part = key(word[start:end])
-                if part not in parts or (part in inner and (start == 0 or end == len(word))) \
-                        or (part in last and end < len(word)):
+            for end in range(min(len(word), start + compound.longest), covered, -1):
+                part = compound.key(word[start:end])
+                if part not in compound.parts or (part in compound.inner and (start == 0 or end == len(word))) \
+                        or (part in compound.last and end < len(word)):
                     continue
                 split = best[covered] + [(start, end)]
                 if end not in best or len(split) < len(best[end]):
@@ -641,20 +655,17 @@ def _split_compound(word: str, parts: frozenset[str], longest: int, inner: froze
 def _split_fused(word: str, lexicon: "Lexicon") -> list[tuple[int, int, str]]:
     """(start, end, word) of each part of a cardinal with a denominator suffix in one word: "treintaidosavos"
     is "treinta", "y", "dos" and the suffix "avos". The cardinal may lose its acute accent ("veintidosavos"), and
-    ``denominator_suffix_joiner`` holds the letters of the joiner inside the word. The suffix may share its first letter with the cardinal
-    ("cuarentavos")."""
+    ``denominator_suffix_joiner`` holds the letters of the joiner inside the word. The suffix may share its first letter
+    with the cardinal ("cuarentavos")."""
     cardinals, joiner = lexicon.unaccented_number_words, lexicon.denominator_suffix_joiner
-    inner = {joiner: min(lexicon.joiners)} if joiner else {}
-    parts = frozenset(cardinals) | frozenset(inner)
     for suffix in sorted(lexicon.denominator_suffixes, key=len, reverse=True):
         stem = word[:-len(suffix)]
         if not stem or not word.endswith(suffix):
             continue
         for cardinal in (stem, stem + suffix[0]):
-            split = [(0, len(cardinal))] if cardinal in cardinals else _split_compound(
-                cardinal, parts, len(cardinal), frozenset(inner))
+            split = [(0, len(cardinal))] if cardinal in cardinals else _split_compound(cardinal, lexicon.fused_cardinal)
             if split:
-                return [(a, min(b, len(stem)), inner.get(cardinal[a:b]) or cardinals[cardinal[a:b]])
+                return [(a, min(b, len(stem)), min(lexicon.joiners) if cardinal[a:b] == joiner else cardinals[cardinal[a:b]])
                         for a, b in split] + [(len(stem), len(word), SUFFIX_MARK + suffix)]
     return []
 

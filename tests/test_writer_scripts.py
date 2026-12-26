@@ -13,6 +13,7 @@ LEXICONS = ROOT / "numtag" / "lexicon"
 WRITERS = sorted(path.stem for path in LEXICONS.glob("*.json")
                  if json.loads(path.read_text(encoding="utf-8")).get("writer"))
 sys.path.insert(0, str(ROOT / "scripts"))
+import writer_rbnf  # noqa: E402
 from writer_ar_lects import LECTS  # noqa: E402
 from writer_rbnf import SCRIPTS as RBNF_SCRIPTS, TABLE  # noqa: E402
 
@@ -37,6 +38,21 @@ def test_every_writer_script_writes_a_lexicon():
 @pytest.mark.parametrize(("script", "lang"), SCRIPTS)
 def test_the_writer_block_is_what_the_script_writes(script, lang):
     check(script, lang)
+
+
+@pytest.mark.parametrize(("changes", "message"), [
+    ({"ruleset": {}}, "sw: unknown key ruleset in TABLE"),
+    ({"rules": {}}, "sw: unknown key rules in TABLE"),
+    ({"replaces": {}, "maximun": {}}, "sw: unknown key maximun, replaces in TABLE"),
+    ({"rulesets": {"thousand": ("a source", [("1", "moja;")])}}, "sw: no rule reads the rule set thousand of TABLE"),
+    ({"round": {("cardinal", "10"): ("kumi;", "a source")}}, "sw: no rule reads the rule set cardinal of TABLE"),
+    ({"rulesets": {"spellout-cardinal": (None, [("10", "kumi;")])}}, "sw: no source for the rule spellout-cardinal 10 of TABLE"),
+])
+def test_a_typing_error_in_the_table_of_the_rbnf_writers_stops_the_script(changes, message, monkeypatch):
+    monkeypatch.setitem(writer_rbnf.TABLE, "sw", {**writer_rbnf.TABLE["sw"], **changes})
+    with pytest.raises(SystemExit) as stop:
+        writer_rbnf.block("sw")
+    assert stop.value.code == message
 
 
 def test_the_allow_list_entries_are_what_the_script_writes(subtests):

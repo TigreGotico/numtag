@@ -128,6 +128,12 @@ class TestRational(unittest.TestCase):
             total = fp + fq
             self.assertEqual((p + q).canonical(), ("-" if total < 0 else "") + _canonical_of(abs(total)))
 
+    def test_a_canonical_string_gives_its_value(self):
+        for value, expected in (("12", Fraction(12)), ("2.5", Fraction(5, 2)), ("3/4", Fraction(3, 4)), ("0.05", Fraction(1, 20))):
+            with self.subTest(value=value):
+                found = Rational.from_value(value)
+                self.assertEqual(Fraction(int(found.numerator), int(found.denominator)), expected)
+
     def test_thousand_digit_decimal(self):
         rng = random.Random(6)
         whole, fraction = _number(rng, 1000), _number(rng, 400)

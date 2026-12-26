@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.1.1a1](https://github.com/TigreGotico/numtag/tree/5.1.1a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.0a1...5.1.1a1)
+
+**Merged pull requests:**
+
+- refactor: the steps of the tagger and of the tokenizer have names [\#1026](https://github.com/TigreGotico/numtag/pull/1026) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a typing error in the table of writer\_rbnf.py stops the script [\#1025](https://github.com/TigreGotico/numtag/pull/1025) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.0a1](https://github.com/TigreGotico/numtag/tree/5.1.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a8...5.1.0a1)
@@ -706,17 +715,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a2...4.6.1a1)
 
-**Merged pull requests:**
-
-- fix\(bg\): fractions with denominators 11 to 99 [\#754](https://github.com/TigreGotico/numtag/pull/754) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.6.0a2](https://github.com/TigreGotico/numtag/tree/4.6.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a1...4.6.0a2)
-
-**Merged pull requests:**
-
-- docs: one white PNG per figure [\#750](https://github.com/TigreGotico/numtag/pull/750) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.6.0a1](https://github.com/TigreGotico/numtag/tree/4.6.0a1) (2026-12-07)
 

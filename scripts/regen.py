@@ -64,6 +64,7 @@ def write_revisions() -> None:
     """Store the revision of each lexicon that has no writer block."""
     sys.path.insert(0, str(ROOT))
     import numtag
+    (ROOT / "tests/golden/revisions").mkdir(exist_ok=True)  # git keeps no empty folder
     for path in revision_files():
         (ROOT / path).write_text(numtag.revision(Path(path).stem) + "\n", encoding="utf-8")
 

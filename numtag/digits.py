@@ -144,6 +144,12 @@ class Rational:
         """The value written ``whole.fraction``."""
         return cls(normalise(whole + fraction), shift("1", len(fraction)))
 
+    @classmethod
+    def from_value(cls, value: str) -> "Rational":
+        """The value of a canonical digit string with no sign: "12", "2.5" or "3/2"."""
+        numerator, _, denominator = value.partition("/")
+        return cls(numerator, denominator) if denominator else cls.from_decimal(*value.split("."))
+
     def is_whole(self) -> bool:
         return divide_whole(self.numerator, self.denominator)[1] == "0"
 
