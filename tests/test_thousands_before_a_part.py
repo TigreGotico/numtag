@@ -9,7 +9,6 @@ from numtag import spell, tag_numbers
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
-HALBE = "https://github.com/TigreGotico/numtag/issues/915"
 MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
 
@@ -17,9 +16,8 @@ def read(text, lang):
     return [(m.text, m.value) for m in tag_numbers(text, lang)]
 
 
-@pytest.mark.parametrize("lang, parts", [
-    pytest.param(lang, parts, marks=[pytest.mark.xfail(strict=True, raises=AssertionError, reason=HALBE)] * (lang == "de" and parts == 2))
-    for lang in COUNTS for parts in range(2, 21)])
+@pytest.mark.parametrize("parts", range(2, 21))
+@pytest.mark.parametrize("lang", COUNTS)
 def test_the_written_fraction_reads_back(lang, parts):
     for count in COUNTS[lang]:
         text = spell(f"{count}/{parts}", lang)[0].text

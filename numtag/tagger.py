@@ -390,7 +390,8 @@ def _full_years(text: str, grammar: Grammar, lexicon: Lexicon, run: list[Token],
 
 def _tag_run(text: str, original: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     """The numbers of ``run``. The tokens are from ``text``, and a mention shows ``original``, the text as written."""
-    grammar = Grammar(lexicon, run)
+    marks = re.match(r"\W*", text[run[-1].end:]).group()
+    grammar = Grammar(lexicon, run, after=marks if run[-1].end + len(marks) < len(text) else "")
     whole = text.strip()
     mentions = []
     number_end = -1  # the run index after the last number

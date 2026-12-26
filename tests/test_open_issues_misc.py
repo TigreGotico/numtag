@@ -29,7 +29,6 @@ def test_es_tres_medios_is_three_halves():
     assert words("tres medios", "es") == [("tres medios", "1.5")]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#915: de: «drei Halbe» reads 3 and 0.5")
 @pytest.mark.parametrize("lang", ["de", "de-CH", "de-LI"])
 def test_drei_halbe_is_three_halves(lang):
     # 3 x 1/2 = 1.5
