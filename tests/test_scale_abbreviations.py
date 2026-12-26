@@ -17,7 +17,7 @@ from numtag import Scale, numbers_to_digits, tag_numbers
     ("5 mill. kroner", "nb", "5 mill.", "5000000"), ("3 mn kronor", "sv", "3 mn", "3000000"), ("4 md kronor", "sv", "4 md", "4000000000"),
     ("5 milj. euroa", "fi", "5 milj.", "5000000"), ("5 mln eurot", "et", "5 mln", "5000000"),
     ("5 mlrd. eurų", "lt", "5 mlrd.", "5000000000"), ("5 milj. eiro", "lv", "5 milj.", "5000000"),
-    ("5 mil. lei", "ro", "5 mil.", "5000000"), ("5 млн. лева", "bg", "5 млн.", "5000000"), ("5 mil. eura", "hr", "5 mil.", "5000000"),
+    ("5 mil. lei", "ro", "5 mil.", "5000000"), ("5 млн. лева", "bg", "5 млн.", "5000000"), ("1 хил. лева", "bg", "1 хил.", "1000"), ("5 mil. eura", "hr", "5 mil.", "5000000"),
     ("5 mio. evrov", "sl", "5 mio.", "5000000"), ("5 млрд динара", "sr", "5 млрд", "5000000000"),
     ("5 Mrd forint", "hu", "5 Mrd", "5000000000"), ("5 Mn TL", "tr", "5 Mn", "5000000"), ("5 mln manat", "az", "5 mln", "5000000"),
     ("5 jt rupiah", "id", "5 jt", "5000000"), ("5 mln lekë", "sq", "5 mln", "5000000"),
