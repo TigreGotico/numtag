@@ -108,7 +108,7 @@ def test_a_bare_m_before_people_or_things_is_a_million(text, value):
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1048")
 @pytest.mark.parametrize("lang, text", [
     ("en", "in 2020 millions of people"), ("it", "nel 2020 milioni di persone"), ("es", "en 2020 millones de personas"),
-    ("pt-PT", "em 2020 milhões de pessoas"), ("fr-FR", "En 2020 millions de personnes"),
+    ("pt-PT", "em 2020 milhões de pessoas"), ("sq", "Në vitin 2020 miliardët u rritën"),
     ("de", "im Jahr 2020 Millionen Menschen"), ("ro", "în 2020 milioane de oameni"), ("sr-Latn", "u 2020 milioni ljudi"),
 ])
 def test_a_year_counts_no_plural_scale_noun(lang, text):

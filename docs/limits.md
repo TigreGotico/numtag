@@ -73,6 +73,8 @@ dois mil euros | nothing
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
 | A power or a formula | One mention for each number in normal digits, with no operator. A superscript is not read: "10⁵" is 10. The sign in "10^-3" is lost | Parse the formula |
 | Digits right after a letter, such as "mp3" or "CX5" | Nothing. Digits before a letter or after a hyphen read: "3D" is 3 and "COVID-19" is 19 | Find the names first, and skip the mentions inside them |
+| Four digits from 1000 to 2099, with no group mark, right before a noun for thousands, in Asturian, Catalan, Portuguese and Spanish: pt "1500 milhares" | The digits alone: 1500. They look like a year, as in ca "L'any 2010 milers de catalans" | Write the group mark: "1.500 milhares" is 1500000 |
+| A year in words right before such a noun: ca "l'any dos mil deu milers de persones" | Two numbers, 2000 and 10000: "deu milers" is ten thousand ([#1048](https://github.com/TigreGotico/numtag/issues/1048)) | Write the year in digits |
 | An amount with no exact number | Nothing | Call [`tag_vague_quantities`](vague-quantities.md), if the language has [vague words](vague-quantities.md#find-the-amounts) |
 | A text in another language than `lang` | Often nothing. numtag does not detect the language | Give the language of the text |
 
