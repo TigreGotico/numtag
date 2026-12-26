@@ -90,6 +90,17 @@ def test_a_short_scale_word_multiplies_the_number_before_it(text, lang, value):
     assert values(text, lang) == [value]
 
 
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1041: a full scale word of CLDR reads as the number before it")
+@pytest.mark.parametrize("text, lang, value", [
+    # CLDR 49, long compact decimals: 10^12 "0兆", 10^3 "0 milers", 10^9 "0 milers de milions", 10^3 "0 millares",
+    # 10^12 "0 هزارمیلیارد" and 10^12 "0 duilionoj"
+    ("予算は1.5兆円です。", "ja", "1500000000000"), ("2 milers", "ca", "2000"), ("2 milers de milions", "ca", "2000000000"),
+    ("2 millares", "ast", "2000"), ("2 هزارمیلیارد", "fa", "2000000000000"), ("2 duilionoj", "eo", "2000000000000"),
+])
+def test_a_full_scale_word_multiplies_the_number_before_it(text, lang, value):
+    assert values(text, lang) == [value]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#636: a Unicode fraction character reads no fraction")
 @pytest.mark.parametrize("text, lang, mention", [
     # 2 + 1/2 and 1 + 1/2

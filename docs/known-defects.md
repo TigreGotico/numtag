@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-333 strict xfails name 130 open issues.
+339 strict xfails name 131 open issues.
 
 ### acw
 
@@ -120,6 +120,12 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | arz | `تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين تريليون وتسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف وتسعمية وتسعة وتسعين (the last of 2 calls)` | `['999999999999999999999999']` | `['999999999000', '999999999999999'] from [('تسعمية وتسعة وتسعين مليار وتسعمية وتسعة وتسعين مليون وتسعمية وتسعة وتسعين ألف', '999999999000'), ('تسعمية وتسعة وتسع …` | `tests/test_errors.py::test_the_writer_maximum_reads_back_as_one_mention` |
 
+### ast
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | ast | `2 millares` | `['2000']` | `['2']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
+
 ### az
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -151,6 +157,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | ca | `un onzè` | `[('un onzè', '1/11')]` | `[('un', '1'), ('onzè', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 | [#342](https://github.com/TigreGotico/numtag/issues/342) | ca | `un dissetè` | `[('un dissetè', '1/17', 'fraction')]` | `[('un', '1', 'cardinal'), ('dissetè', '17', 'ordinal')]` | `tests/test_grammar_ibero.py::test_an_article_before_a_denominator_above_ten_is_one_fraction` |
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | ca | `2 milers` | `['2000']` | `['2']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | ca | `2 milers de milions` | `['2000000000']` | `['2']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
 
 ### ca-ES-valencia
 
@@ -256,6 +264,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#901](https://github.com/TigreGotico/numtag/issues/901) | eo | `spell('2000000', form='ordinal')` | `does not hold 'du milionoja'` | `['du milionoja']` | `tests/test_writer_rbnf.py::TestReadBack::test_eo_the_ordinal_of_a_round_scale_noun_has_no_noun_ending` |
 | [#955](https://github.com/TigreGotico/numtag/issues/955) | eo | `unu kaj duona miliono` | `[('unu kaj duona miliono', '1500000', 'cardinal')]` | `[('unu', '1', 'cardinal')]` | `tests/test_grammar_eo.py::TestScaleNounAloneAndItsOrdinal::test_one_and_a_half_million` |
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | eo | `2 duilionoj` | `['2000000000000']` | `['2']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
 
 ### es
 
@@ -295,6 +304,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#264](https://github.com/TigreGotico/numtag/issues/264) | fa | `پنجاه\u200cام` | `[('پنجاه\u200cام', '50', 'ordinal')]` | `[]` | `tests/test_grammar_fa.py::TestOpenIssues::test_persian_fiftieth_with_the_am_suffix` |
 | [#777](https://github.com/TigreGotico/numtag/issues/777) | fa | `هزار هزار میلیارد` | `[('هزار هزار میلیارد', '1000000000000000')]` | `[('هزار', '1000'), ('هزار میلیارد', '1000000000000')]` | `tests/test_writer.py::TestPersian::test_a_count_of_thousands_before_the_scale_word_reads_back` |
 | [#845](https://github.com/TigreGotico/numtag/issues/845) | fa | `صد دوم (the last of 2 calls)` | `['50']` | `['102'] from [('صد دوم', '102')]` | `tests/test_grammar_fa.py::TestHalfSpaceAndParts::test_the_writer_spelling_of_a_round_hundred_of_parts_reads_back` |
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | fa | `2 هزارمیلیارد` | `['2000000000000']` | `['2']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
 
 ### fi
 
@@ -427,6 +437,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `一・五` | `[('一・五', '1.5', 'decimal')]` | `[('一', '1', 'cardinal'), ('五', '5', 'cardinal')]` | `tests/test_fractions_han.py::TestDecimals::test_read_decimals_as_one_mention` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `spell('1.5')` | `no error` | `UnsupportedFormError: ja: no decimal word; a number with decimals has no reading` | `tests/test_fractions_han.py::TestDecimals::test_write_decimals_without_spaces` |
+| [#1041](https://github.com/TigreGotico/numtag/issues/1041) | ja | `予算は1.5兆円です。` | `['1500000000000']` | `['1.5']` | `tests/test_open_issues_misc.py::test_a_full_scale_word_multiplies_the_number_before_it` |
 
 ### ko
 
