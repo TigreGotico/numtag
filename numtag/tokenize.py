@@ -360,12 +360,12 @@ def _short_scale(text: str, match: re.Match, digits: Token, gap: str, lexicon: "
     key = fold(lexicon.script.fold(match.group()))
     dotted = text[end:end + 1] == "." and forms.get(key + ".")
     found = dotted or forms.get(key)
-    if not found or found.cased and match.group() != found.word:
+    end += bool(dotted)
+    if not found or found.cased and text[start:end] != found.word:
         return None
     if found.beside_currency and not (
             _priced_after(text[end:]) or _priced_before(text[:digits.start]) and (gap == "" or len(key) > 1)):
         return None
-    end += bool(dotted)
     return Token(text[start:end], start, end, False, gap, key=found.named, attached=gap == "")
 
 
@@ -475,9 +475,12 @@ def _measured(text: str, start: int, end: int) -> bool:
 
 
 def _priced_after(text: str) -> bool:
-    """A currency sign starts ``text`` and no digit follows it: "€" after "3 M", not "$5" after "3m"."""
-    text = text.lstrip()
-    return _is_currency(text[:1]) and not text[1:2].isdigit()
+    """A currency sign starts ``text``: "€" after "3 M". A sign after a space may be the sign of the next number:
+    "a 4K € 300 TV"."""
+    if text[:1].isspace():
+        text = text.lstrip()
+        return _is_currency(text[:1]) and not text[1:].lstrip()[:1].isdigit()
+    return _is_currency(text[:1])
 
 
 def _priced_before(text: str) -> bool:

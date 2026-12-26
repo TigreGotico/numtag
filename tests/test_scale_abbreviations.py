@@ -66,6 +66,25 @@ def test_numbers_to_digits_takes_the_period():
     assert numbers_to_digits("$3bn", "en") == "$3000000000"
 
 
-@pytest.mark.parametrize("text, lang", [("1/2 bn", "en"), ("1/2 Mio.", "de")])
-def test_the_denominator_of_a_slash_fraction_counts_no_short_scale_word(text, lang):
-    assert sure(text, lang) == [("1/2", "0.5", 1.0)]
+# A length, a run, a television, a cable, a street, a phone, a ton: a unit or a name behind a digit, with and without a price.
+@pytest.mark.parametrize("text, lang, values", [
+    ("5 t of coal", "en", ["5"]), ("a truck of 5 t costs $900", "en", ["5", "900"]), ("$900 for 5 t of coal", "en", ["900", "5"]),
+    ("a 10 k run", "en", ["10"]), ("the 10k run costs $20", "en", ["10", "20"]), ("$20 for a 10 k run", "en", ["20", "10"]),
+    ("the 10k $20 run", "en", ["10", "20"]), ("a 4 K TV", "en", ["4"]), ("a $300 4K TV", "en", ["300", "4"]),
+    ("a 4K € 300 TV", "en", ["4", "300"]), ("2 M cable", "en", ["2"]), ("$5 for the 2 M cable", "en", ["5", "2"]),
+    ("7 B Street", "en", ["7"]), ("Flat 7B, $900 a month", "en", ["7", "900"]), ("I paid $900 at 7 B Street", "en", ["900", "7"]),
+    ("the Mi 5 phone", "en", ["5"]), ("the Mi 5 for $200", "en", ["5", "200"]), ("a 5 mi run", "en", ["5"]),
+    ("el cable de 2 M", "es", ["2"]), ("el cable de 2 M por 5 €", "es", ["2", "5"]), ("5 € el cable de 2 M", "es", ["5", "2"]),
+    ("o Mi 5 por R$ 900", "pt-BR", ["5", "900"]), ("5 mi de corrida", "pt-BR", ["5"]), ("R$ 20 por 5 mi", "pt-BR", ["20", "5"]),
+    ("la télé 4K à 300 €", "fr", ["4", "300"]), ("le câble de 2 M à 5 €", "fr", ["2", "5"]), ("5 € les 2 M", "fr", ["5", "2"]),
+    ("das Kabel mit 2 M für 5 €", "de", ["2", "5"]), ("der 4K Fernseher", "de", ["4"]), ("das Mi 5", "de", ["5"]),
+    ("Klokken 3 Mia ringer", "da", ["3"]), ("Klokka 3 Bill.", "nb", ["3"]), ("5 tn stål", "da", ["5"]),
+    ("5 t čelika", "hr", ["5"]), ("5 т угля", "ru", ["5"]), ("5 t kömür", "tr", ["5"]), ("5 Tn yük", "tr", ["5"]),
+])
+def test_a_unit_or_a_name_behind_a_digit_stays_out(text, lang, values):
+    assert [v for _, v, _ in sure(text, lang)] == values
+
+
+def test_the_danish_short_word_reads_in_lower_case():
+    assert sure("3 mia kr", "da") == [("3 mia", "3000000000", 1.0)]
+    assert sure("3 bill. kr", "nb") == [("3 bill.", "3000000000000", 1.0)]

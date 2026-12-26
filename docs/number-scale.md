@@ -275,7 +275,7 @@ A short scale word reads as the scale word that it names, and only right behind 
 [('20 тыс.', '20000')]
 ```
 
-A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. es and fr "M" read only in upper case.
+A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. es and fr "M" read only in upper case, and da "mia" and nb "bill." only in lower case, because "Mia" and "Bill" are names. With no sign, the digits read alone and stay sure: "3 m" is 3, three metres.
 
 ```python
 >>> read("The bridge cost £3m and is 30 m long.", "en")

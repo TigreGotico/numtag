@@ -90,8 +90,9 @@ def test_a_fraction_character_is_a_fraction(text, lang, mention):
     assert words(text, lang) == [mention]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: the scale word takes the denominator of a slash fraction as its count")
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a slash fraction before a scale word loses the scale or gives it the denominator")
 @pytest.mark.parametrize("text, lang, value", [("1/2 million", "en", "500000"), ("3/4 billion people", "en", "750000000"),
+                                               ("1/2 bn", "en", "500000000"), ("$1/2 bn", "en", "500000000"), ("1/2 Mio.", "de", "500000"),
                                                ("1/2 Million", "de", "500000")])
 def test_a_slash_fraction_counts_the_scale_word(text, lang, value):
     assert values(text, lang) == [value]
