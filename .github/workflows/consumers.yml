@@ -22,6 +22,7 @@ on:
       - '.github/failed_tests.py'
       - 'numtag/lexicon/**'
       - 'numtag/*.py'
+      - 'numtag/*.json'
 
 permissions:
   contents: read
