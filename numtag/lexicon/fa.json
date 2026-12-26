@@ -465,6 +465,7 @@
       "plural": true,
       "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"1000000: << میلیون\", \"1000000000: << میلیارد\": each takes a count; \"1000000000000: << هزار میلیارد\". en.wiktionary \"میلیون\": \"( plural میلیون‌ها ( milyun-hâ, melyun-hâ ) )\"; fa.wikipedia \"دستور زبان فارسی\": \"همه اسم‌ها در فارسی با پسوند -ها جمع می‌شوند\"; fa.wiktionary \"میلیارد\" names it a noun: \"ملیارد: هزار میلیون.\""
     },
+    {"word": "هزارمیلیارد", "role": "scale_numeral", "value": 12, "source": "CLDR 49 main fa, long decimal format: \"0 هزارمیلیارد\" for 10^12, with no space. CLDR RBNF, common/rbnf/fa.xml: \"1000000000000: << هزار میلیارد\""},
     {
       "word": "تریلیون",
       "role": "scale_noun",

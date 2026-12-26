@@ -17,6 +17,10 @@
    "value": false,
    "source": "CLDR 48 numbers, ca (latn): decimal \",\", group \".\": the dot groups digits; a space between digit strings separates two numbers."
   },
+  "year_before_thousand_noun": {
+   "value": true,
+   "source": "AVL, Gramàtica normativa valenciana: \"Milers de persones s’han manifestat en contra de l’abandó d’animals.\": the plural starts a sentence with no article or count, so a year can stand right before it (\"L'any 2010 milers de catalans\")."
+  },
   "plural_scale_needs_count": {
    "value": true,
    "source": "en.wiktionary (Catalan; refs IEC DIEC2, GDLC): \"milió: million 10^6\", \"miliard: billion 10^9\", \"bilió: trillion 10^12\", \"trilió (10^18)\"; a plural scale noun with no count (\"milions de persones\") names no number."
@@ -586,6 +590,8 @@
    "plural": true,
    "source": "en.wiktionary (Catalan; refs IEC DIEC2, GDLC): \"milió: million 10^6\", \"miliard: billion 10^9\", \"bilió: trillion 10^12\", \"trilió (10^18)\""
   },
+  {"word": "miler", "role": "scale_noun", "value": 3, "source": "DIEC2 (IEC), \"miler\" 1: \"Conjunt de mil unitats.\"; \"Un miler d’homes.\""},
+  {"word": "milers", "role": "scale_noun", "value": 3, "plural": true, "source": "DIEC2 (IEC), \"miler\" 1: \"Conjunt de mil unitats.\"; \"Un miler d’homes.\"; 3: \"Una quantitat gran. Tinc milers de projectes al cap.\", so the plural needs a count. CLDR 49 main ca, long decimal format: \"0 milers\", \"0 milers de milions\""},
   {
    "word": "desena",
    "role": "collective",
