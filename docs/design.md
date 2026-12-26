@@ -155,7 +155,7 @@ Two rules end the first number before its longest reading:
 | `tagger._part_of_vague` | Is the number part of a vague quantity? tr "birkaç on bin" is "some tens of thousands". |
 | `tagger._starts_after_a_word` | Is the first word no number, so that the number starts after it? |
 | `tagger._percent_word` | Is this the "cento" of "por cento"? |
-| `tagger._not_a_single` | Is this the "one" of "not a single one"? |
+| `tagger._not_a_single` | Is this the word for one after a negative particle? ru "ни одного" is "not a single one". |
 | `tagger._verdict` | What do the cues of the lexicon say about the words before and after? |
 | `tagger._reason` | Is the number sure? If not, is it an article or a homograph? |
 
@@ -175,7 +175,7 @@ Two rules end the first number before its longest reading:
 Two steps need the mentions of the whole text, so they run after all runs:
 
 - `tagger._slash_fractions` joins two digit strings with a slash into one fraction, with a whole number before it: "5 1/2" is 5.5. A chain of slashes stays separate numbers.
-- `roman.roman_numerals` reads the words that no mention covers. A numeral needs a cue beside it, such as a series noun or the name of a king.
+- `roman.roman_numerals` reads the words that no mention covers. A cue beside the numeral, such as a series noun or the name of a king, makes it a sure ordinal.
 
 ```python
 >>> read("Correu 5 1/2 km no século XXI, a 12/05/2024.")
