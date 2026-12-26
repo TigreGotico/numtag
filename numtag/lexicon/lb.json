@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF lb (scripts/cldr/lb.xml), %spellout-numbering: \"1000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Milliard}other{Milliarden})$[ →→]\", \"1000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Billioun}other{Billiounen})$[ →→]\""},
     "group_mark": {"value": ".", "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 10.5.2, p. 94: \"Bei Zuelen deelt de Komma den Dezimaldeel of vun der ganzer Zuel\" (\"3,25\"); \"Fir d’Dausendertrennung gëtt fir eng besser Liesbarkeet e Sputt oder e Punkt geholl; dës Trennung ass fakultativ\": \"100 000 oder 100.000 oder 100000\""},
@@ -391,7 +391,13 @@
     {"word": "e puer", "role": "vague_quantifier", "source": "LOD (Lëtzebuerger Online Dictionnaire, open data of 2026-12-18, new_lod-art.xml, data.public.lu), «Stee»: \"op der Stee hunn ech e puer dausend Euro gebueden , fir deen Tablo ze kréien\""},
     {"word": "zeg", "role": "vague_quantifier", "source": "LOD (Lëtzebuerger Online Dictionnaire, open data of 2026-12-18, new_lod-art.xml, data.public.lu), «zeg»: \"dësen Auteur huet schonn zeg Romaner geschriwwen\""},
     {"word": "vill", "role": "vague_quantifier", "ambiguous": true, "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 8.6, p. 70: \"Dat hunn der scho vill gesot\""},
-    {"word": "wéineg", "role": "vague_quantifier", "ambiguous": true, "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 8.6, p. 70: \"Déi wéineg, déi dat net soen\""}
+    {"word": "wéineg", "role": "vague_quantifier", "ambiguous": true, "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 8.6, p. 70: \"Déi wéineg, déi dat net soen\""},
+    {"word": "Dsd.", "role": "scale_abbreviation", "value": "dausend", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Dsd.\" for 10^3."},
+    {"word": "Dsd", "role": "scale_abbreviation", "value": "dausend", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Dsd.\" for 10^3. The form with no period is structural."},
+    {"word": "Mio.", "role": "scale_abbreviation", "value": "milliounen", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6."},
+    {"word": "Mio", "role": "scale_abbreviation", "value": "milliounen", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6. The form with no period is structural."},
+    {"word": "Mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9."},
+    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF lb (common/rbnf/lb.xml, scripts/cldr/lb.xml). The long scale: \"Milliard\" is 10^9 and \"Billioun\" 10^12.",
