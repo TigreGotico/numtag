@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a6](https://github.com/TigreGotico/numtag/tree/5.0.0a6) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a5...5.0.0a6)
+
+**Merged pull requests:**
+
+- refactor: scripts write the counts on the docs pages, and no test repeats a count [\#1018](https://github.com/TigreGotico/numtag/pull/1018) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a5](https://github.com/TigreGotico/numtag/tree/5.0.0a5) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a4...5.0.0a5)
@@ -706,10 +714,6 @@
 ## [4.4.0a1](https://github.com/TigreGotico/numtag/tree/4.4.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.3.0a1...4.4.0a1)
-
-**Merged pull requests:**
-
-- feat: Slovenian writer [\#739](https://github.com/TigreGotico/numtag/pull/739) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.3.0a1](https://github.com/TigreGotico/numtag/tree/4.3.0a1) (2026-12-07)
 
