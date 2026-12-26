@@ -2,9 +2,8 @@
 
 usage: python docs/img/plot_benchmarks.py [--check]
 Reads benchmarks/numtag.json and benchmarks/parser.json.
---check compares docs/img/benchmarks.json and the accuracy table of docs/benchmarks.md, and the numtag rows
-of benchmarks/numtag.json with benchmarks/results.json
-with a fresh read, and writes nothing.
+It also writes the accuracy table of docs/benchmarks.md. It stops when the numtag rows of benchmarks/numtag.json differ
+from benchmarks/results.json. --check writes nothing and names each file that differs.
 """
 import json
 import sys
@@ -13,10 +12,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from plot_style import save  # noqa: E402
+from plot_style import command, image, sentence  # noqa: E402
 
-STEM = HERE / "benchmarks"
-PAGE = ROOT / "docs" / "benchmarks.md"
 LIBS = ("numtag", "parser")
 
 
@@ -65,27 +62,13 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    if "--check" in sys.argv:
-        results = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
-        for lang, cell in fresh["accuracy"]["numtag"].items():
-            if (cell["rows"], cell["rows_right"]) != (results[lang]["rows"], results[lang]["rows_right"]):
-                print(f"benchmarks/numtag.json differs from benchmarks/results.json for {lang}: run benchmarks/bench.py numtag")
-                return 1
-        stale = []
-        if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh:
-            stale.append("docs/img/benchmarks.json")
-        page = PAGE.read_text(encoding="utf-8").splitlines()
-        if any(row not in page for row in table(fresh)):
-            stale.append("docs/benchmarks.md")
-        for page in ("docs/benchmarks.md",):
-            if f"![{alt(fresh)}](" not in (ROOT / page).read_text(encoding="utf-8"):
-                stale.append(page)
-        for path in stale:
-            print(f"{path} differs from benchmarks/*.json: run python docs/img/plot_benchmarks.py")
-        return int(bool(stale))
-    save(str(STEM), draw, fresh, height=2.6)
-    print("\n".join(table(fresh)))
-    return 0
+    results = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
+    for lang, cell in fresh["accuracy"]["numtag"].items():
+        if (cell["rows"], cell["rows_right"]) != (results[lang]["rows"], results[lang]["rows_right"]):
+            print(f"benchmarks/numtag.json differs from benchmarks/results.json for {lang}: run benchmarks/bench.py numtag")
+            return 1
+    return command(__file__, draw, fresh,
+                   {"docs/benchmarks.md": [image("benchmarks", alt(fresh)), *map(sentence, table(fresh))]}, height=2.6)
 
 
 if __name__ == "__main__":

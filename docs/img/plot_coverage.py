@@ -1,7 +1,7 @@
 """Draw what each lexicon reads and writes, from numtag/lexicon/*.json.
 
 usage: python docs/img/plot_coverage.py [--check]
---check compares docs/img/coverage.json with a fresh read and writes nothing.
+It also writes the alt text on the page. --check writes nothing and names each file that differs.
 The features are the columns of docs/languages/index.md, from scripts/language_table.py.
 """
 import json
@@ -11,10 +11,9 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts")]
-from plot_style import save  # noqa: E402
+from plot_style import command, image  # noqa: E402
 import language_table  # noqa: E402
 
-STEM = HERE / "coverage"
 FEATURES = ["cardinals", "ordinals", "fractions", "writer"]
 
 
@@ -56,14 +55,8 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    if "--check" in sys.argv:
-        stale = ["docs/img/coverage.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        stale += [page for page in ("docs/languages/index.md",) if f"![{alt(fresh)}](" not in (ROOT / page).read_text(encoding="utf-8")]
-        for path in stale:
-            print(f"{path} differs from the data: run python docs/img/plot_coverage.py")
-        return int(bool(stale))
-    save(str(STEM), draw, fresh, width=9.0, height=2.6)
-    return 0
+    return command(__file__, draw, fresh, {"docs/languages/index.md": [image("coverage", alt(fresh))]},
+                   width=9.0, height=2.6)
 
 
 if __name__ == "__main__":

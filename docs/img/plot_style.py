@@ -18,12 +18,20 @@ written, and matplotlib is not needed. Embed the figure with:
 
 Each figure is one PNG on a white background. There is no dark variant and no SVG.
 
+A figure script ends with ``command``, which writes the figure and the sentences of the pages that
+hold its numbers, or only compares them with ``--check``.
+
 The categorical order is fixed: series 1 takes theme["series"][0], and so on.
 Fold a ninth series into "Other". Colours come from the reference palette of the
 dataviz skill; the steps are validated for colour-vision deficiency.
 """
 import json
 import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).parents[2]
 
 LIGHT = {
     "surface": "#ffffff", "text": "#191919", "muted": "#666666", "grid": "#e6e6e6",
@@ -67,3 +75,40 @@ def save(stem, draw, data, width=7.0, height=3.6, dpi=150):
         draw(fig, LIGHT, data)
         fig.savefig(f"{stem}.png", dpi=dpi, metadata={"Software": None})
         plt.close(fig)
+
+
+def image(name, alt):
+    """The pattern and the text of the alt text of a figure, for ``command``."""
+    return rf"!\[[^\]]*\]\((?=[^)]*\b{name}\.png\))", f"![{alt}]("
+
+
+def sentence(text):
+    """The same for a sentence that holds numbers: its pattern has any number in the place of each one."""
+    return re.sub(r"\d+(\\\.\d+)?", lambda _: r"\d+(?:\.\d+)?", re.escape(text)), text
+
+
+def command(script, draw, data, texts, **size):
+    """Write the figure that ``script`` is named after, and put each text of ``texts`` ({page: [(pattern, text)]})
+    in the place of the one match of its pattern. With --check, write nothing, name each file that differs, and
+    return 1 if there is one."""
+    script = Path(script).resolve()
+    stem = script.with_name(script.stem.removeprefix("plot_").replace("_", "-"))
+    pages, stale = {}, []
+    for page, pairs in texts.items():
+        old = new = (ROOT / page).read_text(encoding="utf-8")
+        for pattern, text in pairs:
+            new, count = re.subn(pattern, lambda _: text, new, flags=re.MULTILINE)
+            if count != 1:
+                sys.exit(f"{page} has {count} places for: {text}")
+        if new != old:
+            pages[page] = new
+    if "--check" not in sys.argv:
+        save(str(stem), draw, data, **size)
+        for page, text in pages.items():
+            (ROOT / page).write_text(text, encoding="utf-8")
+        return 0
+    if json.loads(stem.with_suffix(".json").read_text(encoding="utf-8")) != data:
+        stale.append(stem.with_suffix(".json").relative_to(ROOT))
+    for path in [*stale, *pages]:
+        print(f"{path} differs from the data: run python {script.relative_to(ROOT)}")
+    return int(bool(stale or pages))

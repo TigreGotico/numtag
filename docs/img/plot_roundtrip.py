@@ -1,8 +1,8 @@
 """Draw the share of spellings that read back, per language, from benchmarks/roundtrip.json.
 
 usage: python docs/img/plot_roundtrip.py [--check]
---check compares docs/img/roundtrip.json, the alt text of docs/round-trip.md and the round-trip sentence
-of docs/index.md with a fresh read.
+It also writes the alt text of docs/round-trip.md and the round-trip sentence of docs/index.md.
+--check writes nothing and names each file that differs.
 """
 import json
 import sys
@@ -11,11 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
-from plot_style import save  # noqa: E402
-
-STEM = HERE / "roundtrip"
-PAGE = ROOT / "docs" / "round-trip.md"
-INDEX = ROOT / "docs" / "index.md"
+from plot_style import command, image, sentence  # noqa: E402
 
 
 def data() -> dict:
@@ -62,15 +58,8 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    if "--check" in sys.argv:
-        stale = ["docs/img/roundtrip.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        stale += ["docs/round-trip.md"] if f"![{alt(fresh)}](" not in PAGE.read_text(encoding="utf-8") else []
-        stale += ["docs/index.md"] if headline(fresh) not in INDEX.read_text(encoding="utf-8") else []
-        for path in stale:
-            print(f"{path} differs from the data: run python docs/img/plot_roundtrip.py")
-        return int(bool(stale))
-    save(str(STEM), draw, fresh, height=7.5)
-    return 0
+    return command(__file__, draw, fresh, {"docs/round-trip.md": [image("roundtrip", alt(fresh))],
+                                           "docs/index.md": [sentence(headline(fresh))]}, height=7.5)
 
 
 if __name__ == "__main__":
