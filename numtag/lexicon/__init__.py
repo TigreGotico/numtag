@@ -26,6 +26,7 @@ from dataclasses import dataclass, field, fields, replace
 from enum import Enum
 from functools import cache, cached_property
 from pathlib import Path
+from typing import get_origin
 
 from numtag.mention import Scale
 from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
@@ -103,7 +104,11 @@ class Cue:
 
 @dataclass(frozen=True)
 class Entry:
-    """One reading of a word."""
+    """One reading of a word.
+
+    A field holds the key of the entry with its name, and a list there is a set here. ``load`` computes the fields
+    in ``COMPUTED_FIELDS``.
+    """
     role: str
     value: str = ""
     exponent: int = 0
@@ -213,10 +218,6 @@ def _words(key: str, convert=frozenset, **default):
 
 def _folded(words: list[str]) -> frozenset[str]:
     return frozenset(map(fold, words))
-
-
-def _casefolded(words: list[str]) -> frozenset[str]:
-    return frozenset(w.casefold() for w in words)
 
 
 def _phrases(phrases: list[str]) -> tuple[tuple[str, ...], ...]:
@@ -375,7 +376,7 @@ class Lexicon:
     # "on" in "on binlerce": the first word of a count that a vague word takes.
     vague_count: frozenset[str] = _words("vague_count", default=[])
     # "zum" in "zum 1000. Mal": a word before digits that makes their period an ordinal mark.
-    period_ordinal_before: frozenset[str] = _words("period_ordinal_before", _casefolded, default=[])
+    period_ordinal_before: frozenset[str] = _words("period_ordinal_before", default=[])
     # "ein" in "Er lud mich ein.": an article that alone at the end of a
     # clause is no numeral.
     article_needs_noun: frozenset[str] = _words("article_needs_noun", default=[])
@@ -433,7 +434,7 @@ class Lexicon:
     digit_suffix_marks: frozenset[str] = _words("digit_suffix_mark", default=[])
     # Month names before which the period after digits ends the year of a
     # date, not an ordinal ("2008. február").
-    date_months: frozenset[str] = _words("date_month", _casefolded, default=[])
+    date_months: frozenset[str] = _words("date_month", default=[])
     # Every form an entry lists as having a common meaning that is no
     # number, also a number written as one word ("üksteist", each other).
     ambiguous_words: frozenset[str] = frozenset()
@@ -441,10 +442,10 @@ class Lexicon:
     # point, which then read as a time and no number.
     clock_before: frozenset[str] = frozenset()
     # "Uhr" in "14.30 Uhr": the same, as a word after them.
-    clock_after: frozenset[str] = _words("clock_after", _casefolded, default=[])
+    clock_after: frozenset[str] = _words("clock_after", default=[])
     # "kl" in "kl. 14.30": a clock word that is an abbreviation, so its period
     # joins it to the digits after it. It is also a clock_before word.
-    clock_abbreviation: frozenset[str] = _words("clock_abbreviation", _casefolded, default=[])
+    clock_abbreviation: frozenset[str] = _words("clock_abbreviation", default=[])
     # Spanish: an hour and minutes with a point are a decimal unless a clock
     # word stands beside them; elsewhere only an hour of "0" is.
     point_decimal: bool = _setting(default=False)
@@ -823,12 +824,12 @@ def _group_by_role(readings: dict[str, tuple[Entry, ...]],
     return {word: {role: tuple(entries) for role, entries in roles.items()} for word, roles in found.items()}
 
 
-SETTING_FIELDS = {f.name: f.metadata for f in fields(Lexicon) if f.metadata and "list" not in f.metadata}
+SETTING_FIELDS = {f.name: f for f in fields(Lexicon) if f.metadata and "list" not in f.metadata}
 WORD_FIELDS = {f.metadata["list"]: f for f in fields(Lexicon) if "list" in f.metadata}
 # Settings and word lists that a lexicon may leave out, with the value each then has. A key that stands here by
 # its name fills no field alone: ``load`` or ``_script`` combines it with others.
 DEFAULT_SETTINGS = {
-    **{name: spec["default"] for name, spec in SETTING_FIELDS.items() if "default" in spec},
+    **{name: f.metadata["default"] for name, f in SETTING_FIELDS.items() if "default" in f.metadata},
     "ordinal_suffix_marks": ["", "."],
     "inverted_tens": None,
     "inflection_position": "every",
@@ -855,7 +856,7 @@ DEFAULT_WORDS = {
     "homograph_ending": [],
 }
 # Settings and word lists that every lexicon without "extends" must hold.
-REQUIRED_SETTINGS = frozenset(("scale", *(name for name, spec in SETTING_FIELDS.items() if "default" not in spec)))
+REQUIRED_SETTINGS = frozenset(("scale", *(name for name, f in SETTING_FIELDS.items() if "default" not in f.metadata)))
 REQUIRED_WORDS = frozenset(("denominator_particle", *(key for key, f in WORD_FIELDS.items() if "default" not in f.metadata)))
 SETTINGS = REQUIRED_SETTINGS | frozenset(DEFAULT_SETTINGS)
 # The settings of a writer-only lexicon: a file with no "extends" and no "words" holds these and a writer block.
@@ -908,10 +909,12 @@ NATIVE_DIGITS_KEYS = frozenset(("digits", "decimal_mark", "group_mark"))
 # keys that name and cite it and the keys that make its forms.
 _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "ambiguous_forms", "weak_forms",
                         "ordinal", "final", "gender", "plural", "ambiguous", "part"))
-_VALUE_KEYS = _FORM_KEYS | {"value", "addend", "bound", "takes_unit", "takes_units", "case", "ordinal_unit",
-                            "numerator", "weak_alone", "invariant", "cardinal", "teens", "after_article",
-                            "weak_at_end", "joined_count", "weak_after", "weak_before", "standalone", "before_decimals", "cued", "next_place", "needs_joiner",
-                            "number_after", "context", "initial"}
+# The fields of ``Entry`` that ``load`` computes. "value" is a word or a power of ten in some roles.
+COMPUTED_FIELDS = frozenset(("role", "value", "exponent", "scale_dependent", "ordinal", "final", "fraction_case", "alone",
+                             "context"))
+ENTRY_FACTS = frozenset(f.name for f in fields(Entry)) - COMPUTED_FIELDS
+_VALUE_KEYS = _FORM_KEYS | (ENTRY_FACTS - {"count", "counted", "spaced"}) | {"value", "context", "number_after",
+                                                                             "weak_after", "weak_before"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
@@ -956,6 +959,8 @@ def _check(lang: str, data: dict) -> None:
         _refuse(lang, section, data.get(section, ()), allowed)
         for name, item in data.get(section, {}).items():
             _refuse(lang, f"{section} {name!r}", item, ITEM_KEYS | ({"context"} if name in CUED_WORDS else set()))
+            if section == "words" and not (isinstance(item["value"], list) and all(isinstance(w, str) for w in item["value"])):
+                raise ValueError(f"{lang}: the value of words {name!r} is not a list of strings")
     for name, verdicts in CUED_WORDS.items():
         for cue in data.get("words", {}).get(name, {}).get("context", ()):
             _check_cue(lang, f"a cue of {name!r}", cue, verdicts, CUED_WORD_CUE_KEYS)
@@ -1124,6 +1129,18 @@ def writer_and_settings(lang: str) -> tuple[dict | None, dict]:
     return data.get("writer"), _settings(data)
 
 
+def _setting_value(lang: str, name: str, value):
+    """The value of the field of the setting ``name``, from its JSON value."""
+    f = SETTING_FIELDS[name]
+    try:
+        found = f.metadata["convert"](value)
+    except (TypeError, ValueError):
+        found = None
+    if not isinstance(found, get_origin(f.type) or f.type):
+        raise ValueError(f"{lang}: the setting {name!r} cannot have the value {value!r}")
+    return found
+
+
 def _settings(data: dict) -> dict:
     return {**DEFAULT_SETTINGS, **{key: item["value"] for key, item in data["settings"].items()}}
 
@@ -1244,7 +1261,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             if weak and word not in weak:
                 # "hatkor" (at six) is no verb form: the weak cues hold for "hat" only
                 reading = replace(reading, weak_at_end=False, joined_count=False, context=strong_cues)
-            for form in script.lexicon_forms(word):
+            for form in sorted(script.lexicon_forms(word)):
                 readings.setdefault(fold(form), []).append(reading)
 
     # Ordinal scale words and denominators that name a scale word ("scale_of")
@@ -1252,31 +1269,15 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     entries = sorted(data["entries"], key=lambda e: e["role"] == "ordinal_scale" or "scale_of" in e)
     for spec in entries:
         role = spec["role"]
-        facts = dict(gender=spec.get("gender"), plural=spec.get("plural", False),
-                     ambiguous=spec.get("ambiguous", False), part=spec.get("part", False))
+        facts = {key: frozenset(value) if isinstance(value, list) else value
+                 for key, value in spec.items() if key in ENTRY_FACTS}
         if role == "denominator" and "scale_of" in spec:
             cardinal = [e for e in readings[fold(script.fold(spec["scale_of"]))] if e.role in SCALE_ROLES]
             put(spec, Entry(role, "1" + "0" * cardinal[0].exponent, scale_dependent=cardinal[0].scale_dependent,
                             **facts))
         elif role in VALUE_ROLES:
-            put(spec, Entry(role, spec["value"], addend=spec.get("addend", False),
-                            bound=spec.get("bound", False), initial=spec.get("initial", False),
-                            takes_unit=spec.get("takes_unit", False),
-                            takes_units=frozenset(spec.get("takes_units", ())),
-                            case=frozenset(spec.get("case", ())),
-                            ordinal_unit=spec.get("ordinal_unit", False), numerator=spec.get("numerator", ""),
-                            weak_alone=spec.get("weak_alone", False), invariant=spec.get("invariant", False),
-                            cardinal=spec.get("cardinal", ""),
-                            teens=spec.get("teens", False),
-                            after_article=spec.get("after_article", False),
-                            weak_at_end=spec.get("weak_at_end", False), joined_count=spec.get("joined_count", False),
-                            standalone=spec.get("standalone", False),
-                            before_decimals=spec.get("before_decimals", False),
-                            cued=spec.get("cued", False), next_place=spec.get("next_place", False),
-                            needs_joiner=spec.get("needs_joiner", False), **facts))
+            put(spec, Entry(role, spec["value"], **facts))
         elif role in SCALE_ROLES:
-            facts.update(count=spec.get("count", ""), counted=spec.get("counted", False),
-                         weak_alone=spec.get("weak_alone", False))
             if "value" in spec:
                 put(spec, Entry(role, exponent=spec["value"], **facts))
             else:
@@ -1285,16 +1286,15 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 put(spec, Entry(role, exponent=_illion_exponent(rank, scale),
                                 scale_dependent=dependent, **facts))
         elif role == "half":
-            put(spec, Entry(role, "1", bound=spec.get("bound", False), **facts))
+            put(spec, Entry(role, "1", **facts))
         elif role in MARK_ROLES:
-            put(spec, Entry(role, spaced=spec.get("spaced", False), **facts))
+            put(spec, Entry(role, **facts))
         elif role == "ordinal_scale":
             named = readings[fold(script.fold(spec["value"]))]
             cardinal = [e for e in named if e.role in SCALE_ROLES]
             alone = any(e.role in ("hundred", "scale_numeral") for e in named)
             put(spec, Entry(role, exponent=cardinal[0].exponent,
-                            scale_dependent=cardinal[0].scale_dependent, alone=alone,
-                            after_article=spec.get("after_article", False), **facts))
+                            scale_dependent=cardinal[0].scale_dependent, alone=alone, **facts))
         elif role == "ordinal_suffix":
             suffixes[fold(spec["word"])] = spec.get("gender")
             if "after" in spec:
@@ -1313,7 +1313,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
 
     return Lexicon(
         lang=lang, scale=scale,
-        **{name: spec["convert"](settings[name]) for name, spec in SETTING_FIELDS.items()},
+        **{name: _setting_value(lang, name, settings[name]) for name in SETTING_FIELDS},
         **{f.name: f.metadata["convert"](words[key]) for key, f in WORD_FIELDS.items()},
         ordinal_suffix_marks=frozenset(settings["ordinal_suffix_marks"]) | frozenset(words["ordinal_suffix_mark"]),
         readings={w: tuple(e) for w, e in readings.items()},
@@ -1324,7 +1324,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffixes=suffixes,
         ordinal_suffix_after=suffix_after,
         ordinal_suffix_cased=suffix_cased,
-        clock_before=frozenset(w.casefold() for w in (*words["clock_before"], *words["clock_abbreviation"])),
+        clock_before=frozenset(words["clock_before"] + words["clock_abbreviation"]),
         ambiguous_words=frozenset(ambiguous_words),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),

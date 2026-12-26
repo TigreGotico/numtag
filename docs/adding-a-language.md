@@ -266,15 +266,24 @@ A new setting or word list has a line in three places:
 - `numtag/lexicon.schema.json`
 - the table of [settings](lexicon-format.md#settings) or of [word lists](lexicon-format.md#word-lists), which says what the engine does
 
-Three fields of the class, as an example:
+Four fields of the class, as an example:
 
 ```text
 clock_half: bool = _setting(default=False)
 joiner_unit_ten: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
 part_nouns: frozenset[str] = _words("part_noun", default=[])
+vague_of: frozenset[str] = _words("vague_of", _folded, default=[])
 ```
 
-The first argument of `_setting` makes the value of the field from the JSON value. A setting or a word list with no `default` is required in every lexicon.
+The first argument of `_setting` and the second argument of `_words` name the converter, which makes the value of the field from the JSON value. A setting with no converter keeps its JSON value. An `Enum` such as `Joiner` is its own converter. The loader changes the words of a list to lower case before the converter gets them. A word list has one of these converters:
+
+- none: a set of the items. Use it for marks and for words with no apostrophe.
+- `tuple`: the items in the order of the file. Use it when the order has a meaning.
+- `_folded`: a set of the items, with each typographic apostrophe written as `'`. The engine looks up a word of the text in this form. Use it for words that can have an apostrophe.
+- `_phrases`: each item, split into its words. Use it for items that can hold more than one word.
+- `_folded_phrases`: the same as `_phrases`, with the apostrophes of `_folded`.
+
+ A setting or a word list with no `default` is required in every lexicon.
 
 `tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 
