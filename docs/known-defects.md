@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-327 strict xfails name 128 open issues.
+333 strict xfails name 130 open issues.
 
 ### acw
 
@@ -208,6 +208,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `vier Hundertsteln` | `[('vier Hundertsteln', '0.04', 'fraction')]` | `[('vier', '4', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `zu zwei Dritteln aufgebraucht` | `[('zwei Dritteln', '2/3', 'fraction')]` | `[('zwei', '2', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
+| [#1030](https://github.com/TigreGotico/numtag/issues/1030) | de | `Es kostet 3 Mio. Euro.` | `['3000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_multiplies_the_number_before_it` |
 
 ### de-CH
 
@@ -238,6 +239,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#228](https://github.com/TigreGotico/numtag/issues/228) | en | `5 thousand 2 hundred` | `[('5 thousand 2 hundred', '5200', 'cardinal')]` | `[('5 thousand', '5000', 'cardinal')]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_groups_of_thousand_and_hundred` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | en | `2 hundred` | `[('2 hundred', '200', 'cardinal')]` | `[]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_before_hundred` |
 | [#343](https://github.com/TigreGotico/numtag/issues/343) | en | `one million, one hundredth` | `[('1000100', 'ordinal')]` | `[('1000000', 'cardinal'), ('0.01', 'fraction')] from [('one million', '1000000'), ('one hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_an_ordinal_with_a_comma_before_one_hundredth` |
+| [#636](https://github.com/TigreGotico/numtag/issues/636) | en | `Add 2½ cups of milk.` | `[('2½', '2.5')]` | `[('2', '2')]` | `tests/test_open_issues_misc.py::test_a_fraction_character_is_a_fraction` |
+| [#636](https://github.com/TigreGotico/numtag/issues/636) | en | `Add ½ cup of oil.` | `[('½', '0.5')]` | `[]` | `tests/test_open_issues_misc.py::test_a_fraction_character_is_a_fraction` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `one one-hundredth` | `['0.01']` | `['1', '0.01'] from [('one', '1'), ('one-hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `thirty-three and seventy-five one-hundredths shares` | `['33.75']` | `['33', '75', '1'] from [('thirty-three', '33'), ('seventy-five', '75'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
@@ -245,6 +248,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `The error was one hundredth of a second.` | `[('one hundredth', '0.01')]` | `[('one hundredth', '0.01'), ('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `Wait a second.` | `[]` | `[('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#922](https://github.com/TigreGotico/numtag/issues/922) | en | `Pope Pius X (Italian: Pio X; born Giuseppe Melchiorre Sarto; 2 June 1835 – 20 August 1914) was head of the Catholic Church from 4 August 1903 until his death in August 1914.` | `[('X', '10'), ('X', '10')]` | `[('X', '10'), ('2', '2')] from [('X', '10'), ('2', '2'), ('1835', '1835'), ('20', '20'), ('1914', '1914'), ('4', '4'), ('1903', '1903'), ('1914', '1914')]` | `tests/test_open_issues_en.py::test_the_regnal_number_after_pio` |
+| [#1030](https://github.com/TigreGotico/numtag/issues/1030) | en | `Sales rose to $3bn.` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_multiplies_the_number_before_it` |
 
 ### eo
 
@@ -328,6 +332,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#596](https://github.com/TigreGotico/numtag/issues/596) | fr | `spell('1635', form='cardinal')` | `holds 'seize cent trente-cinq'` | `['mille six cent trente-cinq', 'mille-six-cent-trente-cinq']` | `tests/test_bench_gold_fr.py::test_cents` |
 | [#597](https://github.com/TigreGotico/numtag/issues/597) | fr | `Le budget atteint un milliard virgule neuf d'euros.` | `[([18, 42], 'cardinal', '1900000000')]` | `[([18, 42], 'decimal', '10000000009/10')] from [('un milliard virgule neuf', '1000000000.9')]` | `tests/test_bench_gold_fr.py::test_decimalscale` |
 | [#597](https://github.com/TigreGotico/numtag/issues/597) | fr | `spell('3500000', form='cardinal')` | `holds 'trois virgule cinq millions'` | `['trois millions cinq cent mille', 'trois-millions-cinq-cent-mille']` | `tests/test_bench_gold_fr.py::test_decimalscale` |
+| [#636](https://github.com/TigreGotico/numtag/issues/636) | fr | `Il faut 1½ tasse de lait.` | `[('1½', '1.5')]` | `[('1', '1')]` | `tests/test_open_issues_misc.py::test_a_fraction_character_is_a_fraction` |
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr-FR | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#687](https://github.com/TigreGotico/numtag/issues/687) | fr-FR | `un onzième de la somme` | `[('un onzième', '1/11')]` | `[('un', '1'), ('onzième', '11')]` | `tests/test_open_issues_fr.py::test_un_onzieme_de_la_somme_is_one_eleventh` |
@@ -414,6 +419,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `È prima della classe.` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_a_verb_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la grande prima di stasera` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_an_adjective_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la loro prima di campionato` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_loro_is_an_ordinal` |
+| [#1030](https://github.com/TigreGotico/numtag/issues/1030) | it | `Costa 5 mln di euro.` | `['5000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_multiplies_the_number_before_it` |
 
 ### ja
 
@@ -695,4 +701,4 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `305 calls in 53 languages` | `[]` | `[('ca', 1, 21, 'un vint-i-unè', [('un', '1'), ('vint-i-unè', '21')]), ('ca', 1, 100, 'un centè', [('un', '1'), ('centè', '100')]), ('ca-ES-valencia', 1, 21, 'un …` | `tests/test_writer.py::TestRoundTrip::test_the_reader_reads_a_fraction_with_a_denominator_over_20_back_as_one_mention` |
 
 ---
-[← Round trip](round-trip.md) · [Home](index.md)
+[← Round trip](round-trip.md) · [Home](index.md) · [Supported languages →](languages/index.md)

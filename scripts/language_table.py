@@ -44,7 +44,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
-The leader languages come first, each named by its full tag and the lexicon that the tag resolves to. The other languages follow in alphabetical order.
+The leader languages are the languages that a native speaker of the project reviews. They come first, each named by its full tag and the lexicon that the tag resolves to. The other languages follow in alphabetical order.
 
 | Language | Cardinals | Ordinals | Fractions | Writer | Gold rows | Rows right | Share | Page |
 |---|---|---|---|---|---|---|---|---|
@@ -121,7 +121,7 @@ def render(results: dict) -> str:
     import plot_share
     header = HEADER.replace("{coverage_alt}", plot_coverage.alt(plot_coverage.data())).replace("{share_alt}", plot_share.alt(plot_share.data()))
     return (header + "\n".join(lines) + footer + "\n\n---\n"
-            "[← Rulings](../rulings.md) · [Home](../index.md) · [Portuguese →](pt.md)\n")
+            "[← Known defects](../known-defects.md) · [Home](../index.md) · [Portuguese →](pt.md)\n")
 
 
 def main() -> int:

@@ -1,6 +1,6 @@
 """Roman numerals: the value of each numeral, and when a numeral is one.
 
-The rules are in docs/api.md, "Roman numerals". The expected values come
+The rules are in docs/roman-numerals.md. The expected values come
 from an encoder written here with Python integers, apart from the package.
 """
 import itertools

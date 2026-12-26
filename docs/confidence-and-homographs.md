@@ -226,4 +226,4 @@ The lexicon entry of each weak word cites its second meaning.
 > Dicio, "Meio-dia e meio ou meio-dia e meia": "A palavra meia é um numeral fracionário e se refere à metade de um todo, de uma unidade".
 
 ---
-[← Number scale](number-scale.md) · [Home](index.md) · [Where a number starts and ends →](reading-rules.md)
+[← Number scale](number-scale.md) · [Home](index.md) · [API reference →](api.md)
