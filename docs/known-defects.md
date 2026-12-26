@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-344 strict xfails name 132 open issues.
+340 strict xfails name 131 open issues.
 
 ### acw
 
@@ -210,8 +210,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `eintausend Halbe (the last of 2 calls)` | `[('eintausend Halbe', '500')]` | `[('eintausend', '1000'), ('Halbe', '1/2')]` | `tests/test_thousands_before_a_part.py::test_the_written_fraction_reads_back` |
 | [#1030](https://github.com/TigreGotico/numtag/issues/1030) | de | `Es kostet 3 Mio. Euro.` | `['3000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_multiplies_the_number_before_it` |
-| [#1036](https://github.com/TigreGotico/numtag/issues/1036) | de | `achthundertzehntausendachthundertzweiundvierzig Siebtel (the last of 2 calls)` | `[('achthundertzehntausendachthundertzweiundvierzig Siebtel', '810842/7')]` | `[('achthundertzehntausendachthundertzweiundvierzig Siebtel', '5675654/7')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
-| [#1036](https://github.com/TigreGotico/numtag/issues/1036) | de | `einundzwanzigtausend Siebtel (the last of 2 calls)` | `[('einundzwanzigtausend Siebtel', '3000')]` | `[('einundzwanzigtausend', '21000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#1039](https://github.com/TigreGotico/numtag/issues/1039) | de | `eine Million Siebtel (the last of 2 calls)` | `[('eine Million Siebtel', '1000000/7')]` | `[('eine Million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### de-CH
@@ -507,7 +505,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#879](https://github.com/TigreGotico/numtag/issues/879) | nb | `spell('1000001')` | `'en million og en'` | `'en million en' from ('en million en', 'én million en')` | `tests/test_grammar_germanic.py::TestNordicScaleWords::test_bokmal_writes_og_before_the_last_element_after_a_million` |
-| [#1036](https://github.com/TigreGotico/numtag/issues/1036) | nb | `hundre og tjue tusen sju hundre sjudeler (the last of 2 calls)` | `[('hundre og tjue tusen sju hundre sjudeler', '120700/7')]` | `[('hundre og tjue tusen sju hundre', '120700')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nb | `en million sjudeler (the last of 2 calls)` | `[('en million sjudeler', '1000000/7')]` | `[('en million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### ne
@@ -531,7 +528,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1036](https://github.com/TigreGotico/numtag/issues/1036) | nn | `hundre og tjue tusen og sju hundre sjudelar (the last of 2 calls)` | `[('hundre og tjue tusen og sju hundre sjudelar', '120700/7')]` | `[('hundre og tjue tusen og sju hundre sjudelar', '120100')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nn | `ein million sjudelar (the last of 2 calls)` | `[('ein million sjudelar', '1000000/7')]` | `[('ein million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### oc

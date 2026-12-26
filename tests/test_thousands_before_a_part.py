@@ -9,7 +9,6 @@ from numtag import spell, tag_numbers
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
-JOINED = "https://github.com/TigreGotico/numtag/issues/1036"
 HALBE = "https://github.com/TigreGotico/numtag/issues/915"
 MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
@@ -71,10 +70,10 @@ def test_what_stays_apart(lang, text, expected):
 
 
 @pytest.mark.parametrize("lang, count", [
-    pytest.param("de", 21000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("de", 810842, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("nb", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("nn", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    ("de", 21000),
+    ("de", 810842),
+    ("nb", 120700),
+    ("nn", 120700),
     *(pytest.param(lang, 1000000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=MILLION))
       for lang in COUNTS)])
 def test_a_joined_count_or_a_million_reads_back(lang, count):
@@ -96,5 +95,27 @@ def test_a_mixed_number_with_no_parts(lang, text):
 
 
 def test_a_count_with_a_joiner_inside_is_not_cut():
-    # 22000, not 20 + 2000/3
-    assert ("dvadeset i dvije tisuće", "22000") in read("dvadeset i dvije tisuće trećina", "hr")
+    # 22000/3, not 20 + 2000/3
+    assert read("dvadeset i dvije tisuće trećina", "hr") == [("dvadeset i dvije tisuće trećina", "22000/3")]
+
+
+@pytest.mark.parametrize("lang, text, value", [
+    # the joiner is inside the count
+    ("de", "achthundertzweiundvierzig Siebtel", "842/7"),
+    ("de", "eintausendeinundzwanzig Hundertstel", "10.21"),
+    ("nb", "tusen og to halve", "501"),
+    ("nb", "tusen og tolv tredeler", "1012/3"),
+    ("nb", "hundre og tjue tusen sju hundre tredeler", "120700/3"),
+    ("nn", "tusen og tre hundre tredelar", "1300/3"),
+    # a count below the parts after the joiner is a mixed number
+    ("nb", "tusen og to hundredeler", "1000.02"),
+    ("nb", "to tusen og tre hundredeler", "2000.03"),
+    ("de", "zweitausend und zwei Drittel", "6002/3"),
+    ("de", "drei und ein halb", "3.5"),
+    ("de", "zwei und drei Viertel", "2.75"),
+    ("de", "fünf und drei Viertel", "5.75"),
+    ("nb", "to og en halv", "2.5"),
+    ("nb", "fem og tre firedeler", "5.75"),
+])
+def test_a_joiner_before_a_part_word(lang, text, value):
+    assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(value))]
