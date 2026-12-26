@@ -295,6 +295,7 @@ class TestPartNouns(unittest.TestCase):
         self.assertEqual(numbers_to_digits("saa mbili na robo", "sw"), "saa 2 na robo")
         self.assertEqual(numbers_to_digits("saa nne kasoro robo", "sw"), "saa 4 kasoro robo")
         self.assertEqual(numbers_to_digits("Saa kumi na mbili kasoro robo", "sw"), "Saa 12 kasoro robo")
+        self.assertEqual(numbers_to_digits("saa kumi na mbili  kasoro  robo", "sw"), "saa 12  kasoro  robo")
         self.assertEqual(numbers_to_digits("saa kumi na moja kasorobo", "sw"), "saa 11 kasorobo")
         self.assertEqual(numbers_to_digits("saa kumi na moja kasa robo", "sw"), "saa 11 kasa robo")
         self.assertEqual(numbers_to_digits("saa kumi na moja na robo", "sw"), "saa 11 na robo")
@@ -314,6 +315,15 @@ class TestOrdinalAfterYa(unittest.TestCase):
         self.assertEqual(sw("siku ya kumi na mbili"), [("ya kumi na mbili", "12", O)])
         self.assertEqual(sw("karne ya 18"), [("ya 18", "18", O)])
         self.assertEqual(sw("hii ni mara ya tatu"), [("ya tatu", "3", O)])
+        self.assertEqual(sw("siku ya mia moja"), [("ya mia moja", "100", O)])
+
+    def test_a_price_or_a_year_after_ya_is_a_cardinal(self):
+        for text, number, value in (("nyumba ya milioni hamsini", "milioni hamsini", "50000000"),
+                                    ("nyumba ya laki tano", "laki tano", "500000"),
+                                    ("albamu ya 1994", "1994", "1994"), ("kanuni ya 2004", "2004", "2004")):
+            with self.subTest(text=text):
+                self.assertEqual(sw(text), [(number, value, C)])
+        self.assertEqual(numbers_to_digits("Nilinunua nyumba ya milioni hamsini", "sw"), "Nilinunua nyumba ya 50000000")
 
     def test_a_number_after_another_word_and_ya_is_an_amount(self):
         """Steere 1919: "Between, katikati ya", "Over, juu ya (of place), zayidi ya"."""

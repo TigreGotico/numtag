@@ -83,7 +83,7 @@ A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150
 - "mia" takes no count in digits: "mia 5" reads as 100 and 5. "elfu 5" is 5000.
 - "nukta" after a scale word and its count starts the decimals of the whole number: "milioni moja nukta tano" is 1000000.5, as `spell` writes it. For 1.5 million, "milioni 1.5" reads as 1500000.
 - "kasoro" is also a noun, a defect. It is a minus sign only where it and its number are the whole text. "hasi" is always one.
-- "ya" makes an ordinal only after a noun of the list `ordinal_noun`: "siku ya nne" is the fourth day, and "tiketi ya nne" reads as the cardinal 4. So "zaidi ya nne" (more than four) keeps its amount.
+- "ya" makes an ordinal only after a noun of the list `ordinal_noun`, and only of a number below 1000: "siku ya nne" is the fourth day, and "tiketi ya nne" reads as the cardinal 4. So "zaidi ya nne" (more than four) keeps its amount.
 - "mwaka wa 1984" is the year 1984 and no ordinal. A number below 1000 after "mwaka wa" is an ordinal.
 - A fraction with an ordinal reads as two numbers: "moja wa tatu" (a third) is 1 and the ordinal 3.
 - "mara moja" is "once" and "at once", so its 1 has the confidence 0.4. "robo" before "ya" also has 0.4: "robo ya kwanza" is the first quarter of a year.

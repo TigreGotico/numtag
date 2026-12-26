@@ -2443,12 +2443,14 @@ class Grammar:
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal
         # "mwaka wa 1984" is the year 1984, and "mwaka wa tatu" the third year
         # "nyumba ya nne" is the fourth house, and "zaidi ya nne" more than four
-        if self._is_word(i, self.lex.ordinal_particles) or self._is_word(i, self.lex.ordinal_particles_after_noun) \
-                and (i == 0 or self._is_word(i - 1, self.lex.ordinal_nouns)):
-            after_year = self._is_word(i - 1, self.lex.year_nouns)
+        # "nyumba ya milioni hamsini" is a house for 50 million, and "albamu ya 1994" the album of that year
+        after_noun = self._is_word(i, self.lex.ordinal_particles_after_noun) \
+            and (i == 0 or self._is_word(i - 1, self.lex.ordinal_nouns))
+        if after_noun or self._is_word(i, self.lex.ordinal_particles):
+            short = after_noun or self._is_word(i - 1, self.lex.year_nouns)
             found += [Parse(run[-1].end, _sum(run), Kind.ORDINAL, parts=_from(_run_parts(run), i))
                       for run in self.cardinals(i + 1) if not run[-1].decimal
-                      and not (after_year and len(_whole(_sum(run))) > 3)]
+                      and not (short and len(_whole(_sum(run))) > 3)]
             found += [Parse(i + 2, Rational(e.value), Kind.ORDINAL, parts=_piece(Role.COUNT, i, i + 2, Rational(e.value)))
                       for e in self._readings(i + 1, "unit") if e.cued]
         for e in self._readings(i, "unit"):

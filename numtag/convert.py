@@ -70,8 +70,8 @@ def _fraction_words(text: str, lang: str, scale) -> str:
     """The words of a fraction with each count in digits and each fraction word kept: "dois milhões e um
     quarto" is "2000000 e 1 quarto", "doze vinte e cinco avos" is "12 25 avos"."""
     lexicon = _lexicon(lang, scale)
-    tails = "|".join(re.escape(" ".join(phrase)) for phrase in lexicon.less_a_quarter + lexicon.and_a_half)
-    tail = re.search(rf" (?:{tails})$", text, re.IGNORECASE) if tails else None
+    tails = "|".join(r"\s+".join(map(re.escape, phrase)) for phrase in lexicon.less_a_quarter + lexicon.and_a_half)
+    tail = re.search(rf"\s+(?:{tails})$", text, re.IGNORECASE) if tails else None
     if tail:  # "kumi na mbili kasoro robo" is "12 kasoro robo": the words change the whole number before them
         return numbers_to_digits(text[:tail.start()], lang, scale=scale) + tail[0]
     joiners = "|".join(re.escape(word) for word in sorted(lexicon.joiners, key=len, reverse=True))

@@ -198,7 +198,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `ordinal_article` | no | The word before an ordinal that needs an article (ro "a" in "a noua"). | en: `["the"]` |
 | `ordinal_noun` | no | Nouns of things that stand in an order, for `ordinal_particle_after_noun`. | sw: `["siku", "nyumba"]` |
 | `ordinal_particle` | no | A word that makes the cardinal after it an ordinal ("wis sin"). | kab: `["wis", "tis", "wiss"]` |
-| `ordinal_particle_after_noun` | no | A word of the kind of `ordinal_particle` that also stands before an amount. It makes an ordinal only after a word of `ordinal_noun`, or with no word before it ("nyumba ya nne" is the fourth house, "zaidi ya nne" more than four). | sw: `["ya"]` |
+| `ordinal_particle_after_noun` | no | A word of the kind of `ordinal_particle` that also stands before an amount. It makes an ordinal only after a word of `ordinal_noun`, or with no word before it ("nyumba ya nne" is the fourth house, "zaidi ya nne" more than four). A number of 1000 or more is a price or a year, and no ordinal. | sw: `["ya"]` |
 | `ordinal_suffix_mark` | no | Marks that may stand between digits and an ordinal suffix. They join the `ordinal_suffix_marks` setting. | ru: `["-"]` |
 | `part_noun` | no | A noun that makes the ordinal before it a fraction ("a décima parte"). | pt-PT: `["parte", "partes"]` |
 | `partitive` | no | A word after an article and a word that is both a denominator and an ordinal that keeps the fraction ("um quinto do bolo"). Any other word there makes the ordinal. An empty list always reads the fraction. | pt-PT: `["de", "do", "da"]` |
