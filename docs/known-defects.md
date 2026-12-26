@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-360 strict xfails name 133 open issues.
+370 strict xfails name 134 open issues.
 
 ### acw
 
@@ -215,6 +215,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Million` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Mio.` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | de | `3 Mio. 500 Tsd. Euro` | `['3500000']` | `['3000000', '500000'] from [('3 Mio.', '3000000'), ('500 Tsd.', '500000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### de-CH
 
@@ -265,6 +266,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `€3-5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | en | `in 2020 millions of people` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### eo
 
@@ -282,6 +284,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `entre los mil y quinientos euros` | `[('mil', '1000', 'cardinal'), ('quinientos', '500', 'cardinal')]` | `[('mil y quinientos', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_the_range_guard_skips_an_article_after_entre` |
 | [#312](https://github.com/TigreGotico/numtag/issues/312) | es | `Solo queda un día.` | `[('un', '1', 1.0)]` | `[('un', '1', 0.3)]` | `tests/test_context_cues.py::test_a_restrictive_adverb_before_the_article_counts` |
 | [#914](https://github.com/TigreGotico/numtag/issues/914) | es | `tres medios` | `[('tres medios', '1.5')]` | `[('tres', '3')]` | `tests/test_open_issues_misc.py::test_es_tres_medios_is_three_halves` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | es | `en 2020 millones de personas` | `['2020']` | `['2020000000'] from [('2020 millones', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### et
 
@@ -353,6 +356,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr-FR | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#687](https://github.com/TigreGotico/numtag/issues/687) | fr-FR | `un onzième de la somme` | `[('un onzième', '1/11')]` | `[('un', '1'), ('onzième', '11')]` | `tests/test_open_issues_fr.py::test_un_onzieme_de_la_somme_is_one_eleventh` |
 | [#880](https://github.com/TigreGotico/numtag/issues/880) | fr-FR | `trente et un virgule huit cent vingt-deux` | `[('31.822', (0, 41))]` | `[('3180', (0, 30)), ('22', (31, 41))] from [('trente et un virgule huit cent', '3180'), ('vingt-deux', '22')]` | `tests/test_writer.py::TestFrench::test_issue_880_decimals_as_one_number_with_hundreds_read_back` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | fr-FR | `En 2020 millions de personnes` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ga
 
@@ -436,6 +440,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `È prima della classe.` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_a_verb_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la grande prima di stasera` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_an_adjective_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la loro prima di campionato` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_loro_is_an_ordinal` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | it | `nel 2020 milioni di persone` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ja
 
@@ -599,6 +604,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#913](https://github.com/TigreGotico/numtag/issues/913) | pt-PT | `Em 3.5.2025, às 15h30 a turma saiu.` | `['3', '5', '2025', '15', '30']` | `['15']` | `tests/test_open_issues_pt.py::test_each_digit_run_of_a_date_and_a_clock_time_is_one_integer` |
 | [#921](https://github.com/TigreGotico/numtag/issues/921) | pt-PT | `Ele tem menos dois anos do que eu.` | `[('dois', '2')]` | `[('menos dois', '-2')]` | `tests/test_open_issues_pt.py::test_menos_that_compares_keeps_the_count` |
 | [#977](https://github.com/TigreGotico/numtag/issues/977) | pt-PT | `dois googols` | `[('dois googols', '20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000')]` | `[('dois', '2')]` | `tests/test_open_issues_pt.py::test_two_googols_is_one_number` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | pt-PT | `em 2020 milhões de pessoas` | `['2020']` | `['2020000000'] from [('2020 milhões', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ro
 
@@ -616,6 +622,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#715](https://github.com/TigreGotico/numtag/issues/715) | ro | `douăzeci de sferturi` | `['5']` | `['20'] from [('douăzeci', '20')]` | `tests/test_open_issues_ro.py::test_fraction_noun_after_de_joins_the_count` |
 | [#716](https://github.com/TigreGotico/numtag/issues/716) | ro | `al o sutălea` | `[('100', 'ordinal')]` | `[('0.01', 'fraction')] from [('o sutălea', '0.01')]` | `tests/test_open_issues_ro.py::test_al_o_sutalea_is_the_ordinal_100` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | ro | `2 mil. î.Hr.` | `['2']` | `['2000000'] from [('2 mil.', '2000000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | ro | `în 2020 milioane de oameni` | `['2020']` | `['2020000000'] from [('2020 milioane', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ru
 
@@ -642,6 +649,13 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `pri enih ljudeh` | `[]` | `[('enih', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_enih_is_some` |
 | [#742](https://github.com/TigreGotico/numtag/issues/742) | sl | `spell('3.5', decimals='digits')` | `'tri cele pet'` | `'tri cela pet'` | `tests/test_writer.py::TestSlovenian::test_the_whole_word_of_a_digit_reading_takes_the_plural_category` |
 
+### sq
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
+
 ### sr
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -650,6 +664,12 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
+
+### sr-Latn
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sr-Latn | `u 2020 milioni ljudi` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### sv
 

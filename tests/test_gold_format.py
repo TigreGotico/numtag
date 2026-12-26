@@ -55,6 +55,18 @@ class TestPrefixedSpans(unittest.TestCase):
             self.assertEqual((n_in, errors), (rows, []))
 
 
+class TestSpanInAScriptWithNoSpaces(unittest.TestCase):
+    """ja writes no spaces, so a word may follow a span that starts with digits and ends in a scale word."""
+
+    def test_a_word_may_follow_a_scale_word(self):
+        check_gold.check_row(_row("予算は1.5兆円です。", _m(3, 7, "1500000000000")), "ja")
+
+    def test_a_digit_run_may_not_go_on(self):
+        for text, start, end in (("2024年", 0, 3), ("一2024", 2, 5)):
+            with self.subTest(text=text), self.assertRaises(AssertionError):
+                check_gold.check_row(_row(text, _m(start, end, "202")), "ja")
+
+
 class TestPrefixInsideALexiconWord(unittest.TestCase):
     def test_a_span_inside_a_number_word_is_refused(self):
         for lang, text, start in (("ar", "واحد", 1), ("he", "שלוש", 1), ("he", "שמונה", 1)):

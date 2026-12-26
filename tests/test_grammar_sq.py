@@ -49,9 +49,63 @@ class TestLargeNumbers(unittest.TestCase):
         # 20 + 3 million, "tri" is the feminine of "tre"
         self.assertEqual(sq("njëzet e tre milionë"), [("njëzet e tre milionë", "23000000", C)])
 
-    def test_the_singular_scale_noun_takes_only_one(self):
-        # "dy milion" is the count 2 and a scale noun that counts nothing
-        self.assertEqual(sq("dy milion"), [("dy", "2", C)])
+    def test_the_noun_with_no_plural_ending_takes_each_count(self):
+        # 2 x 10^6, 2 x 10^6, 3 x 10^9, 2.5 x 10^6, 2 x 10^12
+        for text, value in (("dy milion", "2000000"), ("2 milion", "2000000"), ("3 miliard", "3000000000"),
+                            ("2,5 milion", "2500000"), ("dy bilion", "2000000000000")):
+            self.assertEqual(sq(text), [(text, value, C)])
+        # 2 x 10^6 + 2 x 100000
+        self.assertEqual(sq("dy milion e dyqind mijë"), [("dy milion e dyqind mijë", "2200000", C)])
+
+    def test_the_plural_noun_takes_the_count_one(self):
+        self.assertEqual(sq("një milionë viktima"), [("një milionë", "1000000", C)])
+
+    def test_the_words_of_the_dictionary_in_both_scales(self):
+        # miliard is 10^9 and trilion 10^12 with each scale; bilion is 10^12, and 10^9 in the short scale
+        for text, long, short in (("2 miliardë", "2000000000", "2000000000"), ("2 trilionë", "2000000000000", "2000000000000"),
+                                  ("2 bilionë", "2000000000000", "2000000000")):
+            with self.subTest(text=text):
+                self.assertEqual([m.value for m in tag_numbers(text, "sq")], [long])
+                self.assertEqual([m.value for m in tag_numbers(text, "sq", scale="short")], [short])
+
+    def test_thousands_and_a_unit_before_a_scale_noun_are_two_numbers(self):
+        # "miliar" is the word for a thousand million, so nobody counts 100001 million
+        for text, first, second, values in (
+                ("njëqind mijë e një milion", "njëqind mijë", "një milion", ("100000", "1000000")),
+                ("Fituan përkatësisht njëqind mijë e një milion euro", "njëqind mijë", "një milion", ("100000", "1000000")),
+                ("dhjetë mijë e një milion", "dhjetë mijë", "një milion", ("10000", "1000000")),
+                ("një mijë e një milion", "një mijë", "një milion", ("1000", "1000000")),
+                ("njëqind mijë e dy milion", "njëqind mijë", "dy milion", ("100000", "2000000")),
+                ("midis njëqind mijë e një milion", "njëqind mijë", "një milion", ("100000", "1000000")),
+                ("ndërmjet njëqind mijë e dy milionë", "njëqind mijë", "dy milionë", ("100000", "2000000"))):
+            with self.subTest(text=text):
+                self.assertEqual(sq(text), [(first, values[0], C), (second, values[1], C)])
+
+    def test_one_count_with_the_joiner(self):
+        # 21, 31 and 101 million; 2500 million; 1000 million, the definition of miliard in the dictionary
+        for text, value in (("njëzet e një milion", "21000000"), ("tridhjetë e një milion", "31000000"),
+                            ("njëqind e një milion", "101000000"), ("dy mijë e pesëqind milionë", "2500000000"),
+                            ("një mijë milionë", "1000000000"), ("1500 milion", "1500000000")):
+            with self.subTest(text=text):
+                self.assertEqual(sq(text), [(text, value, C)])
+        self.assertEqual(sq("midis njëzet e pesë shtetesh"), [("njëzet e pesë", "25", C)])
+
+    def test_the_plural_with_a_case_ending_takes_a_count(self):
+        for text, mention, value in (("prej 360 milionëve", "360 milionëve", "360000000"), ("dy miliardëve", "dy miliardëve", "2000000000"),
+                                     ("dy trilionëve", "dy trilionëve", "2000000000000")):
+            with self.subTest(text=text):
+                self.assertEqual(sq(text), [(mention, value, C)])
+
+    def test_miliona_after_a_year_is_a_great_quantity(self):
+        # "in 2020 millions of people": the dictionary has miliona and miliarda only with no count
+        self.assertEqual(sq("Në vitin 2020 miliona njerëz"), [("2020", "2020", C)])
+        self.assertEqual(sq("Në vitin 2020 miliarda dollarë"), [("2020", "2020", C)])
+
+    def test_a_plural_with_no_count_is_no_number(self):
+        for text in ("miliona njerëz", "ka me miliarda", "qindra milionëve"):
+            self.assertEqual(sq(text), [])
+
+    def test_the_million_after_one(self):
         self.assertEqual(sq("një milion e dyqind mijë"), [("një milion e dyqind mijë", "1200000", C)])
 
 
