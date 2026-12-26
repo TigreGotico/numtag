@@ -1188,9 +1188,12 @@ class Grammar:
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
                         continue
                     # "five hundred thousand and two million" is two numbers, because English has "billion".
-                    # "mil e um milhões" is one: a plural that agrees takes no count of one
-                    if count.joined_unit and exponent + THOUSAND in self.lex.written_scales \
-                            and not (plural and self.lex.scale_noun_agrees and count.joined_unit == "1"):
+                    # It is one where the noun takes no such unit alone: "um milhões", or a singular in ar, where the
+                    # noun alone is one, the dual is two and a unit from three takes the plural
+                    alone = plural or exponent not in self.lex.dual_scales
+                    if plural and self.lex.scale_noun_agrees and count.joined_unit == "1":
+                        alone = False
+                    if count.joined_unit and alone and exponent + THOUSAND in self.lex.written_scales:
                         continue
                     found.append(Group(end, value, exponent, noun, count.decimal,
                                        count.top, count.half_top, parts=before + scale))

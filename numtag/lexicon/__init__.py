@@ -481,6 +481,8 @@ class Lexicon:
     year_nouns: frozenset[str] = _words("year_noun", default=[])
     # The powers of ten of the scale words that the writer of the language uses.
     written_scales: frozenset[int] = frozenset()
+    # The powers of ten whose scale word has a dual: ar "مليونان" is two million.
+    dual_scales: frozenset[int] = frozenset()
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -1369,6 +1371,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         clock_before=frozenset(words["clock_before"] + words["clock_abbreviation"]),
         ambiguous_words=frozenset(ambiguous_words),
         written_scales=frozenset(e.exponent for w in written for e in readings.get(w, ()) if e.role in SCALE_ROLES),
+        dual_scales=frozenset(e.exponent for es in readings.values() for e in es if e.role in SCALE_ROLES and e.count == "2"),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
         script=script,

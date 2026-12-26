@@ -18,6 +18,7 @@ def read(text, lang):
     ("el", "εκατό χιλιάδες", "και ", "δύο εκατομμύρια"), ("da", "hundrede tusind", "og ", "to millioner"),
     ("nb", "hundre tusen", "og ", "to millioner"), ("nn", "hundre tusen", "og ", "to millionar"),
     ("he", "מאה אלף", "ו", "שני מיליון"), ("mt", "mitt elf", "u ", "żewġ miljuni"),
+    ("ar", "مئة ألف", "و", "مليونان"),
     ("bg", "сто хиляди", "и ", "два милиона"), ("hr", "sto tisuća", "i ", "dva milijuna"),
     ("pt-BR", "cem mil", "e ", "dois milhões"), ("sq", "njëqind mijë", "e ", "dy milionë"),
 ])
@@ -31,6 +32,8 @@ def test_two_numbers_where_the_language_has_the_next_scale_word(lang, first, joi
     ("mwl", "cien mil i dous milhones", "100002000000"), ("gl", "cen mil e dous millóns", "100002000000"),
     # pt-BR has no word for a thousand times 10^63
     ("pt-BR", "mil e dois vigintilhões", "1002" + "0" * 63),
+    # ar "one trillion" is the noun alone and "two trillion" its dual, so the unit belongs to 1001 and 1002
+    ("ar", "ألف وواحد تريليون", "1001000000000000"), ("ar", "ألف واثنان تريليون", "1002000000000000"),
     # "lẻ" stands only inside one number
     ("vi", "một nghìn lẻ hai triệu", "1002000000"),
     # ten or more after the joiner
