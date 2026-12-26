@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.9a1](https://github.com/TigreGotico/numtag/tree/5.2.9a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.8a1...5.2.9a1)
+
+**Merged pull requests:**
+
+- fix\(de\): read "fünf Halbe" as 5/2 where the words end \(\#915\) [\#1057](https://github.com/TigreGotico/numtag/pull/1057) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.8a1](https://github.com/TigreGotico/numtag/tree/5.2.8a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.7a1...5.2.8a1)
@@ -707,10 +715,6 @@
 ## [4.18.0a1](https://github.com/TigreGotico/numtag/tree/4.18.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.17.0a1...4.18.0a1)
-
-**Merged pull requests:**
-
-- feat\(fi\): odd halves, part words to 10^9, the scale word of 1 alone [\#821](https://github.com/TigreGotico/numtag/pull/821) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.17.0a1](https://github.com/TigreGotico/numtag/tree/4.17.0a1) (2026-12-11)
 

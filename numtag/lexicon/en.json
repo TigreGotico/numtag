@@ -1,5 +1,5 @@
 {
-  "format_version": 46,
+  "format_version": 47,
   "settings": {
     "scale": {"value": "short", "source": "Wikipedia, \"Long and short scales\": \"Use of the short scale is found in most English-speaking and Arabic-speaking countries\"; Wikipedia, \"English numerals\": the short scale is \"always used in American English and almost always in British English\". Wiktionary, \"billion\": \"(US, modern British & Australian, short scale) a thousand million\"."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"one thousand thirds\" is 1000/3, as \"two thirds\" is 2/3."},
