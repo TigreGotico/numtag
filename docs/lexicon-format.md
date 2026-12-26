@@ -259,7 +259,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `teen_suffix` | value | Adds its value to the unit before it (id "dua belas" is 12). |
 | `collective` | value | A group: "dúzia" is "12". |
 | `article_collective` | value | A collective that only the article counts (en "a couple", never "one couple"). |
-| `denominator` | value or scale_of | A part word: "terço" is "3". |
+| `denominator` | value or scale_of | A part word: "terço" is "3". A plural one with `ambiguous` whose word also has the role `half` is an adjective before a noun, so it takes a count only where the words end: de "fünf Halbe" is 5/2, and "drei halbe Brote" is no fraction. |
 | `ablative_denominator` | value | A denominator with the count after it: eu "hamarretik zazpi" is 7/10, sw "robo tatu" 3/4. A number right before the word belongs to the denominator, but not where the word also has the role `fraction`: sw "mbili na robo tatu" is 2 3/4. |
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |

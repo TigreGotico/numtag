@@ -1683,7 +1683,11 @@ class Grammar:
                     continue
                 if ordinal_after_article:
                     continue
-                found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
+                # "fünf Halbe" is 5/2; in "drei halbe Brote" the half is an adjective
+                adjective = entry.plural and entry.ambiguous and self._readings(end, "half")
+                if adjective and not self._ends_part(end + 1):
+                    continue
+                found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous and not adjective,
                                    parts=count + below(end, end + 1, entry.value)))
                 # "ein halbes Viertel": the half of a part is one eighth
                 if self._readings(end, "half"):
