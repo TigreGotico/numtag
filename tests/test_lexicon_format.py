@@ -1,7 +1,10 @@
 """The lexicon format: version, schema, read-or-refuse and revision."""
 import hashlib
 import json
+import os
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 from dataclasses import fields, replace
@@ -15,7 +18,7 @@ import pytest
 import numtag
 from numtag import lexicon as lexicon_module
 from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, FORMAT_VERSION, INFLECTION_KEYS,
-                            REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORDS,
+                            REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORD_FIELDS, WORDS,
                             WRITER_ONLY_SETTINGS, Lexicon, UnsupportedLanguageError, load)
 from numtag import tagger as tagger_module
 from numtag.tagger import lexicon_name
@@ -103,6 +106,17 @@ class TestSchema(unittest.TestCase):
                 value = f.metadata["default"] if "default" in f.metadata else english[section][key]["value"]
                 with self.subTest(field=f.name):  # the JSON value of an Enum is a str
                     self.assertIsInstance(f.metadata["convert"](json.loads(json.dumps(value))), get_origin(f.type) or f.type)
+
+    def test_the_converter_of_a_word_list_splits_phrases_and_folds_apostrophes(self):
+        folded = {"after_short_form", "article_prefix", "cued_number", "decimal_unit_word", "name_after_number",
+                  "name_after_unit", "noun_after_number", "number_name", "partitive_cue", "percent_phrase", "vague_clitic",
+                  "vague_hundred_counter", "vague_of"}
+        for key, f in WORD_FIELDS.items():
+            words = ("d'un" if key in folded else "d’un", "mil")
+            expected = {tuple[tuple[str, ...], ...]: (words,), tuple[str, ...]: (" ".join(words),),
+                        frozenset[str]: {" ".join(words)}}
+            with self.subTest(words=key):
+                self.assertEqual(f.metadata["convert"](["d’un mil"]), expected[f.type])
 
     def test_the_schema_names_the_entry_keys_of_each_role(self):
         entry = SCHEMA["properties"]["entries"]["items"]
@@ -202,6 +216,23 @@ class TestVersion(unittest.TestCase):
             variants.write("variant", data)
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, f"variant: the {section} have no '{key}'"):
                 load.__wrapped__("variant")
+
+    def test_a_value_of_the_wrong_type_is_refused_by_name(self):
+        variants = Variants(self)
+        for section, key, value in (("words", "vague_of", [5]), ("words", "cue_determiner", "um"), ("words", "joiner", None),
+                                    ("settings", "clock_half", "yes"), ("settings", "joiner_unit_ten", "sometimes"),
+                                    ("settings", "cardinal_count_top", "3")):
+            data = _file("pt-PT")
+            data[section][key] = {"value": value, "source": "test"}
+            variants.write("variant", data)
+            with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, f"variant: the .*{key}'"):
+                load.__wrapped__("variant")
+
+    def test_the_order_of_the_readings_does_not_depend_on_the_hash_seed(self):
+        code = "from numtag.lexicon import load; print(list(load('el').readings))"
+        runs = {subprocess.run([sys.executable, "-c", code], env={**os.environ, "PYTHONHASHSEED": seed}, capture_output=True,
+                               text=True, encoding="utf-8", check=True).stdout for seed in "0123"}
+        self.assertEqual(len(runs), 1)
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):
         variants = Variants(self)
