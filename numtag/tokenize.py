@@ -6,6 +6,8 @@ from dataclasses import dataclass, field, replace
 from functools import cache, cached_property
 from typing import TYPE_CHECKING
 
+from numtag import digits
+
 if TYPE_CHECKING:
     from numtag.lexicon import Lexicon
 
@@ -361,8 +363,12 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
     if not forms:
         return None
-    # the sign of a fraction stands before its numerator: "$1/2m"
-    number = tokens[:-1] if tokens[-1].gap == "/" else tokens
+    fraction = tokens[-1].gap == "/"
+    # "£15/2m" and "£1/2m" are prices for a length
+    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap == "/" or not proper_fraction(text, *tokens[-2:])):
+        return None
+    # the sign of a fraction stands before its numerator: "$1/2 BN"
+    number = tokens[:-1] if fraction else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
     priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and _priced_before(text, number, lexicon)
     for form in forms:
@@ -371,6 +377,14 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
         if priced or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
+
+
+def proper_fraction(text: str, top: Token, bottom: Token) -> bool:
+    """The terms around a slash are a fraction below one. A leading zero is a date ("03/04"), and a sign that is no part
+    of the numerator joins it to the text before ("5-1/2")."""
+    terms = top.latin.lstrip(SIGNS), bottom.latin
+    return all(t.isdigit() and t[0] != "0" for t in terms) and digits.compare(*terms) < 0 \
+        and not text.endswith(tuple(SIGNS), 0, top.start)
 
 
 def _digit_scales(match: re.Match, lexicon: "Lexicon") -> list[Token]:

@@ -16,7 +16,7 @@ from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, SCALE_ROLES, Lexicon, Scal
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import SIGNS, SUFFIX_MARK, Token, fold, tokenize
+from numtag.tokenize import SIGNS, SUFFIX_MARK, Token, fold, proper_fraction, tokenize
 
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
@@ -232,8 +232,7 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         terms_read = [by_span.get((top.start, top.end)), by_span.get((bottom.start, bottom.end))]
         if scale_word and terms_read[1] is None:  # the denominator counts the scale word: "2 million" in "1/2 million"
             terms_read[1] = by_span.get((bottom.start, scale_word.end))
-        if (not all(t.isdigit() and t[0] != "0" for t in terms) or digits.compare(*terms) >= 0
-                or original.endswith(tuple(SIGNS), 0, top.start)
+        if (not proper_fraction(original, top, bottom)
                 or any(m is None or m.kind != Kind.CARDINAL for m in terms_read)):
             continue
         spaced = top.gap != "" and not top.gap.strip(" \u00a0\u202f")
@@ -272,15 +271,16 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
 
 
 def _scale_after(text: str, original: str, lexicon: Lexicon, tokens: list[Token]) -> tuple[Token | None, int]:
-    """The scale word right after the denominator that starts ``tokens``, and its power of ten. A word below a million
-    that is a number alone gives None: es "el 3/4 mil personas" can be a date and a thousand."""
+    """The scale word right after the denominator that starts ``tokens``, and its power of ten. A full word below a
+    million that is a number alone gives None: es "el 3/4 mil personas" can be a date and a thousand. A short word is
+    no number alone: "1/2 Tsd."."""
     word = tokens[-1]
     exponents = {e.exponent for e in lexicon.readings.get(word.norm, ())
                  if e.role in ("scale_numeral", "scale_noun") and not e.ordinal and not e.count}
     if len(tokens) < 2 or word.is_digits or len(exponents) != 1 or not word.links_to_previous():
         return None, 0
     exponent = exponents.pop()
-    if exponent < 6 and _tag_run(text, original, lexicon, [word]):
+    if exponent < 6 and word.norm == fold(word.text) and _tag_run(text, original, lexicon, [word]):
         return None, 0
     return word, exponent
 
