@@ -64,3 +64,27 @@ class TestTurkishFractions:
 ])
 def test_the_count_is_the_whole_number(lang, text, expected):
     assert [m.value for m in tag_numbers(text, lang)] == expected
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    # digits after a locative are a clock and a count
+    ("tr", "saat on birde 2 toplantım var", ["11", "2"]),
+    ("tr", "Saat onda 5 kişi geldi", ["10", "5"]),
+    ("tr", "yarın saat dokuzda 3 toplantı var", ["9", "3"]),
+    ("tr", "saat sekizde 5 dakika bekle", ["8", "5"]),
+    ("tr", "on ikide 10 kişi gelecek", ["12", "10"]),
+    ("az", "saat üçdə 2 bilet al", ["3", "2"]),
+    ("az", "on birdə 2 iclasım var", ["11", "2"]),
+    # a case or possessive form ends the count
+    ("tr", "Çalışanların üçte ikisi yüz liradan az alıyor", ["2/3", "100"]),
+    ("az", "dörddə üçü yüz nəfər", ["0.75", "100"]),
+    # the parts of the next fraction are no count
+    ("tr", "üçte iki binde bir", ["2/3", "0.001"]),
+    ("tr", "üçte iki yüz binde bir", ["2/3", "0.00001"]),
+    ("az", "dörddə üç yüzdə yetmiş beş", ["0.75", "0.75"]),
+    # Turkish says "yüz" and "bin" with no "bir"
+    ("tr", "ikide bir bin lira istiyor", ["0.5", "1000"]),
+    ("tr", "ikide bir yüz lira", ["0.5", "100"]),
+])
+def test_the_count_ends(lang, text, expected):
+    assert [m.value for m in tag_numbers(text, lang)] == expected

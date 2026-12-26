@@ -161,13 +161,17 @@ A hundred in one word after "egész" gives three decimal digits.
 
 ## Turkish and Azerbaijani fractions
 
-The number of parts stands first, in the locative, and the count follows: "yirmide on beş" is 15 of 20 parts. The count is the whole number after the locative. A count that is not below the parts leaves two numbers, and numtag never takes a piece of it: "on ikide on iki" is 12 and 12.
+The number of parts stands first, in the locative, and the count follows: "yirmide on beş" is 15 of 20 parts. The count is the whole number after the locative. A count that is not below the parts leaves two numbers, and numtag never takes a piece of it: "on ikide on iki" is 12 and 12. Digits after a locative are no count of parts, because "saat onda 5 kişi" is a clock and five people. A case or possessive form ends the count, and so does "bir" before "yüz" or "bin", which need no one.
 
 ```python
 >>> read("yirmide on beş", "tr")
 [('yirmide on beş', '0.75')]
 >>> read("on ikide on iki", "tr")
 [('on ikide', '12'), ('on iki', '12')]
+>>> read("saat onda 5 kişi", "tr")
+[('onda', '10'), ('5', '5')]
+>>> read("üçte ikisi yüz liradan az", "tr")
+[('üçte ikisi', '2/3'), ('yüz', '100')]
 >>> read("on ikidə on iki", "az")
 [('on ikidə', '12'), ('on iki', '12')]
 ```
