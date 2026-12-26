@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.6a1](https://github.com/TigreGotico/numtag/tree/5.2.6a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.5a1...5.2.6a1)
+
+**Merged pull requests:**
+
+- fix: let a slash fraction count the scale word after it \("1/2 million"\) [\#1052](https://github.com/TigreGotico/numtag/pull/1052) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.5a1](https://github.com/TigreGotico/numtag/tree/5.2.5a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a2...5.2.5a1)
@@ -707,10 +715,6 @@
 ## [4.15.0a1](https://github.com/TigreGotico/numtag/tree/4.15.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.1a1...4.15.0a1)
-
-**Merged pull requests:**
-
-- feat\(hu\): write the odd halves 3/2, 5/2, 7/2 [\#812](https://github.com/TigreGotico/numtag/pull/812) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.14.1a1](https://github.com/TigreGotico/numtag/tree/4.14.1a1) (2026-12-11)
 
