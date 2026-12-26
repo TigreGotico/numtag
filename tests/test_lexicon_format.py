@@ -108,9 +108,9 @@ class TestSchema(unittest.TestCase):
                     self.assertIsInstance(f.metadata["convert"](json.loads(json.dumps(value))), get_origin(f.type) or f.type)
 
     def test_the_converter_of_a_word_list_splits_phrases_and_folds_apostrophes(self):
-        folded = {"after_short_form", "article_prefix", "cued_number", "decimal_unit_word", "name_after_number",
-                  "name_after_unit", "noun_after_number", "number_name", "partitive_cue", "percent_phrase", "vague_clitic",
-                  "vague_hundred_counter", "vague_of"}
+        folded = {"after_short_form", "amount_phrase", "and_a_half", "article_prefix", "cued_number", "decimal_unit_word",
+                  "less_a_quarter", "name_after_number", "name_after_unit", "noun_after_number", "number_name",
+                  "partitive_cue", "percent_phrase", "vague_clitic", "vague_hundred_counter", "vague_of"}
         for key, f in WORD_FIELDS.items():
             words = ("d'un" if key in folded else "d’un", "mil")
             expected = {tuple[tuple[str, ...], ...]: (words,), tuple[str, ...]: (" ".join(words),),
