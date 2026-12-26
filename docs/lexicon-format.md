@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `46`. Required. |
+| `format_version` | The integer `48`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 46. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 48. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -271,7 +271,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `hundred_multiplier`, `scale_numeral`, `scale_noun`, `ten_multiplier` | value or rank | A power of ten: "mil" is 3. A `ten_multiplier` counts tens (fi "kaksi" "kymmentä"). |
 | `ordinal_scale` | value | An ordinal scale word. `value` is the cardinal scale word that it names ("milésimo" names "mil"). |
 | `half` | none | The word for a half ("meio"). |
-| `scale_abbreviation` | value | A short scale word ("Mio."). `value` is the scale word that it names ("millionen"). It reads only right behind digits, glued or after one space, so it is no number alone. An entry with a final period also takes the period of the text. It reads as `word` writes it, and in any case beside a currency sign: "$3BN" is 3 billion and "2 BN" is 2, a battalion. The one exception is a single letter in lower case where `word` is a capital: es "5 M€" is 5 million and "5 m€" is 5. The ISO 4217 code of a common currency, in capitals, counts as a sign ("USD 3m", "3 M EUR"). In a range the sign stands before the first number: "€3-5m" is 3 and 5 million. Digits with a smaller scale word after the period of a short word belong to the same number: "3 Mio. 500 Tsd." is 3500000. It reads only `word`, `role`, `source`, `value` and `beside_currency`. |
+| `scale_abbreviation` | value | A short scale word ("Mio."). `value` is the scale word that it names ("millionen"). It reads only right behind digits, glued or after one space, so it is no number alone. An entry with a final period also takes the period of the text. It reads as `word` writes it, and in any case beside a currency sign: "$3BN" is 3 billion and "2 BN" is 2, a battalion. The one exception is a single letter in lower case where `word` is a capital: es "5 M€" is 5 million and "5 m€" is 5. The ISO 4217 code of a common currency, in capitals, counts as a sign ("USD 3m", "3 M EUR"). In a range the sign stands before the first number: "€3-5m" is 3 and 5 million. A dash with spaces or a smaller second number ends the price: "€30 - 5m" and "€30-5m" are 30 and 5. Digits with a smaller scale word after the period of a short word belong to the same number: "3 Mio. 500 Tsd." is 3500000. It reads only `word`, `role`, `source`, `value` and `beside_currency`. |
 | `ordinal_ending`, `ordinal_prefix`, `denominator_prefix` | none | A piece that makes the cardinal before it an ordinal, the cardinal after it an ordinal, or the cardinal after it a denominator. |
 | `ordinal_suffix` | none | A suffix after digits ("º", "st"). It reads only `word`, `role`, `source`, `gender`, `after` and `cased`. |
 | `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source`, `ambiguous`, `not_after` and `silent`. |

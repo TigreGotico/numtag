@@ -495,9 +495,9 @@ def _measured(text: str, start: int, end: int) -> bool:
 
 
 # The ISO 4217 codes of the most traded currencies and of the languages of the lexicons, without the codes that are also
-# a word in capitals ("TRY", "ALL", "MAD").
+# a word in capitals ("TRY", "ALL", "MAD", "ILS").
 _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
-          "|IDR|ILS|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
+          "|IDR|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
 _CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
 
@@ -515,11 +515,13 @@ def _priced_after(text: str, end: int) -> bool:
 def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     """A currency sign or code stands before the digits that end ``tokens``: "£" before "3m", "USD" before "3m". Between two
     numbers, one with a space after it belongs to the first number: "5M€ 3m cable", "five € 3m cable", "5 USD 3m cable".
-    The sign of a range stands before its first number: "€3-5m", "€3m-5m"."""
+    The sign of a range stands before its first number: "€3-5m", "€3m-5m". A dash with spaces ends the price ("€30 - 5m
+    cable"), and so does a smaller number after one with no scale word ("€30-5m cable")."""
     digits, before = tokens[-1], tokens[:-1]
-    if before and digits.gap.strip() in ("-", "–", "—"):
+    if before and digits.gap in ("-", "–", "—"):
         first = before if before[-1].is_digits else before[:-1]
-        return bool(first) and first[-1].is_digits and _priced_before(text, first, lexicon)
+        return bool(first) and first[-1].is_digits and _priced_before(text, first, lexicon) \
+            and (first is not before or _magnitude(first[-1], lexicon) < _magnitude(digits, lexicon))
     if _CODE_BEFORE.search(text[max(0, digits.start - 5):digits.start]):
         return len(before) < 2 or not _is_number(before[-2], lexicon)
     sign = text[max(0, digits.start - 2):digits.start].strip()[-1:]
@@ -528,6 +530,12 @@ def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     if not before or digits.gap.strip() != sign:
         return True
     return not _is_number(before[-1], lexicon) or digits.gap[0].isspace() and not digits.gap[-1].isspace()
+
+
+def _magnitude(token: Token, lexicon: "Lexicon") -> tuple[int, str]:
+    """The whole part and the fraction digits, in the order of the values."""
+    whole, _, fraction = token.latin.partition(lexicon.decimal_mark)
+    return int("".join(c for c in whole if c.isdigit()) or 0), fraction
 
 
 def _is_number(token: Token, lexicon: "Lexicon") -> bool:

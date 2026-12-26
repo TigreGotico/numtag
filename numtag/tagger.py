@@ -335,9 +335,12 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
 
 
 def _opens_number(lexicon: Lexicon, previous: Token, token: Token) -> bool:
-    """A word that opens a number does not join a number or a joiner before it: kab "mya u lxemsa" is 100 and 5."""
+    """A word that opens a number does not join a number or a joiner before it: kab "mya u lxemsa" is 100 and 5.
+    Digits after a scale word and a hyphen open one too: "$3bn-200k"."""
     return token.norm in lexicon.initial_words and (previous.norm in lexicon.joiners
-                                                    or previous.norm in lexicon.readings)
+                                                    or previous.norm in lexicon.readings) \
+        or token.is_digits and token.gap == "-" and any(
+            e.role in ("scale_numeral", "scale_noun") for e in lexicon.readings.get(previous.norm, ()))
 
 
 def _minus_before_clitic(lexicon: Lexicon, previous: Token, token: Token) -> bool:

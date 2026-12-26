@@ -143,6 +143,8 @@ def test_a_currency_code_is_a_currency_sign(text, lang, values):
 @pytest.mark.parametrize("text, lang, values", [
     ("€3-5m", "en", ["3", "5000000"]), ("€3–5m", "en", ["3", "5000000"]), ("$3k-5k", "en", ["3000", "5000"]), ("€3m-5m", "en", ["3000000", "5000000"]),
     ("USD 3-5m", "en", ["3", "5000000"]), ("3-5 M€", "es", ["3", "5000000"]), ("a rope of 3-5m", "en", ["3", "5"]), ("€3, 5m", "en", ["3", "5"]),
+    ("£500k-1m", "en", ["500000", "1000000"]), ("€1.25-1.5m", "en", ["1.25", "1500000"]), ("$3bn-200k", "en", ["3000000000", "200000"]),
+    ("$3bn–200k", "en", ["3000000000", "200000"]), ("3 million-200 thousand", "en", ["3000000", "200000"]),
 ])
 def test_the_sign_of_a_range_stands_before_its_first_number(text, lang, values):
     assert [v for _, v, _ in sure(text, lang) if v != "1"] == values
@@ -163,3 +165,11 @@ def test_a_larger_or_equal_short_word_starts_a_new_number():
     assert [v for _, v, _ in sure("3 Mio. 5000 Tsd.", "de")] == ["3000000", "5000000"]
     assert [v for _, v, _ in sure("It raised $3bn. 200k people came.", "en")] == ["3000000000", "200"]
     assert [v for _, v, _ in sure("Es kostet 3 Mio. 500 Leute zahlen.", "de")] == ["3000000", "500"]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("€30 - 5m cable", ["30", "5"]), ("£12 – 10m rope", ["12", "10"]), ("HDMI lead, £8 - 3m", ["8", "3"]), ("$25 — 2m USB cable", ["25", "2"]),
+    ("USD 30 - 2m lead", ["30", "2"]), ("€30-5m cable", ["30", "5"]), ("€5-5m", ["5", "5"]), ("$1,000-5m cable", ["1000", "5"]), ("the ILS 3m antenna", ["3"]),
+])
+def test_a_price_before_a_length_is_no_range(text, values):
+    assert [v for _, v, _ in sure(text, "en") if v != "1"] == values

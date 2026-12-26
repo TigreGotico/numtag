@@ -1,5 +1,5 @@
 {
-  "format_version": 46,
+  "format_version": 48,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF lb (scripts/cldr/lb.xml), %spellout-numbering: \"1000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Milliard}other{Milliarden})$[ →→]\", \"1000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Billioun}other{Billiounen})$[ →→]\""},
     "group_mark": {"value": ".", "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 10.5.2, p. 94: \"Bei Zuelen deelt de Komma den Dezimaldeel of vun der ganzer Zuel\" (\"3,25\"); \"Fir d’Dausendertrennung gëtt fir eng besser Liesbarkeet e Sputt oder e Punkt geholl; dës Trennung ass fakultativ\": \"100 000 oder 100.000 oder 100000\""},
