@@ -80,27 +80,6 @@ def test_hu_a_count_before_a_part_word_is_a_fraction(text, value):
     assert words(text, "hu") == [(text, value)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1030: a short scale word reads as the number before it")
-@pytest.mark.parametrize("text, lang, value", [
-    # 3 x 10^9, 3 x 10^6 and 5 x 10^6
-    ("Sales rose to $3bn.", "en", "3000000000"), ("Es kostet 3 Mio. Euro.", "de", "3000000"),
-    ("Costa 5 mln di euro.", "it", "5000000"),
-])
-def test_a_short_scale_word_multiplies_the_number_before_it(text, lang, value):
-    assert values(text, lang) == [value]
-
-
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1041: a full scale word of CLDR reads as the number before it")
-@pytest.mark.parametrize("text, lang, value", [
-    # CLDR 49, long compact decimals: 10^12 "0兆", 10^3 "0 milers", 10^9 "0 milers de milions", 10^3 "0 millares",
-    # 10^12 "0 هزارمیلیارد" and 10^12 "0 duilionoj"
-    ("予算は1.5兆円です。", "ja", "1500000000000"), ("2 milers", "ca", "2000"), ("2 milers de milions", "ca", "2000000000"),
-    ("2 millares", "ast", "2000"), ("2 هزارمیلیارد", "fa", "2000000000000"), ("2 duilionoj", "eo", "2000000000000"),
-])
-def test_a_full_scale_word_multiplies_the_number_before_it(text, lang, value):
-    assert values(text, lang) == [value]
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#636: a Unicode fraction character reads no fraction")
 @pytest.mark.parametrize("text, lang, mention", [
     # 2 + 1/2 and 1 + 1/2
@@ -127,3 +106,22 @@ def test_a_year_counts_no_plural_scale_noun(lang, text):
 @pytest.mark.parametrize("text, value", [("dy milion e gjysmë", "2500000"), ("gjysmë milion", "500000")])
 def test_the_half_of_an_albanian_scale_noun(text, value):
     assert [m.value for m in tag_numbers(text, "sq")] == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a slash fraction before a scale word loses the scale or gives it the denominator")
+@pytest.mark.parametrize("text, lang, value", [("1/2 million", "en", "500000"), ("3/4 billion people", "en", "750000000"),
+                                               ("1/2 bn", "en", "500000000"), ("$1/2 bn", "en", "500000000"), ("1/2 Mio.", "de", "500000"),
+                                               ("1/2 Million", "de", "500000")])
+def test_a_slash_fraction_counts_the_scale_word(text, lang, value):
+    assert values(text, lang) == [value]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1045: a money text that the short scale words miss, or a unit that they take")
+@pytest.mark.parametrize("text, lang, expected", [
+    ("USD 3m", "en", ["3000000"]), ("€3-5m", "en", ["3", "5000000"]), ("£3 to 5m", "en", ["3", "5000000"]), ("$5 M", "en", ["5000000"]),
+    ("a $3bn-plus deal", "en", ["3000000000"]), ("3BN dollars", "en", ["3000000000"]), ("3 bi de reais", "pt-BR", ["3000000000"]),
+    ("3 Mio. 500 Tsd. Euro", "de", ["3500000"]), ("2 mil. pr. Kr.", "hr", ["2"]), ("2 mil. î.Hr.", "ro", ["2"]), ("55 Mn", "tr", ["55"]),
+    ("R$ 999 Mi 9", "pt-BR", ["999", "9"]), ("£.50", "en", ["0.5"]),
+])
+def test_a_short_scale_word_in_a_money_text(text, lang, expected):
+    assert values(text, lang) == expected

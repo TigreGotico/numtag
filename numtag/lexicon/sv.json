@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "long",
@@ -910,8 +910,12 @@
   {"word": "förstadel", "role": "denominator", "value": "1", "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
   {"word": "förstadelar", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
   {"word": "andradel", "role": "denominator", "value": "2", "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
-  {"word": "andradelar", "role": "denominator", "value": "2", "plural": true, "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"}
- ],
+  {"word": "andradelar", "role": "denominator", "value": "2", "plural": true, "part": true, "source": "en.wikipedia «Swedish grammar», rev. 1385083823 (Papers/Languages/Germanic/Swedish/): \"Rational numbers are read as the cardinal number of the numerator followed by the ordinal number of the denominator compounded with del or, if the numerator is higher than one, delar\". SILVER: a secondary source; no saved example writes the part of 1 or 2 in a compound denominator (\"tjugoförstadel\")"},
+    {"word": "tn", "role": "scale_abbreviation", "value": "tusen", "source": "Unicode CLDR 47, the short compact decimal of sv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tn\" for 10^3."},
+    {"word": "mn", "role": "scale_abbreviation", "value": "miljoner", "source": "Unicode CLDR 47, the short compact decimal of sv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mn\" for 10^6."},
+    {"word": "md", "role": "scale_abbreviation", "value": "miljarder", "source": "Unicode CLDR 47, the short compact decimal of sv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 md\" for 10^9."},
+    {"word": "bn", "role": "scale_abbreviation", "value": "biljoner", "source": "Unicode CLDR 47, the short compact decimal of sv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bn\" for 10^12."}
+  ],
   "writer": {
     "source": "CLDR RBNF sv (common/rbnf/sv.xml as shipped in unicode-rbnf 2.5.1). Swedish counts in the long scale of this lexicon: \"miljard\" for 10^9, \"biljon\" for 10^12.",
     "rulesets": {

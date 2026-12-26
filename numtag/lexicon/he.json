@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
   "settings": {
     "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/he.xml (unicode-org/cldr, cldrVersion 50): \"0: אפס;\". structural: a part word after «אפס» names zero parts, as after any other count."},
     "scale": {

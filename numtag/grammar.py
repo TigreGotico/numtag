@@ -160,6 +160,8 @@ class Count:
     # same power when the cardinal is one scale word with its count.
     top: int = 0
     half_top: int = 0
+    # The word for one to nine that a joiner puts after the thousands: "2" in "mil e dois".
+    joined_unit: str = ""
     parts: Pieces = field(default=(), compare=False)
 
 
@@ -1106,9 +1108,14 @@ class Grammar:
                 continue
             if THOUSAND <= run[0].exponent <= self.lex.cardinal_count_top:
                 single = len(run) == 1
+                # vi has larger counts ("triệu tỷ"), and its joiner "lẻ" joins no two numbers
+                joined = not single and self.lex.cardinal_count_top == THOUSAND and run[-1].exponent == 0 \
+                    and self._is_word(run[-2].end, self.lex.joiners) and not self.tokens[run[-1].end - 1].is_digits
+                unit = _whole(run[-1].count) if joined and not run[-1].decimal else ""
                 found.append(Count(run[-1].end, _sum(run), needs_multiplier=True,
                                    decimal=any(g.decimal for g in run), top=run[0].exponent,
-                                   half_top=run[0].exponent if single else 0, parts=_run_parts(run)))
+                                   half_top=run[0].exponent if single else 0, parts=_run_parts(run),
+                                   joined_unit=unit if len(unit) == 1 else ""))
         return found
 
     def _own_count(self, i: int) -> bool:
@@ -1179,6 +1186,14 @@ class Grammar:
                         continue
                     value = Rational(dual) if dual else count.value
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
+                        continue
+                    # "five hundred thousand and two million" is two numbers, because English has "billion".
+                    # It is one where the noun takes no such unit alone: "um milhões", or a singular in ar, where the
+                    # noun alone is one, the dual is two and a unit from three takes the plural
+                    alone = plural or exponent not in self.lex.dual_scales
+                    if plural and self.lex.scale_noun_agrees and count.joined_unit == "1":
+                        alone = False
+                    if count.joined_unit and alone and exponent + THOUSAND in self.lex.written_scales:
                         continue
                     found.append(Group(end, value, exponent, noun, count.decimal,
                                        count.top, count.half_top, parts=before + scale))

@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "part_glued_to_whole": {
    "value": true,
@@ -2178,8 +2178,14 @@
    "role": "vague_quantifier",
    "ambiguous": true,
    "source": "DWDS, \"ein paar\" (knowledge/wiki/audits/numtag/issue-fixes/couple/sources/dwds-ein-paar.txt), Indefinitpronomen, eWDG 1974: \"bezeichnet eine unbestimmte Anzahl, eine Reihe von Personen oder Sachen einer Gattung\"; \"ein paar Schritte gehen\". DWDS, \"paar\" (dwds-paar.txt): \"indeklinables Indef.pron.\"; Etymologisches Wörterbuch (Pfeifer), \"Paar n.\": \"zwei zusammengehörende Dinge von gleicher oder ähnlicher Beschaffenheit\" The noun \"paar\" also names a pair, two that belong together, which numtag cannot tell from the text."
-  }
- ],
+  },
+    {"word": "Tsd.", "role": "scale_abbreviation", "value": "tausend", "source": "Wiktionary, «Tsd.» (Papers/Languages/Germanic/German/dewikt_Tsd.wikitext): \"[[Tausend]]\", \"10 ''Tsd.'' Stück\"."},
+    {"word": "Tsd", "role": "scale_abbreviation", "value": "tausend", "source": "Wiktionary, «Tsd.» (Papers/Languages/Germanic/German/dewikt_Tsd.wikitext): \"[[Tausend]]\", \"10 ''Tsd.'' Stück\". The form with no period is structural."},
+    {"word": "Mio.", "role": "scale_abbreviation", "value": "millionen", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6."},
+    {"word": "Mio", "role": "scale_abbreviation", "value": "millionen", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6. The form with no period is structural."},
+    {"word": "Mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9."},
+    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF de (common/rbnf/de.xml as shipped in unicode-rbnf 2.5.1). German counts in the long scale of this lexicon: \"Milliarde\" for 10^9, \"Billion\" for 10^12.",
     "rulesets": {

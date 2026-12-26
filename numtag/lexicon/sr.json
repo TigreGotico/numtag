@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "letter_folds": {
    "value": {
@@ -2216,8 +2216,13 @@
    "word": "desetku",
    "role": "vague_quantifier",
    "source": "Wiktionary (en), \"desetak\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-desetak.txt): \"around ten\", \"a group or collection of around ten\"; \"desetku\" is in its declension table."
-  }
- ],
+  },
+    {"word": "хиљ.", "role": "scale_abbreviation", "value": "hiljada", "source": "Unicode CLDR 47, the short compact decimal of sr (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 хиљ.\" for 10^3."},
+    {"word": "хиљ", "role": "scale_abbreviation", "value": "hiljada", "source": "Unicode CLDR 47, the short compact decimal of sr (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 хиљ.\" for 10^3. The form with no period is structural."},
+    {"word": "мил.", "role": "scale_abbreviation", "value": "miliona", "source": "Unicode CLDR 47, the short compact decimal of sr (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 мил.\" for 10^6."},
+    {"word": "млрд.", "role": "scale_abbreviation", "value": "milijardi", "source": "Unicode CLDR 47, the short compact decimal of sr (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млрд.\" for 10^9."},
+    {"word": "млрд", "role": "scale_abbreviation", "value": "milijardi", "source": "Unicode CLDR 47, the short compact decimal of sr (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млрд.\" for 10^9. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, unicode_rbnf/rbnf/sr.xml; the $(cardinal,...)$ rules of this file are in no CLDR release from 44 to 49) (scripts/cldr/sr.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {
