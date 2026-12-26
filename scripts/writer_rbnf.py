@@ -160,8 +160,8 @@ SW_REST = ("from 1001 to 9999 a last part below 100 and a hundred with nothing a
            + ": \"Elfu moja na moja|1001\"")
 SW_HUNDRED = ("«na» before a hundred with nothing after it. The evidence is a teaching book and Wikipedia, and no grammar. Simba and "
               "others 1994, Kiswahili Book for Peace Corps Tanzania, ERIC ED402737 (Papers/Languages/Niger-Congo/Bantu/Swahili/"
-              "simba1994_kiswahili_book_peace_corps_tanzania_ERIC_ED402737.pdf), p. 68: \"shilingi elfu moja na mia moja\" for prices "
-              "that add up to 1100; p. 256: \"elfu sita na mia tano\". "
+              "simba1994_kiswahili_book_peace_corps_tanzania_ERIC_ED402737.pdf), PDF page 68 (printed 60): \"shilingi elfu "
+              "moja na mia moja\" for prices that add up to 1100; PDF page 256 (printed 256): \"elfu sita na mia tano\". "
               + SW_WIKI.format(page="Elfu moja na mia moja", file="Elfu_moja_na_mia_moja") + ", on 1100. "
               + SW_WIKI.format(page="UNAMIR", file="UNAMIR") + ": \"wanajeshi elfu nne na mia tano\", \"elfu mbili na mia tano\"")
 SW_FROM_10000 = ("the CLDR rule 1000 with its comma: \"elfu kumi na moja\" is 11000, so «na» cannot stand before a last part of 1 "
@@ -188,10 +188,11 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source[, "whole_only"]) for a later variant), the scale and its reason (writer-only lexicons), word replacements
-# {CLDR word: (word, source)}, rules that replace or join the CLDR rules ("rules": {rule set: [rule with its source]}), the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text for a rule {(rule set, base value): (text, source)}, the plural categories
-# of a "$(cardinal,...)$" rule, "rulesets" {name: (source, [(base value, text) or (base value, text, radix)])}, and notes on
-# the conversion. The rules of "rulesets" are a rule set that the XML lacks, or replace the rules of an XML rule set from
-# their first base value on; a "=#,##0=;" rule at the end stops the rule set there.
+# {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text
+# for a rule {(rule set, base value): (text, source)}, the plural categories of a "$(cardinal,...)$" rule, "rulesets"
+# {name: (source, [(base value, text[, radix[, source]])])}, and notes on the conversion. The rules of "rulesets" are a rule
+# set that the XML lacks, or replace the rules of an XML rule set from their first base value on; a "=#,##0=;" rule at the
+# end stops the rule set there. With None as the source, each rule has its own and replaces or joins one rule of the XML.
 TABLE = {
     "af": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
            "scale": ("long", "«miljard» is 10^9 and «biljoen» 10^12, the long scale")},
@@ -364,13 +365,14 @@ TABLE = {
            "note": ("The cardinal with no gender is the masculine, as %spellout-numbering reads it: "
                     "\"0: =%spellout-cardinal-masculine=;\".")},
     "sw": {"cldr": 47, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
-           "rules": {
-               "spellout-cardinal": [{"value": "1000", "text": "elfu ←←[→%%thousand-rest→];", "source": SW_REST},
-                                     {"value": "10000", "radix": "1000", "text": "elfu ←←[, →→];", "source": SW_FROM_10000}],
-               "thousand-rest": [{"value": "1", "text": "' na =%spellout-cardinal=;"},
-                                 *(rule for n in range(100, 1000, 100) for rule in (
-                                     {"value": str(n), "text": "' na =%spellout-cardinal=;", "source": SW_HUNDRED},
-                                     {"value": str(n + 1), "text": "', =%spellout-cardinal=;"}))]},
+           "rulesets": {
+               "spellout-cardinal": (None, [("1000", "elfu ←←[→%%thousand-rest→];", None, SW_REST),
+                                            ("10000", "elfu ←←[, →→];", "1000", SW_FROM_10000)]),
+               "thousand-rest": ("Not a CLDR rule set. It holds the text between the thousands and the rest of a number", [
+                   ("1", "' na =%spellout-cardinal=;"),
+                   *(rule for n in range(100, 1000, 100) for rule in (
+                       (str(n), "' na =%spellout-cardinal=;", None, SW_HUNDRED),
+                       (str(n + 1), "', =%spellout-cardinal=;")))])},
            "onp_words": (r"(elfu (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))(?:,| na) (?!mia \w+ na )", SW_REST + ". " + SW_HUNDRED),
            "note": ("%spellout-ordinal writes \"wa =%spellout-cardinal=;\" from 3: the ordinal holds the particle «wa», which "
                     "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
@@ -402,17 +404,21 @@ def read_xml(lang: str) -> dict[str, list[dict]]:
                              for r in rs.iter("rbnfrule")] for rs in grouping.iter("ruleset")}
 
 
-def first_value(rules: list[tuple]) -> int:
-    return min(int(value) for value, *_ in rules if value.isdigit())
-
-
 def rule_sets(lang: str) -> dict[str, list[dict]]:
     """The rule sets of the XML with the "rulesets" of TABLE."""
     out = read_xml(lang)
-    for name, (_, rules) in TABLE[lang].get("rulesets", {}).items():
-        kept = [rule for rule in out.get(name, []) if not rule["value"].isdigit() or int(rule["value"]) < first_value(rules)]
-        out[name] = kept + [dict(zip(("value", "text", "radix"), rule)) for rule in rules]
+    for name, (why, rules) in TABLE[lang].get("rulesets", {}).items():
+        new = [{key: part for key, part in zip(("value", "text", "radix", "source"), rule) if part} for rule in rules]
+        own = {rule["value"] for rule in new}
+        kept = [rule for rule in out.get(name, []) if rule["value"] not in own
+                and (why is None or base_value(rule) < base_value(new[0]))]
+        out[name] = sorted(kept + new, key=base_value)
     return out
+
+
+def base_value(rule: dict) -> int:
+    """-1 for a special rule such as "-x"."""
+    return int(rule["value"]) if rule["value"].isdigit() else -1
 
 
 def writes_digits(text: str) -> bool:
@@ -569,22 +575,17 @@ def block(lang: str) -> dict:
     entry, xml, cldr = TABLE[lang], rule_sets(lang), read_xml(lang)
     roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
         variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
-    for name, extra in entry.get("rules", {}).items():
-        own = {rule["value"] for rule in extra}
-        kept = [rule for rule in xml.get(name, []) if rule["value"] not in own] + extra
-        xml[name] = sorted(kept, key=lambda rule: int(rule["value"]) if rule["value"].isdigit() else -1)
     names = reached(xml, roots)
     rulesets = {}
     for name in names:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
-        if name in entry.get("rules", {}):
-            source = (f"{source}; the rules with a source of their own replace or join the CLDR rules" if name in cldr
-                      else "Not a CLDR rule set. It holds the text between the thousands and the rest of a number")
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]
         if name in entry.get("rulesets", {}):
             why, rules = entry["rulesets"][name]
-            source = f"{source}. The rules from {first_value(rules)} on: {why}" if name in cldr else why
+            changed = (f". The rules from {rules[0][0]} on: {why}" if why
+                       else "; the rules with a source of their own replace or join the CLDR rules")
+            source = source + changed if name in cldr else why
         if words:
             source += ". " + "; ".join(f"«{old}» is «{new}»: {why}" for old, new, why in words)
         rulesets[name] = {"source": source, "rules": convert_rules(lang, name, xml[name])}
