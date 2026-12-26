@@ -1,5 +1,5 @@
 {
- "format_version": 43,
+ "format_version": 45,
  "settings": {
   "scale": {
    "value": "long",
@@ -410,8 +410,11 @@
    "value": 15,
    "plural": true,
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000000000000: <%spellout-cardinal-feminine< biliarë[ e >>];\""
-  }
- ],
+  },
+    {"word": "mln", "role": "scale_abbreviation", "value": "milionë", "source": "Unicode CLDR 47, the short compact decimal of sq (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln\" for 10^6."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miliarë", "source": "Unicode CLDR 47, the short compact decimal of sq (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld\" for 10^9."},
+    {"word": "bln", "role": "scale_abbreviation", "value": "bilionë", "source": "Unicode CLDR 47, the short compact decimal of sq (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bln\" for 10^12."}
+  ],
   "writer": {
     "source": "CLDR RBNF sq.xml (CLDR version 44) (scripts/cldr/sq.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {

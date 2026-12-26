@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF cy.xml (CLDR version 47), %spellout-cardinal-masculine \"1000000000: ←%spellout-cardinal-masculine-before-consonant← biliwn[ →→];\", \"1000000000000: ←%spellout-cardinal-masculine-before-consonant← triliwn[ →→];\": «biliwn» is 10^9 and «triliwn» 10^12, the short scale."},
     "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/cy.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},

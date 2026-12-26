@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `43`. Required. |
+| `format_version` | The integer `45`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 43. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 45. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -271,15 +271,16 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `hundred_multiplier`, `scale_numeral`, `scale_noun`, `ten_multiplier` | value or rank | A power of ten: "mil" is 3. A `ten_multiplier` counts tens (fi "kaksi" "kymmentä"). |
 | `ordinal_scale` | value | An ordinal scale word. `value` is the cardinal scale word that it names ("milésimo" names "mil"). |
 | `half` | none | The word for a half ("meio"). |
+| `scale_abbreviation` | value | A short scale word ("Mio."). `value` is the scale word that it names ("millionen"). It reads only right behind digits, glued or after one space, so it is no number alone. An entry with a final period also takes the period of the text. It reads as `word` writes it, and in any case beside a currency sign: "$3BN" is 3 billion and "2 BN" is 2, a battalion. It reads only `word`, `role`, `source`, `value` and `beside_currency`. |
 | `ordinal_ending`, `ordinal_prefix`, `denominator_prefix` | none | A piece that makes the cardinal before it an ordinal, the cardinal after it an ordinal, or the cardinal after it a denominator. |
 | `ordinal_suffix` | none | A suffix after digits ("º", "st"). It reads only `word`, `role`, `source`, `gender`, `after` and `cased`. |
 | `vague_quantifier` | none | A word that states an amount with no exact number ("several"). It reads only `word`, `role`, `source`, `ambiguous`, `not_after` and `silent`. |
 
-The loader reads an entry that holds `scale_of` after all other entries, because it takes its power of ten from that scale word. It reads `ordinal_scale` entries after all other entries for the same reason.
+The loader reads an entry that holds `scale_of` after all other entries, because it takes its power of ten from that scale word. It reads `ordinal_scale` and `scale_abbreviation` entries after all other entries for the same reason.
 
 A scale role holds `value`, the exponent of ten, or `rank`. When both are present, `value` wins.
 
-Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) reads `stems`, `excluded_forms`, `ambiguous_forms`, `weak_forms`, `ordinal`, `final`, `gender`, `plural`, `ambiguous` and `part`. The roles that give a value read more keys. The table below names each key, its type, its default and its effect.
+Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and `vague_quantifier`) reads `stems`, `excluded_forms`, `ambiguous_forms`, `weak_forms`, `ordinal`, `final`, `gender`, `plural`, `ambiguous` and `part`. The roles that give a value read more keys. The table below names each key, its type, its default and its effect.
 
 | Key | Type | Default | What the engine does | Example |
 |---|---|---|---|---|
@@ -326,6 +327,7 @@ Every role that makes forms (all but `ordinal_suffix` and `vague_quantifier`) re
 | `count` | string | `""` | On a scale word: the count that the form holds. The dual ar "ألفان" is 2 × 10^3. | ar: `{"word": "ألفان", "role": "scale_numeral", "count": "2"}` |
 | `after` | list of digit strings | none | On an `ordinal_suffix`: the only numbers that the suffix follows. fr "er" lists "1", so "1er" is the 1st and "3er" is 3 and a word. Without it, the suffix follows any number. | fr-FR: `{"word": "er", "role": "ordinal_suffix", "after": ["1"]}` |
 | `cased` | boolean | `false` | On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
+| `beside_currency` | boolean | `false` | On a `scale_abbreviation`: the word is also a unit, so it reads only beside a currency sign. A single letter after a sign must touch the digits. "£3m" is 3 million, and "3m" and "£3 m" are 3. | en: `{"word": "m", "role": "scale_abbreviation", "value": "million", "beside_currency": true}` |
 | `not_after` | list of strings | none | On a `vague_quantifier`: a word that, right before the phrase, makes it no vague quantity. en "many" after "how" asks for a number. |
 | `silent` | boolean | `false` | On a `vague_quantifier`: the word takes the place of a count before a scale word, but `tag_vague_quantities` does not report it, because it states an exact amount. eo "duona" is a half. |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |

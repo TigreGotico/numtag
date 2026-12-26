@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
   "extends": "sr",
   "writer": {
     "source": "The writer block of numtag/lexicon/sr.json with each letter in the script of sr-Latn. Wikipedia (en), \"Serbian Cyrillic alphabet\", oldid 1380570209 (Papers/Languages/Slavic/Serbo-Croatian/wikipedia_en_serbian_cyrillic_alphabet.wikitext): \"Serbian Cyrillic and Gaj’s Latin alphabet have a one-to-one correspondence. The Latin digraphs Lj, Nj, and Dž are treated as single letters\", with the Latin letter of each Cyrillic letter in its table. CLDR RBNF sr.xml (unicode_rbnf 2.5.2, unicode_rbnf/rbnf/sr.xml; the $(cardinal,...)$ rules of this file are in no CLDR release from 44 to 49) (scripts/cldr/sr.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". CLDR RBNF has no fraction rules, so the block has no fraction reading",

@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field, fields, replace
 from enum import Enum
@@ -33,9 +34,11 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 43
+FORMAT_VERSION = 45
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
+# A word in the text of a writer rule.
+WRITTEN_WORD = re.compile(r"[^\W\d_]+")
 # The cue classes that need no word list.
 BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@word", "@end")
 
@@ -102,6 +105,16 @@ class Cue:
     then: str
     starts: bool = False
     words: frozenset[str] | None = None
+
+
+@dataclass(frozen=True)
+class ScaleAbbreviation:
+    """A short scale word: ``word`` as its source writes it, and the scale word ``named`` that it stands for. In another
+    case it reads only beside a currency sign: "$3BN", but "2 BN" is a battalion."""
+    word: str
+    named: str
+    # It reads only with a currency sign beside it or beside its digits: "£3m", not "3m".
+    beside_currency: bool = False
 
 
 @dataclass(frozen=True)
@@ -479,6 +492,10 @@ class Lexicon:
     age_nouns: frozenset[str] = _words("age_noun", default=[])
     # "mwaka" in "mwaka wa 1984": after it and an ordinal particle, a number of four digits or more names a year.
     year_nouns: frozenset[str] = _words("year_noun", default=[])
+    # The powers of ten of the scale words that the writer of the language uses.
+    written_scales: frozenset[int] = frozenset()
+    # The powers of ten whose scale word has a dual: ar "مليونان" is two million.
+    dual_scales: frozenset[int] = frozenset()
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -559,6 +576,8 @@ class Lexicon:
     # folded words of each phrase, and whether the phrase is also an ordinary
     # noun or adverb.
     vague_quantifiers: dict[tuple[str, ...], bool] = field(default_factory=dict)
+    # The short scale words that read behind digits ("Mio." in "3 Mio."), by their folded form.
+    scale_abbreviations: dict[str, tuple[ScaleAbbreviation, ...]] = field(default_factory=dict)
     # "how" in "how many": the folded words that, right before a vague phrase,
     # make it no vague quantity.
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
@@ -953,6 +972,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
+    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency")),
     "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
@@ -1276,6 +1296,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 for w in words[name]}
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
+    abbreviations: defaultdict[str, list[ScaleAbbreviation]] = defaultdict(list)
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
     vague_silent: set[tuple[str, ...]] = set()
 
@@ -1300,9 +1321,9 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             for form in sorted(script.lexicon_forms(word)):
                 readings.setdefault(fold(form), []).append(reading)
 
-    # Ordinal scale words and denominators that name a scale word ("scale_of")
-    # come last: each takes its power of ten from the cardinal scale word.
-    entries = sorted(data["entries"], key=lambda e: e["role"] == "ordinal_scale" or "scale_of" in e)
+    # Ordinal and short scale words, and denominators that name a scale word ("scale_of"),
+    # come last: each needs the cardinal scale word.
+    entries = sorted(data["entries"], key=lambda e: e["role"] in ("ordinal_scale", "scale_abbreviation") or "scale_of" in e)
     for spec in entries:
         role = spec["role"]
         facts = {key: frozenset(value) if isinstance(value, list) else value
@@ -1337,6 +1358,11 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 suffix_after[fold(spec["word"])] = frozenset(spec["after"])
             if spec.get("cased", False):
                 suffix_cased[fold(spec["word"])] = spec["word"]
+        elif role == "scale_abbreviation":
+            if not any(e.role in ("scale_numeral", "scale_noun") for e in readings.get(fold(script.fold(spec["value"])), ())):
+                raise ValueError(f"{lang}: {spec['word']!r} names {spec['value']!r}, which is no scale word")
+            abbreviations[fold(script.fold(spec["word"]))].append(ScaleAbbreviation(
+                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False)))
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
@@ -1346,6 +1372,10 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 vague_not_after[phrase] = frozenset(fold(w) for w in spec["not_after"])
         else:
             raise ValueError(f"{lang}: unknown role {role!r} for {spec['word']!r}")
+
+    # A word that only the reader knows does not count: eu reads "miliar" and writes "mila milioi".
+    written = {fold(script.fold(w)) for ruleset in (data.get("writer") or {}).get("rulesets", {}).values()
+               for rule in ruleset["rules"] for w in WRITTEN_WORD.findall(rule["text"])}
 
     return Lexicon(
         lang=lang, scale=scale,
@@ -1362,12 +1392,15 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_cased=suffix_cased,
         clock_before=frozenset(words["clock_before"] + words["clock_abbreviation"]),
         ambiguous_words=frozenset(ambiguous_words),
+        written_scales=frozenset(e.exponent for w in written for e in readings.get(w, ()) if e.role in SCALE_ROLES),
+        dual_scales=frozenset(e.exponent for es in readings.values() for e in es if e.role in SCALE_ROLES and e.count == "2"),
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
         script=script,
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
         vague_quantifiers=vague_quantifiers,
+        scale_abbreviations={word: tuple(forms) for word, forms in abbreviations.items()},
         vague_not_after=vague_not_after,
         vague_silent=frozenset(vague_silent),
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),

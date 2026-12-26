@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sl renders 10^9 as \"ena milijarda\" and 10^12 as \"en bilijon\": Slovene counts in the long scale."},
     "group_mark": {"value": ".", "source": "CLDR common/main/sl.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot."},
@@ -1213,7 +1213,12 @@
     {"word": "ducate", "role": "collective", "value": "12", "plural": true, "source": "Wiktionary (en), \"ducat\": \"dozen, 12\"; the plural forms."},
     {"word": "tisoču", "role": "scale_numeral", "value": 3, "source": "Wiktionary (en), \"tisoč\": a form in its declension table."},
     {"word": "tisočema", "role": "scale_numeral", "value": 3, "plural": true, "source": "Wiktionary (en), \"tisoč\": a form in its declension table."},
-    {"word": "tisočev", "role": "scale_numeral", "value": 3, "plural": true, "source": "Wiktionary (en), \"tisoč\": a form in its declension table."}
+    {"word": "tisočev", "role": "scale_numeral", "value": 3, "plural": true, "source": "Wiktionary (en), \"tisoč\": a form in its declension table."},
+    {"word": "tis.", "role": "scale_abbreviation", "value": "tisoč", "source": "Unicode CLDR 47, the short compact decimal of sl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tis.\" for 10^3."},
+    {"word": "mio.", "role": "scale_abbreviation", "value": "milijonov", "source": "Unicode CLDR 47, the short compact decimal of sl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mio.\" for 10^6."},
+    {"word": "mio", "role": "scale_abbreviation", "value": "milijonov", "source": "Unicode CLDR 47, the short compact decimal of sl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mio.\" for 10^6. The form with no period is structural."},
+    {"word": "mrd.", "role": "scale_abbreviation", "value": "milijard", "source": "Unicode CLDR 47, the short compact decimal of sl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9."},
+    {"word": "mrd", "role": "scale_abbreviation", "value": "milijard", "source": "Unicode CLDR 47, the short compact decimal of sl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF sl (common/rbnf/sl.xml, unicode-org/cldr c0b65ae; knowledge/wiki/audits/numtag/issue-fixes/review-batch-195-213-evidence/sources/sl/cldr-sl.xml); sl.wikipedia, «N (število)» (Papers/Languages/Slavic/Slovene/numerals/sl-wikipedia-number-articles.txt); sl.wikipedia, «Števnik» (Papers/Languages/Slavic/Slovene/numerals/sl-wikipedia-stevnik.wikitext). Slovene counts in the long scale of this lexicon: \"milijarda\" for 10^9, \"bilijon\" for 10^12, up to \"bilijarda\".",

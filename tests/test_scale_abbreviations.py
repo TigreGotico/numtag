@@ -1,0 +1,111 @@
+"""Short scale words behind digits: "3 Mio." is 3 x 10^6. The forms are the short compact decimals of Unicode CLDR 47."""
+import pytest
+
+from helpers import sure
+from numtag import Scale, numbers_to_digits, tag_numbers
+
+
+@pytest.mark.parametrize("text, lang, found, value", [
+    ("Sales rose to $3bn.", "en", "3bn", "3000000000"), ("7 bn people", "en", "7 bn", "7000000000"),
+    ("a $1.5tn plan", "en", "1.5tn", "1500000000000"), ("it cost £3m", "en", "3m", "3000000"), ("$250k a year", "en", "250k", "250000"),
+    ("raised $3M", "en", "3M", "3000000"), ("€2B in sales", "en", "2B", "2000000000"),
+    ("Es kostet 3 Mio. Euro.", "de", "3 Mio.", "3000000"), ("3,5 Mrd. Euro", "de", "3,5 Mrd.", "3500000000"),
+    ("20 Tsd. Stück", "de", "20 Tsd.", "20000"), ("3 Mio Euro", "de", "3 Mio", "3000000"), ("$3BN", "en", "3BN", "3000000000"), ("5 mrd. forint", "hu", "5 mrd", "5000000000"), ("5 Mrd. Euro", "lb", "5 Mrd.", "5000000000"),
+    ("Costa 5 mln di euro.", "it", "5 mln", "5000000"), ("2,5 Mld di euro", "it", "2,5 Mld", "2500000000"),
+    ("2 mln. euro", "nl", "2 mln.", "2000000"), ("4 mld euro", "nl", "4 mld", "4000000000"),
+    ("5 mio. kr.", "da", "5 mio.", "5000000"), ("2 mia. kroner", "da", "2 mia.", "2000000000"),
+    ("5 mill. kroner", "nb", "5 mill.", "5000000"), ("3 mn kronor", "sv", "3 mn", "3000000"), ("4 md kronor", "sv", "4 md", "4000000000"),
+    ("5 milj. euroa", "fi", "5 milj.", "5000000"), ("5 mln eurot", "et", "5 mln", "5000000"),
+    ("5 mlrd. eurų", "lt", "5 mlrd.", "5000000000"), ("5 milj. eiro", "lv", "5 milj.", "5000000"),
+    ("5 mil. lei", "ro", "5 mil.", "5000000"), ("5 млн. лева", "bg", "5 млн.", "5000000"), ("1 хил. лева", "bg", "1 хил.", "1000"), ("5 mil. eura", "hr", "5 mil.", "5000000"),
+    ("5 mio. evrov", "sl", "5 mio.", "5000000"), ("5 млрд динара", "sr", "5 млрд", "5000000000"),
+    ("5 Mrd forint", "hu", "5 Mrd", "5000000000"), ("5 Mn TL", "tr", "5 Mn", "5000000"), ("5 mln manat", "az", "5 mln", "5000000"),
+    ("5 jt rupiah", "id", "5 jt", "5000000"), ("5 mln lekë", "sq", "5 mln", "5000000"),
+    ("5 mln zł", "pl", "5 mln", "5000000"), ("20 tys. osób", "pl", "20 tys.", "20000"), ("5 млн рублей", "ru", "5 млн", "5000000"),
+    ("20 тыс. человек", "ru", "20 тыс.", "20000"), ("1,5 млрд гривень", "uk", "1,5 млрд", "1500000000"),
+    ("5 mld. Kč", "cs", "5 mld.", "5000000000"), ("5 mil. eur", "sk", "5 mil.", "5000000"),
+    ("R$ 3 mi", "pt-BR", "3 mi", "3000000"), ("R$ 3 bi", "pt-BR", "3 bi", "3000000000"), ("2 K€", "fr", "2 K", "2000"), ("3 m €", "es", "3 m", "3000000"), ("3 M€", "es", "3 M", "3000000"),
+    ("3 M€ d'aide", "fr", "3 M", "3000000"), ("5 Md d'euros", "fr", "5 Md", "5000000000"),
+])
+def test_a_short_scale_word_multiplies_the_digits_before_it(text, lang, found, value):
+    assert sure(text, lang) == [(found, value, 1.0)]
+
+
+@pytest.mark.parametrize("text, lang, value", [
+    # three metres, a run of five kilometres, five miles, a tonne, a ton, a motorway, a capital M in a size
+    ("3m", "en", "3"), ("3 m", "en", "3"), ("a board of 3 m", "en", "3"), ("a 5k run", "en", "5"), ("3 t of coal", "en", "3"),
+    ("5 tn of steel", "en", "5"), ("$3 m", "en", "3"), ("3 m", "de", "3"), ("3 m", "fr", "3"), ("3 M", "es", "3"),
+    ("5 mi", "pt-BR", "5"), ("5 mil", "cs", "5"), ("5 mil.", "cs", "5"), ("5 mil", "sk", "5"), ("5 тис", "uk", "5"),
+    ("3 εκ.", "el", "3"), ("5 χιλ.", "el", "5"), ("3 Bio", "de", "3"), ("3 bnm", "en", "3"), ("3-Mio", "de", "3"),
+])
+def test_a_unit_is_no_scale_word(text, lang, value):
+    assert [v for _, v, _ in sure(text, lang)] == [value]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("a 3m $5 cable", ["3", "5"]), ("5 € 3m cable", ["5", "3"]), ("5M€ 3m cable", ["5000000", "3"]), ("five € 3m cable", ["5", "3"]),
+    ("a 3m £ 1.50 cable", ["3", "1.5"]), ("five £3m houses", ["5", "3000000"]), ("the € 3m house", ["3000000"])])
+def test_the_currency_sign_of_another_number_makes_no_scale_word(text, values):
+    assert [v for _, v, _ in sure(text, "en")] == values
+
+
+@pytest.mark.parametrize("text, lang", [("Mio.", "de"), ("Mia kommt", "de"), ("mln", "it"), ("bn", "en"), ("Euro Mrd.", "de")])
+def test_a_short_scale_word_alone_is_no_number(text, lang):
+    assert tag_numbers(text, lang) == []
+
+
+def test_the_word_after_the_period_starts_a_new_number():
+    assert sure("Es kostet 3 Mio. Zwei Leute zahlen.", "de") == [("3 Mio.", "3000000", 1.0), ("Zwei", "2", 1.0)]
+    assert sure("2 Mrd. 300 Mio.", "de") == [("2 Mrd.", "2000000000", 1.0), ("300 Mio.", "300000000", 1.0)]
+
+
+def test_the_short_word_follows_the_number_scale():
+    assert [m.value for m in tag_numbers("$3bn", "en", scale=Scale.LONG)] == ["3000000000000"]
+
+
+def test_numbers_to_digits_takes_the_period():
+    assert numbers_to_digits("Es kostet 3 Mio. Euro", "de") == "Es kostet 3000000 Euro"
+    assert numbers_to_digits("$3bn", "en") == "$3000000000"
+
+
+# A length, a run, a television, a cable, a street, a phone, a ton: a unit or a name behind a digit, with and without a price.
+@pytest.mark.parametrize("text, lang, values", [
+    ("5 t of coal", "en", ["5"]), ("a truck of 5 t costs $900", "en", ["5", "900"]), ("$900 for 5 t of coal", "en", ["900", "5"]),
+    ("a 10 k run", "en", ["10"]), ("the 10k run costs $20", "en", ["10", "20"]), ("$20 for a 10 k run", "en", ["20", "10"]),
+    ("the 10k $20 run", "en", ["10", "20"]), ("a 4 K TV", "en", ["4"]), ("a $300 4K TV", "en", ["300", "4"]),
+    ("a 4K € 300 TV", "en", ["4", "300"]), ("2 M cable", "en", ["2"]), ("$5 for the 2 M cable", "en", ["5", "2"]),
+    ("7 B Street", "en", ["7"]), ("Flat 7B, $900 a month", "en", ["7", "900"]), ("I paid $900 at 7 B Street", "en", ["900", "7"]),
+    ("the Mi 5 phone", "en", ["5"]), ("the Mi 5 for $200", "en", ["5", "200"]), ("a 5 mi run", "en", ["5"]),
+    ("el cable de 2 M", "es", ["2"]), ("el cable de 2 M por 5 €", "es", ["2", "5"]), ("5 € el cable de 2 M", "es", ["5", "2"]),
+    ("o Mi 5 por R$ 900", "pt-BR", ["5", "900"]), ("5 mi de corrida", "pt-BR", ["5"]), ("R$ 20 por 5 mi", "pt-BR", ["20", "5"]),
+    ("la télé 4K à 300 €", "fr", ["4", "300"]), ("le câble de 2 M à 5 €", "fr", ["2", "5"]), ("5 € les 2 M", "fr", ["5", "2"]),
+    ("das Kabel mit 2 M für 5 €", "de", ["2", "5"]), ("der 4K Fernseher", "de", ["4"]), ("das Mi 5", "de", ["5"]),
+    ("Klokken 3 Mia ringer", "da", ["3"]), ("Klokka 3 Bill.", "nb", ["3"]), ("5 tn stål", "da", ["5"]),
+    ("5 t čelika", "hr", ["5"]), ("5 т угля", "ru", ["5"]), ("5 t kömür", "tr", ["5"]), ("5 Tn yük", "tr", ["5"]),
+])
+def test_a_unit_or_a_name_behind_a_digit_stays_out(text, lang, values):
+    assert [v for _, v, _ in sure(text, lang)] == values
+
+
+# A square metre, a battalion, a meganewton, a neighbourhood of a rukun tetangga, a phone, a twin turbo.
+@pytest.mark.parametrize("text, lang, values", [
+    ("€15m2 tiles", "en", ["15"]), ("tiles at £25m² or £20m2", "en", ["25", "20"]), ("$3b2b", "en", ["3"]), ("3bn2", "en", ["3"]),
+    ("the 2 Bn Parachute Regiment", "en", ["2"]), ("1 Bn Royal Welsh and 3 Bn Royal Scots", "en", ["1", "3"]), ("2 BN, 5th Marines", "en", ["2", "5"]),
+    ("bron bär 5 MN last", "sv", ["5"]), ("kuvvet 3 MN", "tr", ["3"]), ("ils sont 21 MDS", "fr", ["21"]), ("RT 5 RB 3", "id", ["5", "3"]),
+    ("Amarok 2.0 bi turbo", "pt-BR", ["2"]), ("ganhou 2 bi mundiais", "pt-BR", ["2"]),
+])
+def test_another_use_of_the_letters_is_no_scale_word(text, lang, values):
+    assert [v for _, v, _ in sure(text, lang)] == values
+
+
+def test_a_sign_before_a_decimal_point_belongs_to_the_next_number():
+    assert sure("a 3m £.50 cable", "en")[0] == ("3", "3", 1.0)
+
+
+def test_md_is_the_roman_number_only():
+    assert sure("le 21 MD", "fr")[0] == ("21", "21", 1.0)
+
+
+def test_the_danish_short_word_reads_in_lower_case():
+    assert sure("3 mia kr", "da") == [("3 mia", "3000000000", 1.0)]
+    assert sure("3 bill. kr", "nb") == [("3 bill.", "3000000000000", 1.0)]

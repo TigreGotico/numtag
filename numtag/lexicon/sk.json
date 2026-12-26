@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF sk renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Slovak counts in the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 753: \"nula pätín\" is 0/5, as \"päť pätín\" is 5/5. A count of a thousand or more reads the same way."},
@@ -932,7 +932,11 @@
     {"word": "stám", "role": "hundred", "value": "100", "source": "Wiktionary (en), \"sto\": a form in its declension table."},
     {"word": "tisíca", "role": "scale_numeral", "value": 3, "source": "Wiktionary (en), \"tisíc\": a form in its declension table."},
     {"word": "tisícu", "role": "scale_numeral", "value": 3, "source": "Wiktionary (en), \"tisíc\": a form in its declension table."},
-    {"word": "tisícami", "role": "scale_numeral", "value": 3, "plural": true, "source": "Wiktionary (en), \"tisíc\": a form in its declension table."}
+    {"word": "tisícami", "role": "scale_numeral", "value": 3, "plural": true, "source": "Wiktionary (en), \"tisíc\": a form in its declension table."},
+    {"word": "tis.", "role": "scale_abbreviation", "value": "tisíc", "source": "Unicode CLDR 47, the short compact decimal of sk (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tis.\" for 10^3."},
+    {"word": "mil.", "role": "scale_abbreviation", "value": "miliónov", "source": "Unicode CLDR 47, the short compact decimal of sk (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mil.\" for 10^6."},
+    {"word": "mld.", "role": "scale_abbreviation", "value": "miliárd", "source": "Unicode CLDR 47, the short compact decimal of sk (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miliárd", "source": "Unicode CLDR 47, the short compact decimal of sk (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF sk (common/rbnf/sk.xml, unicode-org/cldr c0b65ae; scripts/cldr/sk.xml); Pravidlá slovenského pravopisu (JÚĽŠ SAV, 3rd ed., 2000; Papers/Languages/Slavic/psp2000_pravidla_slovenskeho_pravopisu.pdf); Dvonč et al., Morfológia slovenského jazyka (1966), p. 226-342 (Papers/Languages/Slavic/dvonc_et_al1966_morfologia_slovenskeho_jazyka_lq.pdf). Slovak counts in the long scale: «miliarda» for 10^9, «bilión» for 10^12, «biliarda» for 10^15.",
