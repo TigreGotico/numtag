@@ -10,7 +10,7 @@ see: getting-started.md, limits.md, api.md
 
 numtag finds every number in a text and gives its exact words, its character span and its exact value.
 
-![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, lv at 98.9 %, pt-BR at 98.9 %.](img/share.png)
+![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of the gold sentences of a language that numtag reads right. [benchmarks.md](benchmarks.md) tells how strong this evidence is.
 

@@ -14,7 +14,7 @@ Each row is one lexicon in `numtag/lexicon/`. A lexicon reads cardinals when it 
 
 `img/plot_coverage.py` makes this figure from `numtag/lexicon/*.json`.
 
-![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, lv at 98.9 %, pt-BR at 98.9 %.](../img/share.png)
+![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -82,7 +82,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `lb` | yes | yes | yes | yes | 209 | 209 | 100.0% | [lb.md](lb.md) |
 | `lo` | no reader | no | no | yes | - | - | - |  |
 | `lt` | yes | yes | yes | yes | 167 | 167 | 100.0% | [baltic.md](baltic.md) |
-| `lv` | yes | yes | yes | yes | 186 | 184 | 98.9% | [baltic.md](baltic.md) |
+| `lv` | yes | yes | yes | yes | 191 | 189 | 99.0% | [baltic.md](baltic.md) |
 | `ms` | yes | yes | yes | yes | 162 | 161 | 99.4% | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | `mt` | yes | yes | yes | yes | 185 | 182 | 98.4% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `mwl` | yes | yes | yes | yes | 173 | 173 | 100.0% | [ibero.md](ibero.md) |
@@ -100,7 +100,7 @@ The leader languages come first, each named by its full tag and the lexicon that
 | `sr` | yes | yes | yes | yes | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
-| `sw` | yes | yes | yes | yes | 183 | 183 | 100.0% | [sw.md](sw.md) |
+| `sw` | yes | yes | yes | yes | 194 | 194 | 100.0% | [sw.md](sw.md) |
 | `th` | no reader | no | no | yes | - | - | - |  |
 | `tr` | yes | yes | yes | yes | 192 | 192 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |

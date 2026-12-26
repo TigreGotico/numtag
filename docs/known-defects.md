@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-337 strict xfails name 128 open issues.
+334 strict xfails name 128 open issues.
 
 ### acw
 
@@ -461,8 +461,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
-| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `divi ar pus` | `[('divi ar pus', '2.5', 'fraction')]` | `[('divi', '2', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pus` |
-| [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `sešus ar pusi gadus` | `[('sešus ar pusi', '6.5', 'fraction')]` | `[('sešus', '6', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_half_with_ar_pusi` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `viens vesels un trīs ceturtdaļas` | `[('viens vesels un trīs ceturtdaļas', '1.75', 'fraction')]` | `[('viens', '1', 'cardinal'), ('trīs ceturtdaļas', '0.75', 'fraction')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_mixed_number_with_vesels` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `5 simts eiro` | `[('5 simts', '500', 'cardinal')]` | `[('simts', '100', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_digits_before_simts` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `miljonu divsimt piecdesmit tūkstošu` | `[('miljonu divsimt piecdesmit tūkstošu', '1250000', 'cardinal')]` | `[('divsimt piecdesmit tūkstošu', '250000', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_miljonu_before_a_longer_count_of_a_scale_word` |
@@ -626,11 +624,10 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `nyumba ya nne` | `[('ya nne', '4', 'ordinal')]` | `[('nne', '4', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_cardinal_after_ya_and_a_noun_is_an_ordinal` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `moja wa tatu` | `[('moja wa tatu', '1/3', 'fraction')]` | `[('moja', '1', 'cardinal'), ('wa tatu', '3', 'ordinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_third_is_a_fraction` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `mia 5` | `[('mia 5', '500', 'cardinal')]` | `[('mia', '100', 'cardinal'), ('5', '5', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_the_hundred_word_takes_a_count_in_digits` |
-| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `robo tatu` | `[('robo tatu', '0.75', 'fraction')]` | `[('tatu', '3', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_three_quarters` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `milioni tisa, tisa (the last of 3 calls)` | `[[('elfu kumi, moja', '10001', 'cardinal')], [('elfu ishirini, tano', '20005', 'cardinal')], [('milioni tisa, tisa', '9000009', 'cardinal')]]` | `[[('elfu kumi', '10000', 'cardinal'), ('moja', '1', 'cardinal')], [('elfu ishirini', '20000', 'cardinal'), ('tano', '5', 'cardinal')], [('milioni tisa', '900000 …` | `tests/test_grammar_sw.py::TestLargerNumbers::test_a_comma_before_a_last_part_below_100_reads_back` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `wastani wa tano` | `[('tano', '5', 'cardinal')]` | `[('wa tano', '5', 'ordinal')]` | `tests/test_grammar_sw.py::TestOrdinalAfterYa::test_an_average_is_an_amount` |
 
 ### tr
 

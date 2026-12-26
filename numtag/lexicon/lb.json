@@ -1,5 +1,5 @@
 {
-  "format_version": 40,
+  "format_version": 41,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF lb (scripts/cldr/lb.xml), %spellout-numbering: \"1000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Milliard}other{Milliarden})$[ →→]\", \"1000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Billioun}other{Billiounen})$[ →→]\""},
     "group_mark": {"value": ".", "source": "D'Lëtzebuerger Orthografie (CPLL and ZLS, 2019, 6th printing 2024; Papers/Languages/Germanic/Luxembourgish/cpll_zls2019_d_letzebuerger_orthografie_6oplo2024.pdf), § 10.5.2, p. 94: \"Bei Zuelen deelt de Komma den Dezimaldeel of vun der ganzer Zuel\" (\"3,25\"); \"Fir d’Dausendertrennung gëtt fir eng besser Liesbarkeet e Sputt oder e Punkt geholl; dës Trennung ass fakultativ\": \"100 000 oder 100.000 oder 100000\""},
@@ -39,7 +39,6 @@
     "minus_idioms": {"value": [], "source": "No idiom puts \"minus\" before a positive number."},
     "article_one": {"value": ["en", "e", "eng", "engem", "enger", "een", "ee"], "source": "The indefinite article and the numeral 1 share forms: LOD, declension tables (Papers/Languages/Germanic/Luxembourgish/lod_2026-12-18_numerals_tab_excerpt.xml), «een»: \"een\", \"eng\", \"engem\", \"enger\"; LOD (Lëtzebuerger Online Dictionnaire, open data of 2026-12-18; Papers/Languages/Germanic/Luxembourgish/lod_2026-12-18_numerals_art_excerpt.xml), «en»: \"fréier war a villen Dierfer e Mëller\""},
     "number_name": {"value": ["e puer"], "source": "LOD (Lëtzebuerger Online Dictionnaire, open data of 2026-12-18; Papers/Languages/Germanic/Luxembourgish/lod_2026-12-18_numerals_art_excerpt.xml), «puer»: \"bei der Organisatioun hunn e puer Veräiner zesummegewierkt\": the article before \"puer\" is no count"},
-    "and_a_half": {"value": ["an en halleft", "an eng hallef", "an en hallwen", "an en hallwe"], "source": "lb.wikipedia (Papers/Languages/Germanic/Luxembourgish/lbwiki_2026-12-25_fractions_and_scale_words.txt), «Angola»: \"huet zwee an en halleft Joerzéngt gedauert\"; the other forms: LOD, declension tables (Papers/Languages/Germanic/Luxembourgish/lod_2026-12-18_numerals_tab_excerpt.xml), «hallef»"},
     "of": {"value": [], "source": "Luxembourgish has no such word in its numbers."},
     "fraction_of": {"value": [], "source": "Luxembourgish has no such word in its numbers."},
     "denominator_particle": {"value": [], "source": "Luxembourgish has no such word in its numbers."},
