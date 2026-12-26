@@ -33,7 +33,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 43
+FORMAT_VERSION = 44
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.

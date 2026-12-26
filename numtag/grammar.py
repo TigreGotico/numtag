@@ -1757,8 +1757,10 @@ class Grammar:
         more is the whole that the part is taken of. Where the orthography joins a
         small count to the thousand, a small count that stands apart counts the
         parts alone."""
-        # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``
-        if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners) and self.small(i - 2)):
+        # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
+        # "öt és | ezer harmad" is 5 and 1000/3
+        if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
+                  and any(run[-1].end > i for run in self.cardinals(i - 2))):
             return []
         start = i
         while start and self.tokens[start].links_to_previous():

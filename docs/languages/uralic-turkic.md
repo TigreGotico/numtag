@@ -115,8 +115,8 @@ These counts stay apart:
 - A count with a joiner word in it, which leaves the mixed number.
 - A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
 - A count before a part word after punctuation.
-- A count of 1000 or more before a part word that is also a common noun, as "század" (century) or "desetina".
-- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr"; sv, nb and nn "år").
+- A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250.
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, nb and nn "år", each in all its forms).
 - A count of 1000 or more before a half that is an adjective before its noun. Swedish "tusen halva priser" has no 500 in it.
 - With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)).
 

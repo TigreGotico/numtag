@@ -58,6 +58,13 @@ def test_in_a_sentence(lang, text, expected):
     ("sv", "den tusende delen", [("tusende", "1000")]),
     ("de", "Im Jahr zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
     ("sv", "år tvåtusen tredjedelar", [("tvåtusen", "2000")]),
+    ("de", "des Jahres zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("de", "seit den Jahren zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("de", "anno zweitausend Drittel der Stimmen", [("zweitausend", "2000")]),
+    ("sv", "året tvåtusen tredjedelar av rösterna", [("tvåtusen", "2000")]),
+    ("sv", "åren tvåtusen tredjedelar", [("tvåtusen", "2000")]),
+    ("nb", "årene to tusen tredjedeler", [("to tusen", "2000")]),
+    ("nn", "åra to tusen tredjedelar", [("to tusen", "2000")]),
 ])
 def test_what_stays_apart(lang, text, expected):
     assert read(text, lang) == expected
@@ -73,3 +80,21 @@ def test_what_stays_apart(lang, text, expected):
 def test_a_joined_count_or_a_million_reads_back(lang, count):
     text = spell(f"{count}/7", lang)[0].text
     assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, 7))]
+
+
+@pytest.mark.parametrize("lang, text", [
+    ("hu", "öt és ezer harmad"), ("fi", "viisi ja tuhat kolmasosaa"), ("et", "viis ja tuhat kolmandikku"),
+    ("sk", "päť a tisíc tretín"), ("hr", "pet i tisuću trećina")])
+def test_a_mixed_number_with_a_thousand_parts(lang, text):
+    # 5 + 1000/3
+    assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(1015, 3))]
+
+
+@pytest.mark.parametrize("lang, text", [("fi", "viisi ja nolla kolmasosaa"), ("sk", "päť a nula tretín")])
+def test_a_mixed_number_with_no_parts(lang, text):
+    assert read(text, lang) == [(text, "5")]
+
+
+def test_a_count_with_a_joiner_inside_is_not_cut():
+    # 22000, not 20 + 2000/3
+    assert ("dvadeset i dvije tisuće", "22000") in read("dvadeset i dvije tisuće trećina", "hr")

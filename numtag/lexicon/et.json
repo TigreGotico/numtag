@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "long", "source": "CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000: \"üks biljon\"; CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000000: \"üks biljard\": 'biljon' is 10^12, a million millions, so Estonian counts in the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. Rehemaa, Arvukirjutus (EKI, 2020) p. 45 and EKK 2020 O 43 p. 103 write the count and the part word apart, \"kakskümmend viis nelja tuhande seitsmesaja kolmekümne kaheksandikku\"; numtag issues 774 and 816 give the counts zero and 1001."},
