@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 43,
  "settings": {
   "scale": {
    "value": "long",
@@ -64,6 +64,73 @@
     "mitja"
    ],
    "source": "AVL, Gramàtica normativa valenciana: \"Les quatre i mitja\" (Papers/Languages/Iberian/Catalan/avl_gramatica_normativa_valenciana.txt)."
+  },
+  "cue_singular_determiner": {
+   "value": [
+    "un",
+    "el",
+    "al",
+    "del",
+    "pel",
+    "aquest",
+    "aquell",
+    "cap",
+    "algun",
+    "qualsevol",
+    "cada",
+    "meu",
+    "teu",
+    "seu",
+    "nostre",
+    "vostre"
+   ],
+   "source": "Structural: masculine singular determiners and possessives."
+  },
+  "cue_singular_noun": {
+   "value": [
+    "correu",
+    "missatge",
+    "esdeveniment",
+    "recordatori",
+    "enregistrament",
+    "contacte",
+    "element",
+    "document",
+    "fitxer",
+    "projecte",
+    "compte",
+    "usuari",
+    "vídeo",
+    "àlbum",
+    "disc",
+    "llibre",
+    "telèfon",
+    "mòbil",
+    "ordinador",
+    "robot",
+    "aparell",
+    "dispositiu",
+    "endoll",
+    "cotxe",
+    "producte",
+    "model",
+    "article",
+    "règim",
+    "sistema",
+    "programa",
+    "client",
+    "veí",
+    "amic",
+    "company",
+    "treball",
+    "calendari",
+    "horari",
+    "grup",
+    "restaurant",
+    "any",
+    "món"
+   ],
+   "source": "Structural: common masculine nouns with a plural of another form. A noun with one form for both numbers (\"virus\", \"temps\") is not in the list."
   },
   "clock_before": {
    "value": [
@@ -255,6 +322,7 @@
    "role": "unit",
    "value": "9",
    "ambiguous": true,
+   "context": [{"prev": ["@singular_determiner"], "next": ["@singular_noun"], "then": "word", "source": "DIEC2 \"nou\" 3 1 1: \"Un règim nou.\" AVL, Gramàtica normativa valenciana, 18.3.1 (Papers/Languages/Iberian/Catalan/avl_gramatica_normativa_valenciana.txt): \"Els numerals cardinals indiquen el nombre exacte d’unitats\", \"Dos edificis\": a cardinal above one takes a plural noun, so between a singular determiner and a singular noun the word is \"new\"."}],
    "number_after": ["els", "les"],
    "source": "CLDR RBNF ca: \"3: tres; 4: quatre; 5: cinc; 6: sis; 7: set; 8: vuit; 9: nou;\"; DIEC2 \"nou\" 2 1: \"Vuit més un. Aviat farà nou anys.\"; DIEC2 \"nou\" 3 1 1: \"Originat o ocorregut fa poc, aparegut de poc, que apareix per primera vegada. Una moda nova. Un règim nou.\" \"nou\" is also \"new\", so it is ambiguous. DIEC2 \"nou\" 2 4: \"f. pl. les nou La novena hora després del migdia o de la mitjanit.\" DIEC2 \"nou\" 3: \"nou nova adj. [...] Una moda nova. [...] Introduir mots nous en una llengua.\" DIEC2 \"nou\" 1 1 1: \"f. [...] Trencar, esclafar, nous.\" After \"els\" and \"les\" the adjective is \"nous\" or \"noves\" and the fruit is \"nous\", so \"nou\" there is the number"
   },

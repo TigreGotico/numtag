@@ -33,11 +33,11 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 42
+FORMAT_VERSION = 43
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
-BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@end")
+BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@word", "@end")
 
 
 class UnsupportedLanguageError(ValueError):
@@ -95,11 +95,13 @@ class Cue:
     folded words or built-in ``@`` classes. A ``next`` item may also be a pair
     (members, word): one or more members, then the word. None matches any word.
     A ``starts`` cue decides the word only where it starts a longer number,
-    and the other cues only a lone word."""
+    and the other cues only a lone word. ``words`` holds the forms of the entry
+    that the cue decides, and None is every form."""
     prev: frozenset[str] | None
     next: frozenset | None
     then: str
     starts: bool = False
+    words: frozenset[str] | None = None
 
 
 @dataclass(frozen=True)
@@ -711,6 +713,7 @@ class Lexicon:
             return True
         readings = () if token.is_digits else self.readings.get(token.norm, ())
         return ("@article" in words and token.norm in self.articles
+                or "@word" in words and not (token.is_digits or readings or token.norm in self.articles)
                 or "@ordinal" in words and any(e.ordinal or e.role == "ordinal" for e in readings)
                 or "@number" in words and (token.is_digits or token.norm not in self.articles and any(
                     e.role in CARDINAL_ROLES and not e.ordinal and not e.ambiguous for e in readings)))
@@ -958,7 +961,7 @@ ENTRY_KEYS = {
 CUED_WORDS = {"unspaced_cued_word": ("number", "word"), "cued_number": ("number", "word"),
               **dict.fromkeys(("homograph_number", "homograph_ending"), ("number", "word", "homograph"))}
 CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
-CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts"))
+CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts", "words"))
 
 
 def _refuse(lang: str, where: str, found, allowed) -> None:
@@ -1254,7 +1257,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     def cues(spec: dict, weak: bool) -> tuple[Cue, ...]:
         """The cues of ``context``, then those of the older keys. A form
         outside ``weak_forms`` takes no ``weak_after`` or ``weak_before`` cue."""
-        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"], c.get("starts", False))
+        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"], c.get("starts", False),
+                     frozenset(w.casefold() for w in c["words"]) if "words" in c else None)
                  for c in spec.get("context", ())]
         if "number_after" in spec:
             found.append(Cue(side(spec["number_after"]), None, "number"))
@@ -1280,12 +1284,19 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words.update(ambiguous)
         weak = {w.casefold() for w in spec.get("weak_forms", [])}
         all_cues, strong_cues = cues(spec, True), cues(spec, False)
-        for word, ordinal, final, fraction_case in _forms(spec, inflection, suffix_ends):
+        forms = _forms(spec, inflection, suffix_ends)
+        cued = {w for cue in all_cues for w in cue.words or ()}
+        if unknown := sorted(cued - {form[0] for form in forms}):
+            raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are no forms of entry {spec['word']!r}")
+        for word, ordinal, final, fraction_case in forms:
             reading = replace(entry, ordinal=ordinal, final=final, fraction_case=fraction_case,
                               ambiguous=entry.ambiguous or word in ambiguous, context=all_cues)
             if weak and word not in weak:
                 # "hatkor" (at six) is no verb form: the weak cues hold for "hat" only
                 reading = replace(reading, weak_at_end=False, joined_count=False, context=strong_cues)
+            if cued:
+                reading = replace(reading, context=tuple(
+                    cue for cue in reading.context if cue.words is None or word in cue.words))
             for form in sorted(script.lexicon_forms(word)):
                 readings.setdefault(fold(form), []).append(reading)
 
