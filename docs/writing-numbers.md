@@ -37,7 +37,7 @@ see: api.md, errors.md, round-trip.md
 
 `SpokenForm.DIGITS` reads each digit alone, with every zero of the string. A fraction "n/m" still reads as a fraction.
 
-`SpokenForm.YEAR` uses the year rules of the lexicon. A language with no year rules reads the cardinal. German has year rules. A year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
+`SpokenForm.YEAR` uses the year rules of the lexicon. A language with no year rules reads the cardinal: en "1999" is "one thousand nine hundred and ninety-nine". These languages have year rules: German, Hungarian and Luxembourgish. In German, a year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
 
 ```python
 >>> [spell(year, "de", form=SpokenForm.YEAR)[0].text for year in ("1999", "1040", "107", "2024")]
@@ -89,14 +89,24 @@ see: api.md, errors.md, round-trip.md
 ('две целых пятьдесят сотых', 'две целых пять десятых')
 ```
 
-`places` sets the count of decimals, rounded half away from zero. A rounded value keeps its last zeros.
+### `spell` rounds to three decimals
+
+**`spell` reads at most three decimals unless you pass `places`.** This holds in every language. `places` sets the count of decimals, rounded half away from zero.
 
 ```python
+>>> spell("3.14159", "en")[0].text
+'three point one four two'
+>>> spell("3.14159", "en", places=5)[0].text
+'three point one four one five nine'
 >>> spell("3.14159", "en", places=2)[0].text
 'three point one four'
 >>> spell("2.504", "ru", decimals="fraction", places=2)[0].text
 'две целых пятьдесят сотых'
 ```
+
+With `"digits"` and `"number"`, a rounded value drops its last zeros: "2.504" with two places is "two point five". With `"fraction"` it keeps them. A value that would round to zero keeps its first digit: "0.001" with two places is "zero point zero zero one". The form `DIGITS` ignores `places` and reads every decimal.
+
+### The decimal word
 
 A lexicon can hold more than one decimal word. The first one is the default, and `decimal_word` selects one of them. Arabic has «فاصل» and «فاصلة»:
 
@@ -111,7 +121,7 @@ Traceback (most recent call last):
 numtag.writer.UnsupportedFormError: en: no decimal word 'comma'; it has ['point']
 ```
 
-In `ru`, `uk`, `cs`, `sl` and `gl` the default reading of decimals is a fraction of a power of ten, which has no decimal word. There, use `decimal_word` with `decimals="digits"` or `decimals="number"`.
+In Czech, Galician, Hungarian, Russian, Slovene and Ukrainian the default reading of decimals is a fraction of a power of ten, which has no decimal word. There, use `decimal_word` with `decimals="digits"` or `decimals="number"`.
 
 ## Fractions
 
@@ -131,7 +141,7 @@ A fraction reads its numerator and its denominator in the nominative. For anothe
 
 ## Large numbers
 
-A number above the largest value that the scale words of the lexicon name raises `OutOfRangeError`. `spell` never drops digits to fit. `scientific=True` reads a mantissa and an exponent.
+A number above the largest value that the scale words of the lexicon name raises `OutOfRangeError`. `spell` never drops digits of a whole number to fit. `scientific=True` reads a mantissa and an exponent.
 
 ```python
 >>> spell("1500000000", "ms", scientific=True)[0].text
@@ -149,7 +159,7 @@ A number above the largest value that the scale words of the lexicon name raises
 
 A lexicon lists the spellings of a number in the order that its sources set, and numtag computes no score. A variant can have names, and [api.md](api.md#spelling) gives the fields of a `Spelling`. A difference of region ("dezasseis" and "dezesseis") is a different lexicon.
 
-To pick a named variant, filter on `names`, and not on the text. Arabic names the one-word hundreds `joined` and the spelling مائة with an alif `alif`:
+To pick a named variant, filter on `names`, and not on the text. Arabic names the one-word hundreds `joined` and the spelling مائة with an alif `alif`, and the spelling تريليون with ي `yaa`:
 
 ```python
 >>> [s.text for s in spell("900", "ar") if "joined" in s.names]

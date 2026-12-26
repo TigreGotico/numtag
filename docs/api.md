@@ -35,7 +35,7 @@ tag_numbers(text: str, lang: str, *, scale: Scale | None = None, native_digits: 
 | `text` | The text to read. numtag never changes it. |
 | `lang` | The language tag of the text. |
 | `scale` | `Scale.LONG`, `Scale.SHORT`, `"long"` or `"short"`. It replaces the default scale of the language ([number-scale.md](number-scale.md)). An empty value reads the default scale. |
-| `native_digits` | With `True`, the Arabic-Indic and Extended Arabic-Indic digits read in every language ([other-views.md](other-views.md#read-eastern-arabic-digits-in-every-language)). Without it, a language reads only the digits of its own script. |
+| `native_digits` | With `True`, the Arabic-Indic and Extended Arabic-Indic digits read in every language ([other-views.md](other-views.md#read-eastern-arabic-digits-in-every-language)). Without it, every language reads 0 to 9, and some languages also read the digits of their own script. |
 
 It raises `UnsupportedLanguageError` for a language with no lexicon and for a writer-only lexicon, and `ValueError` for a `scale` that is not a scale.
 
@@ -51,7 +51,7 @@ ValueError: 'medium' is not a valid Scale
 <Scale.SHORT: 'short'>
 ```
 
-At each position, numtag takes the longest number that its grammar can read, from left to right. A number never crosses punctuation other than a hyphen ("twenty-one"). One exception depends on the language: a comma after a scale word can join two classes of one number ([languages/en.md](languages/en.md#a-comma-between-classes)). An underscore between two letters, or after a combining mark, reads as a space, and an underscore next to a digit does not.
+At each position, numtag takes the longest number that its grammar can read, from left to right. A number never crosses punctuation, except a hyphen ("twenty-one") and the slash of a digit fraction ("3/4"). In English, Portuguese and Swahili, a comma after a scale word can also join two classes of one number ([languages/en.md](languages/en.md#a-comma-between-classes), [languages/pt.md](languages/pt.md#a-comma-between-classes)). A line break counts as a space, so "twenty" at the end of a line and "one" on the next line are 21. Read the lines one by one when each line stands alone. An underscore between two letters, or after a combining mark, reads as a space, and an underscore next to a digit does not.
 
 ```python
 >>> [(m.text, m.value, m.char_span) for m in tag_numbers("twenty_one", "en")]
@@ -131,7 +131,7 @@ spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL
 | `gender` | `"masculine"`, `"feminine"`, `"neuter"`, or `"plural"` for a form whose plural has no gender. A gender that the language does not use reads the default. |
 | `case` | A case name that the lexicon lists. |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it. |
-| `places` | The count of decimals to read, rounded half away from zero. The default is the lexicon's. |
+| `places` | The count of decimals to read, rounded half away from zero. **The default is 3 in every language**, so "3.14159" reads "three point one four two". The form `DIGITS` ignores it and reads every decimal. |
 | `scientific` | With `True`, a value reads as a mantissa and an exponent. |
 | `decimals` | `"digits"`, `"number"` or `"fraction"`: how the decimals read. The default is the lexicon's. |
 | `first` | With `True`, the result holds only the first spelling, and `spell` renders no other. |
@@ -215,7 +215,7 @@ A `NumberMention` is a frozen dataclass. It describes one number in the text.
 | `text` | `str` | The exact words: `text[start:end]` of the original text |
 | `value` | `str` | The exact value as a canonical digit string. Read [values.md](values.md). |
 | `kind` | `Kind` | Cardinal, ordinal, fraction or decimal |
-| `form` | `Form` | Words, digits or both |
+| `form` | `Form` | Words, digits, both, or a Roman numeral |
 | `gender` | `str` or `None` | `"masculine"` or `"feminine"` when the words show it, else `None` |
 | `confidence` | `float` | A fixed score in (0, 1] that the words are a number. Read [confidence-and-homographs.md](confidence-and-homographs.md). |
 | `number_scale` | `Scale` or `None` | Keyword only. The scale that gave the value, set only when the value depends on the scale |
@@ -236,7 +236,7 @@ The gender comes from the last word of the number that shows one. Portuguese wor
 [('duas dúzias', 'feminine'), ('2.º', 'masculine')]
 ```
 
-A mention checks its own fields when it is made. It raises `ValueError` in these cases. The span does not fit the text, or the value is not canonical. `number_scale` is not a `Scale` or `None`, or `reasons` is not a frozenset of `Reason`. A part is not inside the mention or not in reading order.
+A mention checks its own fields when it is made. It raises `ValueError` in these cases. The span does not fit the text, or the value is not canonical. `number_scale` is not a `Scale` or `None`, or `reasons` is not a frozenset of `Reason`. A part is not a `Part`, is not inside the mention or is not in reading order.
 
 ```python
 >>> from numtag import NumberMention, Kind, Form
@@ -274,7 +274,7 @@ True
 NumberMention.spoken(lang=None, *, form=None, gender=None, case=None, scale=None, places=None) -> tuple[Spelling, ...]
 ```
 
-`spoken` writes the value of the mention as words with `spell`, and raises the same errors. `lang` defaults to the lexicon that read the mention. `form` defaults to the ordinal for an ordinal mention and to the cardinal for every other kind. `gender` defaults to the gender of the mention. Read [writing-numbers.md](writing-numbers.md#speak-a-mention).
+`spoken` writes the value of the mention as words with `spell`, and raises the same errors. `lang` defaults to the lexicon that read the mention. A mention that you make by hand has none, and then the call raises `ValueError` without `lang`. `form` defaults to the ordinal for an ordinal mention and to the cardinal for every other kind. `gender` defaults to the gender of the mention. Read [writing-numbers.md](writing-numbers.md#speak-a-mention).
 
 ```python
 >>> tag_numbers("The bus holds 21 people.", "en")[0].spoken()[0].text
@@ -292,7 +292,7 @@ A `Part` is a frozen dataclass: one piece of a mention, with one role. [parts.md
 | `text` | `str` | The exact words: `text[start:end]` of the original text |
 | `value` | `str` or `None` | The canonical value of the words of the part alone. `None` for a joiner, "of", a minus word or a decimal mark |
 
-A part checks its own fields when it is made. It raises `ValueError` in three cases. The span does not fit the text, the value is not canonical, or a role that names no number has a value.
+A part checks its own fields when it is made. It raises `ValueError` in these cases. The role is not a `Role`. The span does not fit the text. The value is not canonical. A role that names no number has a value, or a role that names a number has none.
 
 ```python
 >>> from numtag import Part, Role
@@ -340,7 +340,7 @@ A `VagueQuantity` is a frozen dataclass.
 | `confidence` | `float` | A fixed score from 0 to 1, not part of equality |
 | `reasons` | `frozenset[Reason]` | Keyword only, not part of equality. Why the confidence is low |
 
-A `VagueQuantity` checks its fields when it is made. It raises `ValueError` in these cases. The span does not fit the text. An amount has a scale or a bound, or a magnitude has no scale. A scale or bound is not a positive whole digit string, or the bound is below the scale. The confidence is not a number from 0 to 1.
+A `VagueQuantity` checks its fields when it is made. It raises `ValueError` in these cases. The span does not fit the text. An amount has a scale or a bound, or a magnitude has no scale. A scale or bound is not a positive whole digit string, or the bound is below the scale. The kind is not a `VagueKind`. The confidence is not a number from 0 to 1, or `reasons` is not a frozenset of `Reason`.
 
 ```python
 >>> from numtag import VagueKind, VagueQuantity
@@ -359,7 +359,7 @@ A `Spelling` is a frozen dataclass: one spelling of a number.
 | `text` | `str` | The words |
 | `reason` | `SpellingReason` | What kind of variant the spelling is |
 | `rank` | `int` | The place in the list of the lexicon, from 0 |
-| `names` | `frozenset[str]` | The names of the variant, empty for the default spelling. Left out of equality |
+| `names` | `frozenset[str]` | The names of the variant, empty for the default spelling and for a variant with no name. Left out of equality |
 
 ## Kind
 

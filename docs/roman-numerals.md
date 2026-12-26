@@ -22,7 +22,7 @@ A Roman numeral is a mention with `Form.ROMAN`. Its value is a digit string, as 
 []
 ```
 
-The numeral must be well formed: 1 to 3999 in the standard subtractive form, all in upper case or all in lower case. "IIII", "IC" and "Xiv" are no numeral. The Unicode Roman numeral characters U+2160 to U+2188 are always numerals, and their value comes from the Unicode Standard.
+The numeral must be well formed: 1 to 3999 in the standard subtractive form, all in upper case or all in lower case. "IIII", "IC" and "Xiv" are no numeral. The Unicode Roman numeral characters U+2160 to U+2188, except U+2183 and U+2184, are always numerals, and their value comes from the Unicode Standard.
 
 ## The cues
 
@@ -37,7 +37,15 @@ A cue makes the numeral a sure ordinal:
 | A cued numeral before it in a list, after a comma or a joiner, for a numeral that is no single letter: a word of the `roman_word` list counts here | "séculos XI, XII e XIII", fr "les chapitres XCIX et CC" |
 | An ordinal suffix in lower case glued to an upper-case numeral of two letters or more, where the language sets `roman_ordinal_suffix`. A single letter with a suffix also needs one of the other cues | fr "au XXe siècle", "François Ier", "la Ve République" |
 
-German writes every noun in title case, so in German a title-case word is no cue (setting `roman_title_case_cue`): "Größe XIV" is a cardinal with `Reason.HOMOGRAPH`. A capitalised word at the start of a sentence is a cue in the other languages too.
+German and Luxembourgish write every noun in title case, so there a title-case word is no cue (setting `roman_title_case_cue`): de "Größe XIV" is a cardinal with `Reason.HOMOGRAPH`. A capitalised word at the start of a sentence is a cue in the other languages too.
+
+A cue word needs a list in the lexicon of the language:
+
+- Series nouns: English, French, German, Luxembourgish, Portuguese and Spanish.
+- Regnal titles: English, French, German, Italian, Luxembourgish, Portuguese and Spanish.
+- Ordinal suffixes: French.
+
+A language that is in none of these lists has two cues: a title-case word, and a cued numeral before it in a list. So ru "XIX век" is a cardinal with `Reason.HOMOGRAPH`. So is it "secolo XIX", because the Italian lexicon has no series nouns.
 
 A title-case word is no cue for a numeral of 100 or more. Regnal numbers and the places of a named series stay below 100, so a larger numeral after a name is a year, a code or an abbreviation, and it reads as a cardinal with `Reason.HOMOGRAPH`. A regnal title or a series noun is still a cue for it.
 
@@ -52,7 +60,7 @@ A title-case word is no cue for a numeral of 100 or more. Regnal numbers and the
 
 ## With no cue
 
-A numeral next to a digit is part of a code, and gives no mention: "Mazda CX5", "3XL".
+A numeral next to a digit is part of a code, and is not read: "Mazda CX5" gives no mention, and "3XL" gives only the 3.
 
 With no cue, an upper-case numeral is a cardinal with `Reason.HOMOGRAPH` ("XIV" alone, "page XXI"). A lower-case numeral with no cue reads only as a list item at the start of a line (pt "ii)", "(iv)"). It gives no mention elsewhere, because most lower-case numerals are words ("mi", "vi").
 

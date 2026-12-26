@@ -25,7 +25,8 @@ from unittest import mock
 
 import numtag
 import numtag.tagger
-from numtag.tagger import lexicon_name
+from numtag.tagger import lexicon_name, lexicon_of
+from numtag.writer import _writer
 
 ROOT = Path(__file__).resolve().parent.parent
 #: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
@@ -236,6 +237,47 @@ class TestPublicNames(unittest.TestCase):
         self.assertEqual(set(numtag.__all__) - errors - named, set())
         guide = (ROOT / "docs" / "errors.md").read_text(encoding="utf-8")
         self.assertEqual({name for name in errors if f"| `{name}` |" not in guide}, set())
+
+
+class TestLanguageLists(unittest.TestCase):
+    """Each list of languages in the guides names the languages whose lexicon has the setting or the words."""
+    NAMES = {
+        "an": "Aragonese", "ar": "Arabic", "ast": "Asturian", "bn": "Bengali", "ca": "Catalan", "cs": "Czech", "de": "German",
+        "en": "English", "eo": "Esperanto", "es": "Spanish", "fa": "Persian", "fr": "French", "gl": "Galician", "hi": "Hindi",
+        "hr": "Croatian", "hu": "Hungarian", "it": "Italian", "ja": "Japanese", "lb": "Luxembourgish", "lt": "Lithuanian",
+        "lv": "Latvian", "ms": "Malay", "mwr": "Marwari", "ne": "Nepali", "nl": "Dutch", "oc": "Occitan", "pt": "Portuguese",
+        "ru": "Russian", "sl": "Slovene", "sr": "Serbian", "sw": "Swahili", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese",
+        **dict.fromkeys(("acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz"), "Arabic")}
+    #: (page, the text around the list, whether a lexicon belongs in the list)
+    READER = [
+        ("vague-quantities.md", "These languages have vague words: {}.", lambda lex: lex.vague_quantifiers),
+        ("vague-quantities.md", '"een paar": {}.', lambda lex: len(lex.vague_quantifiers) == 1),
+        ("other-views.md", '"2 e meio" | {} |', lambda lex: lex.fraction_words_kept),
+        ("other-views.md", '"5 heures et demie" | {} |', lambda lex: lex.half_hour),
+        ("other-views.md", '"um 13:30 Uhr" | {} |', lambda lex: lex.clock_colon_after),
+        ("other-views.md", "{} also read the digits of their own script", lambda lex: lex.script.digit_table),
+        ("roman-numerals.md", "{} write every noun in title case", lambda lex: not lex.roman_title_case_cue),
+        ("roman-numerals.md", "- Series nouns: {}.", lambda lex: lex.roman_series_nouns),
+        ("roman-numerals.md", "- Regnal titles: {}.", lambda lex: lex.roman_titles),
+        ("roman-numerals.md", "- Ordinal suffixes: {}.", lambda lex: lex.roman_ordinal_suffix),
+        ("api.md", "In {}, a comma after a scale word", lambda lex: lex.comma_between_classes),
+    ]
+    WRITER = [
+        ("writing-numbers.md", "These languages have year rules: {}.", lambda writer: "year" in writer.forms),
+        ("writing-numbers.md", "In {} the default reading of decimals is a fraction",
+         lambda writer: writer.decimal.get("read") == "fraction"),
+    ]
+
+    def test_each_list_names_the_languages_of_the_lexicons(self):
+        for rows, tags, load in ((self.READER, numtag.languages(), lexicon_of), (self.WRITER, numtag.writer_languages(), _writer)):
+            for page, around, belongs in rows:
+                found = sorted({self.NAMES.get(tag.split("-")[0], tag) for tag in tags if belongs(load(tag))})
+                names = " and ".join(filter(None, [", ".join(found[:-1]), found[-1]]))
+                with self.subTest(page=page, around=around):
+                    self.assertIn(around.replace("{}", names), (ROOT / "docs" / page).read_text(encoding="utf-8"))
+
+    def test_every_writer_reads_three_decimals_by_default(self):
+        self.assertEqual({_writer(tag).decimal["places"] for tag in numtag.writer_languages()}, {3})
 
 
 class TestGoldCounts(unittest.TestCase):

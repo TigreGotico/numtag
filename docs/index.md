@@ -10,10 +10,6 @@ see: getting-started.md, limits.md, api.md
 
 numtag finds every number in a text and gives its exact words, its character span and its exact value.
 
-![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](img/share.png)
-
-`img/plot_share.py` makes this figure from `benchmarks/results.json`. Each bar is the share of the gold sentences of a language that numtag reads right. [benchmarks.md](benchmarks.md) tells how strong this evidence is.
-
 ## Quickstart
 
 ```bash
@@ -27,6 +23,14 @@ uv pip install --prerelease=allow numtag
 >>> spell("24", "pt-PT")[0].text
 'vinte e quatro'
 ```
+
+Read [getting-started.md](getting-started.md) next, then [limits.md](limits.md).
+
+## How well numtag reads
+
+![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](img/share.png)
+
+Each bar is the share of the test sentences of a language that numtag reads right. The axis starts at 95 %. [benchmarks.md](benchmarks.md) tells how strong this evidence is, and [known-defects.md](known-defects.md) lists wrong readings. `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
 ## Pages
 
@@ -55,6 +59,9 @@ The footer of each page leads to the next one in this order.
 | [api.md](api.md) | Every public name: signature, arguments, result and errors |
 | [reading-rules.md](reading-rules.md) | The reading rules that hold in more than one language, with their sources |
 | [rulings.md](rulings.md) | Where each reading rule is |
+| [benchmarks.md](benchmarks.md) | The accuracy on the public benchmark and against ovos-number-parser |
+| [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back |
+| [known-defects.md](known-defects.md) | Wrong readings and spellings, each with its open issue |
 
 ### Languages
 
@@ -88,9 +95,6 @@ The footer of each page leads to the next one in this order.
 | [adding-a-language.md](adding-a-language.md) | How to add a language: sources, gold rows, writer and test gates |
 | [lexicon-format.md](lexicon-format.md) | Every key of a lexicon file, with its type, default and effect |
 | [design.md](design.md) | How the tagger works inside |
-| [benchmarks.md](benchmarks.md) | The accuracy on the public benchmark and against ovos-number-parser |
-| [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back |
-| [known-defects.md](known-defects.md) | Wrong readings and spellings, each with its open issue |
 
 ---
 [Getting started →](getting-started.md)

@@ -12,7 +12,7 @@ This page tells a caller of `spell` which errors can come and what to do with ea
 
 ## Example
 
-A caller that speaks numbers asks `capabilities` first and catches the errors that the table cannot predict. A language with no writer and a form that the writer lacks give the digits back.
+A caller that speaks numbers asks `capabilities` first and catches the errors that the table cannot predict. A language with no writer gives the digits back, and so does a number that the language has no words for.
 
 ```python
 import numtag
@@ -20,8 +20,7 @@ from numtag import SpokenForm, capabilities, spell
 
 
 def say(value, lang, form=SpokenForm.CARDINAL):
-    table = capabilities(lang)
-    if not table["writer"] or form.value not in table["forms"]:
+    if not capabilities(lang)["writer"]:
         return value
     try:
         return spell(value, lang, form=form)[0].text
@@ -34,6 +33,7 @@ def say(value, lang, form=SpokenForm.CARDINAL):
 print(say("21", "en"))
 print(say("3", "xx"))
 print(say("3", "an", form=SpokenForm.ORDINAL))
+print(say("1999", "de", form=SpokenForm.YEAR))
 print(say("-1", "kab"))
 print(say("1" + "0" * 40, "en"))
 ```
@@ -41,7 +41,8 @@ print(say("1" + "0" * 40, "en"))
 ```text
 twenty-one
 3
-3
+3 (no form)
+neunzehnhundertneunundneunzig
 -1 (no sign)
 10000000000000000000000000000000000000000 (above 33 digits)
 ```
@@ -54,10 +55,10 @@ Every error of `spell` is a `ValueError`. Each class below is a subclass of `Val
 |---|---|---|---|
 | `UnsupportedLanguageError` | No lexicon reads the language, or its lexicon holds a writer only | none | Use a different language, or skip the text |
 | `NoWriterError` | The lexicon has no writer. It is a subclass of `UnsupportedLanguageError` | none | Use a different language, or show the digits |
-| `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals or scientific reading that the call asks for, or the call asks for an ordinal below the first ordinal of the language, 0 or 1 (`missing` is `"form"`), or an ordinal that is not a whole number (`missing` is `"decimal"`). It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
+| `UnsupportedFormError` | The language has a writer, but no words for the form, gender, case, sign, decimals or scientific reading that the call asks for, or the call asks for an ordinal below the first ordinal of the language, 0 or 1 (`missing` is `"form"`), or an ordinal that is not a whole number (`missing` is `"decimal"`), or a `variant` name (`"form"`) or a `decimal_word` (`"decimal"`) that the lexicon does not have. It is a subclass of `UnsupportedLanguageError` | `missing`: `"form"`, `"gender"`, `"case"`, `"sign"`, `"decimal"` or `"scientific"` | Read `capabilities` first, or call again without the part that `missing` names |
 | `InvalidNumberError` | The value is not a number that `spell` reads: "+5", ".5", "abc", "1 1/2", "1/0" | none | Correct the value. This is an error of the caller |
 | `OutOfRangeError` | The value is above the largest number that the form has words for | `maximum`: that number, as a digit string | Use `scientific=True`, or show the digits |
-| `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"` | none | Correct the name. This is an error of the caller |
+| `ValueError` | A `gender`, `case`, `decimals` or `scale` name that no language has, such as `gender="femenine"`, or a `variant` that is not a string or a tuple | none | Correct the argument. This is an error of the caller |
 
 Each lexicon of the package has a writer, so `NoWriterError` comes only from a lexicon file that has no `writer` block.
 
@@ -74,6 +75,9 @@ calls = [
     (("3", "an"), {"form": SpokenForm.ORDINAL}),
     (("3/4", "an"), {}),
     (("2.5", "en"), {"decimals": "fraction"}),
+    (("2.5", "ja"), {}),
+    (("2.5", "en"), {"decimal_word": "comma"}),
+    (("900", "ar"), {"variant": "joint"}),
     (("1500", "zh"), {"scientific": True}),
     (("-1", "kab"), {}),
     (("3", "en"), {"case": "dative"}),
@@ -96,6 +100,9 @@ UnsupportedLanguageError | - | no lexicon for language 'mn'
 UnsupportedFormError | form | an: no ordinal form
 UnsupportedFormError | form | an: no fraction form
 UnsupportedFormError | decimal | en: no fraction reading of decimals
+UnsupportedFormError | decimal | ja: no decimal word; a number with decimals has no reading
+UnsupportedFormError | decimal | en: no decimal word 'comma'; it has ['point']
+UnsupportedFormError | form | ar: no variant 'joint' of the cardinal form; it has ['alif', 'joined', 'yaa']
 UnsupportedFormError | scientific | zh: no scientific form
 UnsupportedFormError | sign | rule set 'cardinal' has no rule for negative numbers
 UnsupportedFormError | case | en: no case 'dative'; it has []
@@ -164,10 +171,11 @@ The table comes from the lexicon of the language. A test calls `spell` with the 
 | `lang` | The name of the lexicon that the tag resolves to. For a tag with no lexicon, the tag as given |
 | `reader` | True when `tag_numbers` reads the language. False for a writer-only lexicon and for a tag with no lexicon |
 | `writer` | True when `spell` writes the language. For a lexicon with no writer, only `lang`, `reader` and `negative` are present |
-| `forms` | "cardinal" and "ordinal", when the language writes them |
+| `forms` | "cardinal", and "ordinal" and "year" when the language has rules for them. `spell` writes the forms `YEAR` and `DIGITS` in every language with a writer, also when `forms` does not list them |
 | `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. `spell` accepts masculine, feminine, neuter and plural: one of these that is not in the tuple gives the words of a call with no gender. Any other value raises `ValueError` |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
 | `forms[form]["maximum"]` | The largest value that has words, for the default scale of the language |
+| `forms[form]["default_case"]` | The case that `spell` writes when the call names no case, or `None` |
 | `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling variants](writing-numbers.md#spelling-variants) |
 | `fraction` | True when `spell` writes a fraction such as "3/4" |
 | `scientific` | True when `scientific=True` gives a reading |

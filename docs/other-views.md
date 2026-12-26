@@ -28,21 +28,24 @@ see: api.md, parts.md
 
 These rules apply:
 
-- Digits stay as written: "Version 2.0", "007". Eastern Arabic digits become Western digits, and the Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5".
+- Digits alone stay as written: "Version 2.0", "007". Eastern Arabic digits become Western digits, and the Arabic decimal separator "٫" becomes the decimal mark of the language: de "١٢٫٥" is "12,5".
+- Digits with a scale word become one number: "2 million" is "2000000".
+- A decimal in words is written with a point in every language: de "zwei Komma fünf" is "2.5".
 - A sign word gives the signed value.
-- An ordinal stays in words, unless `ordinals` is true.
+- A Roman numeral that is a cardinal goes in digits: "page XXI" is "page 21".
+- An ordinal stays as written, unless `ordinals` is true. Then "third" is "3", and "3rd" loses its ending.
 - A fraction is its decimal value.
 - A number that `NumberMention.number` cannot give stays as written.
 - A word with a low confidence also becomes a digit. This includes the article "um" in Portuguese.
 
-To keep the articles, build the text from the mentions. The span of a mention slices the original text:
+To keep the articles, build the text from the mentions. The span of a mention slices the original text. This function skips the weak mentions, the ordinals and the digits:
 
 ```python
->>> from numtag import tag_numbers
+>>> from numtag import Form, Kind, tag_numbers
 >>> def clear_numbers_to_digits(text, lang):
 ...     pieces, last = [], 0
 ...     for m in tag_numbers(text, lang):
-...         if m.confidence < 0.5:
+...         if m.confidence < 0.5 or m.kind is Kind.ORDINAL or m.form is Form.DIGITS:
 ...             continue
 ...         start, end = m.char_span
 ...         pieces += [text[last:start], m.value]
@@ -53,17 +56,25 @@ To keep the articles, build the text from the mentions. The span of a mention sl
 'Plantámos 1200 pinheiros e 1 oliveira.'
 >>> clear_numbers_to_digits(text, "pt-PT")
 'Plantámos 1200 pinheiros e uma oliveira.'
+>>> clear_numbers_to_digits("O terceiro dia custou 007 euros e 2,5 metros.", "pt-PT")
+'O terceiro dia custou 007 euros e 2,5 metros.'
 ```
+
+This function writes a fraction as its value: "one third" is "1/3".
 
 Three rules depend on the lexicon of the language:
 
-| Key of the lexicon | Effect | Example |
-|---|---|---|
-| `fraction_words_kept` | The counts of a fraction go in digits, and the fraction words stay | pt "dois e meio" is "2 e meio" |
-| `half_hour` | A fraction that ends in one of these words keeps its words, so a clock time keeps its half hour. The word alone also stays | fr "cinq heures et demie" is "5 heures et demie" |
-| `clock_colon_after` | A time with a point before one of these words is written with a colon | de "um 13.30 Uhr" is "um 13:30 Uhr" |
+| Key of the lexicon | Effect | Example | Languages |
+|---|---|---|---|
+| `fraction_words_kept` | The counts of a fraction go in digits, and the fraction words stay | pt "dois e meio" is "2 e meio" | Portuguese |
+| `half_hour` | A fraction that ends in one of these words keeps its words, so a clock time keeps its half hour. The word alone also stays | fr "cinq heures et demie" is "5 heures et demie" | Aragonese, Asturian, Catalan, French, Galician, Italian, Occitan, Spanish and Swahili |
+| `clock_colon_after` | A time with a point before one of these words is written with a colon | de "um 13.30 Uhr" is "um 13:30 Uhr" | German and Luxembourgish |
+
+English has none of these keys, so the half of a clock time becomes a decimal there.
 
 ```python
+>>> numbers_to_digits("half past two", "en")
+'0.5 past 2'
 >>> numbers_to_digits("dois e meio, doze vinte e cinco avos", "pt")
 '2 e meio, 12 25 avos'
 >>> numbers_to_digits("à cinq heures et demie", "fr")
@@ -110,7 +121,7 @@ The function does not know which words are units, so "due cani e mezzo litro" al
 
 ## Read Eastern Arabic digits in every language
 
-Arabic, Persian and other languages read the digits of their own script. With `native_digits=True`, every language reads the Arabic-Indic and the Extended Arabic-Indic digits, and the separator "٫" as its decimal mark.
+Arabic, Bengali, Chinese, Hindi, Japanese, Marwari, Nepali and Persian also read the digits of their own script, and every language reads 0 to 9. With `native_digits=True`, every language reads the Arabic-Indic and the Extended Arabic-Indic digits, and the separator "٫" as its decimal mark. The `text` of the mention keeps the digits as written.
 
 ```python
 >>> [(m.text, m.value) for m in tag_numbers("١٢٫٥ and ٣", "en")]

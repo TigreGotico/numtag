@@ -18,6 +18,10 @@ numtag needs Python 3.11 or later. Its one dependency is linguatag, which reads 
 uv pip install --prerelease=allow numtag
 ```
 
+## Terms
+
+A **mention** is one number found in the text. Its **span** is the half-open character range `(start, end)` of its words. Its **value** is a canonical digit string such as `"1200"`, `"2.5"` or `"1/3"`. A **lexicon** is the JSON file that holds the words and settings of one language. A **scale word** is a word such as "mil", "milhão", "thousand" or "billion" that multiplies the count before it. A **writer** is the part of a lexicon that `spell` uses.
+
 ## The first call
 
 Give `tag_numbers` a text and a language tag. It returns a list of mentions in reading order, and the mentions never overlap.
@@ -42,6 +46,8 @@ A mention also holds the gender of the words, a confidence score, the scale and 
 >>> mentions
 [NumberMention(char_span=(16, 30), text='mil e duzentos', value='1200', kind=<Kind.CARDINAL: 'cardinal'>, form=<Form.WORDS: 'words'>, gender='masculine', confidence=1.0, number_scale=None, reasons=frozenset(), parts=(Part(role=<Role.SCALE: 'scale'>, char_span=(16, 19), text='mil', value='1000'), Part(role=<Role.JOINER: 'joiner'>, char_span=(20, 21), text='e', value=None), Part(role=<Role.COUNT: 'count'>, char_span=(22, 30), text='duzentos', value='200')))]
 ```
+
+[parts.md](parts.md) explains the parts.
 
 A text with no number gives an empty list.
 
@@ -75,7 +81,7 @@ The confidence is a fixed score, not a probability. A number for certain scores 
 ['dois']
 ```
 
-Read [confidence-and-homographs.md](confidence-and-homographs.md) for the full rules.
+Read [confidence-and-homographs.md](confidence-and-homographs.md) for the full rules. [roman-numerals.md](roman-numerals.md) tells when a Roman numeral is a number.
 
 ## Replace number words with digits
 
@@ -132,7 +138,7 @@ Read [number-scale.md](number-scale.md).
 'two point five'
 ```
 
-Read [writing-numbers.md](writing-numbers.md) for ordinals, cases, decimals and spelling variants.
+`spell` rounds to three decimals unless you pass `places`. Read [writing-numbers.md](writing-numbers.md) for ordinals, cases, decimals and spelling variants, and [errors.md](errors.md) for a number or a language that has no words.
 
 ## Language tags
 
@@ -178,10 +184,6 @@ numtag reads numbers only. It gives the number of a unit, a percentage or a pric
 ```
 
 Read [limits.md](limits.md) before you build on numtag: it shows the real result for dates, times, E notation and more.
-
-## Terms
-
-A **mention** is one number found in the text. Its **span** is the half-open character range `(start, end)` of its words. Its **value** is a canonical digit string such as `"1200"`, `"2.5"` or `"1/3"`. A **lexicon** is the JSON file that holds the words and settings of one language. A **scale word** is a word such as "mil", "milhão", "thousand" or "billion" that multiplies the count before it.
 
 ---
 [Home](index.md) · [What numtag does not read →](limits.md)

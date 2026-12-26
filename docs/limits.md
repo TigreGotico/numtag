@@ -19,13 +19,19 @@ from numtag import tag_numbers
 
 texts = [
     ("The meeting is on 3/5/2025.", "en"),
+    ("We meet on 3/5.", "en"),
+    ("Es beginnt am 03.05.2025.", "de"),
     ("The train leaves at 12:30.", "en"),
     ("Der Zug fährt um 12.30 Uhr.", "de"),
+    ("Le train part à 14h30.", "fr"),
     ("Sales rose by 5% to $3.50.", "en"),
     ("Read pages 5-7.", "en"),
     ("The mass is 9.1e-31 kg.", "en"),
-    ("The result is 2^10.", "en"),
+    ("The result is 2^10 or 10⁵.", "en"),
     ("Play the mp3 on the CX5.", "en"),
+    ("Watch the 3D film about COVID-19.", "en"),
+    ("Sales rose to $3bn.", "en"),
+    ("Add 2½ cups of milk and ½ cup of oil.", "en"),
     ("It has several million users.", "en"),
     ("dois mil euros", "en"),
 ]
@@ -35,34 +41,47 @@ for text, lang in texts:
 
 ```text
 The meeting is on 3/5/2025. | 3, 5, 2025
+We meet on 3/5. | 0.6
+Es beginnt am 03.05.2025. | nothing
 The train leaves at 12:30. | 12, 30
 Der Zug fährt um 12.30 Uhr. | nothing
+Le train part à 14h30. | 14
 Sales rose by 5% to $3.50. | 5, 3.5
 Read pages 5-7. | 5, 7
 The mass is 9.1e-31 kg. | nothing
-The result is 2^10. | 2, 10
+The result is 2^10 or 10⁵. | 2, 10, 10
 Play the mp3 on the CX5. | nothing
+Watch the 3D film about COVID-19. | 3, 19
+Sales rose to $3bn. | 3
+Add 2½ cups of milk and ½ cup of oil. | 2
 It has several million users. | nothing
 dois mil euros | nothing
 ```
 
 | You have | What you get | What to do |
 |---|---|---|
-| A date in digits | One mention for each number, with no day, month or year | Parse the date first, or use a date library such as chronologia |
-| A clock time | The hour and the minute as two numbers. With a point between them, in a language that writes decimals with a comma, nothing | Parse the time first |
+| A date in digits | With slashes or hyphens and a year, one mention for each number. With points ("03.05.2025"), nothing. A day and a month alone ("3/5") read as the fraction 0.6 | Parse the date first, or use a date library such as chronologia |
+| A clock time | The hour and the minute as two numbers. With a point between them, nothing in a language that writes decimals with a comma, and the decimal 12.3 for "12.30" in the others. "14h30" gives only 14 | Parse the time first |
 | A unit, a currency or a percent sign | The number alone. The sign or the unit is outside the span | Read the text next to the span |
 | A range | One mention for each limit | Join the two mentions |
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
-| A power or a formula | One mention for each number | Parse the formula |
-| Digits glued to a word, such as a model name | Nothing | Read the name as a whole |
-| An amount with no exact number | Nothing | Call [`tag_vague_quantities`](vague-quantities.md) |
+| A power or a formula | One mention for each number in normal digits, with no operator. A superscript is not read: "10⁵" is 10. The sign in "10^-3" is lost | Parse the formula |
+| Digits right after a letter, such as "mp3" or "CX5" | Nothing. Digits before a letter or after a hyphen read: "3D" is 3 and "COVID-19" is 19 | Find the names first, and skip the mentions inside them |
+| An amount with no exact number | Nothing | Call [`tag_vague_quantities`](vague-quantities.md), if the language has [vague words](vague-quantities.md#find-the-amounts) |
 | A text in another language than `lang` | Often nothing. numtag does not detect the language | Give the language of the text |
+
+Two texts give a wrong number with the full confidence. Both are defects with an open issue:
+
+| You have | What you get | What to do until it is repaired |
+|---|---|---|
+| A short scale word: "$3bn", "3 Mio.", "5 mln" | The number before it: 3, 3 and 5 ([#1030](https://github.com/TigreGotico/numtag/issues/1030)) | Read the text next to the span, and multiply |
+| A fraction character: "2½" | The whole number alone: 2. "½" alone gives nothing ([#636](https://github.com/TigreGotico/numtag/issues/636)) | Replace "½" with " 1/2" first |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.
 
 ## Languages with no reader
 
-12 lexicons have no reader: af, am, cy, fil, ga, hy, ka, kk, km, lo, my, th. `spell` writes these languages, and `tag_numbers` raises `UnsupportedLanguageError` for them. The same error comes for a language with no lexicon. The two messages differ:
+12 lexicons have no reader: af, am, cy, fil, ga, hy, ka, kk, km, lo, my, th. They are [writer-only lexicons](lexicon-format.md#writer-only-lexicons): `spell` writes these languages, and `tag_numbers` raises `UnsupportedLanguageError` for them. The same error comes for a language with no lexicon. The two messages differ:
 
 ```python
 >>> for lang in ("th", "mn"):

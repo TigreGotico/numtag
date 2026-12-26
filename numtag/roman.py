@@ -1,8 +1,8 @@
 """Roman numerals: "Luís XIV", "século XIX", "World War II", "Ⅻ".
 
 A numeral reads only where no number word or digit string does, so pt
-"MIL" and fr "DIX" keep their word reading. The rules are in docs/api.md,
-"Roman numerals"; the cue words and their sources are in each lexicon.
+"MIL" and fr "DIX" keep their word reading. The rules are in
+docs/roman-numerals.md. The cue words and their sources are in each lexicon.
 """
 import re
 import unicodedata
