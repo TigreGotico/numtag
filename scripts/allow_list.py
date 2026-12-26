@@ -2415,10 +2415,10 @@ def category_rbnf(row, got):
     if round_key and "out" in got and got["out"] == writer_rbnf.TABLE[lang]["round"][round_key][0].rstrip(";"):
         return f"rbnf_round_{round_key[1]}"
     if "out" in got and row.get("out") == rbnf_before(row, table=True): return "rbnf_table"
-    if "out" in got and "rulesets" in writer_rbnf.TABLE[lang] and row.get("out") == writer_module.Writer(
-            lang, _xml_block, "short", False, {}).render(writer_rbnf.TABLE[lang]["cardinal"], str(row["arg"])): return "rbnf_rulesets"
     if "out" in got and "out" in row and (words := writer_rbnf.TABLE[lang].get("onp_words")):
         if re.sub(words[0], r"\1", row["out"]) == re.sub(words[0], r"\1", got["out"]): return "rbnf_table"
+    if "out" in got and "rulesets" in writer_rbnf.TABLE[lang] and row.get("out") == writer_module.Writer(
+            lang, _xml_block, "short", False, {}).render(writer_rbnf.TABLE[lang]["cardinal"], str(row["arg"])): return "rbnf_rulesets"
     if "out" in got and row.get("out") == rbnf_before(row, table=False): return "rbnf_rollback"
     maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
     if (got == {"err": "ValueError"} and row["arg"] > int(maximum) and "out" in row

@@ -56,7 +56,7 @@ The reader takes the comma before a hundred, "na" and no word at all.
 
 > Wikipedia ya Kiswahili, "UNAMIR": "Waliomba wanajeshi elfu nne na mia tano"
 
-> Simba and others 1994, *Kiswahili Book for Peace Corps Tanzania*, ERIC ED402737, p. 68: "shilingi elfu moja na mia moja"; p. 256: "elfu sita na mia tano"
+> Simba and others 1994, *Kiswahili Book for Peace Corps Tanzania*, ERIC ED402737, PDF page 68 (printed 60): "shilingi elfu moja na mia moja"; PDF page 256 (printed 256): "elfu sita na mia tano"
 
 "elfu kumi na moja" is 11000, as CLDR writes it. The reader never gives 10001 for it.
 

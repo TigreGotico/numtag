@@ -286,8 +286,8 @@ class TestReaderLanguages(unittest.TestCase):
         self.assertEqual(texts("sw", ["2006", "2011", "9099", "10001", "1001001", "1000001"]),
                          ["elfu mbili na sita", "elfu mbili na kumi na moja", "elfu tisa na tisini na tisa", "elfu kumi, moja",
                           "milioni moja, elfu moja na moja", "milioni moja, moja"])
-        # Peace Corps book, ERIC ED402737, p. 68 "elfu moja na mia moja" (1100) and p. 256 "elfu sita na mia tano" (6500);
-        # a hundred with a rest, and every hundred from 10000, keeps the CLDR comma
+        # Peace Corps book, ERIC ED402737, PDF page 68 (printed 60) "elfu moja na mia moja" (1100) and PDF page 256
+        # (printed 256) "elfu sita na mia tano" (6500); a hundred with a rest, and every hundred from 10000, keeps the CLDR comma
         self.assertEqual(texts("sw", ["1100", "6500", "9900", "1101", "2999", "10500"]),
                          ["elfu moja na mia moja", "elfu sita na mia tano", "elfu tisa na mia tisa", "elfu moja, mia moja na moja",
                           "elfu mbili, mia tisa na tisini na tisa", "elfu kumi, mia tano"])
