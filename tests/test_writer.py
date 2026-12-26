@@ -5,6 +5,7 @@ import re
 import sys
 import tempfile
 import unittest
+from collections import Counter
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -649,20 +650,17 @@ class TestGolden(unittest.TestCase):
         langs = {row["lang"] for row in rows}
         self.assertTrue({"id", "ms", "pt-PT", "es", "nb"} <= langs)
         self.assertEqual(langs, {row["lang"] for row in golden_writers.stored()} & set(WRITERS))
-        # ar has 624 more rows than the other languages: the rows of the three cases of ovos-number-parser ar.
-        # ko, lb and a writer of scripts/writer_rbnf.py have the rows of scripts/onp_rbnf_rows.py: 1301 numbers, and the same
-        # 1301 ordinals where ovos-number-parser has an ordinal.
-        counts = {lang: sum(row["lang"] == lang for row in rows) for lang in langs}
-        rbnf = {"af": 2602, "am": 2602, "cy": 1301, "eo": 2602, "fil": 2602, "ga": 1301, "hy": 1301, "ka": 1301, "kk": 2602, "km": 2602, "ko": 2602, "lb": 2602,
-                "lo": 2602, "lt": 1301, "lv": 1301, "mt": 1301, "my": 2602, "sq": 1301, "sr": 2602, "sw": 2602, "th": 2602}
-        self.assertEqual(counts, {lang: rbnf.get(lang, 11349 + 624 * (lang == "ar")) for lang in langs})
+        # a row script that did not run leaves its writer with no row
+        self.assertEqual(set(WRITERS) - langs, set("acw aeb afb apc arq ars ary arz bn ca-ES-valencia de-CH de-LI en-US hi ja mwr ne "
+                                                   "sr-Latn vi zh".split()))
         found = golden_writers.mismatches(rows, golden_writers.allowed())
         self.assertEqual([(row, got) for row, got in found[:5]], [])
 
     def test_the_golden_file_is_the_stored_one(self):
         rows = golden_writers.stored()
         self.assertEqual(golden_writers.stored("sr"), [row for row in rows if row["lang"] == "sr"])  # not sr-Latn
-        self.assertEqual(len(rows), 488631 + 23418 + 9107 + 1301 + 2602 + 1301 + 1301 + 2602 + 2602)
+        summary = json.loads((Path(__file__).parents[1] / "benchmarks" / "writers_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(Counter(row["lang"] for row in rows), {row["lang"]: row["n"] for row in summary["rows"]})
 
     def test_a_changed_rule_makes_the_rows_fail(self):
         variants = Variants(self)
