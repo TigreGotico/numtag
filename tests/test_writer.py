@@ -656,7 +656,7 @@ class TestGolden(unittest.TestCase):
     def test_the_golden_file_is_the_stored_one(self):
         rows = golden_writers.stored()
         self.assertEqual(golden_writers.stored("sr"), [row for row in rows if row["lang"] == "sr"])  # not sr-Latn
-        summary = json.loads((PACKAGE.parent / "benchmarks" / "writers_summary.json").read_text(encoding="utf-8"))
+        summary = json.loads((Path(__file__).parents[1] / "benchmarks" / "writers_summary.json").read_text(encoding="utf-8"))
         self.assertEqual(Counter(row["lang"] for row in rows), {row["lang"]: row["n"] for row in summary["rows"]})
 
     def test_a_changed_rule_makes_the_rows_fail(self):
