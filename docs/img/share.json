@@ -169,13 +169,6 @@
    "leader": false
   },
   {
-   "lang": "ja",
-   "rows": 152,
-   "rows_right": 152,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "zh",
    "rows": 152,
    "rows_right": 152,
@@ -200,6 +193,13 @@
    "lang": "sk",
    "rows": 154,
    "rows_right": 154,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "ja",
+   "rows": 155,
+   "rows_right": 155,
    "share": 100.0,
    "leader": false
   },
@@ -288,13 +288,6 @@
    "leader": false
   },
   {
-   "lang": "sq",
-   "rows": 170,
-   "rows_right": 170,
-   "share": 100.0,
-   "leader": false
-  },
-  {
    "lang": "mwl",
    "rows": 173,
    "rows_right": 173,
@@ -340,6 +333,13 @@
    "lang": "fi",
    "rows": 181,
    "rows_right": 181,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "sq",
+   "rows": 183,
+   "rows_right": 183,
    "share": 100.0,
    "leader": false
   },

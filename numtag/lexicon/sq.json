@@ -22,8 +22,8 @@
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\": the plural follows a count."
   },
   "scale_noun_agrees": {
-   "value": true,
-   "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"1000000: një milion[ e >>];\", \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\": the singular follows një, the plural every count from two."
+   "value": false,
+   "source": "Both forms of the noun stand after a count. CLDR 49 numbers sq, long compact decimals, 1000000-count-other: \"0 milion\", 1000000000-count-other: \"0 miliard\"; CLDR 49 RBNF sq (common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\"; Fjalorthi, \"milion\": \"më tepër se një milionë viktima\", and \"miliard\": \"Një miliardë jonë\"."
   },
   "joiner_tens_units": {
    "value": "required",
@@ -410,6 +410,95 @@
    "value": 15,
    "plural": true,
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000000000000: <%spellout-cardinal-feminine< biliarë[ e >>];\""
+  },
+  {
+   "word": "milionët",
+   "role": "scale_noun",
+   "rank": 1,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\""
+  },
+  {
+   "word": "milionat",
+   "role": "scale_noun",
+   "rank": 1,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\""
+  },
+  {
+   "word": "milionëve",
+   "role": "scale_noun",
+   "rank": 1,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"kurse shumën tjetër prej 360 milionëve e paguajtën SHBA-të\""
+  },
+  {
+   "word": "miliard",
+   "role": "scale_noun",
+   "value": 9,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"miliárd m. emër i gjinisë mashkullore\"; CLDR 49 numbers sq, long compact decimals, 1000000000-count-one: \"0 miliard\""
+  },
+  {
+   "word": "miliardë",
+   "role": "scale_noun",
+   "value": 9,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i pashquar miliárdë(miliárda)\""
+  },
+  {
+   "word": "miliardët",
+   "role": "scale_noun",
+   "value": 9,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\""
+  },
+  {
+   "word": "miliardat",
+   "role": "scale_noun",
+   "value": 9,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\""
+  },
+  {
+   "word": "miliardëve",
+   "role": "scale_noun",
+   "value": 9,
+   "plural": true,
+   "source": "The form ends as \"milionëve\" in \"360 milionëve\" and \"qindra milionëve\" (Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\", \"miliard\"). SILVER: no saved text prints this form; \"miliard\": \"numër i barabartë me një mijë milionë\""
+  },
+  {
+   "word": "bilionët",
+   "role": "scale_noun",
+   "rank": 2,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"bilion\": \"një mijë miliardë\", \"Shumës i shquar biliónët\""
+  },
+  {
+   "word": "trilion",
+   "role": "scale_noun",
+   "value": 12,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"trilión m. emër i gjinisë mashkullore\". The word names 10^12 in both scales."
+  },
+  {
+   "word": "trilionë",
+   "role": "scale_noun",
+   "value": 12,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"Shumës i pashquar triliónë\""
+  },
+  {
+   "word": "trilionët",
+   "role": "scale_noun",
+   "value": 12,
+   "plural": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"Shumës i shquar triliónët\""
+  },
+  {
+   "word": "trilionëve",
+   "role": "scale_noun",
+   "value": 12,
+   "plural": true,
+   "source": "The form ends as \"milionëve\" in \"360 milionëve\" and \"qindra milionëve\" (Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\", \"miliard\"). SILVER: no saved text prints this form; \"trilion\": \"numër i barabartë me një mijë miliardë\""
   },
     {"word": "mln", "role": "scale_abbreviation", "value": "milionë", "source": "Unicode CLDR 47, the short compact decimal of sq (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln\" for 10^6."},
     {"word": "mld", "role": "scale_abbreviation", "value": "miliarë", "source": "Unicode CLDR 47, the short compact decimal of sq (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld\" for 10^9."},

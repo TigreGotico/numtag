@@ -1566,7 +1566,8 @@ class Grammar:
     def case_fraction_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"üçte bir" is 1/3: a cardinal whose last word is a case form that
         names the parts, and after it a count of parts below that number, so
-        "ikide yüz" (at two, a hundred) is no fraction."""
+        "ikide yüz" (at two, a hundred) is no fraction. The count is the longest
+        one: "on ikide on iki" is 12 and 12, not 10/12 and 2."""
         last = run[-1]
         at = last.end - 1
         if last.decimal or not any(e.fraction_case for e in self._entries(at)):
@@ -1574,10 +1575,32 @@ class Grammar:
         shares = _sum(run)
         if _whole(shares) in ("0", "1"):
             return []
-        denominator = _piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+        if (count := self._part_count(last.end, shares)) is None:
+            return []
+        end, numerator = count
         return [Parse(end, Rational(numerator, shares.canonical()), parts_at=at,
-                      parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
-                for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
+                      parts=_piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+                      + _piece(Role.COUNT, last.end, end, Rational(numerator)))]
+
+    def _part_count(self, i: int, shares: Rational) -> tuple[int, str] | None:
+        """(end, value) of the count of parts in words from ``i``, below ``shares``. A case form ends it: "üçte ikisi
+        yüz liradan az" is 2/3 and 100. So does "bir" before a word that needs no one: "ikide bir bin lira"."""
+        limit, wholes = i, self.small(i, nonzero=True) + self._whole_numbers(i)
+        while limit < len(self.tokens) and not self.tokens[limit].is_digits and (entries := self._entries(limit)):
+            if limit == i + 1 and any(e.role == "hundred" or e.exponent == THOUSAND for e in entries) \
+                    and any(e.value == "1" for e in self._readings(i, "unit")):
+                break
+            if any(e.fraction_case for e in entries) and limit > i and self.starts_number(limit + 1):
+                # the parts of the next fraction: "üçte iki | binde bir", "üçte iki | yüz binde bir"
+                if any(e.role in ("unit", "ten") for e in entries) and any(end > limit for end, _ in wholes):
+                    return None
+                wholes = [(end, value) for end, value in wholes if _less(Rational(value), shares)]
+                break
+            limit += 1
+            if self.closes(limit - 1):
+                break
+        end, value = max((w for w in wholes if w[0] <= limit), default=(i, "0"))
+        return (end, value) if value != "0" and _less(Rational(value), shares) else None
 
     def particle_end(self, i: int) -> int | None:
         """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
