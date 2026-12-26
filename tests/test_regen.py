@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+import numtag
+
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import language_table  # noqa: E402
@@ -55,6 +57,16 @@ def test_check_passes_on_a_clean_tree(step):
     run = subprocess.run([sys.executable, str(ROOT / "scripts/regen.py"), "--check", "--only", step],
                          cwd=ROOT, capture_output=True, text=True)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+def test_the_revisions_step_makes_its_folder(tmp_path, monkeypatch):
+    (tmp_path / "numtag/lexicon").mkdir(parents=True)
+    (tmp_path / "numtag/lexicon/en.json").write_text("{}", encoding="utf-8")  # a lexicon with no writer
+    (tmp_path / "tests/golden").mkdir(parents=True)
+    monkeypatch.setattr(regen, "ROOT", tmp_path)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    regen.write_revisions()
+    assert (tmp_path / "tests/golden/revisions/en.txt").read_text(encoding="utf-8") == numtag.revision("en") + "\n"
 
 
 @pytest.mark.parametrize("lang, left, message", [("am", {"af": 2602}, "am has 0 rows, and 2602 are stored"),
