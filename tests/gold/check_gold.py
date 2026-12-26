@@ -31,16 +31,16 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "tr": (",", "virgül"), "az": (",", "tam", "vergül"),
                  "el": (",", "κόμμα"), "zh": (".", "点", "點"), "ja": (".", "点"), "ko": (".", "점"), "vi": (",", "phẩy"), "lb": (",", "komma"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
                  "fa": (".", "٫", "ممیز"), "kab": (",",),
-                 "ru": (",", "целых", "целая", "целой", "запятая"), "uk": (",", "цілих", "ціла", "цілої", "кома"),
-                 "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek", "całych", "cała", "całe"),
-                 "cs": (",", "celá", "celé", "celých"), "sk": (",", "celá", "celé", "celých", "čiarka"),
+                 "ru": (",", "запятая"), "uk": (",", "кома"),
+                 "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek"),
+                 "cs": (",",), "sk": (",", "celá", "celé", "celých", "čiarka"),
                  "sl": (",", "cela", "celi", "cele", "celih", "vejica"), "hr": (",", "zarez", "cijela", "cijelih", "cijele"),
                  "sr": (",", "zarez", "koma"),
                  "fr-FR": (",", "virgule"), "fr-BE": (",", "virgule"), "fr-CH": (",", "virgule"),
                  "it": (",", "virgola"), "ro": (",", "virgulă", "virgula"), "eu": (",", "koma"),
                  "id": (",", "koma", "titik"), "sq": (",", "presje"), "eo": (",", "komo"), "hi": (".", "दशमलव"), "ne": (".", "दशमलव"),
                  "ms": (".", "perpuluhan"),
-                 "es": (",", "coma", "punto"), "gl": (",", "coma", "unidade", "unidades"), "ca": (",", "coma"),
+                 "es": (",", "coma", "punto"), "gl": (",", "coma"), "ca": (",", "coma"),
                  "ast": (",", "coma", "puntu"), "an": (",", "coma"), "oc": (",", "virgula"),
                  "mwl": (",", "bírgula", "birgula", "ponto"),
                  "lt": (",", "kablelis"), "lv": (",", "komats"), "sw": (".", "nukta"),
@@ -50,11 +50,21 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  # CLDR has no mwr locale, so mwr takes the "." of hi; Lalas, Rājasthānī Sabad Kos: "दसमलव";
                  # दशमलव is the Hindi word
                  "mwr": (".", "दशमलव", "दसमलव")}
-#: The words after a whole part that stand before a decimal and also before a common fraction, and the denominators
-#: that make the number a decimal. Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; the denominators are
-#: the forms of 10, 100, 10^3, 10^6 and 10^9 in CLDR rbnf ru.xml, %spellout-ordinal-feminine and its cases.
-WHOLE_PART_WORDS = {"ru": {"целых", "целая", "целой"}}
-DECIMAL_DENOMINATOR = {"ru": re.compile(r"(десяти|сто)?(десят|сот|тысячн|миллионн|миллиардн)(ая|ой|ую|ые|ых|ым|ыми)")}
+#: The words after the whole part that stand before a decimal and also before a common fraction, and the last words that
+#: make the number a decimal: a power of ten. In Czech the power of ten can be left out.
+#: cs: Internetová jazyková příručka: "nula/žádná celá pět (desetin)", and the denominators of cs.json.
+#: gl: Xunta, Matemáticas, unidade 8, sec. 1.1: "dezaseis unidades e setecentas vinte e cinco milésimas"; RAG, Normas,
+#: 16.4 Partitivos: "centésimo, -a", "milésimo, -a", "millonésimo, -a".
+#: pl: the denominators of pl.json, which are the ordinals of CLDR rbnf pl.xml.
+#: ru: Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; CLDR rbnf ru.xml, and the denominators of ru.json.
+#: uk: "нуль цілих три десятих" (source in uk.jsonl); CLDR rbnf uk.xml, and the denominators of uk.json.
+WHOLE_PART = {
+    "cs": ({"celá", "celé", "celých"}, r"(deset|set|(deseti|sta)?(tisíc|miliont|miliardt))in(a|ě|u|ou|y|ám|ách|ami)?"
+                                       r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt$)\w+"),
+    "gl": ({"unidade", "unidades"}, r"(décim|centésim|(dez|cen)?(mil|(mi|bi|tri)llon)ésim)[oa]s?"),
+    "pl": ({"całych", "cała", "całe"}, r"(dziesiąt|setn|(dziesięcio|stu)?(tysięczn|(mili|bili)onow|miliardow))(a|e|ej|ą|ych|ym|ymi)"),
+    "ru": ({"целых", "целая", "целой"}, r"(десят|сот|(десяти|сто)?(тысяч|(м|б|тр|квадр)илли(он|ард))н)(ая|ой|ую|ые|ых|ым|ыми)"),
+    "uk": ({"цілих", "ціла", "цілої"}, r"(десят|сот|(десяти|сто)?(тисяч|(мі|бі|три|квадри)ль(йон|ярд))н)(а|ої|у|ій|ою|і|их|им|ими)")}
 
 
 def _is_edge_noise(ch: str) -> bool:
@@ -88,10 +98,10 @@ def _is_lexicon_word(text: str, start: int, lang: str) -> bool:
 def _has_decimal_mark(span: str, lang: str) -> bool:
     # \w leaves out the vowel signs of Bengali and Devanagari, so a word is what stands between the marks
     words = re.findall(r"[^\s.,٫'’\u200c-]+|[.,٫]", span.lower())
-    marks = {mark for mark in DECIMAL_MARKS[lang] if mark in words}
-    if marks and marks <= WHOLE_PART_WORDS.get(lang, set()):
-        return bool(DECIMAL_DENOMINATOR[lang].fullmatch(words[-1]))
-    return bool(marks)
+    if any(mark in words for mark in DECIMAL_MARKS[lang]):
+        return True
+    whole_part, power_of_ten = WHOLE_PART.get(lang, ((), ""))
+    return any(word in words for word in whole_part) and bool(re.fullmatch(power_of_ten, words[-1]))
 
 
 def check_value(value, kind) -> None:

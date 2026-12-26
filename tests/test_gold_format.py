@@ -209,15 +209,28 @@ class TestCheckerRefusesBadRows(unittest.TestCase):
                 with self.assertRaises(AssertionError):
                     check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), lang)
 
-    def test_a_russian_whole_part_before_a_common_fraction_is_no_decimal(self):
-        # 2 + 3/5, 2 + 1/3 and 2 + 3/50
-        for text, value in (("две целых три пятых", "2.6"), ("две целых одна треть", "7/3"),
-                            ("две целых три пятидесятых", "2.06")):
+    def test_a_whole_part_before_a_common_fraction_is_no_decimal(self):
+        for lang, text, value in (
+                ("ru", "две целых три пятых", "2.6"), ("ru", "две целых одна треть", "7/3"),
+                ("ru", "две целых три пятидесятых", "2.06"), ("gl", "tres unidades e tres cuartos", "3.75"),
+                ("gl", "dúas unidades e media", "2.5"), ("gl", "dúas unidades e un terzo", "7/3"),
+                ("uk", "дві цілих три п’ятих", "2.6"), ("pl", "dwie całe trzy piąte", "2.6"),
+                ("cs", "dvě celé tři pětiny", "2.6"), ("cs", "dvě celé jedna třetina", "7/3")):
             with self.subTest(text=text):
-                check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), "ru")
+                check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), lang)
                 if "/" not in value:
                     with self.assertRaises(AssertionError):
-                        check_gold.check_row(_row(text, _m(0, len(text), value, "decimal")), "ru")
+                        check_gold.check_row(_row(text, _m(0, len(text), value, "decimal")), lang)
+
+    def test_a_whole_part_before_a_power_of_ten_is_a_decimal(self):
+        for lang, text, value in (
+                ("ru", "ноль целых пять триллионных", "0.000000000005"), ("gl", "dúas unidades e tres décimas", "2.3"),
+                ("uk", "дві цілих три десятих", "2.3"), ("pl", "dwie całe trzy dziesiąte", "2.3"),
+                ("cs", "dvě celé tři desetiny", "2.3"), ("cs", "dvě celé tři", "2.3")):
+            with self.subTest(text=text):
+                check_gold.check_row(_row(text, _m(0, len(text), value, "decimal")), lang)
+                with self.assertRaises(AssertionError):
+                    check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), lang)
 
     def test_a_repeated_text_is_reported_by_the_file_check(self):
         with tempfile.TemporaryDirectory() as tmp:
