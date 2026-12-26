@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-333 strict xfails name 128 open issues.
+334 strict xfails name 128 open issues.
 
 ### acw
 
@@ -627,6 +627,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `moja wa tatu` | `[('moja wa tatu', '1/3', 'fraction')]` | `[('moja', '1', 'cardinal'), ('wa tatu', '3', 'ordinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_third_is_a_fraction` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `mia 5` | `[('mia 5', '500', 'cardinal')]` | `[('mia', '100', 'cardinal'), ('5', '5', 'cardinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_the_hundred_word_takes_a_count_in_digits` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `milioni tisa, tisa (the last of 3 calls)` | `[[('elfu kumi, moja', '10001', 'cardinal')], [('elfu ishirini, tano', '20005', 'cardinal')], [('milioni tisa, tisa', '9000009', 'cardinal')]]` | `[[('elfu kumi', '10000', 'cardinal'), ('moja', '1', 'cardinal')], [('elfu ishirini', '20000', 'cardinal'), ('tano', '5', 'cardinal')], [('milioni tisa', '900000 …` | `tests/test_grammar_sw.py::TestLargerNumbers::test_a_comma_before_a_last_part_below_100_reads_back` |
+| [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `wastani wa tano` | `[('tano', '5', 'cardinal')]` | `[('wa tano', '5', 'ordinal')]` | `tests/test_grammar_sw.py::TestOrdinalAfterYa::test_an_average_is_an_amount` |
 
 ### tr
 
