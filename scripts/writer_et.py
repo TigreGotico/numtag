@@ -44,9 +44,15 @@ EKK = "Eesti keele käsiraamat (EKI, 2020; " + PAPERS + "eki_ekk2020_eesti_keele
 EKK_T, OS_T = "eki_ekk2020_eesti_keele_kasiraamat.txt", "eki_os2018_numeral_entries.txt"
 TM_T, AK_T = "eki_teatmik_arvsonade_kaanamine.txt", "eki_rehemaa2020_arvukirjutus.txt"
 OS = "ÕS 2018 (" + PAPERS + "eki_os2018_<entry>.html), entry «{}»: "
+EKI = "EKI ühendsõnastik 2026 (Sõnaveeb, " + PAPERS + "eki_sonaveeb_<entry>.html), entry «{}»: "
 TM = "EKI teatmik, «Arvsõnade käänamine» (" + PAPERS + "eki_teatmik_arvsonade_kaanamine.html): "
 AK = "Rehemaa, Arvukirjutus (EKI, 2020; " + PAPERS + "eki_rehemaa2020_arvukirjutus.pdf), p. {}: "
 WIKT = "English Wiktionary, entry «{0}», Estonian section (" + SOURCES + "wikt-et-{0}.wikitext)"
+
+
+def eki(entry: str, *texts: str) -> str:
+    """EKI ühendsõnastik 2026, the page of ``entry`` on Sõnaveeb."""
+    return EKI.format(entry) + "; ".join(quote(f"eki_sonaveeb_{entry}.txt", t) for t in texts)
 
 
 def wikt(entry: str, *texts: str) -> str:
@@ -89,20 +95,21 @@ ONE = (ak("43", "tuhat ~ üks tuhat ükssada viiskümmend eurot ja 35 senti", "2
 SCALE = (ekk("rule O 43, p. 103", "kaks miljardit kaheksasada kolmkümmend seitse tuhat") + "; "
          + ekk("p. 122", "Suuremate arvude puhul on sõnad miljon, miljard ja nende lühendid sobivad: 5 mln ehk 5 miljonit "
                "ehk 5 000 000; 5 mld ehk 5 miljardit ehk 5 000 000 000 ehk 5·109.") + "; "
-         + os_("biljon", "miljard, 10 9 ; miljon miljonit, 10 12") + "; "
+         + eki("triljon", "tuhat miljardit (10 12 )", "Arv 10 12 on eesti keeles triljon .") + "; "
          + cldr("1000000: << miljon[ >>];", "2000000: << miljonit[ >>];", "1000000000: << miljard[ >>];",
-                "2000000000: << miljardit[ >>];", "1000000000000: << biljon[ >>];", "2000000000000: << biljonit[ >>];")
-         + ": a scale word has its count, «üks miljon», and the partitive after a count above 1. CLDR has «biljard» for "
-         "10^15; no saved Estonian dictionary has the word (ÕS 2018 gives only «piljard», a pool game), and the reader "
-         "does not read it, so 10^15 is «tuhat biljonit»")
+                "2000000000: << miljardit[ >>];")
+         + ": a scale word has its count, «üks miljon», and the partitive after a count above 1. CLDR has «biljon» for "
+         "10^12, a sense that EKI ühendsõnastik 2026, entry «biljon», marks as dated: " + quote("eki_sonaveeb_biljon.txt", "vananenud (Inglismaal ja Mandri-Euroopas:) miljon miljonit (10 12 )")
+         + ". CLDR has «biljard» for 10^15; no saved Estonian dictionary has the word (ÕS 2018 gives only «piljard», a pool "
+         "game), and the reader does not read it, so 10^15 is «tuhat triljonit»")
 BARE = (ak("11", "miljon ehk 106") + "; " + ak("43", "1 291 720 (ühe miljoni kahesaja üheksakümne ühe tuhande seitsmesaja "
         "kahekümne) euro") + "; " + ekk("p. 598", "ligi miljon sõdurit ja ohvitseri") + "; "
         + ekk("rule O 43, p. 103", "mõni miljon") + "; " + wikt("miljon", "Cardinal : miljon") + "; "
         + wikt("miljard", "Cardinal : miljard") + ": a scale word alone names 10^6, and a count of 1 before it is optional "
         "as before «tuhat» and «sada»: the variant «miljon» has no count, the standard «üks miljon» has it (CLDR and the "
-        "genitive «ühe miljoni» in Arvukirjutus p. 43). SILVER: no saved text prints «miljard» or «biljon» as a bare "
-        "cardinal in running text; ÕS 2018 «biljon» glosses it as «miljard» and «miljon miljonit»; the writer takes "
-        "«miljard» and «biljon» after the pattern of «miljon»")
+        "genitive «ühe miljoni» in Arvukirjutus p. 43). SILVER: no saved text prints «miljard» or «triljon» as a bare "
+        "cardinal in running text; the writer takes "
+        "«miljard» and «triljon» after the pattern of «miljon»")
 NEGATIVE = cldr("-x: miinus >>;")
 ORDINAL = (ekk("rule O 43, p. 103", "tuhande üheksasaja viiekümne üheksas aasta",
                "Kokkukirjutuse eeskujuks on muude tuletiste kirjutamine. Lahkukirjutuse puhul laienevad põhiarvsõnade "
@@ -134,8 +141,7 @@ ORD_RANGE = ("The ordinal of a scale word: " + tm("Järgarvsõnade tüve lõpus 
              + ekk("rule O 43, p. 103", "kolm miljonit kolmemiljones, kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, "
                    "kolme miljondik, kolme miljoni(li)ne") + "; "
              + wikt("miljon", "Ordinal : miljones") + "; " + wikt("miljard", "Ordinal : miljardes")
-             + ". SILVER: no saved text prints «biljones» and the genitive «biljoni»; each follows the pattern of «miljones» and "
-             "«miljoni»")
+             + ". SILVER: no saved text prints «triljones»; it follows the pattern of «miljones»")
 ORD_JOINED = ekk("rule O 43, p. 103", "Nii kokku kui ka lahku võib kirjutada:", "kaks tuhat kahetuhandes, kahetuhandik, "
                  "kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe tuhande(li)ne", "kolm miljonit kolmemiljones, "
                  "kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, kolme miljondik, kolme miljoni(li)ne") \
@@ -168,7 +174,7 @@ PARTS = (ak("45", "Kui tahetakse kirjutada murdarvu sõnadega, siis soovitan kir
          + ". The part word is the ordinal with «-ndik» in the place of «-s» (viies, viiendik); the scale words take «-dik» "
          "(«tuhandik», «miljondik»). A count of 2 to 9 before «tuhandik», «miljondik» or «miljardik» is one word with it: "
          + ekk("rule O 43, p. 103", "kahetuhandes, kahetuhandik, kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe "
-               "tuhande(li)ne") + ". SILVER: no saved text prints «biljondik», the teens «kolmeteistkümnendik» to "
+               "tuhande(li)ne") + ". SILVER: no saved text prints «triljondik», the teens «kolmeteistkümnendik» to "
          "«üheksateistkümnendik», «kahekümnendik» to «üheksakümnendik», «kahesajandik» to «üheksasajandik», «kolmetuhandik» to "
          "«üheksatuhandik», «kahemiljondik» (the source prints «kolmemiljondik») and «kahemiljardik» to «üheksamiljardik»; "
          "each follows the pattern of the printed forms")
@@ -206,7 +212,7 @@ PART_STEMS = {3: "kolman", 4: "neljan", 5: "viien", 6: "kuuen", 7: "seitsmen", 8
 # 10^exponent, the word after 1, the partitive after a larger count, the genitive, the ordinal, the part word
 SCALES = [(6, "miljon", "miljonit", "miljoni", "miljones", "miljondik"),
           (9, "miljard", "miljardit", "miljardi", "miljardes", "miljardik"),
-          (12, "biljon", "biljonit", "biljoni", "biljones", "biljondik")]
+          (12, "triljon", "triljonit", "triljoni", "triljones", "triljondik")]
 MAXIMUM = "9" * 18
 
 
@@ -309,7 +315,7 @@ def ruleset_source(name):
 
 
 block = {
-    "source": JOINED + "; " + CLDR + ". Estonian counts in the long scale: «biljon» for 10^12.",
+    "source": JOINED + "; " + CLDR + ". The word for 10^12 is «triljon» (EKI ühendsõnastik 2026).",
     "rulesets": {name: {"source": ruleset_source(name), "rules": rules} for name, rules in sets},
     "forms": {
         "cardinal": {"variants": [{"ruleset": "cardinal", "reason": "standard"},

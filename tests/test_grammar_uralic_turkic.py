@@ -691,6 +691,13 @@ class TestOpenIssues(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/235")
     def test_turkish_a_quarter_before_a_scale_word(self):
         self.assertEqual(read("çeyrek milyon", "tr"), [("çeyrek milyon", "250000", C)])
+@pytest.mark.parametrize("scale, biljon", [("long", "1000000000000"), ("short", "1000000000")])
+def test_et_triljon_is_ten_to_the_twelfth_in_both_scales(scale, biljon):
+    # EKI ühendsõnastik 2026: «triljon» "tuhat miljardit (10 12 )"; «biljon» 1 "tuhat miljonit (10 9 )", 2 "miljon miljonit (10 12 )"
+    values = [m.value for text in ("üks triljon", "2,5 triljonit", "biljon") for m in tag_numbers(text, "et", scale=scale)]
+    assert values == ["1000000000000", "2500000000000", biljon]
+
+
 @pytest.mark.parametrize("text, expected", [
     ('yüz binlerce kişi', []),
     ('on binlerce kişi', []),

@@ -13,7 +13,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
-| Estonian | every `et` tag | `numtag/lexicon/et.json` | long | 170 | 170 |
+| Estonian | every `et` tag | `numtag/lexicon/et.json` | long | 174 | 174 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
 | Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
@@ -73,7 +73,11 @@ Finnish, long scale:
 
 Estonian, long scale:
 
-> CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000: "üks biljon"; CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000000: "üks biljard": 'biljon' is 10^12, a million millions, so Estonian counts in the long scale.
+> EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_biljon.html), "biljon", sense 2: "vananenud (Inglismaal ja Mandri-Euroopas:) miljon miljonit (10 12 )"
+
+The usual word for 10^12 is "triljon", in both scales. `spell` writes "üks triljon", and "tuhat triljonit" for 10^15. The reader also reads the dated "biljon" as 10^12, and as 10^9 with `scale="short"`.
+
+> EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_triljon.html), "triljon", sense 1: "tuhat miljardit (10 12 )"
 
 Hungarian, long scale:
 

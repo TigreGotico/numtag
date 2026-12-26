@@ -5406,12 +5406,12 @@ class TestEstonian(unittest.TestCase):
         # EKK O 43, p. 103: «kolm miljonit kolmemiljones ~ kolme miljones»; Wiktionary «miljon»: «Ordinal : miljones»,
         # «miljard»: «Ordinal : miljardes»; Teatmik: «miljones : miljonendast, miljardes : miljardendale»
         self.assertEqual([self.ordinal(n)[0] for n in (10 ** 6, 3 * 10 ** 6, 10 ** 9, 10 ** 12)],
-                         ["miljones", "kolme miljones", "miljardes", "biljones"])
+                         ["miljones", "kolme miljones", "miljardes", "triljones"])
         self.assertEqual(self.ordinal(3 * 10 ** 6), ["kolme miljones", "kolmemiljones"])
         self.assertEqual(self.ordinal(1234567), ["miljoni kahesaja kolmekümne nelja tuhande viiesaja kuuekümne seitsmes"])
-        self.assertEqual(self.ordinal(10 ** 15)[0], "tuhande biljones")
+        self.assertEqual(self.ordinal(10 ** 15)[0], "tuhande triljones")
         self.assertEqual(self.ordinal(10 ** 18 - 1)[0], "üheksasaja üheksakümne üheksa tuhande üheksasaja üheksakümne "
-                         "üheksa biljoni üheksasaja üheksakümne üheksa miljardi üheksasaja üheksakümne üheksa miljoni "
+                         "üheksa triljoni üheksasaja üheksakümne üheksa miljardi üheksasaja üheksakümne üheksa miljoni "
                          "üheksasaja üheksakümne üheksa tuhande üheksasaja üheksakümne üheksas")
 
     def test_the_ordinal_stops_at_the_cardinal_maximum(self):
@@ -5465,8 +5465,18 @@ class TestEstonian(unittest.TestCase):
     def test_the_scale_words_take_the_partitive_after_a_count(self):
         # CLDR RBNF et: «1000000: << miljon[ >>];», «2000000: << miljonit[ >>];»
         self.assertEqual([self.say(n)[0] for n in (1000000, 2000000, 2000000000, 10 ** 12)],
-                         ["üks miljon", "kaks miljonit", "kaks miljardit", "üks biljon"])
-        self.assertEqual(self.say(10 ** 15)[0], "tuhat biljonit")
+                         ["üks miljon", "kaks miljonit", "kaks miljardit", "üks triljon"])
+        self.assertEqual(self.say(10 ** 15)[0], "tuhat triljonit")
+
+    def test_ten_to_the_twelfth_is_a_triljon(self):
+        # EKI ühendsõnastik 2026, «triljon»: «Arv 10 12 on eesti keeles triljon»; «biljon», sense 2: «vananenud»
+        self.assertEqual(self.say(10 ** 12), ["üks triljon", "triljon"])
+        self.assertEqual(self.say(2500000000000)[0], "kaks triljonit viissada miljardit")
+        self.assertEqual(self.say("1/1000000000000")[0], "üks triljondik")
+        for value in (10 ** 12, 2 * 10 ** 12, 10 ** 15, 10 ** 18 - 1):
+            for text in self.say(value):
+                self.assertNotIn("biljon", text)
+                self.assertEqual(self.read(text), [(text, str(value))])
 
     def test_the_ordinals(self):
         # Arvukirjutus, p. 20: «kahekümne viies», «kolmekümnes», «kolmeteistkümnes»; EKK O 43: «tuhande üheksasaja
@@ -5524,7 +5534,7 @@ class TestEstonian(unittest.TestCase):
         self.assertEqual(self.say("3/2"), ["poolteist", "üks ja pool"])
         self.assertEqual([self.say(f)[0] for f in ("5/2", "7/2", "9/2", "201/2", "-5/2")],
                          ["kaks ja pool", "kolm ja pool", "neli ja pool", "sada ja pool", "miinus kaks ja pool"])
-        self.assertEqual(self.say("2000000000001/2")[0], "üks biljon ja pool")
+        self.assertEqual(self.say("2000000000001/2")[0], "üks triljon ja pool")
         self.assertEqual(self.say("2.5"), ["kaks koma viis", "kaks ja pool"])
         self.assertEqual(self.say("1.5"), ["üks koma viis", "poolteist"])
 
