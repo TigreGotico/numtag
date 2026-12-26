@@ -9,7 +9,6 @@ from numtag import spell, tag_numbers
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
-JOINED = "https://github.com/TigreGotico/numtag/issues/1036"
 HALBE = "https://github.com/TigreGotico/numtag/issues/915"
 MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
@@ -71,10 +70,10 @@ def test_what_stays_apart(lang, text, expected):
 
 
 @pytest.mark.parametrize("lang, count", [
-    pytest.param("de", 21000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("de", 810842, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("nb", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
-    pytest.param("nn", 120700, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=JOINED)),
+    ("de", 21000),
+    ("de", 810842),
+    ("nb", 120700),
+    ("nn", 120700),
     *(pytest.param(lang, 1000000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=MILLION))
       for lang in COUNTS)])
 def test_a_joined_count_or_a_million_reads_back(lang, count):
@@ -96,5 +95,64 @@ def test_a_mixed_number_with_no_parts(lang, text):
 
 
 def test_a_count_with_a_joiner_inside_is_not_cut():
-    # 22000, not 20 + 2000/3
-    assert ("dvadeset i dvije tisuće", "22000") in read("dvadeset i dvije tisuće trećina", "hr")
+    # 22000/3, not 20 + 2000/3
+    assert read("dvadeset i dvije tisuće trećina", "hr") == [("dvadeset i dvije tisuće trećina", "22000/3")]
+
+
+@pytest.mark.parametrize("lang, text, value", [
+    # the joiner is inside the count
+    ("de", "achthundertzweiundvierzig Siebtel", "842/7"),
+    ("de", "eintausendeinundzwanzig Hundertstel", "10.21"),
+    ("nb", "tusen og to halve", "501"),
+    ("nb", "tusen og tolv tredeler", "1012/3"),
+    ("nb", "hundre og tjue tusen sju hundre tredeler", "120700/3"),
+    ("nn", "tusen og tre hundre tredelar", "1300/3"),
+    # a count below the parts after the joiner is a mixed number
+    ("nb", "tusen og to hundredeler", "1000.02"),
+    ("nb", "to tusen og tre hundredeler", "2000.03"),
+    ("de", "zweitausend und zwei Drittel", "6002/3"),
+    ("de", "drei und ein halb", "3.5"),
+    ("de", "zwei und drei Viertel", "2.75"),
+    ("de", "fünf und drei Viertel", "5.75"),
+    ("nb", "to og en halv", "2.5"),
+    ("nb", "fem og tre firedeler", "5.75"),
+    # no count goes past the joiner here
+    ("de", "tausend und fünf Viertel", "1001.25"),
+    ("sv", "tusen och fem fjärdedelar", "1001.25"),
+    ("fi", "tuhat ja viisi neljäsosaa", "1001.25"),
+])
+def test_a_joiner_before_a_part_word(lang, text, value):
+    assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(value))]
+
+
+def test_tens_written_apart():
+    # 21000/3 is meant, and "ein und zwanzig" in three words is no number: never 20003/3
+    assert read("ein und zwanzig tausend Drittel", "de") == [("ein", "1"), ("zwanzig tausend", "20000")]
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    ("nl", "duizendendrie vierde", "1000.75"),
+    ("nl", "tweeëndrie vierde", "2.75"),
+    ("nl", "tweeëndrie kwart", "2.75"),
+    ("nl", "tweeëneen kwart", "2.25"),
+    ("de", "zweiunddrei Viertel Stunden", "2.75"),
+    ("de", "zweiundein Viertel", "2.25"),
+    ("lb", "zweeandräi Véierel", "2.75"),
+    ("da", "toogtre fjerdedele", "2.75"),
+    ("nb", "toogtre firedeler", "2.75"),
+    ("de", "tausendundzwei Hundertstel", "1000.02"),
+    ("it", "duecentoetre quarti", "200.75"),
+])
+def test_a_glued_joiner_with_no_count_over_the_parts(lang, text, expected):
+    ((_, value),) = read(text, lang)
+    assert value == expected
+
+
+@pytest.mark.parametrize("lang, text", [
+    ("de", "hundertundfünf Viertel"), ("de", "hundertundzwei Drittel"), ("nl", "duizendentwee derde"),
+    ("sv", "hundraochfem fjärdedelar"), ("sl", "stoindva tretjini"),
+])
+def test_a_glued_joiner_is_never_silent(lang, text):
+    """Both senses are possible, 105/4 and 100 5/4, so the test takes no side: the words read as one number."""
+    ((written, _),) = read(text, lang)
+    assert written == text

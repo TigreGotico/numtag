@@ -127,7 +127,7 @@ Latvian counts in the short scale: "triljons" is 10^12 and "kvadriljons" is 10^1
 
 > Tēzaurs.lv, "triljons": "Skaitlis, ciparu kopa 1 000 000 000 000."
 
-Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
 [../known-defects.md](../known-defects.md) lists wrong Lithuanian and Latvian readings and spellings, with their issues. The list is not complete.
 

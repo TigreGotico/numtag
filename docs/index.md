@@ -94,7 +94,7 @@ The footer of each page leads to the next one in this order.
 |---|---|
 | [adding-a-language.md](adding-a-language.md) | How to add a language: sources, gold rows, writer and test gates |
 | [lexicon-format.md](lexicon-format.md) | Every key of a lexicon file, with its type, default and effect |
-| [design.md](design.md) | How the tagger works inside |
+| [design.md](design.md) | How the reader and the writer work inside |
 
 ---
 [Getting started →](getting-started.md)

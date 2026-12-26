@@ -16,7 +16,7 @@ from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, SCALE_ROLES, Lexicon, Scal
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import SIGNS, SUFFIX_MARK, Token, fold, tokenize
+from numtag.tokenize import SIGNS, SUFFIX_MARK, Token, fold, proper_fraction, tokenize
 
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
@@ -148,7 +148,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
                 and not after_slash[k - 1] and not after_slash[k + 1]]
     mentions = [m for m in mentions
                 if not any(start < m.char_span[1] and m.char_span[0] < end for start, end in no_value)]
-    mentions = _slash_fractions(original, lexicon, tokens, mentions, after_slash)
+    mentions = _slash_fractions(text, original, lexicon, tokens, mentions, after_slash)
     for token, value, kind, reason, gender in roman_numerals(text, lexicon, tokens, [m.char_span for m in mentions]):
         span = (token.start, token.end)
         mentions.append(NumberMention(
@@ -207,7 +207,7 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
     return measures
 
 
-def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions: list[NumberMention],
+def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[Token], mentions: list[NumberMention],
                      after_slash: list[bool]) -> list[NumberMention]:
     """A digit fraction with a slash, "3/4", is one FRACTION mention. A sure
     cardinal right before it, with only a space between, makes a mixed
@@ -216,7 +216,8 @@ def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions:
     year: "In 2023 1/3 of adults" is 2023 and 1/3. Only
     a fraction below one reads, so "24/7" and "50/50" keep their two numbers.
     So do a chain of slashes ("12/05/2024"), a term with a leading zero
-    ("03/04") and a numerator right after a sign ("5-1/2")."""
+    ("03/04") and a numerator right after a sign ("5-1/2"). A scale word
+    right after it takes the fraction as its count: "2 1/2 million"."""
     by_span = {m.char_span: m for m in mentions}
     by_end = {m.char_span[1]: m for m in mentions}
     consumed: set[tuple[int, int]] = set()
@@ -227,9 +228,11 @@ def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions:
         top, bottom = tokens[k - 1], tokens[k]
         signed = top.latin[0] in SIGNS
         terms = top.latin.lstrip(SIGNS), bottom.latin
-        terms_read = [by_span.get((t.start, t.end)) for t in (top, bottom)]
-        if (not all(t.isdigit() and t[0] != "0" for t in terms) or digits.compare(*terms) >= 0
-                or text.endswith(tuple(SIGNS), 0, top.start)
+        scale_word, exponent = _scale_after(text, original, lexicon, tokens[k:k + 2])
+        terms_read = [by_span.get((top.start, top.end)), by_span.get((bottom.start, bottom.end))]
+        if scale_word and terms_read[1] is None:  # the denominator counts the scale word: "2 million" in "1/2 million"
+            terms_read[1] = by_span.get((bottom.start, scale_word.end))
+        if (not proper_fraction(original, top, bottom)
                 or any(m is None or m.kind != Kind.CARDINAL for m in terms_read)):
             continue
         spaced = top.gap != "" and not top.gap.strip(" \u00a0\u202f")
@@ -237,12 +240,13 @@ def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions:
         # Four digits with no group mark are mostly a year: "In 2023 1/3 of
         # adults", "minus 2023 1/2".
         year = tokens[k - 2].latin.lstrip(SIGNS)
-        if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (len(year) == 4 and year.isdigit())):
+        if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (len(year) == 4 and year.isdigit())
+                      or scale_word and any(p.role == Role.SCALE for p in whole.parts)):
             whole = None
         value = Rational(*terms, signed)
-        parts = (Part(Role.COUNT, (top.start, top.end), text[top.start:top.end],
+        parts = (Part(Role.COUNT, (top.start, top.end), original[top.start:top.end],
                       Rational(terms[0], negative=signed).canonical()),
-                 Part(Role.DENOMINATOR, (bottom.start, bottom.end), text[bottom.start:bottom.end], terms[1]))
+                 Part(Role.DENOMINATOR, (bottom.start, bottom.end), original[bottom.start:bottom.end], terms[1]))
         first, form, gender, scale = top.start, Form.DIGITS, None, None
         if whole:
             value = Rational(whole.value.lstrip(SIGNS)) + value
@@ -253,10 +257,32 @@ def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions:
             parts = whole.parts + parts
             consumed.add(whole.char_span)
         consumed.update(m.char_span for m in terms_read)
-        span = (first, bottom.end)
-        fractions.append(NumberMention(span, text[first:bottom.end], value.canonical(), Kind.FRACTION, form, gender,
+        end, kind = bottom.end, Kind.FRACTION
+        if scale_word:
+            end, value, form = scale_word.end, value.scaled(exponent), Form.MIXED
+            kind = Kind.CARDINAL if value.is_whole() else Kind.FRACTION
+            gender, scale = _gender(lexicon, [scale_word]), _number_scale(lexicon, [scale_word])
+            word_span = (scale_word.start, scale_word.end)
+            consumed.add(word_span)
+            parts += (Part(Role.SCALE, word_span, original[scale_word.start:end], Rational("1").scaled(exponent).canonical()),)
+        fractions.append(NumberMention((first, end), original[first:end], value.canonical(), kind, form, gender,
                                        number_scale=scale, parts=parts, lang=lexicon.lang))
     return [m for m in mentions if m.char_span not in consumed] + fractions
+
+
+def _scale_after(text: str, original: str, lexicon: Lexicon, tokens: list[Token]) -> tuple[Token | None, int]:
+    """The scale word right after the denominator that starts ``tokens``, and its power of ten. A full word below a
+    million that is a number alone gives None: es "el 3/4 mil personas" can be a date and a thousand. A short word is
+    no number alone: "1/2 Tsd."."""
+    word = tokens[-1]
+    exponents = {e.exponent for e in lexicon.readings.get(word.norm, ())
+                 if e.role in ("scale_numeral", "scale_noun") and not e.ordinal and not e.count}
+    if len(tokens) < 2 or word.is_digits or len(exponents) != 1 or not word.links_to_previous():
+        return None, 0
+    exponent = exponents.pop()
+    if exponent < 6 and word.norm == fold(word.text) and _tag_run(text, original, lexicon, [word]):
+        return None, 0
+    return word, exponent
 
 
 def _short_words_alone(tokens: list[Token], lexicon: Lexicon, short: list[int]) -> set[int]:

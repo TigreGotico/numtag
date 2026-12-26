@@ -36,7 +36,7 @@ print(spell("1200", "pt-PT")[0].text)
 mil e duzentos
 ```
 
-A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an `int` or a `float`. The span slices the original text. `spell` returns a list of spellings, with the default one first.
+A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an `int` or a `float`. The span slices the original text. `spell` returns a tuple of spellings, with the default one first.
 
 numtag reads numbers only. It builds no date, clock time, unit or range, and it does not detect the language. [What numtag does not read](docs/limits.md) shows the real result for each of these.
 
