@@ -706,17 +706,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a2...4.6.1a1)
 
-**Merged pull requests:**
-
-- fix\(bg\): fractions with denominators 11 to 99 [\#754](https://github.com/TigreGotico/numtag/pull/754) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.6.0a2](https://github.com/TigreGotico/numtag/tree/4.6.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.0a1...4.6.0a2)
-
-**Merged pull requests:**
-
-- docs: one white PNG per figure [\#750](https://github.com/TigreGotico/numtag/pull/750) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.6.0a1](https://github.com/TigreGotico/numtag/tree/4.6.0a1) (2026-12-07)
 
