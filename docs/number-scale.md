@@ -120,6 +120,8 @@ A scale noun closes its group, so "milhão" counts no larger noun.
 
 In Portuguese, a scale noun agrees in number with its count. A singular "milhão", "bilião" or "bilhão" takes only the count one, so a larger count before it is a separate number. A plural noun takes no count of one or of a half in words. So "meio milhões" and "um milhões" are not one number. A lone "meio" keeps its own reading, a fraction with `Reason.HOMOGRAPH`. "um milhões" gives no mention. Digits do not agree, so "1 milhões" stays one million. English keeps the singular after any count.
 
+Thousands, a joiner and a word for one to nine before a scale word are two numbers where the language writes its own word for a thousand times the noun. English has "billion", so "five hundred thousand and two million" is 500000 and 2000000. Portuguese of Portugal has no such word for "milhão", so "duzentos mil e dois milhões" is one number.
+
 ```python
 >>> read("Doaram cem mil e um milhão de euros.", "pt-PT")
 [('cem mil', '100000'), ('um milhão', '1000000')]
