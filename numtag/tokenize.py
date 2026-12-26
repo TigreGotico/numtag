@@ -272,6 +272,10 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
             token, read = _digit_token(text, scan, matches, index, read, previous, lexicon)
             if token:
                 tokens.append(token)
+        elif previous and previous.is_digits and not previous.suffix and (
+                scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
+            tokens.append(scale)
+            read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and previous.is_digits and not previous.suffix and previous.end == read \
@@ -343,6 +347,28 @@ def _links_digits(word: Token, lexicon: "Lexicon") -> bool:
         # "fl-1964" is an article with its hyphen, and "IT-3" a code
         word.text[-1] in script.word_chars and prefix in script.clitic_prefixes
         and not (len(word.text) > 2 and word.text.isupper()))
+
+
+def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexicon: "Lexicon") -> Token | None:
+    """The token of a short scale word right behind the digits that end ``tokens`` ("3 Mio.", "$3bn"), read as the scale
+    word that it names. The token holds the period of the lexicon word, and the period ends the run."""
+    start, end = match.span()
+    # "€15m2" is a price for a square metre, and the digits after a slash are a denominator: "1/2 bn"
+    if gap and not (len(gap) == 1 and gap.isspace()) or text[end:end + 1].isdigit() or tokens[-1].gap == "/":
+        return None
+    key = fold(lexicon.script.fold(match.group()))
+    dotted = lexicon.scale_abbreviations.get(key + ".", ()) if text[end:end + 1] == "." else ()
+    forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
+    if not forms:
+        return None
+    # a single letter after a sign touches the digits: "£3m", not "£3 m"
+    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and _priced_before(text, tokens, lexicon)
+    for form in forms:
+        stop = end + form.word.endswith(".")
+        written = text[start:stop]
+        if priced or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
+            return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
+    return None
 
 
 def _digit_scales(match: re.Match, lexicon: "Lexicon") -> list[Token]:
@@ -447,8 +473,33 @@ def _link_apostrophes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
 def _measured(text: str, start: int, end: int) -> bool:
     """A percent sign follows the digits, or a currency sign stands beside them."""
     before, after = text[:start].rstrip()[-1:], text[end:].lstrip()[:1]
-    return after != "" and (after in "%٪‰" or unicodedata.category(after) == "Sc") \
-        or before != "" and unicodedata.category(before) == "Sc"
+    return after != "" and after in "%٪‰" or _is_currency(after) or _is_currency(before)
+
+
+def _priced_after(text: str, end: int) -> bool:
+    """A currency sign stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
+    "a 4K € 300 TV", "a 3m £.50 cable"."""
+    if not text[end:end + 1].isspace():
+        return _is_currency(text[end:end + 1])
+    return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
+
+
+def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
+    """A currency sign stands before the digits that end ``tokens``: "£" before "3m". Between two numbers, a sign with a
+    space after it belongs to the first one: "5M€ 3m cable", "five € 3m cable"."""
+    digits = tokens[-1]
+    sign = text[max(0, digits.start - 2):digits.start].strip()[-1:]
+    if not _is_currency(sign):
+        return False
+    if len(tokens) == 1 or digits.gap.strip() != sign:
+        return True
+    before = tokens[-2]
+    number = before.is_digits or before.norm in lexicon.readings and before.norm not in lexicon.articles
+    return not number or digits.gap[0].isspace() and not digits.gap[-1].isspace()
+
+
+def _is_currency(char: str) -> bool:
+    return char != "" and unicodedata.category(char) == "Sc"
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.

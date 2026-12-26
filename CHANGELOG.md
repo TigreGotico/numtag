@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.2.2a1](https://github.com/TigreGotico/numtag/tree/5.2.2a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.1a1...5.2.2a1)
+
+**Merged pull requests:**
+
+- fix\(de,sv,nb,nn\): a count of a thousand or more before a part word is one fraction \(\#1035\) [\#1049](https://github.com/TigreGotico/numtag/pull/1049) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.1a1](https://github.com/TigreGotico/numtag/tree/5.2.1a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.0a1...5.2.1a1)
+
+**Merged pull requests:**
+
+- fix: read "a hundred thousand and two million" as two numbers [\#1051](https://github.com/TigreGotico/numtag/pull/1051) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.0a1](https://github.com/TigreGotico/numtag/tree/5.2.0a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.3a1...5.2.0a1)
+
+**Merged pull requests:**
+
+- feat: read a short scale word behind digits \("$3bn", "3 Mio.", "5 mln"\) [\#1043](https://github.com/TigreGotico/numtag/pull/1043) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.3a1](https://github.com/TigreGotico/numtag/tree/5.1.3a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a4...5.1.3a1)
@@ -695,25 +719,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.10.0a1...4.11.0a1)
 
-**Merged pull requests:**
-
-- feat: Persian writer [\#781](https://github.com/TigreGotico/numtag/pull/781) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.10.0a1](https://github.com/TigreGotico/numtag/tree/4.10.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.9.0a1...4.10.0a1)
 
-**Merged pull requests:**
-
-- feat: Estonian writer [\#775](https://github.com/TigreGotico/numtag/pull/775) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.9.0a1](https://github.com/TigreGotico/numtag/tree/4.9.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.3a1...4.9.0a1)
-
-**Merged pull requests:**
-
-- feat: Finnish writer [\#772](https://github.com/TigreGotico/numtag/pull/772) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.8.3a1](https://github.com/TigreGotico/numtag/tree/4.8.3a1) (2026-12-11)
 

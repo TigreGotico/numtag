@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 45,
  "settings": {
   "scale": {
    "value": "short",
@@ -3628,8 +3628,14 @@
    "role": "vague_quantifier",
    "ambiguous": true,
    "source": "Tēzaurs.lv, \"pāris\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pāris2.txt): \"Divi, daži, nedaudzi.\", as in \"pāris lappušu\". The word is also the noun «pair»."
-  }
- ],
+  },
+    {"word": "tūkst.", "role": "scale_abbreviation", "value": "tūkstošu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3."},
+    {"word": "tūkst", "role": "scale_abbreviation", "value": "tūkstošu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3. The form with no period is structural."},
+    {"word": "milj.", "role": "scale_abbreviation", "value": "miljonu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 milj.\" for 10^6."},
+    {"word": "milj", "role": "scale_abbreviation", "value": "miljonu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 milj.\" for 10^6. The form with no period is structural."},
+    {"word": "mljrd.", "role": "scale_abbreviation", "value": "miljardu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mljrd.\" for 10^9."},
+    {"word": "mljrd", "role": "scale_abbreviation", "value": "miljardu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mljrd.\" for 10^9. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF lv.xml (CLDR version 47) (scripts/cldr/lv.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {
