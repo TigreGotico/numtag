@@ -1,5 +1,5 @@
 {
-  "format_version": 47,
+  "format_version": 48,
  "settings": {
   "whole_count_before_part": {
    "value": true,
@@ -2201,10 +2201,16 @@
   },
     {"word": "Tsd.", "role": "scale_abbreviation", "value": "tausend", "source": "Wiktionary, «Tsd.» (Papers/Languages/Germanic/German/dewikt_Tsd.wikitext): \"[[Tausend]]\", \"10 ''Tsd.'' Stück\"."},
     {"word": "Tsd", "role": "scale_abbreviation", "value": "tausend", "source": "Wiktionary, «Tsd.» (Papers/Languages/Germanic/German/dewikt_Tsd.wikitext): \"[[Tausend]]\", \"10 ''Tsd.'' Stück\". The form with no period is structural."},
+    {"word": "tsd", "role": "scale_abbreviation", "value": "tausend", "source": "German Wikipedia, \"Falkenberg (Niederbayern)\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt): \"4.802 tsd Euro\". The lower case beside \"Tsd.\"."},
+    {"word": "tsd.", "role": "scale_abbreviation", "value": "tausend", "source": "German Wikipedia, \"Falkenberg (Niederbayern)\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt): \"4.802 tsd Euro\". The lower case beside \"Tsd.\". The form with a period is structural."},
     {"word": "Mio.", "role": "scale_abbreviation", "value": "millionen", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6."},
     {"word": "Mio", "role": "scale_abbreviation", "value": "millionen", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6. The form with no period is structural."},
+    {"word": "mio.", "role": "scale_abbreviation", "value": "millionen", "source": "German Wikipedia, \"Landesfachkrankenhaus Legnica\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt): \"mit rund 7 mio. Euro\". The lower case beside the \"Mio.\" of CLDR."},
+    {"word": "mio", "role": "scale_abbreviation", "value": "millionen", "source": "German Wikipedia, \"Landesfachkrankenhaus Legnica\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt): \"mit rund 7 mio. Euro\". The lower case beside the \"Mio.\" of CLDR. The form with no period is structural."},
     {"word": "Mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9."},
-    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."}
+    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of de (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."},
+    {"word": "mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Structural: the lower case of the \"Mrd.\" of CLDR, as \"mio.\" beside \"Mio.\": \"mit rund 7 mio. Euro\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt)."},
+    {"word": "mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Structural: the lower case of the \"Mrd.\" of CLDR, as \"mio.\" beside \"Mio.\": \"mit rund 7 mio. Euro\" (Papers/Languages/Germanic/German/dewiki_mio_tsd_usage.txt)."}
   ],
   "writer": {
     "source": "CLDR RBNF de (common/rbnf/de.xml as shipped in unicode-rbnf 2.5.1). German counts in the long scale of this lexicon: \"Milliarde\" for 10^9, \"Billion\" for 10^12.",

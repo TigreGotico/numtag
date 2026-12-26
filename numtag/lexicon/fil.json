@@ -1,5 +1,5 @@
 {
-  "format_version": 47,
+  "format_version": 48,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF fil.xml (CLDR version 44), %spellout-cardinal \"1000000000: ←%%number-times← bilyón[ at →→];\", \"1000000000000: ←%%number-times← trilyón[ at →→];\": «bilyón» is 10^9 and «trilyón» 10^12, the short scale."},
     "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/fil.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
