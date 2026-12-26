@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 43",
+  "title": "numtag lexicon, format version 44",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 43
+      "const": 44
     },
     "extends": {
       "type": "string"
