@@ -304,8 +304,9 @@ class Grammar:
         a bracket or a quote only the capital of a noun shows it ("drei Halbe, bitte", "drei halbe, trockene Brote")."""
         if i + 1 < len(self.tokens):
             return False
-        mark = self.after.strip(" -")
-        return "/" not in mark and (mark[:1] in ("", *".!?;:\n") or self.tokens[i].text.istitle())
+        if not self.after:
+            return True
+        return "/" not in self.after and (self.after.strip()[:1] in tuple(".!?;:") or self.tokens[i].text.istitle())
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words

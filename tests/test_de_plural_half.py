@@ -27,6 +27,8 @@ def test_the_written_halves_read_back(count):
     ("tausend halbe, trockene Brote", [("tausend", "1000", 1.0), ("halbe", "0.5", 0.4)]),
     ("drei halbe (trockene) Brote", [("drei", "3", 1.0), ("halbe", "0.5", 0.4)]),
     ("drei halbe „Brote“", [("drei", "3", 1.0), ("halbe", "0.5", 0.4)]),
+    ("drei halbe - trockene Brote", [("drei", "3", 1.0), ("halbe", "0.5", 0.4)]),
+    ("drei halbe – trockene Brote", [("drei", "3", 1.0), ("halbe", "0.5", 0.4)]),
     # a slash joins two adjectives
     ("zwei halbe/ganze Tage", [("zwei", "2", 1.0), ("halbe", "0.5", 0.4)]),
     ("Zimmer drei halbe/volle Pension", [("drei", "3", 1.0), ("halbe", "0.5", 0.4)]),
