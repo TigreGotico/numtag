@@ -1,13 +1,28 @@
 # Changelog
 
+## [5.0.0a1](https://github.com/TigreGotico/numtag/tree/5.0.0a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.1a1...5.0.0a1)
+
+**Breaking changes:**
+
+- fix!: refuse a language with no lexicon instead of reading another language [\#992](https://github.com/TigreGotico/numtag/pull/992) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [4.42.1a1](https://github.com/TigreGotico/numtag/tree/4.42.1a1) (2026-12-26)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.0a1...4.42.1a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.0a2...4.42.1a1)
+
+**Merged pull requests:**
+
+- fix: read Greek part words with a hundred, and zero parts of two words [\#1012](https://github.com/TigreGotico/numtag/pull/1012) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [4.42.0a2](https://github.com/TigreGotico/numtag/tree/4.42.0a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.0a1...4.42.0a2)
 
 **Merged pull requests:**
 
 - refactor: each setting of Lexicon is one line, with its converter and default [\#1015](https://github.com/TigreGotico/numtag/pull/1015) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: read Greek part words with a hundred, and zero parts of two words [\#1012](https://github.com/TigreGotico/numtag/pull/1012) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.42.0a1](https://github.com/TigreGotico/numtag/tree/4.42.0a1) (2026-12-25)
 
@@ -702,10 +717,6 @@
 ## [4.1.1a1](https://github.com/TigreGotico/numtag/tree/4.1.1a1) (2026-12-06)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.0a1...4.1.1a1)
-
-**Merged pull requests:**
-
-- fix\(ro\): «un sfert» first; «al miilea» is a variant of «al mielea» [\#714](https://github.com/TigreGotico/numtag/pull/714) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.1.0a1](https://github.com/TigreGotico/numtag/tree/4.1.0a1) (2026-12-06)
 
