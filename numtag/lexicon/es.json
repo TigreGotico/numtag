@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -5390,8 +5390,9 @@
    "role": "ordinal_suffix",
    "gender": "masculine",
    "source": "DPD \"ordinales\" §8: \"únicamente va volada la última letra del numeral ordinal (1.º, 2.º, 3.ª, 28.ª)\", \"salvo en el caso de las abreviaturas de las formas apocopadas primer, tercer [...] (3.er piso)\""
-  }
- ],
+  },
+    {"word": "M", "role": "scale_abbreviation", "value": "millones", "beside_currency": true, "source": "Unicode CLDR 47, the short compact decimal of es (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 M\" for 10^6. With no currency sign the letter is also a unit."}
+  ],
   "writer": {
     "source": "CLDR RBNF es (common/rbnf/es.xml as shipped in unicode-rbnf 2.5.1). Spanish counts in the long scale: the -illion words of this lexicon, 10^(6 × rank), and a count up to 999999 before each (\"mil millones\" for 10^9).",
     "rulesets": {
