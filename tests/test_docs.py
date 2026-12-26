@@ -255,8 +255,8 @@ class TestLanguageLists(unittest.TestCase):
         ("other-views.md", '"2 e meio" | {} |', lambda lex: lex.fraction_words_kept),
         ("other-views.md", '"5 heures et demie" | {} |', lambda lex: lex.half_hour),
         ("other-views.md", '"um 13:30 Uhr" | {} |', lambda lex: lex.clock_colon_after),
-        ("other-views.md", "{} also read the digits of their own script", lambda lex: lex.script.digit_table),
-        ("roman-numerals.md", "{} write every noun in title case", lambda lex: not lex.roman_title_case_cue),
+        ("other-views.md", "\n{} also read the digits of their own script", lambda lex: lex.script.digit_table),
+        ("roman-numerals.md", "\n{} write every noun in title case", lambda lex: not lex.roman_title_case_cue),
         ("roman-numerals.md", "- Series nouns: {}.", lambda lex: lex.roman_series_nouns),
         ("roman-numerals.md", "- Regnal titles: {}.", lambda lex: lex.roman_titles),
         ("roman-numerals.md", "- Ordinal suffixes: {}.", lambda lex: lex.roman_ordinal_suffix),
@@ -274,7 +274,9 @@ class TestLanguageLists(unittest.TestCase):
                 found = sorted({self.NAMES.get(tag.split("-")[0], tag) for tag in tags if belongs(load(tag))})
                 names = " and ".join(filter(None, [", ".join(found[:-1]), found[-1]]))
                 with self.subTest(page=page, around=around):
-                    self.assertIn(around.replace("{}", names), (ROOT / "docs" / page).read_text(encoding="utf-8"))
+                    sentence = around.replace("{}", names)
+                    if sentence not in (ROOT / "docs" / page).read_text(encoding="utf-8"):
+                        self.fail(f"docs/{page} does not hold: {sentence.strip()}")
 
     def test_every_writer_reads_three_decimals_by_default(self):
         self.assertEqual({_writer(tag).decimal["places"] for tag in numtag.writer_languages()}, {3})

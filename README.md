@@ -23,18 +23,20 @@ uv pip install --prerelease=allow numtag
 ## Quickstart
 
 ```python
-from numtag import tag_numbers
+from numtag import spell, tag_numbers
 
 for m in tag_numbers("Comprou duas dúzias de ovos e ganhou um milhão de euros.", "pt-PT"):
     print(m.char_span, repr(m.text), m.value, m.kind.value)
+print(spell("1200", "pt-PT")[0].text)
 ```
 
 ```text
 (8, 19) 'duas dúzias' 24 cardinal
 (37, 46) 'um milhão' 1000000 cardinal
+mil e duzentos
 ```
 
-A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an `int` or a `float`. The span slices the original text.
+A value is a canonical digit string such as `"24"`, `"2.5"` or `"1/3"`, never an `int` or a `float`. The span slices the original text. `spell` returns a list of spellings, with the default one first.
 
 numtag reads numbers only. It builds no date, clock time, unit or range, and it does not detect the language. [What numtag does not read](docs/limits.md) shows the real result for each of these.
 

@@ -20,9 +20,12 @@ from numtag import tag_numbers
 texts = [
     ("The meeting is on 3/5/2025.", "en"),
     ("We meet on 3/5.", "en"),
+    ("Wir feiern am 25/12.", "de"),
+    ("We meet on 03/05.", "en"),
     ("Es beginnt am 03.05.2025.", "de"),
     ("The train leaves at 12:30.", "en"),
     ("Der Zug fährt um 12.30 Uhr.", "de"),
+    ("El reloj marca 12.30 en este momento.", "es"),
     ("Le train part à 14h30.", "fr"),
     ("Sales rose by 5% to $3.50.", "en"),
     ("Read pages 5-7.", "en"),
@@ -42,9 +45,12 @@ for text, lang in texts:
 ```text
 The meeting is on 3/5/2025. | 3, 5, 2025
 We meet on 3/5. | 0.6
+Wir feiern am 25/12. | 25, 12
+We meet on 03/05. | 3, 5
 Es beginnt am 03.05.2025. | nothing
 The train leaves at 12:30. | 12, 30
 Der Zug fährt um 12.30 Uhr. | nothing
+El reloj marca 12.30 en este momento. | 12.3
 Le train part à 14h30. | 14
 Sales rose by 5% to $3.50. | 5, 3.5
 Read pages 5-7. | 5, 7
@@ -60,8 +66,8 @@ dois mil euros | nothing
 
 | You have | What you get | What to do |
 |---|---|---|
-| A date in digits | With slashes or hyphens and a year, one mention for each number. With points ("03.05.2025"), nothing. A day and a month alone ("3/5") read as the fraction 0.6 | Parse the date first, or use a date library such as chronologia |
-| A clock time | The hour and the minute as two numbers. With a point between them, nothing in a language that writes decimals with a comma, and the decimal 12.3 for "12.30" in the others. "14h30" gives only 14 | Parse the time first |
+| A date in digits | With slashes or hyphens and a year, one mention for each number. With points ("03.05.2025"), nothing. A day and a month alone read as a fraction when the first number is smaller and no number starts with 0: "3/5" is 0.6. Else they are two numbers: "25/12" is 25 and 12, and "03/05" is 3 and 5 | Parse the date first, or use a date library such as chronologia |
+| A clock time | The hour and the minute as two numbers. With a point between them, nothing in a language that writes decimals with a comma, and the decimal 12.3 for "12.30" in the others. Spanish writes decimals with a comma and also reads a point, so there "12.30" is 12.3 too, unless a clock word such as "a las" stands before it ([the rule](reading-rules.md#a-point-between-digits)). "14h30" gives only 14 | Parse the time first |
 | A unit, a currency or a percent sign | The number alone. The sign or the unit is outside the span | Read the text next to the span |
 | A range | One mention for each limit | Join the two mentions |
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
