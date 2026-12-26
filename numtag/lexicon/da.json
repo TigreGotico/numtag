@@ -1,5 +1,5 @@
 {
-  "format_version": 44,
+  "format_version": 45,
  "settings": {
   "scale": {
    "value": "long",
@@ -1292,8 +1292,12 @@
   {"word": "førstedel", "role": "denominator", "value": "1", "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"},
   {"word": "førstedele", "role": "denominator", "value": "1", "plural": true, "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"},
   {"word": "andendel", "role": "denominator", "value": "2", "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"},
-  {"word": "andendele", "role": "denominator", "value": "2", "plural": true, "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"}
- ],
+  {"word": "andendele", "role": "denominator", "value": "2", "plural": true, "part": true, "source": "sproget.dk «Den 101. dalmatiner møder den 101. stryger» (Papers/Languages/Germanic/Danish/sproget-dk-den-101-dalmatiner.html): \"de talord, der står som førsteled i brøkangivelser med -del som andetled, er ordenstal, f.eks. i syvendedel, syttendedel og syvogtyvendedel\"; \"ordenstallet 101. skulle bogstaveres og udtales hundred(e) (og) første\". SILVER: no saved example writes the part of 1 or 2 in a compound denominator"},
+    {"word": "mio.", "role": "scale_abbreviation", "value": "millioner", "source": "Unicode CLDR 47, the short compact decimal of da (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mio.\" for 10^6."},
+    {"word": "mio", "role": "scale_abbreviation", "value": "millioner", "source": "Unicode CLDR 47, the short compact decimal of da (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mio.\" for 10^6. The form with no period is structural."},
+    {"word": "mia.", "role": "scale_abbreviation", "value": "milliarder", "source": "Unicode CLDR 47, the short compact decimal of da (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mia.\" for 10^9."},
+    {"word": "mia", "role": "scale_abbreviation", "value": "milliarder", "source": "Unicode CLDR 47, the short compact decimal of da (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mia.\" for 10^9. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF da (common/rbnf/da.xml as shipped in unicode-rbnf 2.5.1). Danish counts in the long scale of this lexicon: Den Danske Ordbog (ordnet.dk, Wayback copies in Papers/Languages/Germanic/Danish/), «milliard»: \"(an)tallet 1.000.000.000 (10 9 ); tusinde millioner\".",
     "rulesets": {

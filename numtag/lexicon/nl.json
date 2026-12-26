@@ -1,5 +1,5 @@
 {
-  "format_version": 44,
+  "format_version": 45,
  "settings": {
   "scale": {
    "value": "long",
@@ -866,8 +866,14 @@
    "role": "vague_quantifier",
    "ambiguous": true,
    "source": "Onze Taal 72 (2003), \"De verandering van een telwoord\" (knowledge/wiki/audits/numtag/issue-fixes/couple/sources/dbnl-2003-paar.txt): \"Als we spreken over ‘een paar schoenen’ (twee bijeenhorende schoenen, een linker- en een rechterschoen), is paar nog steeds een zelfstandig naamwoord. Maar als een paar de betekenis heeft van ‘een klein aantal’ (een paar kinderen, een paar aardappels) krijgt de woordgroep de waarde van een onbepaald telwoord. De betekenis is dan vergelijkbaar met bijvoorbeeld veel en enkele.\" De Nieuwe Taalgids 57 (1964), \"Twee en een paar\" (dbnl-1964-paar.txt): \"dat het laatste ook wel meer dan twee kan zijn\". nl.wiktionary, \"paar\" (nlwikt-paar.txt), onbepaald voornaamwoord: \"meerdere, maar niet heel veel\"; \"Neem jij een paar appels mee?\" The noun \"paar\" also names a pair, two that belong together, which numtag cannot tell from the text."
-  }
- ],
+  },
+    {"word": "mln.", "role": "scale_abbreviation", "value": "miljoen", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln.\" for 10^6."},
+    {"word": "mln", "role": "scale_abbreviation", "value": "miljoen", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln.\" for 10^6. The form with no period is structural."},
+    {"word": "mld.", "role": "scale_abbreviation", "value": "miljard", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miljard", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9. The form with no period is structural."},
+    {"word": "bln.", "role": "scale_abbreviation", "value": "biljoen", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bln.\" for 10^12."},
+    {"word": "bln", "role": "scale_abbreviation", "value": "biljoen", "source": "Unicode CLDR 47, the short compact decimal of nl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bln.\" for 10^12. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF nl (common/rbnf/nl.xml as shipped in unicode-rbnf 2.5.1). Dutch counts in the long scale of this lexicon: Onze Taal 70 (2001), «Een miljard of een biljoen?»: \"Een miljoen miljoen is een biljoen … duizend miljoen is een miljard\".",
     "rulesets": {
