@@ -95,7 +95,11 @@ def _rejoin(text: str, tokens: list[Token], lexicon: Lexicon) -> list[Token]:
     return found
 
 
-def _eastern_table(lexicon: Lexicon) -> dict[int, str]:
+def lexicon_of(lang: str, scale: Scale | str | None = None) -> Lexicon:
+    return load(lexicon_name(lang), Scale(scale) if scale else None)
+
+
+def eastern_table(lexicon: Lexicon) -> dict[int, str]:
     """The Eastern digits as ASCII digits, and the Arabic decimal separator as the decimal mark of the language."""
     table = {ord(char): str(n) for run in EASTERN_DIGITS for n, char in enumerate(run)}
     return {**table, ord(EASTERN_DECIMAL_MARK): lexicon.decimal_mark}
@@ -107,10 +111,11 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
     Extended Arabic-Indic digits read as the digits they write in every language ("١٢" is 12), and
     the Arabic decimal separator as the decimal mark of the language. An underscore between two letters
     reads as a space ("twenty_one" is 21)."""
-    lexicon = load(lexicon_name(lang), Scale(scale) if scale else None)
+    lexicon = lexicon_of(lang, scale)
+    # each change puts one character in the place of one, so the spans of the tokens fit the text as written
     original = text
     if native_digits:
-        text = text.translate(_eastern_table(lexicon))
+        text = text.translate(eastern_table(lexicon))
     text = underscores_as_spaces(text)
     tokens = tokenize(text, lexicon)
     if lexicon.compound_at_word_chars:
@@ -123,7 +128,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
                  for k, t in enumerate(tokens)]
         mentions: list[NumberMention] = []
         for run in _runs(words, lexicon):
-            mentions += _tag_run(text, lexicon, run)
+            mentions += _tag_run(original, lexicon, run)
         # a short word that ends its mention joined no word after it ("ناقص الست", "مئة والست"): it is a word
         unjoined = {k for k in short if k not in alone and not any(
             m.char_span[0] <= tokens[k].start and tokens[k].end < m.char_span[1] for m in mentions)}
@@ -142,20 +147,14 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
                 and not after_slash[k - 1] and not after_slash[k + 1]]
     mentions = [m for m in mentions
                 if not any(start < m.char_span[1] and m.char_span[0] < end for start, end in no_value)]
-    mentions = _slash_fractions(text, tokens, mentions, after_slash)
+    mentions = _slash_fractions(original, lexicon, tokens, mentions, after_slash)
     for token, value, kind, reason, gender in roman_numerals(text, lexicon, tokens, [m.char_span for m in mentions]):
         span = (token.start, token.end)
         mentions.append(NumberMention(
             span, token.text, value, kind, Form.ROMAN, gender, CONFIDENCE[reason],
             reasons=frozenset() if reason is None else frozenset({reason}),
-            parts=(Part(Role.COUNT, span, token.text, value),)))
-    mentions.sort(key=lambda m: m.char_span)
-    for mention in mentions:
-        object.__setattr__(mention, "lang", lexicon.lang)  # a frozen mention takes its language here, once
-        if text != original:
-            for part in (mention, *mention.parts):  # the text of a mention is the text as written
-                object.__setattr__(part, "text", original[part.char_span[0]:part.char_span[1]])
-    return mentions
+            parts=(Part(Role.COUNT, span, token.text, value),), lang=lexicon.lang))
+    return sorted(mentions, key=lambda m: m.char_span)
 
 
 def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:
@@ -179,13 +178,6 @@ def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:
     return runs
 
 
-def _rational(value: str) -> Rational:
-    """The exact value of a canonical digit string that is not negative."""
-    if "/" in value:
-        return Rational(*value.split("/"))
-    return Rational.from_decimal(*value.split(".")) if "." in value else Rational(value)
-
-
 def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
     """Every whole number, unit word, joiner and fraction below one in ``text``.
 
@@ -203,18 +195,18 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
                 or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
                 or words[2].casefold() not in joiners):
             continue
-        fraction = _rational(part.value)
+        fraction = Rational.from_value(part.value)
         if digits.compare(fraction.numerator, fraction.denominator) >= 0:  # the part is one or more
             continue
         start = whole.char_span[1] + 1
         span = (whole.char_span[0], part.char_span[1])
-        value = (_rational(whole.value) + _rational(part.value)).canonical()
+        value = (Rational.from_value(whole.value) + Rational.from_value(part.value)).canonical()
         measures.append(MixedMeasure(span, text[span[0]:span[1]], value, words[1], (start, start + len(words[1])),
                                      (whole, part)))
     return measures
 
 
-def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMention],
+def _slash_fractions(text: str, lexicon: Lexicon, tokens: list[Token], mentions: list[NumberMention],
                      after_slash: list[bool]) -> list[NumberMention]:
     """A digit fraction with a slash, "3/4", is one FRACTION mention. A sure
     cardinal right before it, with only a space between, makes a mixed
@@ -247,8 +239,9 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
         if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (len(year) == 4 and year.isdigit())):
             whole = None
         value = Rational(*terms, signed)
-        parts = (Part(Role.COUNT, (top.start, top.end), top.text, Rational(terms[0], negative=signed).canonical()),
-                 Part(Role.DENOMINATOR, (bottom.start, bottom.end), bottom.text, terms[1]))
+        parts = (Part(Role.COUNT, (top.start, top.end), text[top.start:top.end],
+                      Rational(terms[0], negative=signed).canonical()),
+                 Part(Role.DENOMINATOR, (bottom.start, bottom.end), text[bottom.start:bottom.end], terms[1]))
         first, form, gender, scale = top.start, Form.DIGITS, None, None
         if whole:
             value = Rational(whole.value.lstrip(SIGNS)) + value
@@ -261,7 +254,7 @@ def _slash_fractions(text: str, tokens: list[Token], mentions: list[NumberMentio
         consumed.update(m.char_span for m in terms_read)
         span = (first, bottom.end)
         fractions.append(NumberMention(span, text[first:bottom.end], value.canonical(), Kind.FRACTION, form, gender,
-                                       number_scale=scale, parts=parts))
+                                       number_scale=scale, parts=parts, lang=lexicon.lang))
     return [m for m in mentions if m.char_span not in consumed] + fractions
 
 
@@ -354,126 +347,142 @@ def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> 
 
 def _tag_run(text: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     grammar = Grammar(lexicon, run)
-    stripped = text.strip()
+    whole = text.strip()
     mentions = []
     number_end = -1  # the run index after the last number
     count_end = -1  # the run index after the last sure cardinal
     i = 0
     while i < len(run):
-        name = lexicon.name_at("number_names", run, i)
-        if name:
-            # "سه شنبه" is Tuesday: a name holds no number
-            i += len(name)
+        if name := lexicon.name_at("number_names", run, i):
+            i += len(name)  # "سه شنبه" is Tuesday: a name holds no number
             continue
         negative = _is_minus(grammar, lexicon, run, i)
         start = i + 1 if negative else i
         # "-2 milhões e meio" is minus two and a half million: the sign of a
         # digit string that starts a number applies to the whole number
         signed = _signed(run[start])
-        norm = run[start].norm
-        if not (run[start].is_digits or norm in lexicon.readings or norm in lexicon.articles
-                or norm in lexicon.ordinal_particles or norm in lexicon.fraction_per_hundred
-                or norm in lexicon.fraction_over_starts):
-            i += 1
-            continue
-        number_grammar = grammar.unsigned_at(start) if signed else grammar
-        parses = [p for p in number_grammar.numbers(start) if _whole_words(number_grammar, run, start, p)
-                  and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
-                       or _gaps_marked(lexicon, run[start:p.end])
-                       or _abbreviated_place(lexicon, run[start:p.end])
-                       and _gaps_marked(lexicon, run[start:p.end - 1]))
-                  and not _ends_in_a_name(lexicon, run, start, p.end)]
+        reader = grammar.unsigned_at(start) if signed else grammar
         # a number starts and ends at the edges of a word, never inside one
-        if not parses or run[i].glued:
+        best = None if run[i].glued or not _may_start(lexicon, run[start]) else _longest_number(reader, lexicon, run, start)
+        if best is None:
             i += 1
             continue
-        best = max(parses, key=lambda p: p.end)
         # "gari lina kasoro tatu": the car has three defects
         if negative and run[i].norm in lexicon.minus_alone and not (
-                i == 0 and best.end == len(run) and stripped.rstrip(".!?") == text[run[0].start:run[-1].end]):
+                i == 0 and best.end == len(run) and whole.rstrip(".!?") == text[run[0].start:run[-1].end]):
             negative, i = False, start
-        # a cued word beside a denominator-first particle is a number only inside the whole fraction
-        if best.end == start + 1 and run[start].norm in lexicon.cued_numbers \
-                and (number_grammar.particle_end(best.end) is not None
-                     or any(number_grammar.particle_end(start - len(p)) == start
-                            for p in lexicon.denominator_first_particles if len(p) <= start)):
+        if _part_of_a_fraction(reader, lexicon, run, start, best):
             i += 1
             continue
-        # "yüz binlerce", "birkaç on bin": a count word, or after the vague word a count word
-        # and a scale word, is part of the vague quantity
-        count = run[i:best.end]
-        if count[0].norm in lexicon.vague_count and (
-                len(count) == 1 and best.end < len(run) and run[best.end].norm in lexicon.vague_after_count
-                or i > 0 and run[i - 1].norm in lexicon.vague_before_count
-                and (len(count) == 1 or len(count) == 2 and any(
-                    e.role in SCALE_ROLES for e in lexicon.readings.get(count[1].norm, ())))):
+        if _part_of_vague(lexicon, run, i, best.end):
             i = best.end
             continue
-        if not negative and (_percent_word(lexicon, run, start, best, number_end)
-                             or _not_a_single(lexicon, run, start, best)
-                             # "öt hét" is five weeks: right after a sure cardinal, a word
-                             # that is also a noun is the noun that the cardinal counts
-                             or i == count_end and best.end == start + 1
-                             and run[start].norm in lexicon.nouns_after_count):
+        if not negative and (
+                _starts_after_a_word(lexicon, run, start, best)
+                or _percent_word(lexicon, run, start, best, number_end) or _not_a_single(lexicon, run, start, best)
+                # "öt hét" is five weeks: right after a sure cardinal, a word
+                # that is also a noun is the noun that the cardinal counts
+                or i == count_end and best.end == start + 1 and run[start].norm in lexicon.nouns_after_count):
             i += 1
             continue
-        # a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100.
-        # A minus word before it makes it a number.
-        if best.end > start + 1 and not negative and not run[start].is_digits and lexicon.cue(
-                lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
-                run[start + 1], starts=True) == "word":
-            i += 1
-            continue
-        # another cue decides only a lone word: "vigésimo segundo" stays 22
-        cue = None if best.end != start + 1 or run[start].is_digits else lexicon.cue(
-            lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None,
-            run[best.end] if best.end < len(run) else None)
+        cue = _verdict(lexicon, run, start, best, negative)
         if cue == "word":
-            i += 1
+            i = start if negative else best.end
             continue
-        words = run[start:best.end]
-        # "구조" is 9 x 10^12 and "rescue": a number in one word that the lexicon lists as another word
-        if not negative and (cues := lexicon.homograph(words)) is not None:
-            cue = lexicon.verdict(cues, run[start - 1] if start > 0 else None,
-                                  run[best.end] if best.end < len(run) else None) or "homograph"
-            if cue == "word":
-                i = best.end
-                continue
-        value = best.value
-        pieces = best.parts
-        if lexicon.after_short_form and _price_and_count(lexicon, run, start, best):
-            cue = "homograph"
-        if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, run[start:best.end])):
-            # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
-            digit = next(e.value for e in lexicon.readings[run[best.end - 1].norm] if e.role == "unit")
-            shift = Rational(digit) * Rational(str(10 ** (place - 1) - 1))
-            value = value + shift
-            # the part that holds the digit takes the same shift
-            role, first_index, end, part_value = pieces[-1]
-            pieces = pieces[:-1] + ((role, first_index, end, part_value + shift),)
-        value = -value if negative != signed else value
-        span = (run[i].start, run[best.end - 1].end)
-        reason = _reason(number_grammar, lexicon, run, start, best, alone=stripped == run[start].text,
-                         signed=negative, cue=cue)
-        kind = _kind(lexicon, words, best)
-        # "היום השני" is the second day; "השני עשר" stays 12
-        if len(words) == 1 and lexicon.script.fold(words[0].text) in lexicon.lone_ordinals:
-            kind = Kind.ORDINAL
-        if signed:
-            # the digit string is one part with its sign: "-2" is -2
-            role, first_index, end, part_value = pieces[0]
-            pieces = ((role, first_index, end, -part_value),) + pieces[1:]
-        if negative:
-            pieces = ((Role.MINUS, i, start, None),) + pieces
-        mentions.append(NumberMention(
-            span, text[span[0]:span[1]], value.canonical(), kind,
-            _form(words), _gender(lexicon, words), CONFIDENCE[reason],
-            number_scale=_number_scale(lexicon, words),
-            reasons=frozenset() if reason is None else frozenset({reason}),
-            parts=_parts(text, run, pieces)))
-        count_end = best.end if kind == Kind.CARDINAL and reason is None else -1
+        alone = whole == text[run[start].start:run[start].end]
+        reason = _reason(reader, lexicon, run, start, best, alone=alone, signed=negative, cue=cue)
+        mentions.append(_mention(text, lexicon, run, i, start, best, reason, signed))
+        count_end = best.end if mentions[-1].kind == Kind.CARDINAL and reason is None else -1
         i = number_end = best.end
     return mentions
+
+
+def _may_start(lexicon: Lexicon, token: Token) -> bool:
+    word = token.norm
+    return (token.is_digits or word in lexicon.readings or word in lexicon.articles or word in lexicon.ordinal_particles
+            or word in lexicon.fraction_per_hundred or word in lexicon.fraction_over_starts)
+
+
+def _longest_number(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int) -> Parse | None:
+    """The longest reading from ``start`` that ends at the edge of a word and, where the language marks a skipped place,
+    marks each one."""
+    parses = [p for p in grammar.numbers(start) if _whole_words(grammar, run, start, p)
+              and (not lexicon.joiner_marks_gap or _fraction_terms_marked(lexicon, run, p)
+                   or _gaps_marked(lexicon, run[start:p.end])
+                   or _abbreviated_place(lexicon, run[start:p.end]) and _gaps_marked(lexicon, run[start:p.end - 1]))
+              and not _ends_in_a_name(lexicon, run, start, p.end)]
+    return max(parses, key=lambda p: p.end, default=None)
+
+
+def _part_of_a_fraction(grammar: Grammar, lexicon: Lexicon, run: list[Token], start: int, parse: Parse) -> bool:
+    """True for a cued word beside a denominator-first particle: it is a number only inside the whole fraction."""
+    return parse.end == start + 1 and run[start].norm in lexicon.cued_numbers and (
+        grammar.particle_end(parse.end) is not None
+        or any(grammar.particle_end(start - len(p)) == start for p in lexicon.denominator_first_particles if len(p) <= start))
+
+
+def _part_of_vague(lexicon: Lexicon, run: list[Token], i: int, end: int) -> bool:
+    """True when the number from ``i`` to ``end`` is part of a vague quantity: "yüz binlerce", and "birkaç on bin", a count
+    word, or a count word and a scale word, after the vague word."""
+    count = run[i:end]
+    return count[0].norm in lexicon.vague_count and (
+        len(count) == 1 and end < len(run) and run[end].norm in lexicon.vague_after_count
+        or i > 0 and run[i - 1].norm in lexicon.vague_before_count
+        and (len(count) == 1 or len(count) == 2 and any(
+            e.role in SCALE_ROLES for e in lexicon.readings.get(count[1].norm, ()))))
+
+
+def _starts_after_a_word(lexicon: Lexicon, run: list[Token], start: int, parse: Parse) -> bool:
+    """True when a "starts" cue cuts the first word off a longer number: "يوم التلات مية" is Tuesday and 100."""
+    return parse.end > start + 1 and not run[start].is_digits and lexicon.cue(
+        lexicon.readings.get(run[start].norm, ()), run[start - 1] if start > 0 else None, run[start + 1],
+        starts=True) == "word"
+
+
+def _verdict(lexicon: Lexicon, run: list[Token], start: int, parse: Parse, negative: bool) -> str | None:
+    """What the words around a number say: "number", "homograph", "word" (it is no number) or None."""
+    before = run[start - 1] if start > 0 else None
+    after = run[parse.end] if parse.end < len(run) else None
+    # a cue decides only a lone word: "vigésimo segundo" stays 22
+    cue = None if parse.end != start + 1 or run[start].is_digits else lexicon.cue(
+        lexicon.readings.get(run[start].norm, ()), before, after)
+    # "구조" is 9 x 10^12 and "rescue": a number in one word that the lexicon lists as another word
+    if cue != "word" and not negative and (cues := lexicon.homograph(run[start:parse.end])) is not None:
+        cue = lexicon.verdict(cues, before, after) or "homograph"
+    if cue != "word" and lexicon.after_short_form and _price_and_count(lexicon, run, start, parse):
+        cue = "homograph"
+    return cue
+
+
+def _mention(text: str, lexicon: Lexicon, run: list[Token], i: int, start: int, parse: Parse, reason: Reason | None,
+             signed: bool) -> NumberMention:
+    """The mention of ``parse``, which starts at ``start``, or at ``i`` with a minus word. ``signed``: its digits hold the
+    sign."""
+    value, pieces, words = parse.value, parse.parts, run[start:parse.end]
+    if lexicon.last_place_abbreviated and (place := _abbreviated_place(lexicon, words)):
+        # the grammar reads the digit as units: "一百五" is 105 + 5 x 9 = 150
+        digit = next(e.value for e in lexicon.readings[words[-1].norm] if e.role == "unit")
+        shift = Rational(digit) * Rational(str(10 ** (place - 1) - 1))
+        value = value + shift
+        # the part that holds the digit takes the same shift
+        role, first, end, part_value = pieces[-1]
+        pieces = pieces[:-1] + ((role, first, end, part_value + shift),)
+    if signed:
+        # the digit string is one part with its sign: "-2" is -2
+        role, first, end, part_value = pieces[0]
+        pieces = ((role, first, end, -part_value),) + pieces[1:]
+    if start > i:
+        pieces = ((Role.MINUS, i, start, None),) + pieces
+    kind = _kind(lexicon, words, parse)
+    # "היום השני" is the second day; "השני עשר" stays 12
+    if len(words) == 1 and lexicon.script.fold(words[0].text) in lexicon.lone_ordinals:
+        kind = Kind.ORDINAL
+    span = (run[i].start, words[-1].end)
+    return NumberMention(
+        span, text[span[0]:span[1]], (-value if signed != (start > i) else value).canonical(), kind, _form(words),
+        _gender(lexicon, words), CONFIDENCE[reason], number_scale=_number_scale(lexicon, words),
+        reasons=frozenset() if reason is None else frozenset({reason}), parts=_parts(text, run, pieces),
+        lang=lexicon.lang)
 
 
 def _parts(text: str, run: list[Token], pieces: Pieces) -> tuple[Part, ...]:

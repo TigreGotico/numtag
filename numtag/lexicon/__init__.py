@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import get_origin
 
 from numtag.mention import Scale
-from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold, token_pattern
+from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, Token, fold, token_pattern
 
 _HERE = Path(__file__).parent
 
@@ -786,8 +786,15 @@ class Lexicon:
         return token_pattern(self)
 
     @cached_property
-    def longest_compound_part(self) -> int:
-        return max(map(len, self.compound_parts), default=0)
+    def compound_word(self) -> CompoundWord:
+        return CompoundWord(self.compound_parts, self.joiners, self.compound_last_parts, self.compound_shared_letter,
+                            self.script.fold if self.script.letter_folds else str.casefold)
+
+    @cached_property
+    def fused_cardinal(self) -> CompoundWord:
+        """The cardinal before a denominator suffix in one word: "treintaidos" in "treintaidosavos"."""
+        joiner = frozenset({self.denominator_suffix_joiner} - {""})
+        return CompoundWord(frozenset(self.unaccented_number_words) | joiner, joiner)
 
     @cached_property
     def longest_unspaced_word(self) -> int:
