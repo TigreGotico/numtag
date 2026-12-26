@@ -668,14 +668,14 @@ class Grammar:
         a prefix addend and a number below a hundred ("साढ़े तीन" is 7/2,
         "पौने दो" is 7/4)."""
         found = [(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
-        found += [(i + 1, _rational(e.value)) for e in self._readings(i, "rational") + self._readings(i, "value_word")
-                  if not _rational(e.value).is_whole()]
+        found += [(i + 1, Rational.from_value(e.value)) for e in self._readings(i, "rational") + self._readings(i, "value_word")
+                  if not Rational.from_value(e.value).is_whole()]
         return found + self._addend_counts(i)
 
     def _addend_counts(self, i: int) -> list[tuple[int, Rational]]:
         found = []
         for e in self._readings(i, "prefix_addend"):
-            addend = _rational(e.value.removeprefix("-"))
+            addend = Rational.from_value(e.value.removeprefix("-"))
             addend = -addend if e.value.startswith("-") else addend
             found += [(end, Rational(value) + addend) for end, value in self.tens_units(i + 1, nonzero=True)]
         return found
@@ -729,7 +729,7 @@ class Grammar:
                 found.append((j + 1, digits.add(hundreds, "1")))
         # a prefix addend before a word for whole hundreds adds that part of a hundred: "সাড়ে তিনশো" is 350
         for e in self._readings(i, "prefix_addend"):
-            part = _rational(e.value.removeprefix("-")) * Rational("100")
+            part = Rational.from_value(e.value.removeprefix("-")) * Rational("100")
             part = -part if e.value.startswith("-") else part
             found += [(i + 2, (Rational(h.value) + part).canonical())
                       for h in self._readings(i + 1, "hundred") if h.value.endswith("00")]
@@ -995,7 +995,7 @@ class Grammar:
             found += [count(i + 1, Rational(e.value)) for e in self._readings(i, "unit") if e.next_place]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._counts_before_scale(i)]
         # "полтора", "półtora": one word with a value that is no whole number
-        found += [count(i + 1, _rational(e.value)) for e in self._readings(i, "rational")]
+        found += [count(i + 1, Rational.from_value(e.value)) for e in self._readings(i, "rational")]
         if self._is_word(i, self.lex.articles):
             found.append(count(i + 1, ONE, needs_multiplier=True))
         if self._readings(i, "half"):
@@ -1006,8 +1006,8 @@ class Grammar:
         if self._is_word(i, self.lex.articles) and self._readings(i + 1, "half"):
             found.append(Count(i + 2, HALF, needs_multiplier=True, parts=_piece(Role.HALF, i, i + 2, HALF)))
         # "puolitoista" miljoonaa: a word that is a number on its own
-        found += [count(i + 1, _rational(e.value)) for e in self._readings(i, "value_word")]
-        found += [count(i + 1, _rational(e.value)) for e in self._readings(i, "fraction")]
+        found += [count(i + 1, Rational.from_value(e.value)) for e in self._readings(i, "value_word")]
+        found += [count(i + 1, Rational.from_value(e.value)) for e in self._readings(i, "fraction")]
         before_decimals = [(i + 1, e.value) for e in self._readings(i, "unit") if e.before_decimals]
         for end, value in smalls + before_decimals:
             whole = _piece(Role.COUNT, i, end, Rational(value))
@@ -1520,8 +1520,8 @@ class Grammar:
                               and f.value.denominator.rstrip("0") == "1")
                       for f in self.fractions(j)]
             # sw "mbili na robo" is 2 1/4
-            found += [Parse(j + 1, _sum(run) + _rational(e.value) * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, _rational(e.value)))
-                      for e in self._readings(j, "fraction") if _less(_rational(e.value), ONE)]
+            found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
+                      for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
             # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
             # also keeps "meio quilo" apart from the whole
             if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half"):
@@ -1579,14 +1579,9 @@ class Grammar:
         if not shares.is_whole() or shares.is_zero():
             return []
         denominator = _piece(Role.DENOMINATOR, run[0].start, j, shares)
-        found = []
-        for numerator in self.cardinals(j):
-            count = _sum(numerator)
-            if numerator[-1].decimal or not count.is_whole() or count.is_zero():
-                continue
-            found.append(Parse(numerator[-1].end, Rational(_whole(count), shares.canonical()), Kind.FRACTION,
-                               parts=denominator + _piece(Role.COUNT, j, numerator[-1].end, count)))
-        return found
+        return [Parse(end, Rational(count, shares.canonical()), Kind.FRACTION,
+                      parts=denominator + _piece(Role.COUNT, j, end, Rational(count)))
+                for end, count in self._whole_numbers(j) if count != "0"]
 
     # Other numbers ----------------------------------------------------
 
@@ -2508,12 +2503,6 @@ class Grammar:
             found = [replace(p, ambiguous=True) if p.end == i + 2 and p.value in weak else p for p in found]
         self._parses[i] = found
         return list(found)
-
-
-def _rational(value: str) -> Rational:
-    """The value of a lexicon string, "12" or "3/2"."""
-    numerator, _, denominator = value.partition("/")
-    return Rational(numerator, denominator or "1")
 
 
 def _decimals(numerator: str, denominators: list[tuple[int, str]]) -> list[tuple[int, str]]:
