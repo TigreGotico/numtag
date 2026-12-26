@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field, fields, replace
 from enum import Enum
@@ -106,13 +107,12 @@ class Cue:
 
 @dataclass(frozen=True)
 class ScaleAbbreviation:
-    """A short scale word: ``word`` as the lexicon writes it, and the scale word ``named`` that it stands for."""
+    """A short scale word: ``word`` as its source writes it, and the scale word ``named`` that it stands for. In another
+    case it reads only beside a currency sign: "$3BN", but "2 BN" is a battalion."""
     word: str
     named: str
     # It reads only with a currency sign beside it or beside its digits: "£3m", not "3m".
     beside_currency: bool = False
-    # It reads only in the case of the lexicon: "3 M€", not "3 m €".
-    cased: bool = False
 
 
 @dataclass(frozen=True)
@@ -569,7 +569,7 @@ class Lexicon:
     # noun or adverb.
     vague_quantifiers: dict[tuple[str, ...], bool] = field(default_factory=dict)
     # The short scale words that read behind digits ("Mio." in "3 Mio."), by their folded form.
-    scale_abbreviations: dict[str, ScaleAbbreviation] = field(default_factory=dict)
+    scale_abbreviations: dict[str, tuple[ScaleAbbreviation, ...]] = field(default_factory=dict)
     # "how" in "how many": the folded words that, right before a vague phrase,
     # make it no vague quantity.
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
@@ -964,7 +964,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency", "cased")),
+    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency")),
     "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
@@ -1288,7 +1288,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 for w in words[name]}
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
-    abbreviations: dict[str, ScaleAbbreviation] = {}
+    abbreviations: defaultdict[str, list[ScaleAbbreviation]] = defaultdict(list)
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
     vague_silent: set[tuple[str, ...]] = set()
 
@@ -1353,8 +1353,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         elif role == "scale_abbreviation":
             if not any(e.role in ("scale_numeral", "scale_noun") for e in readings.get(fold(script.fold(spec["value"])), ())):
                 raise ValueError(f"{lang}: {spec['word']!r} names {spec['value']!r}, which is no scale word")
-            abbreviations[fold(script.fold(spec["word"]))] = ScaleAbbreviation(
-                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False), spec.get("cased", False))
+            abbreviations[fold(script.fold(spec["word"]))].append(ScaleAbbreviation(
+                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False)))
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
@@ -1386,7 +1386,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
         vague_quantifiers=vague_quantifiers,
-        scale_abbreviations=abbreviations,
+        scale_abbreviations={word: tuple(forms) for word, forms in abbreviations.items()},
         vague_not_after=vague_not_after,
         vague_silent=frozenset(vague_silent),
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),

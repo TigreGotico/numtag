@@ -953,7 +953,7 @@
     {"word": "mill.", "role": "scale_abbreviation", "value": "millioner", "source": "Unicode CLDR 47, the short compact decimal of nb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mill.\" for 10^6."},
     {"word": "mrd.", "role": "scale_abbreviation", "value": "milliarder", "source": "Unicode CLDR 47, the short compact decimal of nb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9."},
     {"word": "mrd", "role": "scale_abbreviation", "value": "milliarder", "source": "Unicode CLDR 47, the short compact decimal of nb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9. The form with no period is structural."},
-    {"word": "bill.", "role": "scale_abbreviation", "value": "billioner", "cased": true, "source": "Lower case only, because \"Bill\" is also a name. Unicode CLDR 47, the short compact decimal of nb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bill.\" for 10^12."}
+    {"word": "bill.", "role": "scale_abbreviation", "value": "billioner", "source": "Unicode CLDR 47, the short compact decimal of nb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bill.\" for 10^12."}
   ],
   "writer": {
     "source": "CLDR RBNF no (common/rbnf/no.xml as shipped in unicode-rbnf 2.5.1). Norwegian counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. Bokmålsordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Bokmål/), «million»: \"én million\"; «milliard»: \"grunntallet 1 000 000 000\"; «billion»: \"grunntallet 1 000 000 000 000\".",
