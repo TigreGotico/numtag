@@ -289,6 +289,13 @@ class TestSlashFraction(unittest.TestCase):
     def test_arabic_indic_digits_give_the_same_fraction(self):
         self.assertEqual(read("٣/٤", "ar"), [("٣/٤", "0.75", "fraction")])
 
+    def test_eastern_digits_in_another_language_give_the_same_fraction(self):
+        # 3/4 = 0.75 and 5 + 1/2 = 5.5, in Arabic-Indic and in Extended Arabic-Indic digits
+        for text, value in (("٣/٤", "0.75"), ("۳/۴", "0.75"), ("٥ ١/٢", "5.5")):
+            mention, = tag_numbers(f"about {text} full", "en-GB", native_digits=True)
+            with self.subTest(text=text):
+                self.assertEqual((mention.text, mention.value, mention.kind, mention.lang), (text, value, Kind.FRACTION, "en"))
+
     def test_a_fraction_that_is_not_below_one_keeps_its_two_numbers(self):
         # a ratio, a score or an idiom: 24/7 is "always", 50/50 is even odds, 16/9 is a screen
         for text in ("24/7", "50/50", "16/9", "3/2", "1/1", "6/3", "0/5"):
