@@ -57,7 +57,7 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
 #: 16.4 Partitivos: "centésimo, -a", "milésimo, -a", "millonésimo, -a".
 #: pl: the denominators of pl.json, which are the ordinals of CLDR rbnf pl.xml.
 #: ru: Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; CLDR rbnf ru.xml, and the denominators of ru.json.
-#: uk: "нуль цілих три десятих" (source in uk.jsonl); CLDR rbnf uk.xml, and the denominators of uk.json.
+#: uk: CLDR rbnf uk.xml: "$(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>", and the denominators of uk.json.
 WHOLE_PART = {
     "cs": ({"celá", "celé", "celých"}, r"(deset|set|(deseti|sta)?(tisíc|miliont|miliardt))in(a|ě|u|ou|y|ám|ách|ami)?"
                                        r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt$)\w+"),
