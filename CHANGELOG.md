@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.2a1](https://github.com/TigreGotico/numtag/tree/5.2.2a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.1a1...5.2.2a1)
+
+**Merged pull requests:**
+
+- fix\(de,sv,nb,nn\): a count of a thousand or more before a part word is one fraction \(\#1035\) [\#1049](https://github.com/TigreGotico/numtag/pull/1049) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.1a1](https://github.com/TigreGotico/numtag/tree/5.2.1a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.0a1...5.2.1a1)
@@ -710,10 +718,6 @@
 ## [4.11.0a1](https://github.com/TigreGotico/numtag/tree/4.11.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.10.0a1...4.11.0a1)
-
-**Merged pull requests:**
-
-- feat: Persian writer [\#781](https://github.com/TigreGotico/numtag/pull/781) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.10.0a1](https://github.com/TigreGotico/numtag/tree/4.10.0a1) (2026-12-11)
 
