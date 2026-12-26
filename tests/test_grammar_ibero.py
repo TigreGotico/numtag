@@ -508,7 +508,9 @@ class TestSetsOfAThousand(unittest.TestCase):
                 ("El 11 de setembre de 2012 milers de persones", "ca", ["11", "2012"]),
                 ("El 1714 milers de catalans", "ca", ["1714"]), ("En 2010 millares d'asturianos", "ast", ["2010"]),
                 ("En 2010 millares de personas salieron", "es", ["2010"]), ("Em 2010 milhares de pessoas saíram", "pt-PT", ["2010"]),
-                ("Em 2010 milhares de pessoas saíram", "pt-BR", ["2010"]), ("En 2010 milliers de personnes", "fr", ["2010"]),
+                ("Em 2010 milhares de pessoas saíram", "pt-BR", ["2010"]),
+                # French needs the article before the plural, so four digits right before it are a count: 1500 x 1000
+                ("1500 milliers de tonnes", "fr", ["1500000"]), ("En 2024, des milliers de personnes", "fr", ["2024"]),
                 # a group mark shows a count, as in the tables of a financial report: 1500 x 1000 and 12345 x 1000
                 ("1.500 milhares de euros", "pt-PT", ["1500000"]), ("12 345 milliers d'euros", "fr", ["12345000"]),
                 ("4500 milhares de euros", "pt-PT", ["4500000"]),

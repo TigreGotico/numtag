@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 46,
  "settings": {
   "scale": {
    "value": "long",
@@ -16,6 +16,10 @@
   "space_groups": {
    "value": false,
    "source": "CLDR 48 numbers, ca (latn): decimal \",\", group \".\": the dot groups digits; a space between digit strings separates two numbers."
+  },
+  "year_before_thousand_noun": {
+   "value": true,
+   "source": "AVL, Gramàtica normativa valenciana: \"Milers de persones s’han manifestat en contra de l’abandó d’animals.\": the plural starts a sentence with no article or count, so a year can stand right before it (\"L'any 2010 milers de catalans\")."
   },
   "plural_scale_needs_count": {
    "value": true,

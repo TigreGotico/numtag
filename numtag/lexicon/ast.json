@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 46,
  "settings": {
   "scale": {
    "value": "long",
@@ -20,6 +20,10 @@
   "space_groups": {
    "value": false,
    "source": "CLDR 48 numbers, ast (latn): decimal \",\", group \".\": the dot groups digits; a space between digit strings separates two numbers."
+  },
+  "year_before_thousand_noun": {
+   "value": true,
+   "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 138-139: \"Los plurales cientos y millares espresen «gran cantidá de daqué»\": the plural stands with no count, so a year can stand right before it (\"En 2010 millares d'asturianos\")."
   },
   "plural_scale_needs_count": {
    "value": true,

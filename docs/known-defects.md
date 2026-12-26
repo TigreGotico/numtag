@@ -354,7 +354,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#679](https://github.com/TigreGotico/numtag/issues/679) | fr-FR | `trois demis` | `[('trois demis', '1.5')]` | `[('trois', '3')]` | `tests/test_open_issues_fr.py::test_trois_demis_is_three_halves` |
 | [#687](https://github.com/TigreGotico/numtag/issues/687) | fr-FR | `un onzième de la somme` | `[('un onzième', '1/11')]` | `[('un', '1'), ('onzième', '11')]` | `tests/test_open_issues_fr.py::test_un_onzieme_de_la_somme_is_one_eleventh` |
 | [#880](https://github.com/TigreGotico/numtag/issues/880) | fr-FR | `trente et un virgule huit cent vingt-deux` | `[('31.822', (0, 41))]` | `[('3180', (0, 30)), ('22', (31, 41))] from [('trente et un virgule huit cent', '3180'), ('vingt-deux', '22')]` | `tests/test_writer.py::TestFrench::test_issue_880_decimals_as_one_number_with_hundreds_read_back` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | fr-FR | `En 2020 millions de personnes` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ga
 
@@ -651,6 +650,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `Në vitin 2020 miliardët u rritën` | `['2020']` | `['2020000000000'] from [('2020 miliardët', '2020000000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 

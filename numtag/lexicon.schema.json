@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 45",
+  "title": "numtag lexicon, format version 46",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 45
+      "const": 46
     },
     "extends": {
       "type": "string"
@@ -49,6 +49,7 @@
         "group_mark": {"properties": {"value": {"type": "string"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "half_of_scale": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "hundred_counts_below_thousand": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "year_before_thousand_noun": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "inflection_position": {"properties": {"value": {"enum": ["every", "last"], "default": "every"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "inverted_tens": {"properties": {"value": {"enum": [null, "required", "optional", "never"], "default": null}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "decimal_marker_glued": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

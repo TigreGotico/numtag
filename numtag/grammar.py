@@ -437,8 +437,8 @@ class Grammar:
 
     def _year_before(self, i: int, noun: bool, exponent: int) -> bool:
         """True for a noun for a thousand at ``i`` right after digits that look like a year: ca "L'any 2010 milers de
-        catalans". A language that also has a cardinal for a thousand counts 2010 thousands with the cardinal."""
-        return (noun and exponent == THOUSAND and self.lex.thousand_noun_and_cardinal
+        catalans"."""
+        return (noun and exponent == THOUSAND and self.lex.year_before_thousand_noun
                 and i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None)
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
