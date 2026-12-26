@@ -104,7 +104,7 @@ The leader languages are the languages that a native speaker of the project revi
 | `th` | no reader | no | no | yes | - | - | - |  |
 | `tr` | yes | yes | yes | yes | 192 | 192 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `uk` | yes | yes | yes | yes | 184 | 184 | 100.0% | [slavic.md](slavic.md) |
-| `vi` | yes | yes | yes | yes | 161 | 161 | 100.0% | [vi.md](vi.md) |
+| `vi` | yes | yes | yes | yes | 163 | 163 | 100.0% | [vi.md](vi.md) |
 | `zh` | yes | yes | no | yes | 152 | 152 | 100.0% | [zh.md](zh.md) |
 
 [^bn]: The score of `bn` rests on 75 rows.

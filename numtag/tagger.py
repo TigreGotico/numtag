@@ -1,6 +1,7 @@
 """Find the numbers of a text: the leftmost longest reading at each position."""
 import json
 import unicodedata
+import re
 from dataclasses import replace
 from functools import cache, lru_cache
 from pathlib import Path
@@ -345,6 +346,22 @@ def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> 
         and all(e.exponent < max(scales) for e in after if e.role in classes)
 
 
+def _full_years(text: str, grammar: Grammar, lexicon: Lexicon, run: list[Token], i: int) -> bool:
+    """The word at ``i`` is "만" (full) before an age: a number below 1000 and a word of ``age_nouns``."""
+    if run[i].norm not in lexicon.full_years or i + 1 == len(run):
+        return False
+    # "만 오천 살" (15000 years) is no age of a person
+    if any(len(p.value.numerator) > 3 for p in grammar.numbers(i + 1)):
+        return False
+    if run[i + 1].is_digits:
+        # a word glued to digits is no token of the run: "5세"
+        noun = re.match(r"\w+", text[run[i + 1].end:])
+        return bool(noun) and noun.group() in lexicon.age_nouns
+    after = next((k for k in range(i + 1, len(run)) if run[k].norm not in lexicon.readings
+                  or k > i + 1 and run[k].norm in lexicon.age_nouns), None)
+    return after is not None and run[after].norm in lexicon.age_nouns
+
+
 def _tag_run(text: str, original: str, lexicon: Lexicon, run: list[Token]) -> list[NumberMention]:
     """The numbers of ``run``. The tokens are from ``text``, and a mention shows ``original``, the text as written."""
     grammar = Grammar(lexicon, run)
@@ -356,6 +373,9 @@ def _tag_run(text: str, original: str, lexicon: Lexicon, run: list[Token]) -> li
     while i < len(run):
         if name := lexicon.name_at("number_names", run, i):
             i += len(name)  # "سه شنبه" is Tuesday: a name holds no number
+            continue
+        if _full_years(text, grammar, lexicon, run, i):
+            i += 1
             continue
         negative = _is_minus(grammar, lexicon, run, i)
         start = i + 1 if negative else i

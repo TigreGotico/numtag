@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-340 strict xfails name 130 open issues.
+333 strict xfails name 130 open issues.
 
 ### acw
 
@@ -447,9 +447,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `3천사람` | `['3000']` | `['3']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `마이너스 만 이` | `['-10002']` | `['-10000'] from [('마이너스 만', '-10000')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 30원` | `['10030']` | `['30']` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
-| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 5세 아동` | `['5']` | `['10000', '5'] from [('만', '10000'), ('5', '5')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
-| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 열여덟 살` | `['18']` | `['10018'] from [('만 열여덟', '10018')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
-| [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `만 이십 세` | `['20']` | `['10020'] from [('만 이십', '10020')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `오십이 넘은` | `['50']` | `['52'] from [('오십이', '52')]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `일흔이 넘은` | `['70']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `천한 살` | `['1001']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
@@ -655,12 +652,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba và con` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba với mẹ` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba đi làm` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `gọi cho ba` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai chục mấy` | `[]` | `[('hai chục', '20', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hôm qua ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một trăm mấy` | `[]` | `[('một trăm', '100', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm ba bữa` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phải suy nghĩ cho thật chín rồi hãy làm` | `[]` | `[('chín', '9', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
@@ -675,7 +669,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hăm sáu` | `['26']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không` | `['0']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ chiều` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm một chín bảy lăm` | `['1975']` | `['1', '9', '75'] from [('một', '1'), ('chín', '9'), ('bảy lăm', '75')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm triệu chứng` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phòng hai trăm một` | `['201']` | `['200', '1'] from [('hai trăm', '200'), ('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |

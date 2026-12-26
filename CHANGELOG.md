@@ -1,8 +1,20 @@
 # Changelog
 
+## [5.1.2a1](https://github.com/TigreGotico/numtag/tree/5.1.2a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.1a1...5.1.2a1)
+
+**Merged pull requests:**
+
+- fix: read Korean ages and the Vietnamese words for the father and alone without a false number [\#1028](https://github.com/TigreGotico/numtag/pull/1028) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.1a1](https://github.com/TigreGotico/numtag/tree/5.1.1a1) (2026-12-26)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.0a1...5.1.1a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.0a2...5.1.1a1)
+
+## [5.1.0a2](https://github.com/TigreGotico/numtag/tree/5.1.0a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.0a1...5.1.0a2)
 
 **Merged pull requests:**
 
@@ -706,10 +718,6 @@
 ## [4.7.0a1](https://github.com/TigreGotico/numtag/tree/4.7.0a1) (2026-12-08)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.6.1a1...4.7.0a1)
-
-**Merged pull requests:**
-
-- feat: Slovak writer [\#755](https://github.com/TigreGotico/numtag/pull/755) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.6.1a1](https://github.com/TigreGotico/numtag/tree/4.6.1a1) (2026-12-07)
 
