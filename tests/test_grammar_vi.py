@@ -230,6 +230,8 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     pytest.param("xe buýt số một trăm bốn", ["104"], id="a route number with no lẻ"),
     pytest.param("ba mươi tám độ rưỡi", ["38.5"], id="rưỡi after the degree"),
     pytest.param("năm triệu chứng", ["5"], id="năm before a name of name_after_number"),
+    pytest.param("năm giờ mới dậy", ["5"], id="năm giờ mới: five o'clock, not a year"),
+    pytest.param("năm giờ đã dậy rồi", ["5"], id="năm giờ đã: five o'clock, not a year"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
@@ -261,8 +263,8 @@ def test_the_father_who_speaks_is_no_number(text):
 
 @pytest.mark.parametrize("text, found", [
     ("gọi cho ba", ("ba", "3")), ("xe của ba", ("ba", "3")), ("ba đi làm", ("ba", "3")), ("hôm nay ba đi làm", ("ba", "3")),
-    ("ba với mẹ", ("ba", "3")), ("ba đang ngủ", ("ba", "3")), ("Tôi đến một mình", ("một", "1")), ("Trơ trọi một mình", ("một", "1"))])
-def test_the_father_and_alone_are_no_sure_number(text, found):
+    ("ba với mẹ", ("ba", "3")), ("ba đang ngủ", ("ba", "3")), ("Tôi đến một mình", ("một", "1")), ("Trơ trọi một mình", ("một", "1")), ("ba lô", ("ba", "3"))])
+def test_the_father_alone_and_three_lots_are_no_sure_number(text, found):
     assert sure(text, "vi") == [(*found, 0.4)]
 
 
