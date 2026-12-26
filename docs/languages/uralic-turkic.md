@@ -159,6 +159,21 @@ A hundred in one word after "egész" gives three decimal digits.
 [('egy egész ötszázhatvannyolc', '1.568')]
 ```
 
+## Turkish and Azerbaijani fractions
+
+The number of parts stands first, in the locative, and the count follows: "yirmide on beş" is 15 of 20 parts. The count is the whole number after the locative. A count that is not below the parts leaves two numbers, and numtag never takes a piece of it: "on ikide on iki" is 12 and 12.
+
+```python
+>>> read("yirmide on beş", "tr")
+[('yirmide on beş', '0.75')]
+>>> read("on ikide on iki", "tr")
+[('on ikide', '12'), ('on iki', '12')]
+>>> read("on ikidə on iki", "az")
+[('on ikidə', '12'), ('on iki', '12')]
+```
+
+> TDK Güncel Türkçe Sözlük, "kesir": "Yarım, üçte bir, yüzde üç birer kesirdir."
+
 ## Turkish vague quantities
 
 Turkish lists "birkaç", "birçok", "kaç", "onlarca", "yüzlerce", "binlerce" and "milyonlarca". Turkish writes the hundred as "yüz", a numeral that is one hundred alone, so "yüz" after a vague word also reads no number. "iki yüz" keeps its count.

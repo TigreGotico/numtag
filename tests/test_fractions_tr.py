@@ -40,3 +40,27 @@ class TestTurkishFractions:
         # The reader takes «yüzde» as the percent sign (docs/reading-rules.md, "Percent phrases")
         assert [s.text for s in spell("5/100", "tr")] == ["yüzde beş"]
         assert read("yüzde beş") == [(Fraction(5), Kind.CARDINAL)]
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    # the count is the whole number after the locative, never a piece of it
+    ("tr", "on ikide on iki", ["12", "12"]),
+    ("tr", "on birde on üç", ["11", "13"]),
+    ("tr", "yirmide bir milyon", ["20", "1000000"]),
+    ("tr", "üçte on üç", ["3", "13"]),
+    ("tr", "üçte iki yüz kişi", ["3", "200"]),
+    ("az", "on ikidə on iki", ["12", "12"]),
+    ("az", "üçdə iki min üç", ["3", "2003"]),
+    # a count of a thousand or more below the parts
+    ("tr", "yüz binde iki bin", ["0.02"]),
+    # what reads as before
+    ("tr", "üçte beş", ["3", "5"]),
+    ("tr", "yirmide on beş", ["0.75"]),
+    ("tr", "binde yüz yirmi beş", ["0.125"]),
+    ("tr", "ikide bir on kişi", ["0.5", "10"]),
+    ("tr", "onda bir, on iki", ["0.1", "12"]),
+    ("az", "yüzdə iyirmi beş", ["0.25"]),
+    ("az", "iki tam onda beş", ["2.5"]),
+])
+def test_the_count_is_the_whole_number(lang, text, expected):
+    assert [m.value for m in tag_numbers(text, lang)] == expected

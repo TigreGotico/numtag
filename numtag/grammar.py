@@ -1541,7 +1541,8 @@ class Grammar:
     def case_fraction_tail(self, run: tuple[Group, ...]) -> list[Parse]:
         """"üçte bir" is 1/3: a cardinal whose last word is a case form that
         names the parts, and after it a count of parts below that number, so
-        "ikide yüz" (at two, a hundred) is no fraction."""
+        "ikide yüz" (at two, a hundred) is no fraction. The count is the longest
+        one: "on ikide on iki" is 12 and 12, not 10/12 and 2."""
         last = run[-1]
         at = last.end - 1
         if last.decimal or not any(e.fraction_case for e in self._entries(at)):
@@ -1549,10 +1550,12 @@ class Grammar:
         shares = _sum(run)
         if _whole(shares) in ("0", "1"):
             return []
-        denominator = _piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+        end, numerator = max(self._whole_numbers(last.end), default=(0, "0"))
+        if numerator == "0" or not _less(Rational(numerator), shares):
+            return []
         return [Parse(end, Rational(numerator, shares.canonical()), parts_at=at,
-                      parts=denominator + _piece(Role.COUNT, last.end, end, Rational(numerator)))
-                for end, numerator in self.small(last.end, nonzero=True) if _less(Rational(numerator), shares)]
+                      parts=_piece(Role.DENOMINATOR, run[0].start, last.end, shares)
+                      + _piece(Role.COUNT, last.end, end, Rational(numerator)))]
 
     def particle_end(self, i: int) -> int | None:
         """The index after a particle of ``denominator_first_particles`` that starts at ``i``."""
