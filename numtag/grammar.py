@@ -1518,7 +1518,8 @@ class Grammar:
             if j < len(self.tokens) and self.tokens[j].glued:
                 # "achthundertzwei|undvierzig Siebtel": the count goes on in the word, so it is no mixed number
                 fractions = [f for f in fractions if all(t.glued for t in self.tokens[j:f.end])]
-            if self.lex.whole_count_before_part and j > last.end and run[0].exponent:
+            if self.lex.whole_count_before_part and j > last.end \
+                    and any(r[-1].end > j for r in self.cardinals(run[0].start)):
                 # "tusen og to halve" is 1002/2
                 fractions = [f for f in fractions if _less(f.value, ONE)]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
@@ -1758,9 +1759,10 @@ class Grammar:
         small count to the thousand, a small count that stands apart counts the
         parts alone."""
         # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
-        # "öt és | ezer harmad" is 5 and 1000/3
+        # "öt és | ezer harmad" is 5 and 1000/3, and "ein und | zwanzig tausend Drittel" can be 21000/3
         if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
-                  and any(run[-1].end > i for run in self.cardinals(i - 2))):
+                  and (any(run[-1].end > i for run in self.cardinals(i - 2))
+                       or self.lex.tens_order != TensOrder.TEN_UNIT and self._readings(i, "ten") and self._readings(i - 2, "unit"))):
             return []
         start = i
         while start and self.tokens[start].links_to_previous():

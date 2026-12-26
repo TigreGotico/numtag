@@ -116,6 +116,15 @@ def test_a_count_with_a_joiner_inside_is_not_cut():
     ("de", "fünf und drei Viertel", "5.75"),
     ("nb", "to og en halv", "2.5"),
     ("nb", "fem og tre firedeler", "5.75"),
+    # no count goes past the joiner here
+    ("de", "tausend und fünf Viertel", "1001.25"),
+    ("sv", "tusen och fem fjärdedelar", "1001.25"),
+    ("fi", "tuhat ja viisi neljäsosaa", "1001.25"),
 ])
 def test_a_joiner_before_a_part_word(lang, text, value):
     assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(value))]
+
+
+def test_tens_written_apart():
+    # 21000/3 is meant, and "ein und zwanzig" in three words is no number: never 20003/3
+    assert read("ein und zwanzig tausend Drittel", "de") == [("ein", "1"), ("zwanzig tausend", "20000")]
