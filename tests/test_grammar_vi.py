@@ -217,7 +217,6 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
 @pytest.mark.parametrize("text, values", [
     pytest.param("nhà có năm người", ["5"], id="lone năm"),
     pytest.param("không", ["0"], id="lone không"),
-    pytest.param("năm giờ chiều", ["5"], id="năm before a noun"),
     pytest.param("trăm sáu", ["160"], id="trăm with no count"),
     pytest.param("hăm sáu", ["26"], id="hăm"),
     pytest.param("băm sáu", ["36"], id="băm"),
@@ -238,8 +237,8 @@ def test_a_number_that_the_reader_misses(text, values):
 
 
 # vtudien.com, «ba»: "Cha."; Soha Tra Từ, «chín»: "phải suy nghĩ cho thật chín rồi hãy làm"; vtudien.com, «năm ba»: "Vài ba".
-@pytest.mark.parametrize("text", ["gọi cho ba", "ba nói", "ba đi làm", "phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
-                                  "một trăm mấy", "hai chục mấy", "ông ba", "ba với mẹ", "ba và con"])
+@pytest.mark.parametrize("text", ["phải suy nghĩ cho thật chín rồi hãy làm", "năm ba bữa",
+                                  "một trăm mấy", "hai chục mấy", "ông ba", "ba và con", "hôm qua ba nói"])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes a common word for a number")
 def test_a_common_word_that_the_reader_takes_for_a_number(text):
     assert vi(text) == []
@@ -252,6 +251,47 @@ def test_a_common_word_that_the_reader_takes_for_a_number(text):
 def test_a_family_word_a_ripe_fruit_and_a_name_are_no_number(text):
     assert vi(text) == []
     assert numbers_to_digits(text, "vi") == text
+
+
+# vtudien.com, «ba»: "Cha."; «lẻ»: "Riêng một mình", "Trơ trọi một mình"
+@pytest.mark.parametrize("text", ["ba nói", "Ba nói đúng rồi", "Ba ơi, mở cửa"])
+def test_the_father_who_speaks_is_no_number(text):
+    assert vi(text) == []
+
+
+@pytest.mark.parametrize("text, found", [
+    ("gọi cho ba", ("ba", "3")), ("xe của ba", ("ba", "3")), ("ba đi làm", ("ba", "3")), ("hôm nay ba đi làm", ("ba", "3")),
+    ("ba với mẹ", ("ba", "3")), ("ba đang ngủ", ("ba", "3")), ("Tôi đến một mình", ("một", "1")), ("Trơ trọi một mình", ("một", "1"))])
+def test_the_father_and_alone_are_no_sure_number(text, found):
+    assert sure(text, "vi") == [(*found, 0.4)]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("sáu chia cho ba", ["6", "3"]), ("mười hai chia cho ba?", ["12", "3"]), ("số này chia hết cho ba", ["3"]),
+    ("chín là bội số của ba", ["9", "3"]), ("căn bậc hai của ba", ["2", "3"]), ("bình phương của ba", ["3"])])
+def test_a_division_by_three_keeps_its_number(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text, found", [
+    ("Tháng ba đi làm lại", ("ba", "3")), ("cả ba đi làm", ("ba", "3")), ("tháng một mình đi Đà Lạt", ("một", "1")),
+    ("cho ba người", ("ba", "3")), ("nhà của ba người", ("ba", "3")), ("phòng ba đang bận", ("ba", "3")),
+    ("mười một mình", ("mười một", "11")), ("Kim đồng hồ chỉ năm giờ.", ("năm", "5")), ("đợi năm phút", ("năm", "5"))])
+def test_a_number_beside_a_homograph_is_sure(text, found):
+    assert sure(text, "vi") == [(*found, 1.0)]
+
+
+@pytest.mark.parametrize("text, values", [("ba với ba là sáu", ["3", "3", "6"]), ("hai năm giờ mới gặp", ["2"]),
+                                          ("mười năm giờ đã khác", ["10"]), ("mấy năm giờ mới gặp", []),
+                                          ("hai giờ năm phút", ["2", "5"])])
+def test_the_numbers_of_a_sum_and_of_years(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text", ["thứ ba năm giờ chiều họp", "thứ hai năm giờ chiều", "ngày mười năm giờ sáng", "tháng ba năm giờ sáng"])
+def test_five_o_clock_after_a_day_or_a_month(text):
+    """"năm" after a number is also the year, so the 5 is not sure."""
+    assert sure(text, "vi")[1:] == [("năm", "5", 0.4)]
 
 
 def test_ba_em_has_two_meanings():

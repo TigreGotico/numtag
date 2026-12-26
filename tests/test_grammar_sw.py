@@ -350,6 +350,14 @@ class TestOrdinalAfterYa(unittest.TestCase):
         self.assertEqual(sure("Robo ya kwanza ya mwaka", "sw"), [("Robo", "0.25", 0.4), ("kwanza", "1", 1.0)])
 
 
+class TestKenda(unittest.TestCase):
+    def test_nine_beside_the_verb_he_has_gone(self):
+        """Madan 1903: "Kenda, n. and a., nine.", "Kenda zake, he has gone away."."""
+        self.assertEqual(sure("vitabu kenda", "sw"), [("kenda", "9", 0.4)])
+        self.assertEqual(sw("kumi na kenda"), [("kumi na kenda", "19", C)])
+        self.assertEqual(sw("Kenda zake nyumbani"), [])
+
+
 class TestMaraMoja(unittest.TestCase):
 
     def test_once_and_at_once(self):
