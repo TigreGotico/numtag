@@ -90,9 +90,15 @@ def test_a_fraction_character_is_a_fraction(text, lang, mention):
     assert words(text, lang) == [mention]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a slash fraction before a scale word loses the scale or gives it the denominator")
-@pytest.mark.parametrize("text, lang, value", [("1/2 million", "en", "500000"), ("3/4 billion people", "en", "750000000"),
-                                               ("1/2 bn", "en", "500000000"), ("$1/2 bn", "en", "500000000"), ("1/2 Mio.", "de", "500000"),
-                                               ("1/2 Million", "de", "500000")])
-def test_a_slash_fraction_counts_the_scale_word(text, lang, value):
-    assert values(text, lang) == [value]
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a thousand that is a number alone takes the denominator as its count")
+@pytest.mark.parametrize("text, lang", [("1/2 tausend Euro", "de"), ("1/2 mil euros", "es")])
+def test_half_a_thousand_after_a_slash_fraction(text, lang):
+    assert values(text, lang) == ["500"]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a bare m after a count of people or things is a million")
+@pytest.mark.parametrize("text, value", [("Unicef has warned 1.4m children could starve to death this year.", "1400000"),
+                                         ("Some cruise ships emit as much particulate matter as 1m cars.", "1000000")])
+def test_a_bare_m_before_people_or_things_is_a_million(text, value):
+    # Tatoeba, two English sentences
+    assert values(text, "en") == [value]

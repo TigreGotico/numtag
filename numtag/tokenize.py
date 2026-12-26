@@ -273,7 +273,7 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
             if token:
                 tokens.append(token)
         elif previous and previous.is_digits and not previous.suffix and (
-                scale := _short_scale(text, match, previous, scan[read:start], lexicon)):
+                scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
             read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
@@ -349,12 +349,13 @@ def _links_digits(word: Token, lexicon: "Lexicon") -> bool:
         and not (len(word.text) > 2 and word.text.isupper()))
 
 
-def _short_scale(text: str, match: re.Match, digits: Token, gap: str, lexicon: "Lexicon") -> Token | None:
-    """The token of a short scale word right behind ``digits`` ("3 Mio.", "$3bn"), read as the scale word that it names.
+def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexicon: "Lexicon") -> Token | None:
+    """The token of a short scale word right behind the digits that end ``tokens`` ("3 Mio.", "$3bn"), read as the scale word that it names.
     The token holds the period of the lexicon word, and the period ends the run."""
-    # the digits after a slash are a denominator: "1/2 bn"
-    if gap and not (len(gap) == 1 and gap.isspace()) or text[digits.start - 1:digits.start] == "/":
+    if gap and not (len(gap) == 1 and gap.isspace()):
         return None
+    # the sign stands before the numerator: "$1/2m"
+    digits = tokens[-2 if tokens[-1].gap == "/" else -1]
     start, end = match.span()
     forms = lexicon.scale_abbreviations
     key = fold(lexicon.script.fold(match.group()))
