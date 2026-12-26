@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a5](https://github.com/TigreGotico/numtag/tree/5.0.0a5) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a4...5.0.0a5)
+
+**Merged pull requests:**
+
+- refactor: an entry of a lexicon gives each field of Entry with its name [\#1021](https://github.com/TigreGotico/numtag/pull/1021) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a4](https://github.com/TigreGotico/numtag/tree/5.0.0a4) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a3...5.0.0a4)
@@ -706,10 +714,6 @@
 ## [4.3.0a1](https://github.com/TigreGotico/numtag/tree/4.3.0a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a2...4.3.0a1)
-
-**Merged pull requests:**
-
-- feat\(az\): Azerbaijani writer [\#733](https://github.com/TigreGotico/numtag/pull/733) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.2.0a2](https://github.com/TigreGotico/numtag/tree/4.2.0a2) (2026-12-07)
 
