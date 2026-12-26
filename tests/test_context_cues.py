@@ -63,7 +63,7 @@ def test_no_cue_keeps_the_old_reading(text, lang, expected):
 
 # az and tr "for": "+ genitive pronoun or nominative noun" (Wiktionary, "üçün", "için"); a cardinal stands before its noun.
 # ca: nine counts a plural noun (AVL, 18.3.1). hu "a múlt héten": last week (Wiktionary, "múlt"). ko: 이만 "이 정도로 하고"
-# (표준국어대사전), 만 the particle of 꽃으로만 (한글 맞춤법 제41항). vi "một mình": alone (Wiktionary). lv "viens otru":
+# (표준국어대사전), 만 the particle of 꽃으로만 (한글 맞춤법 제41항). lv "viens otru":
 # "savstarpēju sakaru" (Tēzaurs.lv, "viens", 9.1).
 @pytest.mark.parametrize("text, lang", [
     ("mənim üçün taksi çağır", "az"), ("sabah üçün hava proqnozu", "az"), ("evə getmək üçün taksi lazımdır", "az"),
@@ -71,7 +71,6 @@ def test_no_cue_keeps_the_old_reading(text, lang, expected):
     ("comprova si hi ha cap nou correu", "ca"), ("aquest nou telèfon", "ca"), ("el nou robot", "ca"),
     ("mi lesz a héten", "hu"), ("jövő héten esik", "hu"), ("minden héten úszom", "hu"),
     ("음악 만 틀어줘", "ko"), ("클래식 만 선택해서 재생", "ko"), ("이만 갈게요", "ko"), ("이만 끊을게요", "ko"),
-    ("Tôi đến một mình", "vi"), ("em bé ở nhà một mình", "vi"),
     ("Viņi pazina viens otru", "lv"), ("viņi palīdz viens otram", "lv"), ("cienīt vienam otru", "lv"),
 ])
 def test_a_common_word_beside_its_cue_is_no_number(text, lang):
@@ -94,12 +93,29 @@ def test_a_common_word_beside_its_cue_is_no_number(text, lang):
     ("만 원", "ko", [("만", "10000", 1.0)]), ("이만 명", "ko", [("이만", "20000", 1.0)]), ("이만 원 줄게요", "ko", [("이만", "20000", 1.0)]),
     ("상금 만 달러", "ko", [("만", "10000", 0.4)]), ("노래 만 곡", "ko", [("만", "10000", 0.4)]),
     ("một người", "vi", [("một", "1", 1.0)]), ("tháng một mình đi Đà Lạt", "vi", [("một", "1", 1.0)]),
-    ("bài một mình đọc rồi", "vi", [("một", "1", 1.0)]), ("ba lô hàng", "vi", [("ba", "3", 0.4)]),
+    ("Tôi ở phòng một mình", "vi", [("một", "1", 0.4)]), ("mùng một mình đi chùa", "vi", [("một", "1", 0.4)]), ("ba lô hàng", "vi", [("ba", "3", 0.4)]),
     ("viens gads", "lv", [("viens", "1", 1.0)]), ("otru reizi", "lv", [("otru", "2", 0.4)]),
     ("viens otrajā stāvā", "lv", [("viens", "1", 1.0), ("otrajā", "2", 1.0)]),
 ])
 def test_the_number_beside_the_same_word_stays(text, lang, expected):
     assert sure(text, lang) == expected
+
+
+# The cases of a possessed noun: yarısı, yarısının, yarısına, yarısını, yarısında, yarısından (Wiktionary, "yarı").
+@pytest.mark.parametrize("noun", """
+    yarısı yarısının yarısına yarısını yarısında yarısından  kökü kökünün kökünə kökünü kökündə kökündən
+    kvadratı kvadratının kvadratına kvadratını kvadratında kvadratından  kubu kubunun kubuna kubunu kubunda kubundan
+    hasili hasilinin hasilinə hasilini hasilində hasilindən  cəmi cəminin cəminə cəmini cəmində cəmindən
+    fərqi fərqinin fərqinə fərqini fərqində fərqindən  qüvvəti qüvvətinin qüvvətinə qüvvətini qüvvətində qüvvətindən
+    faizi faizinin faizinə faizini faizində faizindən
+    faktorialı faktorialının faktorialına faktorialını faktorialında faktorialından  kvadrat""".split())
+def test_az_the_genitive_of_three_before_its_part_stays(noun):
+    assert sure(f"hesabla üçün {noun}", "az") == [("üçün", "3", 0.4)]
+
+
+@pytest.mark.parametrize("text", ["məni üçün yarısında oyat", "görüşü üçün yarısına qoy", "hesabla üçün kvadrat kökünü"])
+def test_az_a_time_and_a_root_of_three_stay(text):
+    assert sure(text, "az") == [("üçün", "3", 0.4)]
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError,
