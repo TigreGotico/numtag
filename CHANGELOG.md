@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.1a1](https://github.com/TigreGotico/numtag/tree/5.2.1a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.0a1...5.2.1a1)
+
+**Merged pull requests:**
+
+- fix: read "a hundred thousand and two million" as two numbers [\#1051](https://github.com/TigreGotico/numtag/pull/1051) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.0a1](https://github.com/TigreGotico/numtag/tree/5.2.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.3a1...5.2.0a1)
@@ -710,10 +718,6 @@
 ## [4.10.0a1](https://github.com/TigreGotico/numtag/tree/4.10.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.9.0a1...4.10.0a1)
-
-**Merged pull requests:**
-
-- feat: Estonian writer [\#775](https://github.com/TigreGotico/numtag/pull/775) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.9.0a1](https://github.com/TigreGotico/numtag/tree/4.9.0a1) (2026-12-11)
 
