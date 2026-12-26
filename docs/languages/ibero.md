@@ -160,7 +160,7 @@ A decimal before a plural part word counts its parts, as a whole count does: "do
 
 ## Catalan words with a second meaning
 
-Catalan "nou" is nine and also "new", and "u" is one and also the name of a letter. Alone, each gets the low score 0.4 for a word with a second meaning. Inside a longer number the reading is clear, so "vint-i-nou" and "cent u" keep the full score.
+Catalan "nou" is nine and also "new", and "u" is one and also the name of a letter. Alone, each gets the low score 0.4 for a word with a second meaning. Between a singular determiner and a singular noun of the lexicon, "nou" is "new" and no number: "un nou correu". Inside a longer number the reading is clear, so "vint-i-nou" and "cent u" keep the full score.
 
 ```python
 >>> from numtag import tag_numbers

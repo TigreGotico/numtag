@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 42",
+  "title": "numtag lexicon, format version 43",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 42
+      "const": 43
     },
     "extends": {
       "type": "string"
@@ -333,6 +333,7 @@
         "next": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^(?!@(\\+|[^+]*\\+([^+]*\\+|$)))"}},
         "then": {"enum": ["number", "word", "homograph"]},
         "source": {"type": "string"},
+        "words": {"type": "array", "minItems": 1, "items": {"type": "string"}},
         "starts": {"const": true}
       },
       "required": ["then", "source"],
