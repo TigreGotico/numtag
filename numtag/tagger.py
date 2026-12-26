@@ -322,11 +322,12 @@ def _runs(tokens: list[Token], lexicon: Lexicon) -> list[list[Token]]:
     it, a comma after a scale word links a number word: "dois milhões,
     duzentos e trinta e seis mil" is one number."""
     runs: list[list[Token]] = []
-    for token in tokens:
+    for k, token in enumerate(tokens):
         if runs and not _opens_number(lexicon, runs[-1][-1], token) and (
                 token.links_to_previous() or _comma_between_classes(lexicon, runs[-1], token)
                      or _minus_before_clitic(lexicon, runs[-1][-1], token)
-                     or _clock_word_joins(lexicon, runs[-1][-1], token)):
+                     or _clock_word_joins(lexicon, runs[-1][-1], token)
+                     or _smaller_class_follows(lexicon, tokens[k - 1:k + 2])):
             runs[-1].append(token)
         else:
             runs.append([token])
@@ -350,6 +351,16 @@ def _clock_word_joins(lexicon: Lexicon, previous: Token, token: Token) -> bool:
     if token.is_digits:
         return token.gap.startswith(".") and token.gap[1:].isspace() and previous.norm in lexicon.clock_abbreviation
     return previous.is_digits and token.gap == "" and token.norm in lexicon.clock_after
+
+
+def _smaller_class_follows(lexicon: Lexicon, tokens: list[Token]) -> bool:
+    """Digits with a smaller scale word after a short scale word and its period: "3 Mio. 500 Tsd."."""
+    if len(tokens) < 3 or not tokens[1].is_digits or not tokens[0].text.endswith(".") \
+            or tokens[1].gap.strip(" ") != "." or not tokens[2].links_to_previous():
+        return False
+    upper, lower = ([e.exponent for e in lexicon.readings.get(t.norm, ()) if e.role in ("scale_numeral", "scale_noun")]
+                    for t in (tokens[0], tokens[2]))
+    return bool(upper and lower) and max(lower) < min(upper)
 
 
 def _comma_between_classes(lexicon: Lexicon, run: list[Token], token: Token) -> bool:

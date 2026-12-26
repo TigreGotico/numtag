@@ -106,9 +106,9 @@ def test_a_bare_m_before_people_or_things_is_a_million(text, value):
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1045: a money text that the short scale words miss, or a unit that they take")
 @pytest.mark.parametrize("text, lang, expected", [
-    ("USD 3m", "en", ["3000000"]), ("€3-5m", "en", ["3", "5000000"]), ("£3 to 5m", "en", ["3", "5000000"]), ("$5 M", "en", ["5000000"]),
+    ("£3 to 5m", "en", ["3", "5000000"]), ("$5 M", "en", ["5000000"]),
     ("a $3bn-plus deal", "en", ["3000000000"]), ("3BN dollars", "en", ["3000000000"]), ("3 bi de reais", "pt-BR", ["3000000000"]),
-    ("3 Mio. 500 Tsd. Euro", "de", ["3500000"]), ("2 mil. pr. Kr.", "hr", ["2"]), ("2 mil. î.Hr.", "ro", ["2"]), ("55 Mn", "tr", ["55"]),
+    ("2 mil. pr. Kr.", "hr", ["2"]), ("2 mil. î.Hr.", "ro", ["2"]), ("55 Mn", "tr", ["55"]),
     ("R$ 999 Mi 9", "pt-BR", ["999", "9"]), ("£.50", "en", ["0.5"]),
 ])
 def test_a_short_scale_word_in_a_money_text(text, lang, expected):

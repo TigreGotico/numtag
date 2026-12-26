@@ -368,7 +368,9 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
-        if priced or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
+        # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
+        if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
+                or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
 
@@ -478,26 +480,44 @@ def _measured(text: str, start: int, end: int) -> bool:
     return after != "" and after in "%٪‰" or _is_currency(after) or _is_currency(before)
 
 
+# The ISO 4217 codes of the most traded currencies and of the languages of the lexicons, without the codes that are also
+# a word in capitals ("TRY", "ALL", "MAD").
+_CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
+          "|IDR|ILS|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
+_CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
+_CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
+
+
 def _priced_after(text: str, end: int) -> bool:
-    """A currency sign stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
+    """A currency sign or code stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
     "a 4K € 300 TV", "a 3m £.50 cable"."""
+    if _CODE_AFTER.match(text, end):
+        return True
     if not text[end:end + 1].isspace():
         return _is_currency(text[end:end + 1])
     return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
 
 
 def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
-    """A currency sign stands before the digits that end ``tokens``: "£" before "3m". Between two numbers, a sign with a
-    space after it belongs to the first one: "5M€ 3m cable", "five € 3m cable"."""
-    digits = tokens[-1]
+    """A currency sign or code stands before the digits that end ``tokens``: "£" before "3m", "USD" before "3m". Between two
+    numbers, one with a space after it belongs to the first number: "5M€ 3m cable", "five € 3m cable", "5 USD 3m cable".
+    The sign of a range stands before its first number: "€3-5m", "€3m-5m"."""
+    digits, before = tokens[-1], tokens[:-1]
+    if before and digits.gap.strip() in ("-", "–", "—"):
+        first = before if before[-1].is_digits else before[:-1]
+        return bool(first) and first[-1].is_digits and _priced_before(text, first, lexicon)
+    if _CODE_BEFORE.search(text[max(0, digits.start - 5):digits.start]):
+        return len(before) < 2 or not _is_number(before[-2], lexicon)
     sign = text[max(0, digits.start - 2):digits.start].strip()[-1:]
     if not _is_currency(sign):
         return False
-    if len(tokens) == 1 or digits.gap.strip() != sign:
+    if not before or digits.gap.strip() != sign:
         return True
-    before = tokens[-2]
-    number = before.is_digits or before.norm in lexicon.readings and before.norm not in lexicon.articles
-    return not number or digits.gap[0].isspace() and not digits.gap[-1].isspace()
+    return not _is_number(before[-1], lexicon) or digits.gap[0].isspace() and not digits.gap[-1].isspace()
+
+
+def _is_number(token: Token, lexicon: "Lexicon") -> bool:
+    return token.is_digits or token.norm in lexicon.readings and token.norm not in lexicon.articles
 
 
 def _is_currency(char: str) -> bool:
