@@ -128,3 +128,31 @@ def test_a_joiner_before_a_part_word(lang, text, value):
 def test_tens_written_apart():
     # 21000/3 is meant, and "ein und zwanzig" in three words is no number: never 20003/3
     assert read("ein und zwanzig tausend Drittel", "de") == [("ein", "1"), ("zwanzig tausend", "20000")]
+
+
+@pytest.mark.parametrize("lang, text, expected", [
+    ("nl", "duizendendrie vierde", "1000.75"),
+    ("nl", "tweeëndrie vierde", "2.75"),
+    ("nl", "tweeëndrie kwart", "2.75"),
+    ("nl", "tweeëneen kwart", "2.25"),
+    ("de", "zweiunddrei Viertel Stunden", "2.75"),
+    ("de", "zweiundein Viertel", "2.25"),
+    ("lb", "zweeandräi Véierel", "2.75"),
+    ("da", "toogtre fjerdedele", "2.75"),
+    ("nb", "toogtre firedeler", "2.75"),
+    ("de", "tausendundzwei Hundertstel", "1000.02"),
+    ("it", "duecentoetre quarti", "200.75"),
+])
+def test_a_glued_joiner_with_no_count_over_the_parts(lang, text, expected):
+    ((_, value),) = read(text, lang)
+    assert value == expected
+
+
+@pytest.mark.parametrize("lang, text", [
+    ("de", "hundertundfünf Viertel"), ("de", "hundertundzwei Drittel"), ("nl", "duizendentwee derde"),
+    ("sv", "hundraochfem fjärdedelar"), ("sl", "stoindva tretjini"),
+])
+def test_a_glued_joiner_is_never_silent(lang, text):
+    """Both senses are possible, 105/4 and 100 5/4, so the test takes no side: the words read as one number."""
+    ((written, _),) = read(text, lang)
+    assert written == text

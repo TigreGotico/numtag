@@ -314,7 +314,7 @@ A year before a part word stays apart when a word for the year is in the clause:
 
 ## A joiner before a part word
 
-A joiner before a count and a part word has two readings: the mixed number "zwei und drei Viertel" is 2 and 3/4, and in "tusen og to halve" the "og" is inside the count 1002. The count after the joiner decides. When it is below the number of parts, the number is mixed. When it is not, the whole count is over the parts. A "und" inside a written word always belongs to the count.
+A joiner before a count and a part word has two readings: the mixed number "zwei und drei Viertel" is 2 and 3/4, and in "tusen og to halve" the "og" is inside the count 1002. The count after the joiner decides. When it is below the number of parts, the number is mixed. When it is not, the whole count is over the parts. Inside a written word, the whole count is over the parts where that count reads: "achthundertzweiundvierzig Siebtel" is 842/7. Where it does not read, the number is mixed: "zweiunddrei Viertel" is 2 and 3/4.
 
 ```python
 >>> read("zwei und drei Viertel", "de")

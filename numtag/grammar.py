@@ -1530,13 +1530,15 @@ class Grammar:
             # the whole part before the joiner makes the fraction clear: "três e um quarto"
             lone = self._lone_glued_denominator(j)
             fractions = self.fractions(j)
+            start = run[0].start
             if j < len(self.tokens) and self.tokens[j].glued:
-                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word, so it is no mixed number
-                fractions = [f for f in fractions if all(t.glued for t in self.tokens[j:f.end])]
-            if self.lex.whole_count_before_part and j > last.end \
-                    and any(r[-1].end > j for r in self.cardinals(run[0].start)):
+                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts
+                whole = {f.end for f in self.fractions(start)}
+                fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]
+            elif self.lex.whole_count_before_part and j > last.end:
                 # "tusen og to halve" is 1002/2
-                fractions = [f for f in fractions if _less(f.value, ONE)]
+                whole = {f.end for f in self._zero_and_thousand_parts(start)}
+                fractions = [f for f in fractions if f.end not in whole]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1
