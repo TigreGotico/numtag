@@ -1071,17 +1071,8 @@
    "spellings": 5
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 3",
-      "fraction 0.5"
-     ],
-     "text": "drei Halbe",
-     "value": "3/2"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 88
   },
@@ -1112,17 +1103,8 @@
    "spellings": 5
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 3",
-      "fraction 0.5"
-     ],
-     "text": "drei Halbe",
-     "value": "3/2"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 88
   },
@@ -1153,17 +1135,8 @@
    "spellings": 5
   },
   "fraction": {
-   "examples": [
-    {
-     "read": [
-      "cardinal 3",
-      "fraction 0.5"
-     ],
-     "text": "drei Halbe",
-     "value": "3/2"
-    }
-   ],
-   "failures": 1,
+   "examples": [],
+   "failures": 0,
    "not_written": 0,
    "spellings": 88
   },

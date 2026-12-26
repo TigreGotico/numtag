@@ -211,3 +211,5 @@
 {"text": "Bonan matenon, kara amiko!", "mentions": [], "source": "structural, no external source: the sentence holds no number word"}
 {"text": "La infanoj ludas en la ĝardeno.", "mentions": [], "source": "structural, no external source: the sentence holds no number word"}
 {"text": "Ni manĝis bongustan supon.", "mentions": [], "source": "structural, no external source: the sentence holds no number word"}
+{"text": "La ŝuldo estas 2 duilionoj da eŭroj.", "mentions": [{"start": 15, "end": 26, "value": "2000000000000", "kind": "cardinal"}], "source": "PMEG 39.1.16 ILION: \"duiliono = “biliono, miliono da milionoj”\"; arithmetic"}
+{"text": "Ili havas du duilionojn da steloj.", "mentions": [{"start": 10, "end": 23, "value": "2000000000000", "kind": "cardinal"}], "source": "PMEG 39.1.16 ILION: \"duiliono = “biliono, miliono da milionoj”\"; arithmetic"}

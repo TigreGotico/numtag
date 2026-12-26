@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.2.9a1](https://github.com/TigreGotico/numtag/tree/5.2.9a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.8a1...5.2.9a1)
+
+**Merged pull requests:**
+
+- fix\(de\): read "fünf Halbe" as 5/2 where the words end \(\#915\) [\#1057](https://github.com/TigreGotico/numtag/pull/1057) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.8a1](https://github.com/TigreGotico/numtag/tree/5.2.8a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.7a1...5.2.8a1)
+
+**Merged pull requests:**
+
+- fix: read "2 milers", "2 millares", "2 duilionoj" and "2 هزارمیلیارد" with their scale word [\#1047](https://github.com/TigreGotico/numtag/pull/1047) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.7a1](https://github.com/TigreGotico/numtag/tree/5.2.7a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.6a1...5.2.7a1)
+
+**Merged pull requests:**
+
+- fix\(de,nb,nn\): a count with a joiner inside is one count before a part word \(\#1036\) [\#1055](https://github.com/TigreGotico/numtag/pull/1055) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.6a1](https://github.com/TigreGotico/numtag/tree/5.2.6a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.5a1...5.2.6a1)
@@ -692,25 +716,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.17.0a1...4.18.0a1)
 
-**Merged pull requests:**
-
-- feat\(fi\): odd halves, part words to 10^9, the scale word of 1 alone [\#821](https://github.com/TigreGotico/numtag/pull/821) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.17.0a1](https://github.com/TigreGotico/numtag/tree/4.17.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.16.0a1...4.17.0a1)
 
-**Merged pull requests:**
-
-- feat\(et\): odd halves, -ndik part words, ordinals to 10^18 and the ordinal of 0 [\#817](https://github.com/TigreGotico/numtag/pull/817) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.16.0a1](https://github.com/TigreGotico/numtag/tree/4.16.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.15.0a1...4.16.0a1)
-
-**Merged pull requests:**
-
-- feat\(hu\): write the odd halves «\<whole\> és fél» above 199/2 [\#813](https://github.com/TigreGotico/numtag/pull/813) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.15.0a1](https://github.com/TigreGotico/numtag/tree/4.15.0a1) (2026-12-11)
 

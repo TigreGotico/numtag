@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 47,
  "settings": {
   "point_decimal": {
    "value": true,
@@ -20,6 +20,10 @@
   "space_groups": {
    "value": true,
    "source": "DPD \"cardinales\" §1 groups the digits with a space: \"10 000\", \"1 000 000\", \"1 000 000 000\"."
+  },
+  "year_before_thousand_noun": {
+   "value": true,
+   "source": "DPD \"cardinales\" §6: \"el plural miles es un sustantivo masculino sinónimo de millares: miles de euros, muchos miles de personas\": the plural stands with no article or count, so a year can stand right before it (\"En 2010 millares de personas\")."
   },
   "plural_scale_needs_count": {
    "value": true,

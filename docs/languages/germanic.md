@@ -168,6 +168,21 @@ After "healwei" (half before), "kertier oer" (quarter past) and "kertier foar" (
 
 > Wikipedia (fy), "Haadstjoertiid" (knowledge/wiki/audits/numtag/issue-fixes/fy-143/sources/Haadstjoertiid.wikitext): "fan healwei sânen oant sân oere jûns"
 
+## German "Halbe" after a count
+
+"Halbe" is the part word of 2, as "Drittel" is of 3, so "fünf Halbe" is 5/2. The same word is an adjective before a noun: "drei halbe Brote" are three pieces and not 1.5. So the count joins the word only at the end of the words: at the end of the text, or before a mark that ends a clause. Before a comma, a bracket or a quotation mark, the capital decides. "Drei Halbe, bitte!" names the noun, and "drei halbe, trockene Brote" has two adjectives. A slash does not end the words. In a longer sentence the two readings look the same, and numtag gives two numbers. "Halbe" is also half a litre of beer, so "Drei Halbe, bitte!" is 1.5 litres.
+
+```python
+>>> read("Das macht fünf Halbe.", "de")
+[('fünf Halbe', '2.5')]
+>>> read("drei halbe Brote", "de")
+[('drei', '3'), ('halbe', '0.5')]
+>>> read("fünf Halbe sind zweieinhalb", "de")
+[('fünf', '5'), ('Halbe', '0.5'), ('zweieinhalb', '2.5')]
+```
+
+> Rat für deutsche Rechtschreibung, Amtliches Regelwerk (2024), § 56, writes the parts of a number with a capital letter: "ein Drittel", "neun Zehntel des Umsatzes". DWDS, "halb": "bezeichnet den einen von zwei gleichen Teilen eines Ganzen". Duden, "Halbe": "halber Liter".
+
 ## Halves after a decimal, and half of a part
 
 A word for one before a half counts that half, so it is no decimal digit: "drei Komma fünf ein halb" is 3.5 and a half. A word for one before another part word stays a decimal digit, because the part word may be a period, as in "zero point one quarter on quarter". In the same way, a unit that a hyphen joins to a hundreds word counts the hundreds, and it is no decimal digit: Catalan "un coma vint i dos-cents" is 1.2 and 200.
@@ -329,7 +344,7 @@ A year before a part word stays apart when a word for the year is in the clause:
 
 ## A joiner before a part word
 
-A joiner before a count and a part word has two readings: the mixed number "zwei und drei Viertel" is 2 and 3/4, and in "tusen og to halve" the "og" is inside the count 1002. The count after the joiner decides. When it is below the number of parts, the number is mixed. When it is not, the whole count is over the parts. Inside a written word, the whole count is over the parts where that count reads: "achthundertzweiundvierzig Siebtel" is 842/7. So the space matters in Norwegian: "tusen og to hundredeler" is 1000.02, and "tusenogto hundredeler" is 1002/100. Where it does not read, the number is mixed: "zweiunddrei Viertel" is 2 and 3/4.
+A joiner before a count and a part word has two readings: the mixed number "zwei und drei Viertel" is 2 and 3/4, and in "tusen og to halve" the "og" is inside the count 1002. The count after the joiner decides. When it is below the number of parts, the number is mixed. When it is not, the whole count is over the parts. Inside a written word, the whole count is over the parts where that count reads: "achthundertzweiundvierzig Siebtel" is 842/7. Where it does not read, the number is mixed: "zweiunddrei Viertel" is 2 and 3/4. The space matters in Norwegian: "tusen og to hundredeler" is 1000.02, and "tusenogto hundredeler" is 1002/100.
 
 ```python
 >>> read("zwei und drei Viertel", "de")

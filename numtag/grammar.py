@@ -41,6 +41,8 @@ LESS_A_QUARTER = Rational("1", "4", True)
 # The power of ten of "mil" and "thousand": the only scale whose cardinal
 # counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
+# Four digits with no group mark, from 1000 to 2099.
+YEAR = re.compile(r"1\d{3}|20\d\d")
 # The most words before the suffix word of a denominator that reads as a cardinal run.
 COMPOUND_DENOMINATOR_WORDS = 8
 
@@ -181,12 +183,14 @@ def _run_parts(run: tuple[Group, ...]) -> Pieces:
 
 
 class Grammar:
-    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None):
+    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = ""):
         """``unsigned``: the index of a signed digit string that starts a
-        number, read without its sign. The tagger negates that number."""
+        number, read without its sign. The tagger negates that number.
+        ``after``: the marks between the last token and the next word, empty where the text ends."""
         self.lex = lexicon
         self.tokens = tokens
         self.unsigned = unsigned
+        self.after = after
         self._groups: dict[tuple[int, bool, bool], list[Group]] = {}
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
@@ -296,6 +300,15 @@ class Grammar:
     def _ends_part(self, i: int) -> bool:
         """The words end before ``i``: no token follows, or punctuation does."""
         return i >= len(self.tokens) or self.tokens[i].gap.strip(" -") != ""
+
+    def _half_is_part(self, i: int) -> bool:
+        """The half at ``i``, which is also an adjective, names parts: the words end after it. Before a comma,
+        a bracket or a quote only the capital of a noun shows it ("drei Halbe, bitte", "drei halbe, trockene Brote")."""
+        if i + 1 < len(self.tokens):
+            return False
+        if not self.after:
+            return True
+        return "/" not in self.after and (self.after.strip()[:1] in tuple(".!?;:") or self.tokens[i].text.istitle())
 
     def _is_word(self, i: int, words: frozenset[str]) -> bool:
         return 0 <= i < len(self.tokens) and not self.tokens[i].is_digits and self.tokens[i].norm in words
@@ -433,6 +446,12 @@ class Grammar:
             return not (words and count in (ONE, HALF))
         return _whole(count) in ("0", "1")
 
+    def _year_before(self, i: int, noun: bool, exponent: int) -> bool:
+        """True for a noun for a thousand at ``i`` right after digits that look like a year: ca "L'any 2010 milers de
+        catalans"."""
+        return (noun and exponent == THOUSAND and self.lex.year_before_thousand_noun
+                and i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None)
+
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
         """True when a multiplier at ``i`` takes ``count``, whose own scale
         word has ``count_exponent``: a larger scale word that agrees with the
@@ -464,7 +483,7 @@ class Grammar:
                 return False
             return self._takes_multiplier(i) and not (
                 whole_group and self.lex.bare_hundred_after_scale and len(_whole(count)) > 2)
-        return any(self._agrees(noun, plural, count) and count_exponent < exponent
+        return any(self._agrees(noun, plural, count) and count_exponent < exponent and not self._year_before(i, noun, exponent)
                    for _, exponent, _, noun, _, plural in scale_words)
 
     def _homograph(self, i: int) -> bool:
@@ -1182,7 +1201,7 @@ class Grammar:
                             found.append(Group(end + 1, ONE, exponent, noun,
                                                parts=scale + _piece(Role.COUNT, end, end + 1, ONE)))
                         continue
-                    if dual and count.explicit:
+                    if count.explicit and (dual or self._year_before(start, noun, exponent)):
                         continue
                     value = Rational(dual) if dual else count.value
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
@@ -1669,7 +1688,10 @@ class Grammar:
         if ((read := self._digit_value(i)) and not read[2] and not read[1].is_zero()
                 and self.tokens[i].gap.strip() != "/"
                 and not (self._is_word(i - 1, self.lex.decimal_markers) and self.starts_number(i - 2))
-                and not any(e.ambiguous or e.value == read[1].numerator
+                # "1 Halbe": the plural "Halbe" does not agree with the count, so it is no noun beside it
+                and not any(e.ambiguous and not (self.lex.fraction_agreement and e.plural
+                                                 and self._singular_count(read[1].numerator))
+                            or e.value == read[1].numerator
                             or e.plural and self.lex.ordinal_form_part_takes_no_digits
                             and (self._readings(read[0], "ordinal") or self._readings(read[0], "ordinal_scale"))
                             for e in self._readings(read[0], "denominator"))):
@@ -1732,7 +1754,11 @@ class Grammar:
                     continue
                 if ordinal_after_article:
                     continue
-                found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous,
+                # "fünf Halbe" is 5/2; in "drei halbe Brote" the half is an adjective
+                adjective = entry.plural and entry.ambiguous and self._readings(end, "half")
+                if adjective and (self.tokens[i].glued or not self._half_is_part(end)):
+                    continue
+                found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous and not adjective,
                                    parts=count + below(end, end + 1, entry.value)))
                 # "ein halbes Viertel": the half of a part is one eighth
                 if self._readings(end, "half"):
@@ -1827,9 +1853,11 @@ class Grammar:
                     and any(stop == end and len(value) <= 2 for stop, value in self.small(word, nonzero=True)):
                 continue
             # "tusen halva priser": before a noun the half is an adjective
-            if self._readings(end, "half") and not self._ends_part(end + 1):
+            half = bool(self._readings(end, "half"))
+            if half and not self._ends_part(end + 1):
                 continue
-            denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
+            denominators = [(end + 1, e.value, e.ambiguous and not (half and e.plural and self._half_is_part(end)))
+                            for e in self._readings(end, "denominator")
                             if not self.lex.fraction_agreement or e.invariant
                             or e.plural != self._singular_count(numerator)]
             if numerator != "0":  # "nulla kétszázad" stays two readings

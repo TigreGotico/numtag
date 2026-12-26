@@ -8,9 +8,9 @@ verify: python scripts/roundtrip.py --check && python docs/img/plot_roundtrip.py
 see: api.md, languages/index.md
 -->
 
-This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 25338 spellings that `spell` writes in the 72 languages that numtag also reads, 24764 (97.7 %) read back to the same value.
+This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 25338 spellings that `spell` writes in the 72 languages that numtag also reads, 24767 (97.7 %) read back to the same value.
 
-![In 35 of 72 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 38 of 72 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -52,7 +52,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | es | 207/207 | 42/42 | 83/84 | 4/4 | 5/5 |
 | fr-FR | 318/318 | 38/38 | 81/82 | 6/6 | 6/6 |
 | it | 220/220 | 36/37 | 51/82 | 6/6 | 5/5 |
-| de | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
+| de | 207/207 | 34/34 | 88/88 | 5/5 | 5/5 |
 | nl | 212/212 | 34/34 | 72/84 | 6/6 | 6/6 |
 | da | 207/207 | 32/34 | 82/82 | 4/4 | 5/5 |
 | kab | 406/406 (1 not written) | 34/34 | 4/82 | none (4 not written) | none (5 not written) |
@@ -78,8 +78,8 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | cy | no reader | | | | |
-| de-CH | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
-| de-LI | 207/207 | 34/34 | 87/88 | 5/5 | 5/5 |
+| de-CH | 207/207 | 34/34 | 88/88 | 5/5 | 5/5 |
+| de-LI | 207/207 | 34/34 | 88/88 | 5/5 | 5/5 |
 | el | 207/207 | 34/34 | 82/82 | 5/5 | 5/5 |
 | en | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
 | en-US | 307/307 | 35/35 | 82/82 | 4/4 | 5/5 |
