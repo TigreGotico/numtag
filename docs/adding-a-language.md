@@ -22,7 +22,9 @@ ovos-number-parser (`numbers_<lang>.py` and its tests) and the number modules of
 
 ## The lexicon file
 
-The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `tag_numbers` passes the language tag to `lexicon_name` in `numtag/tagger.py`, which asks linguatag for the closest file. A tag whose region has a file of its own loads that file: `pt-BR` loads `pt-BR.json` and `fr-BE` loads `fr-BE.json`. A tag whose script has a file loads that file: `sr-Latn-BA` loads `sr-Latn.json`. A tag with no script takes the likely script of CLDR from `linguatag.likely_script`, so `sr-ME` also loads `sr-Latn.json`. Any other tag loads the file closest to its language. So `de-AT` loads `de.json`, `pt` loads `pt-PT.json`, `fr` and `fr-CA` load `fr-FR.json`, and `no` loads `nb.json`. Spelling does not matter: `PT_br` and `pt-Latn-BR` read like `pt-BR`, and `por` reads like `pt-PT`. A language with regional files needs no entry anywhere else. linguatag picks the file named by the default region of the bare tag.
+The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `tag_numbers` passes the language tag to `lexicon_name` in `numtag/tagger.py`, which asks linguatag for the closest file. A tag whose region has a file of its own loads that file: `pt-BR` loads `pt-BR.json` and `fr-BE` loads `fr-BE.json`. A tag whose script has a file loads that file: `sr-Latn-BA` loads `sr-Latn.json`. A tag with no script takes the likely script of CLDR from `linguatag.likely_script`, so `sr-ME` also loads `sr-Latn.json`. Any other tag loads the closest file of its own language. So `de-AT` loads `de.json`, `pt` loads `pt-PT.json`, `fr` and `fr-CA` load `fr-FR.json`, and `no` loads `nb.json`. Spelling does not matter: `PT_br` and `pt-Latn-BR` read like `pt-BR`, and `por` reads like `pt-PT`. A language with regional files needs no entry anywhere else. linguatag picks the file named by the default region of the bare tag.
+
+A tag reads the file of its own language or of its macrolanguage when linguatag puts the two at a distance of 5 or less. Two regions of one language are 5 or less apart. A code that CLDR replaces with the code of a file is also near: `ekk` reads `et.json`, `npi` reads `ne.json` and `prs` (`fa-AF`) reads `fa.json`. The other members of a macrolanguage are near it in two cases only. An Arabic lect that writes the Arabic script is 5 from `ar`, so it reads `ar.json` when it has no file. `rwr`, `mtr`, `swv` and `wry` are 4 from `mwr`, and CLDR replaces `dhd` with `mwr`, so these five read `mwr.json`. The other macrolanguages are at 10 or more from such a member: `vro` does not read `et.json`, `dty` does not read `ne.json`, `ltg` (Latgalian) does not read `lv.json`, and `jak`, `meo`, `msi`, `orn`, `ors`, `tmw` and `zmi` do not read `ms.json`. A tag with no file near enough raises `UnsupportedLanguageError`, unless `numtag/neighbours.json` names a file for it. `neighbours.json` holds one row for each language that reads the words of another one, with the source of the choice: `bs` reads `hr.json`, `gsw` reads `de-CH.json` and `zlm` reads `ms.json`. Remove the row of a language when you add its own file. `tests/test_borrowed_lexicon.py` checks the rows, and it checks each two-letter code and each member of a macrolanguage.
 
 [lexicon-format.md](lexicon-format.md) defines every key, its type, its default and its effect. The file is a JSON object with these keys:
 
@@ -254,13 +256,23 @@ Two branches that each add a language change the same lists and the same packed 
 
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
 
-A new setting has a line in three places:
+A new setting or word list has a line in three places:
 
-- a field of the class `Lexicon` in `numtag/lexicon/__init__.py`, which gives the name, the type and the default
+- a field of the class `Lexicon` in `numtag/lexicon/__init__.py`, which gives the key, the type and the default
 - `numtag/lexicon.schema.json`
-- the table of [lexicon-format.md](lexicon-format.md#settings), which says what the engine does
+- the table of [settings](lexicon-format.md#settings) or of [word lists](lexicon-format.md#word-lists), which says what the engine does
 
-`tests/test_lexicon_format.py` compares the names and the defaults of the three places, and it names a setting that one of them does not have.
+Three fields of the class, as an example:
+
+```text
+clock_half: bool = _setting(default=False)
+joiner_unit_ten: Joiner = _setting(Joiner, default=Joiner.REQUIRED)
+part_nouns: frozenset[str] = _words("part_noun", default=[])
+```
+
+The first argument of `_setting` makes the value of the field from the JSON value. A setting or a word list with no `default` is required in every lexicon.
+
+`tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 
 ---
 [← Luxembourgish](languages/lb.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

@@ -22,6 +22,7 @@ numtag finds every number in a text and returns one mention per number. A mentio
 | `numtag/mention.py` | `NumberMention`, `Kind`, `Form`, `Scale`, `Reason`, `is_canonical_value` |
 | `numtag/vague.py` | `tag_vague_quantities` |
 | `numtag/lexicon/*.json` | One lexicon per language. This is the language data |
+| `numtag/neighbours.json` | The lexicon of another language that a language with no lexicon reads, with its source |
 | `numtag/writer.py` | `spell`, `Spelling`, `SpokenForm` and the interpreter of the `writer` block. It names no language |
 | `scripts/writer_rbnf.py`, `scripts/cldr/` | The generator of the writer-only lexicons and the CLDR RBNF files that it reads. Only the scripts read the XML |
 | `numtag/lexicon.schema.json` | The JSON Schema of a lexicon. [docs/lexicon-format.md](docs/lexicon-format.md) specifies the format |
