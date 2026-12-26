@@ -109,3 +109,21 @@ def test_a_full_scale_word_multiplies_the_number_before_it(text, lang, value):
 ])
 def test_a_fraction_character_is_a_fraction(text, lang, mention):
     assert words(text, lang) == [mention]
+
+
+# https://github.com/TigreGotico/numtag/issues/1048: a year right before "millions of people" is no count of the millions
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1048")
+@pytest.mark.parametrize("lang, text", [
+    ("en", "in 2020 millions of people"), ("it", "nel 2020 milioni di persone"), ("es", "en 2020 millones de personas"),
+    ("pt-PT", "em 2020 milhões de pessoas"), ("fr-FR", "En 2020 millions de personnes"),
+    ("de", "im Jahr 2020 Millionen Menschen"), ("ro", "în 2020 milioane de oameni"), ("sr-Latn", "u 2020 milioni ljudi"),
+])
+def test_a_year_counts_no_plural_scale_noun(lang, text):
+    assert [m.value for m in tag_numbers(text, lang)] == ["2020"]
+
+
+# https://github.com/TigreGotico/numtag/issues/1048: the half after or before an Albanian scale noun
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1048")
+@pytest.mark.parametrize("text, value", [("dy milion e gjysmë", "2500000"), ("gjysmë milion", "500000")])
+def test_the_half_of_an_albanian_scale_noun(text, value):
+    assert [m.value for m in tag_numbers(text, "sq")] == [value]

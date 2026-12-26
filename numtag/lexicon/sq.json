@@ -118,8 +118,8 @@
    "source": "CLDR 49.0.0 (unicode-org/cldr-json), cldr-numbers-full/main/sq/numbers.json, symbols-numberSystem-latn: \"decimal\": \",\""
   },
   "range_cue": {
-   "value": ["midis", "ndërmjet"],
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"midis\", entry 2: \"shënon vendin në mes të diçkaje a të një grupi qeniesh ose kohën në mes dy caqesh\", \"midis verës e vjeshtës\"; \"ndërmjet\", entry 2: \"bisedime ndërmjet dy palëve\". The \"e\" after such a word joins the two limits."
+   "value": [],
+   "source": "structural, no external source: the cited pages list no word that opens a range."
   }
  },
  "entries": [
@@ -412,13 +412,6 @@
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"2000000000000000: <%spellout-cardinal-feminine< biliarë[ e >>];\""
   },
   {
-   "word": "miliona",
-   "role": "scale_noun",
-   "rank": 1,
-   "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i pashquar miliónë(milióna)\""
-  },
-  {
    "word": "milionët",
    "role": "scale_noun",
    "rank": 1,
@@ -453,13 +446,6 @@
    "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i pashquar miliárdë(miliárda)\""
   },
   {
-   "word": "miliarda",
-   "role": "scale_noun",
-   "value": 9,
-   "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i pashquar miliárdë(miliárda)\""
-  },
-  {
    "word": "miliardët",
    "role": "scale_noun",
    "value": 9,
@@ -472,6 +458,13 @@
    "value": 9,
    "plural": true,
    "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\""
+  },
+  {
+   "word": "miliardëve",
+   "role": "scale_noun",
+   "value": 9,
+   "plural": true,
+   "source": "The form ends as \"milionëve\" in \"360 milionëve\" and \"qindra milionëve\" (Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\", \"miliard\"). SILVER: no saved text prints this form; \"miliard\": \"numër i barabartë me një mijë milionë\""
   },
   {
    "word": "bilionët",
@@ -499,6 +492,13 @@
    "value": 12,
    "plural": true,
    "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"Shumës i shquar triliónët\""
+  },
+  {
+   "word": "trilionëve",
+   "role": "scale_noun",
+   "value": 12,
+   "plural": true,
+   "source": "The form ends as \"milionëve\" in \"360 milionëve\" and \"qindra milionëve\" (Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\", \"miliard\"). SILVER: no saved text prints this form; \"trilion\": \"numër i barabartë me një mijë miliardë\""
   }
  ],
   "writer": {
