@@ -9,7 +9,8 @@ from pathlib import Path
 
 from numtag import lexicon as lexicon_module, tag_numbers
 from numtag.lexicon import Joiner, load
-from numtag.tagger import _tokenize, lexicon_name
+from numtag.tagger import lexicon_name
+from numtag.tokenize import tokenize
 
 SLAVIC = ("ru", "uk", "bg", "pl", "cs", "sk", "sl", "hr")
 
@@ -169,7 +170,7 @@ class TestLexiconFiles(unittest.TestCase):
                                      ("đi ba lan", 1, "names_after_number", None),
                                      ("đi ba lan", 3, "number_names", None)):
             with self.subTest(text=text, i=i, field=field):
-                self.assertEqual(vi.name_at(field, _tokenize(text, vi), i), name)
+                self.assertEqual(vi.name_at(field, tokenize(text, vi), i), name)
 
     def test_an_unknown_language_is_refused(self):
         with self.assertRaises(ValueError):

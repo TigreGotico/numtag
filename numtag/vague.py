@@ -13,8 +13,8 @@ from bisect import bisect_left
 from numtag import digits
 from numtag.lexicon import AMOUNT_ROLES, Entry, Lexicon, load
 from numtag.mention import Reason, VagueKind, VagueQuantity
-from numtag.tagger import CONFIDENCE, _runs, _tokenize, lexicon_name, tag_numbers
-from numtag.tokenize import Token
+from numtag.tagger import CONFIDENCE, _runs, lexicon_name, tag_numbers
+from numtag.tokenize import Token, tokenize
 
 
 def tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]:
@@ -33,7 +33,7 @@ def tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]:
 
     longest = max(map(len, lexicon.vague_quantifiers))
     found = []
-    for run in _runs(_tokenize(text, lexicon), lexicon):
+    for run in _runs(tokenize(text, lexicon), lexicon):
         i = 0
         while i < len(run):
             phrase = _phrase(lexicon, run, i, longest)

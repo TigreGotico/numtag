@@ -1,13 +1,14 @@
 """Write benchmarks/writers_summary.json: how often the writers agree with ovos-number-parser, per language.
 
-usage: python scripts/writers_summary.py [--check]
+usage: python scripts/writers_summary.py [--check] [--allow-fewer LANG ...]
 
 Each row of the writer golden file is one call. ``n`` counts the rows of a language. A row
 agrees when its stored ovos-number-parser output, casefolded, equals a spelling that ``spell``
 gives, casefolded. It agrees first when that spelling is the first one. Some stored outputs
 are integers, where the call returned its argument; they compare as their digit strings. A row
 with a stored error, or whose ``spell`` call raises, agrees with nothing. ``--check`` writes nothing and exits
-1 when the file differs from a fresh count.
+1 when the file differs from a fresh count. A language with fewer rows than the file has stops the script, unless
+``--allow-fewer`` names it.
 """
 import argparse
 import hashlib
@@ -16,8 +17,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tests"))
+sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "scripts")]
 import golden_writers as gw  # noqa: E402
+from row_counts import refuse_fewer  # noqa: E402
 
 OUT = ROOT / "benchmarks" / "writers_summary.json"
 
@@ -50,6 +52,7 @@ def document() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="change nothing; exit 1 when the file differs")
+    parser.add_argument("--allow-fewer", nargs="+", metavar="LANG", default=[], help="languages that may lose rows")
     args = parser.parse_args()
     text = document()
     rows = json.loads(text)["rows"]
@@ -61,6 +64,8 @@ def main() -> int:
             return 1
         print(f"{OUT.relative_to(ROOT)} is current")
         return 0
+    stored = json.loads(OUT.read_text(encoding="utf-8"))["rows"]
+    refuse_fewer({row["lang"]: row["n"] for row in stored}, {row["lang"]: row["n"] for row in rows}, args.allow_fewer)
     OUT.write_text(text, encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}")
     return 0

@@ -1,7 +1,7 @@
 """Draw the gold score ("Share") of each gold set from benchmarks/results.json.
 
 usage: python docs/img/plot_share.py [--check]
---check compares docs/img/share.json with a fresh read and writes nothing.
+It also writes the alt text on the pages. --check writes nothing and names each file that differs.
 """
 import json
 import sys
@@ -10,10 +10,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "scripts"), str(ROOT)]
-from plot_style import save  # noqa: E402
+from plot_style import command, image  # noqa: E402
 import language_table  # noqa: E402
-
-STEM = HERE / "share"
 
 
 def data() -> dict:
@@ -51,14 +49,8 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    if "--check" in sys.argv:
-        stale = ["docs/img/share.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        stale += [page for page in ("docs/index.md", "docs/languages/index.md") if f"![{alt(fresh)}](" not in (ROOT / page).read_text(encoding="utf-8")]
-        for path in stale:
-            print(f"{path} differs from the data: run python docs/img/plot_share.py")
-        return int(bool(stale))
-    save(str(STEM), draw, fresh, height=9.5)
-    return 0
+    text = [image("share", alt(fresh))]
+    return command(__file__, draw, fresh, {"docs/index.md": text, "docs/languages/index.md": text}, height=9.5)
 
 
 if __name__ == "__main__":

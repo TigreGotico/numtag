@@ -15,7 +15,7 @@ from numtag.lexicon import (CARDINAL_ROLES, LEXICONS, SCALE_ROLES, Lexicon, Scal
 from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
-from numtag.tokenize import SIGNS, SUFFIX_MARK, PeriodCues, Token, fold, tokenize
+from numtag.tokenize import SIGNS, SUFFIX_MARK, Token, fold, tokenize
 
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
@@ -76,31 +76,6 @@ def revision(lang: str) -> str:
     return lexicon_revision(lexicon_name(lang))
 
 
-def _tokenize(text: str, lexicon: Lexicon) -> list[Token]:
-    return tokenize(text, frozenset(lexicon.ordinal_suffixes), lexicon.lone_decimal_marks,
-                    lexicon.abbreviations, lexicon.number_words, lexicon.script,
-                    compound_words=lexicon.compound_parts,
-                    split_marks=lexicon.script.word_chars if lexicon.compound_at_word_chars else "",
-                    compound_inner=lexicon.joiners, compound_last=lexicon.compound_last_parts,
-                    shared_letter=lexicon.compound_shared_letter,
-                    dotted_i=lexicon.dotted_i, apostrophes=lexicon.word_apostrophes,
-                    suffix_marks=lexicon.ordinal_suffix_marks, digit_suffix_marks=lexicon.digit_suffix_marks,
-                    period_ordinals=PeriodCues(lexicon.period_ordinal_before, lexicon.period_ordinal_lowercase,
-                                               lexicon.period_ordinal_free_digits, lexicon.space_groups)
-                    if lexicon.period_ordinals else None,
-                    dot_ordinal=lexicon.dot_ordinal, date_months=lexicon.date_months,
-                    phrases=lexicon.phrases, group_mark=lexicon.group_mark,
-                    compounds=lexicon.compounds, day_month=lexicon.decimal_mark != ".",
-                    suffix_fits=lexicon.ordinal_suffix_fits, group_forms=lexicon.group_mark_forms,
-                    unspaced=None if lexicon.word_spaces else lexicon.unspaced_words,
-                    unspaced_cues=lexicon.unspaced_cues, cued_numbers=lexicon.cued_numbers,
-                    denominator_suffixes=lexicon.denominator_suffixes, suffix_cardinals=lexicon.unaccented_number_words,
-                    suffix_joiner=(lexicon.denominator_suffix_joiner, min(lexicon.joiners, default="")),
-                    halves=lexicon.half_words,
-                    half_units=lexicon.half_units if lexicon.half_unit_hyphen else frozenset(),
-                    digit_scales=lexicon.digit_scale_pattern)
-
-
 def _rejoin(text: str, tokens: list[Token], lexicon: Lexicon) -> list[Token]:
     """A word split at a character of ``word_chars`` stays one word unless its
     pieces make one number: "دو‌سه" is not read."""
@@ -137,7 +112,7 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
     if native_digits:
         text = text.translate(_eastern_table(lexicon))
     text = underscores_as_spaces(text)
-    tokens = _tokenize(text, lexicon)
+    tokens = tokenize(text, lexicon)
     if lexicon.compound_at_word_chars:
         tokens = _rejoin(text, tokens, lexicon)
     short = [k for k, t in enumerate(tokens) if t.prefix and len(t.norm) < lexicon.script.clitic_min_rest]

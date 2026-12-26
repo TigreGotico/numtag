@@ -80,6 +80,7 @@ class TestGoldScoreboard(unittest.TestCase):
         if not files:
             print("\ngold scoreboard: no gold files in tests/gold")
             return
+        self.assertEqual(sorted(floors), [path.stem for path in files])
         scores = scoreboard(files)
         print(f"\ngold scoreboard ({len(files)} files)")
         for score in scores:

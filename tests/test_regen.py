@@ -9,7 +9,9 @@ import pytest
 
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import language_table  # noqa: E402
 import regen  # noqa: E402
+import writers_summary  # noqa: E402
 
 GENERATED = [
     "tests/golden/readings.jsonl.gz",
@@ -53,6 +55,52 @@ def test_check_passes_on_a_clean_tree(step):
     run = subprocess.run([sys.executable, str(ROOT / "scripts/regen.py"), "--check", "--only", step],
                          cwd=ROOT, capture_output=True, text=True)
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+@pytest.mark.parametrize("lang, left, message", [("am", {"af": 2602}, "am has 0 rows, and 2602 are stored"),
+                                                 ("af", {"af": 2302, "am": 2602}, "af has 2302 rows, and 2602 are stored")])
+def test_the_writers_summary_never_loses_rows_by_itself(lang, left, message, tmp_path, monkeypatch):
+    stored, fresh = (json.dumps({"rows": [{"lang": name, "n": n} for name, n in counts.items()]})
+                     for counts in ({"af": 2602, "am": 2602}, left))
+    monkeypatch.setattr(writers_summary, "ROOT", tmp_path)
+    monkeypatch.setattr(writers_summary, "OUT", tmp_path / "summary.json")
+    monkeypatch.setattr(writers_summary, "document", lambda: fresh)
+    _loses_rows_only_when_told(writers_summary, [], lang, message, writers_summary.OUT, stored, fresh, monkeypatch)
+
+
+@pytest.mark.parametrize("left, message", [({"ko": 300, "lb": 189}, "lb has 189 rows, and 209 are stored"),
+                                           ({"ko": 300}, "lb has 0 rows, and 209 are stored")])
+def test_the_gold_counts_never_lose_rows_by_themselves(left, message, tmp_path, monkeypatch):
+    stored, fresh = (json.dumps({lang: {"rows": n, "rows_right": n} for lang, n in counts.items()}, indent=1) + "\n"
+                     for counts in ({"ko": 300, "lb": 209}, left))
+    monkeypatch.setattr(language_table, "RESULTS", tmp_path / "results.json")
+    monkeypatch.setattr(language_table, "PAGE", tmp_path / "index.md")
+    monkeypatch.setattr(language_table, "measure", lambda: json.loads(fresh))
+    monkeypatch.setattr(language_table, "render", lambda results: "")
+    _loses_rows_only_when_told(language_table, ["--measure"], "lb", message, language_table.RESULTS, stored, fresh, monkeypatch)
+
+
+def _loses_rows_only_when_told(script, flags, lang, message, path, stored, fresh, monkeypatch):
+    path.write_text(stored, encoding="utf-8")
+    for allowed in ([], ["--allow-fewer", "xx"]):
+        monkeypatch.setattr(sys, "argv", ["script", *flags, *allowed])
+        with pytest.raises(SystemExit, match=message):
+            script.main()
+        assert path.read_text(encoding="utf-8") == stored
+    monkeypatch.setattr(sys, "argv", ["script", *flags, "--allow-fewer", lang])
+    assert script.main() == 0
+    assert path.read_text(encoding="utf-8") == fresh
+
+
+def test_regen_gives_the_languages_that_may_lose_rows_to_the_counting_steps(monkeypatch):
+    commands = []
+    monkeypatch.setattr(regen, "run", lambda step, *_: commands.extend(step) or 0)
+    monkeypatch.setattr(regen, "STEPS", [step for step in regen.STEPS if step[0] in (*regen.COUNTING, "golden-readings")])
+    monkeypatch.setattr(sys, "argv", ["regen.py", "--allow-fewer", "am", "lb"])
+    assert regen.main() == 0
+    assert {command[1]: command[2:] for command in commands} == {
+        "scripts/writers_summary.py": ["--allow-fewer", "am", "lb"], "tests/golden.py": [],
+        "scripts/language_table.py": ["--measure", "--allow-fewer", "am", "lb"]}
 
 
 @pytest.mark.parametrize("extra, stale", [(b"", []), (b"{}\n", ["tests/golden/readings.jsonl.gz"])])

@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import get_origin
 
 from numtag.mention import Scale
-from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold
+from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, Script, Token, fold, token_pattern
 
 _HERE = Path(__file__).parent
 
@@ -788,6 +788,19 @@ class Lexicon:
                          if any(e.role in COMPOUND_ROLES for e in entries)) | self.joiners
 
     @cached_property
+    def token_pattern(self) -> re.Pattern:
+        return token_pattern(self)
+
+    @cached_property
+    def longest_compound_part(self) -> int:
+        return max(map(len, self.compound_parts), default=0)
+
+    @cached_property
+    def longest_unspaced_word(self) -> int:
+        """The letters of the longest number word or word of ``unspaced_words``."""
+        return max(map(len, self.number_words | self.unspaced_words), default=1)
+
+    @cached_property
     def cardinal_words(self) -> dict[str, tuple[str, ...]]:
         """The cardinal words of each value, for a compound denominator to
         read through: "tvåhundradelar" reads as "två" "hundra"."""
@@ -1358,4 +1371,4 @@ def _script(settings: dict, words: dict) -> Script:
                     native_digits=tuple(digits),
                     clitic_min_rest=settings["clitic_min_rest"])
     return replace(script, joiner_prefixes=tuple(script.fold(p) for p in words["joiner_prefix"]),
-                   clitic_prefixes=tuple(script.fold(p) for p in words["clitic_prefix"]))
+                   clitic_prefixes=tuple(sorted(map(script.fold, words["clitic_prefix"]), key=len, reverse=True)))

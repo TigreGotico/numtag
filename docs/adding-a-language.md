@@ -238,23 +238,19 @@ A change to a gold row, a lexicon or a writer rule can leave a generated file ou
 python scripts/regen.py
 ```
 
-It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/`, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the PNG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
+It runs the steps in this order, and prints the number of changed files and the time for each step: the writer blocks of the lexicons, the allow lists, `tests/golden/readings.jsonl.gz`, `benchmarks/results.json` with `docs/languages/index.md`, the figures of `docs/img/` with the sentences of `docs/index.md`, `docs/round-trip.md`, `docs/benchmarks.md` and `docs/languages/index.md` that hold their numbers, and the stored revisions in `tests/golden/revisions/`. Without matplotlib, the figures step writes the JSON data and not the PNG files. The floors `tests/gold_floor.json` and `tests/hf_benchmark_floor.json` are never generated.
 
-`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
+`python scripts/regen.py --check` changes no file. It exits 1 and names each file that is out of date. A step that counts rows stops when a language has fewer writer rows or gold rows than `benchmarks/writers_summary.json` or `benchmarks/results.json` has, and it names the language and both numbers. If you removed the rows on purpose, name the languages: `python scripts/regen.py --allow-fewer <lang>`. `--only <step>` runs one step. The step names are `writer-blocks`, `allow-lists`, `writers-summary`, `golden-readings`, `language-table`, `roundtrip`, `figures`, `revisions` and `known-defects`. The full check takes about eight minutes, and the allow lists take most of it.
 
 ### After a merge with another new language
 
-Two branches that each add a language change the same count lines and the same packed file. `scripts/regen.py` does not repair these places, and git can join two equal counts without a conflict. After the merge of `dev` into your branch, do these steps, and then run `scripts/regen.py`:
+Two branches that each add a language change the same lists and the same packed file. `scripts/regen.py` does not repair the places in this list. When git reports a conflict in a generated file, take the file of `dev`, and `scripts/regen.py` writes the entries of your language again. After the merge of `dev` into your branch, do these steps, and then run `scripts/regen.py`:
 
 1. `tests/golden/onp-writers.jsonl.gz`: take the file of `dev`. In a venv with ovos-number-parser, run `python scripts/onp_rbnf_rows.py <lang>`, or the row script of your language.
-2. `tests/test_writer.py`: add the rows of your language to the total in `test_the_golden_file_is_the_stored_one`. For a writer of `scripts/writer_rbnf.py`, keep the entries of both branches in the `rbnf` counts of `test_every_row_of_every_writer_language_matches`.
-3. `tests/test_lexicon_format.py`: count the files of `numtag/lexicon/`, and write that number in `test_every_lexicon_validates_against_the_schema`.
-4. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
-5. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
-6. `docs/index.md`: write the number of lexicons, and the number and the list of the lexicons that have no reader.
-7. For a language that has a reader, keep the entries of both branches in these places too: the number of checked languages in `test_every_writer_maximum_reads_back_as_one_mention` of `tests/test_errors.py`, `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
-8. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
-9. After `scripts/regen.py`, copy the numbers of the figures into `docs/index.md` and `docs/round-trip.md`. `tests/test_figures.py` checks them.
+2. `tests/test_capabilities.py`: keep both languages in `WRITER_ONLY`, if they have no reader.
+3. `scripts/writer_rbnf.py`: keep both languages in `MARKS` and in `TABLE`.
+4. For a language that has a reader, keep the entries of both branches in these places too: `tests/gold_floor.json`, `benchmarks/roundtrip_ceiling.json`, `MILLION` in `tests/test_lexicon.py`, the tables of `tests/test_group_marks.py` and of `tests/gold/check_gold.py`, the row of the language page in `docs/index.md`, and the footer links of the pages before and after that page.
+5. The format version: if `dev` has another `FORMAT_VERSION` in `numtag/lexicon/__init__.py`, the lexicon file of your language still has the old number, and git reports no conflict. `python scripts/writer_rbnf.py <lang>` writes the version into a writer-only lexicon. In a lexicon with a reader, change `format_version` by hand.
 
 ## Engine features
 
@@ -283,7 +279,9 @@ The first argument of `_setting` and the second argument of `_words` name the co
 - `_phrases`: each item, split into its words. Use it for items that can hold more than one word.
 - `_folded_phrases`: the same as `_phrases`, with the apostrophes of `_folded`.
 
- A setting or a word list with no `default` is required in every lexicon.
+Add a list with `_folded` or `_folded_phrases` to the set `folded` in `tests/test_lexicon_format.py`: the test fails when its field has another converter.
+
+A setting or a word list with no `default` is required in every lexicon.
 
 `tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 

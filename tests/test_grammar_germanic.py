@@ -38,9 +38,7 @@ class TestCompoundWords(unittest.TestCase):
         self.assertEqual(read("zwanzigeins", "de"), [])
 
     def test_a_joiner_is_never_the_first_or_last_part(self):
-        lexicon = load("nl")
-        words = [t.text for t in tokenize("vieren", compound_words=lexicon.number_words,
-                                          compound_inner=lexicon.joiners)]
+        words = [t.text for t in tokenize("vieren", load("nl"))]
         self.assertEqual(words, ["vieren"])
 
     def test_offsets_hold_with_a_letter_whose_case_fold_is_longer(self):

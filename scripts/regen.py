@@ -1,12 +1,13 @@
 """Rebuild every generated file, or check that each one is current.
 
-usage: python scripts/regen.py [--check] [--only STEP]
+usage: python scripts/regen.py [--check] [--only STEP] [--allow-fewer LANG ...]
 
 Steps run in dependency order. A step lists the commands that write its files.
 ``--check`` changes nothing in the tree: a step with a read-only check command
 runs that command; any other step runs in a temporary copy of the tree and its
 files are compared with the real ones. Exit code 1 names each stale file.
 Floors (tests/gold_floor.json, tests/hf_benchmark_floor.json) are never generated.
+A step that counts rows fails when a language has fewer rows than its count file, unless ``--allow-fewer`` names it.
 """
 import argparse
 import gzip
@@ -78,11 +79,17 @@ STEPS = [
      ["benchmarks/results.json", "docs/languages/index.md"]),
     ("roundtrip", [[PY, "scripts/roundtrip.py"]], [[PY, "scripts/roundtrip.py", "--check"]],
      ["benchmarks/roundtrip.json", "docs/round-trip.md"]),
-    ("figures", figure_commands(), figure_commands(True), ["docs/img/*.json", "docs/img/*.png"]),
+    ("figures", figure_commands(), figure_commands(True),
+     ["docs/img/*.json", "docs/img/*.png", "docs/index.md", "docs/round-trip.md", "docs/benchmarks.md",
+      "docs/languages/index.md"]),
     ("revisions", [[PY, "scripts/regen.py", "--revisions"]], None, ["tests/golden/revisions/*.txt"]),
     ("known-defects", [[PY, "scripts/known_defects.py"]], [[PY, "scripts/known_defects.py", "--check"]],
      ["docs/known-defects.md"]),
 ]
+
+
+# The steps that store the number of rows of each language.
+COUNTING = ("writers-summary", "language-table")
 
 
 def content(path: Path) -> bytes:
@@ -151,6 +158,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true", help="change nothing; exit 1 and name each stale file")
     parser.add_argument("--only", choices=[s[0] for s in STEPS], help="run one step")
+    parser.add_argument("--allow-fewer", nargs="+", metavar="LANG", help="languages that may lose rows")
     parser.add_argument("--revisions", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.revisions:
@@ -171,7 +179,8 @@ def main() -> int:
         else:
             patterns = outputs_of(step[0], step[3])
             before = files(ROOT, patterns)
-            failed = run(step[1], ROOT, environment(ROOT))
+            flags = ["--allow-fewer", *args.allow_fewer] if args.allow_fewer and step[0] in COUNTING else []
+            failed = run([[*command, *flags] for command in step[1]], ROOT, environment(ROOT))
             after = files(ROOT, patterns)
             changed = sum(before.get(path) != after.get(path) for path in before.keys() | after.keys())
             bad += failed

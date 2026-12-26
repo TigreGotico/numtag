@@ -1,7 +1,7 @@
 """Draw the read floors of the public benchmark for the leader languages, from tests/hf_benchmark_floor.json.
 
 usage: python docs/img/plot_benchmark_floors.py [--check]
---check compares docs/img/benchmark-floors.json and the numbers on docs/index.md with a fresh read.
+It also writes the numbers on docs/index.md. --check writes nothing and names each file that differs.
 
 A floor is the lowest share of rows of one group (language, kind, tier) that CI accepts.
 The bar of a language is the row-weighted mean of the floors of its read groups in one tier.
@@ -14,10 +14,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT)]
-from plot_style import save  # noqa: E402
+from plot_style import command, image, sentence  # noqa: E402
 
-STEM = HERE / "benchmark-floors"
-PAGE = ROOT / "docs" / "index.md"
 #: The leader languages in the order of the docs standard, as the benchmark names them.
 LEADERS = ["pt-PT", "pt-BR", "es-CO", "fr", "it", "de", "nl", "da", "kab", "hi", "bn", "mwr"]
 
@@ -78,17 +76,17 @@ def alt(data) -> str:
             f"of 100 %. The lowest gold floor is {low['lang']} at {low['gold']} %.")
 
 
-def facts(data) -> list[str]:
-    """The sentences of docs/index.md that hold numbers from this data."""
+def facts(data) -> list[tuple[str, str]]:
+    """The sentences of docs/index.md that hold numbers from this data, each after its pattern."""
     rows = data["read_rows"]
     return [
-        f"The benchmark has {rows['gold']} gold rows and {rows['silver']} silver rows for reading.",
-        f"{data['silver']} source fields in {data['silver_lexicons']} of the {data['lexicons']} lexicons are SILVER: "
-        "no saved source gives the word or rule.",
-        f"A further {data['part_silver']} source fields in {data['part_silver_lexicons']} lexicons cite a source "
-        "and mark one part SILVER.",
-        *([f"{len(data['no_writer'])} lexicons have no writer: " + ", ".join(data["no_writer"]) + "."] if data["no_writer"] else []),
-        f"{len(data['no_reader'])} lexicons have no reader: " + ", ".join(data["no_reader"]) + ".",
+        sentence(f"The benchmark has {rows['gold']} gold rows and {rows['silver']} silver rows for reading."),
+        sentence(f"{data['silver']} source fields in {data['silver_lexicons']} of the {data['lexicons']} lexicons are SILVER: "
+                 "no saved source gives the word or rule."),
+        sentence(f"A further {data['part_silver']} source fields in {data['part_silver_lexicons']} lexicons cite a source "
+                 "and mark one part SILVER."),
+        *((rf"\d+ lexicons have no {what}: [^.]*\.", f"{len(names)} lexicons have no {what}: {', '.join(names)}.")
+          for what, names in (("writer", data["no_writer"]), ("reader", data["no_reader"])) if names),
     ]
 
 
@@ -116,15 +114,8 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    if "--check" in sys.argv:
-        stale = ["docs/img/benchmark-floors.json"] if json.loads(STEM.with_suffix(".json").read_text(encoding="utf-8")) != fresh else []
-        page = PAGE.read_text(encoding="utf-8")
-        stale += ["docs/index.md"] if any(text not in page for text in [f"![{alt(fresh)}](", *facts(fresh)]) else []
-        for path in stale:
-            print(f"{path} differs from the data: run python docs/img/plot_benchmark_floors.py")
-        return int(bool(stale))
-    save(str(STEM), draw, fresh, height=6.0)
-    return 0
+    return command(__file__, draw, fresh,
+                   {"docs/index.md": [image("benchmark-floors", alt(fresh)), *facts(fresh)]}, height=6.0)
 
 
 if __name__ == "__main__":
