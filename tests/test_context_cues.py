@@ -6,7 +6,7 @@ import re
 import pytest
 
 from helpers import sure
-from numtag.lexicon import FORMAT_VERSION, _check
+from numtag.lexicon import FORMAT_VERSION, _check, _read, load
 
 C = "cardinal"
 
@@ -61,6 +61,63 @@ def test_no_cue_keeps_the_old_reading(text, lang, expected):
     assert sure(text, lang) == expected
 
 
+# az and tr "for": "+ genitive pronoun or nominative noun" (Wiktionary, "üçün", "için"); a cardinal stands before its noun.
+# ca: nine counts a plural noun (AVL, 18.3.1). hu "a múlt héten": last week (Wiktionary, "múlt"). ko: 이만 "이 정도로 하고"
+# (표준국어대사전), 만 the particle of 꽃으로만 (한글 맞춤법 제41항). lv "viens otru":
+# "savstarpēju sakaru" (Tēzaurs.lv, "viens", 9.1).
+@pytest.mark.parametrize("text, lang", [
+    ("mənim üçün taksi çağır", "az"), ("sabah üçün hava proqnozu", "az"), ("evə getmək üçün taksi lazımdır", "az"),
+    ("bu gün üçün bütün görüşləri göstər", "az"), ("onun üçün aldım", "az"), ("Bunu onun için aldım", "tr"),
+    ("comprova si hi ha cap nou correu", "ca"), ("aquest nou telèfon", "ca"), ("el nou robot", "ca"),
+    ("mi lesz a héten", "hu"), ("jövő héten esik", "hu"), ("minden héten úszom", "hu"),
+    ("음악 만 틀어줘", "ko"), ("클래식 만 선택해서 재생", "ko"), ("이만 갈게요", "ko"), ("이만 끊을게요", "ko"),
+    ("Viņi pazina viens otru", "lv"), ("viņi palīdz viens otram", "lv"), ("cienīt vienam otru", "lv"),
+])
+def test_a_common_word_beside_its_cue_is_no_number(text, lang):
+    assert sure(text, lang) == []
+
+
+@pytest.mark.parametrize("text, lang, expected", [
+    # half past two, the product of 2 and 3, the difference of 2 and 3, the half of three
+    ("saat üçün yarısı", "az", [("üçün", "3", 0.4)]), ("iki vur üçün cavabı", "az", [("iki", "2", 1.0), ("üçün", "3", 0.4)]),
+    ("iki ilə üçün fərqi", "az", [("iki", "2", 1.0), ("üçün", "3", 0.4)]), ("ədəd üçün yarısı", "az", [("üçün", "3", 0.4)]),
+    ("iyirmi üçün yarısı", "az", [("iyirmi üçün", "23", 1.0)]), ("saat üçə", "az", [("üçə", "3", 1.0)]),
+    ("on üçün kökü", "az", [("on üçün", "13", 1.0)]), ("onun yarısı beş", "az", [("onun", "10", 0.4), ("beş", "5", 1.0)]),
+    ("onun yarısı beş", "tr", [("onun", "10", 0.4), ("beş", "5", 1.0)]), ("on için", "tr", [("on", "10", 0.4)]),
+    ("a les nou del matí", "ca", [("nou", "9", 1.0)]), ("tinc nou correus", "ca", [("nou", "9", 0.4)]),
+    ("els nou missatges", "ca", [("nou", "9", 1.0)]), ("el canal nou", "ca", [("nou", "9", 0.4)]),
+    ("Ha tret un nou de matemàtiques", "ca", [("un", "1", 0.3), ("nou", "9", 0.4)]),
+    ("un nou per cent", "ca", [("un", "1", 0.3), ("nou", "9", 1.0)]),
+    ("este hétkor", "hu", [("hétkor", "7", 0.4)]), ("este hétre", "hu", [("hétre", "7", 0.4)]),
+    ("tizenhét héten át", "hu", [("tizenhét", "17", 1.0)]), ("két héten belül", "hu", [("két", "2", 1.0)]),
+    ("만 원", "ko", [("만", "10000", 1.0)]), ("이만 명", "ko", [("이만", "20000", 1.0)]), ("이만 원 줄게요", "ko", [("이만", "20000", 1.0)]),
+    ("상금 만 달러", "ko", [("만", "10000", 0.4)]), ("노래 만 곡", "ko", [("만", "10000", 0.4)]),
+    ("một người", "vi", [("một", "1", 1.0)]), ("tháng một mình đi Đà Lạt", "vi", [("một", "1", 1.0)]),
+    ("Tôi ở phòng một mình", "vi", [("một", "1", 0.4)]), ("mùng một mình đi chùa", "vi", [("một", "1", 0.4)]), ("ba lô hàng", "vi", [("ba", "3", 0.4)]),
+    ("viens gads", "lv", [("viens", "1", 1.0)]), ("otru reizi", "lv", [("otru", "2", 0.4)]),
+    ("viens otrajā stāvā", "lv", [("viens", "1", 1.0), ("otrajā", "2", 1.0)]),
+])
+def test_the_number_beside_the_same_word_stays(text, lang, expected):
+    assert sure(text, lang) == expected
+
+
+# The cases of a possessed noun: yarısı, yarısının, yarısına, yarısını, yarısında, yarısından (Wiktionary, "yarı").
+@pytest.mark.parametrize("noun", """
+    yarısı yarısının yarısına yarısını yarısında yarısından  kökü kökünün kökünə kökünü kökündə kökündən
+    kvadratı kvadratının kvadratına kvadratını kvadratında kvadratından  kubu kubunun kubuna kubunu kubunda kubundan
+    hasili hasilinin hasilinə hasilini hasilində hasilindən  cəmi cəminin cəminə cəmini cəmində cəmindən
+    fərqi fərqinin fərqinə fərqini fərqində fərqindən  qüvvəti qüvvətinin qüvvətinə qüvvətini qüvvətində qüvvətindən
+    faizi faizinin faizinə faizini faizində faizindən
+    faktorialı faktorialının faktorialına faktorialını faktorialında faktorialından  kvadrat""".split())
+def test_az_the_genitive_of_three_before_its_part_stays(noun):
+    assert sure(f"hesabla üçün {noun}", "az") == [("üçün", "3", 0.4)]
+
+
+@pytest.mark.parametrize("text", ["məni üçün yarısında oyat", "görüşü üçün yarısına qoy", "hesabla üçün kvadrat kökünü"])
+def test_az_a_time_and_a_root_of_three_stay(text):
+    assert sure(text, "az") == [("üçün", "3", 0.4)]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError,
                    reason="https://github.com/TigreGotico/numtag/issues/312: a restrictive adverb before the "
                           "article makes a count only in some clauses, and no cue tells them apart")
@@ -97,3 +154,11 @@ STARTS = "x: 'starts' in a cue of entry 'x' is true, and only with a 'then' of '
 def test_the_loader_refuses_a_bad_cue(cue, message):
     with pytest.raises(ValueError, match=re.escape(message)):
         _check("x", _file(context=[cue]))
+
+
+def test_the_loader_refuses_a_cue_word_that_is_no_form_of_the_entry(monkeypatch):
+    data = _read("pt-PT")
+    entries = [*data["entries"], *_file(context=[{"words": ["y"], "prev": ["a"], "then": "word", "source": "s"}])["entries"]]
+    monkeypatch.setattr("numtag.lexicon._read", lambda lang: {**data, "entries": entries})
+    with pytest.raises(ValueError, match="the cue words 'y' are no forms of entry 'x'"):
+        load.__wrapped__("pt-PT")

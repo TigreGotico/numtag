@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-339 strict xfails name 131 open issues.
+341 strict xfails name 131 open issues.
 
 ### acw
 
@@ -680,6 +680,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hăm sáu` | `['26']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không` | `['0']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ mới dậy` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ đã dậy rồi` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm một chín bảy lăm` | `['1975']` | `['1', '9', '75'] from [('một', '1'), ('chín', '9'), ('bảy lăm', '75')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm triệu chứng` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `phòng hai trăm một` | `['201']` | `['200', '1'] from [('hai trăm', '200'), ('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |

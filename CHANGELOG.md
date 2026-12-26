@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.1.3a1](https://github.com/TigreGotico/numtag/tree/5.1.3a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a4...5.1.3a1)
+
+**Merged pull requests:**
+
+- fix: read no number in a common word where the words next to it decide [\#1034](https://github.com/TigreGotico/numtag/pull/1034) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.1.2a4](https://github.com/TigreGotico/numtag/tree/5.1.2a4) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a3...5.1.2a4)
+
+**Merged pull requests:**
+
+- test: check the format of every gold file [\#1032](https://github.com/TigreGotico/numtag/pull/1032) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.2a3](https://github.com/TigreGotico/numtag/tree/5.1.2a3) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a2...5.1.2a3)
@@ -703,17 +719,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.2a1...4.8.3a1)
 
-**Merged pull requests:**
-
-- fix\(mwl\): one-word feminine hundreds and reproducible corpus counts [\#770](https://github.com/TigreGotico/numtag/pull/770) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.8.2a1](https://github.com/TigreGotico/numtag/tree/4.8.2a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.1a1...4.8.2a1)
-
-**Merged pull requests:**
-
-- fix\(hu\): write years above 2000 as one word [\#769](https://github.com/TigreGotico/numtag/pull/769) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.8.1a1](https://github.com/TigreGotico/numtag/tree/4.8.1a1) (2026-12-11)
 

@@ -31,9 +31,9 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "tr": (",", "virgül"), "az": (",", "tam", "vergül"),
                  "el": (",", "κόμμα"), "zh": (".", "点", "點"), "ja": (".", "点"), "ko": (".", "점"), "vi": (",", "phẩy"), "lb": (",", "komma"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
                  "fa": (".", "٫", "ممیز"), "kab": (",",),
-                 "ru": (",", "целых", "целая", "целой", "запятая"), "uk": (",", "цілих", "ціла", "цілої", "кома"),
-                 "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek", "całych", "cała", "całe"),
-                 "cs": (",", "celá", "celé", "celých"), "sk": (",", "celá", "celé", "celých", "čiarka"),
+                 "ru": (",", "запятая"), "uk": (",", "кома"),
+                 "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek"),
+                 "cs": (",",), "sk": (",", "celá", "celé", "celých", "čiarka"),
                  "sl": (",", "cela", "celi", "cele", "celih", "vejica"), "hr": (",", "zarez", "cijela", "cijelih", "cijele"),
                  "sr": (",", "zarez", "koma"),
                  "fr-FR": (",", "virgule"), "fr-BE": (",", "virgule"), "fr-CH": (",", "virgule"),
@@ -44,7 +44,27 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "ast": (",", "coma", "puntu"), "an": (",", "coma"), "oc": (",", "virgula"),
                  "mwl": (",", "bírgula", "birgula", "ponto"),
                  "lt": (",", "kablelis"), "lv": (",", "komats"), "sw": (".", "nukta"),
-                 "mt": (".", "punt")}
+                 "mt": (".", "punt"),
+                 # CLDR 49.0.0 bn numbers.json: decimal "."; CLDR rbnf bn.xml: "x.x: << দশমিক >>;"
+                 "bn": (".", "দশমিক"),
+                 # CLDR has no mwr locale, so mwr takes the "." of hi; Lalas, Rājasthānī Sabad Kos: "दसमलव";
+                 # दशमलव is the Hindi word
+                 "mwr": (".", "दशमलव", "दसमलव")}
+#: The words after the whole part that stand before a decimal and also before a common fraction, and the last words that
+#: make the number a decimal: a power of ten. In Czech the power of ten can be left out.
+#: cs: Internetová jazyková příručka: "nula/žádná celá pět (desetin)", and the denominators of cs.json.
+#: gl: Xunta, Matemáticas, unidade 8, sec. 1.1: "dezaseis unidades e setecentas vinte e cinco milésimas"; RAG, Normas,
+#: 16.4 Partitivos: "centésimo, -a", "milésimo, -a", "millonésimo, -a".
+#: pl: the denominators of pl.json, which are the ordinals of CLDR rbnf pl.xml.
+#: ru: Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; CLDR rbnf ru.xml, and the denominators of ru.json.
+#: uk: CLDR rbnf uk.xml: "$(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>", and the denominators of uk.json.
+WHOLE_PART = {
+    "cs": ({"celá", "celé", "celých"}, r"(deset|set|(deseti|sta)?(tisíc|miliont|miliardt))in(a|ě|u|ou|y|ám|ách|ami)?"
+                                       r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt$)\w+"),
+    "gl": ({"unidade", "unidades"}, r"(décim|centésim|(dez|cen)?(mil|(mi|bi|tri)llon)ésim)[oa]s?"),
+    "pl": ({"całych", "cała", "całe"}, r"(dziesiąt|setn|(dziesięcio|stu)?(tysięczn|(mili|bili)onow|miliardow))(a|e|ej|ą|ych|ym|ymi)"),
+    "ru": ({"целых", "целая", "целой"}, r"(десят|сот|(десяти|сто)?(тысяч|(м|б|тр|квадр)илли(он|ард))н)(ая|ой|ую|ые|ых|ым|ыми)"),
+    "uk": ({"цілих", "ціла", "цілої"}, r"(десят|сот|(десяти|сто)?(тисяч|(мі|бі|три|квадри)ль(йон|ярд))н)(а|ої|у|ій|ою|і|их|им|ими)")}
 
 
 def _is_edge_noise(ch: str) -> bool:
@@ -73,6 +93,15 @@ def _is_lexicon_word(text: str, start: int, lang: str) -> bool:
         end += 1
     lexicon = load(lang)
     return lexicon.script.fold(text[start:end]) in lexicon.number_words
+
+
+def _has_decimal_mark(span: str, lang: str) -> bool:
+    # \w leaves out the vowel signs of Bengali and Devanagari, so a word is what stands between the marks
+    words = re.findall(r"[^\s.,٫'’\u200c-]+|[.,٫]", span.lower())
+    if any(mark in words for mark in DECIMAL_MARKS[lang]):
+        return True
+    whole_part, power_of_ten = WHOLE_PART.get(lang, ((), ""))
+    return any(word in words for word in whole_part) and bool(re.fullmatch(power_of_ten, words[-1]))
 
 
 def check_value(value, kind) -> None:
@@ -131,9 +160,7 @@ def check_row(row, lang: str = "") -> None:
                     and text[start - 2].isdigit()), f"span {span!r} starts after a digit mark"
         check_value(m["value"], m["kind"])
         if lang in DECIMAL_MARKS and m["kind"] in ("decimal", "fraction"):
-            words = re.findall(r"\w+|[.,٫]", span.lower())
-            marked = any(mark in words for mark in DECIMAL_MARKS[lang])
-            assert marked == (m["kind"] == "decimal"), \
+            assert _has_decimal_mark(span, lang) == (m["kind"] == "decimal"), \
                 f"span {span!r} is {m['kind']}, but a decimal is exactly the kind with a decimal mark"
         if "low_confidence" in m:
             assert m["low_confidence"] is True, "low_confidence is present only as true"

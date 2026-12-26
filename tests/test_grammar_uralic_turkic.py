@@ -550,7 +550,7 @@ class TestConfidence(unittest.TestCase):
     def test_an_inflected_homograph_is_weak(self):
         # each form is also another word: "for", "his", "him", "because of", "on",
         # "with him", "all of a sudden"
-        self.assertEqual(self.confidence("sənin üçün", "az"), [("üçün", True)])
+        self.assertEqual(self.confidence("Üçün yarısı", "az"), [("Üçün", True)])
         self.assertEqual(self.confidence("Onun evi", "az"), [("Onun", True)])
         self.assertEqual(self.confidence("Onu gördüm.", "az"), [("Onu", True)])
         self.assertEqual(self.confidence("Bu yüzden geldim.", "tr"), [("yüzden", True)])
