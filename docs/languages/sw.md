@@ -15,6 +15,7 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 | Class | Words | Source |
 |---|---|---|
 | 0 to 10 | "sifuri", "moja", "mbili", "tatu", "nne", "tano", "sita", "saba", "nane", "tisa", "kumi" | CLDR 47 RBNF sw, %spellout-cardinal, and the sums of Stevick, Mlela and Njenga 1968, unit 85 |
+| Nine | "kenda", also "he has gone", so alone it gives 9 with the confidence 0.4; "kumi na kenda" is 19 | Madan 1903: "Kenda, n. and a., nine.", "Kenda, v. for kaenda, he has gone" |
 | Tens | "ishirini", "thelathini", "arobaini", "hamsini", "sitini", "sabini", "themanini", "tisini"; "na" joins a ten and its unit: "ishirini na moja" is 21 | the same |
 | Hundreds | "mia" and its count after it: "mia mbili" is 200. "mia" alone is 100 | Steere 1894: "for several hundreds the numeral follows it" |
 | Thousands | "elfu", also "alfu", and its count after it: "elfu tatu" is 3000, "elfu kumi na tano" is 15000 and "elfu mia mbili" is 200000. "elfu" alone is 1000 | Steere 1894: "elfu tatu is three thousand"; Wikipedia ya Kiswahili, "Uwanja wa michezo wa Randi": "watu elfu kumi na tano(15,000)" |

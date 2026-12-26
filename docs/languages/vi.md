@@ -80,7 +80,7 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 
 A decimal that ends in "năm" after another decimal has two meanings. "ba phẩy hai năm" is 3.25, and also 3.2 years. It reads as 3.25 with the confidence 0.4.
 
-"ba" is 3 and also "father". It is no number before "mẹ", "má", "tôi" and "ơi". "ba em" is three younger siblings and also "my father", so "ba" has the confidence 0.4 there. "chín" is 9 and also "ripe" or "cooked". It is no number after a food such as "cơm" or "cam". "Ba Lan" (Poland), "Ba Vì", "Ba Đình" and "Hai Bà Trưng" are names, and "ba ba" (a turtle), "ba rọi" (pork belly) and "chín muồi" (fully ripe) are compounds. "ba lô" is a backpack and also three lots, and "ba chỉ" is pork belly and also three chỉ of gold, so "ba" has the confidence 0.4 there.
+"ba" is 3 and also "father". It is no number before "mẹ", "má", "tôi" and "ơi", and at the start before "nói" (says). It has the confidence 0.4 where both meanings are possible: at the end after "cho" or "của" ("gọi cho ba" is call father, "chia cho ba" divide by three), before "đi", at the start before "đang", "bảo" or "với", and in "ba em", three younger siblings and also "my father". "tháng ba" (March) and "cả ba" (all three) are sure. "một mình" is "alone", so its 1 has the confidence 0.4. "chín" is 9 and also "ripe" or "cooked". It is no number after a food such as "cơm" or "cam". "Ba Lan" (Poland), "Ba Vì", "Ba Đình" and "Hai Bà Trưng" are names, and "ba ba" (a turtle), "ba rọi" (pork belly) and "chín muồi" (fully ripe) are compounds. "ba lô" is a backpack and also three lots, and "ba chỉ" is pork belly and also three chỉ of gold, so "ba" has the confidence 0.4 there.
 
 A number word after "anh", "chị", "cô", "dì", "bác", "chú" or "cậu" is a birth order and can also be a count. "anh hai" is the eldest brother, and "cho anh hai vé" gives a man two tickets. The word has the confidence 0.4, but before "tuổi" (years of age) it is sure.
 
@@ -126,7 +126,7 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 
 ## Limits
 
-- "năm" alone is no 5 and "không" alone is no 0. So "năm người" (five people) gives no number.
+- "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, but "năm người" (five people) gives no number. After a number, the 5 has the confidence 0.4 ("thứ ba năm giờ chiều" is Tuesday at five). Before "giờ mới" and "giờ đã", "năm" is the year: "hai năm giờ mới gặp" gives 2.
 - "trăm" and a scale word need a count: "trăm sáu" (160) gives 6. "hăm" (20) and "băm" (30) are not in the lexicon.
 - A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
 - "một trăm mấy" (a hundred and some) gives 100.
@@ -134,7 +134,7 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 - "hai trăm nghìn một trăm gam" (200000 for 100 grams) reads 200100, because "một nghìn một trăm người" is 1100 people.
 - "ba tư" (34) and "năm tư" (54) give no number, because Ba Tư is Persia and "năm tư" is the fourth year.
 - No written source gives "hai mươi năm nghìn". The reader takes it as 25000, because no other reading fits. The standard form is "hai mươi lăm nghìn".
-- "ba" and "chín" read as numbers in a sentence with none of the listed words beside them: "gọi cho ba" (call father) gives 3.
+- "ba" and "chín" read as numbers in a sentence with none of the listed words beside them: "hôm qua ba nói" (yesterday father said) gives 3.
 - Fractions with "phần" are not in the lexicon: "ba phần tư" (3/4) gives 3. `spell("1/3", "vi")` raises `UnsupportedFormError`.
 - A weekday name is the ordinal word ("thứ hai" is Monday), and the reader gives the ordinal.
 
