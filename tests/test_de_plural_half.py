@@ -10,7 +10,7 @@ def read(text):
     return [(m.text, m.value, m.confidence) for m in tag_numbers(text, "de")]
 
 
-@pytest.mark.parametrize("count", [2, 3, 5, 11, 12, 13, 21, 99, 100, 342, 1000, 1002])
+@pytest.mark.parametrize("count", [2, 3, 5, 11, 12, 13, 21, 99, 100, 342, 1000, 1002, 21000, 810842])
 def test_the_written_halves_read_back(count):
     text = spell(f"{count}/2", "de")[0].text
     ((written, value, confidence),) = read(text)

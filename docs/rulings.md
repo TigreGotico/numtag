@@ -52,6 +52,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Norwegian part words after a cardinal | [languages/germanic.md](languages/germanic.md#norwegian-part-words-after-a-cardinal) |
 | German "Halbe" after a count | [languages/germanic.md](languages/germanic.md#german-halbe-after-a-count) |
 | A small count apart from the thousand | [languages/germanic.md](languages/germanic.md#a-small-count-apart-from-the-thousand) |
+| A joiner before a part word | [languages/germanic.md](languages/germanic.md#a-joiner-before-a-part-word) |
 | Danish «og» after a scale word | [languages/germanic.md](languages/germanic.md#danish-og-after-a-scale-word) |
 | Umlauts written as ae, oe and ue | [languages/germanic.md](languages/germanic.md#umlauts-written-as-ae-oe-and-ue) |
 | German grouped digit ordinals | [languages/germanic.md](languages/germanic.md#german-grouped-digit-ordinals) |
