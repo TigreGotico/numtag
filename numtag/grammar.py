@@ -1700,7 +1700,7 @@ class Grammar:
                     continue
                 # "fünf Halbe" is 5/2; in "drei halbe Brote" the half is an adjective
                 adjective = entry.plural and entry.ambiguous and self._readings(end, "half")
-                if adjective and not self._ends_part(end + 1):
+                if adjective and (self.tokens[i].glued or not self._ends_part(end + 1)):
                     continue
                 found.append(Parse(end + 1, Rational(numerator, entry.value), ambiguous=entry.ambiguous and not adjective,
                                    parts=count + below(end, end + 1, entry.value)))
@@ -1795,9 +1795,10 @@ class Grammar:
                     and any(stop == end and len(value) <= 2 for stop, value in self.small(word, nonzero=True)):
                 continue
             # "tusen halva priser": before a noun the half is an adjective
-            if self._readings(end, "half") and not self._ends_part(end + 1):
+            half = bool(self._readings(end, "half"))
+            if half and not self._ends_part(end + 1):
                 continue
-            denominators = [(end + 1, e.value, e.ambiguous) for e in self._readings(end, "denominator")
+            denominators = [(end + 1, e.value, e.ambiguous and not (half and e.plural)) for e in self._readings(end, "denominator")
                             if not self.lex.fraction_agreement or e.invariant
                             or e.plural != self._singular_count(numerator)]
             if numerator != "0":  # "nulla kétszázad" stays two readings

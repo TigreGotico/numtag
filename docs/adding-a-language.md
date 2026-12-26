@@ -30,7 +30,7 @@ A tag reads the file of its own language or of its macrolanguage when linguatag 
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `45`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
+| `format_version` | The integer `46`, the one version that the loader reads ([lexicon-format.md](lexicon-format.md#version-and-refusal)). Required. The loader refuses any other version, and any key it does not read. |
 | `extends` | Optional. The name of a base lexicon. The file then holds only what differs from the base. |
 | `settings` | An object. Each key is a setting, and each value is an object with `value` and `source`. |
 | `words` | An object. Each key is a word list, and each value is an object with `value` (a list of words) and `source`. |
