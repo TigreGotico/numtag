@@ -262,6 +262,32 @@ A plural scale word gives no product. So does a scale numeral such as "mil", and
 
 A half before "de" is no part of the scale word: "no meio de um milhão de pessoas" says "in the middle", so "meio" stays a separate word. "half a million" and "meio milhão" have their own rule.
 
+## A short scale word after digits
+
+A short scale word reads as the scale word that it names, and only right behind digits. It touches them or stands after one space. The span takes the period of the short word. "bn" in English and "bln" in Italian follow the number scale, as their full words do.
+
+```python
+>>> read("Sales rose to $3bn.", "en")
+[('3bn', '3000000000')]
+>>> read("Es kostet 3,5 Mio. Euro.", "de")
+[('3,5 Mio.', '3500000')]
+>>> read("20 тыс. человек", "ru")
+[('20 тыс.', '20000')]
+```
+
+A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. es and fr "M" read only in upper case.
+
+```python
+>>> read("The bridge cost £3m and is 30 m long.", "en")
+[('3m', '3000000'), ('30', '30')]
+>>> read("Cuesta 3 M€.", "es")
+[('3 M', '3000000')]
+```
+
+Some forms of the source are not in the lexicon, because the text gives no sure reading: de "Bio" (also organic), el "εκ." (also centimetre) and "χιλ." (also millimetre), pt "tri" and tr "Tn" (also ton).
+
+> Unicode CLDR 47, the short compact decimals: en "0B", de "0 Mio.", ru "0 тыс.", it "0 Mln", pl "0 mln". Each entry of a lexicon names its own source.
+
 ## A scale noun with no count
 
 A scale noun alone, or a plural scale noun with no count, names no number. A singular scale noun before "de" counts one.

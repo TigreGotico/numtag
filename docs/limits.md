@@ -58,7 +58,7 @@ The mass is 9.1e-31 kg. | nothing
 The result is 2^10 or 10⁵. | 2, 10, 10
 Play the mp3 on the CX5. | nothing
 Watch the 3D film about COVID-19. | 3, 19
-Sales rose to $3bn. | 3
+Sales rose to $3bn. | 3000000000
 Add 2½ cups of milk and ½ cup of oil. | 2
 It has several million users. | nothing
 dois mil euros | nothing
@@ -80,7 +80,7 @@ Two texts give a wrong number with the full confidence. Both are defects with an
 
 | You have | What you get | What to do until it is repaired |
 |---|---|---|
-| A short scale word: "$3bn", "3 Mio.", "5 mln" | The number before it: 3, 3 and 5 ([#1030](https://github.com/TigreGotico/numtag/issues/1030)) | Read the text next to the span, and multiply |
+| A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](number-scale.md#a-short-scale-word-after-digits)) | Read the text next to the span |
 | A fraction character: "2½" | The whole number alone: 2. "½" alone gives nothing ([#636](https://github.com/TigreGotico/numtag/issues/636)) | Replace "½" with " 1/2" first |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.

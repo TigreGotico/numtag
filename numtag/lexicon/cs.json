@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF cs renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Czech counts in the long scale. Internetová jazyková příručka (ÚJČ AV ČR), \"bilion\": \"milion milionů\"."},
     "group_mark": {"value": ".", "source": "Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"Při psaní peněžních částek v textech administrativní povahy lze skupiny tří číslic oddělit místo mezer tečkami: 604.351,50 Kč; 1.000.000 Kč\"."},
@@ -1328,7 +1328,10 @@
     {"word": "miliontá", "role": "denominator", "value": "1000000", "source": "SILVER: the writer reads a decimal fraction over ten thousand and more with a count of ten or a hundred before the ordinal of the scale word (\"jedna deset tisící\", \"patnáct sto milionté\"); no saved text prints these forms"},
     {"word": "milionté", "role": "denominator", "value": "1000000", "plural": true, "source": "SILVER: the writer reads a decimal fraction over ten thousand and more with a count of ten or a hundred before the ordinal of the scale word (\"jedna deset tisící\", \"patnáct sto milionté\"); no saved text prints these forms"},
     {"word": "miliardtá", "role": "denominator", "value": "1000000000", "source": "SILVER: the writer reads a decimal fraction over ten thousand and more with a count of ten or a hundred before the ordinal of the scale word (\"jedna deset tisící\", \"patnáct sto milionté\"); no saved text prints these forms"},
-    {"word": "miliardté", "role": "denominator", "value": "1000000000", "plural": true, "source": "SILVER: the writer reads a decimal fraction over ten thousand and more with a count of ten or a hundred before the ordinal of the scale word (\"jedna deset tisící\", \"patnáct sto milionté\"); no saved text prints these forms"}
+    {"word": "miliardté", "role": "denominator", "value": "1000000000", "plural": true, "source": "SILVER: the writer reads a decimal fraction over ten thousand and more with a count of ten or a hundred before the ordinal of the scale word (\"jedna deset tisící\", \"patnáct sto milionté\"); no saved text prints these forms"},
+    {"word": "tis.", "role": "scale_abbreviation", "value": "tisíc", "source": "Unicode CLDR 47, the short compact decimal of cs (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tis.\" for 10^3."},
+    {"word": "mld.", "role": "scale_abbreviation", "value": "miliard", "source": "Unicode CLDR 47, the short compact decimal of cs (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miliard", "source": "Unicode CLDR 47, the short compact decimal of cs (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF cs (common/rbnf/cs.xml as shipped in unicode-rbnf 2.5.1). Czech counts in the long scale of this lexicon: \"miliarda\" for 10^9, \"bilion\" for 10^12.",

@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "long",
@@ -2113,8 +2113,9 @@
    "role": "ordinal_suffix",
    "gender": "feminine",
    "source": "The feminine ordinal indicator after digits (\"1.ª\")."
-  }
- ],
+  },
+    {"word": "M", "role": "scale_abbreviation", "value": "millóns", "beside_currency": true, "cased": true, "source": "Unicode CLDR 47, the short compact decimal of gl (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 M\" for 10^6. With no currency sign the letter is also a unit."}
+  ],
   "writer": {
     "source": "RAG e ILG, Normas ortográficas e morfolóxicas do idioma galego, 23.ª ed. (2012), §16. Galician counts in the long scale of this lexicon: \"billón\" for 10^12. RAG, Dicionario, «millón»: \"Mil veces mil.\", «billón»: \"Un millón de millóns.\". SILVER: \"mil millóns\" for 10^9 has no saved source",
     "rulesets": {

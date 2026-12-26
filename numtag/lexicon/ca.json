@@ -1,5 +1,5 @@
 {
-  "format_version": 43,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "long",
@@ -2185,8 +2185,9 @@
    "role": "ordinal_suffix",
    "gender": "feminine",
    "source": "CLDR RBNF ca %digits-ordinal-masculine/-feminine and their plurals, ICU 78 rendering: \"1r\", \"2n\", \"3r\", \"4t\", \"5è\", \"11è\"; \"1rs\", \"2ns\", \"3rs\", \"4ts\", \"5ns\"; \"1a\", \"5a\"; \"1es\", \"5es\". en.wiktionary \"1r\": \"1r (feminine 1a, masculine plural 1rs, feminine plural 1es)\"; \"4t\": \"4t (feminine 4a, masculine plural 4ts, feminine plural 4es)\""
-  }
- ],
+  },
+    {"word": "M", "role": "scale_abbreviation", "value": "milions", "beside_currency": true, "cased": true, "source": "Unicode CLDR 47, the short compact decimal of ca (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 M\" for 10^6. With no currency sign the letter is also a unit."}
+  ],
   "writer": {
     "source": "CLDR RBNF ca (common/rbnf/ca.xml as shipped in unicode-rbnf 2.5.1). Catalan counts in the long scale of this lexicon: \"miliard\" for 10^9, \"bilió\" for 10^12 (DIEC2, «bilió»: \"Milió de milions.\").",
     "rulesets": {

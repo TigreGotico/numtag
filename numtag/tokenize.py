@@ -272,6 +272,10 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
             token, read = _digit_token(text, scan, matches, index, read, previous, lexicon)
             if token:
                 tokens.append(token)
+        elif previous and previous.is_digits and not previous.suffix and (
+                scale := _short_scale(text, match, previous, scan[read:start], lexicon)):
+            tokens.append(scale)
+            read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and previous.is_digits and not previous.suffix and previous.end == read \
@@ -343,6 +347,26 @@ def _links_digits(word: Token, lexicon: "Lexicon") -> bool:
         # "fl-1964" is an article with its hyphen, and "IT-3" a code
         word.text[-1] in script.word_chars and prefix in script.clitic_prefixes
         and not (len(word.text) > 2 and word.text.isupper()))
+
+
+def _short_scale(text: str, match: re.Match, digits: Token, gap: str, lexicon: "Lexicon") -> Token | None:
+    """The token of a short scale word right behind ``digits`` ("3 Mio.", "$3bn"), read as the scale word that it names.
+    The token holds the period of the lexicon word, and the period ends the run."""
+    # the digits after a slash are a denominator: "1/2 bn"
+    if gap and not (len(gap) == 1 and gap.isspace()) or text[digits.start - 1:digits.start] == "/":
+        return None
+    start, end = match.span()
+    forms = lexicon.scale_abbreviations
+    key = fold(lexicon.script.fold(match.group()))
+    dotted = text[end:end + 1] == "." and forms.get(key + ".")
+    found = dotted or forms.get(key)
+    if not found or found.cased and match.group() != found.word:
+        return None
+    if found.beside_currency and not (
+            _priced_after(text[end:]) or _priced_before(text[:digits.start]) and (gap == "" or len(key) > 1)):
+        return None
+    end += bool(dotted)
+    return Token(text[start:end], start, end, False, gap, key=found.named, attached=gap == "")
 
 
 def _digit_scales(match: re.Match, lexicon: "Lexicon") -> list[Token]:
@@ -447,8 +471,23 @@ def _link_apostrophes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
 def _measured(text: str, start: int, end: int) -> bool:
     """A percent sign follows the digits, or a currency sign stands beside them."""
     before, after = text[:start].rstrip()[-1:], text[end:].lstrip()[:1]
-    return after != "" and (after in "%٪‰" or unicodedata.category(after) == "Sc") \
-        or before != "" and unicodedata.category(before) == "Sc"
+    return after != "" and after in "%٪‰" or _is_currency(after) or _is_currency(before)
+
+
+def _priced_after(text: str) -> bool:
+    """A currency sign starts ``text`` and no digit follows it: "€" after "3 M", not "$5" after "3m"."""
+    text = text.lstrip()
+    return _is_currency(text[:1]) and not text[1:2].isdigit()
+
+
+def _priced_before(text: str) -> bool:
+    """A currency sign ends ``text`` and no digit is before it: "£" before "3m", not "5 €" before "3m"."""
+    text = text.rstrip()
+    return _is_currency(text[-1:]) and not text[:-1].rstrip()[-1:].isdigit()
+
+
+def _is_currency(char: str) -> bool:
+    return char != "" and unicodedata.category(char) == "Sc"
 
 
 # A key suffix that no lexicon word holds, so the piece reads as a word.
