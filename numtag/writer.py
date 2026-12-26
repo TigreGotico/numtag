@@ -803,6 +803,7 @@ def _exponent(writer: Writer, ruleset: str, negative: bool, whole: str, fraction
         return None
     exponent = len(whole) - 1 if whole != "0" else -(len(fraction) - len(fraction.lstrip("0")) + 1)
     figures = figures.rstrip("0") or "0"
+    places = max(places, 0)
     if len(figures) - 1 > places:
         kept = figures[:places + 1]
         if figures[places + 1] >= "5":
