@@ -488,6 +488,25 @@ class TestAsturian(unittest.TestCase):
         self.assertEqual(read("dos billones", "ast"), [("dos billones", "2000000000000", C)])
 
 
+class TestSetsOfAThousand(unittest.TestCase):
+    """ca "miler" and ast "millar": 1000 after a count. The plural with no count is "a great quantity"."""
+
+    def test_a_count_before_the_noun_multiplies_it(self):
+        for text, lang, mention, value in (
+                ("2 milers", "ca", "2 milers", "2000"), ("2 milers", "ca-ES-valencia", "2 milers", "2000"),
+                ("2 milers de milions", "ca", "2 milers de milions", "2000000000"),  # 2 x 10^3 x 10^6
+                ("2,5 milers de persones", "ca", "2,5 milers", "2500"), ("un miler d'homes", "ca", "un miler", "1000"),
+                ("dues desenes de milers", "ca", "dues desenes de milers", "20000"),  # 2 x 10 x 1000
+                ("2 millares", "ast", "2 millares", "2000"), ("un millar de persones", "ast", "un millar", "1000")):
+            with self.subTest(text, lang=lang):
+                self.assertEqual(read(text, lang), [(mention, value, C)])
+
+    def test_the_plural_with_no_count_is_no_number(self):
+        for text, lang in (("milers de persones", "ca"), ("milers de milions", "ca"), ("millares d'ocasiones", "ast")):
+            with self.subTest(text):
+                self.assertEqual(read(text, lang), [])
+
+
 class TestAragonese(unittest.TestCase):
     def test_the_numbers_to_thirty_are_one_word(self):
         self.assertEqual(read("decinueu", "an"), [("decinueu", "19", C)])

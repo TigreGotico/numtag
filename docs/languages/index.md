@@ -46,10 +46,10 @@ The leader languages are the languages that a native speaker of the project revi
 | `ars` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `ary` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `arz` | yes | yes | yes | yes | - | - | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
-| `ast` | yes | yes | yes | yes | 176 | 175 | 99.4% | [ibero.md](ibero.md) |
+| `ast` | yes | yes | yes | yes | 179 | 178 | 99.4% | [ibero.md](ibero.md) |
 | `az` | yes | yes | yes | yes | 176 | 176 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `bg` | yes | yes | yes | yes | 163 | 163 | 100.0% | [slavic.md](slavic.md) |
-| `ca` | yes | yes | yes | yes | 228 | 226 | 99.1% | [ibero.md](ibero.md) |
+| `ca` | yes | yes | yes | yes | 232 | 230 | 99.1% | [ibero.md](ibero.md) |
 | `ca-ES-valencia` | yes | yes | yes | yes | - | - | - | [ibero.md](ibero.md) |
 | `cs` | yes | yes | yes | yes | 185 | 184 | 99.5% | [slavic.md](slavic.md) |
 | `cy` | no reader | no | no | yes | - | - | - |  |
@@ -58,10 +58,10 @@ The leader languages are the languages that a native speaker of the project revi
 | `el` | yes | yes | yes | yes | 161 | 161 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `en` | yes | yes | yes | yes | 445 | 443 | 99.6% | [en.md](en.md) |
 | `en-US` | yes | yes | yes | yes | - | - | - | [en.md](en.md) |
-| `eo` | yes | yes | yes | yes | 213 | 213 | 100.0% |  |
+| `eo` | yes | yes | yes | yes | 215 | 215 | 100.0% |  |
 | `et` | yes | yes | yes | yes | 170 | 170 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `eu` | yes | yes | yes | yes | 168 | 168 | 100.0% | [it-ro-eu-id.md](it-ro-eu-id.md) |
-| `fa` | yes | yes | yes | yes | 153 | 153 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
+| `fa` | yes | yes | yes | yes | 155 | 155 | 100.0% | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | `fi` | yes | yes | yes | yes | 181 | 181 | 100.0% | [uralic-turkic.md](uralic-turkic.md) |
 | `fil` | no reader | no | no | yes | - | - | - |  |
 | `fr-BE` | yes | yes | yes | yes | 22 | 22 | 100.0%[^fr-BE] | [fr.md](fr.md) |

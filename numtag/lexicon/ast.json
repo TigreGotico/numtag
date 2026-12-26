@@ -600,6 +600,8 @@
    "plural": true,
    "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 128: \"1.000.000 un millón\", \"2.000.000 dos millones\", \"1.000.000.000.000 un billón\""
   },
+  {"word": "millar", "role": "scale_noun", "value": 3, "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 138, coleutivos: \"millar\" \"conxuntu de\" \"1.000\" unidaes; \"Tolos numberales coleutivos puen usase en plural y con numberales cardinales\""},
+  {"word": "millares", "role": "scale_noun", "value": 3, "plural": true, "source": "Academia de la Llingua Asturiana, Gramática de la llingua asturiana, 3.ª edición, 2001, p. 138, coleutivos: \"millar\" \"conxuntu de\" \"1.000\" unidaes; \"Tolos numberales coleutivos puen usase en plural y con numberales cardinales\"; p. 138-139: \"Los plurales cientos y millares espresen «gran cantidá de daqué», ensin más especificación\", so the plural needs a count"},
   {
    "word": "billón",
    "role": "scale_noun",
