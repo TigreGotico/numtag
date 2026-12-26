@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-338 strict xfails name 130 open issues.
+351 strict xfails name 131 open issues.
 
 ### acw
 
@@ -210,6 +210,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Million` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Mio.` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | de | `3 Mio. 500 Tsd. Euro` | `['3500000']` | `['3000000', '500000'] from [('3 Mio.', '3000000'), ('500 Tsd.', '500000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### de-CH
 
@@ -253,6 +254,13 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `1/2 bn` | `['500000000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `1/2 million` | `['500000']` | `['1', '2000000'] from [('1', '1'), ('2 million', '2000000')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `3/4 billion people` | `['750000000']` | `['3', '4000000000'] from [('3', '3'), ('4 billion', '4000000000')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `$5 M` | `['5000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `3BN dollars` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `USD 3m` | `['3000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `a $3bn-plus deal` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `€3-5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### eo
 
@@ -383,6 +391,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#747](https://github.com/TigreGotico/numtag/issues/747) | hr | `dva cijela i pedeset` | `[2.5]` | `[2.0, 50.0] from [('dva', '2'), ('pedeset', '50')]` | `tests/test_writer.py::TestCroatian::test_a_decimal_with_the_whole_word_reads_back` |
 | [#885](https://github.com/TigreGotico/numtag/issues/885) | hr | `tisuću jedna desetina` | `[('tisuću jedna desetina', '100.1', 'fraction')]` | `[('tisuću jedna', '1001', 'cardinal'), ('desetina', '0.1', 'fraction')]` | `tests/test_grammar_slavic.py::TestScales::test_croatian_tenths_after_a_thousand` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | hr | `Bilo ih je oko tisuće.` | `['tisuće']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | hr | `2 mil. pr. Kr.` | `['2']` | `['2000000'] from [('2 mil.', '2000000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### hu
 
@@ -552,6 +561,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#909](https://github.com/TigreGotico/numtag/issues/909) | pt-BR | `Está no meio da sala.` | `[]` | `[('meio', '0.5')]` | `tests/test_open_issues_pt.py::test_a_place_or_a_room_is_no_number` |
 | [#910](https://github.com/TigreGotico/numtag/issues/910) | pt-BR | `O apartamento tem três quartos e uma sala.` | `[('três', '3'), ('uma', '1')]` | `[('três quartos', '0.75'), ('uma', '1')]` | `tests/test_open_issues_pt.py::test_three_rooms_is_the_count_three` |
 | [#921](https://github.com/TigreGotico/numtag/issues/921) | pt-BR | `Ele tem menos dois anos do que eu.` | `[('dois', '2')]` | `[('menos dois', '-2')]` | `tests/test_open_issues_pt.py::test_menos_that_compares_keeps_the_count` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | pt-BR | `3 bi de reais` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | pt-BR | `R$ 999 Mi 9` | `['999', '9']` | `['999000000', '9'] from [('999 Mi', '999000000'), ('9', '9')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### pt-PT
 
@@ -591,6 +602,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#548](https://github.com/TigreGotico/numtag/issues/548) | ro | `trei jumătăți` | `['1.5']` | `['3'] from [('trei', '3')]` | `tests/test_open_issues_ro.py::test_fraction_reads_as_one_mention` |
 | [#715](https://github.com/TigreGotico/numtag/issues/715) | ro | `douăzeci de sferturi` | `['5']` | `['20'] from [('douăzeci', '20')]` | `tests/test_open_issues_ro.py::test_fraction_noun_after_de_joins_the_count` |
 | [#716](https://github.com/TigreGotico/numtag/issues/716) | ro | `al o sutălea` | `[('100', 'ordinal')]` | `[('0.01', 'fraction')] from [('o sutălea', '0.01')]` | `tests/test_open_issues_ro.py::test_al_o_sutalea_is_the_ordinal_100` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | ro | `2 mil. î.Hr.` | `['2']` | `['2000000'] from [('2 mil.', '2000000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### ru
 
@@ -642,6 +654,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#233](https://github.com/TigreGotico/numtag/issues/233) | tr | `yüzde kırkını` | `[('kırkını', '40', 'cardinal')]` | `[]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_case_form_of_forty` |
 | [#234](https://github.com/TigreGotico/numtag/issues/234) | tr | `2020'nin ilk yarısı` | `holds ('ilk', '1', 'ordinal')` | `[('2020', '2020', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_ilk_is_the_first` |
 | [#235](https://github.com/TigreGotico/numtag/issues/235) | tr | `çeyrek milyon` | `[('çeyrek milyon', '250000', 'cardinal')]` | `[('çeyrek', '0.25', 'fraction'), ('milyon', '1000000', 'cardinal')]` | `tests/test_grammar_uralic_turkic.py::TestOpenIssues::test_turkish_a_quarter_before_a_scale_word` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | tr | `55 Mn` | `['55']` | `['55000000'] from [('55 Mn', '55000000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 
 ### uk
 
