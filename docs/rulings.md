@@ -59,6 +59,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | A count of zero or of a thousand before a part word | [languages/uralic-turkic.md](languages/uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word) |
 | Hungarian day of the month | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-day-of-the-month) |
 | Hungarian decimals with a hundred | [languages/uralic-turkic.md](languages/uralic-turkic.md#hungarian-decimals-with-a-hundred) |
+| Turkish and Azerbaijani fractions | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-and-azerbaijani-fractions) |
 | Turkish vague quantities | [languages/uralic-turkic.md](languages/uralic-turkic.md#turkish-vague-quantities) |
 | Indonesian "titik" | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-titik) |
 | Indonesian and Malay mixed fractions | [languages/it-ro-eu-id.md](languages/it-ro-eu-id.md#indonesian-and-malay-mixed-fractions) |

@@ -104,6 +104,24 @@ def test_a_bare_m_before_people_or_things_is_a_million(text, value):
     assert values(text, "en") == [value]
 
 
+# https://github.com/TigreGotico/numtag/issues/1048: a year right before "millions of people" is no count of the millions
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1048")
+@pytest.mark.parametrize("lang, text", [
+    ("en", "in 2020 millions of people"), ("it", "nel 2020 milioni di persone"), ("es", "en 2020 millones de personas"),
+    ("pt-PT", "em 2020 milhões de pessoas"), ("fr-FR", "En 2020 millions de personnes"),
+    ("de", "im Jahr 2020 Millionen Menschen"), ("ro", "în 2020 milioane de oameni"), ("sr-Latn", "u 2020 milioni ljudi"),
+])
+def test_a_year_counts_no_plural_scale_noun(lang, text):
+    assert [m.value for m in tag_numbers(text, lang)] == ["2020"]
+
+
+# https://github.com/TigreGotico/numtag/issues/1048: the half after or before an Albanian scale noun
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1048")
+@pytest.mark.parametrize("text, value", [("dy milion e gjysmë", "2500000"), ("gjysmë milion", "500000")])
+def test_the_half_of_an_albanian_scale_noun(text, value):
+    assert [m.value for m in tag_numbers(text, "sq")] == [value]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1045: a money text that the short scale words miss, or a unit that they take")
 @pytest.mark.parametrize("text, lang, expected", [
     ("USD 3m", "en", ["3000000"]), ("€3-5m", "en", ["3", "5000000"]), ("£3 to 5m", "en", ["3", "5000000"]), ("$5 M", "en", ["5000000"]),
