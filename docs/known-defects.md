@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-336 strict xfails name 127 open issues.
+337 strict xfails name 128 open issues.
 
 ### acw
 
@@ -221,6 +221,12 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de-LI | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
+
+### el
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#1011](https://github.com/TigreGotico/numtag/issues/1011) | el | `ένα χιλιοστό πρώτο` | `[('ένα χιλιοστό πρώτο', '1/1001', 'fraction')]` | `[('ένα χιλιοστό', '0.001', 'fraction'), ('πρώτο', '1', 'ordinal')]` | `tests/test_fraction_words_id_ms_el.py::test_el_one_part_of_a_thousand_and_one` |
 
 ### en
 

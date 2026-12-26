@@ -2054,6 +2054,7 @@
     {
       "word": "δέκατα",
       "role": "ordinal", "takes_units": ["3", "4", "5", "6", "7", "8", "9"],
+      "plural": true,
       "value": "10",
       "gender": "neuter",
       "source": "CLDR RBNF el writes 11 and 12 as one word, «ενδέκατος», «δωδέκατος», so «δέκατα» names no part with «πρώτα» or «δεύτερα». CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"10: δέκατος;\"; en.wiktionary page δέκατος: \"Declension of δέκατος\", whose Modern Greek table gives every form."
@@ -2122,6 +2123,7 @@
     {
       "word": "ενδέκατα",
       "role": "ordinal",
+      "plural": true,
       "value": "11",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"11: ενδέκατος;\"; en.wiktionary page ενδέκατος: \"Declension of ενδέκατος\", whose Modern Greek table gives every form."
@@ -2258,6 +2260,7 @@
     {
       "word": "δωδέκατα",
       "role": "ordinal",
+      "plural": true,
       "value": "12",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"12: δωδέκατος;\"; en.wiktionary page δωδέκατος: \"Declension of δωδέκατος\", whose Modern Greek table gives every form."
@@ -2326,6 +2329,7 @@
     {
       "word": "εικοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "20",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"20: εικοστός[ >>];\"; en.wiktionary page εικοστός: \"Declension of εικοστός\", whose Modern Greek table gives every form."
@@ -2394,6 +2398,7 @@
     {
       "word": "τριακοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "30",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"30: τριακοστός[ >>];\"; en.wiktionary page τριακοστός: \"Declension of τριακοστός\", whose Modern Greek table gives every form."
@@ -2462,6 +2467,7 @@
     {
       "word": "τεσσαρακοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "40",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"40: τεσσαρακοστός[ >>];\"; en.wiktionary page τεσσαρακοστός: \"Declension of τεσσαρακοστός\", whose Modern Greek table gives every form."
@@ -2530,6 +2536,7 @@
     {
       "word": "πεντηκοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "50",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"50: πεντηκοστός[ >>];\"; en.wiktionary page πεντηκοστός: \"Declension of πεντηκοστός\", whose Modern Greek table gives every form."
@@ -2598,6 +2605,7 @@
     {
       "word": "εξηκοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "60",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"60: εξηκοστός[ >>];\"; en.wiktionary page εξηκοστός: \"Declension of εξηκοστός\", whose Modern Greek table gives every form."
@@ -2666,6 +2674,7 @@
     {
       "word": "εβδομηκοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "70",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"70: εβδομηκοστός[ >>];\"; en.wiktionary page εβδομηκοστός: \"Declension of εβδομηκοστός\", whose Modern Greek table gives every form."
@@ -2734,6 +2743,7 @@
     {
       "word": "ογδοηκοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "80",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"80: ογδοηκοστός[ >>];\"; en.wiktionary page ογδοηκοστός: \"Declension of ογδοηκοστός\", whose Modern Greek table gives every form."
@@ -2802,6 +2812,7 @@
     {
       "word": "ενενηκοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "90",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"90: ενενηκοστός[ >>];\"; en.wiktionary page ενενηκοστός: \"Declension of ενενηκοστός\", whose Modern Greek table gives every form."
@@ -2828,7 +2839,7 @@
     },
     {
       "word": "εκατοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "100",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"100: εκατοστός[ >>];\"; en.wiktionary page εκατοστός: \"Declension of εκατοστός\", whose Modern Greek table gives every form."
     },
@@ -2896,7 +2907,7 @@
     },
     {
       "word": "διακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "200",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"200: διακοσιοστός[ >>];\"; el.wiktionary page διακοσιοστός: \"ο διακοσιοστ ός η διακοσιοστ ή\", whose declension table gives every form."
     },
@@ -2938,6 +2949,7 @@
     {
       "word": "διακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "200",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"200: διακοσιοστός[ >>];\"; el.wiktionary page διακοσιοστός: \"ο διακοσιοστ ός η διακοσιοστ ή\", whose declension table gives every form."
@@ -2964,7 +2976,7 @@
     },
     {
       "word": "τριακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "300",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"300: τριακοσιοστός[ >>];\"; el.wiktionary page τριακοσιοστός: \"ο τριακοσιοστ ός η τριακοσιοστ ή\", whose declension table gives every form."
     },
@@ -3006,6 +3018,7 @@
     {
       "word": "τριακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "300",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"300: τριακοσιοστός[ >>];\"; el.wiktionary page τριακοσιοστός: \"ο τριακοσιοστ ός η τριακοσιοστ ή\", whose declension table gives every form."
@@ -3032,7 +3045,7 @@
     },
     {
       "word": "τετρακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "400",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"400: τετρακοσιοστός[ >>];\"; el.wiktionary page τετρακοσιοστός: \"ο τετρακοσιοστ ός η τετρακοσιοστ ή\", whose declension table gives every form."
     },
@@ -3074,6 +3087,7 @@
     {
       "word": "τετρακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "400",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"400: τετρακοσιοστός[ >>];\"; el.wiktionary page τετρακοσιοστός: \"ο τετρακοσιοστ ός η τετρακοσιοστ ή\", whose declension table gives every form."
@@ -3100,7 +3114,7 @@
     },
     {
       "word": "πεντακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "500",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"500: πεντακοσιοστός[ >>];\"; el.wiktionary page πεντακοσιοστός: \"ο πεντακοσιοστ ός η πεντακοσιοστ ή\", whose declension table gives every form."
     },
@@ -3142,6 +3156,7 @@
     {
       "word": "πεντακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "500",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"500: πεντακοσιοστός[ >>];\"; el.wiktionary page πεντακοσιοστός: \"ο πεντακοσιοστ ός η πεντακοσιοστ ή\", whose declension table gives every form."
@@ -3168,7 +3183,7 @@
     },
     {
       "word": "εξακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "600",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"600: εξακοσιοστός[ >>];\"; el.wiktionary page εξακοσιοστός: \"ο εξακοσιοστ ός η εξακοσιοστ ή\", whose declension table gives every form."
     },
@@ -3210,6 +3225,7 @@
     {
       "word": "εξακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "600",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"600: εξακοσιοστός[ >>];\"; el.wiktionary page εξακοσιοστός: \"ο εξακοσιοστ ός η εξακοσιοστ ή\", whose declension table gives every form."
@@ -3236,7 +3252,7 @@
     },
     {
       "word": "επτακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "700",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"700: επτακοσιοστός[ >>];\"; en.wiktionary page επτακοσιοστός: \"Declension of επτακοσιοστός\", whose Modern Greek table gives every form."
     },
@@ -3278,6 +3294,7 @@
     {
       "word": "επτακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "700",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"700: επτακοσιοστός[ >>];\"; en.wiktionary page επτακοσιοστός: \"Declension of επτακοσιοστός\", whose Modern Greek table gives every form."
@@ -3304,7 +3321,7 @@
     },
     {
       "word": "οκτακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "800",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"800: οκτακοσιοστός[ >>];\"; en.wiktionary page οκτακοσιοστός: \"Declension of οκτακοσιοστός\", whose Modern Greek table gives every form."
     },
@@ -3346,6 +3363,7 @@
     {
       "word": "οκτακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "800",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"800: οκτακοσιοστός[ >>];\"; en.wiktionary page οκτακοσιοστός: \"Declension of οκτακοσιοστός\", whose Modern Greek table gives every form."
@@ -3372,7 +3390,7 @@
     },
     {
       "word": "εννεακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "900",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>];\"; en.wiktionary page εννεακοσιοστός: \"Declension of εννεακοσιοστός\", whose Modern Greek table gives every form."
     },
@@ -3414,6 +3432,7 @@
     {
       "word": "εννεακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "900",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>];\"; en.wiktionary page εννεακοσιοστός: \"Declension of εννεακοσιοστός\", whose Modern Greek table gives every form."
@@ -3904,14 +3923,14 @@
      "word": "εκατομμυριοστό",
      "role": "denominator",
      "value": "1000000",
-     "source": "Triantafyllides, «εκατομμυριοστός» (greek-language.gr): \"(ως ουσ.) το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""
+     "source": "Triantafyllides, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html): \"(ως ουσ.) το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""
     },
     {
      "word": "εκατομμυριοστά",
      "role": "denominator",
      "value": "1000000",
      "plural": true,
-     "source": "Triantafyllides, «εκατομμυριοστός» (greek-language.gr): \"(ως ουσ.) το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\". SILVER: the plural is inferred, as for the other part words"
+     "source": "Triantafyllides, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html): \"(ως ουσ.) το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\". SILVER: the plural is inferred, as for the other part words"
     },
     {
       "word": "εικοστό",
@@ -4056,7 +4075,7 @@
     },
     {
       "word": "εννιακοσιοστό",
-      "role": "ordinal",
+      "role": "ordinal", "takes_units": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "20", "30", "40", "50", "60", "70", "80", "90"],
       "value": "900",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
     },
@@ -4098,6 +4117,7 @@
     {
       "word": "εννιακοσιοστά",
       "role": "ordinal",
+      "plural": true,
       "value": "900",
       "gender": "neuter",
       "source": "CLDR RBNF, common/rbnf/el.xml (unicode-org/cldr, cldrVersion 50), %spellout-ordinal-masculine: \"900: εννεακοσιοστός[ >>]; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry εννιακοσιοστός: \"εννιακοσιοστός -ή -ό\", \"[λόγ. εννεακοσιοστός με συνίζ. για αποφυγή της χασμ. κατά το εννέα > εννιά]\" (Papers/Languages/Greek/triantafyllides_num_εννιακοσιοστός.html)."
@@ -4731,10 +4751,10 @@
         {"value": "1000000000000", "text": "τρισεκατομμυριοστά[ →→];"},
         {"value": "2000000000000", "text": "←%cardinal-n← τρισεκατομμυριοστά[ →→];"}
       ]},
-      "part-n": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
+      "part-n": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
         {"value": "0", "text": "=%no-part=;"},
         {"value": "1", "text": "=%no-part=;"},
-        {"value": "2", "text": "μισό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "2", "text": "μισό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "3", "text": "τρίτο;"},
         {"value": "4", "text": "τέταρτο;"},
         {"value": "5", "text": "πέμπτο;"},
@@ -4772,17 +4792,17 @@
         {"value": "7000", "text": "επτακισχιλιοστό[ →%ordinal-n→];"},
         {"value": "8000", "text": "οκτακισχιλιοστό[ →%ordinal-n→];"},
         {"value": "9000", "text": "εννεακισχιλιοστό[ →%ordinal-n→];"},
-        {"value": "10000", "text": "δεκάκις χιλιοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "10000", "text": "δεκάκις χιλιοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "10001", "text": "=%no-part=;"},
-        {"value": "100000", "text": "εκατοντάκις χιλιοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "100000", "text": "εκατοντάκις χιλιοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "100001", "text": "=%no-part=;"},
-        {"value": "1000000", "text": "εκατομμυριοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "1000000", "text": "εκατομμυριοστό;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "1000001", "text": "=%no-part=;"}
       ]},
-      "part-p": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
+      "part-p": {"source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
         {"value": "0", "text": "=%no-part=;"},
         {"value": "1", "text": "=%no-part=;"},
-        {"value": "2", "text": "μισά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "2", "text": "μισά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "3", "text": "τρίτα;"},
         {"value": "4", "text": "τέταρτα;"},
         {"value": "5", "text": "πέμπτα;"},
@@ -4820,19 +4840,19 @@
         {"value": "7000", "text": "επτακισχιλιοστά[ →%ordinal-p→];"},
         {"value": "8000", "text": "οκτακισχιλιοστά[ →%ordinal-p→];"},
         {"value": "9000", "text": "εννεακισχιλιοστά[ →%ordinal-p→];"},
-        {"value": "10000", "text": "δεκάκις χιλιοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "10000", "text": "δεκάκις χιλιοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "10001", "text": "=%no-part=;"},
-        {"value": "100000", "text": "εκατοντάκις χιλιοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "100000", "text": "εκατοντάκις χιλιοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "100001", "text": "=%no-part=;"},
-        {"value": "1000000", "text": "εκατομμυριοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
+        {"value": "1000000", "text": "εκατομμυριοστά;", "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""},
         {"value": "1000001", "text": "=%no-part=;"}
       ]},
-      "no-part": {"source": "A rule set with no rule: a denominator that has no word raises. Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
+      "no-part": {"source": "A rule set with no rule: a denominator that has no word raises. Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\"", "rules": [
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "cardinal-n", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "cardinal-m", "reason": "standard"}], "feminine": [{"ruleset": "cardinal-f", "reason": "standard"}], "neuter": [{"ruleset": "cardinal-n", "reason": "standard"}]}, "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "ordinal-m", "reason": "standard"}], "gender": {"masculine": [{"ruleset": "ordinal-m", "reason": "standard"}], "feminine": [{"ruleset": "ordinal-f", "reason": "standard"}], "neuter": [{"ruleset": "ordinal-n", "reason": "standard"}]}, "minimum": "0", "maximum": "999999999999999999"}},
     "decimal": {"word": "κόμμα", "places": 3, "read": "digits", "source": "CLDR RBNF el (common/rbnf/el.xml, unicode-org/cldr, cldrVersion 50; scripts/cldr/el.xml), \"x.x: ←← κόμμα →→;\": each decimal is a cardinal; ovos-number-parser numbers_el.py: «ένα κόμμα δύο πέντε»"},
     "scientific": {"times": "επί δέκα στη δύναμη του", "source": "ovos-number-parser numbers_el.py pronounce_number_el, scientific=True: «ένα κόμμα πέντε επί δέκα στη δύναμη του εννέα». SILVER: no saved source names the reading"},
-    "fraction": {"mixed": false, "limit": 10, "single": "ένα {denominator}", "named": {}, "words": {"1/2": "μισό"}, "denominator": "{cardinal}", "numerator": "cardinal-n", "by_count": [{"count": "1", "ruleset": "part-n"}, {"count": "\\d+", "ruleset": "part-p"}], "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμυριοστός» (Papers/Languages/Greek/triantafyllides_num_εκατομμυριοστός.html): \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""}
+    "fraction": {"mixed": false, "limit": 10, "single": "ένα {denominator}", "named": {}, "words": {"1/2": "μισό"}, "denominator": "{cardinal}", "numerator": "cardinal-n", "by_count": [{"count": "1", "ruleset": "part-n"}, {"count": "\\d+", "ruleset": "part-p"}], "source": "Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «διακοσιοστός» (Papers/Languages/Greek/triantafyllides_num_διακοσιοστός.html): \"το διακοσιοστό, το ένα από τα διακόσια ίσα μέρη ενός συνόλου: Tο ένα διακοσιοστό.\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «χιλιοστός» (Papers/Languages/Greek/triantafyllides_num_χιλιοστός.html): \"Mου ανήκουν τα ογδόντα χιλιοστά του οικοπέδου.\"; English Wiktionary, Appendix:Greek numerals (Papers/Languages/Greek/wiktionary_appendix_greek_numerals.wikitext): the Fraction column («εκατοστό», «χιλιοστό»). SILVER: «μισό» for 1/2 and the neuter plural of every part word («τρία τρίτα», «πέντε εικοστά πέμπτα») follow the same pattern; ovos-number-parser numbers_el.py nice_number_el gives «μισό», «τρίτο», «δύο τρίτα». From 10000 three denominators have a word: el.wikipedia «Δύναμη του 10» rev 11550596, the table rows of 10^-4 \"δεκάκις χιλιοστό\" and of 10^-5 \"εκατοντάκις χιλιοστό\"; el.wikipedia «Ώνγκστρεμ» rev 11695937: \"μονάδα μήκους ίση με ένα δεκάκις χιλιοστό του μικρού\"; Triantafyllidis, Λεξικό της κοινής νεοελληνικής, entry «εκατομμύριο» (Papers/Languages/Greek/triantafyllides_num_εκατομμύριο.html), «εκατομμυριοστός»: \"το εκατομμυριοστό, το ένα από τα ένα εκατομμύριο ίσα μέρη ενός συνόλου\""}
   }
 }
