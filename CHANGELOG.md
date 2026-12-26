@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.0.0a4](https://github.com/TigreGotico/numtag/tree/5.0.0a4) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a3...5.0.0a4)
+
+**Merged pull requests:**
+
+- refactor: the Greek writer script uses the shared rule function [\#1019](https://github.com/TigreGotico/numtag/pull/1019) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.0.0a3](https://github.com/TigreGotico/numtag/tree/5.0.0a3) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a2...5.0.0a3)
+
 ## [5.0.0a2](https://github.com/TigreGotico/numtag/tree/5.0.0a2) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a1...5.0.0a2)
@@ -702,10 +714,6 @@
 ## [4.2.0a2](https://github.com/TigreGotico/numtag/tree/4.2.0a2) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.2.0a1...4.2.0a2)
-
-**Merged pull requests:**
-
-- test\(ro\): strict xfails for \#715 and \#716 [\#725](https://github.com/TigreGotico/numtag/pull/725) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.2.0a1](https://github.com/TigreGotico/numtag/tree/4.2.0a1) (2026-12-07)
 
