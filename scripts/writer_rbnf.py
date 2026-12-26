@@ -185,6 +185,8 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
     return [(str(100 * n), f"{word}[→%%{part}→];") for n, word in enumerate(words, 1)] + [("1000", "=#,##0=;")]
 
 
+ENTRY_KEYS = {"cldr", "file", "cardinal", "ordinal", "gender", "scale", "replace", "onp_words", "round", "maximum", "plural",
+              "decimal", "decimal_text", "rulesets", "note"}
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source[, "whole_only"]) for a later variant), the scale and its reason (writer-only lexicons), word replacements
@@ -572,17 +574,25 @@ def form(lang: str, xml: dict, kind: str, genders: dict | None = None) -> dict:
 
 
 def block(lang: str) -> dict:
-    entry, xml, cldr = TABLE[lang], rule_sets(lang), read_xml(lang)
+    entry = TABLE[lang]
+    if unknown := sorted(entry.keys() - ENTRY_KEYS):
+        sys.exit(f"{lang}: unknown key {', '.join(unknown)} in TABLE")
+    xml, cldr, own = rule_sets(lang), read_xml(lang), entry.get("rulesets", {})
     roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
         variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
     names = reached(xml, roots)
+    if unread := sorted({*own, *(name for name, _ in entry.get("round", {}))} - {*names}):
+        sys.exit(f"{lang}: no rule reads the rule set {', '.join(unread)} of TABLE")
+    if bare := [f"{name} {rule[0]}" for name, (why, rules) in own.items() if why is None for rule in rules
+               if not any(rule[3:])]:
+        sys.exit(f"{lang}: no source for the rule {', '.join(bare)} of TABLE")
     rulesets = {}
     for name in names:
         source = f"{cldr_name(lang)}, %{name}, without the decimal rule, the special rules and the digit fallback"
         words = [(old, new, why) for old, (new, why) in entry.get("replace", {}).items()
                  if any(old in rule["text"] for rule in xml[name])]
-        if name in entry.get("rulesets", {}):
-            why, rules = entry["rulesets"][name]
+        if name in own:
+            why, rules = own[name]
             changed = (f". The rules from {rules[0][0]} on: {why}" if why
                        else "; the rules with a source of their own replace or join the CLDR rules")
             source = source + changed if name in cldr else why

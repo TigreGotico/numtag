@@ -4,7 +4,7 @@ import unittest
 
 import pytest
 
-from numtag import numbers_to_digits, spell
+from numtag import numbers_to_digits, spell, tag_numbers
 from helpers import read, sure
 
 C, O, D, F = "cardinal", "ordinal", "decimal", "fraction"
@@ -142,6 +142,8 @@ class TestLargerNumbers(unittest.TestCase):
 
     def test_the_minus_words(self):
         self.assertEqual(sw("kasoro tano"), [("kasoro tano", "-5", C)])
+        # the Arabic decimal separator at the end of the text is a point, so the text holds only the two words
+        self.assertEqual([(m.text, m.value) for m in tag_numbers("kasoro ٣٫", "sw", native_digits=True)], [("kasoro ٣", "-3")])
         self.assertEqual(sw("joto ni hasi tano leo"), [("hasi tano", "-5", C)])
         # «kasoro» is also a defect: "the car has three defects", "two defects were found", "only one defect"
         for text, found, value in (("gari lina kasoro tatu", "tatu", "3"), ("kasoro mbili zilipatikana", "mbili", "2"),

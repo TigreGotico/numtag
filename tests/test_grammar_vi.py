@@ -282,9 +282,16 @@ def test_a_number_beside_a_homograph_is_sure(text, found):
 
 
 @pytest.mark.parametrize("text, values", [("ba với ba là sáu", ["3", "3", "6"]), ("hai năm giờ mới gặp", ["2"]),
-                                          ("mười năm giờ đã khác", ["10"]), ("hai giờ năm phút", ["2", "5"])])
+                                          ("mười năm giờ đã khác", ["10"]), ("mấy năm giờ mới gặp", []),
+                                          ("hai giờ năm phút", ["2", "5"])])
 def test_the_numbers_of_a_sum_and_of_years(text, values):
     assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text", ["thứ ba năm giờ chiều họp", "thứ hai năm giờ chiều", "ngày mười năm giờ sáng", "tháng ba năm giờ sáng"])
+def test_five_o_clock_after_a_day_or_a_month(text):
+    """"năm" after a number is also the year, so the 5 is not sure."""
+    assert sure(text, "vi")[1:] == [("năm", "5", 0.4)]
 
 
 def test_ba_em_has_two_meanings():

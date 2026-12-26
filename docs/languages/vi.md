@@ -126,7 +126,7 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 
 ## Limits
 
-- "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, but "năm người" (five people) gives no number. After a number, "năm" before "giờ" is the year: "hai năm giờ mới gặp" gives 2.
+- "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, but "năm người" (five people) gives no number. After a number, the 5 has the confidence 0.4 ("thứ ba năm giờ chiều" is Tuesday at five). Before "giờ mới" and "giờ đã", "năm" is the year: "hai năm giờ mới gặp" gives 2.
 - "trăm" and a scale word need a count: "trăm sáu" (160) gives 6. "hăm" (20) and "băm" (30) are not in the lexicon.
 - A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
 - "một trăm mấy" (a hundred and some) gives 100.
