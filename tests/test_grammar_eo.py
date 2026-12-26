@@ -55,6 +55,11 @@ class TestLargeNumbers(unittest.TestCase):
         # 1 x 10^9
         self.assertEqual(eo("unu miliardo"), [("unu miliardo", "1000000000", C)])
 
+    def test_duiliono_is_a_million_millions(self):
+        self.assertEqual(eo("2 duilionoj"), [("2 duilionoj", "2000000000000", C)])
+        self.assertEqual(eo("du duilionojn da eŭroj"), [("du duilionojn", "2000000000000", C)])
+        self.assertEqual(eo("duilionoj da steloj"), [])
+
     def test_a_plural_scale_noun_with_no_count_is_no_number(self):
         self.assertEqual(eo("El multaj milonoj fariĝas milionoj."), [])
 

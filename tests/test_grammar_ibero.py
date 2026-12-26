@@ -488,6 +488,45 @@ class TestAsturian(unittest.TestCase):
         self.assertEqual(read("dos billones", "ast"), [("dos billones", "2000000000000", C)])
 
 
+class TestSetsOfAThousand(unittest.TestCase):
+    """ca "miler" and ast "millar": 1000 after a count. The plural with no count is "a great quantity"."""
+
+    def test_a_count_before_the_noun_multiplies_it(self):
+        for text, lang, mention, value in (
+                ("2 milers", "ca", "2 milers", "2000"), ("2 milers", "ca-ES-valencia", "2 milers", "2000"),
+                ("2 milers de milions", "ca", "2 milers de milions", "2000000000"),  # 2 x 10^3 x 10^6
+                ("2,5 milers de persones", "ca", "2,5 milers", "2500"), ("un miler d'homes", "ca", "un miler", "1000"),
+                ("dues desenes de milers", "ca", "dues desenes de milers", "20000"),  # 2 x 10 x 1000
+                ("2 millares", "ast", "2 millares", "2000"), ("un millar de persones", "ast", "un millar", "1000")):
+            with self.subTest(text, lang=lang):
+                self.assertEqual(read(text, lang), [(mention, value, C)])
+
+    def test_a_year_before_the_noun_is_no_count_of_it(self):
+        # four digits with no group mark are a year, and the plural after it has no count
+        for text, lang, values in (
+                ("L'any 2010 milers de catalans van sortir al carrer", "ca", ["2010"]),
+                ("El 11 de setembre de 2012 milers de persones", "ca", ["11", "2012"]),
+                ("El 1714 milers de catalans", "ca", ["1714"]), ("En 2010 millares d'asturianos", "ast", ["2010"]),
+                ("En 2010 millares de personas salieron", "es", ["2010"]), ("Em 2010 milhares de pessoas saíram", "pt-PT", ["2010"]),
+                ("Em 2010 milhares de pessoas saíram", "pt-BR", ["2010"]),
+                # French needs the article before the plural, so four digits right before it are a count: 1500 x 1000
+                ("1500 milliers de tonnes", "fr", ["1500000"]), ("En 2024, des milliers de personnes", "fr", ["2024"]),
+                # a group mark shows a count, as in the tables of a financial report: 1500 x 1000 and 12345 x 1000
+                ("1.500 milhares de euros", "pt-PT", ["1500000"]), ("12 345 milliers d'euros", "fr", ["12345000"]),
+                ("4500 milhares de euros", "pt-PT", ["4500000"]),
+                ("999 milers de persones", "ca", ["999000"]), ("500 millares", "es", ["500000"]),
+                ("200 milhares de euros", "pt-PT", ["200000"]), ("300 milliers d'euros", "fr", ["300000"]),
+                # "mii" is the only word for thousands in Romanian
+                ("1500 mii de lei", "ro", ["1500000"])):
+            with self.subTest(text, lang=lang):
+                self.assertEqual([m.value for m in tag_numbers(text, lang)], values)
+
+    def test_the_plural_with_no_count_is_no_number(self):
+        for text, lang in (("milers de persones", "ca"), ("milers de milions", "ca"), ("millares d'ocasiones", "ast")):
+            with self.subTest(text):
+                self.assertEqual(read(text, lang), [])
+
+
 class TestAragonese(unittest.TestCase):
     def test_the_numbers_to_thirty_are_one_word(self):
         self.assertEqual(read("decinueu", "an"), [("decinueu", "19", C)])

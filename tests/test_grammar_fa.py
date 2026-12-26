@@ -33,6 +33,10 @@ class TestPersian(unittest.TestCase):
     def test_a_thousand_counts_a_milliard(self):
         # هزار میلیارد = 10^3 x 10^9 = 10^12
         self.assertEqual(fa("هزار میلیارد"), [("هزار میلیارد", "1000000000000", C)])
+        # CLDR 49 writes it as one word
+        self.assertEqual(fa("هزارمیلیارد تومان"), [("هزارمیلیارد", "1000000000000", C)])
+        self.assertEqual(fa("۲ هزارمیلیارد"), [("۲ هزارمیلیارد", "2000000000000", C)])
+        self.assertEqual(fa("۲٫۵ هزارمیلیارد"), [("۲٫۵ هزارمیلیارد", "2500000000000", C)])
 
     def test_a_trillion_is_a_thousand_milliards(self):
         # تریلیون = هزار میلیارد = 10^3 x 10^9 = 10^12, written as 1 and 12 zeros

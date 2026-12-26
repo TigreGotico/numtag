@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 45
+FORMAT_VERSION = 46
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -299,6 +299,9 @@ class Lexicon:
     # A hundred multiplier takes no count of a thousand or more ("dvou
     # tisíc sta" is 2100).
     hundred_counts_below_thousand: bool = _setting(default=False)
+    # The plural noun for a thousand stands with no article or count, so it
+    # can follow a year: ca "L'any 2010 milers de catalans" is 2010.
+    year_before_thousand_noun: bool = _setting(default=False)
     # A scale word stands before its count: sw "elfu tano" is 5000.
     scale_before_count: bool = _setting(default=False)
     # Number words written together as one word ("zweihundert",

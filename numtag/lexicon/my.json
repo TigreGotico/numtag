@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 46,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF my.xml (CLDR version 44), %spellout-cardinal: the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value."},
     "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/my.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal draft=\"contributed\">↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},

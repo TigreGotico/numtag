@@ -41,6 +41,8 @@ LESS_A_QUARTER = Rational("1", "4", True)
 # The power of ten of "mil" and "thousand": the only scale whose cardinal
 # counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
+# Four digits with no group mark, from 1000 to 2099.
+YEAR = re.compile(r"1\d{3}|20\d\d")
 # The most words before the suffix word of a denominator that reads as a cardinal run.
 COMPOUND_DENOMINATOR_WORDS = 8
 
@@ -433,6 +435,12 @@ class Grammar:
             return not (words and count in (ONE, HALF))
         return _whole(count) in ("0", "1")
 
+    def _year_before(self, i: int, noun: bool, exponent: int) -> bool:
+        """True for a noun for a thousand at ``i`` right after digits that look like a year: ca "L'any 2010 milers de
+        catalans"."""
+        return (noun and exponent == THOUSAND and self.lex.year_before_thousand_noun
+                and i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None)
+
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
         """True when a multiplier at ``i`` takes ``count``, whose own scale
         word has ``count_exponent``: a larger scale word that agrees with the
@@ -464,7 +472,7 @@ class Grammar:
                 return False
             return self._takes_multiplier(i) and not (
                 whole_group and self.lex.bare_hundred_after_scale and len(_whole(count)) > 2)
-        return any(self._agrees(noun, plural, count) and count_exponent < exponent
+        return any(self._agrees(noun, plural, count) and count_exponent < exponent and not self._year_before(i, noun, exponent)
                    for _, exponent, _, noun, _, plural in scale_words)
 
     def _homograph(self, i: int) -> bool:
@@ -1182,7 +1190,7 @@ class Grammar:
                             found.append(Group(end + 1, ONE, exponent, noun,
                                                parts=scale + _piece(Role.COUNT, end, end + 1, ONE)))
                         continue
-                    if dual and count.explicit:
+                    if count.explicit and (dual or self._year_before(start, noun, exponent)):
                         continue
                     value = Rational(dual) if dual else count.value
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):

@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 46,
   "extends": "ar",
   "settings": {
     "default_case": {"value": {"cardinal": "genitive"}, "source": "ovos-number-parser, ovos_number_parser/numbers_ar.py, AR_DIALECT_DEFAULT_CASE (origin/dev f3f56a0), where every lect but ar and arb has \"oblique\": \"A grammar stands behind that default for four lects only, each giving the ‑een/‑iin forms and no ‑aan/‑uun forms: Hijazi (Omar 1975, \"itneen\", \"talaatiin\"), Gulf (Qafisheh 1970, \"'iθneen\"), Egyptian (Dirr 1904, \"etnen, itnen\") and Najdi (Ingham 1994, p. 56, \"rajjālēn itnēn\" two men); see AR_LECT_FORMS for the full references. For Levantine, Mesopotamian, Moroccan, Tunisian and Libyan no grammar has been read, and the default is extrapolated from those four.\" The oblique is the case genitive of the ar writer. SILVER: for Algerian Arabic the default is extrapolated, as the quote says"}

@@ -1,5 +1,5 @@
 {
-  "format_version": 45,
+  "format_version": 46,
   "settings": {
     "scale": {"value": "short", "source": "Unicode CLDR 47 (release-47), common/rbnf/ko.xml, spellout-cardinal-sinokorean: \"10000: 만[ →→];\", \"100000000: ←←억[ →→];\", \"1000000000000: ←←조[ →→];\": the words 만 (10^4), 억 (10^8) and 조 (10^12) are the same in every scale, so the scale changes no value."},
     "group_mark": {"value": ",", "source": "Unicode CLDR 47 (release-47), common/main/ko.xml, <symbols numberSystem=\"latn\">: \"<group>↑↑↑</group>\" inherits common/main/root.xml: \"<group>,</group>\" (Papers/Reference/Standards/cldr47_main_root.xml)."},
