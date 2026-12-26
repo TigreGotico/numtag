@@ -703,17 +703,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.12.0a1...4.13.0a1)
 
-**Merged pull requests:**
-
-- feat: West Frisian writer [\#798](https://github.com/TigreGotico/numtag/pull/798) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.12.0a1](https://github.com/TigreGotico/numtag/tree/4.12.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.11.0a1...4.12.0a1)
-
-**Merged pull requests:**
-
-- feat: Hebrew writer [\#789](https://github.com/TigreGotico/numtag/pull/789) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.11.0a1](https://github.com/TigreGotico/numtag/tree/4.11.0a1) (2026-12-11)
 
