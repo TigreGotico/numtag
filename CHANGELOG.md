@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.0.0a2](https://github.com/TigreGotico/numtag/tree/5.0.0a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a1...5.0.0a2)
+
+**Merged pull requests:**
+
+- refactor: one place for whole cardinals and for the decimals of a fraction in the grammar [\#1020](https://github.com/TigreGotico/numtag/pull/1020) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- refactor: each word list of Lexicon is one line, with its converter and default [\#1017](https://github.com/TigreGotico/numtag/pull/1017) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a1](https://github.com/TigreGotico/numtag/tree/5.0.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.1a1...5.0.0a1)
@@ -702,17 +711,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.2a1...4.2.0a1)
 
-**Merged pull requests:**
-
-- feat\(apc\): Levantine Arabic number words [\#722](https://github.com/TigreGotico/numtag/pull/722) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.1.2a1](https://github.com/TigreGotico/numtag/tree/4.1.2a1) (2026-12-07)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.1.1a1...4.1.2a1)
-
-**Merged pull requests:**
-
-- fix\(bn\): spellings follow the dictionaries and the Bangla Akademi rules [\#721](https://github.com/TigreGotico/numtag/pull/721) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.1.1a1](https://github.com/TigreGotico/numtag/tree/4.1.1a1) (2026-12-06)
 
