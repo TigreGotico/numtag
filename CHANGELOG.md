@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.0a7](https://github.com/TigreGotico/numtag/tree/5.0.0a7) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a6...5.0.0a7)
+
+**Merged pull requests:**
+
+- refactor: one key for the rule sets that writer\_rbnf.py adds or changes [\#1023](https://github.com/TigreGotico/numtag/pull/1023) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.0.0a6](https://github.com/TigreGotico/numtag/tree/5.0.0a6) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.0.0a5...5.0.0a6)
@@ -709,7 +717,6 @@
 **Merged pull requests:**
 
 - feat: Bulgarian writer [\#743](https://github.com/TigreGotico/numtag/pull/743) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- feat: Ukrainian writer [\#740](https://github.com/TigreGotico/numtag/pull/740) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.4.0a1](https://github.com/TigreGotico/numtag/tree/4.4.0a1) (2026-12-07)
 
