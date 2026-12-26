@@ -636,7 +636,6 @@ def test_de_a_part_word_in_the_dative_plural_is_a_denominator(text, expected):
     assert read(text, "de") == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/670")
 @pytest.mark.parametrize("text, expected", [
     # 15/100 = 0.15; 36/100 = 0.36; 3/100 = 0.03
     ('vijftien honderdste van de stalen', [('vijftien honderdste', '0.15', F)]),

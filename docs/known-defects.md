@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-360 strict xfails name 133 open issues.
+357 strict xfails name 133 open issues.
 
 ### acw
 
@@ -534,10 +534,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `acht twaalfde van de taart` | `[('acht twaalfde', '2/3', 'fraction')]` | `[('acht', '8', 'cardinal'), ('twaalfde', '12', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `drie honderdste` | `[('drie honderdste', '0.03', 'fraction')]` | `[('drie honderdste', '300', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `vijftien honderdste van de stalen` | `[('vijftien honderdste', '0.15', 'fraction')]` | `[('vijftien honderdste', '1500', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `zesendertig honderdste` | `[('zesendertig honderdste', '0.36', 'fraction')]` | `[('zesendertig honderdste', '3600', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `vijf honderdenderde` | `[('vijf honderdenderde', '5/103', 'fraction')]` | `[('vijf honderdenderde', '503', 'ordinal')]` | `tests/test_fractions_nl.py::test_a_part_word_above_a_hundred` |
 
 ### nn
 

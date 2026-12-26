@@ -205,6 +205,21 @@ After a decimal marker, a count and a multiplier in one word are decimal digits.
 ([('ien komma twahûndertien', '1.201')], [('one point two hundred', '120')])
 ```
 
+## Dutch fractions and ordinals
+
+Dutch follows the same rule as West Frisian. An ordinal below a thousand is one word, and in a fraction a space sets the count apart from the part word. So "vijftien honderdste" is 15/100, and "vijftienhonderdste" is the 1500th. After "de", "het", "zijn" or "haar", such words stay one ordinal: "de honderd derde dag" is the 103rd day. "eerste" and "tweede" name no part, so "twintig eerste prijzen" keeps the ordinal. A count of a thousand or more still composes: "duizend en tiende" is the 1010th.
+
+```python
+>>> read('vijftien honderdste', 'nl'), read('vijftienhonderdste', 'nl')
+([('vijftien honderdste', '0.15')], [('vijftienhonderdste', '1500')])
+>>> read('twintig derde', 'nl'), read('de honderd derde dag', 'nl')
+([('twintig derde', '20/3')], [('honderd derde', '103')])
+```
+
+> e-ANS 7.3: "vijf honderdenderde (5/103)"
+
+> e-ANS 7.2.1: "de honderdentiende verdieping", "zijn zevenhonderdelfde officiële wedstrijd", "duizend en tiende"
+
 ## The scale
 
 Each lexicon sets its default scale from these sources. Pass `scale="long"` or `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).
