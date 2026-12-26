@@ -297,6 +297,8 @@ The last count of a cardinal counts the parts of a part word after it. So "ett t
 
 German, Swedish and Norwegian read a count of a thousand or more before a part word: Swedish "tusen tredjedelar" is 1000/3. German and Swedish write a small count and its thousand in one word, and Norwegian puts "og" between them. So a count below a hundred that stands apart from the thousand, with no "og", counts the parts alone. The lexicon setting `small_count_apart_counts_parts` turns this rule on. Danish does not have it, because "og" can go there: "fire tusind treoghalvfems" is one number.
 
+A year before a part word stays apart when a word for the year is in the clause: "im Jahr zweitausend Drittel der Stimmen" has 2000. With no such word the two readings look the same, and "seit zweitausend Drittel der Stimmen" reads 2000/3.
+
 ```python
 >>> read("tusen tredjedelar", "sv")
 [('tusen tredjedelar', '1000/3')]

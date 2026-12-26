@@ -94,8 +94,8 @@
  },
  "words": {
   "partitive_cue": {
-   "value": ["år"],
-   "source": "This rule is structural, with no outside source: after \"år\" (year) a count of thousands is a year, so in \"år tvåtusen tredjedelar\" the part word stands alone."
+   "value": ["år", "års", "året", "årets", "åren", "årens"],
+   "source": "This rule is structural, with no outside source: after a form of \"år\" (year) a count of thousands is a year, so in \"år tvåtusen tredjedelar\" the part word stands alone."
   },
   "joiner": {
    "value": [

@@ -104,8 +104,8 @@
  },
  "words": {
   "partitive_cue": {
-   "value": ["år", "året"],
-   "source": "This rule is structural, with no outside source: after \"år\" or \"året\" (year) a count of thousands is a year, so in \"i år to tusen tredjedeler\" the part word stands alone."
+   "value": ["år", "års", "året", "årets", "årene", "årenes", "åra", "åras"],
+   "source": "This rule is structural, with no outside source: after a form of \"år\" (year) a count of thousands is a year, so in \"i år to tusen tredjedeler\" the part word stands alone."
   },
   "clock_abbreviation": {
    "value": [

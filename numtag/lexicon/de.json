@@ -140,8 +140,8 @@
  },
  "words": {
   "partitive_cue": {
-   "value": ["jahr", "jahre"],
-   "source": "This rule is structural, with no outside source: after \"jahr\" or \"jahre\" (year) a count of thousands is a year, so in \"im Jahr zweitausend Drittel\" the part word stands alone."
+   "value": ["jahr", "jahre", "jahres", "jahrs", "jahren", "anno"],
+   "source": "This rule is structural, with no outside source: after a form of \"Jahr\" (year) or \"anno\" a count of thousands is a year, so in \"im Jahr zweitausend Drittel\" the part word stands alone."
   },
   "clock_before": {
    "value": [
