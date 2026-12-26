@@ -283,7 +283,9 @@ The first argument of `_setting` and the second argument of `_words` name the co
 - `_phrases`: each item, split into its words. Use it for items that can hold more than one word.
 - `_folded_phrases`: the same as `_phrases`, with the apostrophes of `_folded`.
 
- A setting or a word list with no `default` is required in every lexicon.
+Add a list with `_folded` or `_folded_phrases` to the set `folded` in `tests/test_lexicon_format.py`: the test fails when its field has another converter.
+
+A setting or a word list with no `default` is required in every lexicon.
 
 `tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 
