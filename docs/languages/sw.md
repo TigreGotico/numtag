@@ -20,8 +20,10 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 | Thousands | "elfu", also "alfu", and its count after it: "elfu tatu" is 3000, "elfu kumi na tano" is 15000 and "elfu mia mbili" is 200000. "elfu" alone is 1000 | Steere 1894: "elfu tatu is three thousand"; Wikipedia ya Kiswahili, "Uwanja wa michezo wa Randi": "watu elfu kumi na tano(15,000)" |
 | Larger scale words | "laki" (100000), "milioni", "bilioni" (10^9), "trilioni" (10^12) and "kvadrilioni" (10^15) with the count after them, in words or in digits: "milioni 31" | Wikipedia ya Kiswahili, "Laki" and "Bilioni"; CLDR 47 RBNF sw |
 | Agreement | the numerals 1 to 5 and 8 with the prefix of a noun class: "watoto watatu", "vitabu viwili", "miaka mitano", "machungwa manne" | Steere 1894, the table of the numerals, and Stevick, Mlela and Njenga 1968 |
-| Ordinals | "kwanza" and "pili"; a cardinal after the particle "wa", "cha" or "la": "mtu wa tatu" | Steere 1894: "The Ordinal numbers are expressed by the use of the variable particle -a." |
+| Ordinals | "kwanza" and "pili"; a cardinal after the particle "wa", "cha", "la" or "ya": "mtu wa tatu", "nyumba ya nne" | Steere 1894: "The Ordinal numbers are expressed by the use of the variable particle -a." |
 | Decimal, minus and half | "nukta"; "hasi" and "kasoro"; "nusu": "laki sita na nusu" is 650000 | CLDR 47 RBNF sw; Wikipedia ya Kiswahili, "Namba hasi" and "Laki" |
+| Parts | "theluthi" or "thuluthi" (1/3), "robo" (1/4), "humusi" (1/5), "sudusi" (1/6), "subui" (1/7), "thumuni" (1/8), "tusui" (1/9), "ushuri" (1/10), with the count of parts after the word: "robo tatu" is 3/4 | University of Kansas, Kiswahili lesson 14, "Fractions [akisami]" |
+| A quarter less | "kasoro robo", "kasa robo" and "kasorobo" take 1/4 from the number before them: "saa sita kasa robo" is 5.75 | Madan 1903: "a quarter to twelve o'clock (lit. six hours less a quarter)" |
 
 ```python
 >>> from numtag import spell, tag_numbers
@@ -31,6 +33,10 @@ The `sw` lexicon reads and writes Swahili numbers. Every `sw` tag reads it. No n
 [('ishirini na vitano', '25')]
 >>> [(m.text, m.value) for m in tag_numbers("Hii ni shilingi mia mbili hamsini.", "sw")]
 [('mia mbili hamsini', '250')]
+>>> [(m.text, m.value) for m in tag_numbers("Wanafunzi robo tatu wa KU ni wanawake.", "sw")]
+[('robo tatu', '0.75')]
+>>> [(m.text, m.value, m.kind.value) for m in tag_numbers("nyumba ya nne", "sw")]
+[('ya nne', '4', 'ordinal')]
 ```
 
 `spell` writes the counting form, with no noun class. Between two classes of a number it writes a comma, as the CLDR rule does. Two rules are not from CLDR. From 1001 to 9999, "na" stands before a last part below 100, and before a hundred with nothing after it.
@@ -77,9 +83,10 @@ A scale word takes the longest count after it. "elfu mia moja na hamsini" is 150
 - "mia" takes no count in digits: "mia 5" reads as 100 and 5. "elfu 5" is 5000.
 - "nukta" after a scale word and its count starts the decimals of the whole number: "milioni moja nukta tano" is 1000000.5, as `spell` writes it. For 1.5 million, "milioni 1.5" reads as 1500000.
 - "kasoro" is also a noun, a defect. It is a minus sign only where it and its number are the whole text. "hasi" is always one.
-- "ya" makes no ordinal, because it also stands before a cardinal: "zaidi ya elfu nne" is more than 4000. So "nyumba ya nne" (the fourth house) reads as the cardinal 4.
+- "ya" makes an ordinal only of a number below 100: "tiketi ya elfu mbili" is a ticket of 2000. A phrase of the list `amount_phrase` keeps the cardinal: "zaidi ya nne" is more than four.
 - "mwaka wa 1984" is the year 1984 and no ordinal. A number below 1000 after "mwaka wa" is an ordinal.
-- The lexicon holds no fraction word but "nusu": "robo tatu" (three quarters) reads as 3, and "moja wa tatu" (a third) as 1 and the ordinal 3.
+- A fraction with an ordinal reads as two numbers: "moja wa tatu" (a third) is 1 and the ordinal 3.
+- "mara moja" is the adverb "at once" and holds no number. "mara moja na nusu" is 1.5.
 - `spell` writes no form that agrees with a noun class, and its ordinal holds the particle "wa", the form for a noun of the class of "mtu".
 - "kwanza" with no particle before it is also the adverb "first". This mention has the confidence 0.4. "moja kwa moja" means "straight ahead" and holds no number.
 

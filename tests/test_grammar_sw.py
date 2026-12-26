@@ -7,7 +7,7 @@ import pytest
 from numtag import numbers_to_digits, spell
 from helpers import read, sure
 
-C, O, D = "cardinal", "ordinal", "decimal"
+C, O, D, F = "cardinal", "ordinal", "decimal", "fraction"
 ISSUE_985 = "https://github.com/TigreGotico/numtag/issues/985"
 
 # CLDR 47 RBNF sw.xml, and the sums of the FSI Swahili Basic Course, unit 85
@@ -263,20 +263,79 @@ class TestWordsNearANumber(unittest.TestCase):
         self.assertEqual(sw(text), [(text, "9" * 18, C)])
 
 
+class TestPartNouns(unittest.TestCase):
+    """University of Kansas, Kiswahili lesson 14, "Fractions [akisami]": the count follows the part."""
+
+    def test_one_part_and_a_count_of_parts(self):
+        for text, value in (("robo", "0.25"), ("robo moja", "0.25"), ("robo tatu", "0.75"), ("thuluthi mbili", "2/3"),
+                            ("humusi nne", "0.8"), ("sudusi tano", "5/6"), ("subui mbili", "2/7"),
+                            ("thumuni tatu", "0.375"), ("tusui nane", "8/9"), ("ushuri tisa", "0.9")):
+            with self.subTest(text=text):
+                self.assertEqual(sw(text), [(text, value, F)])
+
+    def test_a_count_that_is_no_count_of_the_parts(self):
+        self.assertEqual(sw("robo kumi"), [("robo", "0.25", F), ("kumi", "10", C)])
+
+    def test_a_whole_number_and_a_part(self):
+        self.assertEqual(sw("saa mbili na robo"), [("mbili na robo", "2.25", F)])             # 2 + 1/4
+        self.assertEqual(sw("saa mbili na robo tatu"), [("mbili na robo tatu", "2.75", F)])   # 2 + 3/4
+        # half of a scale word is half of its unit ("laki sita na nusu" is 650000), and so is a quarter
+        self.assertEqual(sw("milioni mbili na robo"), [("milioni mbili na robo", "2250000", C)])
+
+    def test_less_a_quarter(self):
+        """Madan 1903, «Kasa»: "saa sita k. robo, a quarter to twelve o'clock (lit. six hours less a quarter)"."""
+        self.assertEqual(sw("saa sita kasoro robo"), [("sita kasoro robo", "5.75", F)])       # 6 - 1/4
+        self.assertEqual(sw("saa sita kasorobo"), [("sita kasorobo", "5.75", F)])
+        self.assertEqual(sw("saa 4 kasoro robo"), [("4 kasoro robo", "3.75", F)])
+        self.assertEqual(sw("milioni mbili kasoro robo"), [("milioni mbili kasoro robo", "1750000", C)])
+        # "K. robo, three quarters (of a dollar)": the unit has no name, so the words give no number
+        self.assertEqual(sw("kasoro robo"), [])
+
+    def test_the_hours_keep_their_part_words_in_digits(self):
+        self.assertEqual(numbers_to_digits("saa mbili na robo", "sw"), "saa 2 na robo")
+        self.assertEqual(numbers_to_digits("saa nne kasoro robo", "sw"), "saa 4 kasoro robo")
+
+    def test_a_quarter_final_and_a_half_final_hold_no_number(self):
+        """Wikipedia ya Kiswahili, «AFC Leopards»: "1994 - robo fainali"."""
+        self.assertEqual(sw("alifikia robo fainali"), [])
+        self.assertEqual(sw("nusu fainali"), [])
+
+
+class TestOrdinalAfterYa(unittest.TestCase):
+
+    def test_ya_and_a_noun(self):
+        """Steere 1894: "The fourth house, nyumba ya 'nne.", "Ya tatu, third."."""
+        self.assertEqual(sw("nyumba ya nne"), [("ya nne", "4", O)])
+        self.assertEqual(sw("ya tatu ni ya kulima"), [("ya tatu", "3", O)])
+        self.assertEqual(sw("siku ya kumi na mbili"), [("ya kumi na mbili", "12", O)])
+        self.assertEqual(sw("karne ya 18"), [("ya 18", "18", O)])
+
+    def test_an_amount_after_ya_is_a_cardinal(self):
+        for text, found in (("zaidi ya nne", ("nne", "4")), ("baada ya siku", None), ("baada ya mbili", ("mbili", "2")),
+                            ("noti ya ishirini", ("ishirini", "20")), ("tiketi ya elfu mbili", ("elfu mbili", "2000")),
+                            ("wastani wa tano", ("tano", "5"))):
+            with self.subTest(text=text):
+                self.assertEqual(sw(text), [(*found, C)] if found else [])
+        self.assertEqual(sw("kati ya tano na kumi"), [("tano", "5", C), ("kumi", "10", C)])
+
+
+class TestMaraMoja(unittest.TestCase):
+
+    def test_at_once_is_no_number(self):
+        """Steere 1919: "Mara moja, once, at once.", "Immediately, mara, mara moja."."""
+        self.assertEqual(sw("Njoo mara moja!"), [])
+
+    def test_a_longer_count_of_times_is_a_number(self):
+        self.assertEqual(sw("mara mbili"), [("mbili", "2", C)])
+        self.assertEqual(sw("mara kumi na moja"), [("kumi na moja", "11", C)])
+        self.assertEqual(sw("mara moja na nusu"), [("moja na nusu", "1.5", F)])
+
+
 class TestFormsThatDoNotRead(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
     def test_the_hundred_word_takes_a_count_in_digits(self):
         # 5 x 100, as «elfu 5» is 5 x 1000
         self.assertEqual(sw("mia 5"), [("mia 5", "500", C)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_three_quarters(self):
-        # 3 x 1/4
-        self.assertEqual(sw("robo tatu"), [("robo tatu", "0.75", "fraction")])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
-    def test_a_cardinal_after_ya_and_a_noun_is_an_ordinal(self):
-        self.assertEqual(sw("nyumba ya nne"), [("ya nne", "4", O)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_985)
     def test_a_third_is_a_fraction(self):

@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `40`. Required. |
+| `format_version` | The integer `41`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` holds `settings`, `words` and `entries`. It holds every
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 40. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 41. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -152,7 +152,8 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | List | Required | What the engine does | Example |
 |---|---|---|---|
 | `abbreviation` | yes | Number words that a period makes an abbreviation ("3 dez. 2025"). | pt-PT: `["dez"]` |
-| `and_a_half` | no | A word that adds a half to the number before it ("einhalb" in "zweieinhalb"). | de: `["einhalb"]` |
+| `amount_phrase` | no | Phrases that end in an ordinal particle and stand before an amount, so the number after one is no ordinal ("zaidi ya nne" is more than four). | sw: `["zaidi ya", "kati ya"]` |
+| `and_a_half` | no | Words that add a half to the number before them ("einhalb" in "zweieinhalb"). An item may hold several words with spaces between them (lv "divi ar pusi" is 2.5). | de: `["einhalb"]` |
 | `article_needs_noun` | no | An article that alone at the end of a clause is no numeral ("Er lud mich ein."). | de: `["ein", "eines"]` |
 | `article_one` | yes | Articles that also mean one ("um", "a"). | pt-PT: `["um", "uma"]` |
 | `class_noun` | yes | A singular noun that names a class after a collective ("milhar"). | pt-PT: `["milhar"]` |
@@ -178,6 +179,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `half_unit` | yes | Units of measure that a half before them halves ("meio quilo"). | pt-PT: `["quilo", "quilograma", "grama"]` |
 | `joiner` | yes | The word that joins parts of a number ("e", "and"). | pt-PT: `["e"]` |
 | `joiner_prefix` | no | A prefix glued to a number word that is the joiner (ar "و" in "وعشرون"). | ar: `["و"]` |
+| `less_a_quarter` | no | Words that take a quarter from the number before them ("saa nne kasoro robo" is 3.75). After a scale word they take a quarter of its unit. An item may hold several words. | sw: `["kasoro robo", "kasorobo"]` |
 | `lone_decimal_mark` | yes | Marks that make the digits after them decimals at the start of a number (".5"). | pt-PT: `[",", "."]` |
 | `minus` | yes | The words that make a number negative. | pt-PT: `["menos"]` |
 | `article_prefix` | no | A clitic prefix that is the definite article. A minus word before it still makes the number negative (ar "ناقص الألف"), and the group words and the ordinal word of one number agree in it ("المئة والثالثة"). | ar: `["ال"]` |
@@ -208,6 +210,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `roman_title` | no | Regnal titles before a name that a numeral follows ("rei"). | pt-PT: `["rei", "rainha", "papa"]` |
 | `roman_word` | no | Roman numerals that are also a word or a common abbreviation, which read only after a strong cue ("CD", "MIX"). | pt-PT: `["cd", "cv", "cc"]` |
 | `cue_<name>` | no | A class of words that a `context` cue names as `@<name>`. | pt-PT: `"cue_determiner": ["o", "a", "os", "as"]` |
+| `small_ordinal_particle` | no | A word of the kind of `ordinal_particle` that makes an ordinal only of a cardinal below a hundred ("nyumba ya nne" is the fourth house, "noti ya elfu moja" a note of 1000). | sw: `["ya"]` |
 | `unspaced_word` | no | With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `unspaced_cued_word` | no | Words like those of `unspaced_word` that a neighbour can turn back into a number. The item holds `value`, `source` and an optional `context`, a list of cues as in [Context cues](#context-cues), with a `then` of `"number"` or `"word"`. `prev` names the piece right before the word in the same run. A `prev` item of two letters or more matches the letters right before the word in the same written word: `分之` before 百. `next` names words that the letters right after it start with. The tokenizer uses the first cue that matches: with `"number"` it does not cut the word whole, so the number word inside it reads. With no match, it cuts the word whole. A cue names literal words or `cue_` classes, not the built-in `@` classes. A `next` item `@<name>+<word>` matches one or more words of the class and then the word: `@zh_numeral+次` matches "十五次", not "九点". An optional `words` list limits a cue to those words of `value`: a cue with `"words": ["周三"]` applies only after 周三. | zh: 周三 is Wednesday in "下周三开会", but before 次 it is 周 and the count 3: "每周三次" |
 | `decimal_unit_word` | no | Words that join a whole number to a decimal fraction and nothing else. The word never marks a decimal on its own: a fraction whose denominator is a power of ten must follow it, with the joiner in between or not. So fr "deux unités et quinze centièmes" is 2.15 and "deux unités et quatre boîtes" is two numbers. | fr-FR: `["unité", "unités"]`; gl: `["unidade", "unidades"]` |
@@ -254,7 +257,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `collective` | value | A group: "dúzia" is "12". |
 | `article_collective` | value | A collective that only the article counts (en "a couple", never "one couple"). |
 | `denominator` | value or scale_of | A part word: "terço" is "3". |
-| `ablative_denominator` | value | A denominator in the ablative, with the count after it: eu "hamarretik zazpi" is 7/10. |
+| `ablative_denominator` | value | A denominator with the count after it: eu "hamarretik zazpi" is 7/10, sw "robo tatu" 3/4. A number right before the word belongs to the denominator, but not where the word also has the role `fraction`: sw "mbili na robo tatu" is 2 3/4. |
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |
 | `decimal_zero` | value | A word that is a digit only after a decimal marker: en "oh" is "0". With `ambiguous`, the word is also a noun, so a number with two decimals or more that ends in it keeps `Reason.HOMOGRAPH`: vi "năm" is "5" and "year". |

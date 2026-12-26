@@ -251,6 +251,28 @@ class TestWordsNearANumber(unittest.TestCase):
         self.assertEqual(sure("otrā māja", "lv"), [("otrā", "2", 1.0)])
 
 
+class TestHalvesWithArPus(unittest.TestCase):
+    """Krauze-Krūze and Kacare 1999, "Skaitļa vārdi": "divarpus, piecarpus", "divi ar pus, pieci ar pus"."""
+
+    def test_the_two_words(self):
+        self.assertEqual(lv("divi ar pus"), [("divi ar pus", "2.5", F)])                    # 2 + 1/2
+        # Tēzaurs.lv, "biljons": "sešus ar pusi gadus ilgajā ceļojumā"
+        self.assertEqual(lv("sešus ar pusi gadus"), [("sešus ar pusi", "6.5", F)])          # 6 + 1/2
+        self.assertEqual(lv("2 ar pusi"), [("2 ar pusi", "2.5", F)])
+        self.assertEqual(lv("pieci ar pusi miljoni"), [("pieci ar pusi miljoni", "5500000", C)])  # 5.5 x 10^6
+
+    def test_the_compounds(self):
+        stems = ("div", "trīs", "četr", "piec", "seš", "septiņ", "astoņ", "deviņ")
+        for whole, stem in enumerate(stems, 2):
+            with self.subTest(stem=stem):
+                self.assertEqual(lv(f"{stem}arpus gadi"), [(f"{stem}arpus", f"{whole}.5", F)])
+
+    def test_the_words_with_no_number_before_them(self):
+        for text in ("strādā ar pus slodzi", "divi ar pusotru", "ar pusi"):
+            with self.subTest(text=text):
+                self.assertNotIn("2.5", [value for _, value, _ in lv(text)])
+
+
 class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
     def test_a_decimal_with_commas_around_komats(self):
@@ -261,16 +283,6 @@ class TestFormsThatDoNotReadOrWrite(unittest.TestCase):
     def test_a_mixed_number_with_vesels(self):
         # 1 + 3/4
         self.assertEqual(lv("viens vesels un trīs ceturtdaļas"), [("viens vesels un trīs ceturtdaļas", "1.75", F)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
-    def test_a_half_with_ar_pus(self):
-        # 2 + 1/2
-        self.assertEqual(lv("divi ar pus"), [("divi ar pus", "2.5", F)])
-
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
-    def test_a_half_with_ar_pusi(self):
-        # 6 + 1/2
-        self.assertEqual(lv("sešus ar pusi gadus"), [("sešus ar pusi", "6.5", F)])
 
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason=ISSUE_979)
     def test_the_ordinal_of_a_compound_thousand(self):
