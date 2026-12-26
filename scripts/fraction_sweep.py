@@ -69,6 +69,8 @@ def mixed_numbers(lang: str) -> list[tuple[str, Fraction]]:
             continue
         for count in MIXED_COUNTS:
             fraction = spell(f"{count}/{parts}", lang)[0].text if count else f"{spell(0, lang)[0].text} {part_word}"
+            if joiner in fraction.split():  # nb "to og tusen og to tredeler" is also 2 and 1000 2/3
+                continue
             found += [(f"{spell(whole, lang)[0].text} {joiner} {fraction}", whole + Fraction(count, parts))
                       for whole in WHOLES]
     return found
