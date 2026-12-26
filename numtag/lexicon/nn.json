@@ -1,6 +1,14 @@
 {
   "format_version": 42,
  "settings": {
+  "whole_count_before_part": {
+   "value": true,
+   "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tusen tredjedelar\" is 1000/3, as \"to tredjedelar\" is 2/3."
+  },
+  "small_count_apart_counts_parts": {
+   "value": true,
+   "source": "Nynorskordboka, article 31911 (Papers/Languages/Germanic/Norwegian Nynorsk/ordbokene_nn_hundre_og_ein_article31911.json): \"hundre og ein\", \"grunntalet 101\". A small count takes \"og\" after a round number. SILVER: no saved source says that \"og\" cannot go."
+  },
   "scale": {
    "value": "long",
    "source": "Norwegian Nynorsk uses the long scale: CLDR RBNF nn (unicode-rbnf 2.4.1 data, nn.xml), %spellout-cardinal-reale: \"1000000000: éin milliard[ →→]\", \"1000000000000: éin billion[ →→]\""
@@ -95,6 +103,10 @@
   }
  },
  "words": {
+  "partitive_cue": {
+   "value": ["år", "året"],
+   "source": "This rule is structural, with no outside source: after \"år\" or \"året\" (year) a count of thousands is a year, so in \"i år to tusen tredjedelar\" the part word stands alone."
+  },
   "clock_abbreviation": {
    "value": [
     "kl"

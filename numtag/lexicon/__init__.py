@@ -403,6 +403,8 @@ class Lexicon:
     fraction_agreement: bool = _setting(default=True)
     # "tuhat yksi kolmasosaa" is 1001/3: a count of zero or of a thousand or more counts the parts.
     whole_count_before_part: bool = _setting(default=False)
+    # With whole_count_before_part: "två tusen tre hundradelar" is 2000 and 3/100, "tvåtusentre hundradelar" 2003/100.
+    small_count_apart_counts_parts: bool = _setting(default=False)
     # With fraction_agreement: a count that ends in one but not in eleven takes
     # the singular part word ("двадцать одна вторая").
     fraction_one_ending_is_singular: bool = _setting(default=False)

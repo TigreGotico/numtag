@@ -1,6 +1,14 @@
 {
   "format_version": 42,
  "settings": {
+  "whole_count_before_part": {
+   "value": true,
+   "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"eintausend Drittel\" is 1000/3, as \"zwei Drittel\" is 2/3."
+  },
+  "small_count_apart_counts_parts": {
+   "value": true,
+   "source": "Duden, Rechtschreibregeln, \"Getrennt- und Zusammenschreibung\", D 65: \"In Buchstaben geschriebene Zahlen schreibt man zusammen, wenn sie kleiner als eine Million sind\" (\"neunzehnhundertneunundneunzig\"). So a small count apart from the thousand is a number of its own."
+  },
   "part_glued_to_whole": {
    "value": true,
    "source": "Duden, \"eindreiviertel\" (knowledge/wiki/audits/numtag/issue-fixes/de-142/sources/duden-eindreiviertel.html): \"Wortart: ⓘ Zahlwort\", \"Worttrennung ein|drei|vier|tel\", \"Schreibung in Ziffern 1 ¾\", \"eindreiviertel Jahre, in eindreiviertel Jahren\", \"Bruchzahl\". DWDS corpus examples, a whole and a quarter fraction in one word: \"Nach zweieinviertel Stunden verwandelte sie ihren zweiten Matchball\" (knowledge/wiki/audits/numtag/issue-fixes/de-142/sources/dwds-zweieinviertel.html), \"Vor eineinviertel Jahren hat ihn das Leben doch zu einer Wende gezwungen.\" (knowledge/wiki/audits/numtag/issue-fixes/de-142/sources/dwds-eineinviertel.html), \"Frauen verwenden hierfür mit zweidreiviertel Stunden mehr als doppelt so viel Zeit auf wie die Männer.\" (knowledge/wiki/audits/numtag/issue-fixes/de-142/sources/dwds-zweidreiviertel.html). The fraction keeps its own count (\"ein\", \"drei\") and is below one, so \"zweidrittel\" stays 2/3."
@@ -131,6 +139,10 @@
   }
  },
  "words": {
+  "partitive_cue": {
+   "value": ["jahr", "jahre"],
+   "source": "This rule is structural, with no outside source: after \"jahr\" or \"jahre\" (year) a count of thousands is a year, so in \"im Jahr zweitausend Drittel\" the part word stands alone."
+  },
   "clock_before": {
    "value": [
     "um",
