@@ -496,6 +496,8 @@ class Lexicon:
     written_scales: frozenset[int] = frozenset()
     # The powers of ten whose scale word has a dual: ar "مليونان" is two million.
     dual_scales: frozenset[int] = frozenset()
+    # The language counts thousands with a cardinal, and also has a noun for a thousand things: ca "mil" and "miler".
+    thousand_noun_and_cardinal: bool = False
     # Values whose ordinal has a bound form for compounds: in ar "الحادي
     # عشر" is the 11th, so "الأول" (1st) starts no compound.
     bound_ordinal_values: frozenset[str] = frozenset()
@@ -1394,6 +1396,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words=frozenset(ambiguous_words),
         written_scales=frozenset(e.exponent for w in written for e in readings.get(w, ()) if e.role in SCALE_ROLES),
         dual_scales=frozenset(e.exponent for es in readings.values() for e in es if e.role in SCALE_ROLES and e.count == "2"),
+        thousand_noun_and_cardinal={"scale_noun", "scale_numeral"} <= {
+            e.role for es in readings.values() for e in es if e.exponent == 3 and not e.ordinal},
         bound_ordinal_values=frozenset(e.value for es in readings.values() for e in es
                                        if e.role == "ordinal" and e.bound),
         script=script,
