@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.5a1](https://github.com/TigreGotico/numtag/tree/5.2.5a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a2...5.2.5a1)
+
+**Merged pull requests:**
+
+- fix: read each count in digits before 兆 and 京 in Japanese and Chinese [\#1046](https://github.com/TigreGotico/numtag/pull/1046) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.4a2](https://github.com/TigreGotico/numtag/tree/5.2.4a2) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a1...5.2.4a2)
@@ -707,10 +715,6 @@
 ## [4.14.1a1](https://github.com/TigreGotico/numtag/tree/4.14.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.0a1...4.14.1a1)
-
-**Merged pull requests:**
-
-- fix\(hu\): write the ordinal of 0, ordinals to 10^18, and part words above ten [\#809](https://github.com/TigreGotico/numtag/pull/809) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.14.0a1](https://github.com/TigreGotico/numtag/tree/4.14.0a1) (2026-12-11)
 
