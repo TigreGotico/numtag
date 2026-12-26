@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF bg renders 10^9 as \"един милиард\" and 10^12 as \"един трилион\": Bulgarian names 10^9 \"милиард\" and counts the -illions in the short scale."},
     "group_mark": {"value": " ", "source": "CLDR common/main/bg.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
@@ -599,7 +599,14 @@
     {"word": "во", "role": "ordinal_suffix", "gender": "neuter", "source": "CLDR RBNF bg, the %digits-ordinal rule sets: \"$(ordinal,one{ви}two{ри}few{ти}other{и})$\" (masculine), \"$(ordinal,one{ва}two{ра}few{та}other{а})$\" (feminine) and \"$(ordinal,one{во}two{ро}few{то}other{о})$\" (neuter)."},
     {"word": "ро", "role": "ordinal_suffix", "gender": "neuter", "source": "CLDR RBNF bg, the %digits-ordinal rule sets: \"$(ordinal,one{ви}two{ри}few{ти}other{и})$\" (masculine), \"$(ordinal,one{ва}two{ра}few{та}other{а})$\" (feminine) and \"$(ordinal,one{во}two{ро}few{то}other{о})$\" (neuter)."},
     {"word": "то", "role": "ordinal_suffix", "gender": "neuter", "source": "CLDR RBNF bg, the %digits-ordinal rule sets: \"$(ordinal,one{ви}two{ри}few{ти}other{и})$\" (masculine), \"$(ordinal,one{ва}two{ра}few{та}other{а})$\" (feminine) and \"$(ordinal,one{во}two{ро}few{то}other{о})$\" (neuter)."},
-    {"word": "о", "role": "ordinal_suffix", "gender": "neuter", "source": "CLDR RBNF bg, the %digits-ordinal rule sets: \"$(ordinal,one{ви}two{ри}few{ти}other{и})$\" (masculine), \"$(ordinal,one{ва}two{ра}few{та}other{а})$\" (feminine) and \"$(ordinal,one{во}two{ро}few{то}other{о})$\" (neuter)."}
+    {"word": "о", "role": "ordinal_suffix", "gender": "neuter", "source": "CLDR RBNF bg, the %digits-ordinal rule sets: \"$(ordinal,one{ви}two{ри}few{ти}other{и})$\" (masculine), \"$(ordinal,one{ва}two{ра}few{та}other{а})$\" (feminine) and \"$(ordinal,one{во}two{ро}few{то}other{о})$\" (neuter)."},
+    {"word": "хил.", "role": "scale_abbreviation", "value": "хиляди", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 хил.\" for 10^3."},
+    {"word": "млн.", "role": "scale_abbreviation", "value": "милиона", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млн.\" for 10^6."},
+    {"word": "млн", "role": "scale_abbreviation", "value": "милиона", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млн.\" for 10^6. The form with no period is structural."},
+    {"word": "млрд.", "role": "scale_abbreviation", "value": "милиарда", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млрд.\" for 10^9."},
+    {"word": "млрд", "role": "scale_abbreviation", "value": "милиарда", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 млрд.\" for 10^9. The form with no period is structural."},
+    {"word": "трлн.", "role": "scale_abbreviation", "value": "трилиона", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 трлн.\" for 10^12."},
+    {"word": "трлн", "role": "scale_abbreviation", "value": "трилиона", "source": "Unicode CLDR 47, the short compact decimal of bg (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 трлн.\" for 10^12. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF bg (common/rbnf/bg.xml, unicode-org/cldr c0b65ae; scripts/cldr/bg.xml); ИБЕ БАН, Езикови справки, «Числителни имена» (Papers/Languages/Slavic/Bulgarian/ibl_ezikovi_spravki_chislitelni_p1.txt); ИБЕ БАН, Езикови справки, «Числителни имена», page 2 (Papers/Languages/Slavic/Bulgarian/ibl_ezikovi_spravki_chislitelni_p2.txt); bg.wikipedia, «Числително име» (Papers/Languages/Slavic/Bulgarian/bgwiki_chislitelno_ime.txt). Bulgarian counts in the short scale: «милиард» for 10^9, «трилион» for 10^12, «квадрилион» for 10^15.",

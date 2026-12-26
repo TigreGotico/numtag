@@ -59,10 +59,10 @@ The low score needs a word after the article. An article before punctuation or a
 
 > DPD "uno, una" 1.1: "Como determinante, toma la forma un ante sustantivos masculinos, los preceda inmediatamente o no"; 2.2: "Es incorrecta la apócope de uno y sus compuestos cuando no van antepuestos a un sustantivo"
 
-Before a lone word with a second meaning, the article also gets the low score. Catalan "nou" is nine and "new", and "un nou enregistrament" is "a new recording". The word keeps its own score 0.4.
+Before a lone word with a second meaning, the article also gets the low score. Catalan "nou" is nine and "new", and "un nou prosèlit" is "a new convert". The word keeps its own score 0.4.
 
 ```python
->>> read("Inicia un nou enregistrament.", "ca")
+>>> read("Hem fet un nou prosèlit.", "ca")
 [('un', '1', 0.3), ('nou', '9', 0.4)]
 ```
 
@@ -118,13 +118,15 @@ The lexicon can hold cues on the words next to a lone word (see [the lexicon for
 [('segundo', '2', 0.4)]
 ```
 
-A word before the homograph can also make the reading clear when it agrees only with the number. In Catalan, the adjective "nou" ("new") is "noves" after "les" and "nous" after "els", so "a les nou" is nine o'clock. After "el", "nou" can also be "the new one".
+A word before the homograph can also make the reading clear when it agrees only with the number. In Catalan, the adjective "nou" ("new") is "noves" after "les" and "nous" after "els", so "a les nou" is nine o'clock. After "el", "nou" can also be "the new one". Nine counts a plural noun, so between a singular determiner and a singular noun of the lexicon, "nou" is no number.
 
 ```python
 >>> read("Avisa'm a les nou del matí.", "ca")
 [('nou', '9', 1.0)]
 >>> read("Ha arribat el nou.", "ca")
 [('nou', '9', 0.4)]
+>>> read("Obre el nou missatge.", "ca")
+[]
 ```
 
 A word next to the homograph can also make the other meaning likely. Hungarian "hat" is six and the verb "to take effect". The verb ends a clause ("A gyógyszer nem hat."). It also follows "nem" ("not") and stands before the -ra pronoun of what it acts on ("hat rám"). There "hat" gives 0.4.

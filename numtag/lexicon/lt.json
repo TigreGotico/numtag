@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "short",
@@ -3755,8 +3755,16 @@
    "word": "keliolika",
    "role": "vague_quantifier",
    "source": "Vikipedija (lt), \"Skaitvardis\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/ltwp-skaitvardis.txt): \"Nuo 11 iki 19 ir įvardyje keliolika galininko linksnyje nerašoma nosinė. Pvz.: Pirkau trylika knygų, devyniolika sąsiuvinių ir keliolika pieštukų.\""
-  }
- ],
+  },
+    {"word": "tūkst.", "role": "scale_abbreviation", "value": "tūkstančių", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3."},
+    {"word": "tūkst", "role": "scale_abbreviation", "value": "tūkstančių", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3. The form with no period is structural."},
+    {"word": "mln.", "role": "scale_abbreviation", "value": "milijonų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln.\" for 10^6."},
+    {"word": "mln", "role": "scale_abbreviation", "value": "milijonų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mln.\" for 10^6. The form with no period is structural."},
+    {"word": "mlrd.", "role": "scale_abbreviation", "value": "milijardų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mlrd.\" for 10^9."},
+    {"word": "mlrd", "role": "scale_abbreviation", "value": "milijardų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mlrd.\" for 10^9. The form with no period is structural."},
+    {"word": "trln.", "role": "scale_abbreviation", "value": "trilijonų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 trln.\" for 10^12."},
+    {"word": "trln", "role": "scale_abbreviation", "value": "trilijonų", "source": "Unicode CLDR 47, the short compact decimal of lt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 trln.\" for 10^12. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF lt.xml (CLDR version 48) (scripts/cldr/lt.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {

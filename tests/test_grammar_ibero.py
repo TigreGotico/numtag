@@ -375,8 +375,8 @@ class TestCatalan(unittest.TestCase):
         self.assertEqual(sure("Ha arribat el nou.", "ca"), [("nou", "9", 0.4)])
 
     def test_un_before_nou_is_the_article(self):
-        # "un nou" is no number: "un" is the article of "nou" ("new") and its noun
-        self.assertEqual(sure("inicia un nou enregistrament d'àudio", "ca"), [("un", "1", 0.3), ("nou", "9", 0.4)])
+        # "un" is the article of "nou" ("new") and its noun; "nou" is no number before a noun of cue_singular_noun
+        self.assertEqual(sure("inicia un nou enregistrament d'àudio", "ca"), [("un", "1", 0.3)])
         self.assertEqual(sure("Ja hem fet un nou prosèlit.", "ca"), [("un", "1", 0.3), ("nou", "9", 0.4)])
         # "un" before a whole number keeps its reading
         self.assertEqual(sure("un milió", "ca"), [("un milió", "1000000", 1.0)])

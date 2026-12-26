@@ -258,7 +258,7 @@ def test_a_common_word_is_no_number(text):
 
 # 표준국어대사전: «이만»2 "이 정도로 하고.", «백일»2 "백 번째 되는 날", «이천»5 and «사천»5 are cities, «이백»2 is a poet, «오만»1
 # "매우 종류가 많은", «천만» in "천만 다행"; 일만 is also "only work", and 이 after a number is also the particle.
-@pytest.mark.parametrize("text", ["이만 갈게요", "일만 하지 마", "백일 잔치", "이천 시청", "사천 요리", "이백 시인", "오만 가지", "천만 다행",
+@pytest.mark.parametrize("text", ["이만 먹자", "일만 하지 마", "백일 잔치", "이천 시청", "사천 요리", "이백 시인", "오만 가지", "천만 다행",
                                   "구조", "천사", "열"])
 def test_a_number_that_is_also_a_common_word_is_not_sure(text):
     assert [m[2] for m in sure(text, "ko")] == [0.4]

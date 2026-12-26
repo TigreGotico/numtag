@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "long", "source": "CLDR 48 RBNF (ICU 78) ro %spellout-cardinal-masculine: \"1000000000: <%spellout-cardinal-neuter< miliard;\", \"1000000000000: <%spellout-cardinal-neuter< bilion;\": Romanian counts in the long scale.; DEX '09, \"bilion\": \"Număr egal cu o mie de miliarde sau (în unele țări) cu un miliard.\"; the first sense, 10^12, is the long scale."},
     "group_mark": {"value": ".", "source": "CLDR 48 ro number symbols (ICU 78 formats 1234567.5 as \"1.234.567,5\"): the dot groups digits."},
@@ -217,7 +217,10 @@
     {"word": "milionulea", "role": "ordinal_scale", "value": "milion", "gender": "masculine", "source": "Wikipedia (ro), \"Numeral\": \"numeralele ordinale se formează din articolul posesiv al + numeralul cardinal corespunzător + articolul hotărât -le + particula -a [...] al douăzecilea – a douăzecea, al doilea (rând), a doua (încercare) [...] al o sută douăzeci și unulea (stâlp)\"; only the last word is ordinal. The article \"al\" or \"a\" stays outside the number, as in the digit form \"al 2-lea\"."},
     {"word": "milioana", "role": "ordinal_scale", "value": "milion", "gender": "feminine", "after_article": true, "source": "Wikipedia (ro), \"Numeral\": \"numeralele ordinale se formează din articolul posesiv al + numeralul cardinal corespunzător + articolul hotărât -le + particula -a [...] al douăzecilea – a douăzecea, al doilea (rând), a doua (încercare) [...] al o sută douăzeci și unulea (stâlp)\"; only the last word is ordinal. The article \"al\" or \"a\" stays outside the number, as in the digit form \"al 2-lea\". The feminine form is \"a\" + cardinal + \"-a\" (\"a doua (încercare)\"), so it reads as an ordinal only after \"a\": \"noua clădire\" is \"the new building\" (DEX '09, \"nou\"), and \"mia\" is also the 1000-lei note (MDA2, \"mie\": \"10 sf Monedă sau bancnotă de 1000 lei\")."},
     {"word": "-lea", "role": "ordinal_suffix", "gender": "masculine", "source": "DOOM 3, \"doilea\": \"num. m., f. a doua; al Il-lea/al 2-lea, a II-a/a 2-a\"."},
-    {"word": "-a", "role": "ordinal_suffix", "gender": "feminine", "source": "DOOM 3, \"doilea\": \"num. m., f. a doua; al Il-lea/al 2-lea, a II-a/a 2-a\"."}
+    {"word": "-a", "role": "ordinal_suffix", "gender": "feminine", "source": "DOOM 3, \"doilea\": \"num. m., f. a doua; al Il-lea/al 2-lea, a II-a/a 2-a\"."},
+    {"word": "mil.", "role": "scale_abbreviation", "value": "milioane", "source": "Unicode CLDR 47, the short compact decimal of ro (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mil.\" for 10^6."},
+    {"word": "mld.", "role": "scale_abbreviation", "value": "miliarde", "source": "Unicode CLDR 47, the short compact decimal of ro (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miliarde", "source": "Unicode CLDR 47, the short compact decimal of ro (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mld.\" for 10^9. The form with no period is structural."}
   ],
   "writer": {
     "source": "CLDR RBNF ro (common/rbnf/ro.xml as shipped in unicode-rbnf 2.5.1). Romanian counts in the long scale of this lexicon: \"miliard\" for 10^9, \"bilion\" for 10^12. DOOM 3 (2021), as quoted by dexonline gives \"bilion (un miliard, o mie de miliarde) (rar)\", so 10^12 is SILVER.",

@@ -30,11 +30,11 @@ numtag finds every number in a text and returns one mention per number. A mentio
 | `numtag/neighbours.json` | The lexicon of another language that a language with no lexicon reads, with its source |
 | `scripts/regen.py` | Rebuilds every generated file, or lists the stale ones with `--check` |
 | `scripts/writer_<lang>.py` | The script that writes the `writer` block of a language |
-| `scripts/writer_rbnf.py`, `scripts/cldr/` | The generator of the writer-only lexicons and the CLDR RBNF files that it reads. Only the scripts read the XML |
+| `scripts/writer_rbnf.py`, `scripts/cldr/` | The generator of the writer-only lexicons and of the `writer` block of some lexicons with a reader, and the CLDR RBNF files that it reads. Only the scripts read the XML |
 | `numtag/lexicon.schema.json` | The JSON Schema of a lexicon. [docs/lexicon-format.md](docs/lexicon-format.md) specifies the format |
-| `tests/gold/<lang>.jsonl` | Gold rows of real sentences, one file per lexicon |
+| `tests/gold/<lang>.jsonl` | Gold rows of real sentences, typed by hand, one file for each language that has them. A regional or writer-only lexicon can have none |
 | `tests/gold_floor.json` | The lowest accepted gold score of each language |
-| `tests/golden/readings.jsonl.gz` | Every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes it |
+| `tests/golden/readings.jsonl.gz` | A golden file is written by a script, and a gold file by hand. This one holds every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes it |
 | `tests/golden/onp-writers.jsonl.gz` | What the ovos-number-parser writers said, row by row. `tests/golden_writers.py` compares the rows with `numtag.spell` |
 | `tests/golden/onp-writers-allow/<lang>.json` | The rows where the stored words are a known defect, each with a source |
 | `tests/consumers/` | The readings that each consumer of numtag depends on |
@@ -65,7 +65,7 @@ The full suite takes several minutes. `tests/test_docs.py` runs every example in
 4. A reading rule has its example and its source in [docs/reading-rules.md](docs/reading-rules.md), or on a page of `docs/languages/` when it holds in one language. [docs/rulings.md](docs/rulings.md) lists where each rule is.
 5. A gold value comes from hand arithmetic or a quoted source, never from a run of numtag or another parser ([adding-a-language.md](docs/adding-a-language.md#gold-rows)).
 6. A value is a canonical digit string ([values.md](docs/values.md)).
-7. A lexicon with a reader has a floor in `tests/gold_floor.json` and at least 150 gold rows. Its grammar tests fail before the change and pass after it. Two kinds of lexicon have no gold rows. The rows of `tests/golden/onp-writers.jsonl.gz` and the tests of its rules check a writer-only lexicon. Cited tests, typed by hand, check every word of a lexicon that only `extends` another one, such as `ca-ES-valencia`, `apc` or `arz`.
+7. A new reader needs at least 150 gold rows, a floor in `tests/gold_floor.json`, and grammar tests that fail before the change and pass after it. Some older gold sets are smaller. Two kinds of lexicon need no gold rows. For a writer-only lexicon, the rows of `tests/golden/onp-writers.jsonl.gz` and the tests of its rules are the check. For a lexicon that only `extends` another one, such as `ca-ES-valencia`, `apc` or `arz`, cited tests, typed by hand, check every word that it adds.
 8. Every example in the docs runs as a test and shows the output it gives.
 9. `numtag/version.py` is never edited by hand. The release workflow bumps it from the conventional-commit prefix.
 10. The docs show correct behaviour only. A defect does not go in the prose. It goes in a strict xfail whose reason names its open issue (`reason="#<issue>: ..."`). `python scripts/known_defects.py` writes each xfail to `docs/known-defects.md`.

@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field, fields, replace
 from enum import Enum
@@ -33,11 +34,11 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 42
+FORMAT_VERSION = 44
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # The cue classes that need no word list.
-BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@end")
+BUILTIN_CLASSES = ("@number", "@article", "@ordinal", "@word", "@end")
 
 
 class UnsupportedLanguageError(ValueError):
@@ -95,11 +96,23 @@ class Cue:
     folded words or built-in ``@`` classes. A ``next`` item may also be a pair
     (members, word): one or more members, then the word. None matches any word.
     A ``starts`` cue decides the word only where it starts a longer number,
-    and the other cues only a lone word."""
+    and the other cues only a lone word. ``words`` holds the forms of the entry
+    that the cue decides, and None is every form."""
     prev: frozenset[str] | None
     next: frozenset | None
     then: str
     starts: bool = False
+    words: frozenset[str] | None = None
+
+
+@dataclass(frozen=True)
+class ScaleAbbreviation:
+    """A short scale word: ``word`` as its source writes it, and the scale word ``named`` that it stands for. In another
+    case it reads only beside a currency sign: "$3BN", but "2 BN" is a battalion."""
+    word: str
+    named: str
+    # It reads only with a currency sign beside it or beside its digits: "£3m", not "3m".
+    beside_currency: bool = False
 
 
 @dataclass(frozen=True)
@@ -555,6 +568,8 @@ class Lexicon:
     # folded words of each phrase, and whether the phrase is also an ordinary
     # noun or adverb.
     vague_quantifiers: dict[tuple[str, ...], bool] = field(default_factory=dict)
+    # The short scale words that read behind digits ("Mio." in "3 Mio."), by their folded form.
+    scale_abbreviations: dict[str, tuple[ScaleAbbreviation, ...]] = field(default_factory=dict)
     # "how" in "how many": the folded words that, right before a vague phrase,
     # make it no vague quantity.
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = field(default_factory=dict)
@@ -709,6 +724,7 @@ class Lexicon:
             return True
         readings = () if token.is_digits else self.readings.get(token.norm, ())
         return ("@article" in words and token.norm in self.articles
+                or "@word" in words and not (token.is_digits or readings or token.norm in self.articles)
                 or "@ordinal" in words and any(e.ordinal or e.role == "ordinal" for e in readings)
                 or "@number" in words and (token.is_digits or token.norm not in self.articles and any(
                     e.role in CARDINAL_ROLES and not e.ordinal and not e.ambiguous for e in readings)))
@@ -948,6 +964,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
+    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency")),
     "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
@@ -956,7 +973,7 @@ ENTRY_KEYS = {
 CUED_WORDS = {"unspaced_cued_word": ("number", "word"), "cued_number": ("number", "word"),
               **dict.fromkeys(("homograph_number", "homograph_ending"), ("number", "word", "homograph"))}
 CUED_WORD_CUE_KEYS = frozenset(("prev", "next", "then", "source", "words"))
-CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts"))
+CUE_KEYS = frozenset(("prev", "next", "then", "source", "starts", "words"))
 
 
 def _refuse(lang: str, where: str, found, allowed) -> None:
@@ -1252,7 +1269,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
     def cues(spec: dict, weak: bool) -> tuple[Cue, ...]:
         """The cues of ``context``, then those of the older keys. A form
         outside ``weak_forms`` takes no ``weak_after`` or ``weak_before`` cue."""
-        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"], c.get("starts", False))
+        found = [Cue(side(c.get("prev")), side(c.get("next")), c["then"], c.get("starts", False),
+                     frozenset(w.casefold() for w in c["words"]) if "words" in c else None)
                  for c in spec.get("context", ())]
         if "number_after" in spec:
             found.append(Cue(side(spec["number_after"]), None, "number"))
@@ -1270,6 +1288,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 for w in words[name]}
 
     vague_quantifiers: dict[tuple[str, ...], bool] = {}
+    abbreviations: defaultdict[str, list[ScaleAbbreviation]] = defaultdict(list)
     vague_not_after: dict[tuple[str, ...], frozenset[str]] = {}
     vague_silent: set[tuple[str, ...]] = set()
 
@@ -1278,18 +1297,25 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ambiguous_words.update(ambiguous)
         weak = {w.casefold() for w in spec.get("weak_forms", [])}
         all_cues, strong_cues = cues(spec, True), cues(spec, False)
-        for word, ordinal, final, fraction_case in _forms(spec, inflection, suffix_ends):
+        forms = _forms(spec, inflection, suffix_ends)
+        cued = {w for cue in all_cues for w in cue.words or ()}
+        if unknown := sorted(cued - {form[0] for form in forms}):
+            raise ValueError(f"{lang}: the cue words {', '.join(map(repr, unknown))} are no forms of entry {spec['word']!r}")
+        for word, ordinal, final, fraction_case in forms:
             reading = replace(entry, ordinal=ordinal, final=final, fraction_case=fraction_case,
                               ambiguous=entry.ambiguous or word in ambiguous, context=all_cues)
             if weak and word not in weak:
                 # "hatkor" (at six) is no verb form: the weak cues hold for "hat" only
                 reading = replace(reading, weak_at_end=False, joined_count=False, context=strong_cues)
+            if cued:
+                reading = replace(reading, context=tuple(
+                    cue for cue in reading.context if cue.words is None or word in cue.words))
             for form in sorted(script.lexicon_forms(word)):
                 readings.setdefault(fold(form), []).append(reading)
 
-    # Ordinal scale words and denominators that name a scale word ("scale_of")
-    # come last: each takes its power of ten from the cardinal scale word.
-    entries = sorted(data["entries"], key=lambda e: e["role"] == "ordinal_scale" or "scale_of" in e)
+    # Ordinal and short scale words, and denominators that name a scale word ("scale_of"),
+    # come last: each needs the cardinal scale word.
+    entries = sorted(data["entries"], key=lambda e: e["role"] in ("ordinal_scale", "scale_abbreviation") or "scale_of" in e)
     for spec in entries:
         role = spec["role"]
         facts = {key: frozenset(value) if isinstance(value, list) else value
@@ -1324,6 +1350,11 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
                 suffix_after[fold(spec["word"])] = frozenset(spec["after"])
             if spec.get("cased", False):
                 suffix_cased[fold(spec["word"])] = spec["word"]
+        elif role == "scale_abbreviation":
+            if not any(e.role in ("scale_numeral", "scale_noun") for e in readings.get(fold(script.fold(spec["value"])), ())):
+                raise ValueError(f"{lang}: {spec['word']!r} names {spec['value']!r}, which is no scale word")
+            abbreviations[fold(script.fold(spec["word"]))].append(ScaleAbbreviation(
+                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False)))
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
@@ -1355,6 +1386,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         inverted_tens=Joiner(settings["inverted_tens"]) if settings["inverted_tens"] else None,
         phrases=frozenset(tuple(w.split("-")) for w in readings if "-" in w),
         vague_quantifiers=vague_quantifiers,
+        scale_abbreviations={word: tuple(forms) for word, forms in abbreviations.items()},
         vague_not_after=vague_not_after,
         vague_silent=frozenset(vague_silent),
         compounds=frozenset(w for w in readings if COMPOUND_MARK.search(w)),

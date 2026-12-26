@@ -199,12 +199,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 41, 0, "42", None):
+        for version in (25, 43, 0, "44", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 42"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 44"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_required_key_is_refused_by_name(self):
@@ -600,7 +600,7 @@ class TestRevision(unittest.TestCase):
                   "settings": {**base["settings"], **derived["settings"]},
                   "words": {**base["words"], **derived.get("words", {})},
                   "inflection": {},
-                  "entries": base["entries"],
+                  "entries": base["entries"] + derived["entries"],
                   "writer": derived["writer"]}
         self.assertEqual(numtag.revision("pt-BR"), self.sha256(merged))
 

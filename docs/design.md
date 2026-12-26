@@ -61,13 +61,13 @@ flowchart TD
 
 `tokenize.tokenize` splits the text into words and digit strings. Each token keeps its character offsets and its gap, which is the text between it and the token before it. Punctuation is never a token. It shows only in the gaps.
 
-A digit string keeps its group and decimal marks ("1.000.000,5") and its ordinal suffix ("21st"). A minus sign belongs to it only at the start of a word, so "-5" is negative and "5-7" is two numbers.
+A digit string keeps its group and decimal marks ("1.000.000,5") and its ordinal suffix ("21st"). A minus sign belongs to it only at the start of a word, so "-5" is negative and "5-7" is two numbers. The sign negates the whole number that the digits start: "-2 milhões e meio" is -2500000. A signed digit string never stands inside a number: "2 milhões e -500 mil" is 2000000 and -500000.
 
 These pieces of a text give no token:
 
 | Case | Example | Reason |
 |---|---|---|
-| Digits glued to the end of a word | "mp3" | part of a name |
+| Digits glued to the end of a word, with the exceptions below | "mp3" | part of a name |
 | A digit string in digits that the lexicon does not read | "٣" in a Portuguese text | The setting `native_digits` lists the digits of the language. The option `native_digits` of `tag_numbers` also reads the Arabic-Indic digits in every language. |
 | A number in E notation | "2.5e-3" | It is no 2.5 and no 3. |
 | A word of the list `abbreviation` with a period and no sentence end after it | "dez." in "3 dez. 2025" | an abbreviation |
@@ -79,6 +79,21 @@ These pieces of a text give no token:
 ...     return [(m.text, m.value) for m in tag_numbers(text, lang)]
 >>> read("Ouviu o mp3 três vezes na segunda-feira, de 5-7 de março.")
 [('três', '3'), ('5', '5'), ('7', '7')]
+>>> read("-2 milhões e meio"), read("2 milhões e -500 mil")
+([('-2 milhões e meio', '-2500000')], [('2 milhões', '2000000'), ('-500 mil', '-500000')])
+```
+
+`tokenize._links_digits` decides when digits glued to a word are a number:
+
+| Digits after | Example |
+|---|---|
+| A joiner or an article that is written with the next word | ar "و500" is 500, mt "fl-1964" is 1964 |
+| A letter, in a text with no spaces | ja "第3章" is 3 |
+| A scale word, in a language that writes them together | ko "1만5천" is 15000 |
+
+```python
+>>> [read(text, lang) for text, lang in (("و500", "ar"), ("fl-1964", "mt"), ("第3章", "ja"), ("1만5천", "ko"))]
+[[('500', '500')], [('1964', '1964')], [('第3', '3')], [('1만5천', '15000')]]
 ```
 
 A lexicon can tell the tokenizer to split a word further:
@@ -106,13 +121,18 @@ A part of a word is `glued` to the part before it. A number never starts or ends
 
 ### Runs
 
-A run is a stretch of tokens with only spaces or hyphens between them. A number never crosses punctuation, so `tagger._runs` cuts the tokens into runs and each run is read on its own. Two marks can stand inside a run. One is a comma between two classes of one number, where the setting `comma_between_classes` allows it. The other is the period between a clock word and its digits. The clock word then shows that da "kl. 14.30" is a time and no number.
+A run is a stretch of tokens with only spaces or hyphens between them. A number never crosses punctuation, so `tagger._runs` cuts the tokens into runs and each run is read on its own. Two marks can stand inside a run. One is a comma between two classes of one number, where the setting `comma_between_classes` allows it. The other is the period between a clock word and its digits. The clock word decides where the digits alone read as a decimal: da "Pris 0.30" is 0.3, and "kl. 0.30" is a time and no number.
 
 ```python
 >>> read("Vieram três, quatro e cinco.")
 [('três', '3'), ('quatro', '4'), ('cinco', '5')]
 >>> read("Custou dois milhões, duzentos e trinta e seis mil euros.")
 [('dois milhões, duzentos e trinta e seis mil', '2236000')]
+```
+
+```python
+>>> read("Pris 0.30", "da"), read("kl. 0.30", "da")
+([('0.30', '0.3')], [])
 ```
 
 ### The grammar
@@ -148,15 +168,18 @@ Two rules end the first number before its longest reading:
 | Function | The question |
 |---|---|
 | `lexicon.Lexicon.name_at` | Does a name that holds a number word start here? fa "سه شنبه" is Tuesday. |
-| `tagger._is_minus` | Is this a minus word that starts a number? |
+| `tagger._full_years` | Is this the word "full" before an age? ko "만 서른 살" is 30 full years. |
+| `tagger._is_minus` | Is this a minus word that starts a number? A word of `minus_alone`, such as sw "kasoro", does so only when the number is the whole text. |
 | `tagger._longest_number` | Which reading is the longest one that ends at the end of a word? |
 | `tagger._part_of_a_fraction` | Is the word a number only inside a larger fraction? |
 | `tagger._part_of_vague` | Is the number part of a vague quantity? tr "birkaç on bin" is "some tens of thousands". |
 | `tagger._starts_after_a_word` | Is the first word no number, so that the number starts after it? |
 | `tagger._percent_word` | Is this the "cento" of "por cento"? |
 | `tagger._not_a_single` | Is this the word for one after a negative particle? ru "ни одного" is "not a single one". |
-| `tagger._verdict` | What do the cues of the lexicon say about the words before and after? |
-| `tagger._reason` | Is the number sure? If not, is it an article or a homograph? |
+| `tagger._verdict` | What do the [cues](lexicon-format.md#context-cues) of the lexicon say about the words before and after? |
+| `tagger._reason` | Is the number sure? If not, is it an article or a [homograph](confidence-and-homographs.md)? |
+
+Beside `tagger._not_a_single` stands one more question, with no function of its own. Is the word right after a sure cardinal the noun that the cardinal counts? The list `noun_after_count` holds such words: hu "öt hét" is five weeks, so it is only 5, and "hét" alone is 7.
 
 `tagger._mention` then makes the mention. The kind comes from the parse and the value, and the form from the tokens. The gender comes from the last word that shows one. The confidence comes from the reason, and the number scale from the scale words.
 

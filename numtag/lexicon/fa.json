@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "settings": {
     "compound_at_word_chars": {"value": true, "source": "Academy of Persian Language and Literature, «دستور خط فارسی» (2022), rule 10: «دوهزار», «یازده‌هزار», «یک‌میلیون», «یک‌چهارم», «دوپنجم»; Virastaran, «عددنویسی»: «بیست‌ویکم», «سی‌وششمین»."},
     "zero_counts_parts": {"value": true, "source": "CLDR RBNF, common/rbnf/fa.xml (unicode-org/cldr, cldrVersion 50): \"0: صفر;\". structural: a part word after «صفر» names zero parts, as after any other count."},

@@ -91,13 +91,13 @@ The end of a number word can also be a common word, and the lexicon decides it b
 
 Before an age, "만" is the word for full years: "만 18세" holds only 18, "만 이십 세" only 20 and "만 5세" only 5. "만 이십 명" is 10020 people, and "만 오천 살" is 15000 years, because no age reaches 1000. A noun that starts with a scale word and stands after digits is no scale word: "3조건" (three conditions) holds 3.
 
-"백", "천" and "만" alone are numbers. Before a unit noun of 한글 맞춤법 제43항 ("원", "명", "번") the confidence is 1.0. Elsewhere it is 0.4, with the reason `homograph`.
+"백", "천" and "만" alone are numbers. Before a unit noun of 한글 맞춤법 제43항 ("원", "명", "번") the confidence is 1.0. Elsewhere it is 0.4, with the reason `homograph`. "만" is also the particle "only": between a word and a verb such as "틀어줘" (play), it is no number ("음악 만 틀어줘"). "이만" before a verb that ends the talk ("이만 갈게요") is no number.
 
 ```python
 >>> [(m.text, m.value, m.confidence) for m in tag_numbers("만 원", "ko")]
 [('만', '10000', 1.0)]
->>> [(m.text, m.value, m.confidence) for m in tag_numbers("이만 갈게요", "ko")]
-[('이만', '20000', 0.4)]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers("백일 잔치", "ko")]
+[('백일', '101', 0.4)]
 >>> tag_numbers("구조 헬기", "ko")
 []
 >>> tag_numbers("이 사람", "ko")

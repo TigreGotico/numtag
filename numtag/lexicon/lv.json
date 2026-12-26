@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "short",
@@ -241,6 +241,11 @@
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"viens ‘one’\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\". «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
    "context": [
     {
+     "next": ["otru", "otram", "otrai"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    },
+    {
      "prev": [
       "@million_accusative"
      ],
@@ -264,6 +269,11 @@
    "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the masculine dative. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
    "context": [
     {
+     "next": ["otru", "otram", "otrai"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    },
+    {
      "prev": [
       "@million_accusative"
      ],
@@ -286,6 +296,11 @@
    ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vien-s ‘one’ (M NOM SG), vien-a (F NOM SG)\". Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the form is the feminine nominative and the masculine genitive, so the entry names no gender. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
    "context": [
+    {
+     "next": ["otru", "otram", "otrai"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    },
     {
      "prev": [
       "@million_accusative"
@@ -354,6 +369,11 @@
    "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": the feminine genitive. «viens pats» means alone: the same page, \"Viens pats kolokācija — pastiprina individuālas darbības vai stāvokļa nozīmi\". Tēzaurs.lv, \"pats\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pats.txt): \"Nom. pats paši Ģen. paša pašu Dat. pašam pašiem Akuz. pašu pašus Lok. pašā pašos\" and \"Nom. pati pašas Ģen. pašas pašu Dat. pašai pašām Akuz. pašu pašas Lok. pašā pašās\": the pronoun declines with the numeral.",
    "context": [
     {
+     "next": ["otru", "otram", "otrai"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    },
+    {
      "prev": [
       "@million_accusative"
      ],
@@ -396,6 +416,11 @@
    "ambiguous": true,
    "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt): \"Nom. viens vieni Ģen. viena vienu Dat. vienam vieniem Akuz. vienu vienus Lok. vienā vienos\" for the masculine, and for the feminine \"viena vienas vienas vienu vienai vienām vienu vienas vienā vienās\": a plural form. Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Atsevišķos gadījumos viens tiek lietots arī daudzskaitlī, piem., Vieni bija par, otri – pret\": the plural also means «some». Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 176 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vieni prieki ‘nothing but delights’\". So the form is ambiguous.",
    "context": [
+    {
+     "next": ["otru", "otram", "otrai"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    },
     {
      "prev": [
       "@million_accusative"
@@ -2534,6 +2559,14 @@
     "otrai",
     "otrām"
    ],
+   "context": [
+    {
+     "words": ["otru", "otram", "otrai"],
+     "prev": ["viens", "viena", "vieni", "vienas", "vienam"],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"viens\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_viens.txt), 9.1: \"Savienojumos \"viens otru\", \"viens pēc otra\", \"viens pār otru\" [...] lieto, lai norādītu uz (kā) secību, savstarpēju sakaru.\": each other."
+    }
+   ],
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"otrais,-ā ‘the second’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"2. \", \"otrais\". Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"indefinite ordinals are sometimes still used in colloquial speech, dialects\", with \"otr-s ‘second’\". Tēzaurs.lv, \"otrais\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_otrais.txt): \"Nom. otrs otri Ģen. otra otru Dat. otram otriem Akuz. otru otrus Lok. otrā otros\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"Vieni bija par, otri – pret\": the indefinite form also means «the other», so the forms that only the indefinite declension makes are ambiguous."
   },
   {
@@ -3595,8 +3628,14 @@
    "role": "vague_quantifier",
    "ambiguous": true,
    "source": "Tēzaurs.lv, \"pāris\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_pāris2.txt): \"Divi, daži, nedaudzi.\", as in \"pāris lappušu\". The word is also the noun «pair»."
-  }
- ],
+  },
+    {"word": "tūkst.", "role": "scale_abbreviation", "value": "tūkstošu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3."},
+    {"word": "tūkst", "role": "scale_abbreviation", "value": "tūkstošu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 tūkst.\" for 10^3. The form with no period is structural."},
+    {"word": "milj.", "role": "scale_abbreviation", "value": "miljonu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 milj.\" for 10^6."},
+    {"word": "milj", "role": "scale_abbreviation", "value": "miljonu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 milj.\" for 10^6. The form with no period is structural."},
+    {"word": "mljrd.", "role": "scale_abbreviation", "value": "miljardu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mljrd.\" for 10^9."},
+    {"word": "mljrd", "role": "scale_abbreviation", "value": "miljardu", "source": "Unicode CLDR 47, the short compact decimal of lv (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mljrd.\" for 10^9. The form with no period is structural."}
+  ],
   "writer": {
     "source": "CLDR RBNF lv.xml (CLDR version 47) (scripts/cldr/lv.xml). The cardinal with no gender is the masculine, as %spellout-numbering reads it: \"0: =%spellout-cardinal-masculine=;\". The XML has no ordinal rule set. CLDR RBNF has no fraction rules, so the block has no fraction reading",
     "rulesets": {

@@ -1,10 +1,14 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "extends": "pt-PT",
   "settings": {
     "scale": {"value": "short", "source": "Priberam, \"bilião\", sense 2: \"[Brasil] Mil milhões (10^9)\": pt-BR counts in the short scale."},
     "space_groups": {"value": false, "source": "CLDR 49 numbers, pt (latn): \"'symbols-numberSystem-latn': { 'decimal': ',', 'group': '.'\": pt-BR groups digits with a dot (\"1.000.000\"). Structural, no external source: a space between digit strings separates two numbers."}
   },
+  "entries": [
+    {"word": "mi", "role": "scale_abbreviation", "value": "milhões", "beside_currency": true, "source": "Unicode CLDR 47, the short compact decimal of pt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mi\" for 10^6. With no currency sign \"mi\" is also the mile."},
+    {"word": "bi", "role": "scale_abbreviation", "value": "bilhões", "beside_currency": true, "source": "Unicode CLDR 47, the short compact decimal of pt (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bi\" for 10^9. With no currency sign \"bi\" is also a title won twice and a part of \"2.0 bi turbo\"."}
+  ],
   "writer": {
     "source": "CLDR 38 RBNF pt (common/rbnf/pt.xml as shipped in unicode-rbnf 2.5.1). Changed from it: the scale words past \"bilhão\" come from the scale_noun entries of this lexicon, and a quotient of a scale word reads up to 999999 (\"nove mil novecentos e noventa e nove milhões\") as ovos-number-parser 0.30.1a1 writes it, with no class \"mil milhões\" of its own. The \"e\" inside a count of millions above 999 is that of the cardinal: CETEMPúblico 2.0 (Papers/Languages/Portuguese/number-words/linguateca_cetempublico_mil_e_n_milhoes.txt) prints \"mil e quinhentos milhões de dólares\", and Cunha & Cintra, p. 387 (cunha_cintra_ngpc_p387_pdf420_conjuncao_e_cardinais.png), \"1800 = mil e oitocentos\". SILVER: \"mil e um milhões\" (1001 millions) follows the cardinal \"mil e um\"; no saved source prints the count of millions 1001 to 1099. The conjunction joins only the last class, when it is below 100 or a round hundred: Cunha & Cintra, Nova Gramática do Português Contemporâneo (1984), p. 372, «Não se emprega a conjunção entre os milhares e as centenas, salvo quando o número terminar numa centena com dois zeros», and Ciberdúvidas 34389 («mil e vinte», «mil e um»), as quoted in ovos-number-parser numbers_pt.py. 300th is \"trecentésimo\", the main entry of Priberam (\"tricentésimo\": «O mesmo que trecentésimo»). The count before an ordinal scale word is masculine in both genders (\"dois milésima\"), as ovos-number-parser writes it.",
     "rulesets": {

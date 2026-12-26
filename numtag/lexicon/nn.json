@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
  "settings": {
   "scale": {
    "value": "long",
@@ -873,8 +873,12 @@
   {"word": "trilliarddel", "role": "denominator", "value": "1000000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliarddel»"},
   {"word": "trilliarddelar", "role": "denominator", "value": "1000000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and the part ending, as for «million» and «milliard»; no saved text prints «trilliarddelar»"},
   {"word": "trilliondel", "role": "denominator", "value": "1000000000000000000", "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Nynorskordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
-  {"word": "trilliondelar", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Nynorskordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"}
- ],
+  {"word": "trilliondelar", "role": "denominator", "value": "1000000000000000000", "plural": true, "source": "SILVER: the part word of a scale word is the scale word and «del», as «milliondel» (Nynorskordboka, «milliondel»: a listed lemma); the scale words are those of this lexicon"},
+    {"word": "mill.", "role": "scale_abbreviation", "value": "millionar", "source": "Unicode CLDR 47, the short compact decimal of nn (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mill.\" for 10^6."},
+    {"word": "mrd.", "role": "scale_abbreviation", "value": "milliardar", "source": "Unicode CLDR 47, the short compact decimal of nn (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9."},
+    {"word": "mrd", "role": "scale_abbreviation", "value": "milliardar", "source": "Unicode CLDR 47, the short compact decimal of nn (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 mrd.\" for 10^9. The form with no period is structural."},
+    {"word": "bill.", "role": "scale_abbreviation", "value": "billionar", "source": "Unicode CLDR 47, the short compact decimal of nn (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 bill.\" for 10^12."}
+  ],
   "writer": {
     "source": "CLDR RBNF nn (common/rbnf/nn.xml as shipped in unicode-rbnf 2.5.1). Nynorsk counts in the long scale of this lexicon: \"milliard\" for 10^9, \"billion\" for 10^12. Nynorskordboka (ord.uib.no; Papers/Languages/Germanic/Norwegian Nynorsk/), «million»: \"grunntalet 1 000 000\", plural \"millionar\"; «milliard»: \"tusen millionar\", plural \"milliardar\"; «billion»: \"grunntalet 1 000 000 000 000\", \"ein million millionar\".",
     "rulesets": {

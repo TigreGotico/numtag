@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "long", "source": "CLDR 48 RBNF (ICU 78) it %spellout-cardinal-masculine: \"1000000000: un miliardo;\", \"1000000000000: un bilione;\": Italian counts in the long scale.; Treccani, \"bilione\": \"corrispondente a un milione di milioni, cioè a mille miliardi\"."},
     "group_mark": {"value": ".", "source": "CLDR 48 it number symbols (ICU 78 formats 1234567.5 as \"1.234.567,5\"): the dot groups digits."},
@@ -421,7 +421,12 @@
     {"word": "esimi", "role": "ordinal_ending", "gender": "masculine", "part": true, "source": "CLDR 48 RBNF (ICU 78) it %spellout-ordinal-masculine: \"20: vent>%%ordinal-esimo-with-i>;\", \"%%ordinal-esimo-with-i: 0: esimo;\", \"3: i­treesimo;\": \"-esimo\" after a cardinal makes it an ordinal (\"ventesimo\", \"ventitreesimo\").; Treccani, La grammatica italiana, \"Ordinali\": \"Da undicesimo in poi, invece, si formano con il suffisso -esimo aggiunto all’aggettivo numerale cardinale senza la vocale finale [...] Nei composti con tre la -e finale si conserva [...] Nei composti con sei la -i finale si conserva\"."},
     {"word": "esime", "role": "ordinal_ending", "gender": "feminine", "part": true, "source": "CLDR 48 RBNF (ICU 78) it %spellout-ordinal-masculine: \"20: vent>%%ordinal-esimo-with-i>;\", \"%%ordinal-esimo-with-i: 0: esimo;\", \"3: i­treesimo;\": \"-esimo\" after a cardinal makes it an ordinal (\"ventesimo\", \"ventitreesimo\").; Treccani, La grammatica italiana, \"Ordinali\": \"Da undicesimo in poi, invece, si formano con il suffisso -esimo aggiunto all’aggettivo numerale cardinale senza la vocale finale [...] Nei composti con tre la -e finale si conserva [...] Nei composti con sei la -i finale si conserva\"."},
     {"word": "º", "role": "ordinal_suffix", "gender": "masculine", "source": "The ordinal indicators º and ª (\"1º\", \"1ª\") show the gender, as in Portuguese."},
-    {"word": "ª", "role": "ordinal_suffix", "gender": "feminine", "source": "The ordinal indicators º and ª (\"1º\", \"1ª\") show the gender, as in Portuguese."}
+    {"word": "ª", "role": "ordinal_suffix", "gender": "feminine", "source": "The ordinal indicators º and ª (\"1º\", \"1ª\") show the gender, as in Portuguese."},
+    {"word": "Mln", "role": "scale_abbreviation", "value": "milioni", "source": "Unicode CLDR 47, the short compact decimal of it (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mln\" for 10^6."},
+    {"word": "mln", "role": "scale_abbreviation", "value": "milioni", "source": "Italian Wikipedia, \"Andrea Iaconi\" (Papers/Languages/Romance/Italian/itwiki_mln_mld_usage.txt): \"circa 5 mln di euro\". The lower case beside the \"Mln\" of CLDR."},
+    {"word": "Mld", "role": "scale_abbreviation", "value": "miliardi", "source": "Unicode CLDR 47, the short compact decimal of it (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mld\" for 10^9."},
+    {"word": "mld", "role": "scale_abbreviation", "value": "miliardi", "source": "Italian Wikipedia, \"Industria farmaceutica\" (Papers/Languages/Romance/Italian/itwiki_mln_mld_usage.txt): \"Con 7.8 mld di euro di valore\". The lower case beside the \"Mld\" of CLDR."},
+    {"word": "Bln", "role": "scale_abbreviation", "value": "bilioni", "source": "Unicode CLDR 47, the short compact decimal of it (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Bln\" for 10^12."}
   ],
   "writer": {
     "source": "CLDR RBNF it (common/rbnf/it.xml as shipped in unicode-rbnf 2.5.1). Italian counts in the long scale: \"miliardo\" for 10^9 and \"bilione\" for 10^12.",

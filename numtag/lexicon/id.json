@@ -1,5 +1,5 @@
 {
-  "format_version": 42,
+  "format_version": 44,
   "settings": {
     "scale": {"value": "short", "source": "KBBI VI Daring, \"triliun\": \"12 nol (000.000.000.000) [...] (di Amerika Serikat dan Prancis, digunakan juga di Indonesia)\". \"miliar\" is 10^9 and \"triliun\" 10^12 in Indonesia, so the scale changes no value."},
     "group_mark": {"value": ".", "source": "EYD V, \"Tanda Titik\", rule 8: \"Tanda titik digunakan untuk memisahkan bilangan ribuan atau kelipatannya\" (\"13.000 pulau\")."},
@@ -58,7 +58,9 @@
     {"word": "separuh", "role": "half", "source": "KBBI VI Daring, \"setengah\": \"seperdua; separuh\"; CLDR 48 RBNF (ICU 78) id %spellout-cardinal: \"x,x: << koma >>;\" has no half, so \"dua setengah\" (2.5) follows the KBBI sense."},
     {"word": "per", "role": "denominator_prefix", "part": true, "source": "EYD V, \"Angka dan Bilangan\", G.8.b: \"Bilangan pecahan ditulis dengan per- yang dilekatkan pada bilangan penyebut yang mengikutinya. [...] seperenam belas (⅟16) tiga perempat (¾) dua persepuluh (²∕₁₀) tiga dua-pertiga (3⅔)\": \"per-\" makes the whole number after it the denominator."},
     {"word": "pertama", "role": "ordinal", "value": "1", "source": "KBBI VI Daring, \"pertama\": \"num kesatu\"."},
-    {"word": "ke", "role": "ordinal_prefix", "ambiguous": true, "source": "KBBI VI Daring, \"ke-\": \"prefiks pembentuk numeralia tingkat atau urutan: ketiga; kelima; kesebelas\" and \"prefiks pembentuk numeralia kumpulan: kedua (buku); ketiga (orang)\"; \"kedua\": \"num nomor dua: anaknya yang ~ lahir kemarin\" and \"num kelompok yang terdiri atas dua (orang dan barang): ~ mobilnya disita kejaksaan\". The group sense starts its phrase before a noun, the ordinal follows a word (\"anaknya yang ~\", \"juara ~\"), so a ke- word that starts a phrase and has a word after it is a weak ordinal. EYD V, \"Angka dan Bilangan\", G.9: \"abad ke-7 [...] Perang Dunia Ke-2\"."}
+    {"word": "ke", "role": "ordinal_prefix", "ambiguous": true, "source": "KBBI VI Daring, \"ke-\": \"prefiks pembentuk numeralia tingkat atau urutan: ketiga; kelima; kesebelas\" and \"prefiks pembentuk numeralia kumpulan: kedua (buku); ketiga (orang)\"; \"kedua\": \"num nomor dua: anaknya yang ~ lahir kemarin\" and \"num kelompok yang terdiri atas dua (orang dan barang): ~ mobilnya disita kejaksaan\". The group sense starts its phrase before a noun, the ordinal follows a word (\"anaknya yang ~\", \"juara ~\"), so a ke- word that starts a phrase and has a word after it is a weak ordinal. EYD V, \"Angka dan Bilangan\", G.9: \"abad ke-7 [...] Perang Dunia Ke-2\"."},
+    {"word": "rb", "role": "scale_abbreviation", "value": "ribu", "source": "Unicode CLDR 47, the short compact decimal of id (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 rb\" for 10^3."},
+    {"word": "jt", "role": "scale_abbreviation", "value": "juta", "source": "Unicode CLDR 47, the short compact decimal of id (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 jt\" for 10^6."}
   ],
   "writer": {
     "source": "CLDR 44 RBNF id (common/rbnf/id.xml as shipped in unicode-rbnf 2.5.1); a rule changed from it carries its own source, and the source of a rule set names the CLDR rules that are left out",
