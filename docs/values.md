@@ -57,6 +57,15 @@ A fraction in digits with a slash is one FRACTION mention. Its value follows the
 
 Only a fraction below one reads, and each term has no leading zero. Every other digit group with a slash keeps its numbers, because it is a ratio, a score or a date.
 
+A scale word right after the fraction takes it as the count. The mention is then a cardinal when the value is whole.
+
+```python
+>>> [(m.text, m.value) for m in tag_numbers("From 1/2 million to 2 1/2 million users, and $3/4 bn.", "en")]
+[('1/2 million', '500000'), ('2 1/2 million', '2500000'), ('3/4 bn', '750000000')]
+```
+
+A word for 1000 that is also a number alone, such as es "mil" and de "tausend", does not take the fraction, because "el 3/4 mil personas" can be a date and a thousand people. The short word does: de "1/2 Tsd." is 500. A single letter after a slash is no scale word, because "£15/2m" is a price for a length.
+
 A whole part is a cardinal with only spaces before the fraction. A decimal, a line break or a word between them gives two numbers. Four digits with no group mark are no whole part, because they are mostly a year. For a mixed number above one thousand, write the whole number with the group mark of the language: "1,500 1/2" in English, "1.500 1/2" in Portuguese.
 
 | Text | Result | Reason |

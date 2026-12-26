@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-366 strict xfails name 133 open issues.
+364 strict xfails name 133 open issues.
 
 ### acw
 
@@ -210,8 +210,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `drei Halbe` | `[('drei Halbe', '1.5')]` | `[('drei', '3'), ('Halbe', '0.5')]` | `tests/test_open_issues_misc.py::test_drei_halbe_is_three_halves` |
 | [#915](https://github.com/TigreGotico/numtag/issues/915) | de | `eintausend Halbe (the last of 2 calls)` | `[('eintausend Halbe', '500')]` | `[('eintausend', '1000'), ('Halbe', '1/2')]` | `tests/test_thousands_before_a_part.py::test_the_written_fraction_reads_back` |
 | [#1039](https://github.com/TigreGotico/numtag/issues/1039) | de | `eine Million Siebtel (the last of 2 calls)` | `[('eine Million Siebtel', '1000000/7')]` | `[('eine Million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Million` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 Mio.` | `['500000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
+| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | de | `3 Mio. 500 Tsd. Euro` | `['3500000']` | `['3000000', '500000'] from [('3 Mio.', '3000000'), ('500 Tsd.', '500000')]` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
@@ -253,10 +252,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `The error was one hundredth of a second.` | `[('one hundredth', '0.01')]` | `[('one hundredth', '0.01'), ('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `Wait a second.` | `[]` | `[('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#922](https://github.com/TigreGotico/numtag/issues/922) | en | `Pope Pius X (Italian: Pio X; born Giuseppe Melchiorre Sarto; 2 June 1835 – 20 August 1914) was head of the Catholic Church from 4 August 1903 until his death in August 1914.` | `[('X', '10'), ('X', '10')]` | `[('X', '10'), ('2', '2')] from [('X', '10'), ('2', '2'), ('1835', '1835'), ('20', '20'), ('1914', '1914'), ('4', '4'), ('1903', '1903'), ('1914', '1914')]` | `tests/test_open_issues_en.py::test_the_regnal_number_after_pio` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `$1/2 bn` | `['500000000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `1/2 bn` | `['500000000']` | `['0.5'] from [('1/2', '0.5')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `1/2 million` | `['500000']` | `['1', '2000000'] from [('1', '1'), ('2 million', '2000000')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `3/4 billion people` | `['750000000']` | `['3', '4000000000'] from [('3', '3'), ('4 billion', '4000000000')]` | `tests/test_open_issues_misc.py::test_a_slash_fraction_counts_the_scale_word` |
+| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `Some cruise ships emit as much particulate matter as 1m cars.` | `['1000000']` | `['1']` | `tests/test_open_issues_misc.py::test_a_bare_m_before_people_or_things_is_a_million` |
+| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `Unicef has warned 1.4m children could starve to death this year.` | `['1400000']` | `['1.4']` | `tests/test_open_issues_misc.py::test_a_bare_m_before_people_or_things_is_a_million` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `$5 M` | `['5000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `3BN dollars` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `USD 3m` | `['3000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
@@ -282,6 +279,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `entre los mil y quinientos euros` | `[('mil', '1000', 'cardinal'), ('quinientos', '500', 'cardinal')]` | `[('mil y quinientos', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_the_range_guard_skips_an_article_after_entre` |
 | [#312](https://github.com/TigreGotico/numtag/issues/312) | es | `Solo queda un día.` | `[('un', '1', 1.0)]` | `[('un', '1', 0.3)]` | `tests/test_context_cues.py::test_a_restrictive_adverb_before_the_article_counts` |
 | [#914](https://github.com/TigreGotico/numtag/issues/914) | es | `tres medios` | `[('tres medios', '1.5')]` | `[('tres', '3')]` | `tests/test_open_issues_misc.py::test_es_tres_medios_is_three_halves` |
+| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | es | `1/2 mil euros` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 mil', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | es | `en 2020 millones de personas` | `['2020']` | `['2020000000'] from [('2020 millones', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### et

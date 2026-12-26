@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.2.6a1](https://github.com/TigreGotico/numtag/tree/5.2.6a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.5a1...5.2.6a1)
+
+**Merged pull requests:**
+
+- fix: let a slash fraction count the scale word after it \("1/2 million"\) [\#1052](https://github.com/TigreGotico/numtag/pull/1052) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.5a1](https://github.com/TigreGotico/numtag/tree/5.2.5a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a2...5.2.5a1)
+
+**Merged pull requests:**
+
+- fix: read each count in digits before 兆 and 京 in Japanese and Chinese [\#1046](https://github.com/TigreGotico/numtag/pull/1046) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.4a2](https://github.com/TigreGotico/numtag/tree/5.2.4a2) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a1...5.2.4a2)
@@ -700,17 +716,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.1a1...4.15.0a1)
 
-**Merged pull requests:**
-
-- feat\(hu\): write the odd halves 3/2, 5/2, 7/2 [\#812](https://github.com/TigreGotico/numtag/pull/812) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.14.1a1](https://github.com/TigreGotico/numtag/tree/4.14.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.0a1...4.14.1a1)
-
-**Merged pull requests:**
-
-- fix\(hu\): write the ordinal of 0, ordinals to 10^18, and part words above ten [\#809](https://github.com/TigreGotico/numtag/pull/809) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.14.0a1](https://github.com/TigreGotico/numtag/tree/4.14.0a1) (2026-12-11)
 
