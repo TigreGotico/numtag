@@ -1,5 +1,5 @@
 {
- "format_version": 45,
+ "format_version": 46,
  "settings": {
   "scale": {
    "value": "long",
@@ -397,6 +397,8 @@
    },
    "source": "PMEG 23.2 O-vortaj nombrovortoj (bertilow.com/pmeg/gramatiko/nombroj/o-vortoj.html): \"biliono 1 000 000 000 000 (= dek du nuloj)\"; \"La valoroj de la vortoj biliono, triliono k.t.p. montrataj ĉi-antaŭe sekvas la tiel nomatan “longan skalon”\""
   },
+  {"word": "duiliono", "role": "scale_noun", "value": 12, "stems": {"duiliono": ["eo.o"]}, "source": "PMEG 39.1.16 ILION (bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ilion.html): \"duiliono = “biliono, miliono da milionoj”\": 10^12 in each scale. CLDR 49 main eo, long decimal format: \"0 duilionoj\""},
+  {"word": "duilionoj", "role": "scale_noun", "value": 12, "plural": true, "stems": {"duilionoj": ["eo.o"]}, "source": "PMEG 39.1.16 ILION (bertilow.com/pmeg/vortfarado/neoficialaj_afiksoj/sufiksoj/ilion.html): \"duiliono = “biliono, miliono da milionoj”\": 10^12 in each scale. CLDR 49 main eo, long decimal format: \"0 duilionoj\""},
   {
    "word": "triliono",
    "role": "scale_noun",
