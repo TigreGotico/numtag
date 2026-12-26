@@ -96,7 +96,7 @@ The leader languages are the languages that a native speaker of the project revi
 | `ru` | yes | yes | yes | yes | 229 | 228 | 99.6% | [slavic.md](slavic.md) |
 | `sk` | yes | yes | yes | yes | 154 | 154 | 100.0% | [slavic.md](slavic.md) |
 | `sl` | yes | yes | yes | yes | 166 | 166 | 100.0% | [slavic.md](slavic.md) |
-| `sq` | yes | no | no | yes | 170 | 170 | 100.0% |  |
+| `sq` | yes | no | no | yes | 183 | 183 | 100.0% |  |
 | `sr` | yes | yes | yes | yes | 149 | 149 | 100.0% | [slavic.md](slavic.md) |
 | `sr-Latn` | yes | yes | yes | yes | - | - | - | [slavic.md](slavic.md) |
 | `sv` | yes | yes | yes | yes | 176 | 176 | 100.0% | [germanic.md](germanic.md) |
