@@ -293,6 +293,25 @@ The last count of a cardinal counts the parts of a part word after it. So "ett t
 [('tre', '3')]
 ```
 
+## A small count apart from the thousand
+
+German, Swedish and Norwegian read a count of a thousand or more before a part word: Swedish "tusen tredjedelar" is 1000/3. German and Swedish write a small count and its thousand in one word, and Norwegian puts "og" between them. So a count below a hundred that stands apart from the thousand, with no "og", counts the parts alone. The lexicon setting `small_count_apart_counts_parts` turns this rule on. Danish does not have it, because "og" can go there: "fire tusind treoghalvfems" is one number.
+
+A year before a part word stays apart when a word for the year is in the clause: "im Jahr zweitausend Drittel der Stimmen" has 2000. With no such word the two readings look the same, and "seit zweitausend Drittel der Stimmen" reads 2000/3.
+
+```python
+>>> read("tusen tredjedelar", "sv")
+[('tusen tredjedelar', '1000/3')]
+>>> read("tvåtusentre hundradelar", "sv")
+[('tvåtusentre hundradelar', '20.03')]
+>>> read("två tusen tre hundradelar", "sv")
+[('två tusen', '2000'), ('tre hundradelar', '0.03')]
+>>> read("eintausendzwei Drittel", "de")
+[('eintausendzwei Drittel', '334')]
+```
+
+> Duden, Rechtschreibregeln, "Getrennt- und Zusammenschreibung", D 65: "In Buchstaben geschriebene Zahlen schreibt man zusammen, wenn sie kleiner als eine Million sind" ("neunzehnhundertneunundneunzig"). Isof, Frågelådan 27138: "Övriga tal skrivs ihop: tjugofem, femtusentrettio."
+
 ## English denominators of several words
 
 An English denominator above twenty is an ordinal of several words, with a hyphen before its last word. After a count above one, the plural of that ordinal gives the parts: "twenty-one thirty-seconds" is 21/32. The plural reads only after a hyphen and never alone, so "twenty seconds" stays 20 and "fifths" alone is no number. After "one" or "a", the singular ordinal gives one part only when the words end there or punctuation follows, as "one hundredth" does. The count can also stand apart from the ordinal, so this reading has the confidence 0.4. Before a noun, or before "of" and a month, the ordinal stays: "a twenty-first birthday" is the 21st, and "one twenty-first of May" is the hour 1 and the 21st.
