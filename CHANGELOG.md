@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.1.2a2](https://github.com/TigreGotico/numtag/tree/5.1.2a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a1...5.1.2a2)
+
+**Merged pull requests:**
+
+- test: the language of a Roman numeral and of a fraction in Eastern digits [\#1029](https://github.com/TigreGotico/numtag/pull/1029) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.2a1](https://github.com/TigreGotico/numtag/tree/5.1.2a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.1a1...5.1.2a1)
@@ -710,10 +718,6 @@
 ## [4.8.0a1](https://github.com/TigreGotico/numtag/tree/4.8.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.7.0a1...4.8.0a1)
-
-**Merged pull requests:**
-
-- feat: Hungarian writer [\#764](https://github.com/TigreGotico/numtag/pull/764) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.7.0a1](https://github.com/TigreGotico/numtag/tree/4.7.0a1) (2026-12-08)
 
