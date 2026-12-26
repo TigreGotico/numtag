@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from splice_writer import splice
+from splice_writer import R, splice
 
 LEXICON = Path(__file__).parents[1] / "numtag/lexicon/el.json"
 PAPERS = "Papers/Languages/Greek/"
@@ -85,15 +85,6 @@ ORD_SCALES = [(6, "εκατομμυριοστ"), (9, "δισεκατομμυρι
 # the end of an ordinal stem: masculine, feminine, neuter, neuter plural
 ORD_END = {"m": "ός", "f": "ή", "n": "ό", "p": "ά"}
 ORD_PLAIN = {"m": "ος", "f": "η", "n": "ο", "p": "α"}
-
-
-def R(value, text, source=None, radix=None):
-    rule = {"value": str(value), "text": text + ";"}
-    if radix:
-        rule["radix"] = radix
-    if source:
-        rule["source"] = source
-    return rule
 
 
 def cardinal(g):
