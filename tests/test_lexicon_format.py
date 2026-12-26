@@ -1,6 +1,7 @@
 """The lexicon format: version, schema, read-or-refuse and revision."""
 import hashlib
 import json
+import re
 import tempfile
 import unittest
 from dataclasses import replace
@@ -144,6 +145,17 @@ class TestSpecPage(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertIn(f"`{key}`", page)
 
+    def test_the_spec_page_gives_each_setting_its_default(self):
+        page = (ROOT / "docs" / "lexicon-format.md").read_text(encoding="utf-8")
+        table = page.partition("\n## Settings\n")[2].partition("\n## ")[0]
+        shown = dict(re.findall(r"^\| `(\w+)` \| [^|]+ \| ([^|]+) \|", table, re.MULTILINE))
+        self.assertEqual(set(shown), SETTINGS)
+        for key, default in shown.items():
+            value = DEFAULT_SETTINGS.get(key)
+            with self.subTest(key=key):
+                self.assertEqual(default, "required" if key in REQUIRED_SETTINGS else
+                                 "none" if value is None else f"`{json.dumps(value)}`")
+
 
 class TestVersion(unittest.TestCase):
     def test_every_lexicon_names_the_version(self):
@@ -164,6 +176,15 @@ class TestVersion(unittest.TestCase):
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
                     ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 40"):
+                load.__wrapped__("variant")
+
+    def test_a_lexicon_with_no_required_key_is_refused_by_name(self):
+        variants = Variants(self)
+        for section, key in (("settings", "joiner_after_hundred"), ("words", "range_cue")):
+            data = _file("en")
+            del data[section][key]
+            variants.write("variant", data)
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, f"variant: the {section} have no '{key}'"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_version_is_refused_by_name(self):

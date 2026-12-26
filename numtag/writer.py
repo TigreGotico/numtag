@@ -13,11 +13,11 @@ from dataclasses import dataclass, field
 from enum import Enum
 from functools import cache
 
-from numtag import digits
+from numtag import digits, tagger
 from numtag.mention import Scale
 from numtag.pynumber import digit_string
-from numtag.lexicon import LEXICONS, UnsupportedLanguageError, is_reader, load, writer_and_settings, writer_block
-from numtag.tagger import lexicon_name, place_of, writer_languages
+from numtag.lexicon import UnsupportedLanguageError, is_reader, load, writer_and_settings, writer_block
+from numtag.tagger import lexicon_name, place_of
 from numtag.tokenize import SOFT_HYPHEN
 
 QUOTIENT, REMAINDER, CALL = "←", "→", "="
@@ -321,7 +321,7 @@ def _writer(name: str) -> Writer:
 def _case_names() -> frozenset[str]:
     """The case names of every writer."""
     names = set()
-    for block in filter(None, map(writer_block, LEXICONS)):
+    for block in filter(None, map(writer_block, tagger.LEXICONS)):
         names.update(block["decimal"].get("by_case", {}))
         for spec in block["forms"].values():
             for sub in [spec, *spec.get("scale", {}).values()]:

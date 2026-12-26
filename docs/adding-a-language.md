@@ -36,7 +36,7 @@ The file is `numtag/lexicon/<lang>.json`. The file name is the lexicon name. `ta
 
 A file with `extends` takes every setting, word list and entry of its base. Its own settings and word lists replace those of the base. Its own entry replaces the base entry with the same word and role. Its own writer rule sets replace the base rule sets with the same name. `pt-BR.json` is a full example: it extends `pt-PT` and changes two settings. `arz.json` extends `ar` and changes only the rule sets that hold an Egyptian word.
 
-The loader reads every setting and every word list below. A file that leaves one out raises `KeyError` when it loads. The `scale` setting is read only when the call passes no `scale`, so load a file with no `scale` argument as well as in both scales. An empty list is a valid value, and it needs a source too.
+The loader reads every setting and every word list below. A file that leaves one out raises a `ValueError` that names the lexicon and the missing keys. An empty list is a valid value, and it needs a source too.
 
 ### Settings
 
@@ -257,6 +257,14 @@ Two branches that each add a language change the same count lines and the same p
 ## Engine features
 
 Some languages need an engine feature that Portuguese and English do not use. Examples are inverted tens ("einundzwanzig"), vigesimal counting ("quatre-vingts"), compound words ("kaksikymmentä"), case forms, a script other than Latin, or native digits. Add the feature to the engine as a general mechanism. A lexicon setting switches it on, and the default is off. The outputs of the languages that do not set it must not change.
+
+A new setting has a line in three places:
+
+- a field of the class `Lexicon` in `numtag/lexicon/__init__.py`, which gives the name, the type and the default
+- `numtag/lexicon.schema.json`
+- the table of [lexicon-format.md](lexicon-format.md#settings), which says what the engine does
+
+`tests/test_lexicon_format.py` compares the names and the defaults of the three places, and it names a setting that one of them does not have.
 
 ---
 [← Luxembourgish](languages/lb.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)
