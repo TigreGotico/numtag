@@ -1,7 +1,7 @@
 """Draw the share of spellings that read back, per language, from benchmarks/roundtrip.json.
 
 usage: python docs/img/plot_roundtrip.py [--check]
-It also writes the alt text of docs/round-trip.md and the round-trip sentence of docs/index.md.
+It also writes the alt text and the round-trip sentence of docs/round-trip.md.
 --check writes nothing and names each file that differs.
 """
 import json
@@ -34,7 +34,7 @@ def alt(data) -> str:
 
 
 def headline(data) -> str:
-    """The round-trip sentence of docs/index.md."""
+    """The round-trip sentence of docs/round-trip.md."""
     rows = data["rows"]
     spellings = sum(row["spellings"] for row in rows)
     failures = sum(row["failures"] for row in rows)
@@ -58,8 +58,8 @@ def draw(fig, theme, data):
 
 def main() -> int:
     fresh = data()
-    return command(__file__, draw, fresh, {"docs/round-trip.md": [image("roundtrip", alt(fresh))],
-                                           "docs/index.md": [sentence(headline(fresh))]}, height=7.5)
+    return command(__file__, draw, fresh, {"docs/round-trip.md": [image("roundtrip", alt(fresh)),
+                                                                  sentence(headline(fresh))]}, height=7.5)
 
 
 if __name__ == "__main__":

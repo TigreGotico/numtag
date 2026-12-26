@@ -1,16 +1,35 @@
 # Benchmarks
 
 <!-- agent-hint
-covers: Accuracy of numtag against ovos-number-parser, with the commands that produce them.
-source: benchmarks/bench.py, benchmarks/numtag.json, benchmarks/parser.json, tests/gold/, docs/img/plot_benchmarks.py
+covers: The read floors on the public benchmark, the strength of the evidence, and the accuracy of numtag against ovos-number-parser, with the commands.
+source: benchmarks/bench.py, benchmarks/numtag.json, benchmarks/parser.json, tests/gold/, docs/img/plot_benchmarks.py, docs/img/plot_benchmark_floors.py, tests/hf_benchmark_floor.json
 generated: no
-verify: python docs/img/plot_benchmarks.py --check
+verify: python docs/img/plot_benchmarks.py --check && python docs/img/plot_benchmark_floors.py --check
 see: design.md
 -->
 
-This page compares numtag with ovos-number-parser on accuracy. Both libraries read the same gold corpus, `tests/gold/`, in their own process. The script is `benchmarks/bench.py`, and every number on this page comes from one run of it per library. The two reports are `benchmarks/numtag.json` and `benchmarks/parser.json`.
+This page shows how well numtag reads, and how strong the evidence is. It holds the read floors on a public benchmark and a comparison with ovos-number-parser.
 
-## What was measured
+## Public benchmark
+
+![Read floors on the public benchmark: 9 of 12 leader languages have a gold floor of 100 %. The lowest gold floor is de at 96.3 %.](img/benchmark-floors.png)
+
+`img/plot_benchmark_floors.py` makes this figure from `tests/hf_benchmark_floor.json`.
+
+The public dataset [TigreGotico/numtag-benchmark](https://huggingface.co/datasets/TigreGotico/numtag-benchmark) holds sentences with their numbers, at the revision that the file pins. A gold row cites a source. An LLM wrote and checked each silver row. The benchmark has 1611 gold rows and 3252 silver rows for reading.
+
+Each bar is the row-weighted mean of the floors of its kinds. A floor is the lowest share of rows of one kind that CI accepts, so the true score is equal to the floor or higher. The label of each language gives its count of gold rows: a gold bar of 100 % on a few rows is weak evidence.
+
+## How strong the evidence is
+
+- The rules were tuned on the gold rows of `tests/gold/` and on the rows of the public benchmark. Each score on this page and in the [support table](languages/index.md) is in-sample.
+- 2407 source fields in 35 of the 84 lexicons are SILVER: no saved source gives the word or rule. A further 2320 source fields in 64 lexicons cite a source and mark one part SILVER.
+
+## Comparison with ovos-number-parser
+
+Both libraries read the same gold corpus, `tests/gold/`, in their own process. The script is `benchmarks/bench.py`, and every number of this section comes from one run of it per library. The two reports are `benchmarks/numtag.json` and `benchmarks/parser.json`.
+
+### What was measured
 
 | Item | Value |
 |---|---|
@@ -19,7 +38,7 @@ This page compares numtag with ovos-number-parser on accuracy. Both libraries re
 
 The parser runs with ordinals on, because that mode finds more of the gold mentions. The reports hold no version of numtag. [languages/index.md](languages/index.md) gives the numtag gold score of each language from `benchmarks/results.json`, which `scripts/language_table.py --measure` writes for the installed code.
 
-## Commands
+### Commands
 
 Each library gets its own virtual environment, so that each run loads one library.
 
@@ -35,7 +54,7 @@ python docs/img/plot_benchmarks.py
 
 Each run writes a JSON report and prints it. `docs/img/plot_benchmarks.py` reads the two reports, draws the figure and prints the rows of the accuracy table. The parser version is pinned because ovos-number-parser reads numbers with numtag from 0.25.0a1 (`numtag>=0.12.12a1`). A run of such a version gives the numtag scores in both columns.
 
-## Accuracy
+### Accuracy
 
 A row is right when the set of (start, end, value) that the library gives equals the gold set. A gold mention marked `low_confidence` counts when the library reports it at all. A mention is found when the library gives the same span and value.
 

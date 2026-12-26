@@ -136,4 +136,4 @@ Decimal('1234567890123456789.5')
 `is_canonical_value` checks the pattern of a value string. Read [api.md](api.md#is_canonical_value).
 
 ---
-[← Vague quantities](vague-quantities.md) · [Home](index.md) · [Number scale →](number-scale.md)
+[← Roman numerals](roman-numerals.md) · [Home](index.md) · [Number scale →](number-scale.md)

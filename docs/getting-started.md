@@ -5,10 +5,18 @@ covers: A walk-through from the first call to the common tasks: read a mention, 
 source: numtag/tagger.py:tag_numbers, numtag/mention.py
 generated: no
 verify: sed '/^\x60\x60\x60/d' docs/getting-started.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin
-see: api.md, values.md, number-scale.md
+see: limits.md, other-views.md, api.md
 -->
 
 This walk-through starts with one call and its output, then adds one task per step. Every example on this page runs as a test, so each output is the output that numtag gives.
+
+## Install
+
+numtag needs Python 3.11 or later. Its one dependency is linguatag, which reads language tags.
+
+```bash
+uv pip install --prerelease=allow numtag
+```
 
 ## The first call
 
@@ -24,12 +32,6 @@ Give `tag_numbers` a text and a language tag. It returns a list of mentions in r
 ```
 
 The span slices the original text, so `text[start:end]` is always `mention.text`. Use the span to replace or mark the number in place.
-
-To run this example, install numtag first. It needs Python 3.11 or later. Its one dependency is linguatag, which reads language tags.
-
-```bash
-uv pip install --prerelease=allow numtag
-```
 
 ## Read a full mention
 
@@ -77,23 +79,15 @@ Read [confidence-and-homographs.md](confidence-and-homographs.md) for the full r
 
 ## Replace number words with digits
 
-The span of each mention slices the original text. Build the output text from the pieces between the spans.
+`numbers_to_digits` returns the text with its number words in digits.
 
 ```python
->>> def to_digits(text, lang):
-...     pieces, last = [], 0
-...     for m in tag_numbers(text, lang):
-...         if m.confidence < 0.5:
-...             continue
-...         start, end = m.char_span
-...         pieces += [text[last:start], m.value]
-...         last = end
-...     return "".join(pieces + [text[last:]])
->>> to_digits("Plantámos mil e duzentos pinheiros e uma oliveira.", "pt-PT")
-'Plantámos 1200 pinheiros e uma oliveira.'
->>> to_digits("She ran twenty-one kilometres in two and a half hours.", "en")
+>>> from numtag import numbers_to_digits
+>>> numbers_to_digits("She ran twenty-one kilometres in two and a half hours.", "en")
 'She ran 21 kilometres in 2.5 hours.'
 ```
+
+Read [other-views.md](other-views.md) for ordinals, fractions and articles, and for digits that a person dictates.
 
 ## Convert a value
 
@@ -126,7 +120,7 @@ Read [number-scale.md](number-scale.md).
 
 ## Write a number as words
 
-`spell` goes the other way. It takes a value and a language tag, and returns the spellings of the number, best first. A language with no `writer` block in its lexicon raises `UnsupportedLanguageError`.
+`spell` goes the other way. It takes a value and a language tag, and returns the spellings of the number, best first. Every language of the support table has a writer.
 
 ```python
 >>> from numtag import SpokenForm, spell
@@ -138,15 +132,36 @@ Read [number-scale.md](number-scale.md).
 'two point five'
 ```
 
-Read [writing-numbers.md](writing-numbers.md) for the arguments and [languages/index.md](languages/index.md) for the languages that have a writer.
+Read [writing-numbers.md](writing-numbers.md) for ordinals, cases, decimals and spelling variants.
 
 ## Language tags
 
-numtag reads `pt-BR` as Brazilian Portuguese and every other `pt` tag as European Portuguese. Every other tag reads the lexicon of its primary subtag. `fr-BE`, `fr-CH`, `en-US`, `ca-ES-valencia` and `sr-Latn` have their own lexicons, and `no` reads Norwegian Bokmål. The [support table](languages/index.md) lists the lexicons. A tag may use `-` or `_`, in any case. A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`.
+A tag may use `-` or `_`, in any case. `capabilities(tag)["lang"]` names the lexicon that a tag reads.
 
 ```python
->>> [m.value for m in tag_numbers("dois", "pt_AO")]
-['2']
+>>> from numtag import capabilities
+>>> for tag in ("pt_AO", "pt-BR", "fr-CA", "de-AT", "sr-ME", "no", "bs"):
+...     print(tag, "->", capabilities(tag)["lang"])
+pt_AO -> pt-PT
+pt-BR -> pt-BR
+fr-CA -> fr-FR
+de-AT -> de
+sr-ME -> sr-Latn
+no -> nb
+bs -> hr
+```
+
+These rules choose the lexicon:
+
+1. A tag with its own lexicon reads that lexicon: `pt-BR`, `fr-CH`, `en-US`.
+2. Every other region reads the default lexicon of its language: every other `pt` tag reads European Portuguese.
+3. A Serbian tag follows the likely script of its region: `sr` writes Cyrillic, and `sr-Latn` and `sr-ME` write Latin letters. Each reads both scripts.
+4. An Arabic lect in the Arabic script with no lexicon reads `ar`, and the Marwari codes `rwr`, `dhd`, `mtr`, `swv` and `wry` read `mwr`.
+5. A few languages read the lexicon of another language: `bs` reads `hr`, `gsw` reads `de-CH` and `zlm` reads `ms`.
+
+A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`. The [support table](languages/index.md) lists the lexicons.
+
+```python
 >>> tag_numbers("хоёр", "mn")
 Traceback (most recent call last):
   ...
@@ -155,12 +170,18 @@ numtag.lexicon.UnsupportedLanguageError: no lexicon for language 'mn'
 
 ## What numtag does not read
 
-numtag reads numbers only. It gives the number of a unit, a percentage or a price, and leaves the unit, the sign or the currency outside the span. It gives each limit of a range as its own mention. A caller that reads dates, units or ranges builds them from the mentions.
+numtag reads numbers only. It gives the number of a unit, a percentage or a price, and leaves the unit, the sign or the currency outside the span. It builds no date, time or range.
 
 ```python
 >>> [(m.text, m.value) for m in tag_numbers("Subiu 5% para dois ou três euros.", "pt-PT")]
 [('5', '5'), ('dois', '2'), ('três', '3')]
 ```
 
+Read [limits.md](limits.md) before you build on numtag: it shows the real result for dates, times, E notation and more.
+
+## Terms
+
+A **mention** is one number found in the text. Its **span** is the half-open character range `(start, end)` of its words. Its **value** is a canonical digit string such as `"1200"`, `"2.5"` or `"1/3"`. A **lexicon** is the JSON file that holds the words and settings of one language. A **scale word** is a word such as "mil", "milhão", "thousand" or "billion" that multiplies the count before it.
+
 ---
-[Home](index.md) · [API reference →](api.md)
+[Home](index.md) · [What numtag does not read →](limits.md)

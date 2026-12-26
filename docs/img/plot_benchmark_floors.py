@@ -1,7 +1,7 @@
 """Draw the read floors of the public benchmark for the leader languages, from tests/hf_benchmark_floor.json.
 
 usage: python docs/img/plot_benchmark_floors.py [--check]
-It also writes the numbers on docs/index.md. --check writes nothing and names each file that differs.
+It also writes the numbers on docs/benchmarks.md and docs/limits.md. --check writes nothing and names each file that differs.
 
 A floor is the lowest share of rows of one group (language, kind, tier) that CI accepts.
 The bar of a language is the row-weighted mean of the floors of its read groups in one tier.
@@ -77,7 +77,7 @@ def alt(data) -> str:
 
 
 def facts(data) -> list[tuple[str, str]]:
-    """The sentences of docs/index.md that hold numbers from this data, each after its pattern."""
+    """The sentences of docs/benchmarks.md that hold numbers from this data, each after its pattern."""
     rows = data["read_rows"]
     return [
         sentence(f"The benchmark has {rows['gold']} gold rows and {rows['silver']} silver rows for reading."),
@@ -85,8 +85,14 @@ def facts(data) -> list[tuple[str, str]]:
                  "no saved source gives the word or rule."),
         sentence(f"A further {data['part_silver']} source fields in {data['part_silver_lexicons']} lexicons cite a source "
                  "and mark one part SILVER."),
-        *((rf"\d+ lexicons have no {what}: [^.]*\.", f"{len(names)} lexicons have no {what}: {', '.join(names)}.")
-          for what, names in (("writer", data["no_writer"]), ("reader", data["no_reader"])) if names),
+    ]
+
+
+def missing(data) -> list[tuple[str, str]]:
+    """The sentences of docs/limits.md that name the lexicons with no reader or no writer, each after its pattern."""
+    return [
+        (rf"\d+ lexicons have no {what}: [^.]*\.", f"{len(names)} lexicons have no {what}: {', '.join(names)}.")
+        for what, names in (("writer", data["no_writer"]), ("reader", data["no_reader"])) if names
     ]
 
 
@@ -115,7 +121,8 @@ def draw(fig, theme, data):
 def main() -> int:
     fresh = data()
     return command(__file__, draw, fresh,
-                   {"docs/index.md": [image("benchmark-floors", alt(fresh)), *facts(fresh)]}, height=6.0)
+                   {"docs/benchmarks.md": [image("benchmark-floors", alt(fresh)), *facts(fresh)],
+                    "docs/limits.md": missing(fresh)}, height=6.0)
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ import numtag
 import numtag.tagger
 from numtag.tagger import lexicon_name
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 #: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
 FILES = ([ROOT / name for name in os.environ["DOCS_FILES"].split()] if os.environ.get("DOCS_FILES")
          else [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))])
@@ -205,6 +205,37 @@ class TestKnownDefects(unittest.TestCase):
         listed = Counter(re.findall(r"\| `(tests/[^`]+)` \|$", page, re.M))
         self.assertGreater(sum(collected.values()), 0)
         self.assertEqual(collected, listed, "run python scripts/known_defects.py")
+
+
+class TestReadingOrder(unittest.TestCase):
+    """docs/index.md lists each page once, and the footer of each page links the pages before and after it there."""
+    DOCS = ROOT / "docs"
+
+    def test_the_index_lists_each_page(self):
+        pages = [str(path.relative_to(self.DOCS)) for path in self.DOCS.rglob("*.md") if path != self.DOCS / "index.md"]
+        self.assertEqual(sorted(self.rows()), sorted(pages))
+
+    def test_each_footer_links_its_neighbours(self):
+        order = self.rows()
+        for before, page, after in zip([None, *order], order, [*order[1:], None]):
+            with self.subTest(page=page):
+                path = self.DOCS / page
+                footer = path.read_text(encoding="utf-8").rstrip().rpartition("\n---\n")[2]
+                links = [(path.parent / link).resolve() for link in re.findall(r"\]\(([^)]+)\)", footer)]
+                self.assertEqual(links, [self.DOCS / name for name in (before, "index.md", after) if name])
+
+    def rows(self) -> list[str]:
+        return re.findall(r"^\| \[[^]]*\]\(([^)]+)\)", (self.DOCS / "index.md").read_text(encoding="utf-8"), re.M)
+
+
+class TestPublicNames(unittest.TestCase):
+    def test_the_reference_has_a_heading_or_an_error_row_for_each_name(self):
+        page = (ROOT / "docs" / "api.md").read_text(encoding="utf-8")
+        named = set(re.findall(r"\w+", " ".join(re.findall(r"^## (.*)$", page, re.M))))
+        errors = {name for name in numtag.__all__ if name.endswith("Error")}
+        self.assertEqual(set(numtag.__all__) - errors - named, set())
+        guide = (ROOT / "docs" / "errors.md").read_text(encoding="utf-8")
+        self.assertEqual({name for name in errors if f"| `{name}` |" not in guide}, set())
 
 
 class TestGoldCounts(unittest.TestCase):

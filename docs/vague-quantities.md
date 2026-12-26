@@ -1,6 +1,7 @@
 # Vague quantities
+
 <!-- agent-hint
-covers: How tag_vague_quantities finds amounts with no exact number, and the fields of VagueQuantity and VagueKind.
+covers: How tag_vague_quantities finds amounts with no exact number, and what a magnitude and an amount hold.
 source: numtag/vague.py:tag_vague_quantities, numtag/lexicon/*.json (vague_quantifier entries)
 generated: no
 verify: sed '/^\x60\x60\x60/d' docs/vague-quantities.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin
@@ -9,13 +10,9 @@ see: api.md, confidence-and-homographs.md
 
 This page shows how to find the words that state an amount but no exact number, such as "several million" or "a few", and what each result holds.
 
-## tag_vague_quantities
+## Find the amounts
 
-```text
-tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]
-```
-
-`tag_vague_quantities` returns the words of `text` that state an amount but no exact number. The list is in reading order, and no two results overlap. `lang` works as in `tag_numbers`, and a language with no lexicon raises `UnsupportedLanguageError`. A language with no `vague_quantifier` entries returns an empty list.
+`tag_vague_quantities` returns one result for each amount, in reading order. A language whose lexicon has no vague words returns an empty list.
 
 A vague word never becomes a digit, so `tag_numbers` gives no mention for it. A count before a plural scale word makes an ordinary number, and no vague quantity: "three million" is 3000000.
 
@@ -67,33 +64,7 @@ A plural scale word that has no count, and the scale word that it counts after "
 [('milhares de milhões', '1000000000', '2000000000')]
 ```
 
-## VagueQuantity
-
-A `VagueQuantity` is a frozen dataclass.
-
-| Field | Type | Meaning |
-|---|---|---|
-| `char_span` | `tuple[int, int]` | The half-open character range of the words, as in `NumberMention` |
-| `text` | `str` | The exact words |
-| `kind` | `VagueKind` | `MAGNITUDE` or `AMOUNT` |
-| `scale` | `str` or `None` | The digit string of the scale of a magnitude, a positive whole number |
-| `lower_bound` | `str` or `None` | Two of the scale, when the scale word is plural |
-| `confidence` | `float` | A fixed score from 0 to 1, not part of equality |
-| `reasons` | `frozenset[Reason]` | Keyword only, not part of equality. Why the confidence is low |
-
-A `VagueQuantity` checks its fields when it is made. It raises `ValueError` in these cases. The span does not fit the text. An amount has a scale or a bound, or a magnitude has no scale. A scale or bound is not a positive whole digit string, or the bound is below the scale. The confidence is not a number from 0 to 1.
-
-```python
->>> from numtag import VagueQuantity
->>> VagueQuantity((0, 7), "several", VagueKind.AMOUNT, "100")
-Traceback (most recent call last):
-  ...
-ValueError: an amount takes no scale and no lower bound
-```
-
-## VagueKind
-
-`VagueKind` is a string enum with two members: `VagueKind.MAGNITUDE` (`"magnitude"`) and `VagueKind.AMOUNT` (`"amount"`).
+[api.md](api.md#vaguequantity) gives each field of a result.
 
 ---
-[← Errors and capabilities](errors.md) · [Home](index.md) · [Values →](values.md)
+[← Errors and capabilities](errors.md) · [Home](index.md) · [The parts of a number →](parts.md)

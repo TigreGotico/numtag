@@ -1,4 +1,5 @@
 # Errors and capabilities
+
 <!-- agent-hint
 covers: Each error that spell and tag_numbers raise, when it comes, what the caller does, and capabilities(lang) as the way to ask first.
 source: numtag/writer.py:capabilities, numtag/writer.py (the error classes), numtag/tagger.py:UnsupportedLanguageError
@@ -47,7 +48,7 @@ twenty-one
 
 ## The error classes
 
-Every error of `spell` is a `ValueError`. Each class below is a subclass of `ValueError`, so `except ValueError` catches all of them. `tag_numbers`, `tag_vague_quantities` and `revision` raise `UnsupportedLanguageError` for a language with no lexicon. `tag_numbers`, `numbers_to_digits` and `tag_vague_quantities` also raise it for a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)).
+Every error of `spell` is a `ValueError`. Each class below is a subclass of `ValueError`, so `except ValueError` catches all of them. `UnsupportedLanguageError` also comes from every function that reads a text, and from `revision`, for a language with no lexicon. The functions that read a text also raise it for a writer-only lexicon ([lexicon-format.md](lexicon-format.md#writer-only-lexicons)).
 
 | Class | When | Attributes | What a caller does |
 |---|---|---|---|
@@ -154,7 +155,6 @@ sign
 (['accusative', 'genitive', 'nominative'], ('alif', 'fuel', 'joined', 'yaa'), 24)
 >>> numtag.capabilities("ru")["forms"]["cardinal"]["cases"]["genitive"]
 ('feminine', 'masculine', 'neuter')
-
 ```
 
 The table comes from the lexicon of the language. A test calls `spell` with the value 2 for each cell of each language. A cell says that the form has words, not that each value has them: an ordinal can start at 1, a case form can cover only some counts (the Czech case forms with a gender cover 1 to 4), and a value above `maximum` has no words. `spell` raises `OutOfRangeError` for such a value.
@@ -162,12 +162,13 @@ The table comes from the lexicon of the language. A test calls `spell` with the 
 | Key | Meaning |
 |---|---|
 | `lang` | The name of the lexicon that the tag resolves to. For a tag with no lexicon, the tag as given |
-| `writer` | False when there is no writer. For a lexicon with no writer, only `lang` and `negative` are present |
+| `reader` | True when `tag_numbers` reads the language. False for a writer-only lexicon and for a tag with no lexicon |
+| `writer` | True when `spell` writes the language. For a lexicon with no writer, only `lang`, `reader` and `negative` are present |
 | `forms` | "cardinal" and "ordinal", when the language writes them |
 | `forms[form]["genders"]` | The values of `gender` that the lexicon has words for. `spell` accepts masculine, feminine, neuter and plural: one of these that is not in the tuple gives the words of a call with no gender. Any other value raises `ValueError` |
 | `forms[form]["cases"]` | Each case, with the values of `gender` that it takes. `None` in the tuple means that the case takes a call with no gender |
 | `forms[form]["maximum"]` | The largest value that has words, for the default scale of the language |
-| `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling](writing-numbers.md#spelling) |
+| `forms[form]["names"]` | The names of the spelling variants of the form. Read [Spelling variants](writing-numbers.md#spelling-variants) |
 | `fraction` | True when `spell` writes a fraction such as "3/4" |
 | `scientific` | True when `scientific=True` gives a reading |
 | `decimals` | The values of `decimals` that give a reading. Empty when the language has no decimal word |
