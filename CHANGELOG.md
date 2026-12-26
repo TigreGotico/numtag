@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.8a1](https://github.com/TigreGotico/numtag/tree/5.2.8a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.7a1...5.2.8a1)
+
+**Merged pull requests:**
+
+- fix: read "2 milers", "2 millares", "2 duilionoj" and "2 هزارمیلیارد" with their scale word [\#1047](https://github.com/TigreGotico/numtag/pull/1047) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.7a1](https://github.com/TigreGotico/numtag/tree/5.2.7a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.6a1...5.2.7a1)
@@ -707,10 +715,6 @@
 ## [4.17.0a1](https://github.com/TigreGotico/numtag/tree/4.17.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.16.0a1...4.17.0a1)
-
-**Merged pull requests:**
-
-- feat\(et\): odd halves, -ndik part words, ordinals to 10^18 and the ordinal of 0 [\#817](https://github.com/TigreGotico/numtag/pull/817) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.16.0a1](https://github.com/TigreGotico/numtag/tree/4.16.0a1) (2026-12-11)
 
