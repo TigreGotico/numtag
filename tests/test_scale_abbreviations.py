@@ -173,3 +173,8 @@ def test_a_larger_or_equal_short_word_starts_a_new_number():
 ])
 def test_a_price_before_a_length_is_no_range(text, values):
     assert [v for _, v, _ in sure(text, "en") if v != "1"] == values
+
+
+def test_a_range_compares_the_digits_of_any_length():
+    assert [v for _, v, _ in sure("$1,000-2,000k", "en")] == ["1000", "2000000"]
+    assert [v for _, v, _ in sure("€3-" + "9" * 5000 + "m", "en")] == ["3", "9" * 5000 + "000000"]

@@ -521,7 +521,7 @@ def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     if before and digits.gap in ("-", "–", "—"):
         first = before if before[-1].is_digits else before[:-1]
         return bool(first) and first[-1].is_digits and _priced_before(text, first, lexicon) \
-            and (first is not before or _magnitude(first[-1], lexicon) < _magnitude(digits, lexicon))
+            and (first is not before or _rises(first[-1], digits, lexicon))
     if _CODE_BEFORE.search(text[max(0, digits.start - 5):digits.start]):
         return len(before) < 2 or not _is_number(before[-2], lexicon)
     sign = text[max(0, digits.start - 2):digits.start].strip()[-1:]
@@ -532,10 +532,11 @@ def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     return not _is_number(before[-1], lexicon) or digits.gap[0].isspace() and not digits.gap[-1].isspace()
 
 
-def _magnitude(token: Token, lexicon: "Lexicon") -> tuple[int, str]:
-    """The whole part and the fraction digits, in the order of the values."""
-    whole, _, fraction = token.latin.partition(lexicon.decimal_mark)
-    return int("".join(c for c in whole if c.isdigit()) or 0), fraction
+def _rises(first: Token, second: Token, lexicon: "Lexicon") -> bool:
+    """True when the value of the digits goes up: "3-5", "1,5-2"."""
+    (low, _, low_fraction), (high, _, high_fraction) = (t.latin.partition(lexicon.decimal_mark) for t in (first, second))
+    order = digits.compare(*("".join(c for c in whole if c.isdigit()) for whole in (low, high)))
+    return order < 0 or order == 0 and low_fraction < high_fraction
 
 
 def _is_number(token: Token, lexicon: "Lexicon") -> bool:
