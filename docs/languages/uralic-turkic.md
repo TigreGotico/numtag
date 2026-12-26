@@ -251,7 +251,7 @@ A glued part word of a hundred or more with no count before it reads as one part
 
 > AkH 12 §293 (knowledge/wiki/audits/numtag/follow-up-prs/hu-denominators/render/akh12-293.txt): "Ha azonban a tőszámnévi jelzős törtszámnév egészében jelzői szerepű, a két számnevet egybeírjuk, például: az ország kétharmad része, háromnegyed óra múlva"
 
-Each word and each setting in a lexicon carries the source of its rule. [../adding-a-language.md](../adding-a-language.md) describes the lexicon format.
+Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
 [../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 

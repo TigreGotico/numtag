@@ -1,5 +1,34 @@
 # Changelog
 
+## [5.2.5a1](https://github.com/TigreGotico/numtag/tree/5.2.5a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a2...5.2.5a1)
+
+**Merged pull requests:**
+
+- fix: read each count in digits before 兆 and 京 in Japanese and Chinese [\#1046](https://github.com/TigreGotico/numtag/pull/1046) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.4a2](https://github.com/TigreGotico/numtag/tree/5.2.4a2) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.4a1...5.2.4a2)
+
+**Merged pull requests:**
+
+- docs: explain the design and the steps for a new language [\#1031](https://github.com/TigreGotico/numtag/pull/1031) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.2.4a1](https://github.com/TigreGotico/numtag/tree/5.2.4a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.3a1...5.2.4a1)
+
+## [5.2.3a1](https://github.com/TigreGotico/numtag/tree/5.2.3a1) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.2a1...5.2.3a1)
+
+**Merged pull requests:**
+
+- fix\(tr,az\): the count of a fraction is the whole number after the locative \(\#1037\) [\#1050](https://github.com/TigreGotico/numtag/pull/1050) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read Albanian amounts with milion, miliard and trilion after a count [\#1042](https://github.com/TigreGotico/numtag/pull/1042) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.2a1](https://github.com/TigreGotico/numtag/tree/5.2.2a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.1a1...5.2.2a1)
@@ -687,33 +716,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.14.0a1...4.14.1a1)
 
-**Merged pull requests:**
-
-- fix\(hu\): write the ordinal of 0, ordinals to 10^18, and part words above ten [\#809](https://github.com/TigreGotico/numtag/pull/809) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.14.0a1](https://github.com/TigreGotico/numtag/tree/4.14.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.13.0a1...4.14.0a1)
-
-**Merged pull requests:**
-
-- feat: az writer names 10^12 and 10^15 [\#806](https://github.com/TigreGotico/numtag/pull/806) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.13.0a1](https://github.com/TigreGotico/numtag/tree/4.13.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.12.0a1...4.13.0a1)
 
-**Merged pull requests:**
-
-- feat: West Frisian writer [\#798](https://github.com/TigreGotico/numtag/pull/798) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.12.0a1](https://github.com/TigreGotico/numtag/tree/4.12.0a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.11.0a1...4.12.0a1)
-
-**Merged pull requests:**
-
-- feat: Hebrew writer [\#789](https://github.com/TigreGotico/numtag/pull/789) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.11.0a1](https://github.com/TigreGotico/numtag/tree/4.11.0a1) (2026-12-11)
 

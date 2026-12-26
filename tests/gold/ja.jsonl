@@ -150,3 +150,6 @@
 {"text": "切手が二十八億三千四百十二万二千百六枚あります。", "mentions": [{"start": 3, "end": 18, "value": "2834122106", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (ja.xml)"}
 {"text": "本が八十七億五千六百五十四万五千五百四十九冊あります。", "mentions": [{"start": 2, "end": 21, "value": "8756545549", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (ja.xml)"}
 {"text": "この町には五十九億七千八百四十一万五千二百四十六人が住んでいます。", "mentions": [{"start": 5, "end": 24, "value": "5978415246", "kind": "cardinal"}], "source": "arithmetic; spelling per CLDR 47 rbnf spellout-cardinal (ja.xml)"}
+{"text": "予算は1.5兆円です。", "mentions": [{"start": 3, "end": 7, "value": "1500000000000", "kind": "cardinal"}], "source": "arithmetic; CLDR 49 main ja, long decimal format: \"0兆\" for 10^12"}
+{"text": "国の借金は約1,200兆円です。", "mentions": [{"start": 6, "end": 12, "value": "1200000000000000", "kind": "cardinal"}], "source": "arithmetic; CLDR 49 main ja, long decimal format: \"0兆\" for 10^12"}
+{"text": "予算は10兆2000億円です。", "mentions": [{"start": 3, "end": 11, "value": "10200000000000", "kind": "cardinal"}], "source": "arithmetic; CLDR 49 main ja, long decimal format: \"0兆\" for 10^12"}
