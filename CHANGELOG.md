@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.1.2a3](https://github.com/TigreGotico/numtag/tree/5.1.2a3) (2026-12-26)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a2...5.1.2a3)
+
+**Merged pull requests:**
+
+- docs: guides for users, a short API reference and what numtag does not read [\#1027](https://github.com/TigreGotico/numtag/pull/1027) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.1.2a2](https://github.com/TigreGotico/numtag/tree/5.1.2a2) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.1.2a1...5.1.2a2)
@@ -710,10 +718,6 @@
 ## [4.8.1a1](https://github.com/TigreGotico/numtag/tree/4.8.1a1) (2026-12-11)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.8.0a1...4.8.1a1)
-
-**Merged pull requests:**
-
-- fix\(mwl\): post-Adenda spelling without the circumflex [\#767](https://github.com/TigreGotico/numtag/pull/767) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.8.0a1](https://github.com/TigreGotico/numtag/tree/4.8.0a1) (2026-12-11)
 
