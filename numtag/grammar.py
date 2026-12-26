@@ -1538,9 +1538,6 @@ class Grammar:
             # "hundrede og en halv": an article at the end of the whole belongs to the part
             if j == last.end and self._is_word(j - 1, self.lex.articles):
                 continue
-            # a count in one word is one count: "en trijeentweintich fjirde" has no part "tweintich fjirde"
-            if self.lex.spaced_count_names_parts and j < len(self.tokens) and self.tokens[j].glued:
-                continue
             # "três e um quarto"; "три целых и шесть седьмых" has the marker before the joiner
             parts = _run_parts(run) + tuple(
                 (Role.DECIMAL_MARK if self._is_word(k, self.lex.decimal_markers | self.lex.whole_part_nouns)
@@ -1551,8 +1548,12 @@ class Grammar:
             fractions = self.fractions(j)
             start = run[0].start
             if j < len(self.tokens) and self.tokens[j].glued:
-                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts
-                whole = {f.end for f in self.fractions(start)}
+                # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts,
+                # also after a whole part: fy "hûndert en trije|entweintich fjirde" is 100 and 23/4
+                word = j
+                while self.tokens[word].glued:
+                    word -= 1
+                whole = {f.end for k in {start, word} for f in self.fractions(k)}
                 fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]
             elif self.lex.whole_count_before_part and j > last.end:
                 # "tusen og to halve" is 1002/2

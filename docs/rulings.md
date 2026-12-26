@@ -47,6 +47,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Decimal digits before a part word | [languages/slavic.md](languages/slavic.md#decimal-digits-before-a-part-word) |
 | Plural part words that are also ordinals | [languages/slavic.md](languages/slavic.md#plural-part-words-that-are-also-ordinals) |
 | Croatian vague quantities before a scale word | [languages/slavic.md](languages/slavic.md#croatian-vague-quantities-before-a-scale-word) |
+| Dutch fractions and ordinals | [languages/germanic.md](languages/germanic.md#dutch-fractions-and-ordinals) |
 | West Frisian fractions and ordinals | [languages/germanic.md](languages/germanic.md#west-frisian-fractions-and-ordinals) |
 | German part words with a glued count | [languages/germanic.md](languages/germanic.md#german-part-words-with-a-glued-count) |
 | Norwegian part words after a cardinal | [languages/germanic.md](languages/germanic.md#norwegian-part-words-after-a-cardinal) |
