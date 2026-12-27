@@ -233,17 +233,12 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         top = tokens[first_term]
         signed = top.latin[0] in SIGNS
         terms = FRACTION_CHARACTERS[top.text.lstrip(SIGNS)] if character else (top.latin.lstrip(SIGNS), bottom.latin)
-<<<<<<< HEAD
         scale_words, exponent = _scale_after(lexicon, tokens[k + 1:k + 3])
         if character and scale_words:  # "½ mil doscientos": the scale word starts a longer number
             alone = by_start.get(scale_words[0].start)
             if alone and alone.char_span[1] != scale_words[-1].end:
                 scale_words = []
-        minus = None if signed else _minus_before(original, lexicon, tokens[:first_term + 1])
-=======
-        scale_word, exponent = _scale_after(text, original, lexicon, tokens[k:k + 2])
         minus = None if signed else _minus_before(original, lexicon, tokens, first_term)
->>>>>>> fix/fraction-characters
         start = minus.start if minus else top.start
         terms_read = [] if character else [by_span.get((start, top.end)), by_span.get((bottom.start, bottom.end))]
         if scale_words and terms_read[1:] == [None]:  # the denominator counts the scale word: "2 million" in "1/2 million"
