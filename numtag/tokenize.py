@@ -314,6 +314,10 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
         elif match.lastgroup == "fraction":
             tokens.append(Token(text[start:end], start, end, False, scan[read:start]))
             read = end
+        elif previous and previous.is_digits and not previous.suffix and scan[read:start] == "-" \
+                and match.group().casefold() in lexicon.digit_endings:
+            if index + 1 < len(matches) and matches[index + 1].lastgroup != "digits":
+                read = end  # "30-stu tysięcy" is 30 thousand, and "5-ciu 200" is two numbers
         elif previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and (
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)

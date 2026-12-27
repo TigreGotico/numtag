@@ -294,6 +294,19 @@ Words follow the same rule. A count before a part word that is no power of ten i
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
 
+## Polish case endings after digits
+
+Polish texts add the end of the number word to digits: "30-stu" is "trzydziestu", and "16-sto" is the first part of "szesnastoletni". The ending changes no value, also where it is a number word elsewhere. A scale word after it still multiplies. A longer word after the hyphen keeps its value: "40-tysięczny" is the ordinal of 40000.
+
+```python
+>>> read("Ali Baba i 40-stu rozbójników", "pl"), read("dla stu osób", "pl")
+([('40', '40')], [('stu', '100')])
+>>> read("ponad 30-stu tysięcy ludzi", "pl"), read("40-tysięczny tłum", "pl")
+([('30-stu tysięcy', '30000')], [('40-tysięczny', '40000')])
+```
+
+> Poradnia Językowa PWN, M. Bańko: "Czy można napisać 20-stu lub 20-tu?", "Tak pisano przed wojną, obecne przepisy jednak tego nie akceptują."
+
 ## Plural part words that are also ordinals
 
 In Russian, Ukrainian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.
