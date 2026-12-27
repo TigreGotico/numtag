@@ -1,8 +1,9 @@
 """The golden files: what every shipped lexicon makes of every gold and consumer text.
 
-``python tests/golden.py`` writes ``tests/golden/readings/<lang>.jsonl.gz``, one
-file for each language, from the installed numtag. Each row is one text at one scale with every field of every
-mention, and, at the default scale, of every vague quantity.
+``python tests/golden.py`` writes ``tests/golden/readings/<lexicon>.jsonl.gz`` from the
+installed numtag. The file of a lexicon holds the texts of each tag that reads it ("es" and
+"es-CO"), so no two names differ in letter case alone. Each row is one text at one scale with
+every field of every mention, and, at the default scale, of every vague quantity.
 """
 import gzip
 import json
@@ -11,6 +12,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from numtag import Scale, tag_numbers, tag_vague_quantities
+from numtag.tagger import lexicon_name
 
 HERE = Path(__file__).parent
 GOLDEN = HERE / "golden" / "readings"
@@ -40,10 +42,10 @@ def _line(row: dict) -> str:
 
 
 def rows() -> dict[str, list[str]]:
-    """The JSON lines of each language: one for each text, at the default scale and at the long scale."""
+    """The JSON lines of each lexicon: one for each text, at the default scale and at the long scale."""
     found = {}
     for lang, text in _inputs():
-        lines = found.setdefault(lang, [])
+        lines = found.setdefault(lexicon_name(lang), [])
         lines.append(_line({"lang": lang, "scale": "default", "text": text,
                             "mentions": [_fields(m) for m in tag_numbers(text, lang)],
                             "vague": [asdict(v) for v in tag_vague_quantities(text, lang)]}))
@@ -66,7 +68,7 @@ if __name__ == "__main__":
     for path in GOLDEN.glob("*.jsonl.gz"):
         if path.name.removesuffix(".jsonl.gz") not in out:
             path.unlink()
-    for lang, lines in out.items():
-        with open(GOLDEN / f"{lang}.jsonl.gz", "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as file:
+    for name, lines in out.items():
+        with open(GOLDEN / f"{name}.jsonl.gz", "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as file:
             file.write(("\n".join(lines) + "\n").encode("utf-8"))
     print(f"{sum(map(len, out.values()))} rows in {len(out)} files", file=sys.stderr)
