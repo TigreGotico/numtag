@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.0a1](https://github.com/TigreGotico/numtag/tree/5.4.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.10a1...5.4.0a1)
+
+**Merged pull requests:**
+
+- feat: read the fraction characters: "½" is 0.5 and "2½" is 2.5 [\#1076](https://github.com/TigreGotico/numtag/pull/1076) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.10a1](https://github.com/TigreGotico/numtag/tree/5.3.10a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.9a2...5.3.10a1)
@@ -707,10 +715,6 @@
 ## [4.20.2a1](https://github.com/TigreGotico/numtag/tree/4.20.2a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.1a1...4.20.2a1)
-
-**Merged pull requests:**
-
-- fix\(fr\): «cent unième» with no «et», sourced «zéroième», hyphen spelling of ordinals [\#871](https://github.com/TigreGotico/numtag/pull/871) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.20.1a1](https://github.com/TigreGotico/numtag/tree/4.20.1a1) (2026-12-12)
 
