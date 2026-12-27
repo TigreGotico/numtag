@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.22a1](https://github.com/TigreGotico/numtag/tree/5.4.22a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.21a1...5.4.22a1)
+
+**Merged pull requests:**
+
+- fix\(mwl\): omit “i” between millions and thousands [\#1103](https://github.com/TigreGotico/numtag/pull/1103) ([Debykyl88](https://github.com/Debykyl88))
+
 ## [5.4.21a1](https://github.com/TigreGotico/numtag/tree/5.4.21a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.20a1...5.4.21a1)
