@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.16a1](https://github.com/TigreGotico/numtag/tree/5.4.16a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.15a1...5.4.16a1)
+
+**Merged pull requests:**
+
+- fix: the name of a currency counts as its sign: "3.4m euros" is 3400000 [\#1105](https://github.com/TigreGotico/numtag/pull/1105) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.15a1](https://github.com/TigreGotico/numtag/tree/5.4.15a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.14a1...5.4.15a1)
@@ -673,10 +681,6 @@
 ## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.3a1...4.33.0a1)
-
-**Merged pull requests:**
-
-- feat\(mwl\): ordinals 1 to 10 and fractions from Ferreira's lesson [\#931](https://github.com/TigreGotico/numtag/pull/931) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.32.3a1](https://github.com/TigreGotico/numtag/tree/4.32.3a1) (2026-12-22)
 
