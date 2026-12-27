@@ -161,7 +161,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     digits are two numbers. The modifier apostrophe (U+02BC) counts as a
     letter in Unicode; in a language with compounds it is an apostrophe that ends a word, as in
     "bintʼi un". A fraction character stands alone or behind digits, with its sign ("2½", "-½"). Behind a letter ("n½")
-    it is a letter of the word, except in a text with no spaces."""
+    it is a letter of the word, except in a text with no spaces and after a joiner prefix alone ("و½")."""
     script, group_mark, group_forms = lexicon.script, lexicon.group_mark, lexicon.group_mark_forms
     marks = ".," + "".join(re.escape(n) for n, a in script.native_digits if not a.isdigit())
     groups = "".join(map(re.escape, group_mark + group_forms))
@@ -170,7 +170,8 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     fraction = rf"(?:(?<![^\s(\[])[{SIGNS}])?[{fractions}]"
     letter = r"[^\W\d_ʼ]" if lexicon.compounds else r"[^\W\d_]"
     if lexicon.word_spaces:
-        fraction = rf"(?<!{letter}){fraction}"
+        after = "".join(rf"|(?<=(?<!{letter}){re.escape(prefix)})" for prefix in script.joiner_prefixes)
+        fraction = rf"(?:(?<!{letter}){after}){fraction}"
     else:
         letter = rf"[^\W\d_{fractions}]"
     if script.fold_marks or script.word_chars:
@@ -178,6 +179,8 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
         word = rf"{letter}(?:{letter}|[{inner}]|[{joins}]{letter})*"
     else:
         word = rf"{letter}+(?:[{joins}]{letter}+)*"
+    if script.joiner_prefixes:
+        word = rf"(?:{'|'.join(map(re.escape, script.joiner_prefixes))})(?=[{fractions}])|{word}"
     if group_mark.isspace():
         # a space joins a group of three digits, or a group that no slash
         # and digit follow: "5 1/2" is 5 and 1/2, not "5 1" and 2
