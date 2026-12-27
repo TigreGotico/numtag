@@ -170,7 +170,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `decimal_marker` | yes | The words that start the fraction part ("vírgula", "point"). | pt-PT: `["vírgula", "virgula"]` |
 | `whole_marker` | no | The decimal markers after which a part word can name the place of the decimals: a marker that names the whole part ("цяло", "egész"), or a comma word with no source for a count of parts ("запетая"). After one, a decimal counts no parts: bg "две цяло и пет десети" is 2.5. | bg: `["цяло", "запетая"]` |
 | `denominator_particle` | yes | A particle after a denominator (pt "avos"). | pt-PT: `["avos"]` |
-| `digit_ending` | no | Case endings behind a hyphen after digits. An ending changes no value, also when it is a number word elsewhere ("30-stu" is 30, and "stu" alone is 100). A scale word after it still multiplies ("30-stu tysięcy"). | pl: `["stu", "tu"]` |
+| `digit_ending` | no | Case endings behind a hyphen after digits. An ending changes no value, also when it is a number word elsewhere ("30-stu" is 30, and "stu" alone is 100). A scale word after it still multiplies ("30-stu tysięcy"). | pl, an extract of the list: `["stu", "tu"]` |
 | `digit_suffix_mark` | no | Marks that glue a case ending to a digit string ("5-öt", "5'te"). | fi: `[":"]` |
 | `fraction_of` | yes | The word between a fraction and a collective ("de", "of"). | pt-PT: `["de"]` |
 | `fraction_over` | no | A word between a numerator and a denominator cardinal, as "a/b" is read aloud (eu "zati"). An item may hold several words with spaces between them (ar "أجزاء من"). | eu: `["zati"]` |
