@@ -24,7 +24,7 @@ from numtag import Scale, numbers_to_digits, tag_numbers
     ("5 mln zł", "pl", "5 mln", "5000000"), ("20 tys. osób", "pl", "20 tys.", "20000"), ("5 млн рублей", "ru", "5 млн", "5000000"),
     ("20 тыс. человек", "ru", "20 тыс.", "20000"), ("1,5 млрд гривень", "uk", "1,5 млрд", "1500000000"),
     ("5 mld. Kč", "cs", "5 mld.", "5000000000"), ("5 mil. eur", "sk", "5 mil.", "5000000"),
-    ("R$ 3 mi", "pt-BR", "3 mi", "3000000"), ("R$ 3 bi", "pt-BR", "3 bi", "3000000000"), ("2 K€", "fr", "2 K", "2000"), ("3 m €", "es", "3 m", "3000000"), ("3 M€", "es", "3 M", "3000000"),
+    ("R$ 3 mi", "pt-BR", "3 mi", "3000000"), ("R$ 3 bi", "pt-BR", "3 bi", "3000000000"), ("2 K€", "fr", "2 K", "2000"), ("3 M €", "es", "3 M", "3000000"), ("3 M€", "es", "3 M", "3000000"),
     ("3 M€ d'aide", "fr", "3 M", "3000000"), ("5 Md d'euros", "fr", "5 Md", "5000000000"),
 ])
 def test_a_short_scale_word_multiplies_the_digits_before_it(text, lang, found, value):
@@ -56,7 +56,6 @@ def test_a_short_scale_word_alone_is_no_number(text, lang):
 
 def test_the_word_after_the_period_starts_a_new_number():
     assert sure("Es kostet 3 Mio. Zwei Leute zahlen.", "de") == [("3 Mio.", "3000000", 1.0), ("Zwei", "2", 1.0)]
-    assert sure("2 Mrd. 300 Mio.", "de") == [("2 Mrd.", "2000000000", 1.0), ("300 Mio.", "300000000", 1.0)]
 
 
 def test_the_short_word_follows_the_number_scale():
@@ -109,3 +108,73 @@ def test_md_is_the_roman_number_only():
 def test_the_danish_short_word_reads_in_lower_case():
     assert sure("3 mia kr", "da") == [("3 mia", "3000000000", 1.0)]
     assert sure("3 bill. kr", "nb") == [("3 bill.", "3000000000000", 1.0)]
+
+
+# "7 mio. Euro", "4.802 tsd Euro" (German Wikipedia), "knapps 7 mio." (Luxembourgish), "1,7 md d'euros", "6 mds€" (French)
+@pytest.mark.parametrize("text, lang, found, value", [
+    ("3 mio euro", "de", "3 mio", "3000000"), ("rund 7 mio. Euro", "de", "7 mio.", "7000000"), ("3 mrd euro", "de", "3 mrd", "3000000000"),
+    ("4.802 tsd Euro", "de", "4.802 tsd", "4802000"), ("knapps 7 mio.", "lb", "7 mio.", "7000000"), ("2 mrd Euro", "lb", "2 mrd", "2000000000"),
+    ("pour 1,7 md d'euros", "fr", "1,7 md", "1700000000"), ("l'Europe, 6 mds€", "fr", "6 mds", "6000000000"), ("6 Mds€", "fr", "6 Mds", "6000000000"),
+])
+def test_a_short_word_in_lower_case_reads_where_it_is_in_print(text, lang, found, value):
+    assert sure(text, lang) == [(found, value, 1.0)]
+
+
+@pytest.mark.parametrize("lang", ["es", "fr", "ca", "gl", "eu", "pt-PT"])
+def test_a_lower_case_m_beside_the_euro_sign_is_no_sure_million(lang):
+    assert sure("5 m€", lang) == [("5", "5", 1.0)]
+    assert sure("30 m €", lang) == [("30", "30", 1.0)]
+    assert sure("5 M€", lang) == [("5 M", "5000000", 1.0)]
+
+
+def test_a_longer_short_word_in_lower_case_reads_beside_the_sign():
+    assert sure("55 mn €", "tr") == [("55 mn", "55000000", 1.0)]
+
+
+@pytest.mark.parametrize("text, lang, values", [
+    ("USD 3m", "en", ["3000000"]), ("EUR 2.5bn", "en", ["2500000000"]), ("3m USD", "en", ["3000000"]), ("3 M EUR", "es", ["3000000"]),
+    ("EUR 5k and 3m of cable", "en", ["5000", "3"]), ("5 USD 3m cable", "en", ["5", "3"]), ("a 3m EUR 5 cable", "en", ["3", "5"]),
+    ("a 3m USB cable", "en", ["3"]), ("usd 3m", "en", ["3"]), ("USD 3 m", "en", ["3"]),
+])
+def test_a_currency_code_is_a_currency_sign(text, lang, values):
+    assert [v for _, v, _ in sure(text, lang) if v != "1"] == values
+
+
+@pytest.mark.parametrize("text, lang, values", [
+    ("€3-5m", "en", ["3", "5000000"]), ("€3–5m", "en", ["3", "5000000"]), ("$3k-5k", "en", ["3000", "5000"]), ("€3m-5m", "en", ["3000000", "5000000"]),
+    ("USD 3-5m", "en", ["3", "5000000"]), ("3-5 M€", "es", ["3", "5000000"]), ("a rope of 3-5m", "en", ["3", "5"]), ("€3, 5m", "en", ["3", "5"]),
+    ("£500k-1m", "en", ["500000", "1000000"]), ("€1.25-1.5m", "en", ["1.25", "1500000"]), ("$3bn-200k", "en", ["3000000000", "200000"]),
+    ("$3bn–200k", "en", ["3000000000", "200000"]), ("3 million-200 thousand", "en", ["3000000", "200000"]),
+])
+def test_the_sign_of_a_range_stands_before_its_first_number(text, lang, values):
+    assert [v for _, v, _ in sure(text, lang) if v != "1"] == values
+
+
+@pytest.mark.parametrize("text, lang, found, value", [
+    ("3 Mio. 500 Tsd. Euro", "de", "3 Mio. 500 Tsd.", "3500000"), ("2 Mrd. 300 Mio. Euro", "de", "2 Mrd. 300 Mio.", "2300000000"),
+    ("2 mio. 300 tsd. Euro", "de", "2 mio. 300 tsd.", "2300000"), ("1 Mrd. 3 Mio. 500 Tsd.", "de", "1 Mrd. 3 Mio. 500 Tsd.", "1003500000"),
+    ("3 mln. 200 tūkst. eurų", "lt", "3 mln. 200 tūkst.", "3200000"),
+])
+def test_two_short_words_that_go_down_are_one_number(text, lang, found, value):
+    assert sure(text, lang) == [(found, value, 1.0)]
+
+
+def test_a_larger_or_equal_short_word_starts_a_new_number():
+    assert [v for _, v, _ in sure("3 Tsd. 500 Mio.", "de")] == ["3000", "500000000"]
+    assert [v for _, v, _ in sure("3 Mio. 5 Mio.", "de")] == ["3000000", "5000000"]
+    assert [v for _, v, _ in sure("3 Mio. 5000 Tsd.", "de")] == ["3000000", "5000000"]
+    assert [v for _, v, _ in sure("It raised $3bn. 200k people came.", "en")] == ["3000000000", "200"]
+    assert [v for _, v, _ in sure("Es kostet 3 Mio. 500 Leute zahlen.", "de")] == ["3000000", "500"]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("€30 - 5m cable", ["30", "5"]), ("£12 – 10m rope", ["12", "10"]), ("HDMI lead, £8 - 3m", ["8", "3"]), ("$25 — 2m USB cable", ["25", "2"]),
+    ("USD 30 - 2m lead", ["30", "2"]), ("€30-5m cable", ["30", "5"]), ("€5-5m", ["5", "5"]), ("$1,000-5m cable", ["1000", "5"]), ("the ILS 3m antenna", ["3"]),
+])
+def test_a_price_before_a_length_is_no_range(text, values):
+    assert [v for _, v, _ in sure(text, "en") if v != "1"] == values
+
+
+def test_a_range_compares_the_digits_of_any_length():
+    assert [v for _, v, _ in sure("$1,000-2,000k", "en")] == ["1000", "2000000"]
+    assert [v for _, v, _ in sure("€3-" + "9" * 5000 + "m", "en")] == ["3", "9" * 5000 + "000000"]

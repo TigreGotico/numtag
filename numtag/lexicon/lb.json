@@ -396,8 +396,12 @@
     {"word": "Dsd", "role": "scale_abbreviation", "value": "dausend", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Dsd.\" for 10^3. The form with no period is structural."},
     {"word": "Mio.", "role": "scale_abbreviation", "value": "milliounen", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6."},
     {"word": "Mio", "role": "scale_abbreviation", "value": "milliounen", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mio.\" for 10^6. The form with no period is structural."},
+    {"word": "mio.", "role": "scale_abbreviation", "value": "milliounen", "source": "Luxembourgish Wikipedia, \"Sambre\" (Papers/Languages/Germanic/Luxembourgish/lbwiki_mio_usage.txt): \"knapps 7 mio.\". The lower case beside the \"Mio.\" of CLDR."},
+    {"word": "mio", "role": "scale_abbreviation", "value": "milliounen", "source": "Luxembourgish Wikipedia, \"Sambre\" (Papers/Languages/Germanic/Luxembourgish/lbwiki_mio_usage.txt): \"knapps 7 mio.\". The lower case beside the \"Mio.\" of CLDR. The form with no period is structural."},
     {"word": "Mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9."},
-    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."}
+    {"word": "Mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Unicode CLDR 47, the short compact decimal of lb (Papers/Reference/Standards/cldr47_compact_decimal_short.json): \"0 Mrd.\" for 10^9. The form with no period is structural."},
+    {"word": "mrd.", "role": "scale_abbreviation", "value": "milliarden", "source": "Structural: the lower case of the \"Mrd.\" of CLDR, as \"mio.\" beside \"Mio.\": \"knapps 7 mio.\" (Papers/Languages/Germanic/Luxembourgish/lbwiki_mio_usage.txt)."},
+    {"word": "mrd", "role": "scale_abbreviation", "value": "milliarden", "source": "Structural: the lower case of the \"Mrd.\" of CLDR, as \"mio.\" beside \"Mio.\": \"knapps 7 mio.\" (Papers/Languages/Germanic/Luxembourgish/lbwiki_mio_usage.txt)."}
   ],
   "writer": {
     "source": "CLDR RBNF lb (common/rbnf/lb.xml, scripts/cldr/lb.xml). The long scale: \"Milliard\" is 10^9 and \"Billioun\" 10^12.",
