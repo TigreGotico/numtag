@@ -86,6 +86,10 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | You have | What you get | What to do |
 |---|---|---|
 | A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
+| A price range with a word between its numbers and one sign: "$3m to 5m", "£3 to 5m" | The last number is 5, because "a $3m car and 5m cable" has the same letters | Write the sign at each number: "$3m to $5m" |
+| A range before the name of a currency: "3m to 5m euros", "3m-5m euros" | 3 and 5000000, because the name stands beside the last number only | Write the sign at each number: "€3m to €5m" |
+| A capital "M" after a price that is no million: "T-shirt $25 M, $30 L", "He owes $50 M. Smith $60" | 25000000 and 50000000, because "$25 M, ..." and "$13.5 M." are also prices in millions | Write the size or the name apart from the price: "size M, $25" |
+| "m" before "Euro" that starts a name or a price: "a 100M Euro deal", "the 100m euro champion" | 100 with a capital "E" and a word of four letters or more after it, because "the 100m Euro title" is a race. 100000000 with "euro" in lower case | Write the sign for a price, "a €100M deal", and "100-metre" for a race |
 | A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
 | A minus beside a currency sign: "-$5", "minus $5", "$-5" ([#1078](https://github.com/TigreGotico/numtag/issues/1078)) | 5, with no sign. The dash of "5 €-6 €" and "7.50 €-10 €" is the dash of a range, and those texts must stay positive | Look for a minus beside the currency sign, or write "$ -5" |
 | No space between a sentence that ends in a currency sign and a number: "It costs 5 €.50 people paid it." | 5 and 0.5, because the text looks the same as "$.50" | Put the space back before you call `tag_numbers` |
@@ -93,11 +97,12 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
 | "And" and a fraction character after a thousand or a million: ar "مليون و½", "ألفين و½" | Two numbers, 1000000 and 0.5, because the text can mean 1500000 | Write the half in words: "مليون ونصف" is 1500000 |
 | A file number with four digits behind the slash that are no year: de "Drucksache 17/2279" | A fraction, 17/2279 | Take the file numbers out of the text first |
-| An exposure time or another small fraction with a denominator from 1001 to 2099: "1/2000 s", "1/1836 u" | Two numbers, 1 and 2000, because the text looks the same as "nr 1/2000" | Write the fraction slash (U+2044) when the numerator has one digit: "1⁄2000 s" is 0.0005. Or call `Fraction` on the text |
+| An exposure time or another small fraction with a denominator from 1001 to 2099: "1/2000 s", "1/1836 u" | Two numbers, 1 and 2000, because the text looks the same as "nr 1/2000" | Write the fraction slash (U+2044) when the numerator has one digit: "1⁄2000 s" is 0.0005. Or call `Fraction` on the fraction |
 | A date before a thousand: es "el 3/4 mil personas" | One number, 750, because the text looks the same as "1/2 mil euros" | Write a comma after the date |
 | Two numbers in Arabic with a comma between them, no space, and three digits behind it: "ص 121،119" (pages), or the comma of a sentence | One number, 121119, because the text looks the same as "13،000" | Write a space after the comma |
 | A half of a mile in French: "à ½ mille de la côte" | 500, because the text looks the same as "½ mille" of a thousand | Write "un demi-mille" |
 | Things that cost a million each: "10 million-dollar homes" | One number, 10000000, because the text looks the same as "a 10 million-dollar project" | Write "10 homes of a million dollars" |
+| A count from 1001 to 2099 with no group mark before a million and a hyphen: de "das 1500 Millionen-Euro-Paket" | 1500, because the digits look like a year | Write the group mark: "1.500 Millionen-Euro-Paket" is 1500000000 |
 | A word for a thousand before a hyphen: "a 700 thousand-dollar house" | 700, because words such as fr "2 mille-feuilles" look the same | Write "a 700,000-dollar house" |
 | A Czech million in short form with no currency behind it: "5 mil. lidí" | 5, because "5 mil" is also five miles | Write "5 milionů lidí" |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |

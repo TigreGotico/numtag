@@ -422,17 +422,29 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     # the sign of a fraction stands before its numerator, and the sign of "$2½bn" before the whole number
     mixed = tokens[-1].is_fraction and len(tokens) > 1 and tokens[-2].is_digits and tokens[-1].gap.strip() == ""
     number = tokens[:-1] if fraction or mixed else tokens
-    # a single letter after a sign touches the digits: "£3m", not "£3 m"
-    before = (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
+    # a single letter after a sign touches the digits, "£3m", not "£3 m", but for the capital of "$5 M"
+    before = (gap == "" or len(key) > 1 or _CAPITAL_M.match(text, start) is not None) and priced_before(text, number, lexicon)
     for form in forms:
-        stop = end + form.word.endswith(".")
+        goes_down = len(key) > 1 and _smaller_after(text, end, form, lexicon)
+        stop = end + (form.word.endswith(".") or goes_down and text[end] == ".")
         written = text[start:stop]
-        priced = before or crowns or _priced_after(text, stop)
+        priced = before or crowns or goes_down or _priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
+
+
+def _smaller_after(text: str, end: int, form: "ScaleAbbreviation", lexicon: "Lexicon") -> bool:
+    """A number with a smaller short scale word follows the one that ends at ``end``: ru "3 млн. 200 тыс."."""
+    after = _SHORT_AFTER.match(text, end)
+    if after is None:
+        return False
+    key = fold(after.group(1))
+    exponent = lexicon.readings[form.named][0].exponent
+    return any(lexicon.readings[small.named][0].exponent < exponent
+               for word in (key, key + ".") for small in lexicon.scale_abbreviations.get(word, ()) if len(key) > 1)
 
 
 def _full_scale(text: str, start: int, end: int, previous: Token, lexicon: "Lexicon") -> Token | None:
@@ -570,11 +582,17 @@ _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|B
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
 # The crowns: "kr" (Språkrådet, "2 mnkr = två miljoner kronor") and "Kč", "korun" (ÚJČ, "10 mil. korun")
 _CROWNS = "kr"
-_CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun)(?!\w)(?!\s?[.,]?\d)")
+# "3.4m euros", fr "432M dollars", pt-BR "4,35 bi de euros". "Euro 5", "Euro 2020", "100m Euro title" and "5 K Euro-6 truck" are no price.
+_NAMES = "euros?|dollars?|pounds?|d[oó]lares|reais|libras|francs|yens?"
+_CODE_AFTER = re.compile(rf"\s?(?!Euro(?:\s[^\W\d_]{{4,}}|-\d))(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?:de\s|d['’])?(?:{_NAMES})))(?!\w)(?!\s?[.,]?\d)")
+# the million of "$5 M", but not the first letter of "$5 M&Ms" and "$5 M & S voucher", nor the size of "$20 M/L"
+_CAPITAL_M = re.compile(r"M(?![\w&'’-]|/[SLX]|\s&)")
+# "200 тыс." in "3 млн. 200 тыс."
+_SHORT_AFTER = re.compile(r"\.?\s\d{1,3}(?:[.,]\d+)?\s?([^\W\d_]+)")
 
 
 def _priced_after(text: str, end: int) -> bool:
-    """A currency sign or code stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
+    """A currency sign, code or name stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
     "a 4K € 300 TV", "a 3m £.50 cable"."""
     if _CODE_AFTER.match(text, end):
         return True
@@ -607,7 +625,7 @@ def _rises(first: Token, second: Token, lexicon: "Lexicon") -> bool:
     """True when the value of the digits goes up: "3-5", "1,5-2"."""
     (low, _, low_fraction), (high, _, high_fraction) = (t.latin.partition(lexicon.decimal_mark) for t in (first, second))
     order = digits.compare(*("".join(c for c in whole if c.isdigit()) for whole in (low, high)))
-    return order < 0 or order == 0 and low_fraction < high_fraction
+    return order < 0 or order == 0 and low_fraction.rstrip("0") < high_fraction.rstrip("0")
 
 
 def _is_number(token: Token, lexicon: "Lexicon") -> bool:
