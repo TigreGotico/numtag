@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-354 strict xfails name 132 open issues.
+356 strict xfails name 133 open issues.
 
 ### acw
 
@@ -210,6 +210,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1039](https://github.com/TigreGotico/numtag/issues/1039) | de | `eine Million Siebtel (the last of 2 calls)` | `[('eine Million Siebtel', '1000000/7')]` | `[('eine Million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | de | `5 tausendste Sekunde` | `a true assertion` | `assert not True from [('5 tausendste', '5000')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 
 ### de-CH
 
@@ -249,6 +250,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `a $3bn-plus deal` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | en | `30 hundredth of a second` | `a true assertion` | `assert not True from [('30 hundredth', '3000'), ('second', '2')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 
 ### eo
 
