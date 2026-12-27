@@ -216,7 +216,7 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
     digits with no group mark are no whole part, because they are mostly a
     year: "In 2023 1/3 of adults" is 2023 and 1/3. Only
     a fraction below one reads, so "24/7" and "50/50" keep their two numbers.
-    So do a chain of slashes ("12/05/2024"), a term with a leading zero
+    So do a year behind the slash ("12/2008"), a chain of slashes ("12/05/2024"), a term with a leading zero
     ("03/04") and a numerator right after a sign ("5-1/2"). A whole number may touch a fraction character
     ("2½"), and a character that touches digits with no whole number ("3.5½", "½5") gives nothing. A scale word
     right after it takes the fraction as its count: "2 1/2 million"."""

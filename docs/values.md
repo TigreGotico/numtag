@@ -55,7 +55,7 @@ A fraction in digits with a slash is one FRACTION mention. Its value follows the
 [('3/4', '0.75'), ('1/3', '1/3'), ('6/8', '0.75'), ('2 1/2', '2.5'), ('-5 1/3', '-16/3')]
 ```
 
-Only a fraction below one reads, and each term has no leading zero. Every other digit group with a slash keeps its numbers, because it is a ratio, a score or a date.
+Only a fraction below one reads, each term has no leading zero, and the denominator is no year (four digits from 1001 to 2099). Every other digit group with a slash keeps its numbers, because it is a ratio, a score or a date.
 
 A scale word right after the fraction takes it as the count. The mention is then a cardinal when the value is whole.
 

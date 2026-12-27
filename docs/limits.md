@@ -90,7 +90,7 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
 | "And" and a fraction character after a thousand or a million: ar "مليون و½", "ألفين و½" | Two numbers, 1000000 and 0.5, because the text can mean 1500000 | Write the half in words: "مليون ونصف" is 1500000 |
 | A file number with four digits behind the slash that are no year: de "Drucksache 17/2279" | A fraction, 17/2279 | Take the file numbers out of the text first |
-| A small fraction with a denominator from 1001 to 2099: "1/1836 u" | Two numbers, 1 and 1836, because the text looks the same as "nr 1/1836" | Write "1/1,836", or call `Fraction` |
+| An exposure time or another small fraction with a denominator from 1001 to 2099: "1/2000 s", "1/1836 u" | Two numbers, 1 and 2000, because the text looks the same as "nr 1/2000" | Write the fraction slash (U+2044) when the numerator has one digit: "1⁄2000 s" is 0.0005. Or call `Fraction` on the text |
 | A date before a thousand: es "el 3/4 mil personas" | One number, 750, because the text looks the same as "1/2 mil euros" | Write a comma after the date |
 | A half of a mile in French: "à ½ mille de la côte" | 500, because the text looks the same as "½ mille" of a thousand | Write "un demi-mille" |
 | A Czech million in short form with no currency behind it: "5 mil. lidí" | 5, because "5 mil" is also five miles | Write "5 milionů lidí" |
