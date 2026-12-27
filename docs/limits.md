@@ -66,7 +66,7 @@ dois mil euros | nothing
 
 | You have | What you get | What to do |
 |---|---|---|
-| A date in digits | With slashes or hyphens and a year, one mention for each number. With points ("03.05.2025"), nothing. A day and a month alone read as a fraction when the first number is smaller and no number starts with 0: "3/5" is 0.6. Else they are two numbers: "25/12" is 25 and 12, and "03/05" is 3 and 5 | Parse the date first, or use a date library such as chronologia |
+| A date in digits | With slashes or hyphens and a year, one mention for each number. With points ("03.05.2025"), nothing. Two years or a month and a year are two numbers: "2011/2012", "3/2011". A day and a month alone read as a fraction when the first number is smaller and no number starts with 0: "3/5" is 0.6. Else they are two numbers: "25/12" is 25 and 12, and "03/05" is 3 and 5 | Parse the date first, or use a date library such as chronologia |
 | A clock time | The hour and the minute as two numbers. With a point between them, nothing in a language that writes decimals with a comma, and the decimal 12.3 for "12.30" in the others. Spanish writes decimals with a comma and also reads a point, so there "12.30" is 12.3 too, unless a clock word such as "a las" stands before it ([the rule](reading-rules.md#a-point-between-digits)). "14h30" gives only 14 | Parse the time first |
 | A unit, a currency or a percent sign | The number alone. The sign or the unit is outside the span | Read the text next to the span |
 | A range | One mention for each limit | Join the two mentions |
@@ -87,6 +87,8 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
 | "And" and a fraction character after a thousand or a million: ar "مليون و½", "ألفين و½" | Two numbers, 1000000 and 0.5, because the text can mean 1500000 | Write the half in words: "مليون ونصف" is 1500000 |
+| A file number with four digits behind the slash that are no year: de "Drucksache 17/2279" | A fraction, 17/2279 | Take the file numbers out of the text first |
+| A small fraction with a denominator from 1001 to 2099: "1/1836 u" | Two numbers, 1 and 1836, because the text looks the same as "nr 1/1836" | Write "1/1,836", or call `Fraction` |
 | A date before a thousand: es "el 3/4 mil personas" | One number, 750, because the text looks the same as "1/2 mil euros" | Write a comma after the date |
 | A half of a mile in French: "à ½ mille de la côte" | 500, because the text looks the same as "½ mille" of a thousand | Write "un demi-mille" |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |

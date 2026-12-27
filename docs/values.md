@@ -95,6 +95,7 @@ A whole part is a cardinal with only spaces before the fraction. A decimal, a li
 | "24/7", "50/50", "16/9" | two numbers | not below one: an idiom, a score, a ratio |
 | "03/04", "1/02" | two numbers | a leading zero: a day and a month |
 | "12/05/2024", "1/2/3" | three numbers | a chain of slashes |
+| "2011/2012", "12/2008", "267/2000" | two numbers | four digits from 1001 to 2099 behind the slash are mostly a year; "1/1000" is a fraction |
 | "5-1/2", "3 / 4" | no fraction | a sign or a space at the slash |
 | "3.5 1/2" | 3.5 and 0.5 | a decimal is no whole part |
 | "In 2023 1/3 of adults" | 2023 and 1/3 | four digits with no group mark are mostly a year |
