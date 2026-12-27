@@ -289,7 +289,8 @@ def tokenize(text: str, lexicon: "Lexicon") -> list[Token]:
         tokens = _split_prefixes(tokens, lexicon)
     if lexicon.phrases:
         tokens = _merge_phrases(text, tokens, lexicon.phrases)
-    return _link_apostrophes(_note_elisions(_drop_compound_nouns(text, tokens, lexicon)), lexicon)
+    tokens = _drop_compound_nouns(text, _note_quoted_nouns(tokens, lexicon), lexicon)
+    return _link_apostrophes(_note_elisions(tokens), lexicon)
 
 
 def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
@@ -422,7 +423,7 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
-        priced = before or crowns or priced_after(text, stop)
+        priced = before or crowns or _priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
@@ -568,6 +569,16 @@ _CROWNS = "kr"
 _CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun)(?!\w)(?!\s?[.,]?\d)")
 
 
+def _priced_after(text: str, end: int) -> bool:
+    """A currency sign or code stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
+    "a 4K € 300 TV", "a 3m £.50 cable"."""
+    if _CODE_AFTER.match(text, end):
+        return True
+    if not text[end:end + 1].isspace():
+        return _is_currency(text[end:end + 1])
+    return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
+
+
 # The names after a Slavic plural, "1022 тысячи рублей", "1234 tisíce korun": the forms of a count in CLDR 47,
 # cldr-numbers-full currencies.json of cs, hr, pl, ru, sk, sr-Latn and uk (Papers/Reference/Standards/cldr47_currencies_slavic)
 _SLAVIC_NAMES = re.compile(
@@ -575,14 +586,9 @@ _SLAVIC_NAMES = re.compile(
     r"|руб(?:л(?:ей|я))?|евро|євро|евра|доллар(?:ов|а)|долар(?:ів|а)|фунт(?:ов|ів|а|и)|грн|грив(?:ень|ні)|динара|марака)(?!\w)", re.I)
 
 
-def priced_after(text: str, end: int) -> bool:
-    """A currency sign or code stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
-    "a 4K € 300 TV", "a 3m £.50 cable"."""
-    if _CODE_AFTER.match(text, end) or _SLAVIC_NAMES.match(text, end):
-        return True
-    if not text[end:end + 1].isspace():
-        return _is_currency(text[end:end + 1])
-    return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
+def price_behind_plural(text: str, end: int) -> bool:
+    """A currency sign, code or name stands right behind a scale word that ends at ``end``: "1022 тысячи рублей"."""
+    return _priced_after(text, end) or _SLAVIC_NAMES.match(text, end) is not None
 
 
 def priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
@@ -706,6 +712,22 @@ def _note_elisions(tokens: list[Token]) -> list[Token]:
             if k + 1 < len(tokens) and tokens[k + 1].gap.translate(_APOSTROPHES).rstrip() == "'"
             and not tokens[k + 1].is_digits else token
             for k, token in enumerate(tokens)]
+
+
+# A quotation mark after a space opens, and one before a space closes: "um «site» novo", "um « site »".
+_OPENING_QUOTE = re.compile(r"""\s+["'“”„‟‘’‚«»‹›]+\s?""")
+_CLOSING_QUOTE = re.compile(r"""\s?["'“”„‟‘’‚«»‹›]+\s+""")
+
+
+def _note_quoted_nouns(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
+    """An article beside a word in quotation marks stands next to its noun: "um «site»", eu "«liburu» bat"."""
+    noted = list(tokens)
+    for k, token in enumerate(tokens[1:], 1):
+        if _OPENING_QUOTE.fullmatch(token.gap) and tokens[k - 1].norm in lexicon.articles:
+            noted[k - 1] = replace(noted[k - 1], noun_after=True)
+        if _CLOSING_QUOTE.fullmatch(token.gap) and token.norm in lexicon.articles:
+            noted[k] = replace(noted[k], noun_before=True)
+    return noted
 
 
 def _merge_phrases(text: str, tokens: list[Token], phrases: frozenset[tuple[str, ...]]) -> list[Token]:

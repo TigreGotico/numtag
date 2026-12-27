@@ -17,7 +17,7 @@ from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
 from numtag.tokenize import (
-    FRACTION_CHARACTERS, SIGNS, SLASHES, SUFFIX_MARK, Token, fold, priced_after, priced_before, proper_fraction, tokenize)
+    FRACTION_CHARACTERS, SIGNS, SLASHES, SUFFIX_MARK, Token, fold, price_behind_plural, priced_before, proper_fraction, tokenize)
 
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
@@ -463,7 +463,7 @@ def _tag_run(text: str, original: str, lexicon: Lexicon, run: list[Token]) -> li
     # "$2000 millions", "1022 тысячи рублей": digits with a currency sign or name are no year
     priced = frozenset(k for k, t in enumerate(run[:-1]) if t.is_digits
                        and any(e.after_year for e in lexicon.readings.get(run[k + 1].norm, ()))
-                       and (priced_before(text, run[:k + 1], lexicon) or priced_after(text, run[k + 1].end)))
+                       and (priced_before(text, run[:k + 1], lexicon) or price_behind_plural(text, run[k + 1].end)))
     grammar = Grammar(lexicon, run, after=marks if run[-1].end + len(marks) < len(text) else "", priced=priced)
     whole = text.strip()
     mentions = []
