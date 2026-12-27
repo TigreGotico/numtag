@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `50`. Required. |
+| `format_version` | The integer `51`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 50. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 51. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -78,7 +78,8 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
-| `whole_count_before_part` | boolean | `false` | A count of zero, or of 1000 or more, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). A part word that is also a `half` takes such a count only where the words end. | cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl, sv: `true` |
+| `whole_count_before_part` | boolean | `false` | A count of zero, or of 1000 or more, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). A part word that is also a `half` takes such a count only where the words end. | ar, cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl, sv: `true` |
+| `part_word_ends_phrase` | boolean | `false` | A bare singular part word after a count of 100 or more is the denominator of that count only where the words end: "مئة ألف ثلث" is 100000/3, and "مئة ألف ثلث المبلغ" is 100000 and a third of the amount. A plural part word is counted only by a count that ends in 3 to 10, in each place: "ألف وعشرة أخماس" is 1010/5, and "ألفين أثمان الكتب" is 2000 and the prices of the books. A denominator of its own, as in "مئة جزء من ألف", keeps the count. | ar: `true` |
 | `small_count_apart_counts_parts` | boolean | `false` | With `whole_count_before_part`: a count below 100 that a space sets apart from the thousand before it, with no joiner, counts the parts alone (sv "två tusen tre hundradelar" is 2000 and 3/100). | cs, da, de, lb, nb, nn, sl, sv: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |

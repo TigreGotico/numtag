@@ -1563,7 +1563,7 @@ class Grammar:
                 fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]
             elif self.lex.whole_count_before_part and j > last.end:
                 # "tusen og to halve" is 1002/2
-                whole = {f.end for f in self._zero_and_thousand_parts(start)}
+                whole = {f.end for f in self._zero_and_thousand_parts(start, sure=False)}
                 fractions = [f for f in fractions if f.end not in whole]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
@@ -1819,9 +1819,25 @@ class Grammar:
         if self.lex.zero_counts_parts:
             # zero before a part word counts parts only where the words end: "صفر سوم فروردین" is an hour and a day
             found[uncounted:] = [p for p in found[uncounted:] if not p.value.is_zero() or self._ends_part(p.end)]
-        return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
+        if self.lex.whole_count_before_part:
+            found += self._zero_and_thousand_parts(i)
+        return [p for p in found if not self._stands_before_a_part(p, i)] if self.lex.part_word_ends_phrase else found
 
-    def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
+    def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
+        """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
+        one after a joiner, stands apart from a bare singular part word where a word follows. A plural one is counted
+        only by 3 to 10: "ألف وعشرة أخماس" is 1010/5, and "ألفين أثمان الكتب" 2000 and the prices of the books."""
+        role, _, _, count = fraction.parts[0]
+        if role != Role.COUNT or not self._readings(fraction.end - 1, "denominator"):
+            return False
+        value = _whole(count)
+        if self._plural_part(fraction.end - 1):
+            counted = digits.compare(value[-2:], "3") >= 0 and digits.compare(value[-2:], "10") <= 0
+        else:
+            counted = self._ends_part(fraction.end)
+        return (len(value) > 2 or self._is_word(i - 1, self.lex.joiners)) and not counted
+
+    def _zero_and_thousand_parts(self, i: int, sure: bool = True) -> list[Parse]:
         """A count of zero, or of a thousand or more, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
         1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
@@ -1830,7 +1846,7 @@ class Grammar:
         phrase. After a partitive cue in the clause, a count of a thousand or
         more is the whole that the part is taken of. Where the orthography joins a
         small count to the thousand, a small count that stands apart counts the
-        parts alone."""
+        parts alone. Without ``sure``, a count after a cue and a part word that is also a common noun are in the list."""
         # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
         # "öt és | ezer harmad" is 5 and 1000/3, and "ein und | zwanzig tausend Drittel" can be 21000/3
         if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
@@ -1843,7 +1859,7 @@ class Grammar:
         partitive = any(self._is_word(k, self.lex.partitive_cues) for k in range(start, i))
         score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
         counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
-        if not partitive:
+        if not (partitive and sure):
             counts += self._thousands(i)
         found = []
         for end, numerator in counts:
@@ -1867,8 +1883,9 @@ class Grammar:
                 continue
             denominators = [(end + 1, e.value, e.ambiguous and not (half and e.plural and self._half_is_part(end)))
                             for e in self._readings(end, "denominator")
-                            if not self.lex.fraction_agreement or e.invariant
-                            or e.plural != self._singular_count(numerator)]
+                            # ar "ثلثان" is two thirds and takes no count
+                            if e.numerator in ("", "1") and (not self.lex.fraction_agreement or e.invariant
+                                                             or e.plural != self._singular_count(numerator))]
             if numerator != "0":  # "nulla kétszázad" stays two readings
                 denominators += self._glued_denominators(end, plural=True)
                 denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
@@ -1877,7 +1894,8 @@ class Grammar:
                             parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
                       for stop, value, ambiguous in denominators
                       # a common noun takes a thousand things, not a thousand parts
-                      if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      # ("ألف ربع"); after a joiner the count goes with the part: "ألفان وثلاث مئة ربع" is 2300/4 at a low score
+                      if (not (ambiguous and sure) or (numerator == "0" or rest) and not self.lex.fraction_agreement)
                       # "tusen og to hundredeler" is 1000 and 2/100, "tusen og to halve" 1002/2
                       and not (rest and _less(Rational(rest), Rational(value)))
                       and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]

@@ -1,5 +1,5 @@
 {
-  "format_version": 50,
+  "format_version": 51,
   "settings": {
     "scale": {
       "value": "short",
@@ -25,6 +25,14 @@
     "scale_noun_agrees": {
       "value": false,
       "source": "CLDR RBNF, common/rbnf/ar.xml (unicode-org/cldr, cldrVersion 50): \"2000000: <%%spellout-numbering-m< مليون[ و>%spellout-numbering>];\": the singular مليون follows every count from two; en.wiktionary \"ألف\", usage notes: \"عِشْرُونَ أَلْفًا ( ʕišrūna ʔalfan , “ twenty thousand ” )\". The plural after 3 to 10 is one more form, not a rule that the singular takes only one."
+    },
+    "whole_count_before_part": {
+      "value": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1 (1896), §319 and §326: a counted noun is singular after 11 and more (\"أحد عشر ربع\"), and a part word is a counted noun. SILVER: the count of a thousand or more before a part word has no saved source"
+    },
+    "part_word_ends_phrase": {
+      "value": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1 (1896), §336, p. 264: \"نصف العشر\" is 1/20, so a noun after a part word is the whole of that part. In \"دفع مئة ألف ثلث المبلغ\" the third is of the amount. SILVER: no saved source has such a phrase after a count."
     },
     "fraction_agreement": {
       "value": false,
@@ -104,6 +112,21 @@
     }
   },
   "words": {
+    "partitive_cue": {
+      "value": [
+        "سنة",
+        "السنة",
+        "بسنة",
+        "لسنة",
+        "عام",
+        "العام",
+        "بعام",
+        "لعام",
+        "من",
+        "ومن"
+      ],
+      "source": "This rule is structural, with no outside source: after a form of \"سنة\" or \"عام\" (year) a count of thousands is a year, and after \"من\" (of) it is the whole that a part is taken of, so in \"سنة ألفين ثلث السكان\" the part word stands alone."
+    },
     "joiner": {
       "value": [
         "و"

@@ -314,6 +314,10 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
             read = min(end, scale.end)  # the crowns stay in the gap: sv "2 tkr två gånger"
+        elif previous and previous.is_digits and not previous.suffix and read == start and not lexicon.digit_scale_words \
+                and (scale := _full_scale(text, start, end, previous, lexicon)):
+            tokens.append(scale)
+            read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and previous.end == read \
@@ -420,6 +424,14 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
+    return None
+
+
+def _full_scale(text: str, start: int, end: int, previous: Token, lexicon: "Lexicon") -> Token | None:
+    """The token of a full scale word glued to the digits before it ("70mila"), read as with a space."""
+    words = _word_tokens(text, start, end, "", previous, lexicon)
+    if len(words) == 1 and words[0].norm in lexicon.scale_words and not text[end:end + 1].isdigit():
+        return replace(words[0], attached=True)
     return None
 
 
