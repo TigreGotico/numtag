@@ -1,12 +1,23 @@
 # Changelog
 
-## [5.4.19a1](https://github.com/TigreGotico/numtag/tree/5.4.19a1) (2026-12-27)
+## [5.4.20a1](https://github.com/TigreGotico/numtag/tree/5.4.20a1) (2026-12-27)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.17a1...5.4.19a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.19a1...5.4.20a1)
 
 **Merged pull requests:**
 
 - fix\(ru,uk,lt\): a count with an ending like an ordinal keeps its scale word \("2-х миллионов"\) [\#1116](https://github.com/TigreGotico/numtag/pull/1116) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.19a1](https://github.com/TigreGotico/numtag/tree/5.4.19a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.18a1...5.4.19a1)
+
+## [5.4.18a1](https://github.com/TigreGotico/numtag/tree/5.4.18a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.17a1...5.4.18a1)
+
+**Merged pull requests:**
+
 - fix\(sq\): read "gjysmë milioni" as 500000 [\#1112](https://github.com/TigreGotico/numtag/pull/1112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(nl\): read "vijf honderdenderde" as 5/103 and "drieëntwintig drie tiende" as 23 3/10 [\#1110](https://github.com/TigreGotico/numtag/pull/1110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
