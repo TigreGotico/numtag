@@ -196,7 +196,7 @@ Beside `tagger._not_a_single` stands one more question, with no function of its 
 
 Two steps need the mentions of the whole text, so they run after all runs:
 
-- `tagger._slash_fractions` joins two digit strings with a slash into one fraction, with a whole number before it: "5 1/2" is 5.5. A chain of slashes stays separate numbers.
+- `tagger._slash_fractions` joins two digit strings with a slash into one fraction, with a whole number before it: "5 1/2" is 5.5. A chain of slashes stays separate numbers. A fraction character ("½") is a token of its own, and the same step reads it.
 - `roman.roman_numerals` reads the words that no mention covers. A cue beside the numeral, such as a series noun or the name of a king, makes it a sure ordinal.
 
 ```python

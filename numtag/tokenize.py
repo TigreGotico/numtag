@@ -38,6 +38,13 @@ _APOSTROPHES = str.maketrans({"\u2019": "'", "\u02bc": "'"})
 # The hyphen-minus and the minus sign that start a signed digit string.
 SIGNS = "-\u2212"
 
+# The slash of a digit fraction, and the fraction slash of "1\u20442".
+SLASHES = ("/", "\u2044")
+
+#: The numerator and the denominator of each fraction character ("½", "⅔").
+FRACTION_CHARACTERS = {chr(code): tuple(unicodedata.normalize("NFKC", chr(code)).split("\u2044"))
+                       for code in (*range(0xBC, 0xBF), *range(0x2150, 0x215F))}
+
 
 def fold(word: str) -> str:
     """The form a lexicon looks a word up by."""
@@ -143,12 +150,19 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     in ``group_mark_forms`` ("1’234"). After any other run ("9'58", "2’3") the
     digits are two numbers. The modifier apostrophe (U+02BC) counts as a
     letter in Unicode; in a language with compounds it is an apostrophe that ends a word, as in
-    "bintʼi un"."""
+    "bintʼi un". A fraction character stands alone or behind digits, with its sign ("2½", "-½"). Behind a letter ("n½")
+    it is a letter of the word, except in a text with no spaces."""
     script, group_mark, group_forms = lexicon.script, lexicon.group_mark, lexicon.group_mark_forms
     marks = ".," + "".join(re.escape(n) for n, a in script.native_digits if not a.isdigit())
     groups = "".join(map(re.escape, group_mark + group_forms))
     joins = SOFT_HYPHEN + "".join(re.escape(a) for a in sorted(lexicon.word_apostrophes))
+    fractions = "".join(FRACTION_CHARACTERS)
+    fraction = rf"(?:(?<![^\s(\[])[{SIGNS}])?[{fractions}]"
     letter = r"[^\W\d_ʼ]" if lexicon.compounds else r"[^\W\d_]"
+    if lexicon.word_spaces:
+        fraction = rf"(?<!{letter}){fraction}"
+    else:
+        letter = rf"[^\W\d_{fractions}]"
     if script.fold_marks or script.word_chars:
         inner = (_combining_marks() if script.fold_marks else "") + re.escape(script.word_chars)
         word = rf"{letter}(?:{letter}|[{inner}]|[{joins}]{letter})*"
@@ -157,13 +171,14 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     if group_mark.isspace():
         # a space joins a group of three digits, or a group that no slash
         # and digit follow: "5 1/2" is 5 and 1/2, not "5 1" and 2
-        joined = rf"[{marks}]\d+|{re.escape(group_mark)}(?:\d{{3}}(?!\d)|\d+(?!\d|/\d))"
+        joined = rf"[{marks}]\d+|{re.escape(group_mark)}(?:\d{{3}}(?!\d)|\d+(?!\d|[{''.join(SLASHES)}]\d))"
     else:
         joined = rf"[{marks}]\d+" if group_mark in ".," else rf"[{marks}]\d+|[{groups}]\d{{3}}(?!\d)"
     if group_forms:
         # another form of the mark joins only a group of three: "1’234", not "9’58"
         joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)|(?P<word>{word})")
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)"
+                      rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 
 @cache
@@ -215,6 +230,11 @@ class Token:
         if self.key is not None:
             return self.key
         return self.folded or fold(self.text)
+
+    @cached_property
+    def is_fraction(self) -> bool:
+        """A fraction character, with or without its sign: "½"."""
+        return self.text.lstrip(SIGNS) in FRACTION_CHARACTERS
 
     @property
     def latin(self) -> str:
@@ -274,13 +294,16 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
             token, read = _digit_token(text, scan, matches, index, read, previous, lexicon)
             if token:
                 tokens.append(token)
-        elif previous and previous.is_digits and not previous.suffix and (
+        elif match.lastgroup == "fraction":
+            tokens.append(Token(text[start:end], start, end, False, scan[read:start]))
+            read = end
+        elif previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and (
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
             read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
-            if previous and previous.is_digits and not previous.suffix and previous.end == read \
+            if previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and previous.end == read \
                     and gap in lexicon.digit_suffix_marks:
                 if gap == "" and (scales := _digit_scales(match, lexicon)):
                     tokens += scales
@@ -363,12 +386,13 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
     if not forms:
         return None
-    fraction = tokens[-1].gap == "/"
+    fraction = tokens[-1].gap in SLASHES
     # "£15/2m" and "£1/2m" are prices for a length
-    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap == "/" or not proper_fraction(text, *tokens[-2:])):
+    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap in SLASHES or not proper_fraction(text, *tokens[-2:])):
         return None
-    # the sign of a fraction stands before its numerator: "$1/2 BN"
-    number = tokens[:-1] if fraction else tokens
+    # the sign of a fraction stands before its numerator, and the sign of "$2½bn" before the whole number
+    mixed = tokens[-1].is_fraction and len(tokens) > 1 and tokens[-2].is_digits and tokens[-1].gap.strip() == ""
+    number = tokens[:-1] if fraction or mixed else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
     priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
     for form in forms:
@@ -383,8 +407,11 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
 
 def proper_fraction(text: str, top: Token, bottom: Token) -> bool:
     """The terms around a slash are a fraction below one. A leading zero is a date ("03/04"), and a sign that is no part
-    of the numerator joins it to the text before ("5-1/2")."""
+    of the numerator joins it to the text before ("5-1/2"). Before the fraction slash, two digits can be a mixed number
+    that lost its form: NFKC writes "1¹⁄₆₄" as "11⁄64"."""
     terms = top.latin.lstrip(SIGNS), bottom.latin
+    if bottom.gap != "/" and len(terms[0]) > 1:
+        return False
     return all(t.isdigit() and t[0] != "0" for t in terms) and digits.compare(*terms) < 0 \
         and not text.endswith(tuple(SIGNS), 0, top.start)
 
@@ -589,7 +616,7 @@ def _split_unspaced(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
         return True
 
     for index, token in enumerate(tokens):
-        if token.is_digits:
+        if token.is_digits or token.is_fraction:
             found.append(token)
             continue
         word, k, after_number = token.text, 0, False
@@ -863,10 +890,10 @@ def _drop_compound_nouns(text: str, tokens: list[Token], lexicon: "Lexicon") -> 
         if i < len(tokens) and (tokens[i].gap == "-" or tokens[i].gap in _WORD_DOTS or tokens[i].glued):
             continue
         compound = tokens[start:i]
-        if len(compound) > 1 and any(not t.is_digits and t.norm not in lexicon.number_words
+        if len(compound) > 1 and any(not t.is_digits and not t.is_fraction and t.norm not in lexicon.number_words
                                      and not (k > start and t.norm in half_units and tokens[k - 1].norm in lexicon.half_words)
                                      for k, t in enumerate(compound, start)):
-            dropped.update(k for k in range(start, i) if not tokens[k].is_digits)
+            dropped.update(k for k in range(start, i) if not tokens[k].is_digits and not tokens[k].is_fraction)
         start = i
     kept: list[Token] = []
     origins: list[int] = []

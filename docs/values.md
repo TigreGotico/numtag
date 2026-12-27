@@ -66,6 +66,19 @@ A scale word right after the fraction takes it as the count. The mention is then
 
 A word for 1000 that is also a number alone, such as es "mil" and de "tausend", does not take the fraction, because "el 3/4 mil personas" can be a date and a thousand people. The short word does: de "1/2 Tsd." is 500. A single letter after a slash is no scale word, because "£15/2m" is a price for a length.
 
+A Unicode fraction character ("½", "¾", "⅔") is a fraction in digits too, and it follows the same rules. A whole number may also touch it. The mention holds the characters as written.
+
+```python
+>>> [(m.text, m.value) for m in tag_numbers("Add 2½ cups of milk, 1 ¾ cups of flour and ½ cup of oil.", "en")]
+[('2½', '2.5'), ('1 ¾', '1.75'), ('½', '0.5')]
+>>> [(m.text, m.value) for m in tag_numbers("It lost 2½ million users, at minus ½ degree.", "en")]
+[('2½ million', '2500000'), ('minus ½', '-0.5')]
+```
+
+The characters are U+00BC to U+00BE and U+2150 to U+215E. One that touches a letter before it or a digit after it ("n½", "½5") is part of a code and gives nothing.
+
+The fraction slash (U+2044) reads as the slash when the numerator has one digit: "2 1⁄2" is 2.5. With two digits or more it gives two numbers, because a program that normalises text (NFKC) writes "2½" as "21⁄2".
+
 A whole part is a cardinal with only spaces before the fraction. A decimal, a line break or a word between them gives two numbers. Four digits with no group mark are no whole part, because they are mostly a year. For a mixed number above one thousand, write the whole number with the group mark of the language: "1,500 1/2" in English, "1.500 1/2" in Portuguese.
 
 | Text | Result | Reason |
