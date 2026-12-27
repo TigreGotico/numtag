@@ -206,6 +206,25 @@ The plural-ordinal rule holds in every language whose lexicon has `fraction_agre
 [('tremilacento ventunesimi', '3100/21')]
 ```
 
+## Digits before an ordinal word
+
+A count in digits joins no ordinal word after it. "In 2020 first place went to Ann" has the numbers 2020 and 1st, and no language here writes 2021st in that form. The same words in letters are one ordinal: "twenty first" is 21st. This ruling is structural.
+
+Three forms stay one ordinal. A joiner between the two joins them: "100 and first" is 101st. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join the ordinal ("de 100 derde klant"), because the other reading there is the fraction 100/3.
+
+```python
+>>> read("In 2020 first place went to Ann.", "en")
+[('2020', '2020'), ('first', '1')]
+>>> read("The twenty first of May.", "en")
+[('twenty first', '21')]
+>>> read("Seite 20 dritte Zeile", "de")
+[('20', '20'), ('dritte', '3')]
+>>> read("the 100 and first day", "en")
+[('100 and first', '101')]
+>>> read("the 100 thousandth visitor", "en")
+[('100 thousandth', '100000')]
+```
+
 ## Ordinal scale words
 
 An ordinal scale word multiplies only the last group of the number before it. The larger groups before that add. Where the product does not fit after the groups before it, the ordinal starts another number.
