@@ -49,3 +49,10 @@ def test_one_ordinal_stays(lang, text, mention, value):
 @pytest.mark.parametrize("lang, text", [("en", "30 hundredth of a second"), ("de", "5 tausendste Sekunde")])
 def test_digits_and_a_scale_ordinal_below_its_scale(lang, text):
     assert not any(m.value in ("3000", "5000") for m in tag_numbers(text, lang))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1063")
+@pytest.mark.parametrize("text, count", [("страница 20 трети ред", "20"), ("през 2020 трети човек", "2020")])
+def test_a_bulgarian_part_word_after_a_page_or_a_year(text, count):
+    # page 20, third line; in 2020 a third person: "трети" is also the part word, so 20/3
+    assert read(text, "bg") == [(count, count, Kind.CARDINAL), ("трети", "3", Kind.ORDINAL)]
