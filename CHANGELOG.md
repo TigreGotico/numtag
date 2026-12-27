@@ -1,5 +1,37 @@
 # Changelog
 
+## [5.3.5a1](https://github.com/TigreGotico/numtag/tree/5.3.5a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.4a1...5.3.5a1)
+
+**Merged pull requests:**
+
+- fix\(da, lb, cs, sl\): read "tusind tredjedele" as 1000/3 \(\#1035\) [\#1064](https://github.com/TigreGotico/numtag/pull/1064) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.4a1](https://github.com/TigreGotico/numtag/tree/5.3.4a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.3a1...5.3.4a1)
+
+**Merged pull requests:**
+
+- fix\(et\): write and read 10^12 as "triljon", because Estonian uses the short scale [\#1061](https://github.com/TigreGotico/numtag/pull/1061) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.3a1](https://github.com/TigreGotico/numtag/tree/5.3.3a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.2a1...5.3.3a1)
+
+**Merged pull requests:**
+
+- fix\(en, sq\): read "in 2020 millions of people" as the year 2020 [\#1062](https://github.com/TigreGotico/numtag/pull/1062) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.2a1](https://github.com/TigreGotico/numtag/tree/5.3.2a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.1a1...5.3.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read "vijftien honderdste" as 15/100 and "twintig derde" as 20/3 \(\#670, \#1054\) [\#1060](https://github.com/TigreGotico/numtag/pull/1060) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.1a1](https://github.com/TigreGotico/numtag/tree/5.3.1a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.0a1...5.3.1a1)
@@ -684,33 +716,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.3a1...4.19.4a1)
 
-**Merged pull requests:**
-
-- fix\(fy\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#846](https://github.com/TigreGotico/numtag/pull/846) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.19.3a1](https://github.com/TigreGotico/numtag/tree/4.19.3a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.2a1...4.19.3a1)
-
-**Merged pull requests:**
-
-- fix\(he\): write the count of parts for a fraction over thirds or quarters that has no mixed form [\#840](https://github.com/TigreGotico/numtag/pull/840) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.2a1](https://github.com/TigreGotico/numtag/tree/4.19.2a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.1a1...4.19.2a1)
 
-**Merged pull requests:**
-
-- fix\(he\): write the plural of a ninth and mixed numbers over thirds to tenths [\#834](https://github.com/TigreGotico/numtag/pull/834) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.19.1a1](https://github.com/TigreGotico/numtag/tree/4.19.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.0a1...4.19.1a1)
-
-**Merged pull requests:**
-
-- fix\(he\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#833](https://github.com/TigreGotico/numtag/pull/833) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
 

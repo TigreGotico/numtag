@@ -73,7 +73,7 @@ dois mil euros | nothing
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
 | A power or a formula | One mention for each number in normal digits, with no operator. A superscript is not read: "10⁵" is 10. The sign in "10^-3" is lost | Parse the formula |
 | Digits right after a letter, such as "mp3" or "CX5" | Nothing. Digits before a letter or after a hyphen read: "3D" is 3 and "COVID-19" is 19 | Find the names first, and skip the mentions inside them |
-| Four digits from 1000 to 2099, with no group mark, right before a noun for thousands, in Asturian, Catalan, Portuguese and Spanish: pt "1500 milhares" | The digits alone: 1500. They look like a year, as in ca "L'any 2010 milers de catalans" | Write the group mark: "1.500 milhares" is 1500000 |
+| Four digits from 1000 to 2099, with no group mark, right before a plural scale noun that can stand with no count: en "2020 millions", sq "2020 milionët", pt "1500 milhares" (also ast, ca and es, for thousands) | The digits alone: 2020 and 1500. They look like a year, as in "in 2020 millions of people". A currency sign or code before them keeps the count: "$2000 millions" is 2000000000. The last number of a range follows the rule too: "between 1500 and 2000 millions" is 1500 and 2000 | Write the counted form ("2020 million") or the group mark ("1.500 milhares" is 1500000) |
 | A year in words right before such a noun: ca "l'any dos mil deu milers de persones" | Two numbers, 2000 and 10000: "deu milers" is ten thousand ([#1048](https://github.com/TigreGotico/numtag/issues/1048)) | Write the year in digits |
 | An amount with no exact number | Nothing | Call [`tag_vague_quantities`](vague-quantities.md), if the language has [vague words](vague-quantities.md#find-the-amounts) |
 | A text in another language than `lang` | Often nothing. numtag does not detect the language | Give the language of the text |
@@ -82,7 +82,9 @@ Two texts give a wrong number with the full confidence. Both are defects with an
 
 | You have | What you get | What to do until it is repaired |
 |---|---|---|
-| A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](number-scale.md#a-short-scale-word-after-digits)) | Read the text next to the span |
+| A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
+| A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
+| A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
 | A fraction character: "2½" | The whole number alone: 2. "½" alone gives nothing ([#636](https://github.com/TigreGotico/numtag/issues/636)) | Replace "½" with " 1/2" first |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.

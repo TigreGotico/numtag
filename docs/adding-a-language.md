@@ -116,7 +116,7 @@ This row is in `tests/gold/pt-PT.jsonl`. A gold row is a real, natural sentence 
 
 A new language needs at least 150 rows. Cover the cardinals 0 to 20, the tens, the hundreds, the thousands, the millions and the scale of the language. Also cover the ordinals, and the fractions and decimals that the language writes in words. Add digits with the marks of the language and two numbers in one sentence. Add a number word that is also an article or a noun.
 
-Add the decimal marks of the language to `DECIMAL_MARKS` in `tests/gold/check_gold.py`, so that the checker can tell a decimal from a fraction. The checker refuses a file whose language is not there.
+Add the decimal marks of the language to `DECIMAL_MARKS` in `tests/gold/check_gold.py`, so that the checker can tell a decimal from a fraction. A word after the whole part that also stands before a common fraction, such as Russian "целых", goes in `WHOLE_PART` of that file. The checker refuses a file whose language is not there.
 
 Then check the format of your file. The checker prints the rows in and the rows out. When a row is wrong it names the line and the fault, and it exits 1.
 
@@ -199,6 +199,7 @@ It runs the steps in the order of this table, and prints the number of changed f
 | `language-table` | `benchmarks/results.json` and `docs/languages/index.md` |
 | `roundtrip` | `benchmarks/roundtrip.json` and `docs/round-trip.md` |
 | `figures` | The figures of `docs/img/`, and the sentences of the pages of `docs/` that hold their numbers. Without matplotlib, it writes the JSON data and not the PNG files. |
+| `rulings` | `docs/rulings.md` |
 | `revisions` | `tests/golden/revisions/`, with the revision of each lexicon that has no `writer` block |
 | `known-defects` | `docs/known-defects.md` |
 
@@ -251,4 +252,4 @@ A setting or a word list with no `default` is required in every lexicon that rea
 `tests/test_lexicon_format.py` compares the keys and the defaults of the three places, and it names a key that one of them does not have.
 
 ---
-[← Luxembourgish](languages/lb.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)
+[← Albanian](languages/sq.md) · [Home](index.md) · [The lexicon format →](lexicon-format.md)

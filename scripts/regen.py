@@ -83,6 +83,7 @@ STEPS = [
     ("figures", figure_commands(), figure_commands(True),
      ["docs/img/*.json", "docs/img/*.png", "docs/index.md", "docs/round-trip.md", "docs/benchmarks.md",
       "docs/limits.md", "docs/languages/index.md"]),
+    ("rulings", [[PY, "scripts/rulings.py"]], [[PY, "scripts/rulings.py", "--check"]], ["docs/rulings.md"]),
     ("revisions", [[PY, "scripts/regen.py", "--revisions"]], None, ["tests/golden/revisions/*.txt"]),
     ("known-defects", [[PY, "scripts/known_defects.py"]], [[PY, "scripts/known_defects.py", "--check"]],
      ["docs/known-defects.md"]),

@@ -1875,10 +1875,10 @@ def category_fi(row, got):
 ET_R = "Rehemaa, Arvukirjutus (EKI, 2020; Papers/Languages/Uralic/Estonian/eki_rehemaa2020_arvukirjutus.pdf), p. 45: \"Nt üks kolmandik, kaks viiendikku, viis kaheteistkümnendikku.\""
 ET_EKK = "EKK (Eesti keele käsiraamat, EKI, 2020; Papers/Languages/Uralic/Estonian/eki_ekk2020_eesti_keele_kasiraamat.pdf), rule O 43, p. 103"
 SRC.update({
- "et_scale_one": "CLDR RBNF et (scripts/cldr/et.xml), %spellout-cardinal \"1000000: << miljon[ >>];\", \"1000000000: << miljard[ >>];\", \"1000000000000: << biljon[ >>];\": a scale word after 1 has its count, «üks miljon»; numtag writes the bare scale word as its variant (Arvukirjutus p. 11: \"miljon ehk 106\"), ovos-number-parser writes only that.",
+ "et_scale_one": "CLDR RBNF et (scripts/cldr/et.xml), %spellout-cardinal \"1000000: << miljon[ >>];\", \"1000000000: << miljard[ >>];\": a scale word after 1 has its count, «üks miljon»; numtag writes the bare scale word as its variant (Arvukirjutus p. 11: \"miljon ehk 106\"), ovos-number-parser writes only that.",
  "et_ordinal_joined": ET_EKK + ": \"Nii kokku kui ka lahku võib kirjutada:\", \"kaks tuhat kahetuhandes, kahetuhandik, kahetuhande(li)ne ~ kahe tuhandes, kahe tuhandik, kahe tuhande(li)ne\", \"kolm miljonit kolmemiljones, kolmemiljondik, kolmemiljoni(li)ne ~ kolme miljones, kolme miljondik, kolme miljoni(li)ne\": the ordinal of a round count of a thousand or a million may be one word or two; numtag writes the count and the scale word apart first and the one word as its variant, ovos-number-parser writes one word.",
- "et_ordinal_onp_error": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1 (CLDR RBNF et has no rule from 10^18 on) and the scale words «miljones» and «miljardes» and «biljones» (no saved text prints «biljones»): spell writes the ordinal, with the genitive count before the scale word (ET_EKK_PLACEHOLDER); ovos-number-parser raises NotImplementedError for this number.".replace("ET_EKK_PLACEHOLDER", "EKK p. 103: \"kolme miljones\""),
- "et_ordinal_digits": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1 and the scale words «miljones» and «miljardes» (EKK p. 103: \"kolme miljones\") and «biljones», which no saved text prints; ovos-number-parser returns the digits for this ordinal.",
+ "et_ordinal_onp_error": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1 (CLDR RBNF et has no rule from 10^18 on) and the scale words «miljones» and «miljardes» and «triljones» (no saved text prints «triljones»): spell writes the ordinal, with the genitive count before the scale word (ET_EKK_PLACEHOLDER); ovos-number-parser raises NotImplementedError for this number.".replace("ET_EKK_PLACEHOLDER", "EKK p. 103: \"kolme miljones\""),
+ "et_ordinal_digits": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1 and the scale words «miljones» and «miljardes» (EKK p. 103: \"kolme miljones\") and «triljones» and «kvadriljones», with «biljones» in the long scale, which no saved text prints; ovos-number-parser returns the digits for this ordinal.",
  "et_ordinal_range_digits": "numtag/lexicon/et.json, the writer ordinal form has the minimum 0 and the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on: spell raises ValueError outside them; ovos-number-parser returns the digits for this ordinal.",
  "et_ordinal_range_onp_error": "numtag/lexicon/et.json, the writer ordinal form has the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on: spell raises ValueError above it; ovos-number-parser raises NotImplementedError for this number.",
  "et_fraction_even_half": "numtag/lexicon/et.json, the writer rule sets part-one and part-other have no rule for the denominator 2: no saved text prints an even n/2 as a whole number or as a count of halves, so spell raises UnsupportedFormError, a ValueError. The odd halves are «poolteist» (EKK p. 423: \"murdarv poolteist, nt Ta ostis poolteist kilo banaane\") and the whole part with «ja pool» (ÕS 2018, entry «pool»: \"Kolm ja pool aastat\"; «kaks ja pool» is the pattern form of the writer); ovos-number-parser writes the numerator as a cardinal, then «teine» («kaks teine», «neli teine»).",
@@ -1890,12 +1890,15 @@ SRC.update({
  "et_fraction_poolteist": "EKK (Eesti keele käsiraamat, EKI, 2020), p. 423: \"murdarv poolteist, nt Ta ostis poolteist kilo banaane\"; Arvukirjutus p. 7: \"(nt neljandik, poolteist, pool)\": 3/2 is «poolteist»; numtag writes «üks ja pool» as its variant, ovos-number-parser writes only that.",
  "et_fraction_refused": "numtag/lexicon/et.json, the writer rule sets part-one and part-other: the et writer has a part word of one word for the denominators 3 to 19, the tens and hundreds, 1000 to 9000, 10^6 to 9x10^6, 10^9 to 9x10^9 and 10^12, and «pool» for 1/2 with the odd halves above it; any other fraction raises UnsupportedFormError, a ValueError, because the reader reads no part word of several words (numtag issue 815), not because Estonian lacks one.",
  "et_above_maximum": "numtag/lexicon/et.json, the writer forms have the maximum 10^18 - 1, as CLDR RBNF et (scripts/cldr/et.xml) has no rule from 10^18 on; spell raises ValueError above it. ovos-number-parser returns the digits or raises NotImplementedError.",
- "et_onp_digits": "CLDR RBNF et (scripts/cldr/et.xml), %spellout-cardinal \"1000000000000: << biljon[ >>];\", \"2000000000000: << biljonit[ >>];\": 10^15 reads «tuhat biljonit»; ovos-number-parser returns the digits.",
+ "et_triljon": "EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_triljon.html), entry «triljon»: \"Arv 10 12 on eesti keeles triljon .\"; entry «biljon» (eki_sonaveeb_biljon.html), sense 2: \"vananenud (Inglismaal ja Mandri-Euroopas:) miljon miljonit (10 12 )\": numtag writes «triljon», ovos-number-parser writes the dated «biljon».",
+ "et_onp_digits": "EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_triljon.html), entry «triljon»: \"tuhat miljardit (10 12 )\", and EKSS 2009 (Papers/Languages/Uralic/Estonian/eki_ekss_biljard.html), «biljard»: \"Eestis kvadriljon\": 10^15 is «üks kvadriljon», and «tuhat biljonit» in the long scale, where «biljon» is 10^12 (EKI, entry «biljon», sense 2); ovos-number-parser returns the digits.",
  "et_digits_number": "ovos-number-parser numbers_et.py reads each decimal digit whatever `digits` says; numtag.spell(decimals=\"number\") reads the decimals as one number, as the call asks.",
 })
 ET_UNITS = ("null", "üks", "kaks", "kolm", "neli", "viis", "kuus", "seitse", "kaheksa", "üheksa")
 def et_reads(row, text):
-    mentions = tag_numbers(text, "et")
+    # A part word is always the one of the short scale: https://github.com/TigreGotico/numtag/issues/1059
+    long = row.get("kw", {}).get("scale") == "long" and row["fn"] != "fraction"
+    mentions = tag_numbers(text, "et", scale="long" if long else None)
     if len(mentions) != 1 or mentions[0].text != text: return False
     if row["fn"] == "fraction":
         top, bottom = (Fraction(int(x)) for x in row["arg"].split("/"))
@@ -1907,6 +1910,11 @@ def et_part_denominators():
 def category_et(row, got):
     kw = row.get("kw", {})
     out, mine = row.get("out"), got.get("out")
+    if out is not None and mine is not None and "biljon" in str(out) and kw.get("scale") != "long":
+        row = {**row, "out": out.replace("biljon", "triljon")}
+        if row["out"] == mine: return "et_triljon"
+        key = category_et(row, got)
+        return key and hr_key(["et_triljon", key])
     if kw.get("scientific"): return no_scientific(row, got)
     if row["fn"] == "fraction":
         top, bottom = (int(x) for x in row["arg"].split("/"))
@@ -1935,7 +1943,7 @@ def category_et(row, got):
         if row.get("err") == "NotImplementedError": return "et_ordinal_onp_error" if number >= 10 ** 6 else None
         if number == 0: return "et_ordinal_zero"
         if str(out) == str(row["arg"]): return "et_ordinal_digits" if number >= 10 ** 6 else None
-        spaced = re.sub(r"(?<=\S)(tuhandes|miljones|miljardes|biljones)", r" \1", out)
+        spaced = re.sub(r"(?<=\S)(tuhandes|miljones|miljardes|triljones|biljones)", r" \1", out)
         return "et_ordinal_joined" if spaced == mine else None
     if row["fn"] == "number":
         if got == {"err": "ValueError"}: return "et_above_maximum" if abs(Fraction(str(row["arg"]))) >= 10 ** 18 else None
@@ -1948,7 +1956,7 @@ def category_et(row, got):
             if kw.get("digits") != "number" or not decimals: return None
             if mine_decimals != spell(str(int("".join(str(ET_UNITS.index(w)) for w in decimals.split()))), "et")[0].text: return None
             reasons.append("et_digits_number")
-        counted = re.sub(r"(?<!\S)(?<!üks )(miljon|miljard|biljon)\b", r"üks \1", whole)
+        counted = re.sub(r"(?<!\S)(?<!üks )(miljon|miljard|biljon|triljon|kvadriljon)\b", r"üks \1", whole)
         if counted != whole: reasons.append("et_scale_one")
         if counted != mine_whole or not reasons: return None
         return hr_key(reasons)

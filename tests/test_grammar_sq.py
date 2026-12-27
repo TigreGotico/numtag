@@ -2,6 +2,8 @@
 comment beside it; sources are in numtag/lexicon/sq.json."""
 import unittest
 
+import pytest
+
 from helpers import read
 from numtag import tag_numbers
 
@@ -123,3 +125,11 @@ class TestDecimals(unittest.TestCase):
 
     def test_a_no_break_space_groups_digits(self):
         self.assertEqual(sq("10 000 lekë"), [("10 000", "10000", C)])
+
+
+@pytest.mark.parametrize("text, values", [
+    # Fjalorthi: «milionët», «milionat» and «miliardët» are the definite plural; a count takes «milionë» and «miliardë»
+    ("Në vitin 2020 miliardët u rritën", ["2020"]), ("Në vitin 2020 milionat e njerëzve", ["2020"]),
+    ("2020 milionë", ["2020000000"]), ("5 milionët", ["5000000"]), ("2500 miliardët", ["2500000000000"])])
+def test_a_year_before_a_definite_plural_is_no_count(text, values):
+    assert [m.value for m in tag_numbers(text, "sq")] == values

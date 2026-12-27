@@ -1,13 +1,17 @@
-"""A count of a thousand or more before a part word in de, sv, nb and nn. Each value is count over parts, by hand or
+"""A count of a thousand or more before a part word in cs, da, de, lb, nb, nn, sl and sv. Each value is count over parts, by hand or
 from the pair that the writer got."""
 from fractions import Fraction
 
 import pytest
 
 from numtag import spell, tag_numbers
+from numtag.lexicon import load
+from numtag.tokenize import tokenize
 
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
+          "da": (1000, 5000, 12000, 120700),
+          "lb": (1000, 5000, 12000, 21000), "cs": (1000, 5000, 12000, 120700), "sl": (1000, 5000, 12000, 21000),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
 MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
@@ -16,8 +20,8 @@ def read(text, lang):
     return [(m.text, m.value) for m in tag_numbers(text, lang)]
 
 
-@pytest.mark.parametrize("parts", range(2, 21))
-@pytest.mark.parametrize("lang", COUNTS)
+# the lb writer has no word for halves
+@pytest.mark.parametrize("lang, parts", [(lang, parts) for lang in COUNTS for parts in range(3 if lang == "lb" else 2, 21)])
 def test_the_written_fraction_reads_back(lang, parts):
     for count in COUNTS[lang]:
         text = spell(f"{count}/{parts}", lang)[0].text
@@ -31,6 +35,12 @@ def test_the_written_fraction_reads_back(lang, parts):
     ("nb", "Det blir tusen femtedeler.", [("tusen femtedeler", "200")]),
     ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
     ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
+    ("da", "Det er tusind tredjedele.", [("tusind tredjedele", "1000/3")]),
+    ("cs", "Je to dva tisíce desetin sekundy.", [("dva tisíce desetin", "200")]),
+    ("sl", "To je tisoč stotink sekunde.", [("tisoč stotink", "10")]),
+    ("cs", "Je to pět tisíc desetin.", [("pět tisíc desetin", "500")]),
+    ("sl", "To je tisoč četrtin.", [("tisoč četrtin", "250")]),
+    ("lb", "Dat sinn dausend Véierel.", [("dausend Véierel", "250")]),
 ])
 def test_in_a_sentence(lang, text, expected):
     assert read(text, lang) == expected
@@ -42,6 +52,24 @@ def test_in_a_sentence(lang, text, expected):
     ("nb", "ett tusen to hundredeler", [("ett tusen", "1000"), ("to hundredeler", "0.02")]),
     ("nn", "eitt tusen to hundredelar", [("eitt tusen", "1000"), ("to hundredelar", "0.02")]),
     ("de", "Er lief die tausend Meter in drei Hundertstel Sekunden mehr.", [("tausend", "1000"), ("drei Hundertstel", "0.03")]),
+    ("da", "tusind to hundrededele", [("tusind to hundrededele", "1000.02")]),
+    ("cs", "tisíc dva setiny", [("tisíc", "1000"), ("dva setiny", "0.02")]),
+    ("sl", "tisoč dve tretjini", [("tisoč", "1000"), ("dve tretjini", "2/3")]),
+    ("lb", "dausend zwee Drëttel", [("dausend", "1000"), ("zwee Drëttel", "2/3")]),
+    # "quarters" are also coins and parts of a game, so English counts no thousand parts
+    ("en", "ten thousand quarters fell on the floor", [("ten thousand", "10000")]),
+    # the part word is a singular, an ordinal or in another clause
+    ("da", "den tolv tusind femte kunde", [("tolv tusind femte", "12005")]),
+    ("cs", "v roce dva tisíce třetí čtvrtletí", [("dva tisíce třetí", "2003")]),
+    ("cs", "dva tisíce pět třetina lidí odešla", [("dva tisíce pět", "2005"), ("třetina", "1/3")]),
+    ("sl", "leta dva tisoč tretje četrtletje", [("dva tisoč tretje", "2003")]),
+    ("sl", "prvega maja dva tisoč polovica ljudi", [("prvega", "1"), ("dva tisoč", "2000"), ("polovica", "0.5")]),
+    ("lb", "zweedausend drëtte Quartal", [("zweedausend drëtte", "2003")]),
+    # a year
+    ("da", "i år to tusind tredjedele", [("to tusind", "2000")]),
+    ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
+    ("sl", "leta dva tisoč tretjin", [("dva tisoč", "2000")]),
+    ("lb", "am Joer zweedausend Drëttel", [("zweedausend", "2000")]),
     # an adjective before its noun
     ("sv", "tusen halva priser", [("tusen", "1000"), ("halva", "0.5")]),
     ("nb", "tusen halve priser", [("tusen", "1000"), ("halve", "0.5")]),
@@ -154,3 +182,24 @@ def test_a_glued_joiner_is_never_silent(lang, text):
     """Both senses are possible, 105/4 and 100 5/4, so the test takes no side: the words read as one number."""
     ((written, _),) = read(text, lang)
     assert written == text
+
+
+@pytest.mark.parametrize("text, values", [
+    ("fem og tyve tusind tredjedele", ["5", "20000"]),
+    ("fem og tyve tusind halve", ["5", "20000.5"]),
+    ("fem og halvfems tusind tiendedele", ["5", "90000"]),
+    ("fem og tyve nul tredjedele", ["5", "20", "0"]),
+])
+def test_a_danish_ten_split_off_its_unit(text, values):
+    # the orthography joins them ("femogtyve"), so the split words are numbers of their own
+    assert [v for _, v in read(text, "da")] == values
+
+
+@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
+def test_a_cut_or_split_fraction_raises_nothing(lang):
+    for count in (25, 1002, 25000, 120700):
+        text = spell(f"{count}/3", lang)[0].text
+        words = [token.text for token in tokenize(text, load(lang))]
+        for end in range(1, len(words) + 1):
+            for cut in (" ".join(words[:end]), " ".join(words[:end] + words[-1:])):
+                assert all(m.text in cut for m in tag_numbers(cut, lang))

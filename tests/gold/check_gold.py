@@ -60,7 +60,7 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
 #: uk: CLDR rbnf uk.xml: "$(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>", and the denominators of uk.json.
 WHOLE_PART = {
     "cs": ({"celá", "celé", "celých"}, r"(deset|set|(deseti|sta)?(tisíc|miliont|miliardt))in(a|ě|u|ou|y|ám|ách|ami)?"
-                                       r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt$)\w+"),
+                                       r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt[ěií]?$)\w+"),
     "gl": ({"unidade", "unidades"}, r"(décim|centésim|(dez|cen)?(mil|(mi|bi|tri)llon)ésim)[oa]s?"),
     "pl": ({"całych", "cała", "całe"}, r"(dziesiąt|setn|(dziesięcio|stu)?(tysięczn|(mili|bili)onow|miliardow))(a|e|ej|ą|ych|ym|ymi)"),
     "ru": ({"целых", "целая", "целой"}, r"(десят|сот|(десяти|сто)?(тысяч|(м|б|тр|квадр)илли(он|ард))н)(ая|ой|ую|ые|ых|ым|ыми)"),

@@ -1,10 +1,12 @@
 {
-  "format_version": 48,
+  "format_version": 49,
  "settings": {
   "scale": {
    "value": "long",
    "source": "Danish uses the long scale: CLDR RBNF da (unicode-rbnf 2.4.1 data, da.xml), %spellout-cardinal-common: \"1000000000: milliard[ →→]\", \"1000000000000: billion[ →→]\", \"1000000000000000: billiard[ →→]\""
   },
+  "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tusind tredjedele\" is 1000/3, as \"to tredjedele\" is 2/3."},
+  "small_count_apart_counts_parts": {"value": true, "source": "CLDR RBNF da (unicode-rbnf 2.4.1 data, da.xml), %spellout-cardinal-common: \"100: hundrede[ og →→]\" puts \"og\" before a small count, so before a part word a small count with no \"og\" stands alone: \"tusind to hundrededele\" is 1000 and 2/100."},
   "group_mark": {
    "value": ".",
    "source": "CLDR number symbols for Danish (Babel 2.18.0): decimal ',', group '.'"
@@ -99,6 +101,7 @@
   }
  },
  "words": {
+  "partitive_cue": {"value": ["år", "års", "året", "årets", "årene", "årenes"], "source": "This rule is structural, with no outside source: after a form of \"år\" (year) a count of thousands is a year, so in \"i år to tusind tredjedele\" the part word stands alone."},
   "clock_abbreviation": {
    "value": [
     "kl"

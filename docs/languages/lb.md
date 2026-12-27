@@ -88,4 +88,4 @@ A final n stays before a vowel, before d, h, n, t and z, and at the end of the n
 [../known-defects.md](../known-defects.md) lists the defects of numtag, with their issues. The list is not complete.
 
 ---
-[← Vietnamese](vi.md) · [Home](../index.md) · [Adding a language →](../adding-a-language.md)
+[← Vietnamese](vi.md) · [Home](../index.md) · [Esperanto →](eo.md)

@@ -365,4 +365,4 @@ Source: maintainer ruling.
 [../known-defects.md](../known-defects.md) lists wrong readings and spellings of these languages, with their issues. The list is not complete.
 
 ---
-[← Nepali](ne.md) · [Home](../index.md) · [Chinese →](zh.md)
+[← Marwari](mwr.md) · [Home](../index.md) · [Chinese →](zh.md)
