@@ -75,6 +75,16 @@
   }
  },
  "words": {
+  "digit_ending": {
+   "value": [
+    "ies",
+    "ties",
+    "čiai",
+    "čia",
+    "jų"
+   ],
+   "source": "OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt): \"Dėl 30-ies tūkstančių\", \"Na, tai 90-ties milijonų loterijos bilietas.\", \"20-čiai milijonų\", \"3-jų milijardų žmonių\", \"20-čia procentų\". They are the ends of the case forms \"dešimties\", \"dešimčiai\", \"dešimčia\" and \"trijų\", which this lexicon has. \"-ių\" is an ordinal suffix too, so it is not in this list."
+  },
   "joiner": {
    "value": [
     "ir"
