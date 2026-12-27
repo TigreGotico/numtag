@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-360 strict xfails name 132 open issues.
+358 strict xfails name 132 open issues.
 
 ### acw
 
@@ -252,7 +252,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `€3-5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | en | `in 2020 millions of people` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### eo
 
@@ -637,7 +636,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `Në vitin 2020 miliardët u rritën` | `['2020']` | `['2020000000000'] from [('2020 miliardët', '2020000000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 

@@ -825,3 +825,14 @@ class TestDecimalBeforeAPart(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@pytest.mark.parametrize("text, values", [
+    # OALD, «million»: "You say a, one, two, several, etc. million without a final ‘s’ on ‘million’"
+    ("in 2020 millions of people lost their jobs", ["2020"]), ("In 1945 thousands of soldiers came home", ["1945"]),
+    ("Since 2008 billions of dollars and trillions of yen", ["2008"]), ("By 2030 millions more will need care", ["2030"]),
+    # the counted form, a group mark and a number that is no year keep the count: 2020 x 10^6, 12 x 10^6, 2500 x 10^6
+    ("2020 million people", ["2020000000"]), ("2,020 millions", ["2020000000"]), ("12 millions", ["12000000"]),
+    ("2500 millions", ["2500000000"]), ("in 2020 3 million people", ["2020", "3000000"])])
+def test_a_year_before_a_plural_scale_noun_is_no_count(text, values):
+    assert [m.value for m in tag_numbers(text, "en")] == values

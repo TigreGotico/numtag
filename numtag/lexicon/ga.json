@@ -1,5 +1,5 @@
 {
-  "format_version": 47,
+  "format_version": 48,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF ga.xml (CLDR version 47), %spellout-numbering \"1000000000: ←%%billions←[, →%spellout-numbering→];\", \"1000000000000: ←%%trillions←[, →%spellout-numbering→];\": «billiún» is 10^9 and «trilliún» 10^12, the short scale."},
     "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/ga.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},

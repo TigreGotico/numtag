@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 47
+FORMAT_VERSION = 48
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -141,6 +141,9 @@ class Entry:
     # A plural multiplier that a count takes, in words or in digits below a
     # thousand ("מאות" in "שלוש מאות" and "3 מאות").
     counted: bool = False
+    # A plural scale noun that stands with no article or count, so it can
+    # follow a year: "in 2020 millions of people" is 2020.
+    after_year: bool = False
     # A denominator that stands alone as this numerator over it ("ربع" is 1/4).
     numerator: str = ""
     # A denominator with one form for every numerator ("سوم" in "دو سوم").
@@ -299,9 +302,6 @@ class Lexicon:
     # A hundred multiplier takes no count of a thousand or more ("dvou
     # tisíc sta" is 2100).
     hundred_counts_below_thousand: bool = _setting(default=False)
-    # The plural noun for a thousand stands with no article or count, so it
-    # can follow a year: ca "L'any 2010 milers de catalans" is 2010.
-    year_before_thousand_noun: bool = _setting(default=False)
     # A scale word stands before its count: sw "elfu tano" is 5000.
     scale_before_count: bool = _setting(default=False)
     # Number words written together as one word ("zweihundert",
@@ -963,13 +963,13 @@ _FORM_KEYS = frozenset(("word", "role", "source", "stems", "excluded_forms", "am
 COMPUTED_FIELDS = frozenset(("role", "value", "exponent", "scale_dependent", "ordinal", "final", "fraction_case", "alone",
                              "context"))
 ENTRY_FACTS = frozenset(f.name for f in fields(Entry)) - COMPUTED_FIELDS
-_VALUE_KEYS = _FORM_KEYS | (ENTRY_FACTS - {"count", "counted", "spaced"}) | {"value", "context", "number_after",
+_VALUE_KEYS = _FORM_KEYS | (ENTRY_FACTS - {"count", "counted", "after_year", "spaced"}) | {"value", "context", "number_after",
                                                                              "weak_after", "weak_before"}
 # A denominator that names a scale word takes its value from that word.
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
-    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "context", "weak_alone"}),
+    **dict.fromkeys(SCALE_ROLES, _FORM_KEYS | {"value", "rank", "count", "counted", "after_year", "context", "weak_alone"}),
     **dict.fromkeys(MARK_ROLES, _FORM_KEYS),
     "ordinal_ending": _FORM_KEYS | {"spaced"},
     "half": _FORM_KEYS | {"bound"},

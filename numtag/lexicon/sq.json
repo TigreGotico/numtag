@@ -1,5 +1,5 @@
 {
- "format_version": 47,
+ "format_version": 48,
  "settings": {
   "scale": {
    "value": "long",
@@ -416,14 +416,16 @@
    "role": "scale_noun",
    "rank": 1,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "milionat",
    "role": "scale_noun",
    "rank": 1,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"milion\": \"numër i barabartë me një mijë herë një mijë\", \"Shumës i shquar miliónët(miliónat)\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "milionëve",
@@ -450,14 +452,16 @@
    "role": "scale_noun",
    "value": 9,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000000: <%spellout-cardinal-feminine< miliarë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "miliardat",
    "role": "scale_noun",
    "value": 9,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"miliard\": \"numër i barabartë me një mijë milionë\", \"Shumës i shquar miliárdët(miliárdat)\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000000: <%spellout-cardinal-feminine< miliarë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "miliardëve",
@@ -471,7 +475,8 @@
    "role": "scale_noun",
    "rank": 2,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"bilion\": \"një mijë miliardë\", \"Shumës i shquar biliónët\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"bilion\": \"një mijë miliardë\", \"Shumës i shquar biliónët\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "trilion",
@@ -491,7 +496,8 @@
    "role": "scale_noun",
    "value": 12,
    "plural": true,
-   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"Shumës i shquar triliónët\""
+   "after_year": true,
+   "source": "Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006), \"trilion\": \"numër i barabartë me një mijë miliardë : një trilion molekula\", \"Shumës i shquar triliónët\". After a year: the counted form is the indefinite plural (CLDR 49 RBNF sq, %spellout-cardinal-masculine: \"2000000: <%spellout-cardinal-feminine< milionë[ e >>];\"), and this is the definite one, so digits that look like a year right before it are no count of it."
   },
   {
    "word": "trilionëve",
