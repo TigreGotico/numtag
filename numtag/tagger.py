@@ -222,6 +222,7 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
     right after it takes the fraction as its count: "2 1/2 million"."""
     by_span = {m.char_span: m for m in mentions}
     by_end = {m.char_span[1]: m for m in mentions}
+    by_start = {m.char_span[0]: m for m in mentions}
     consumed: set[tuple[int, int]] = set()
     fractions = []
     for k, bottom in enumerate(tokens):
@@ -232,12 +233,18 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         top = tokens[first_term]
         signed = top.latin[0] in SIGNS
         terms = FRACTION_CHARACTERS[top.text.lstrip(SIGNS)] if character else (top.latin.lstrip(SIGNS), bottom.latin)
-        scale_word, exponent = _scale_after(text, original, lexicon, tokens[k:k + 2])
+        scale_words, exponent = _scale_after(lexicon, tokens[k + 1:k + 3])
+        longer = by_start.get(scale_words[0].start) if scale_words else None
+        if longer and longer.char_span[1] == scale_words[-1].end:
+            longer = None
+        # A thousand can start a number with no count: "½ mil doscientos" is 0.5 and 1200. A million has a count.
+        if longer and (exponent < 6 or longer.char_span[1] < scale_words[-1].end):
+            scale_words, longer = [], None
         minus = None if signed else _minus_before(original, lexicon, tokens, first_term)
         start = minus.start if minus else top.start
         terms_read = [] if character else [by_span.get((start, top.end)), by_span.get((bottom.start, bottom.end))]
-        if scale_word and terms_read[1:] == [None]:  # the denominator counts the scale word: "2 million" in "1/2 million"
-            terms_read[1] = by_span.get((bottom.start, scale_word.end))
+        if scale_words and terms_read[1:] == [None]:  # the denominator counts the scale word: "2 million" in "1/2 million"
+            terms_read[1] = by_span.get((bottom.start, scale_words[-1].end))
         if not character and (not proper_fraction(original, top, bottom)
                               or any(m is None or m.kind != Kind.CARDINAL for m in terms_read)):
             continue
@@ -252,8 +259,9 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         # Four digits with no group mark are mostly a year: "In 2023 1/3 of
         # adults", "minus 2023 1/2".
         year = tokens[last].latin.lstrip(SIGNS)
-        if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (spaced and len(year) == 4 and year.isdigit())
-                      or scale_word and any(p.role == Role.SCALE for p in whole.parts)):
+        if whole and (whole.char_span in consumed or whole.kind != Kind.CARDINAL or whole.reasons
+                      or (spaced and len(year) == 4 and year.isdigit())
+                      or scale_words and any(p.role == Role.SCALE for p in whole.parts)):
             whole = None
         # "مليون ونصف" is 1500000, so "مليون و½" is no sure 1000000.5
         if joiner and whole and whole.parts[-1].role == Role.SCALE:
@@ -281,13 +289,19 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
             consumed.add(whole.char_span)
         consumed.update(m.char_span for m in terms_read)
         end, kind = bottom.end, Kind.FRACTION
-        if scale_word:
-            end, value, form = scale_word.end, value.scaled(exponent), Form.MIXED
+        if scale_words:
+            end, value, form = scale_words[-1].end, value.scaled(exponent), Form.MIXED
             kind = Kind.CARDINAL if value.is_whole() else Kind.FRACTION
-            gender, scale = _gender(lexicon, [scale_word]), _number_scale(lexicon, [scale_word])
-            word_span = (scale_word.start, scale_word.end)
-            consumed.add(word_span)
-            parts += (Part(Role.SCALE, word_span, original[scale_word.start:end], Rational("1").scaled(exponent).canonical()),)
+            gender, scale = _gender(lexicon, scale_words), _number_scale(lexicon, scale_words)
+            word_span = (scale_words[0].start, end)
+            consumed.update((word.start, end) for word in scale_words)
+            if longer:  # ru "½ миллиона два раза": the words after the million are a number of their own
+                consumed.add(longer.char_span)
+                rest = _tag_run(text, original, lexicon, [t for t in tokens if end <= t.start < longer.char_span[1]])
+                mentions = mentions + rest
+                by_span.update((m.char_span, m) for m in rest)
+                by_end.update((m.char_span[1], m) for m in rest)
+            parts += (Part(Role.SCALE, word_span, original[word_span[0]:end], Rational("1").scaled(exponent).canonical()),)
         fractions.append(NumberMention((first, end), original[first:end], value.canonical(), kind, form, gender,
                                        number_scale=scale, parts=parts, lang=lexicon.lang))
     return [m for m in mentions if m.char_span not in consumed] + fractions
@@ -311,19 +325,19 @@ def _minus_before(text: str, lexicon: Lexicon, tokens: list[Token], first: int) 
     return word if word.norm not in lexicon.minus_alone or text[:word.start].strip() == "" else None
 
 
-def _scale_after(text: str, original: str, lexicon: Lexicon, tokens: list[Token]) -> tuple[Token | None, int]:
-    """The scale word right after the denominator that starts ``tokens``, and its power of ten. A full word below a
-    million that is a number alone gives None: es "el 3/4 mil personas" can be a date and a thousand. A short word is
-    no number alone: "1/2 Tsd."."""
-    word = tokens[-1]
-    exponents = {e.exponent for e in lexicon.readings.get(word.norm, ())
+def _scale_after(lexicon: Lexicon, tokens: list[Token]) -> tuple[list[Token], int]:
+    """The scale words at the start of ``tokens``, one or a smaller one before a larger one ("thousand million"), and
+    their power of ten together."""
+    words: list[Token] = []
+    exponents: list[int] = []
+    for word in tokens:
+        found = {e.exponent for e in lexicon.readings.get(word.norm, ())
                  if e.role in ("scale_numeral", "scale_noun") and not e.ordinal and not e.count}
-    if len(tokens) < 2 or word.is_digits or len(exponents) != 1 or not word.links_to_previous():
-        return None, 0
-    exponent = exponents.pop()
-    if exponent < 6 and word.norm == fold(word.text) and _tag_run(text, original, lexicon, [word]):
-        return None, 0
-    return word, exponent
+        if word.is_digits or len(found) != 1 or not word.links_to_previous() or exponents and exponents[-1] >= max(found):
+            break
+        words.append(word)
+        exponents += found
+    return words, sum(exponents)
 
 
 def _short_words_alone(tokens: list[Token], lexicon: Lexicon, short: list[int]) -> set[int]:

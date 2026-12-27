@@ -64,7 +64,7 @@ A scale word right after the fraction takes it as the count. The mention is then
 [('1/2 million', '500000'), ('2 1/2 million', '2500000'), ('3/4 bn', '750000000')]
 ```
 
-A word for 1000 that is also a number alone, such as es "mil" and de "tausend", does not take the fraction, because "el 3/4 mil personas" can be a date and a thousand people. The short word does: de "1/2 Tsd." is 500. A single letter after a slash is no scale word, because "£15/2m" is a price for a length.
+Two scale words count together: "1/2 thousand million" is 500000000. A single letter after a slash is no scale word, because "£15/2m" is a price for a length.
 
 A Unicode fraction character ("½", "¾", "⅔") is a fraction in digits too, and it follows the same rules. A whole number may also touch it. The mention holds the characters as written.
 
