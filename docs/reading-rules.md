@@ -210,7 +210,9 @@ The plural-ordinal rule holds in every language whose lexicon has `fraction_agre
 
 A count in digits joins no ordinal word after it. "In 2020 first place went to Ann" has the numbers 2020 and 1st, and no language here writes 2021st in that form. The same words in letters are one ordinal: "twenty first" is 21st. This ruling is structural.
 
-Three forms stay one ordinal. A joiner between the two joins them: "100 and first" is 101st. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join the ordinal ("de 100 derde klant"), because the other reading there is the fraction 100/3.
+Three forms stay one ordinal. A joiner between the two joins them: "100 and first" is 101st. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join an ordinal that is also a part word ("de 100 derde klant"), because the other reading there is the fraction 100/3. "De 20 eerste deelnemers" is 20 and 1st.
+
+An ordinal that is also a part word can make a fraction with the digits: Bulgarian "20 трети" is 20/3, also where the text means page 20 and the third line.
 
 ```python
 >>> read("In 2020 first place went to Ann.", "en")

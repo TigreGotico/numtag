@@ -2162,9 +2162,10 @@ class Grammar:
             # "soixante-dixième": a ten that takes a teen takes a teen ordinal
             teens = any(t.teens for t in self._readings(start - 1, "ten")) and bool(run)
             # "20 first" is 20 and 1st, and "the 100 thousandth" is one ordinal; where a spaced count
-            # names parts, an article shows the ordinal: fy "de 100 tredde" is 103rd, not 100/3
+            # names parts, an article makes a part word the ordinal: fy "de 100 tredde" is 103rd, not 100/3
             digits_before = prefix is not None and self.tokens[start - 1].is_digits and not (
-                self.lex.spaced_count_names_parts and self._after_article(i))
+                self.lex.spaced_count_names_parts and self._after_article(i)
+                and (self._readings(start, "denominator") or any(t.glued for t in self.tokens[start + 1:start + 2])))
             for j in positions:
                 scales = not by_place or (j == start and not last_group_counts)
                 # a joiner between them joins: "100 and first" is 101st

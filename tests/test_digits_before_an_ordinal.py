@@ -13,7 +13,9 @@ def read(text, lang):
     ("en", "page 40 second paragraph", "40", "second", "2"),
     ("de", "Seite 20 dritte Zeile", "20", "dritte", "3"),
     ("nl", "20 eerste prijzen", "20", "eerste", "1"),
+    ("nl", "de 20 eerste deelnemers", "20", "eerste", "1"),
     ("fy", "20 earste prizen", "20", "earste", "1"),
+    ("fy", "de 20 earste prizen", "20", "earste", "1"),
     ("sv", "sida 20 andra stycket", "20", "andra", "2"),
     ("da", "side 20 anden linje", "20", "anden", "2"),
     ("nb", "side 20 andre avsnitt", "20", "andre", "2"),
@@ -37,6 +39,7 @@ def test_digits_and_an_ordinal_word_are_two_numbers(lang, text, count, word, val
     ("ru", "двадцать первый день", "двадцать первый", "21"),
     ("fy", "de 100 tredde", "100 tredde", "103"),
     ("nl", "de 100 derde klant", "100 derde", "103"),
+    ("nl", "de 100 vijfentwintigste klant", "100 vijfentwintigste", "125"),
 ])
 def test_one_ordinal_stays(lang, text, mention, value):
     assert read(text, lang) == [(mention, value, Kind.ORDINAL)]
