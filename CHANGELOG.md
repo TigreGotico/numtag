@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.1a1](https://github.com/TigreGotico/numtag/tree/5.3.1a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.0a1...5.3.1a1)
+
+**Merged pull requests:**
+
+- fix: clamp negative decimal places when spelling scientific numbers [\#1056](https://github.com/TigreGotico/numtag/pull/1056) ([SleepyBeethoven](https://github.com/SleepyBeethoven))
+
 ## [5.3.0a1](https://github.com/TigreGotico/numtag/tree/5.3.0a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.9a1...5.3.0a1)
@@ -707,10 +715,6 @@
 ## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.1a1...4.19.0a1)
-
-**Merged pull requests:**
-
-- feat\(fa\): write cardinals and ordinals up to 10^18 - 1 [\#831](https://github.com/TigreGotico/numtag/pull/831) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.18.1a1](https://github.com/TigreGotico/numtag/tree/4.18.1a1) (2026-12-12)
 
