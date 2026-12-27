@@ -38,6 +38,15 @@ _APOSTROPHES = str.maketrans({"\u2019": "'", "\u02bc": "'"})
 # The hyphen-minus and the minus sign that start a signed digit string.
 SIGNS = "-\u2212"
 
+# The characters of the Unicode category Sc, as a class of a pattern: "$", "£", "€".
+CURRENCY_SIGNS = (r"$\u00a2-\u00a5\u058f\u060b\u07fe\u07ff\u09f2\u09f3\u09fb\u0af1\u0bf9\u0e3f\u17db"
+                  r"\u20a0-\u20c0\ua838\ufdfc\ufe69\uff04\uffe0\uffe1\uffe5\uffe6\U00011fdd-\U00011fe0\U0001e2ff\U0001ecb0")
+
+# A lone point starts a number after a currency sign, "$.50" or "$-.50", but not after a price: "5€.50". A comma there
+# can stand between two prices: de "5 €,6 €".
+_AFTER_CURRENCY = (rf"(?:(?<=[{CURRENCY_SIGNS}])(?<!\d[{CURRENCY_SIGNS}])"
+                   rf"|(?<=[{CURRENCY_SIGNS}][{SIGNS}])(?<!\d[{CURRENCY_SIGNS}][{SIGNS}]))")
+
 # The slash of a digit fraction, and the fraction slash of "1\u20442".
 SLASHES = ("/", "\u2044")
 
@@ -141,7 +150,8 @@ def _silent_wide_run(run: re.Match) -> str:
 def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     """The pattern of a digit string or a word. A digit string keeps its group and decimal marks ("1.000.000,5"). A
     minus sign or a lone mark belongs to it only at the start of a word ("-5",
-    ".5" and "-.5", not "5-7" or "...5"). The pattern takes digits of every script,
+    ".5" and "-.5", not "5-7" or "...5"), and a lone point after a currency sign
+    too ("$.5"). The pattern takes digits of every script,
     so that a run with a digit the language does not read ("٣", "１２") is
     found whole and then dropped. A soft hyphen between letters stays in
     the word, and so does an apostrophe of ``word_apostrophes`` ("п'ять"). A group mark
@@ -151,7 +161,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     digits are two numbers. The modifier apostrophe (U+02BC) counts as a
     letter in Unicode; in a language with compounds it is an apostrophe that ends a word, as in
     "bintʼi un". A fraction character stands alone or behind digits, with its sign ("2½", "-½"). Behind a letter ("n½")
-    it is a letter of the word, except in a text with no spaces."""
+    it is a letter of the word, except in a text with no spaces and after a joiner prefix alone ("و½")."""
     script, group_mark, group_forms = lexicon.script, lexicon.group_mark, lexicon.group_mark_forms
     marks = ".," + "".join(re.escape(n) for n, a in script.native_digits if not a.isdigit())
     groups = "".join(map(re.escape, group_mark + group_forms))
@@ -160,7 +170,8 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     fraction = rf"(?:(?<![^\s(\[])[{SIGNS}])?[{fractions}]"
     letter = r"[^\W\d_ʼ]" if lexicon.compounds else r"[^\W\d_]"
     if lexicon.word_spaces:
-        fraction = rf"(?<!{letter}){fraction}"
+        after = "".join(rf"|(?<=(?<!{letter}){re.escape(prefix)})" for prefix in script.joiner_prefixes)
+        fraction = rf"(?:(?<!{letter}){after}){fraction}"
     else:
         letter = rf"[^\W\d_{fractions}]"
     if script.fold_marks or script.word_chars:
@@ -168,6 +179,8 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
         word = rf"{letter}(?:{letter}|[{inner}]|[{joins}]{letter})*"
     else:
         word = rf"{letter}+(?:[{joins}]{letter}+)*"
+    if script.joiner_prefixes:
+        word = rf"(?:{'|'.join(map(re.escape, script.joiner_prefixes))})(?=[{fractions}])|{word}"
     if group_mark.isspace():
         # a space joins a group of three digits, or a group that no slash
         # and digit follow: "5 1/2" is 5 and 1/2, not "5 1" and 2
@@ -177,7 +190,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     if group_forms:
         # another form of the mark joins only a group of three: "1’234", not "9’58"
         joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)"
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?\d+(?:{joined})*)"
                       rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 
@@ -300,7 +313,7 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
         elif previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and (
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
-            read = end
+            read = min(end, scale.end)  # the crowns stay in the gap: sv "2 tkr två gånger"
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and previous.end == read \
@@ -382,22 +395,27 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     if gap and not (len(gap) == 1 and gap.isspace()) or text[end:end + 1].isdigit():
         return None
     key = fold(lexicon.script.fold(match.group()))
+    crowns = key.endswith(_CROWNS) and key not in lexicon.scale_abbreviations and key + "." not in lexicon.scale_abbreviations
+    if crowns:  # sv "2 tkr", "2 mnkr": the token is the scale word, and the crowns stay outside
+        end -= len(_CROWNS)
+        key = key[:-len(_CROWNS)]
     dotted = lexicon.scale_abbreviations.get(key + ".", ()) if text[end:end + 1] == "." else ()
     forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
     if not forms:
         return None
     fraction = tokens[-1].gap in SLASHES
     # "£15/2m" and "£1/2m" are prices for a length
-    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap in SLASHES or not proper_fraction(text, *tokens[-2:])):
+    if fraction and (len(key) == 1 and not crowns or len(tokens) > 2 and tokens[-2].gap in SLASHES or not proper_fraction(text, *tokens[-2:])):
         return None
     # the sign of a fraction stands before its numerator, and the sign of "$2½bn" before the whole number
     mixed = tokens[-1].is_fraction and len(tokens) > 1 and tokens[-2].is_digits and tokens[-1].gap.strip() == ""
     number = tokens[:-1] if fraction or mixed else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
-    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
+    before = (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
+        priced = before or crowns or _priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
@@ -526,7 +544,9 @@ def _measured(text: str, start: int, end: int) -> bool:
 _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
           "|IDR|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
-_CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
+# The crowns: "kr" (Språkrådet, "2 mnkr = två miljoner kronor") and "Kč", "korun" (ÚJČ, "10 mil. korun")
+_CROWNS = "kr"
+_CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun)(?!\w)(?!\s?[.,]?\d)")
 
 
 def _priced_after(text: str, end: int) -> bool:

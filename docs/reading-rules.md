@@ -184,13 +184,15 @@ A multiplier after a decimal multiplies it, as a scale word does. A decimal in d
 
 > Wikipedia, "English numerals": a decimal is read "as a cardinal number, followed by", then "point", "and then by the digits of the fractional part". 1.2 million is "one point two million".
 
-A mark of the lexicon setting `lone_decimal_mark` right before the first digit is a decimal mark, because a group mark stands only between digits. An ellipsis is not a decimal mark. A lexicon whose list is empty or lacks the mark reads the digits alone: ",5" in `el` and ".5" in `de` read 5.
+A mark of the lexicon setting `lone_decimal_mark` right before the first digit is a decimal mark, because a group mark stands only between digits. A currency sign can stand before a point: "$.50" is 0.5. After a price the point does not start a number: "5€.50" is 5 and 50. A comma after a currency sign starts none, because it can stand between two prices: de "5 €,6 €". An ellipsis is not a decimal mark. A lexicon whose list is empty or lacks the mark reads the digits alone: ",5" in `el` and ".5" in `de` read 5.
 
 ```python
 >>> read("A taxa é de ,5 por cento e o resto ...5.", "pt-PT")
 [(',5', '0.5'), ('5', '5')]
 >>> read("The rate is .5 percent.", "en")
 [('.5', '0.5')]
+>>> read("In 2020 it cost $.50.", "en")
+[('2020', '2020'), ('.50', '0.5')]
 >>> read(",5", "el"), read(".5", "de")
 ([('5', '5')], [('5', '5')])
 ```
@@ -482,9 +484,11 @@ A short scale word reads as the scale word that it names, and only right behind 
 
 A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. A sign beside two numbers belongs to one: it belongs to the number that it touches, else to the number before it ("five € 3m cable" is 5 and 3).
 
-The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign.
+The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign. The crowns after a number count too: "kr", "Kč" and "korun". They can touch the short word, and they stay outside the number: sv "2 tkr" is 2000 and its text is "2 t".
 
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
+
+A hyphen and a word may follow the scale word of digits: "a $3bn-plus deal" is 3000000000, and de "10 Millionen-Euro-Projekt" is 10000000.
 
 Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000.
 

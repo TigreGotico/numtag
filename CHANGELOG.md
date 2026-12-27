@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.4.3a1](https://github.com/TigreGotico/numtag/tree/5.4.3a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.2a1...5.4.3a1)
+
+**Merged pull requests:**
+
+- fix\(sv, cs\): read the short words for crowns: "2 tkr" is 2000 [\#1086](https://github.com/TigreGotico/numtag/pull/1086) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read the decimal mark after a currency sign: "$.50" is 0.5 [\#1084](https://github.com/TigreGotico/numtag/pull/1084) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.2a1](https://github.com/TigreGotico/numtag/tree/5.4.2a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.1a1...5.4.2a1)
+
+**Merged pull requests:**
+
+- fix\(ar, he\): read a fraction character after a joined "and": "3 و½" is 3.5 [\#1085](https://github.com/TigreGotico/numtag/pull/1085) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.1a1](https://github.com/TigreGotico/numtag/tree/5.4.1a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.0a1...5.4.1a1)
@@ -684,33 +701,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.22.0a1...4.23.0a1)
 
-**Merged pull requests:**
-
-- feat\(ast\): write the ordinals past 199 and the negative ordinals [\#882](https://github.com/TigreGotico/numtag/pull/882) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.22.0a1](https://github.com/TigreGotico/numtag/tree/4.22.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.21.0a1...4.22.0a1)
-
-**Merged pull requests:**
-
-- feat\(fr\): offer the hyphen spelling of every cardinal as the variant traitdunion [\#881](https://github.com/TigreGotico/numtag/pull/881) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.21.0a1](https://github.com/TigreGotico/numtag/tree/4.21.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.4a1...4.21.0a1)
 
-**Merged pull requests:**
-
-- feat\(fr\): «cent et unième» as a later spelling of the ordinal [\#876](https://github.com/TigreGotico/numtag/pull/876) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.20.4a1](https://github.com/TigreGotico/numtag/tree/4.20.4a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.3a1...4.20.4a1)
-
-**Merged pull requests:**
-
-- fix\(nb,nn\): the plain «en» and «ein» come first, the accented form second [\#877](https://github.com/TigreGotico/numtag/pull/877) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.20.3a1](https://github.com/TigreGotico/numtag/tree/4.20.3a1) (2026-12-13)
 
