@@ -90,6 +90,20 @@ German and Spanish count with a form that is not the article: "eins" and "uno". 
 
 > DPD "uno, una" 2.2: "Es incorrecta la apócope de uno y sus compuestos cuando no van antepuestos a un sustantivo"
 
+### After a noun that names a number
+
+After a noun that labels a thing by its number, the word is the number and not the article. It keeps its full score, also before another noun. The lexicon lists these nouns in `number_noun`. A noun that the article often follows is not in the list: Portuguese "página" and Italian "scena" keep the low score.
+
+```python
+>>> from numtag import tag_numbers
+>>> [(m.text, m.confidence) for m in tag_numbers("O capítulo um vai de 1949 a 1991", "pt")][0]
+('um', 1.0)
+>>> [(m.text, m.confidence) for m in tag_numbers("mette in scena un concerto", "it")]
+[('un', 0.3)]
+```
+
+The sources are the `number_noun` fields of the lexicons, for example "Então este foi o capítulo um." from OPUS text.
+
 ## Words with a second meaning
 
 A lexicon entry can carry `"ambiguous": true`. In Portuguese these are "meio", "meia", and "quarto" and "quartos" as a fraction. The ordinals "segundo", "quarto", "quinto" and "sexto" are ambiguous in every gender and number. In English they are "half", "second" and "score". In French, "premier" is also "prime" and "original" in every gender and number. In Italian, "primo" is also "prime", and "prima" is also "before". "prima di" reads as "before", so "prima" holds no number there. After a determiner, "per" or "in", it is the ordinal ("la prima di tre"). After a verb or an adjective, the ordinal is lost ("è prima della classe", [#976](https://github.com/TigreGotico/numtag/issues/976)).
