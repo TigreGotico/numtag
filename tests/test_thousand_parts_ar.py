@@ -90,6 +90,7 @@ def test_the_levantine_teens_count_the_thousands(teen, value):
     # the count goes on after a joiner
     ("في عام ألفين وعشرين ثلث السكان", [("ألفين وعشرين", "2020"), ("ثلث", "1/3")]),
     ("عام ألفين وعشرة ثلث السكان", [("ألفين وعشرة", "2010"), ("ثلث", "1/3")]),
+    ("عام ألفين وواحد ثلث السكان", [("ألفين وواحد", "2001"), ("ثلث", "1/3")]),
     ("ألفين وثلاثمئة ثلث منهم", [("ألفين وثلاثمئة", "2300"), ("ثلث", "1/3")]),
     ("مئة وخمسين ثلث منهم", [("مئة وخمسين", "150"), ("ثلث", "1/3")]),
     # a small count counts the parts
@@ -106,6 +107,23 @@ def test_before_a_noun_a_large_count_takes_no_part_word(lang, text, expected):
 @pytest.mark.parametrize("text, value", [("ألفين و½", "2000.5"), ("مئة ألف و½", "100000.5")])
 def test_a_fraction_character_after_a_joiner_is_a_mixed_number(lang, text, value):
     assert read(text, lang) == [(text, value)]
+
+
+@pytest.mark.parametrize("text, lang, value", [
+    ("مئة جزء من ألف جزء", "ar", "0.1"), ("مئة وعشرون جزء من ألف شخص", "ar", "0.12"),
+    ("مئة وعشرين جزء من مليون من الرصاص", "ar", "0.00012"), ("ألف جزء من مليون جزء", "ar", "0.001"),
+    ("مئة وعشرة أجزاء من ألف جزء", "ar", "0.11"), ("مية وعشرين جزء من ألف جزء", "arz", "0.12"),
+])
+def test_a_fraction_with_its_own_denominator_keeps_its_count(text, lang, value):
+    assert [m.value for m in tag_numbers(text, lang)] == [value]
+
+
+@pytest.mark.parametrize("lang", LECTS)
+@pytest.mark.parametrize("value", ("3/20", "11/20", "120/1000", "7/100", "3/4", "5/6", "3/10", "120/13", "2300/13", "1000/1000000"))
+def test_the_written_fraction_reads_back_before_a_noun(lang, value):
+    for form in spell(value, lang):
+        mentions = tag_numbers(f"{form.text} شخص", lang)
+        assert [Fraction(m.value) for m in mentions] == [Fraction(value)], form.text
 
 
 def test_a_singular_part_word_stands_apart_from_a_year_that_ends_in_three():

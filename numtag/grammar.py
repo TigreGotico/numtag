@@ -1825,13 +1825,11 @@ class Grammar:
 
     def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
         """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
-        one after a joiner. A count that ends in 1 to 10 counts a plural part word ("ألف وعشرة أخماس")."""
+        one after a joiner, stands apart from a bare singular part word where a word follows."""
         role, _, _, count = fraction.parts[0]
-        if role != Role.COUNT or self._ends_part(fraction.end):
-            return False
-        value = _whole(count)
-        small = 1 <= int(value[-2:]) <= 10 and self._plural_part(fraction.end - 1)
-        return (len(value) > 2 or self._is_word(i - 1, self.lex.joiners)) and not small
+        return role == Role.COUNT and not self._ends_part(fraction.end) \
+            and any(not e.plural for e in self._readings(fraction.end - 1, "denominator")) \
+            and (len(_whole(count)) > 2 or self._is_word(i - 1, self.lex.joiners))
 
     def _zero_and_thousand_parts(self, i: int, sure: bool = True) -> list[Parse]:
         """A count of zero, or of a thousand or more, written in
