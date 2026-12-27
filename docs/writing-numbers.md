@@ -91,7 +91,7 @@ see: api.md, errors.md, round-trip.md
 
 ### `spell` rounds to three decimals
 
-**`spell` reads at most three decimals unless you pass `places`.** This holds in every language. `places` sets the count of decimals, rounded half away from zero.
+**`spell` reads at most three decimals unless you pass `places`.** This holds in every language. `places` sets the count of decimals, rounded half away from zero. A `places` below 0 reads as 0, also with `scientific=True`.
 
 ```python
 >>> spell("3.14159", "en")[0].text
