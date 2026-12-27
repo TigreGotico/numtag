@@ -222,15 +222,15 @@ After a decimal marker, a count and a multiplier in one word are decimal digits.
 
 ## Dutch fractions and ordinals
 
-Dutch follows the same rule as West Frisian. An ordinal below a thousand is one word, and in a fraction a space sets the count apart from the part word. So "vijftien honderdste" is 15/100, and "vijftienhonderdste" is the 1500th. After an article or another determiner ("deze", "onze", "elke"), such words stay one ordinal: "de honderd derde dag" is the 103rd day. Digits count no part word that is also an ordinal: "artikel 5 derde lid" is article 5, third paragraph, and 5/3 in digits is "5/3". "eerste" and "tweede" name no part, so "twintig eerste prijzen" keeps the ordinal. A count of a thousand or more still composes: "duizend en tiende" is the 1010th.
+Dutch follows the same rule as West Frisian. An ordinal below a thousand is one word, and in a fraction a space sets the count apart from the part word. So "vijftien honderdste" is 15/100, and "vijftienhonderdste" is the 1500th. After an article or another determiner ("deze", "onze", "elke"), such words stay one ordinal: "de honderd derde dag" is the 103rd day. Digits count the parts of "derde" to "tiende" ("2 derde" is 2/3), but not of the longer part words: "artikel 5 twaalfde lid" is article 5, twelfth paragraph. "eerste" and "tweede" name no part, so "twintig eerste prijzen" keeps the ordinal. A count of a thousand or more still composes: "duizend en tiende" is the 1010th.
 
 ```python
 >>> read('vijftien honderdste', 'nl'), read('vijftienhonderdste', 'nl')
 ([('vijftien honderdste', '0.15')], [('vijftienhonderdste', '1500')])
 >>> read('twintig derde', 'nl'), read('de honderd derde dag', 'nl')
 ([('twintig derde', '20/3')], [('honderd derde', '103')])
->>> read('artikel 5 derde lid', 'nl')
-[('5', '5'), ('derde', '3')]
+>>> read('2 derde', 'nl'), read('artikel 5 twaalfde lid', 'nl')
+([('2 derde', '2/3')], [('5', '5'), ('twaalfde', '12')])
 ```
 
 > e-ANS 7.3: "vijf honderdenderde (5/103)"

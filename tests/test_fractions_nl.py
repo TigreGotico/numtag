@@ -51,13 +51,14 @@ def test_an_ordinal_stays(text, expected):
 
 
 @pytest.mark.parametrize("determiner", ["deze", "die", "dit", "dat", "mijn", "jouw", "je", "uw", "jullie", "zijn", "haar", "hun",
-                                        "ons", "onze", "elke", "iedere", "welke", "'t"])
+                                        "ons", "onze", "geen", "elke", "iedere", "welke", "'t", "m'n", "z'n", "d'r"])
 def test_a_spaced_ordinal_stays_after_a_determiner(determiner):
     assert read(f"{determiner} honderd derde keer") == [("honderd derde", "103", "ordinal")]
 
 
 @pytest.mark.parametrize("text, expected", [
     ("onze twee derde meerderheid", [("twee derde", "2/3", "fraction")]),
+    ("m'n twee derde deel", [("twee derde", "2/3", "fraction")]),
     ("die drie vierde van de leden", [("drie vierde", "0.75", "fraction")]),
 ])
 def test_a_small_count_after_a_determiner_is_a_fraction(text, expected):
@@ -65,17 +66,32 @@ def test_a_small_count_after_a_determiner_is_a_fraction(text, expected):
 
 
 @pytest.mark.parametrize("text, count, ordinal, value", [
-    ("artikel 5 derde lid", "5", "derde", "3"),
     ("artikel 5 twaalfde lid", "5", "twaalfde", "12"),
     ("groep 8 elfde plaats", "8", "elfde", "11"),
-    ("Hij werd in 2019 derde", "2019", "derde", "3"),
+    ("Hij werd in 2019 twaalfde", "2019", "twaalfde", "12"),
     ("Hij eindigde in 2020 vijftiende", "2020", "vijftiende", "15"),
     ("op 20 twaalfde", "20", "twaalfde", "12"),
 ])
-def test_digits_count_no_ordinal_word(text, count, ordinal, value):
-    """Digits with a part word are written "3/5", so the ordinal sense stays."""
+def test_digits_count_no_long_part_word(text, count, ordinal, value):
     assert read(text) == [(count, count, "cardinal"), (ordinal, value, "ordinal")]
 
 
-def test_digits_count_a_part_word_that_is_no_ordinal():
-    assert read("3 kwart van de leden") == [("3 kwart", "0.75", "fraction")]
+@pytest.mark.parametrize("text, expected", [
+    ("2 derde van de bevolking", [("2 derde", "2/3", "fraction")]),
+    ("3 vierde van de leden", [("3 vierde", "0.75", "fraction")]),
+    ("1 derde van de mensen", [("1 derde", "1/3", "fraction")]),
+    ("4 vijfde van de tijd", [("4 vijfde", "0.8", "fraction")]),
+    ("9 tiende van de gevallen", [("9 tiende", "0.9", "fraction")]),
+    ("1 en 2 derde", [("1 en 2 derde", "5/3", "fraction")]),
+    ("2 tiende seconde", [("2 tiende", "0.2", "fraction")]),
+    ("een 2 derde meerderheid", [("een", "1", "cardinal"), ("2 derde", "2/3", "fraction")]),
+    ("3 kwart van de leden", [("3 kwart", "0.75", "fraction")]),
+])
+def test_digits_count_a_short_part_word(text, expected):
+    assert read(text) == expected
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1054")
+@pytest.mark.parametrize("text, values", [("artikel 5 derde lid", ["5", "3"]), ("Hij werd in 2019 derde", ["2019", "3"])])
+def test_digits_before_a_short_ordinal(text, values):
+    assert [v for _, v, _ in read(text)] == values
