@@ -45,6 +45,10 @@
    "value": true,
    "source": "So \"twee en veertig\" is two numbers: Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\")"
   },
+  "ordinal_form_part_takes_no_digits": {
+   "value": true,
+   "source": "Every Dutch part word from \"derde\" is also the ordinal: e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt) glosses the words with a slash fraction, \"vijf honderdenderde (5/103)\". So digits before such a word count no parts: \"artikel 5 derde lid\" is article 5, third paragraph"
+  },
   "spaced_count_names_parts": {
    "value": true,
    "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt) sets the numerator apart with a space and writes the denominator as one word: \"vijf honderdenderde (5/103)\", \"negen duizend zeventiende (9/1017)\"; e-ANS 7.2.1 (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt) writes an ordinal below a thousand as one word: \"de honderdentiende verdieping\", \"zijn zevenhonderdelfde officiële wedstrijd\", \"zijn vijfentachtigste verjaardag\", and one above it apart: \"duizend en tiende\""
@@ -97,7 +101,7 @@
   }
  },
  "words": {
-  "ordinal_article": {"value": ["de", "het", "zijn", "haar"], "source": "e-ANS 7.2.1 (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt): \"de zestiende president\", \"zijn vijfentachtigste verjaardag\", \"haar honderdeneende verjaardag\"; \"het\" is the article of a neuter noun"},
+  "ordinal_article": {"value": ["de", "het", "t", "deze", "die", "dit", "dat", "gene", "gindse", "zulke", "mijn", "me", "jouw", "je", "uw", "jullie", "zijn", "haar", "hun", "ons", "onze", "elk", "elke", "ieder", "iedere", "welk", "welke"], "source": "e-ANS 14.4.3.2 (Papers/Languages/Germanic/Dutch/number-words/ans-determinatoren.txt): \"Bijvoeglijke voornaamwoorden hebben ongeveer dezelfde functie als de lidwoorden. Ze kunnen ook in dezelfde positie voorkomen\": the possessives (schemas 5.8 to 5.10), the demonstratives (schema 5.12: \"deze, die; gene, gindse; zulke\") and \"welke boom\", \"welk gerecht\". e-ANS 14.4.7 has \"elke fout\" and 5.9.2.2 \"ieder(e) en elk(e)\". e-ANS 7.2.1 (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt): \"de zestiende president\", \"zijn vijfentachtigste verjaardag\", \"haar honderdeneende verjaardag\". The tokenizer reads the short article \"'t\" as \"t\""},
   "clock_before": {
    "value": [
     "om"
