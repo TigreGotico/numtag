@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.4.10a1](https://github.com/TigreGotico/numtag/tree/5.4.10a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.10a1)
+
+**Merged pull requests:**
+
+- fix: a scale word behind digits is no longer lost \("70mila", "1.5 मिलियन", "$100 mrd"\) [\#1100](https://github.com/TigreGotico/numtag/pull/1100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.8a1](https://github.com/TigreGotico/numtag/tree/5.4.8a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.7a1...5.4.8a1)
+
+**Merged pull requests:**
+
+- fix\(bg\): a count and a plural part word with no "и" are a fraction \(\#744\) [\#1099](https://github.com/TigreGotico/numtag/pull/1099) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a space before "000" groups digits in every language: "27 000" [\#1096](https://github.com/TigreGotico/numtag/pull/1096) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.7a1](https://github.com/TigreGotico/numtag/tree/5.4.7a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.6a1...5.4.7a1)
@@ -684,10 +701,6 @@
 ## [4.28.0a1](https://github.com/TigreGotico/numtag/tree/4.28.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.27.0a1...4.28.0a1)
-
-**Merged pull requests:**
-
-- feat: NumberMention.number, numbers\_to\_digits and Python numbers in spell [\#895](https://github.com/TigreGotico/numtag/pull/895) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.27.0a1](https://github.com/TigreGotico/numtag/tree/4.27.0a1) (2026-12-13)
 
