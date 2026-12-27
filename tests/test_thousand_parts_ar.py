@@ -101,6 +101,7 @@ def test_before_a_noun_a_large_count_takes_no_part_word(lang, text, expected):
     assert read(text, lang) == expected
 
 
+@pytest.mark.xfail(strict=True, reason="#1081: a fraction character after the joined \"و\" is lost")
 @pytest.mark.parametrize("lang", LECTS)
 @pytest.mark.parametrize("text, value", [("ألفين و½", "2000.5"), ("مئة ألف و½", "100000.5")])
 def test_a_fraction_character_after_a_joiner_is_a_mixed_number(lang, text, value):

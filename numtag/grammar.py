@@ -1826,7 +1826,7 @@ class Grammar:
     def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
         """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
         one after a joiner. A count that ends in 1 to 10 counts a plural part word ("ألف وعشرة أخماس")."""
-        role, start, end, count = fraction.parts[0]
+        role, _, _, count = fraction.parts[0]
         if role != Role.COUNT or self._ends_part(fraction.end):
             return False
         value = _whole(count)
