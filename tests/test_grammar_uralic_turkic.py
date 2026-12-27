@@ -691,6 +691,30 @@ class TestOpenIssues(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/235")
     def test_turkish_a_quarter_before_a_scale_word(self):
         self.assertEqual(read("çeyrek milyon", "tr"), [("çeyrek milyon", "250000", C)])
+@pytest.mark.parametrize("text, short, long", [
+    # EKI ühendsõnastik 2026: «biljon» 1 "tuhat miljonit (10 9 )", 2 "vananenud ... miljon miljonit (10 12 )"; «triljon»
+    # "tuhat miljardit (10 12 )", 1.1 "miljon miljardit (10 18 )"; «kvadriljon» "10 15 või 10 24"; «kvintiljon» "10 18 või 10 30"
+    ("2 biljonit", 2 * 10 ** 9, 2 * 10 ** 12), ("üks triljon", 10 ** 12, 10 ** 18), ("2,5 triljonit", 25 * 10 ** 11, 25 * 10 ** 17),
+    ("kolm kvadriljonit", 3 * 10 ** 15, 3 * 10 ** 24), ("üks kvintiljon", 10 ** 18, 10 ** 30)])
+def test_et_large_scale_words(text, short, long):
+    def read(scale):
+        return [(m.value, m.number_scale.value) for m in tag_numbers(text, "et", scale=scale)]
+    assert read(None) == read("short") == [(str(short), "short")]
+    assert read("long") == [(str(long), "long")]
+
+
+def test_et_miljard_is_the_same_in_both_scales():
+    # EKI ühendsõnastik 2026, «biljon»: "Arv 10 9 on eesti keeles miljard"
+    assert [[(m.value, m.number_scale) for m in tag_numbers("2 miljardit", "et", scale=s)] for s in ("short", "long")] == \
+        [[("2000000000", None)]] * 2
+
+
+@pytest.mark.parametrize("scale, value", [(None, "2000000000000000000"), ("short", "2000000000000")])
+def test_ro_trilion_follows_the_scale(scale, value):
+    # DEX '09 «trilion»: "Unitate formată dintr-un miliard de miliarde."; MDA2 has 10^12
+    assert [m.value for m in tag_numbers("2 trilioane", "ro", scale=scale)] == [value]
+
+
 @pytest.mark.parametrize("text, expected", [
     ('yüz binlerce kişi', []),
     ('on binlerce kişi', []),

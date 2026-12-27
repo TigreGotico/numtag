@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.4a1](https://github.com/TigreGotico/numtag/tree/5.3.4a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.3a1...5.3.4a1)
+
+**Merged pull requests:**
+
+- fix\(et\): write and read 10^12 as "triljon", because Estonian uses the short scale [\#1061](https://github.com/TigreGotico/numtag/pull/1061) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.3a1](https://github.com/TigreGotico/numtag/tree/5.3.3a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.2a1...5.3.3a1)
@@ -707,10 +715,6 @@
 ## [4.19.3a1](https://github.com/TigreGotico/numtag/tree/4.19.3a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.2a1...4.19.3a1)
-
-**Merged pull requests:**
-
-- fix\(he\): write the count of parts for a fraction over thirds or quarters that has no mixed form [\#840](https://github.com/TigreGotico/numtag/pull/840) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.2a1](https://github.com/TigreGotico/numtag/tree/4.19.2a1) (2026-12-12)
 
