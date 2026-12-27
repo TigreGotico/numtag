@@ -382,22 +382,27 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     if gap and not (len(gap) == 1 and gap.isspace()) or text[end:end + 1].isdigit():
         return None
     key = fold(lexicon.script.fold(match.group()))
+    crowns = key.endswith(_CROWNS) and key not in lexicon.scale_abbreviations and key + "." not in lexicon.scale_abbreviations
+    if crowns:  # sv "2 tkr", "2 mnkr": the token is the scale word, and the crowns stay outside
+        end -= len(_CROWNS)
+        key = key[:-len(_CROWNS)]
     dotted = lexicon.scale_abbreviations.get(key + ".", ()) if text[end:end + 1] == "." else ()
     forms = (*dotted, *lexicon.scale_abbreviations.get(key, ()))
     if not forms:
         return None
     fraction = tokens[-1].gap in SLASHES
     # "£15/2m" and "£1/2m" are prices for a length
-    if fraction and (len(key) == 1 or len(tokens) > 2 and tokens[-2].gap in SLASHES or not proper_fraction(text, *tokens[-2:])):
+    if fraction and (len(key) == 1 and not crowns or len(tokens) > 2 and tokens[-2].gap in SLASHES or not proper_fraction(text, *tokens[-2:])):
         return None
     # the sign of a fraction stands before its numerator, and the sign of "$2½bn" before the whole number
     mixed = tokens[-1].is_fraction and len(tokens) > 1 and tokens[-2].is_digits and tokens[-1].gap.strip() == ""
     number = tokens[:-1] if fraction or mixed else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
-    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
+    before = (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
+        priced = before or _priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
@@ -526,7 +531,9 @@ def _measured(text: str, start: int, end: int) -> bool:
 _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
           "|IDR|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
-_CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
+# The crowns: "kr" (Språkrådet, "2 mnkr = två miljoner kronor") and "Kč", "korun" (ÚJČ, "10 mil. korun")
+_CROWNS = "kr"
+_CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun)(?!\w)(?!\s?[.,]?\d)")
 
 
 def _priced_after(text: str, end: int) -> bool:

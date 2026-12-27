@@ -482,7 +482,7 @@ A short scale word reads as the scale word that it names, and only right behind 
 
 A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. A sign beside two numbers belongs to one: it belongs to the number that it touches, else to the number before it ("five € 3m cable" is 5 and 3).
 
-The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign.
+The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign. The crowns after a number count too: "kr", "Kč" and "korun". They can touch the short word, and they stay outside the number: sv "2 tkr" is 2000 and its text is "2 t".
 
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
 
