@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.4.5a1](https://github.com/TigreGotico/numtag/tree/5.4.5a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.4a1...5.4.5a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): a count of a thousand or more counts the parts of the part word after it [\#1077](https://github.com/TigreGotico/numtag/pull/1077) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.4a1](https://github.com/TigreGotico/numtag/tree/5.4.4a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.3a1...5.4.4a1)
+
 ## [5.4.3a1](https://github.com/TigreGotico/numtag/tree/5.4.3a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.2a1...5.4.3a1)
@@ -692,10 +704,6 @@
 ## [4.24.0a1](https://github.com/TigreGotico/numtag/tree/4.24.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.23.0a1...4.24.0a1)
-
-**Merged pull requests:**
-
-- feat\(oc\): write tresen first, the ordinals of 10^9 and above and the negative ordinals [\#883](https://github.com/TigreGotico/numtag/pull/883) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.23.0a1](https://github.com/TigreGotico/numtag/tree/4.23.0a1) (2026-12-13)
 
