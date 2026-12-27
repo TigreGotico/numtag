@@ -1346,6 +1346,9 @@ class Grammar:
             # "hundrede og en halv": an article at the end of the whole belongs to the half
             if k == i and self._is_word(i - 1, self.lex.articles):
                 continue
+            # nl "twaalf en een half", never "twaalf een half"
+            if j == i and self.lex.spaced_count_names_parts and i < len(self.tokens) and not self.tokens[i].glued:
+                continue
             found += [(_joined(i, j) + _piece(Role.HALF, j, k + 1, HALF), k + 1)
                       for _ in self._readings(k, "half")[:1]]
         return found + [(alone, i + 1) for half in self._readings(i, "half") if half.bound][:1]
@@ -1590,7 +1593,12 @@ class Grammar:
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1
                               and f.value.denominator.rstrip("0") == "1")
-                      for f in fractions]
+                      for f in fractions
+                      # nl "twaalf een half", "twaalf een kwart": before these two the joiner is required
+                      if j > last.end or not self.lex.spaced_count_names_parts
+                      # "in groep acht twee derde van de leerlingen": the parts of something have no whole before them
+                      or not (f.end < len(self.tokens) and self.tokens[f.end].norm == "van")
+                      and (f.parts[0][3] != ONE or self._readings(f.end - 1, "ordinal"))]
             # sw "mbili na robo" is 2 1/4
             found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
                       for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
@@ -1685,6 +1693,11 @@ class Grammar:
         return any(self.tokens[k].gap.isspace() and self._is_word(k, self.lex.joiners)
                    and self._readings(k - 1, "hundred") for k in range(start + 1, end))
 
+    def _hundred_apart(self, start: int, end: int) -> bool:
+        """nl "honderd twee derde" is 100 2/3: the count 102 is one word, and no joiner needs to stand before the part."""
+        return self.lex.joiner_before_half != Joiner.REQUIRED and any(
+            self.tokens[k].gap.isspace() and self._readings(k - 1, "hundred") for k in range(start + 1, end))
+
     def _mixed_ends_at(self, i: int, end: int) -> bool:
         """A hundred, a joiner apart and a fraction from ``i`` to ``end``: "hûndert en tweintich tredde" is 100 20/3."""
         return any(self._joins_hundred(k - 2, k) and any(f.end == end for f in self.fractions(k)) for k in range(i + 2, end - 1))
@@ -1702,7 +1715,8 @@ class Grammar:
                           i, nonzero=not (self.lex.zero_counts_parts or self.lex.spaced_count_names_parts))
                       if not self._ordinal_form(end - 1)
                       and not (self.lex.spaced_count_names_parts
-                               and (self._joins_hundred(i, end) or not _less(Rational(value), Rational("1000"))))]
+                               and (self._joins_hundred(i, end) or self._hundred_apart(i, end)
+                                    or not _less(Rational(value), Rational("1000"))))]
         # "1 sixth", "3 quarters": digits count the parts. A denominator that
         # is also a common noun takes no digits: "3 quartos" are three rooms.
         # A count equal to the denominator is a count of things ("2 вторых
@@ -1795,6 +1809,9 @@ class Grammar:
                               if not part.plural and not part.ambiguous]
             found += [Parse(stop, Rational(numerator, value), parts=count + below(end, stop, value))
                       for stop, value in self._glued_compound_denominators(end)]
+            if self.lex.spaced_count_names_parts and numerator != "1" and not self.tokens[i].is_digits:
+                found += [Parse(p.end, Rational(numerator, _whole(p.value)), parts=count + below(end, p.end, _whole(p.value)))
+                          for p in self._one_word_ordinals(end)]
             # "tres vint-e-unens": a count above one and a plural ordinal of
             # several words are the parts of that ordinal
             if self.lex.fraction_agreement and (numerator != "1" or self.lex.fraction_one_ending_is_singular) \
@@ -1843,6 +1860,15 @@ class Grammar:
         if self.lex.whole_count_before_part:
             found += self._zero_and_thousand_parts(i)
         return [p for p in found if not self._stands_before_a_part(p, i)] if self.lex.part_word_ends_phrase else found
+
+    def _one_word_ordinals(self, i: int) -> list[Parse]:
+        """nl "honderdenderde" in "vijf honderdenderde" (5/103): an ordinal of one word with several number words."""
+        end = i + 1
+        while end < len(self.tokens) and self.tokens[end].glued:
+            end += 1
+        if end - i < 2 or self.tokens[i].glued or not self.tokens[i].gap.isspace():
+            return []
+        return [p for p in self.ordinals(i) if p.end == end and p.value.is_whole()]
 
     def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
         """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
@@ -2611,7 +2637,9 @@ class Grammar:
             # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal
             # "de hûndert tredde rûnte": after an article the ordinal is one ordinal
             article = self._after_article(i)
-            ordinals = [o for o in ordinals if not self.tokens[o.end - 1].gap.isspace()
+            # "vijf honderdenderde" is 5/103, and "een honderddertigste verjaardag" keeps the ordinal
+            counted = {f.end for f in fractions if self.tokens[f.end - 1].glued and f.parts[0][3] != ONE}
+            ordinals = [o for o in ordinals if not self.tokens[o.end - 1].gap.isspace() and o.end not in counted
                         or (article or o.end not in ends) and not self._mixed_ends_at(i, o.end)]
         found = self.digit_ordinal(i) + self.half_numbers(i) + ordinals + fractions
         # "wis sin", "tis tlata": a particle makes the cardinal after it an ordinal

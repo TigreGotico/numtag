@@ -1,5 +1,5 @@
 {
-  "format_version": 52,
+  "format_version": 53,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF ru renders 10^9 as \"один миллиард\" and 10^12 as \"один триллион\": Russian names 10^9 \"миллиард\" and counts the -illions in the short scale. Wiktionary (en), \"триллион\": \"trillion\"."},
     "group_mark": {"value": " ", "source": "CLDR common/main/ru.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
@@ -27,6 +27,7 @@
   },
   "words": {
     "joiner": {"value": ["с", "и"], "source": "Д. Э. Розенталь, \"Справочник по правописанию и литературной правке\", 4th edition (1985), § 45: \"с половиной\" adds a half (\"четырех с половиной тысячный\"), and \"и\" joins the whole part to a fraction (\"три целых и шесть седьмых\"). \"и\" joins nothing else: the tens, hundreds and groups take no joiner."},
+    "count_ending": {"value": ["2-х", "3-х", "4-х", "-ю", "-ми"], "source": "OPUS (Papers/Languages/Slavic/opus_ordinal_like_count_endings_ru_uk_lt.txt): \"около 2-х миллионов человек\", \"с 50-ю тысячами\", \"Из 8-ми тысяч\". They are the ends of \"двух\", \"трёх\", \"четырёх\", \"пятьюдесятью\" and \"восьми\". Грамота.ру, вопрос 269271 (Papers/Languages/Slavic/Russian/gramota_vopros_269271_narashcheniya.html) calls such endings wrong: \"Количественные числительные пишутся без наращений\"."},
     "decimal_marker": {"value": ["целых", "целая", "целой", "запятая"], "source": "CLDR RBNF ru: \"x.x: [<< $(cardinal,one{целая}other{целых})$ ]>%%fractions-feminine>;\" and the genitive \"целой\". Wiktionary (en), \"запятая\": \"decimal point\"."},
     "minus": {"value": ["минус"], "source": "CLDR RBNF ru: \"-x: минус >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Russian idiom that puts \"минус\" before a positive number."},

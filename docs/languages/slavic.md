@@ -324,6 +324,23 @@ In Russian, Ukrainian and Polish the plural part word has the form of the plural
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "Дробные числительные пишутся раздельно, например: две пятых (2/5)".
 
+## Counts with the ending of an ordinal
+
+Russian "2-х" can be "двух" (two) and "вторых" (second). Before a plural scale word that needs a count, it is the count, and the scale word multiplies. The same holds for "-ю" and "-ми", and for Ukrainian "-х", "-ма" and "-ми". The ending "-х" belongs to a count only after a 2, 3 or 4, so "90-х" stays the decade.
+
+```python
+>>> read("около 2-х миллионов человек", "ru"), read("ризикнути 10-ма мільйонами", "uk")
+([('2-х миллионов', '2000000')], [('10-ма мільйонами', '10000000')])
+>>> read("в 90-х миллионы людей", "ru"), read("5-ю тысячу", "ru")
+([('90-х', '90')], [('5-ю', '5'), ('тысячу', '1000')])
+```
+
+An adjective after such an ending does not multiply: "2-х тысячный отряд" gives 2 and 1000.
+
+> Грамота.ру: "Количественные числительные пишутся без наращений"
+
+The rule calls these spellings wrong, but texts have them.
+
 ## Croatian vague quantities before a scale word
 
 A word of vague quantity right before a scale word takes the place of its count. In Croatian, "nekoliko", "puno", "više" and "mnogo" govern the genitive plural, so "nekoliko milijuna" is no number. After "oko" or "više od", "milijuna" is the genitive singular and counts one. The `vague_quantifier` entries of the lexicon hold these words.
