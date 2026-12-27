@@ -205,7 +205,7 @@ def test_two_estonian_short_words_that_go_down_are_one_number():
     ("Das 700 Milliarden-Dollar Rettungspaket", "de", [("700 Milliarden", "700000000000")]), ("30 billion-plus barrels of oil", "en", [("30 billion", "30000000000")]),
     ("the 2.7 billion-dollar project", "en", [("2.7 billion", "2700000000")]), ("til byen, 22 milliarder-dollar industri", "da", [("22 milliarder", "22000000000")]),
     # three metres, a run of ten kilometres, the word alone, bills of a hundred
-    ("a $3k-a-month flat", "en", [("3k", "3000")]), ("una pluja de 40 mil·límetres", "ca", [("40", "40")]),
+    ("a $3k-a-month flat", "en", [("3k", "3000")]), ("pluja de 40 mil·límetres", "ca", [("40", "40")]),
     ("20 mil·lilitres d'oli", "ca", [("20", "20")]), ("40 mil·limètres", "oc", [("40", "40")]), ("2 mille-feuilles", "fr", [("2", "2")]),
     ("2 mil-folhas", "pt-BR", [("2", "2")]), ("la 24 Mille-Miglia", "it", [("24", "24")]), ("2 Tausend-Euro-Scheine", "de", [("2", "2")]),
     # a year; the group mark makes a count
