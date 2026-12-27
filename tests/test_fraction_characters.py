@@ -3,7 +3,7 @@ import unicodedata
 
 import pytest
 
-from numtag import Form, Kind, Role, numbers_to_digits, tag_numbers
+from numtag import Form, Kind, Role, numbers_to_digits, tag_numbers, tagger
 from numtag.tokenize import FRACTION_CHARACTERS
 
 
@@ -46,7 +46,9 @@ def test_a_fraction_character_in_a_sentence(text, lang, found):
     ("minus 1/2 degree", "en", [("minus 1/2", "-0.5")]), ("minus 1/2 million", "en", [("minus 1/2 million", "-500000")]),
     ("minus -½", "en", [("-½", "-0.5")]),
     # a subtraction, and "at least"
-    ("five minus ½", "en", [("five", "5"), ("½", "0.5")]), ("pelo menos ½ litro", "pt-PT", [("½", "0.5")]),
+    ("five minus ½", "en", [("five", "5"), ("½", "0.5")]), ("2½ minus ½", "en", [("2½", "2.5"), ("½", "0.5")]),
+    ("2½ minus 1", "en", [("2½", "2.5"), ("1", "1")]), ("2½ menos ½", "pt-PT", [("2½", "2.5"), ("½", "0.5")]),
+    ("pelo menos ½ litro", "pt-PT", [("½", "0.5")]),
 ])
 def test_a_sign_or_a_minus_word_covers_the_fraction(text, lang, found):
     assert values(text, lang) == found
@@ -86,6 +88,22 @@ def test_a_year_is_no_whole_part_unless_it_touches_the_character():
 ])
 def test_the_fraction_slash(text, lang, found):
     assert values(text, lang) == found
+
+
+@pytest.mark.parametrize("fraction", ["1/2 cup ", "½ cup ", "2½ cups ", "minus ½ cup ", "minus 1/2 cup "])
+def test_the_work_grows_with_the_length_of_the_text(fraction, monkeypatch):
+    read = []
+
+    def counted(tokens, lexicon, runs=tagger._runs):
+        read.append(len(tokens))
+        return runs(tokens, lexicon)
+    monkeypatch.setattr(tagger, "_runs", counted)
+    work = []
+    for count in (10, 100):
+        read.clear()
+        assert len(tag_numbers(fraction * count, "en")) == count
+        work.append(sum(read))
+    assert work[1] <= 11 * work[0]
 
 
 def test_the_mention_holds_the_characters_as_written():
