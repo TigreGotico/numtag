@@ -34,7 +34,7 @@ numtag finds every number in a text and returns one mention per number. A mentio
 | `numtag/lexicon.schema.json` | The JSON Schema of a lexicon. [docs/lexicon-format.md](docs/lexicon-format.md) specifies the format |
 | `tests/gold/<lang>.jsonl` | Gold rows of real sentences, typed by hand, one file for each language that has them. A regional or writer-only lexicon can have none |
 | `tests/gold_floor.json` | The lowest accepted gold score of each language |
-| `tests/golden/readings.jsonl.gz` | A golden file is written by a script, and a gold file by hand. This one holds every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes it |
+| `tests/golden/readings/<lang>.jsonl.gz` | A golden file is written by a script, and a gold file by hand. These hold every field of every mention of every gold and consumer text, at both scales. `python tests/golden.py` writes them |
 | `tests/golden/onp-writers.jsonl.gz` | What the ovos-number-parser writers said, row by row. `tests/golden_writers.py` compares the rows with `numtag.spell` |
 | `tests/golden/onp-writers-allow/<lang>.json` | The rows where the stored words are a known defect, each with a source |
 | `tests/consumers/` | The readings that each consumer of numtag depends on |
@@ -78,4 +78,4 @@ The full suite takes several minutes. `tests/test_docs.py` runs every example in
 1. Run the full test suite.
 2. Run `python scripts/regen.py --check`. If it lists a file, run `python scripts/regen.py`.
 3. If you added, removed, renamed or moved a page of `docs/`, list it in `docs/index.md` and fix the navigation footers of its neighbours.
-4. If a change moves a reading on purpose, write the golden file again with `python tests/golden.py` and name the changed rows in the commit.
+4. If a change moves a reading on purpose, write the golden files again with `python tests/golden.py` and name the changed rows in the commit.
