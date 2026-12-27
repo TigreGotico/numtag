@@ -44,6 +44,11 @@ def test_the_forms_of_e_ans(text, value):
     ("de honderd vijfentwintigste dag", [("honderd vijfentwintigste", "125", "ordinal")]),
     ("twaalf een half", [("twaalf", "12", "cardinal"), ("een half", "0.5", "fraction")]),
     ("twaalf een kwart", [("twaalf", "12", "cardinal"), ("een kwart", "0.25", "fraction")]),
+    ("In groep acht twee derde van de leerlingen", [("acht", "8", "cardinal"), ("twee derde", "2/3", "fraction")]),
+    ("In groep acht drie kwart van de kinderen", [("acht", "8", "cardinal"), ("drie kwart", "0.75", "fraction")]),
+    ("Om tien drie kwart van de zaal vol", [("tien", "10", "cardinal"), ("drie kwart", "0.75", "fraction")]),
+    ("In negentien vijfennegentig een derde van de bevolking",
+     [("negentien", "19", "cardinal"), ("vijfennegentig", "95", "cardinal"), ("een derde", "1/3", "fraction")]),
     ("de tien, twee derde", [("tien", "10", "cardinal"), ("twee derde", "2/3", "fraction")]),
 ])
 def test_other_words_beside_a_part_word_stay(text, expected):
