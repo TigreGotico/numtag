@@ -172,6 +172,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Decimal digits before a part word](languages/slavic.md#decimal-digits-before-a-part-word)
 - [Case endings after digits](languages/slavic.md#case-endings-after-digits)
 - [Plural part words that are also ordinals](languages/slavic.md#plural-part-words-that-are-also-ordinals)
+- [Counts with the ending of an ordinal](languages/slavic.md#counts-with-the-ending-of-an-ordinal)
 - [Croatian vague quantities before a scale word](languages/slavic.md#croatian-vague-quantities-before-a-scale-word)
 
 ## Korean

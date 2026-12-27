@@ -1,5 +1,5 @@
 {
-  "format_version": 52,
+  "format_version": 53,
   "settings": {
     "scale": {"value": "short", "source": "Кравчук, Янченко, «Математика 5» (2022), p. 31 (Papers/Languages/Slavic/Ukrainian/numerals/scale/kravchuk_yanchenko2022_p31_pdf34.png, read from the page image): «1 000 000 000 000 — один трильйон;», «1 000 000 000 000 000 — один квадрильйон;», «1 000 000 000 000 000 000 — один квінтильйон.», after «клас мільярдів»: a -illion counts in the short scale. СУМ-11, т. 1 (1970), p. 186, «більйон»: «Назва числа 1 000 000 000 і його цифрового позначення; тисяча мільйонів». CLDR RBNF uk departs from these sources: it renders 10^12 as \"один більйон\" and 10^15 as \"один більярд\". СУМ-20, т. 1 (2010), p. 517, gives «більйон» as «Те саме, що мільярд.», and its entry «більярд» has no number sense: «Гра кулями на спеціально обладнаному столі.» The entries of «більярд» keep the value of CLDR."},
     "group_mark": {"value": " ", "source": "CLDR common/main/uk.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
@@ -25,6 +25,7 @@
   "words": {
     "digit_ending": {"value": ["ти", "ох", "ьох", "вох", "тьма"], "source": "«Правопис числівників» (Papers/Languages/Slavic/Ukrainian/zno_if_ua_pravopys_chyslivnykiv.html): \"кількісні числівники цифрами пишемо без нього: для 3 осіб (читаємо трьох ), за 5 днів , а не 3-х, 3-ох, 5-ти\". The norm calls the endings wrong, and texts have them. OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt): \"10-ти мільйонів\", \"32-ох мільйонів людей\", \"84-ьох мільйонів американців\", \"2-вох мільйонів дітей\", \"35-тьма мільярдами доларів\". \"-ма\" stays out: \"57-ма армія\" is the ordinal \"сьома\"."},
     "joiner": {"value": ["з", "із"], "source": "Wiktionary (en), \"половина\" and \"пів\" give the half; \"з\" (also \"із\") joins a half to a whole: a paraphrase, the usage example is not on those pages."},
+    "count_ending": {"value": ["2-х", "3-х", "4-х", "-ма", "-ми"], "source": "OPUS (Papers/Languages/Slavic/opus_ordinal_like_count_endings_ru_uk_lt.txt): \"понад 4-х тисяч чоловік\", \"ризикнути 10-ма мільйонами\", \"до 8-ми\". They are the ends of \"двох\", \"трьох\", \"чотирьох\", \"десятьма\" and \"восьми\". «Правопис числівників» (Papers/Languages/Slavic/Ukrainian/zno_if_ua_pravopys_chyslivnykiv.html) calls such endings wrong: \"за 5 днів , а не 3-х, 3-ох, 5-ти\"."},
     "decimal_marker": {"value": ["цілих", "ціла", "цілої"], "source": "CLDR RBNF uk: \"x.x: << $(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>;\" and the genitive \"цілої\"."},
     "minus": {"value": ["мінус"], "source": "CLDR RBNF uk: \"-x: мінус >>;\"."},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Ukrainian idiom that puts \"мінус\" before a positive number."},

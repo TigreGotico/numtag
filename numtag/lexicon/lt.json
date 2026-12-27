@@ -1,5 +1,5 @@
 {
-  "format_version": 52,
+  "format_version": 53,
  "settings": {
   "scale": {
    "value": "short",
@@ -90,6 +90,12 @@
     "ir"
    ],
    "source": "CLDR 48 RBNF, common/rbnf/lt.xml (knowledge/wiki/audits/numtag/lexicons/lt/pages/cldr48-rbnf-lt.xml): \"x.x: [<< ir ]>%%fractions-feminine>;\": \"ir\" joins the whole part to a fraction. Wiktionary (en), \"ir\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-ir.txt): \"and\". The tens, hundreds and groups take no conjunction."
+  },
+  "count_ending": {
+   "value": [
+    "-ių"
+   ],
+   "source": "OPUS (Papers/Languages/Slavic/opus_ordinal_like_count_endings_ru_uk_lt.txt): \"net 65-ių tūkstančių pėdų\", \"35-ių milijonų egzempliorių\". It is the end of \"penkių\"."
   },
   "decimal_marker": {
    "value": [

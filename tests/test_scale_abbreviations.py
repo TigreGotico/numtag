@@ -210,7 +210,8 @@ def test_two_estonian_short_words_that_go_down_are_one_number():
     ("2 mil-folhas", "pt-BR", [("2", "2")]), ("la 24 Mille-Miglia", "it", [("24", "24")]), ("2 Tausend-Euro-Scheine", "de", [("2", "2")]),
     # a year; the group mark makes a count
     ("In 2008 million-dollar homes were rare.", "en", [("2008", "2008")]), ("Im Jahr 2010 Millionen-Projekte", "de", [("2010", "2010")]),
-    ("1994 million-seller lists by year", "en", [("1994", "1994")]), ("a 1,500 million-dollar deal", "en", [("1,500 million", "1500000000")]),
+    ("1994 million-seller lists by year", "en", [("1994", "1994")]), ("das 1.500 Millionen-Euro-Paket", "de", [("1.500 Millionen", "1500000000")]),
+    ("a 1,500 million-dollar deal", "en", [("1,500 million", "1500000000")]),
     ("$5 t-shirt", "en", [("5", "5")]), ("€10 k-pop album", "en", [("10", "10")]), ("£3 m-commerce", "en", [("3", "3")]),
     ("5 hundred-dollar bills", "en", [("5", "5")]), ("a 3m-wide road", "en", [("3", "3")]), ("a 10k-run", "en", [("10", "10")]), ("the bn-plus club", "en", []),
 ])
@@ -230,3 +231,45 @@ def test_the_digits_keep_the_crowns():
 ])
 def test_the_crowns_end_the_number(text, lang, found):
     assert [(m, v) for m, v, _ in sure(text, lang)] == found
+
+
+@pytest.mark.parametrize("text, lang, found", [
+    # GlobalVoices, WikiMatrix and TED2020 of OPUS
+    ("Classic Bugatti makes 3.4m euros", "en", [("3.4m", "3400000")]), ("Liberia needs about 383m dollars", "en", [("383m", "383000000")]),
+    ("joins Inter for 7.1m pounds", "en", [("7.1m", "7100000")]), ("We can't spend 15 M EUROs", "en", [("15 M", "15000000")]),
+    ("de 432M dollars en Inde", "fr", [("432M", "432000000")]), ("de 57.6M de dólares", "es", [("57.6M", "57600000")]),
+    ("envolvendo 4,35 bi de Euros", "pt-BR", [("4,35 bi", "4350000000")]), ("cerca de 24 mi libras", "pt-BR", [("24 mi", "24000000")]),
+    ("Yours for $13.5 M.", "en", [("13.5 M", "13500000")]), ("began a $7 M expansion", "en", [("7 M", "7000000")]),
+    ("la balance de £ 10 M !", "fr", [("10 M", "10000000")]),
+    ("3BN dollars", "en", [("3BN", "3000000000")]), ("3 bi de reais", "pt-BR", [("3 bi", "3000000000")]), ("€ 3 M", "es", [("3 M", "3000000")]),
+    # an emission class, sweets, a length, a lower case letter with no source
+    ("a 185B Euro 5 engine", "en", [("185", "185"), ("5", "5")]), ("$5 M&Ms", "en", [("5", "5")]), ("£3 m", "en", [("3", "3")]),
+    ("5m eurozone", "en", [("5", "5")]), ("165m de euros", "es", [("165", "165")]),
+    # a distance, a size and a class before a name that starts with "Euro"
+    ("won the 100m Euro title in 2016", "en", [("100", "100"), ("2016", "2016")]), ("the 400m Euro Championships", "en", [("400", "400")]),
+    ("the 1500 m Euro Indoor final", "en", [("1500", "1500")]), ("a 6m Euro pallet", "en", [("6", "6")]),
+    ("a 185B Euro engine", "en", [("185", "185")]), ("a 5 K Euro-6 truck", "en", [("5", "5"), ("6", "6")]), ("a 100M Euro deal", "en", [("100", "100")]),
+    ("invested 100m Euro in 2016", "en", [("100m", "100000000"), ("2016", "2016")]), ("a loss of 100m Euro for the bank", "en", [("100m", "100000000")]),
+    ("a 100m euro deal", "en", [("100m", "100000000")]), ("a 100M Euros deal", "en", [("100M", "100000000")]), ("3 mi de Euro", "pt-BR", [("3 mi", "3000000")]),
+    # a size, a shop and sweets
+    ("$20 M/L t-shirt", "en", [("20", "20")]), ("$5 M & S voucher", "en", [("5", "5")]), ("$5 M & M's", "en", [("5", "5")]),
+    ("$5 M/year", "en", [("5 M", "5000000")]),
+])
+def test_the_name_of_a_currency_and_a_capital_after_a_space(text, lang, found):
+    assert [(m, v) for m, v, _ in sure(text, lang)] == found
+
+
+@pytest.mark.parametrize("text, lang, found", [
+    ("3 млн. 200 тыс. рублей", "ru", [("3 млн. 200 тыс.", "3200000")]), ("3 mil. 200 tis. Kč", "cs", [("3 mil. 200 tis.", "3200000")]),
+    ("3 mln. 200 tys. zł", "pl", [("3 mln. 200 tys.", "3200000")]), ("3 млн. 200 тис.", "uk", [("3 млн. 200 тис.", "3200000")]),
+    ("1 млн 372 тыс. подписей", "ru", [("1 млн 372 тыс.", "1372000")]),
+    # the end of a sentence, a list that goes up
+    ("Их 3 млн. 200 человек", "ru", [("3 млн", "3000000"), ("200", "200")]), ("200 тыс. 3 млн", "ru", [("200 тыс.", "200000"), ("3 млн", "3000000")]),
+    ("3 mil. 200 mld. Kč", "cs", [("3", "3"), ("200 mld.", "200000000000")]),
+])
+def test_a_period_between_two_short_words_that_go_down(text, lang, found):
+    assert [(m, v) for m, v, _ in sure(text, lang)] == found
+
+
+def test_a_range_with_two_equal_ends_multiplies_neither():
+    assert [v for _, v, _ in sure("€1.5-1.50m", "en")] == ["1.5", "1.5"]
