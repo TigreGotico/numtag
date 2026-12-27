@@ -754,7 +754,8 @@
    "role": "scale_numeral",
    "value": 3,
    "plural": true,
-   "source": "Wiktionary (en), \"hiljada\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-hiljada.txt): \"hiljade\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count."
+   "after_year": true,
+   "source": "Wiktionary (en), \"hiljada\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-hiljada.txt): \"hiljade\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "hiljadi",
@@ -798,7 +799,8 @@
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt): \"milioni\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count."
+   "after_year": true,
+   "source": "Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt): \"milioni\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "milionima",
@@ -837,7 +839,8 @@
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt): \"milijarde\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count."
+   "after_year": true,
+   "source": "Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt): \"milijarde\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "milijardi",
@@ -913,7 +916,8 @@
    "role": "scale_numeral",
    "value": 3,
    "plural": true,
-   "source": "Vikipedija (sr), \"Хиљада\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-hiljada.txt): \"у српскоме језику се јавља још и као тисућа\"; Wiktionary (en), \"tisuća\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-tisuca.txt): \"tisuće\" is in its declension table."
+   "after_year": true,
+   "source": "Vikipedija (sr), \"Хиљада\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-hiljada.txt): \"у српскоме језику се јавља још и као тисућа\"; Wiktionary (en), \"tisuća\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-tisuca.txt): \"tisuće\" is in its declension table. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "tisući",
