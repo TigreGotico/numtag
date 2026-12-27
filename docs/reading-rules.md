@@ -484,6 +484,15 @@ A short word that is also a unit needs a currency sign beside it: "m" is the met
 
 The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign.
 
+A minus right after a currency sign is the sign of the number, and a decimal mark there starts the number: "$-5" is -5 and "$.50" is 0.5. When the currency sign belongs to a number before it, the dash is the dash of a range: "5€-6€" is 5 and 6.
+
+```python
+>>> read("The profit was €-2,5 Mio.", "de")
+[('-2,5 Mio.', '-2500000')]
+>>> read("5€-6€", "de")
+[('5', '5'), ('6', '6')]
+```
+
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
 
 Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000.

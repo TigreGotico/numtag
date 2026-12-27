@@ -187,6 +187,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | de | `-€2,5 Mio.` | `'-2500000'` | `'2500000' from [('2,5 Mio.', '2500000')]` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | de | `5 tausendste Sekunde` | `a true assertion` | `assert not True from [('5 tausendste', '5000')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Der Elf Legolas` | `[]` | `[('Elf', '11', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
@@ -230,6 +231,8 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `$5 M` | `['5000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `-$2 million` | `'-2000000'` | `'2000000' from [('2 million', '2000000')]` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `-$5` | `'-5'` | `'5'` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | en | `2 hundred` | `[('2 hundred', '200', 'cardinal')]` | `[]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_before_hundred` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | en | `30 hundredth of a second` | `a true assertion` | `assert not True from [('30 hundredth', '3000'), ('second', '2')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `3BN dollars` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
@@ -241,6 +244,7 @@ The rows of each table are in the order of their input.
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `Wait a second.` | `[]` | `[('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `a $3bn-plus deal` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | en | `a million billion` | `['million', 'billion']` | `['million'] from [('a million', '1000000')]` | `tests/test_vanished_words.py::test_a_scale_word_after_a_scale_word_does_not_vanish` |
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `minus $5` | `'-5'` | `'5'` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 | [#343](https://github.com/TigreGotico/numtag/issues/343) | en | `one million, one hundredth` | `[('1000100', 'ordinal')]` | `[('1000000', 'cardinal'), ('0.01', 'fraction')] from [('one million', '1000000'), ('one hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_an_ordinal_with_a_comma_before_one_hundredth` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `one one-hundredth` | `['0.01']` | `['1', '0.01'] from [('one', '1'), ('one-hundredth', '0.01')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#166](https://github.com/TigreGotico/numtag/issues/166) | en | `one point five million two thousand` | `[('one point five million two thousand', '1502000', 'cardinal')]` | `[('one point five million', '1500000', 'cardinal'), ('two thousand', '2000', 'cardinal')]` | `tests/test_grammar_en.py::test_en_a_group_after_a_decimal_scale_adds` |
@@ -248,8 +252,8 @@ The rows of each table are in the order of their input.
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `thirty-three and seventy-five one-hundredths shares` | `['33.75']` | `['33', '75', '1'] from [('thirty-three', '33'), ('seventy-five', '75'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#166](https://github.com/TigreGotico/numtag/issues/166) | en | `two point five million three hundred` | `[('two point five million three hundred', '2500300', 'cardinal')]` | `[('two point five million', '2500000', 'cardinal'), ('three hundred', '300', 'cardinal')]` | `tests/test_grammar_en.py::test_en_a_group_after_a_decimal_scale_adds` |
-| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `−£3m` | `'-3000000'` | `'3000000' from [('3m', '3000000')]` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 
 ### eo
 
@@ -430,6 +434,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1078](https://github.com/TigreGotico/numtag/issues/1078) | ja | `-¥500` | `'-500'` | `'500'` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `spell('1.5')` | `no error` | `UnsupportedFormError: ja: no decimal word; a number with decimals has no reading` | `tests/test_fractions_han.py::TestDecimals::test_write_decimals_without_spaces` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `一・五` | `[('一・五', '1.5', 'decimal')]` | `[('一', '1', 'cardinal'), ('五', '5', 'cardinal')]` | `tests/test_fractions_han.py::TestDecimals::test_read_decimals_as_one_mention` |
 

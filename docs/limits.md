@@ -82,6 +82,7 @@ These texts give a wrong number with the full confidence. A row with an issue is
 
 | You have | What you get | What to do |
 |---|---|---|
+| A minus before a currency sign: "-$5", "minus $5" ([#1078](https://github.com/TigreGotico/numtag/issues/1078)) | 5, with no sign | Look for a minus before the currency sign, or write "$-5" |
 | A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
 | A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
 | A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
