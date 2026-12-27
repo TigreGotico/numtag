@@ -24,7 +24,6 @@ Each value obeys these rules:
 |---|---|
 | A whole number has no leading zero. | "007" in the text gives the value `"7"` |
 | No value is "-0". | "menos zero" gives `"0"` |
-| A count of zero takes its scale word. | "0 million people" gives `"0"`, and its text is "0 million" |
 | A decimal has no trailing zero after the point. | "2,50" gives `"2.5"` |
 | A fraction is in lowest terms. | "dois sextos" gives `"1/3"` |
 | A fraction with a finite decimal form is written as a decimal. | "três oitavos" gives `"0.375"`, "dois quartos" gives `"0.5"` |

@@ -1197,8 +1197,7 @@ class Grammar:
         for count in counts:
             if count.explicit and not count.needs_multiplier and (first or not count.value.is_zero()):
                 found.append(Group(count.end, count.value, decimal=count.decimal, parts=count.parts))
-            # "0 million people" is 0, and a later group has no zero before its scale word
-            if count.value.is_zero() and not first:
+            if count.value.is_zero():
                 continue
             # "nekoliko milijuna": a vague quantity stands where the count would
             vague = not count.explicit and self._after_vague(i)
