@@ -210,7 +210,8 @@ def test_two_estonian_short_words_that_go_down_are_one_number():
     ("2 mil-folhas", "pt-BR", [("2", "2")]), ("la 24 Mille-Miglia", "it", [("24", "24")]), ("2 Tausend-Euro-Scheine", "de", [("2", "2")]),
     # a year; the group mark makes a count
     ("In 2008 million-dollar homes were rare.", "en", [("2008", "2008")]), ("Im Jahr 2010 Millionen-Projekte", "de", [("2010", "2010")]),
-    ("1994 million-seller lists by year", "en", [("1994", "1994")]), ("a 1,500 million-dollar deal", "en", [("1,500 million", "1500000000")]),
+    ("1994 million-seller lists by year", "en", [("1994", "1994")]), ("das 1.500 Millionen-Euro-Paket", "de", [("1.500 Millionen", "1500000000")]),
+    ("a 1,500 million-dollar deal", "en", [("1,500 million", "1500000000")]),
     ("$5 t-shirt", "en", [("5", "5")]), ("€10 k-pop album", "en", [("10", "10")]), ("£3 m-commerce", "en", [("3", "3")]),
     ("5 hundred-dollar bills", "en", [("5", "5")]), ("a 3m-wide road", "en", [("3", "3")]), ("a 10k-run", "en", [("10", "10")]), ("the bn-plus club", "en", []),
 ])
