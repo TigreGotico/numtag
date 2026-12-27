@@ -18,7 +18,7 @@ import pytest
 import numtag
 from numtag import lexicon as lexicon_module
 from numtag.lexicon import (DEFAULT_SETTINGS, DEFAULT_WORDS, ENTRY_KEYS, FORMAT_VERSION, INFLECTION_KEYS,
-                            REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SETTINGS, TOP_KEYS, WORD_FIELDS, WORDS,
+                            REQUIRED_SETTINGS, REQUIRED_WORDS, SCALE_OF_KEYS, SCALE_OF_ROLES, SETTINGS, TOP_KEYS, WORD_FIELDS, WORDS,
                             WRITER_ONLY_SETTINGS, Lexicon, UnsupportedLanguageError, load)
 from numtag import tagger as tagger_module
 from numtag.tagger import lexicon_name
@@ -122,12 +122,14 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(set(entry["properties"]), set().union(*ENTRY_KEYS.values(), SCALE_OF_KEYS))
         by_role = {}
         for rule in entry["allOf"]:
-            if "enum" in rule["if"]["properties"]["role"]:
+            if "else" not in rule:
                 for role in rule["if"]["properties"]["role"]["enum"]:
                     by_role[role] = set(rule["then"]["propertyNames"]["enum"])
             else:
                 scale_of, plain = rule["then"], rule["else"]["then"]
-                by_role["denominator"] = set(plain["propertyNames"]["enum"])
+                for role in SCALE_OF_ROLES:
+                    by_role[role] = set(plain["propertyNames"]["enum"])
+                self.assertEqual(rule["if"]["properties"]["role"]["enum"], list(SCALE_OF_ROLES))
                 self.assertEqual(set(scale_of["propertyNames"]["enum"]), SCALE_OF_KEYS)
         self.assertEqual(by_role, {role: set(keys) for role, keys in ENTRY_KEYS.items()})
         self.assertEqual(set(entry["properties"]["role"]["enum"]), set(ENTRY_KEYS))
@@ -199,12 +201,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 48, 0, "49", None):
+        for version in (25, 49, 0, "50", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 49"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 50"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_required_key_is_refused_by_name(self):

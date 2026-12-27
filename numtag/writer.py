@@ -200,7 +200,7 @@ def _tidy(text: str) -> str:
 
 
 class Writer:
-    """The writer of one lexicon."""
+    """The writer of one lexicon at one scale."""
 
     def __init__(self, name: str, block: dict, scale: str, last_place_abbreviated: bool, default_case: dict):
         self.name = name
@@ -219,7 +219,8 @@ class Writer:
                                  f"{form!r}, which the writer block does not have")
         self.default_case = default_case
         self.decimal = block["decimal"]
-        self.fraction = block.get("fraction") or {}
+        fraction = block.get("fraction") or {}
+        self.fraction = {**fraction, **fraction.get("scale", {}).get(scale, {})}
         self.scale = scale
         self._small: dict[tuple[str, str], str] = {}  # (rule set, number below 1000): words, before _tidy
 
@@ -310,11 +311,12 @@ class Writer:
 
 
 @cache
-def _writer(name: str) -> Writer:
+def _writer(name: str, scale: str | None = None) -> Writer:
+    """The writer at ``scale``, by default the scale of the lexicon."""
     block, settings = writer_and_settings(name)
     if block is None:
         raise NoWriterError(f"no writer for language {name!r}")
-    return Writer(name, block, settings["scale"], settings["last_place_abbreviated"], settings["default_case"])
+    return Writer(name, block, scale or settings["scale"], settings["last_place_abbreviated"], settings["default_case"])
 
 
 @cache
@@ -442,7 +444,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     """
     if not isinstance(value, str):
         value = digit_string(value)
-    writer = _writer(lexicon_name(lang))
+    scale = scale and Scale(scale).value
+    writer = _writer(lexicon_name(lang), scale)
     form = SpokenForm(form)
     if case is None:  # a year or a digit with no form of its own reads the cardinal
         case = writer.default_case.get(form.value if form.value in writer.forms else SpokenForm.CARDINAL.value)
@@ -454,7 +457,6 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         raise UnsupportedFormError(f"{writer.name}: no fraction reading of decimals", "decimal")
     if scientific and "scientific" not in writer.block:
         raise UnsupportedFormError(f"{writer.name}: no scientific form", "scientific")
-    scale = scale and Scale(scale).value
     spec = writer.spec(form, scale)
     maximum = writer.spec(SpokenForm.CARDINAL, scale).get("maximum")
     spellings: list[Spelling] = []

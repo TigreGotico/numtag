@@ -100,6 +100,10 @@ rulesets = {name: {"source": SOURCES.get(name) or "a part of " + max((k for k in
 maximum = "9" * 33
 
 
+def named_parts(scales):
+    return {"2": "half", "4": "quarter", "100": "hundredth", "1000": "thousandth", **{str(10 ** e): w + "th" for e, w in scales}}
+
+
 def pair(form, end=""):
     gb = {"ruleset": f"{form}-gb{end}", "reason": "standard"}
     us = {"ruleset": f"{form}-us{end}", "reason": "no_conjunction", "source": NO_AND}
@@ -108,6 +112,7 @@ def pair(form, end=""):
     return {"variants": [gb, us]}
 
 
+accent = "us" if variety == "en-US" else "gb"
 block = {
     "source": CLDR + ". English counts in the short scale of this lexicon. " + SCALE + ".",
     "rulesets": rulesets,
@@ -120,8 +125,10 @@ block = {
     "decimal": {"word": "point", "places": 3, "source": CLDR + ", %spellout-cardinal x.x: \"←← point →→\"."},
     "scientific": {"times": "times ten to the power of", "source": "Not checked against a style guide."},
     "fraction": {"mixed": False, "limit": 10, "single": "one {denominator}", "plural": {"half": "halves", "": "s"},
-                 "named": {"2": "half", "4": "quarter", "100": "hundredth", "1000": "thousandth",
-                           **{str(10 ** e): w + "th" for e, w in SCALES}}, "denominator": "{cardinal}ths", "ruleset": "ordinal-us" if variety == "en-US" else "ordinal-gb",
-                 "numerator": "cardinal-us" if variety == "en-US" else "cardinal-gb", "source": FRACTION + "."},
+                 "named": named_parts(SCALES), "denominator": "{cardinal}ths", "ruleset": f"ordinal-{accent}",
+                 "numerator": f"cardinal-{accent}",
+                 "scale": {"long": {"named": named_parts(LONG), "ruleset": f"ordinal-{accent}-long",
+                                    "numerator": f"cardinal-{accent}-long"}},
+                 "source": FRACTION + "."},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

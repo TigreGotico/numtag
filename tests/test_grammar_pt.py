@@ -1240,3 +1240,12 @@ class TestDecimalCountOfParts(unittest.TestCase):
     def test_a_part_word_that_is_also_a_noun_takes_no_decimal(self):
         # "quartos" are also rooms: the decimal stays alone
         self.assertEqual(pt("2,5 quartos")[0], ("2,5", "2.5", D))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1074: a count with \"e\" after a thousand reads as a mixed number")
+@pytest.mark.parametrize("text, lang, value", [
+    ("mil e duzentos milionésimos", "pt-PT", "0.0012"), ("mil e duzentos milionésimos", "pt-BR", "0.0012"),
+    ("mil e duzentos bilionésimos", "pt-PT", "0.0000000012"), ("mil e duzentos bilionésimos", "pt-BR", "0.0000012"),
+])
+def test_mil_e_duzentos_counts_the_parts(text, lang, value):
+    assert [(m.text, m.value) for m in tag_numbers(text, lang)] == [(text, value)]

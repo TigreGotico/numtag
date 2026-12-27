@@ -67,6 +67,20 @@ The keyword argument `scale` replaces the default scale. It takes `Scale.LONG`, 
 
 The mention always states the scale it used. A caller never needs to know that "bilião" is 10^12 in Portugal and "bilhão" is 10^9 in Brazil. When `number_scale` is `None`, the value is the same in both scales.
 
+## The scale of a fraction
+
+`spell` writes the part word of the scale, and the reader takes the part word at the scale. The part 1/10^12 is "one trillionth" in the short scale and "one billionth" in the long scale.
+
+```python
+>>> from numtag import spell
+>>> [spell("1/1000000000000", "en", scale=scale, first=True)[0].text for scale in ("short", "long")]
+['one trillionth', 'one billionth']
+>>> [tag_numbers("one billionth", "en", scale=scale)[0].value for scale in ("short", "long")]
+['0.000000001', '0.000000000001']
+```
+
+A part word with no count follows the scale too. Estonian "triljondik" is 10^-12 in its default scale, the short one, and 10^-18 in the long one.
+
 ## The -illion words
 
 "milhão" and "million" are the -illion words of rank 1, and "bilião" and "billion" of rank 2. The word of a rank is 10^(3 × rank + 3) in the short scale and 10^(6 × rank) in the long scale. Rank 1 gives 10^6 in both scales, so "milhão" and "million" set no `number_scale`. Each lexicon lists the ranks that it reads. Portuguese has ranks 1 to 20 and 100 ("centilião"), and English goes on past 100 ("uncentillion"). A scale word that a lexicon does not hold gives no number.

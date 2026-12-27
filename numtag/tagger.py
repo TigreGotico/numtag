@@ -233,12 +233,17 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         top = tokens[first_term]
         signed = top.latin[0] in SIGNS
         terms = FRACTION_CHARACTERS[top.text.lstrip(SIGNS)] if character else (top.latin.lstrip(SIGNS), bottom.latin)
+<<<<<<< HEAD
         scale_words, exponent = _scale_after(lexicon, tokens[k + 1:k + 3])
         if character and scale_words:  # "½ mil doscientos": the scale word starts a longer number
             alone = by_start.get(scale_words[0].start)
             if alone and alone.char_span[1] != scale_words[-1].end:
                 scale_words = []
         minus = None if signed else _minus_before(original, lexicon, tokens[:first_term + 1])
+=======
+        scale_word, exponent = _scale_after(text, original, lexicon, tokens[k:k + 2])
+        minus = None if signed else _minus_before(original, lexicon, tokens, first_term)
+>>>>>>> fix/fraction-characters
         start = minus.start if minus else top.start
         terms_read = [] if character else [by_span.get((start, top.end)), by_span.get((bottom.start, bottom.end))]
         if scale_words and terms_read[1:] == [None]:  # the denominator counts the scale word: "2 million" in "1/2 million"
@@ -294,9 +299,13 @@ def _is_digit(char: str) -> bool:
     return char != "" and unicodedata.category(char) in ("Nd", "No")
 
 
-def _minus_before(text: str, lexicon: Lexicon, tokens: list[Token]) -> Token | None:
-    """The minus word right before the fraction whose first token ends ``tokens``: "minus" in "minus ½"."""
-    run = _runs(tokens, lexicon)[-1]
+def _minus_before(text: str, lexicon: Lexicon, tokens: list[Token], first: int) -> Token | None:
+    """The minus word right before the fraction that starts at token ``first``: "minus" in "minus ½"."""
+    if not first or tokens[first - 1].norm not in lexicon.minus_words:
+        return None
+    # the longest idiom with the minus word, or the number that it is taken from
+    context = max((2, *map(len, lexicon.minus_idioms)))
+    run = _runs(tokens[max(0, first - context):first + 1], lexicon)[-1]
     if len(run) < 2 or not _is_minus(Grammar(lexicon, run), lexicon, run, len(run) - 2):
         return None
     word = run[-2]
@@ -637,7 +646,7 @@ def _is_minus(grammar: Grammar, lexicon: Lexicon, run: list[Token], i: int) -> b
     run ("Quero menos.")."""
     if i + 1 == len(run) or run[i].is_digits or run[i].norm not in lexicon.minus_words:
         return False
-    if i > 0 and grammar.starts_number(i - 1):
+    if i > 0 and (run[i - 1].is_fraction or grammar.starts_number(i - 1)):
         return False
     words = [t.norm for t in run[:i + 1]]
     return not any(tuple(words[-len(idiom):]) == idiom for idiom in lexicon.minus_idioms)
