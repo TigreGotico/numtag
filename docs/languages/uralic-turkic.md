@@ -106,7 +106,7 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count of 1000 or more in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
 
 These counts stay apart:
 
@@ -129,6 +129,8 @@ The nominative of a part word can be the genitive plural too, so a text can have
 [('nolla viidesosaa', '0')]
 >>> read("tuhat üks kolmandikku", "et")
 [('tuhat üks kolmandikku', '1001/3')]
+>>> read("miljoona kolmasosaa", "fi")
+[('miljoona kolmasosaa', '1000000/3')]
 >>> read("ezeregy harmad", "hu")
 [('ezeregy harmad', '1001/3')]
 >>> read("ezer század", "hu")
