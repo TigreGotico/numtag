@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.4.3a1](https://github.com/TigreGotico/numtag/tree/5.4.3a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.2a1...5.4.3a1)
+
+**Merged pull requests:**
+
+- fix\(sv, cs\): read the short words for crowns: "2 tkr" is 2000 [\#1086](https://github.com/TigreGotico/numtag/pull/1086) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: read the decimal mark after a currency sign: "$.50" is 0.5 [\#1084](https://github.com/TigreGotico/numtag/pull/1084) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.2a1](https://github.com/TigreGotico/numtag/tree/5.4.2a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.1a1...5.4.2a1)
@@ -692,17 +701,9 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.22.0a1...4.23.0a1)
 
-**Merged pull requests:**
-
-- feat\(ast\): write the ordinals past 199 and the negative ordinals [\#882](https://github.com/TigreGotico/numtag/pull/882) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.22.0a1](https://github.com/TigreGotico/numtag/tree/4.22.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.21.0a1...4.22.0a1)
-
-**Merged pull requests:**
-
-- feat\(fr\): offer the hyphen spelling of every cardinal as the variant traitdunion [\#881](https://github.com/TigreGotico/numtag/pull/881) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.21.0a1](https://github.com/TigreGotico/numtag/tree/4.21.0a1) (2026-12-13)
 

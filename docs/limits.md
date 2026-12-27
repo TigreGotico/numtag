@@ -93,6 +93,7 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A small fraction with a denominator from 1001 to 2099: "1/1836 u" | Two numbers, 1 and 1836, because the text looks the same as "nr 1/1836" | Write "1/1,836", or call `Fraction` |
 | A date before a thousand: es "el 3/4 mil personas" | One number, 750, because the text looks the same as "1/2 mil euros" | Write a comma after the date |
 | A half of a mile in French: "à ½ mille de la côte" | 500, because the text looks the same as "½ mille" of a thousand | Write "un demi-mille" |
+| A Czech million in short form with no currency behind it: "5 mil. lidí" | 5, because "5 mil" is also five miles | Write "5 milionů lidí" |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.
