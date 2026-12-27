@@ -1,12 +1,24 @@
 # Changelog
 
+## [5.4.11a1](https://github.com/TigreGotico/numtag/tree/5.4.11a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.10a1...5.4.11a1)
+
+**Merged pull requests:**
+
+- fix: keep the scale word before a hyphen: "a $3bn-plus deal" [\#1098](https://github.com/TigreGotico/numtag/pull/1098) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.10a1](https://github.com/TigreGotico/numtag/tree/5.4.10a1) (2026-12-27)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.10a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.9a1...5.4.10a1)
 
 **Merged pull requests:**
 
 - fix: a scale word behind digits is no longer lost \("70mila", "1.5 मिलियन", "$100 mrd"\) [\#1100](https://github.com/TigreGotico/numtag/pull/1100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.9a1](https://github.com/TigreGotico/numtag/tree/5.4.9a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.9a1)
 
 ## [5.4.8a1](https://github.com/TigreGotico/numtag/tree/5.4.8a1) (2026-12-27)
 
@@ -689,10 +701,6 @@
 ## [4.29.0a2](https://github.com/TigreGotico/numtag/tree/4.29.0a2) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a1...4.29.0a2)
-
-**Merged pull requests:**
-
-- ci: run the text2spoken row tests as a consumer check [\#896](https://github.com/TigreGotico/numtag/pull/896) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.29.0a1](https://github.com/TigreGotico/numtag/tree/4.29.0a1) (2026-12-15)
 
