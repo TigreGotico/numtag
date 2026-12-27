@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.4.18a1](https://github.com/TigreGotico/numtag/tree/5.4.18a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.17a1...5.4.18a1)
+
+**Merged pull requests:**
+
+- fix\(ru,uk,lt\): a count with an ending like an ordinal keeps its scale word \("2-х миллионов"\) [\#1116](https://github.com/TigreGotico/numtag/pull/1116) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(sq\): read "gjysmë milioni" as 500000 [\#1112](https://github.com/TigreGotico/numtag/pull/1112) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(nl\): read "vijf honderdenderde" as 5/103 and "drieëntwintig drie tiende" as 23 3/10 [\#1110](https://github.com/TigreGotico/numtag/pull/1110) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.17a1](https://github.com/TigreGotico/numtag/tree/5.4.17a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.16a1...5.4.17a1)
@@ -665,10 +675,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a2...4.33.2a1)
 
-**Merged pull requests:**
-
-- fix\(bg\): write a number that counts no noun in the neuter [\#938](https://github.com/TigreGotico/numtag/pull/938) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.33.1a2](https://github.com/TigreGotico/numtag/tree/4.33.1a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
@@ -684,7 +690,6 @@
 **Merged pull requests:**
 
 - ci: test two Python versions on a pull request, four on dev [\#956](https://github.com/TigreGotico/numtag/pull/956) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix: join the ported number-reading fixes with the vague, Basque, decimal and known-defects work [\#935](https://github.com/TigreGotico/numtag/pull/935) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-22)
 
@@ -697,10 +702,6 @@
 ## [4.32.2a1](https://github.com/TigreGotico/numtag/tree/4.32.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.1a1...4.32.2a1)
-
-**Merged pull requests:**
-
-- fix\(da\): write «og» after scale words [\#933](https://github.com/TigreGotico/numtag/pull/933) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.32.1a1](https://github.com/TigreGotico/numtag/tree/4.32.1a1) (2026-12-22)
 
