@@ -183,14 +183,18 @@ def _run_parts(run: tuple[Group, ...]) -> Pieces:
 
 
 class Grammar:
-    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = ""):
+    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = "",
+                 priced: frozenset[int] = frozenset()):
         """``unsigned``: the index of a signed digit string that starts a
         number, read without its sign. The tagger negates that number.
-        ``after``: the marks between the last token and the next word, empty where the text ends."""
+        ``after``: the marks between the last token and the next word, empty where the text ends.
+        ``priced``: the indexes of the digit strings with a currency sign or code before them, each right before a noun
+        that can follow a year."""
         self.lex = lexicon
         self.tokens = tokens
         self.unsigned = unsigned
         self.after = after
+        self.priced = priced
         self._groups: dict[tuple[int, bool, bool], list[Group]] = {}
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
@@ -446,11 +450,11 @@ class Grammar:
             return not (words and count in (ONE, HALF))
         return _whole(count) in ("0", "1")
 
-    def _year_before(self, i: int, noun: bool, exponent: int) -> bool:
-        """True for a noun for a thousand at ``i`` right after digits that look like a year: ca "L'any 2010 milers de
-        catalans"."""
-        return (noun and exponent == THOUSAND and self.lex.year_before_thousand_noun
-                and i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None)
+    def _follows_year(self, i: int) -> bool:
+        """True for a plural scale noun that needs no count at ``i``, right after digits that look like a year: "in 2020
+        millions of people". An amount of money is no year: "$2000 millions"."""
+        return (i > 0 and i - 1 not in self.priced and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
+                and any(e.after_year for e in self._readings(i, "scale_noun")))
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
         """True when a multiplier at ``i`` takes ``count``, whose own scale
@@ -465,7 +469,7 @@ class Grammar:
         group and "hundrede" is the next one. A multiplier that starts a
         glued denominator takes no count: in "hét százezred" it is the
         "száz" of "százezred"."""
-        if self._glued_denominators(i):
+        if self._glued_denominators(i) or self._follows_year(i):
             return False
         scale_words = self.multipliers(i)
         if not scale_words:
@@ -483,7 +487,7 @@ class Grammar:
                 return False
             return self._takes_multiplier(i) and not (
                 whole_group and self.lex.bare_hundred_after_scale and len(_whole(count)) > 2)
-        return any(self._agrees(noun, plural, count) and count_exponent < exponent and not self._year_before(i, noun, exponent)
+        return any(self._agrees(noun, plural, count) and count_exponent < exponent
                    for _, exponent, _, noun, _, plural in scale_words)
 
     def _homograph(self, i: int) -> bool:
@@ -1095,7 +1099,7 @@ class Grammar:
         count ("ألفان" is two thousand) and takes none. A ``weak_alone``
         scale word reads only before another number word: ru "тысячи
         двухсот" is 1200, and "тысячи людей" holds no number."""
-        if self.closes(i - 1) or self._own_count(i) or self._names(i):
+        if self.closes(i - 1) or self._own_count(i) or self._names(i) or self._follows_year(i):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
@@ -1201,7 +1205,7 @@ class Grammar:
                             found.append(Group(end + 1, ONE, exponent, noun,
                                                parts=scale + _piece(Role.COUNT, end, end + 1, ONE)))
                         continue
-                    if count.explicit and (dual or self._year_before(start, noun, exponent)):
+                    if count.explicit and dual:
                         continue
                     value = Rational(dual) if dual else count.value
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
