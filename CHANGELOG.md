@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.3.2a1](https://github.com/TigreGotico/numtag/tree/5.3.2a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.1a1...5.3.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read "vijftien honderdste" as 15/100 and "twintig derde" as 20/3 \(\#670, \#1054\) [\#1060](https://github.com/TigreGotico/numtag/pull/1060) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.1a1](https://github.com/TigreGotico/numtag/tree/5.3.1a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.0a1...5.3.1a1)
+
+**Merged pull requests:**
+
+- fix: clamp negative decimal places when spelling scientific numbers [\#1056](https://github.com/TigreGotico/numtag/pull/1056) ([SleepyBeethoven](https://github.com/SleepyBeethoven))
+
+## [5.3.0a1](https://github.com/TigreGotico/numtag/tree/5.3.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.9a1...5.3.0a1)
+
+**Merged pull requests:**
+
+- feat: read "USD 3m", "€3-5m", "3 mio euro" and "3 Mio. 500 Tsd." [\#1058](https://github.com/TigreGotico/numtag/pull/1058) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.9a1](https://github.com/TigreGotico/numtag/tree/5.2.9a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.8a1...5.2.9a1)
@@ -692,25 +716,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.0a1...4.19.1a1)
 
-**Merged pull requests:**
-
-- fix\(he\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#833](https://github.com/TigreGotico/numtag/pull/833) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.1a1...4.19.0a1)
 
-**Merged pull requests:**
-
-- feat\(fa\): write cardinals and ordinals up to 10^18 - 1 [\#831](https://github.com/TigreGotico/numtag/pull/831) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.18.1a1](https://github.com/TigreGotico/numtag/tree/4.18.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.0a1...4.18.1a1)
-
-**Merged pull requests:**
-
-- fix: close the Persian writer gaps \(ordinals to 10^15, part-word decimals, trillion, zero, scientific\) [\#826](https://github.com/TigreGotico/numtag/pull/826) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.18.0a1](https://github.com/TigreGotico/numtag/tree/4.18.0a1) (2026-12-12)
 

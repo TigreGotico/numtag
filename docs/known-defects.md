@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-357 strict xfails name 132 open issues.
+354 strict xfails name 132 open issues.
 
 ### acw
 
@@ -249,7 +249,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `a $3bn-plus deal` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | en | `in 2020 millions of people` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### eo
 
@@ -521,10 +520,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `acht twaalfde van de taart` | `[('acht twaalfde', '2/3', 'fraction')]` | `[('acht', '8', 'cardinal'), ('twaalfde', '12', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `drie honderdste` | `[('drie honderdste', '0.03', 'fraction')]` | `[('drie honderdste', '300', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `vijftien honderdste van de stalen` | `[('vijftien honderdste', '0.15', 'fraction')]` | `[('vijftien honderdste', '1500', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
-| [#670](https://github.com/TigreGotico/numtag/issues/670) | nl | `zesendertig honderdste` | `[('zesendertig honderdste', '0.36', 'fraction')]` | `[('zesendertig honderdste', '3600', 'ordinal')]` | `tests/test_grammar_germanic.py::test_nl_a_count_before_an_ordinal_word_with_a_space_is_a_fraction` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `vijf honderdenderde` | `[('vijf honderdenderde', '5/103', 'fraction')]` | `[('vijf honderdenderde', '503', 'ordinal')]` | `tests/test_fractions_nl.py::test_a_part_word_above_a_hundred` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `Hij werd in 2019 derde` | `['2019', '3']` | `['673'] from [('2019 derde', '673')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 
 ### nn
 
@@ -634,7 +632,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `Në vitin 2020 miliardët u rritën` | `['2020']` | `['2020000000000'] from [('2020 miliardët', '2020000000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 

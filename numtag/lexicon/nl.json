@@ -1,5 +1,5 @@
 {
-  "format_version": 48,
+  "format_version": 49,
  "settings": {
   "scale": {
    "value": "long",
@@ -44,6 +44,14 @@
   "unit_ten_one_word": {
    "value": true,
    "source": "So \"twee en veertig\" is two numbers: Team Taaladvies (Vlaamse overheid), \"Aaneenschrijven - 07. Getallen, telwoorden en breuken\", regel 1: \"Schrijf getallen in woorden aaneen tot aan het woord duizend. Schrijf achter het woord duizend een spatie.\" (\"32: tweeëndertig\", \"101: honderdeen of honderdeneen\", \"1001: duizend en een of duizend een\", \"3254: drieduizend tweehonderdvierenvijftig\")"
+  },
+  "ordinal_form_part_takes_no_digits": {
+   "value": true,
+   "source": "The plural part words here (11 to 19, 30 to 90) are also the ordinals: e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt) glosses the words with a slash fraction, \"vijf honderdenderde (5/103)\". So digits before such a word count no parts: \"artikel 5 twaalfde lid\" is article 5, 12th paragraph. The short part words are invariant and take digits: \"2 derde van de bevolking\""
+  },
+  "spaced_count_names_parts": {
+   "value": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt) sets the numerator apart with a space and writes the denominator as one word: \"vijf honderdenderde (5/103)\", \"negen duizend zeventiende (9/1017)\"; e-ANS 7.2.1 (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt) writes an ordinal below a thousand as one word: \"de honderdentiende verdieping\", \"zijn zevenhonderdelfde officiële wedstrijd\", \"zijn vijfentachtigste verjaardag\", and one above it apart: \"duizend en tiende\""
   },
   "joiner_after_hundred": {
    "value": "optional",
@@ -93,6 +101,7 @@
   }
  },
  "words": {
+  "ordinal_article": {"value": ["de", "het", "t", "n", "r", "deze", "die", "dit", "dat", "gene", "gindse", "zulke", "geen", "mijn", "me", "jouw", "je", "uw", "jullie", "zijn", "haar", "hun", "ons", "onze", "elk", "elke", "ieder", "iedere", "welk", "welke"], "source": "e-ANS 14.4.3.2 (Papers/Languages/Germanic/Dutch/number-words/ans-determinatoren.txt): \"Bijvoeglijke voornaamwoorden hebben ongeveer dezelfde functie als de lidwoorden. Ze kunnen ook in dezelfde positie voorkomen\": the possessives (schemas 5.8 to 5.10), the demonstratives (schema 5.12: \"deze, die; gene, gindse; zulke\") and \"welke boom\", \"welk gerecht\". e-ANS 14.4.7 has \"elke fout\" and 5.9.2.2 \"ieder(e) en elk(e)\". e-ANS 7.2.1 (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt): \"de zestiende president\", \"zijn vijfentachtigste verjaardag\", \"haar honderdeneende verjaardag\". Taaladvies.net, «Niet / geen goed Nederlands» (same file) on \"geen\": \"ontkennend onbepaald lidwoord\". The tokenizer reads the last part of the short forms \"'t\", \"'n\", \"m'n\", \"z'n\", \"'r\" and \"d'r\" as the word: \"t\", \"n\", \"r\""},
   "clock_before": {
    "value": [
     "om"
@@ -491,143 +500,189 @@
    "word": "derde",
    "role": "denominator",
    "value": "3",
-   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
-  },
-  {
-   "word": "derde",
-   "role": "denominator",
-   "value": "3",
-   "plural": true,
+   "invariant": true,
    "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\""
   },
   {
    "word": "vierde",
    "role": "denominator",
    "value": "4",
-   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
-  },
-  {
-   "word": "vierde",
-   "role": "denominator",
-   "value": "4",
-   "plural": true,
+   "invariant": true,
    "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Drie vierde van de leden stemde voor.\""
   },
   {
    "word": "vijfde",
    "role": "denominator",
    "value": "5",
-   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
-  },
-  {
-   "word": "vijfde",
-   "role": "denominator",
-   "value": "5",
-   "plural": true,
+   "invariant": true,
    "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Bij de fusie verdwijnt bijna een vijfde van het personeel.\""
   },
   {
    "word": "zesde",
    "role": "denominator",
    "value": "6",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
-  },
-  {
-   "word": "zesde",
-   "role": "denominator",
-   "value": "6",
-   "plural": true,
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
    "word": "zevende",
    "role": "denominator",
    "value": "7",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
-  },
-  {
-   "word": "zevende",
-   "role": "denominator",
-   "value": "7",
-   "plural": true,
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
    "word": "achtste",
    "role": "denominator",
    "value": "8",
-   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
-  },
-  {
-   "word": "achtste",
-   "role": "denominator",
-   "value": "8",
-   "plural": true,
+   "invariant": true,
    "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Doe er twee theelepels grove mosterd bij en een achtste liter slagroom.\""
   },
   {
    "word": "negende",
    "role": "denominator",
    "value": "9",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
-  },
-  {
-   "word": "negende",
-   "role": "denominator",
-   "value": "9",
-   "plural": true,
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
    "word": "tiende",
    "role": "denominator",
    "value": "10",
+   "invariant": true,
    "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
   },
   {
-   "word": "tiende",
+   "word": "elfde",
    "role": "denominator",
-   "value": "10",
+   "value": "11",
    "plural": true,
-   "source": "e-ANS 7.3, example sentence. Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt: \"Een tiende van de kinderen tussen zeven en vijftien jaar heeft geen toegang tot het verplichte basisonderwijs.\""
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "twaalfde",
+   "role": "denominator",
+   "value": "12",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "dertiende",
+   "role": "denominator",
+   "value": "13",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "veertiende",
+   "role": "denominator",
+   "value": "14",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "vijftiende",
+   "role": "denominator",
+   "value": "15",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "zestiende",
+   "role": "denominator",
+   "value": "16",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "zeventiende",
+   "role": "denominator",
+   "value": "17",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "achttiende",
+   "role": "denominator",
+   "value": "18",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "negentiende",
+   "role": "denominator",
+   "value": "19",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
   },
   {
    "word": "twintigste",
    "role": "denominator",
    "value": "20",
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
-   "word": "twintigste",
+   "word": "dertigste",
    "role": "denominator",
-   "value": "20",
+   "value": "30",
    "plural": true,
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "veertigste",
+   "role": "denominator",
+   "value": "40",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "vijftigste",
+   "role": "denominator",
+   "value": "50",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "zestigste",
+   "role": "denominator",
+   "value": "60",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "zeventigste",
+   "role": "denominator",
+   "value": "70",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "tachtigste",
+   "role": "denominator",
+   "value": "80",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
+  },
+  {
+   "word": "negentigste",
+   "role": "denominator",
+   "value": "90",
+   "plural": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is a cardinal and then an ordinal, \"negen duizend zeventiende (9/1017)\"; the ordinal is in e-ANS 7.2.1, table 1, or follows its rule (Papers/Languages/Germanic/Dutch/number-words/ans-7.2.1-rangtelwoorden.txt)"
   },
   {
    "word": "honderdste",
    "role": "denominator",
    "value": "100",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
-  },
-  {
-   "word": "honderdste",
-   "role": "denominator",
-   "value": "100",
-   "plural": true,
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
    "word": "duizendste",
    "role": "denominator",
    "value": "1000",
-   "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
-  },
-  {
-   "word": "duizendste",
-   "role": "denominator",
-   "value": "1000",
-   "plural": true,
+   "invariant": true,
    "source": "Dutch names a fraction with the ordinal word and no plural ending: \"een derde\", \"twee derde\" (Taalunie, Woordenlijst; the page needs JavaScript, so not checked against the page)"
   },
   {
