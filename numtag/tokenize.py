@@ -187,10 +187,13 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
         joined = rf"[{marks}]\d+|{re.escape(group_mark)}(?:\d{{3}}(?!\d)|\d+(?!\d|[{''.join(SLASHES)}]\d))"
     else:
         joined = rf"[{marks}]\d+" if group_mark in ".," else rf"[{marks}]\d+|[{groups}]\d{{3}}(?!\d)"
+    run = r"\d+"
     if group_forms:
-        # another form of the mark joins only a group of three: "1’234", not "9’58"
-        joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?\d+(?:{joined})*)"
+        # another form of the mark joins only groups of three after one to three digits: "1’234", not "9’58" or a list,
+        # "5،7،100"
+        zeros = "0" + "".join(n for n, a in script.native_digits if a == "0")
+        run = rf"(?:(?<!\d[{groups}])[^\D{zeros}]\d{{0,2}}(?:[{groups}]\d{{3}})+(?!\d)|\d+)"
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?{run}(?:{joined})*)"
                       rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 
