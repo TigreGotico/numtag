@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.21a1](https://github.com/TigreGotico/numtag/tree/5.4.21a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.20a1...5.4.21a1)
+
+**Merged pull requests:**
+
+- fix: a case ending behind digits keeps the scale word in ru, uk, cs, lt and pl \("5-ти тысяч" is 5000\) [\#1115](https://github.com/TigreGotico/numtag/pull/1115) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.20a1](https://github.com/TigreGotico/numtag/tree/5.4.20a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.19a1...5.4.20a1)
