@@ -252,6 +252,7 @@ The rows of each table are in the order of their input.
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `thirty-three and seventy-five one-hundredths shares` | `['33.75']` | `['33', '75', '1'] from [('thirty-three', '33'), ('seventy-five', '75'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#166](https://github.com/TigreGotico/numtag/issues/166) | en | `two point five million three hundred` | `[('two point five million three hundred', '2500300', 'cardinal')]` | `[('two point five million', '2500000', 'cardinal'), ('three hundred', '300', 'cardinal')]` | `tests/test_grammar_en.py::test_en_a_group_after_a_decimal_scale_adds` |
+| [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `−£3m` | `'-3000000'` | `'3000000' from [('3m', '3000000')]` | `tests/test_sign_after_a_currency_sign.py::test_a_minus_before_a_currency_sign` |
 

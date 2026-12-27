@@ -17,12 +17,13 @@ from numtag.lexicon import revision as lexicon_revision
 from numtag.mention import DigitRun, Form, Kind, MixedMeasure, NumberMention, Part, Reason, Role
 from numtag.roman import roman_numerals
 from numtag.tokenize import (
-    CURRENCY_BEHIND, CURRENCY_SIGNS, FRACTION_CHARACTERS, SIGNS, SLASHES, SUFFIX_MARK, Token, fold,
-    priced_before, proper_fraction, tokenize)
+    CURRENCY_SIGNS, FRACTION_CHARACTERS, SIGNS, SLASHES, SUFFIX_MARK, Token, fold, priced_before, proper_fraction,
+    tokenize)
 
+# "$-" at the start of a word, and "$" or "$ ", right before a number
+_CURRENCY_MINUS = re.compile(rf"(?<![^\s(\[])[{CURRENCY_SIGNS}][{SIGNS}]\Z")
 _CURRENCY_BEFORE = re.compile(rf"[{CURRENCY_SIGNS}]\s?\Z")
-# What can stand between a number and its currency sign: "5,- €", and a mark of the writing direction.
-_BETWEEN_PRICES = " \t\u00a0\u202f\u2009.,-\u2013\u200e\u200f\u061c"
+_CURRENCY_BEHIND = re.compile(rf"\s?[{CURRENCY_SIGNS}]")
 
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
@@ -161,42 +162,33 @@ def tag_numbers(text: str, lang: str, *, scale: Scale | None = None,
             span, token.text, value, kind, Form.ROMAN, gender, CONFIDENCE[reason],
             reasons=frozenset() if reason is None else frozenset({reason}),
             parts=(Part(Role.COUNT, span, token.text, value),), lang=lexicon.lang))
-    return _signs_of_prices(original, sorted(mentions, key=lambda m: m.char_span))
+    return _signs_after_currency(original, sorted(mentions, key=lambda m: m.char_span))
 
 
-def _signs_of_prices(text: str, mentions: list[NumberMention]) -> list[NumberMention]:
-    """The minus and the decimal mark between a currency sign and its digits stay only where the currency sign starts a
-    price: "$-5". A number with a currency behind it, and a number after an amount with no currency sign of its own, lose
-    them, because the dash can be the dash of a range: "5 €-6 €"."""
+def _signs_after_currency(text: str, mentions: list[NumberMention]) -> list[NumberMention]:
+    """``mentions`` with the minus between a currency sign and its number: "$-5". Behind a number with no currency sign
+    in front, the dash can be the dash of a range, "5 €-6 €", so no later number of that line takes the minus. An article
+    is such a number only before a currency sign: es "una pérdida de $-5"."""
+    def negative(value: str) -> str:
+        return value if value == "0" else f"-{value}"
     found: list[NumberMention] = []
+    unpriced = -1  # the end of the last number with no currency sign in front
     for mention in mentions:
         start, end = mention.char_span
-        if mention.text[0] in f"{SIGNS}.," and _CURRENCY_BEFORE.search(text, max(0, start - 1), start):
-            previous = found[-1].char_span if found else (0, 0)
-            gap = text[previous[1]:start - 1]
-            if CURRENCY_BEHIND.match(text, end) or found and "\n" not in gap and not gap.strip(_BETWEEN_PRICES) \
-                    and not _CURRENCY_BEFORE.search(text, max(0, previous[0] - 2), previous[0]):
-                mention = _without_sign(mention)
+        if _CURRENCY_MINUS.search(text, max(0, start - 2), start) and _is_digit(text[start]) \
+                and mention.kind in (Kind.CARDINAL, Kind.DECIMAL, Kind.FRACTION) \
+                and not (text[end:end + 1] in SLASHES and _is_digit(text[end + 1:end + 2])) \
+                and (unpriced < 0 or "\n" in text[unpriced:start]):
+            first = mention.parts[0]
+            mention = replace(mention, char_span=(start - 1, end), text=text[start - 1:end], value=negative(mention.value),
+                              parts=(replace(first, char_span=(start - 1, first.char_span[1]),
+                                             text=text[start - 1:first.char_span[1]], value=negative(first.value)),
+                                     *mention.parts[1:]))
+        elif not _CURRENCY_BEFORE.search(text, max(0, start - 2), start) \
+                and (Reason.ARTICLE not in mention.reasons or _CURRENCY_BEHIND.match(text, end)):
+            unpriced = end
         found.append(mention)
     return found
-
-
-def _without_sign(mention: NumberMention) -> NumberMention:
-    """``mention`` without the minus and the decimal mark that start its text: "6" of "-6", and "50" of ".50"."""
-    unsigned = mention.text.lstrip(SIGNS)
-    text = unsigned.lstrip(".,")
-    decimals = len(re.match(r"\d*", text)[0]) if text != unsigned else 0
-    cut = len(mention.text) - len(text)
-
-    def value(signed: str) -> str:
-        return Rational.from_value(signed.lstrip("-")).scaled(decimals).canonical()
-    first = mention.parts[0]
-    whole = value(mention.value)
-    return replace(
-        mention, char_span=(mention.char_span[0] + cut, mention.char_span[1]), text=text, value=whole,
-        kind=Kind.CARDINAL if mention.kind is Kind.DECIMAL and whole.isdigit() else mention.kind,
-        parts=(replace(first, char_span=(first.char_span[0] + cut, first.char_span[1]), text=first.text[cut:],
-                       value=value(first.value)),) + mention.parts[1:])
 
 
 def tag_digit_runs(text: str, lang: str) -> list[DigitRun]:

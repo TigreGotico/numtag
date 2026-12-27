@@ -82,14 +82,15 @@ These texts give a wrong number with the full confidence. A row with an issue is
 
 | You have | What you get | What to do |
 |---|---|---|
-| A minus before a currency sign: "-$5", "minus $5" ([#1078](https://github.com/TigreGotico/numtag/issues/1078)) | 5, with no sign | Look for a minus before the currency sign, or write "$-5" |
-| A minus after a currency sign that letters touch, or that a number stands before: "US$-5", "Week 3 $-200" | 5 and 200, with no sign, because the text looks the same as the range "5 US$-10 US$" or "3 $-200 $" | Write a space before the minus: "US$ -5" |
-| A hyphen after a currency sign: de "€-5-Schein", "$-1234-5678" | A negative number, -5 and -1234, because the text looks the same as "$-5" | Read the text next to the span |
-| A sign and a decimal mark that the language does not use: de "€-.50" | 50, because "." is a group mark in German | Write "€-0,50" |
 | A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
 | A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
 | A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
+| A minus before a currency sign: "-$5", "minus $5" ([#1078](https://github.com/TigreGotico/numtag/issues/1078)) | 5, with no sign | Look for a minus before the currency sign, or write "$ -5" |
+| A minus after a currency sign, behind a number with no currency sign in front: "In 2020 $-5 million", or in a range: "$-10-$-5" | 5000000, and -10 and 5, because the text looks the same as the range "5 $-6 $" | Write a space before the minus: "In 2020 $ -5 million" |
+| A minus after a currency sign that letters or a quotation mark touch: "US$-5" | 5, because "5 US$-10 US$" is a range | Write "US$ -5" |
+| A minus after a currency sign and before a fraction with a slash: "$-1/2" | 1 and 2, as for "5-1/2" | Write "$ -1/2" |
+| A hyphen after a currency sign: de "€-5-Schein", "$-1234-5678" | A negative number, -5 and -1234, because the text looks the same as "$-5" | Read the text next to the span |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.

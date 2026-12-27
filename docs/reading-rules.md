@@ -484,12 +484,12 @@ A short word that is also a unit needs a currency sign beside it: "m" is the met
 
 The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign.
 
-A minus right after a currency sign is the sign of the number where the currency sign starts a price: "$-5" is -5. A lone decimal mark there starts the number: "$.50" is 0.5. The currency sign starts a price at the start of a text or a line, after an opening bracket and after a space. It does not start a price after a number that has no currency sign of its own in front, or where a currency stands behind the number too. There the dash can be the dash of a range: "5€-6€" is 5 and 6.
+A minus right after a currency sign is the sign of the number: "$-5" is -5. The currency sign stands at the start of a word. Each number before it on the line has a currency sign of its own in front, as in "$5 and $-3". Behind another number the dash can be the dash of a range, so it is no sign: "5 €-6 €" is 5 and 6.
 
 ```python
 >>> read("The profit was €-2,5 Mio.", "de")
 [('-2,5 Mio.', '-2500000')]
->>> read("5€-6€", "de")
+>>> read("5 €-6 €", "de")
 [('5', '5'), ('6', '6')]
 ```
 

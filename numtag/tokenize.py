@@ -42,9 +42,6 @@ SIGNS = "-\u2212"
 CURRENCY_SIGNS = (r"$\u00a2-\u00a5\u058f\u060b\u07fe\u07ff\u09f2\u09f3\u09fb\u0af1\u0bf9\u0e3f\u17db"
                   r"\u20a0-\u20c0\ua838\ufdfc\ufe69\uff04\uffe0\uffe1\uffe5\uffe6\U00011fdd-\U00011fe0\U0001e2ff\U0001ecb0")
 
-# A sign or a lone decimal mark starts a number at the start of a word: "-5". A currency sign can stand before it: "$-5".
-_NUMBER_START = rf"(?:(?<![^\s(\[])|(?<=[{CURRENCY_SIGNS}])(?<![^\s(\[][{CURRENCY_SIGNS}]))"
-
 # The slash of a digit fraction, and the fraction slash of "1\u20442".
 SLASHES = ("/", "\u2044")
 
@@ -164,7 +161,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     groups = "".join(map(re.escape, group_mark + group_forms))
     joins = SOFT_HYPHEN + "".join(re.escape(a) for a in sorted(lexicon.word_apostrophes))
     fractions = "".join(FRACTION_CHARACTERS)
-    fraction = rf"(?:{_NUMBER_START}[{SIGNS}])?[{fractions}]"
+    fraction = rf"(?:(?<![^\s(\[])[{SIGNS}])?[{fractions}]"
     letter = r"[^\W\d_ʼ]" if lexicon.compounds else r"[^\W\d_]"
     if lexicon.word_spaces:
         fraction = rf"(?<!{letter}){fraction}"
@@ -184,7 +181,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     if group_forms:
         # another form of the mark joins only a group of three: "1’234", not "9’58"
         joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:{_NUMBER_START}(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)"
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)"
                       rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 
@@ -533,9 +530,6 @@ def _measured(text: str, start: int, end: int) -> bool:
 _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
           "|IDR|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
-# "€" after "6" in "5 €-6 €", and no sign of the next price: "$-5 $-3"
-CURRENCY_BEHIND = re.compile(
-    rf"[\s\u200e\u200f\u061c]*[{CURRENCY_SIGNS}](?!\s?[{SIGNS}]?[.,]?\d)|\s?(?:{_CODES})(?!\w)(?!\s?[{SIGNS}]?[.,]?\d)")
 _CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
 
 
@@ -561,12 +555,15 @@ def priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
             and (first is not before or _rises(first[-1], digits, lexicon))
     if _CODE_BEFORE.search(text[max(0, digits.start - 5):digits.start]):
         return len(before) < 2 or not _is_number(before[-2], lexicon)
-    sign = text[max(0, digits.start - 2):digits.start].strip()[-1:]
+    pair = text[max(0, digits.start - 2):digits.start]
+    minus = len(pair) == 2 and _is_currency(pair[0]) and pair[1] in SIGNS  # "£-3m"
+    sign = pair[0] if minus else pair.strip()[-1:]
     if not _is_currency(sign):
         return False
-    if not before or digits.gap.strip() != sign:
+    gap = digits.gap[:-1] if minus else digits.gap
+    if not before or gap.strip() != sign:
         return True
-    return not _is_number(before[-1], lexicon) or digits.gap[0].isspace() and not digits.gap[-1].isspace()
+    return not _is_number(before[-1], lexicon) or gap[0].isspace() and not gap[-1].isspace()
 
 
 def _rises(first: Token, second: Token, lexicon: "Lexicon") -> bool:
