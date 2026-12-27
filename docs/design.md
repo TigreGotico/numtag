@@ -59,7 +59,7 @@ flowchart TD
 
 ### Tokens
 
-`tokenize.tokenize` splits the text into words and digit strings. Each token keeps its character offsets and its gap, which is the text between it and the token before it. Punctuation is never a token. It shows only in the gaps.
+`tokenize.tokenize` splits the text into words and digit strings. Each token keeps its character offsets and its gap, which is the text between it and the token before it. Punctuation is never a token of its own. It shows only in the gaps, and a short scale word keeps its period ("Mio." in "3 Mio.").
 
 A digit string keeps its group and decimal marks ("1.000.000,5") and its ordinal suffix ("21st"). A minus sign belongs to it only at the start of a word, so "-5" is negative and "5-7" is two numbers. The sign negates the whole number that the digits start: "-2 milhões e meio" is -2500000. A signed digit string never stands inside a number: "2 milhões e -500 mil" is 2000000 and -500000.
 

@@ -34,19 +34,19 @@ Pass `scale="long"` to read an older British text in the long scale. Read [../nu
 
 ## What the lexicon reads
 
-| Role | Entries | Examples |
-|---|---|---|
-| unit | 10 | "zero" to "nine" |
-| decimal zero | 3 | "oh", "o", "nought" after "point" |
-| ten | 18 | "ten" to "nineteen", "twenty" to "ninety" |
-| hundred multiplier | 2 | "hundred", "hundreds" |
-| scale noun | 208 | "thousand", "million", "billion", "vigintillion", "unvigintillion" to "novenonagintillion", "centillion", "uncentillion", and "googol" |
-| collective | 4 | "dozen", "score" and their plurals |
-| half | 1 | "half" |
-| denominator | 50 | "half", "third", "quarter", "tenth", "hundredth" and their plurals |
-| ordinal | 27 | "first" to "twentieth", the round tens to "ninetieth" |
-| ordinal scale | 5 | "hundredth", "thousandth", "millionth", "billionth", "trillionth" |
-| ordinal suffix | 4 | "st", "nd", "rd", "th" |
+| Role | Examples |
+|---|---|
+| unit | "zero" to "nine" |
+| decimal zero | "oh", "o", "nought" after "point" |
+| ten | "ten" to "nineteen", "twenty" to "ninety" |
+| hundred multiplier | "hundred", "hundreds" |
+| scale noun | "thousand", "million", "billion", "vigintillion", "unvigintillion" to "novenonagintillion", "centillion", "uncentillion", and "googol" |
+| collective | "dozen", "score" and their plurals |
+| half | "half" |
+| denominator | "half", "third", "quarter", "tenth", "hundredth" and their plurals |
+| ordinal | "first" to "twentieth", the round tens to "ninetieth" |
+| ordinal scale | "hundredth", "thousandth", "millionth", "billionth", "trillionth" |
+| ordinal suffix | "st", "nd", "rd", "th" |
 
 The words are case-insensitive. Tens and units join with a hyphen or a space. Digits use "," to group and "." for decimals: "1,234,567.5".
 

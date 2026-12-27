@@ -32,7 +32,7 @@ CLDR = {
     "ja": (",", "."), "zh": (",", "."), "ko": (",", "."), "vi": (".", ","), "lb": (".", ","),
 }
 #: Written pt and gl text groups digits with a dot ("1.500"), where CLDR gives a no-break space.
-#: Each lexicon keeps the dot; the ruling is in docs/rulings.md.
+#: Each lexicon keeps the dot; the ruling is in docs/reading-rules.md.
 DOT_EXCEPTIONS = {"cs": ".", "gl": ".", "oc": ".", "pt-PT": "."}
 NO_BREAK_SPACE_LANGS = ("et", "fi", "hu", "lt", "nb", "nn", "sv")
 #: CLDR 49.0.0 has no numbers file for Aragonese, and Mirandese and the Arabic lects have no CLDR locale.

@@ -227,7 +227,8 @@ class TestCheckerRefusesBadRows(unittest.TestCase):
                 ("ru", "две целых три пятидесятых", "2.06"), ("gl", "tres unidades e tres cuartos", "3.75"),
                 ("gl", "dúas unidades e media", "2.5"), ("gl", "dúas unidades e un terzo", "7/3"),
                 ("uk", "дві цілих три п’ятих", "2.6"), ("pl", "dwie całe trzy piąte", "2.6"),
-                ("cs", "dvě celé tři pětiny", "2.6"), ("cs", "dvě celé jedna třetina", "7/3")):
+                ("cs", "dvě celé tři pětiny", "2.6"), ("cs", "dvě celé jedna třetina", "7/3"),
+                ("cs", "dvě celé tři čtvrtě", "2.75"), ("cs", "dvě celé tři čtvrti", "2.75")):
             with self.subTest(text=text):
                 check_gold.check_row(_row(text, _m(0, len(text), value, "fraction")), lang)
                 if "/" not in value:

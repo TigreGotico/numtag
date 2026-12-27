@@ -36,4 +36,4 @@ These forms have no saved source and are SILVER: "शून्य" (beside the C
 - After a scale word, the ordinal of the last word follows CLDR: "एक सय एकौँ" is 101st, not "एक सय पहिलो".
 
 ---
-[← Baltic languages](baltic.md) · [Home](../index.md) · [Slavic languages →](slavic.md)
+[← Baltic languages](baltic.md) · [Home](../index.md) · [Marwari →](mwr.md)
