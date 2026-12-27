@@ -373,6 +373,12 @@
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"1000000: një milion[ e >>];\""
   },
   {
+   "word": "milioni",
+   "role": "scale_noun",
+   "rank": 1,
+   "source": "Albanian Wikipedia (Papers/Languages/Albanian/wikipedia_sq_search_milion_e_gjysme.json): \"nga gjysmë milioni deri në një milion e gjysmë banorë\""
+  },
+  {
    "word": "milionë",
    "role": "scale_noun",
    "rank": 1,
