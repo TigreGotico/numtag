@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.4.13a1](https://github.com/TigreGotico/numtag/tree/5.4.13a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.12a1...5.4.13a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): read the trillion before the traditional names of a currency: "10兆新台幣" [\#1101](https://github.com/TigreGotico/numtag/pull/1101) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.12a1](https://github.com/TigreGotico/numtag/tree/5.4.12a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.11a1...5.4.12a1)
+
+**Merged pull requests:**
+
+- fix: the article before a noun in quotation marks is no sure one \("um «site»"\) [\#1102](https://github.com/TigreGotico/numtag/pull/1102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.11a1](https://github.com/TigreGotico/numtag/tree/5.4.11a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.10a1...5.4.11a1)
@@ -678,25 +694,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.31.0a1...4.32.0a1)
 
-**Merged pull requests:**
-
-- feat: writers for eo, lt, mt, sq and sr from CLDR RBNF [\#903](https://github.com/TigreGotico/numtag/pull/903) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.31.0a1](https://github.com/TigreGotico/numtag/tree/4.31.0a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.30.0a1...4.31.0a1)
 
-**Merged pull requests:**
-
-- feat: Arabic lect lexicons \(arz, acw, afb, ars, ary, aeb, arq\) and the cited apc forms [\#904](https://github.com/TigreGotico/numtag/pull/904) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.30.0a1](https://github.com/TigreGotico/numtag/tree/4.30.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a2...4.30.0a1)
-
-**Merged pull requests:**
-
-- feat: writer-only lexicons from CLDR RBNF, and writers for af am fil hy ka kk km lo my th [\#897](https://github.com/TigreGotico/numtag/pull/897) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.29.0a2](https://github.com/TigreGotico/numtag/tree/4.29.0a2) (2026-12-15)
 

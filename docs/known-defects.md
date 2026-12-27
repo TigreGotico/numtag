@@ -194,7 +194,6 @@ The rows of each table are in the order of their input.
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Nimm dich in Acht` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `einhundertdreiviertel` | `[('einhundertdreiviertel', '100.75', 'fraction')]` | `[('einhundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_one_hundred_and_three_quarters_compound` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `hundertdreiviertel` | `[('hundertdreiviertel', '100.75', 'fraction')]` | `[('hundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_hundred_and_three_quarters_compound` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `mit drei Vierteln` | `[('drei Vierteln', '0.75', 'fraction')]` | `[('drei', '3', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `sieben Achteln` | `[('sieben Achteln', '0.875', 'fraction')]` | `[('sieben', '7', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#604](https://github.com/TigreGotico/numtag/issues/604) | de | `spell('1/2', case='accusative', form='cardinal', gender='feminine')` | `holds 'halbe'` | `['ein halb']` | `tests/test_bench_gold_de.py::test_halb` |
@@ -269,7 +268,6 @@ The rows of each table are in the order of their input.
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `Llegó a casa a las mil y quinientas.` | `[]` | `[('mil y quinientas', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_las_mil_y_quinientas_is_an_idiom_with_no_number` |
 | [#312](https://github.com/TigreGotico/numtag/issues/312) | es | `Solo queda un día.` | `[('un', '1', 1.0)]` | `[('un', '1', 0.3)]` | `tests/test_context_cues.py::test_a_restrictive_adverb_before_the_article_counts` |
 | [#108](https://github.com/TigreGotico/numtag/issues/108) | es | `cayó casi tres por cien` | `[('tres', '3', 'cardinal')]` | `[('tres', '3', 'cardinal'), ('cien', '100', 'cardinal')]` | `tests/test_grammar_ibero.py::TestSpanish::test_por_cien_is_the_percent_sign_after_any_number` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | es | `en 2020 millones de personas` | `['2020']` | `['2020000000'] from [('2020 millones', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `entre los mil y quinientos euros` | `[('mil', '1000', 'cardinal'), ('quinientos', '500', 'cardinal')]` | `[('mil y quinientos', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_the_range_guard_skips_an_article_after_entre` |
 | [#914](https://github.com/TigreGotico/numtag/issues/914) | es | `tres medios` | `[('tres medios', '1.5')]` | `[('tres', '3')]` | `tests/test_open_issues_misc.py::test_es_tres_medios_is_three_halves` |
 
@@ -412,7 +410,6 @@ The rows of each table are in the order of their input.
 | [#601](https://github.com/TigreGotico/numtag/issues/601) | it | `Nel Salone de' Dugento a Firenze c'erano dugento poltrone.` | `[([41, 48], 'cardinal', '200')]` | `[([15, 22], 'cardinal', '200'), ([41, 48], 'cardinal', '200')] from [('Dugento', '200'), ('dugento', '200')]` | `tests/test_bench_gold_it.py::test_dugento_hall_name` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la grande prima di stasera` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_an_adjective_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la loro prima di campionato` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_loro_is_an_ordinal` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | it | `nel 2020 milioni di persone` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#602](https://github.com/TigreGotico/numtag/issues/602) | it | `spell('1/2', form='cardinal', gender='feminine')` | `holds 'mezza'` | `['un mezzo']` | `tests/test_bench_gold_it.py::test_mezzo` |
 | [#602](https://github.com/TigreGotico/numtag/issues/602) | it | `spell('1/2', form='cardinal', gender='masculine')` | `holds 'mezzo'` | `['un mezzo']` | `tests/test_bench_gold_it.py::test_mezzo` |
 | [#589](https://github.com/TigreGotico/numtag/issues/589) | it | `spell('101', form='ordinal', gender='masculine')` | `holds 'centesimoprimo'` | `['centunesimo']` | `tests/test_bench_gold_it.py::test_joinedord_speak` |
@@ -577,7 +574,6 @@ The rows of each table are in the order of their input.
 | [#460](https://github.com/TigreGotico/numtag/issues/460) | pt-PT | `a segunda parte do filme` | `[('2', 'ORDINAL')]` | `[('0.5', 'FRACTION')] from [('segunda parte', '0.5')]` | `tests/test_open_issues_pt.py::test_ordinal_before_a_part_noun_stays_an_ordinal` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | pt | `desceu a menos três graus` | `[('menos três', '-3', 'cardinal')]` | `[('três', '3', 'cardinal')]` | `tests/test_grammar_pt.py::TestOpenIssues::test_minus_word_before_a_number_after_a_verb` |
 | [#977](https://github.com/TigreGotico/numtag/issues/977) | pt-PT | `dois googols` | `[('dois googols', '20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000')]` | `[('dois', '2')]` | `tests/test_open_issues_pt.py::test_two_googols_is_one_number` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | pt-PT | `em 2020 milhões de pessoas` | `['2020']` | `['2020000000'] from [('2020 milhões', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#1074](https://github.com/TigreGotico/numtag/issues/1074) | pt-PT | `mil e duzentos bilionésimos` | `[('mil e duzentos bilionésimos', '0.0000000012')]` | `[('mil e duzentos bilionésimos', '1000.0000000002')]` | `tests/test_grammar_pt.py::test_mil_e_duzentos_counts_the_parts` |
 | [#1074](https://github.com/TigreGotico/numtag/issues/1074) | pt-PT | `mil e duzentos milionésimos` | `[('mil e duzentos milionésimos', '0.0012')]` | `[('mil e duzentos milionésimos', '1000.0002')]` | `tests/test_grammar_pt.py::test_mil_e_duzentos_counts_the_parts` |
 | [#401](https://github.com/TigreGotico/numtag/issues/401) | pt-PT | `o segundo milésimo` | `[('segundo milésimo', '2000', 'ordinal')]` | `[('segundo', '2', 'ordinal'), ('milésimo', '1000', 'ordinal')]` | `tests/test_grammar_pt.py::test_pt_pt_segundo_milesimo_is_the_ordinal_2000` |
@@ -603,7 +599,6 @@ The rows of each table are in the order of their input.
 | [#548](https://github.com/TigreGotico/numtag/issues/548) | ro | `spell('999999/1000000')` | `'nouă sute nouăzeci și nouă de mii nouă sute nouăzeci și nouă de milionimi'` | `'nouă mii nouă sute nouăzeci și nouă sute nouăzeci și nouă de milionimi'` | `tests/test_fractions_ro.py::test_the_writer_spells_a_numerator_of_six_digits_as_the_cardinal` |
 | [#548](https://github.com/TigreGotico/numtag/issues/548) | ro | `trei jumătăți` | `['1.5']` | `['3'] from [('trei', '3')]` | `tests/test_open_issues_ro.py::test_fraction_reads_as_one_mention` |
 | [#548](https://github.com/TigreGotico/numtag/issues/548) | ro | `trei jumătăți (the last of 2 calls)` | `[((0, 13), '3/2', 'fraction')]` | `[((0, 4), '3', 'cardinal')] from [('trei', '3')]` | `tests/test_fractions_ro.py::test_the_reader_reads_the_fraction_that_the_writer_writes` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | ro | `în 2020 milioane de oameni` | `['2020']` | `['2020000000'] from [('2020 milioane', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### ru
 
@@ -630,13 +625,6 @@ The rows of each table are in the order of their input.
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `pri enih ljudeh` | `[]` | `[('enih', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_enih_is_some` |
 | [#742](https://github.com/TigreGotico/numtag/issues/742) | sl | `spell('3.5', decimals='digits')` | `'tri cele pet'` | `'tri cela pet'` | `tests/test_writer.py::TestSlovenian::test_the_whole_word_of_a_digit_reading_takes_the_plural_category` |
 
-### sq
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
-
 ### sr
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -645,12 +633,6 @@ The rows of each table are in the order of their input.
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
-
-### sr-Latn
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sr-Latn | `u 2020 milioni ljudi` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 
 ### sw
 
