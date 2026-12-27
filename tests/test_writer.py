@@ -2406,10 +2406,12 @@ class TestMirandese(unittest.TestCase):
                 "3500": ["trés mil i cinco cientos", "trés mil i quenhientos"]}
         self.assertEqual({n: self.say(n) for n in rows}, rows)
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#963: mwl: the writer puts «i» between «milhones» and «mil»")
     def test_no_i_stands_between_milhones_and_mil(self):
         """Ferreira, I.1.iv: «nun se usa antre ls milhones i ls miles: dous milhones uitecientos mil i nobenta i siete»."""
         self.assertEqual(self.say("2800097")[0], "dous milhones uitecientos mil i nobenta i siete")
+        self.assertEqual(self.say("1000999"), ["un milhon i nuobecientos i nobenta i nuobe"])
+        self.assertEqual(self.say("1001000"), ["un milhon mil"])
+        self.assertEqual(self.say("2002000", gender="feminine"), ["dous milhones dues mil"])
 
     def test_the_masculine_and_the_feminine(self):
         self.assertEqual([self.say(n, gender="masculine") for n in ("1", "2", "21", "22")],
@@ -2462,7 +2464,7 @@ class TestMirandese(unittest.TestCase):
     def test_the_maximum(self):
         group = "nuobecientos i nobenta i nuobe"
         self.assertEqual(self.say("9" * 18),
-                         [f"{group} mil {group} biliones i {group} mil {group} milhones i {group} mil {group}"])
+                         [f"{group} mil {group} biliones i {group} mil {group} milhones {group} mil {group}"])
         with self.assertRaises(ValueError):
             spell("1" + "0" * 18, "mwl")
 

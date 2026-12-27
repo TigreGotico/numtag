@@ -120,8 +120,9 @@ def cardinal(name, feminine=False, ua=False, one_word=False):
     count = name if one_word else f"{name}-one-word"
     rules += [R(1000, f"mil[→%join-{name}→]"), R(2000, f"←%{count}← mil[→%join-{name}→]")]
     for rank, (sing, plur) in SCALES.items():
-        rules += [R(10 ** (6 * rank), f"un {sing}[ i →→]"),
-                  R(2 * 10 ** (6 * rank), f"←%cardinal-m-one-word← {plur}[ i →→]")]
+        rest = "[→%join-million→→→]" if rank == 1 else "[ i →→]"
+        rules += [R(10 ** (6 * rank), f"un {sing}{rest}"),
+                  R(2 * 10 ** (6 * rank), f"←%cardinal-m-one-word← {plur}{rest}")]
     join = [R(1, f" i =%{name}="), R(100, f"→%join-hundred→=%{name}=")]
     return name, rules, f"join-{name}", join
 
@@ -136,9 +137,9 @@ JOIN = ("The rest after \"mil\" takes \"i\" when it is below 100 (\"mil i un\" i
 M_SOURCE = (CONV + ". " + ONP + ". The tens and a unit join with \"i\" (\"trinta i quatro\", \"bint'i un\"), and a hundred "
             "and its rest with \"i\" (\"duzientos i trinta i quatro\"). The hundreds 200 to 900 are the printed forms "
             "with no circumflex. " + HUNDRED_SOURCE + ". 100 is \"cien\", and 101 to 199 begin \"ciento i\" "
-            "(the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). " + JOIN + ". \"i\" "
-            "stands between a scale noun and its rest (\"dous milhones i quinhentos\"; SILVER for a rest that is no "
-            "round hundred). The scale nouns are \"milhon\" (Convenção), \"milhones\" and the long scale \"bilion\", "
+            "(the native-reviewed \"ciento i un\"; the Convenção prints only \"Cien\"). " + JOIN + ". SILVER: \"i\" "
+            "after \"bilion\" and \"biliones\" before any rest. The scale nouns are \"milhon\" (Convenção), "
+            "\"milhones\" and the long scale \"bilion\", "
             "\"biliones\" (SILVER), 10^9 is \"mil milhones\". " + ADENDA + ". " + SILVER)
 SOURCES = {
     "cardinal-m": M_SOURCE,
@@ -155,6 +156,11 @@ for name, rules, join_name, join in specs:
     rulesets[name] = {"source": SOURCES[name.removesuffix("-one-word")], "rules": rules}
     rulesets[join_name] = {"source": JOIN, "rules": join}
 rulesets["join-hundred"] = {"source": JOIN, "rules": [R(0, " i "), R(1, " ")]}
+rulesets["join-million"] = {
+    "source": FERREIRA + ", I.1.iv: \"nun se usa antre ls milhones i ls miles: dous milhones uitecientos mil i nobenta i "
+              "siete\". A rest below 1000 takes \"i\": " + ONP + ". SILVER for a rest that is no round hundred.",
+    "rules": [R(1, " i "), R(1000, " ")],
+}
 ORDINALS = {
     "ordinal-m": ("purmeiro segundo terceiro quarto quinto sesto sétimo uitabo nono décimo",
                   F_ORD + "; " + VASC + ". Past ten the cardinal stands in place of the ordinal, so the set stops at 10. "
