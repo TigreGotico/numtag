@@ -100,6 +100,7 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A word for a thousand before a hyphen: "a 700 thousand-dollar house" | 700, because words such as fr "2 mille-feuilles" look the same | Write "a 700,000-dollar house" |
 | A Czech million in short form with no currency behind it: "5 mil. lidí" | 5, because "5 mil" is also five miles | Write "5 milionů lidí" |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |
+| An article right after a noun that labels things by number: it "in questo livello un solo errore è fatale", sv "i elva kapitel en förklaring" | The article as a sure 1, because "livello uno" and "kapitel ett" name a number ([the nouns](confidence-and-homographs.md#after-a-noun-that-names-a-number), [#1111](https://github.com/TigreGotico/numtag/issues/1111)) | Write a comma after the noun: "in questo livello, un solo errore" gives the article its low score |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.
 

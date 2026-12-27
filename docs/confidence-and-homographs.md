@@ -92,13 +92,19 @@ German and Spanish count with a form that is not the article: "eins" and "uno". 
 
 ### After a noun that names a number
 
-After a noun that labels a thing by its number, the word is the number and not the article. It keeps its full score, also before another noun. The lexicon lists these nouns in `number_noun`. A noun that the article often follows is not in the list: Portuguese "página" and Italian "scena" keep the low score.
+After a noun that labels a thing by its number, the word for one is mostly the number and not the article: "capítulo um", "capitolo uno". It gets the full score there, also before another noun. The lexicon lists these nouns in `number_noun`. A noun that the article often follows is not in the list: Portuguese "página" and Italian "scena" keep the low score.
+
+numtag looks only at the noun before the word. So an article right after a listed noun gets the full score too, as in "in questo livello un solo errore" ([limits.md](limits.md)). A comma between them keeps the low score.
 
 ```python
 >>> from numtag import tag_numbers
 >>> [(m.text, m.confidence) for m in tag_numbers("O capítulo um vai de 1949 a 1991", "pt")][0]
 ('um', 1.0)
 >>> [(m.text, m.confidence) for m in tag_numbers("mette in scena un concerto", "it")]
+[('un', 0.3)]
+>>> [(m.text, m.confidence) for m in tag_numbers("in questo livello un solo errore è fatale", "it")]
+[('un', 1.0)]
+>>> [(m.text, m.confidence) for m in tag_numbers("in questo livello, un solo errore è fatale", "it")]
 [('un', 0.3)]
 ```
 
