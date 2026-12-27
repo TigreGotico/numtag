@@ -1826,12 +1826,16 @@ class Grammar:
     def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
         """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
         one after a joiner, stands apart from a bare singular part word where a word follows. A plural one is counted
-        only by 3 to 10: "ألف وعشرة أخماس" is 1010/5, and "ألفين أثمان الكتب" 2000 and the prices of the books."""
+        only by 3 to 10: "ألف وعشرة أخماس" is 1010/5, and "ألفين أثمان الكتب" 2000 and the prices of the books.
+        With ``fraction_agreement`` a part word that agrees is counted: bg "сто хилядни", "сто и една трета"."""
         role, _, _, count = fraction.parts[0]
         if role != Role.COUNT or not self._readings(fraction.end - 1, "denominator"):
             return False
         value = _whole(count)
-        if self._plural_part(fraction.end - 1):
+        plural = self._plural_part(fraction.end - 1)
+        if self.lex.fraction_agreement:
+            counted = plural or self._singular_count(value)
+        elif plural:
             counted = digits.compare(value[-2:], "3") >= 0 and digits.compare(value[-2:], "10") <= 0
         else:
             counted = self._ends_part(fraction.end)
@@ -1898,7 +1902,8 @@ class Grammar:
                       if (not (ambiguous and sure) or (numerator == "0" or rest) and not self.lex.fraction_agreement)
                       # "tusen og to hundredeler" is 1000 and 2/100, "tusen og to halve" 1002/2
                       and not (rest and _less(Rational(rest), Rational(value)))
-                      and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
+                      and (self.lex.part_word_ends_phrase and self._plural_part(stop - 1)
+                           or not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1)))]
         return found
 
     def _joined_rest(self, i: int, end: int) -> str | None:
@@ -2568,6 +2573,18 @@ class Grammar:
             ordinals = [o for o in ordinals if not (
                 o.end in ends and (self._plural_part(o.end - 1) if by_place else self._plural_ordinal(o.end - 1))
                 and not (by_place and self._composes(o, i)))]
+        if self.lex.part_word_ends_phrase:
+            # "сто пети" is 100/5, and the 105th is "сто и пети". Before a noun the joiner is only left out: "сто пети ред"
+            ends = {f.end for f in fractions}
+            parted = [o for o in ordinals if o.end in ends and o.end > i + 1 and self._ends_part(o.end)
+                      and self._plural_part(o.end - 1) and not self._is_word(o.end - 2, self.lex.joiners)
+                      # "двайсет пети" is the 25th with its joiner left out
+                      and not (self._composes(o, i) and self._readings(o.end - 2, "ten")
+                               and any(len(e.value) == 1 for e in self._readings(o.end - 1, "ordinal")))]
+            ordinals = [o for o in ordinals if o not in parted]
+            # 13 is one word, so "десет трети" is 10/3 only; "хиляда четвърти" has two readings
+            unsure = {o.end for o in parted if self._composes(o, i)}
+            fractions = [replace(f, ambiguous=True) if f.end in unsure else f for f in fractions]
         if self.lex.spaced_count_names_parts:
             ends = {f.end for f in fractions}
             # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal
