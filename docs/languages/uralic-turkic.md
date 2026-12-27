@@ -13,7 +13,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
-| Estonian | every `et` tag | `numtag/lexicon/et.json` | short | 174 | 174 |
+| Estonian | every `et` tag | `numtag/lexicon/et.json` | short | 175 | 175 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
 | Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
