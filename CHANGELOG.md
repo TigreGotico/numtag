@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.8a1](https://github.com/TigreGotico/numtag/tree/5.3.8a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.7a1...5.3.8a1)
+
+**Merged pull requests:**
+
+- fix\(et\): "2 trln eurot" is 2 x 10^12 \(\#1065\) [\#1073](https://github.com/TigreGotico/numtag/pull/1073) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.7a1](https://github.com/TigreGotico/numtag/tree/5.3.7a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.6a2...5.3.7a1)
@@ -707,10 +715,6 @@
 ## [4.19.7a1](https://github.com/TigreGotico/numtag/tree/4.19.7a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.6a2...4.19.7a1)
-
-**Merged pull requests:**
-
-- fix\(ru\): read fractions with a compound numerator or denominator [\#856](https://github.com/TigreGotico/numtag/pull/856) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.6a2](https://github.com/TigreGotico/numtag/tree/4.19.6a2) (2026-12-12)
 
