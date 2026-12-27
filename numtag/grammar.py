@@ -183,14 +183,18 @@ def _run_parts(run: tuple[Group, ...]) -> Pieces:
 
 
 class Grammar:
-    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = ""):
+    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = "",
+                 priced: frozenset[int] = frozenset()):
         """``unsigned``: the index of a signed digit string that starts a
         number, read without its sign. The tagger negates that number.
-        ``after``: the marks between the last token and the next word, empty where the text ends."""
+        ``after``: the marks between the last token and the next word, empty where the text ends.
+        ``priced``: the indexes of the digit strings with a currency sign or code before them, each right before a noun
+        that can follow a year."""
         self.lex = lexicon
         self.tokens = tokens
         self.unsigned = unsigned
         self.after = after
+        self.priced = priced
         self._groups: dict[tuple[int, bool, bool], list[Group]] = {}
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
@@ -448,8 +452,8 @@ class Grammar:
 
     def _follows_year(self, i: int) -> bool:
         """True for a plural scale noun that needs no count at ``i``, right after digits that look like a year: "in 2020
-        millions of people"."""
-        return (i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
+        millions of people". An amount of money is no year: "$2000 millions"."""
+        return (i > 0 and i - 1 not in self.priced and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
                 and any(e.after_year for e in self._readings(i, "scale_noun")))
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
