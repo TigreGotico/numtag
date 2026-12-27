@@ -777,6 +777,12 @@ class Lexicon:
         return re.compile(f"(?:(?!(?:{exceptions or '$^'})(?!{scales}))(?:{scales}|(?:{units})(?={scales})))+")
 
     @cached_property
+    def scale_words(self) -> frozenset[str]:
+        """The words of two letters or more for a thousand and above."""
+        return frozenset(w for w, entries in self.readings.items() if len(w) > 1 and any(
+            e.role in ("scale_numeral", "scale_noun") and not e.part for e in entries))
+
+    @cached_property
     def teens_by_suffix(self) -> bool:
         """A teen is a unit and a suffix word ("dua belas"), so "sepuluh" takes no unit."""
         return any(e.role == "teen_suffix" for entries in self.readings.values() for e in entries)

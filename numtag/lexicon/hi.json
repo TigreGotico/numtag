@@ -878,6 +878,24 @@
    "source": "hi.wikipedia, «अंक»: \"(एक) हज़ार/(एक) सहस्र १,०००\""
   },
   {
+   "word": "मिलियन",
+   "role": "scale_noun",
+   "value": 6,
+   "source": "Hindi Wikipedia, \"भारतीय संख्या प्रणाली\" (Papers/Languages/Indo-Aryan/Hindi/wikipedia_hi_bharatiya_sankhya_pranali_oldid6470497.wikitext), the table of powers of ten: 10^6 is \"मिलियन\""
+  },
+  {
+   "word": "बिलियन",
+   "role": "scale_noun",
+   "value": 9,
+   "source": "Hindi Wikipedia, \"भारतीय संख्या प्रणाली\" (Papers/Languages/Indo-Aryan/Hindi/wikipedia_hi_bharatiya_sankhya_pranali_oldid6470497.wikitext), the table of powers of ten: 10^9 is \"एक बिलियन\""
+  },
+  {
+   "word": "ट्रिलियन",
+   "role": "scale_noun",
+   "value": 12,
+   "source": "Hindi Wikipedia, \"भारतीय संख्या प्रणाली\" (Papers/Languages/Indo-Aryan/Hindi/wikipedia_hi_bharatiya_sankhya_pranali_oldid6470497.wikitext), the table of powers of ten: 10^13 is \"दस ट्रिलियन\""
+  },
+  {
    "word": "महाशंख",
    "role": "scale_numeral",
    "value": 19,

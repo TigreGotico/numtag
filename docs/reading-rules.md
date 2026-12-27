@@ -514,6 +514,19 @@ Some forms of the source are not in the lexicon, because the text gives no sure 
 
 > Unicode CLDR 47, the short compact decimals: en "0B", de "0 Mio.", ru "0 тыс.", it "0 Mln", pl "0 mln". Each entry of a lexicon names its own source.
 
+## A scale word that touches digits
+
+A full scale word reads the same with and without the space between it and the digits. A longer word that starts with the scale word does not read, and neither does a word with digits behind it.
+
+```python
+>>> read("70mila miliardi di dollari", "it")
+[('70mila miliardi', '70000000000000')]
+>>> read("62مليار دولار", "ar")
+[('62مليار', '62000000000')]
+>>> read("5millimetri", "it")
+[('5', '5')]
+```
+
 ## A fraction of a scale word
 
 A fraction word, "de" or "of", and a singular scale noun make that part of the scale noun. "um quarto de milhão" is a quarter of 1000000, so it is one number, 250000. The article of the scale word may stand before it. A part that is no whole number reads as a fraction. "um quarto" alone keeps the low score of a word with a second meaning (a room), but before "de milhão" it is sure.
