@@ -1532,6 +1532,8 @@ class Grammar:
         if whole_noun:
             starts += self._after_joiner(last.end + 1, Joiner.REQUIRED)
         for j in starts:
+            if j >= len(self.tokens):  # "fem og": the text ends with the joiner
+                continue
             # digits take no part without the joiner ("tiga dua-pertiga" is 11/3)
             if j == last.end and self.tokens[j - 1].is_digits:
                 continue
@@ -1539,7 +1541,7 @@ class Grammar:
             if j == last.end and self._is_word(j - 1, self.lex.articles):
                 continue
             # a count in one word is one count: "en trijeentweintich fjirde" has no part "tweintich fjirde"
-            if self.lex.spaced_count_names_parts and j < len(self.tokens) and self.tokens[j].glued:
+            if self.lex.spaced_count_names_parts and self.tokens[j].glued:
                 continue
             # "três e um quarto"; "три целых и шесть седьмых" has the marker before the joiner
             parts = _run_parts(run) + tuple(
@@ -1550,7 +1552,7 @@ class Grammar:
             lone = self._lone_glued_denominator(j)
             fractions = self.fractions(j)
             start = run[0].start
-            if j < len(self.tokens) and self.tokens[j].glued:
+            if self.tokens[j].glued:
                 # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts
                 whole = {f.end for f in self.fractions(start)}
                 fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]

@@ -5,6 +5,8 @@ from fractions import Fraction
 import pytest
 
 from numtag import spell, tag_numbers
+from numtag.lexicon import load
+from numtag.tokenize import tokenize
 
 # counts that the writer gives with no joiner in them
 COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 1002, 1021, 1342, 12007, 120700, 810842, 920700),
@@ -180,3 +182,24 @@ def test_a_glued_joiner_is_never_silent(lang, text):
     """Both senses are possible, 105/4 and 100 5/4, so the test takes no side: the words read as one number."""
     ((written, _),) = read(text, lang)
     assert written == text
+
+
+@pytest.mark.parametrize("text, values", [
+    ("fem og tyve tusind tredjedele", ["5", "20000"]),
+    ("fem og tyve tusind halve", ["5", "20000.5"]),
+    ("fem og halvfems tusind tiendedele", ["5", "90000"]),
+    ("fem og tyve nul tredjedele", ["5", "20", "0"]),
+])
+def test_a_danish_ten_split_off_its_unit(text, values):
+    # the orthography joins them ("femogtyve"), so the split words are numbers of their own
+    assert [v for _, v in read(text, "da")] == values
+
+
+@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
+def test_a_cut_or_split_fraction_raises_nothing(lang):
+    for count in (25, 1002, 25000, 120700):
+        text = spell(f"{count}/3", lang)[0].text
+        words = [token.text for token in tokenize(text, load(lang))]
+        for end in range(1, len(words) + 1):
+            for cut in (" ".join(words[:end]), " ".join(words[:end] + words[-1:])):
+                assert all(m.text in cut for m in tag_numbers(cut, lang))
