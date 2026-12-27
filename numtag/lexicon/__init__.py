@@ -423,6 +423,8 @@ class Lexicon:
     whole_count_before_part: bool = _setting(default=False)
     # "مئة ألف ثلث" is 100000/3, and "مئة ألف ثلث المبلغ" 100000 and a third of the amount: after a count of 100
     # or more the part word is the denominator only where the words end.
+    # bg "сто пети" is 100/5 where the words end, and before a word the 105th with its joiner left out
+    # ("сто пети ред"). After a ten the ordinal stays ("двайсет пети").
     part_word_ends_phrase: bool = _setting(default=False)
     # With whole_count_before_part: "två tusen tre hundradelar" is 2000 and 3/100, "tvåtusentre hundradelar" 2003/100.
     small_count_apart_counts_parts: bool = _setting(default=False)
@@ -775,6 +777,12 @@ class Lexicon:
         scales, exceptions = ("|".join(map(re.escape, words)) for words in (
             self.digit_scale_words, self.digit_scale_exceptions))
         return re.compile(f"(?:(?!(?:{exceptions or '$^'})(?!{scales}))(?:{scales}|(?:{units})(?={scales})))+")
+
+    @cached_property
+    def scale_words(self) -> frozenset[str]:
+        """The words of two letters or more for a thousand and above."""
+        return frozenset(w for w, entries in self.readings.items() if len(w) > 1 and any(
+            e.role in ("scale_numeral", "scale_noun") and not e.part for e in entries))
 
     @cached_property
     def teens_by_suffix(self) -> bool:

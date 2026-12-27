@@ -208,6 +208,19 @@ Ukrainian and Czech also name the higher powers. A name in "-ильйон" or "-
 
 Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
+## Bulgarian: the joiner of an ordinal
+
+The plural part word has the form of the masculine ordinal: "пети" is "fifths" and also "fifth". An ordinal of several words has "и" before its last word, so "сто и пети" is the 105th. With no "и", and where the words end, the count is over the parts: "сто пети" is 100/5. The confidence is low, because people write the ordinal without the "и" too. "десет трети" is sure: 13th is one word. Before a word the ordinal stays, because a text can leave the "и" out: "сто пети ред" is the 105th. After a ten it stays where the words end too: "двайсет пети" is the 25th, as no text that was read has such a count of parts. A form that names no parts, as "сто пета", is an ordinal in each place.
+
+```python
+>>> read("хиляда и четвърти", "bg"), read("хиляда четвърти", "bg")
+([('хиляда и четвърти', '1004')], [('хиляда четвърти', '250')])
+>>> read("десет трети", "bg"), read("двайсет трети", "bg")
+([('десет трети', '10/3')], [('двайсет трети', '23')])
+```
+
+> Georgiev, "За някои колебания при употребата на съставни числителни" (2024), after Nitsolova 2023, p. 132: "съюзът и се поставя само пред последната единица, напр. сто двайсет и три"; on the ordinals: "При редните числителни не се наблюдава такова колебание (двайсет и първият, двайсет и вторият)"
+
 ## Bulgarian numbers with no noun
 
 The Bulgarian words for 1 and 2 change with the gender: "един", "една", "едно" and "два", "две", "две". With no `gender`, [`spell`](../writing-numbers.md) writes the neuter, the form of a number that counts nothing. For a number that counts something, pass the gender of the noun, also when the text leaves the noun out.

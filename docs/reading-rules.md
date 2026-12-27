@@ -127,7 +127,7 @@ Both fall back to a time when a clock word of the locale stands beside the digit
 
 Where the group mark is a space or a no-break space, a point before three digits reads no number: "1.500" in `fr-FR` or `fi` gives no mention. Where the decimal mark (`decimal_mark`) is the point, "1.500" reads 1.5.
 
-In a lexicon whose setting `space_groups` is true, a space group before a point and digits is one number, as in SI Brochure 5.4.4 ("43 279.168 29"): "1 234.5" reads 1234.5, "1 234.567" reads 1234.567 and "-1 234.5" reads -1234.5. Two group marks cannot both group thousands, so the point is the decimal. A locale's own group mark before a point decimal reads the same way, whether the mark is a space, a no-break space or an apostrophe: "1 234.5" in Finnish (a plain space, the Finnish lexicon mark) reads 1234.5. "10 123.5" in Russian (a no-break space) reads 10123.5. "1'234.5" in Swiss French reads 1234.5. Where a point is the group mark (Portuguese, German), a second point is no decimal mark, so "1.234.5" reads no number. Where the point is the group mark and no space group stands before it, a point and three digits stay a thousands mark: "1.500" reads 1500. A space group is one to three digits and a single space before the next group. In a lexicon with `space_groups` false, the space ends the number: "1 234.5" in `it` reads 1 and 234.5. So "em 2024 123.45 euros" reads 123.45, and "entre 10-123.5 kg" reads 123.5. A sign before the first group keeps the group, and a signed number continues no group ("12 -123.5" reads 12 and -123.5). A hyphen joins no group, so "120-160" reads 120 and 160.
+In every language a single space between groups of three digits makes one number when the last group is "000", because "000" alone is no number: it "27 000 abitanti" is 27000. A telephone number is no such number: digits after "+" ("+351 210 000 000"), digits with another number right before them, or a first group of three digits before another group than "000" with plain spaces ("800 123 000"). Any other group ("4 949") needs the setting `space_groups`, because the two numbers can be a type or a table: nl "BMW R 63 250 cc". In a lexicon whose setting `space_groups` is true, a space group before a point and digits is one number, as in SI Brochure 5.4.4 ("43 279.168 29"): "1 234.5" reads 1234.5, "1 234.567" reads 1234.567 and "-1 234.5" reads -1234.5. Two group marks cannot both group thousands, so the point is the decimal. A locale's own group mark before a point decimal reads the same way, whether the mark is a space, a no-break space or an apostrophe: "1 234.5" in Finnish (a plain space, the Finnish lexicon mark) reads 1234.5. "10 123.5" in Russian (a no-break space) reads 10123.5. "1'234.5" in Swiss French reads 1234.5. Where a point is the group mark (Portuguese, German), a second point is no decimal mark, so "1.234.5" reads no number. Where the point is the group mark and no space group stands before it, a point and three digits stay a thousands mark: "1.500" reads 1500. A space group is one to three digits and a single space before the next group. In a lexicon with `space_groups` false, the space ends the number: "1 234.5" in `it` reads 1 and 234.5. So "em 2024 123.45 euros" reads 123.45, and "entre 10-123.5 kg" reads 123.5. A sign before the first group keeps the group, and a signed number continues no group ("12 -123.5" reads 12 and -123.5). A hyphen joins no group, so "120-160" reads 120 and 160.
 
 ```python
 >>> read("Custa 1.5 milhões, e pi é 3.14159.", "pt-PT")
@@ -513,6 +513,19 @@ Each short word reads in the case of its source. In another case it reads only b
 Some forms of the source are not in the lexicon, because the text gives no sure reading: de "Bio" (also organic), el "εκ." (also centimetre) and "χιλ." (also millimetre), pt "tri" and tr "Tn" (also ton).
 
 > Unicode CLDR 47, the short compact decimals: en "0B", de "0 Mio.", ru "0 тыс.", it "0 Mln", pl "0 mln". Each entry of a lexicon names its own source.
+
+## A scale word that touches digits
+
+A full scale word reads the same with and without the space between it and the digits. A longer word that starts with the scale word does not read, and neither does a word with digits behind it.
+
+```python
+>>> read("70mila miliardi di dollari", "it")
+[('70mila miliardi', '70000000000000')]
+>>> read("62مليار دولار", "ar")
+[('62مليار', '62000000000')]
+>>> read("5millimetri", "it")
+[('5', '5')]
+```
 
 ## A fraction of a scale word
 

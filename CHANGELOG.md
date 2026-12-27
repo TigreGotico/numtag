@@ -1,5 +1,38 @@
 # Changelog
 
+## [5.4.10a1](https://github.com/TigreGotico/numtag/tree/5.4.10a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.10a1)
+
+**Merged pull requests:**
+
+- fix: a scale word behind digits is no longer lost \("70mila", "1.5 मिलियन", "$100 mrd"\) [\#1100](https://github.com/TigreGotico/numtag/pull/1100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.8a1](https://github.com/TigreGotico/numtag/tree/5.4.8a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.7a1...5.4.8a1)
+
+**Merged pull requests:**
+
+- fix\(bg\): a count and a plural part word with no "и" are a fraction \(\#744\) [\#1099](https://github.com/TigreGotico/numtag/pull/1099) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: a space before "000" groups digits in every language: "27 000" [\#1096](https://github.com/TigreGotico/numtag/pull/1096) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.7a1](https://github.com/TigreGotico/numtag/tree/5.4.7a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.6a1...5.4.7a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): the Arabic comma groups digits: "13،000" is 13000 [\#1097](https://github.com/TigreGotico/numtag/pull/1097) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.6a1](https://github.com/TigreGotico/numtag/tree/5.4.6a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.5a1...5.4.6a1)
+
+**Merged pull requests:**
+
+- fix: a year behind a slash is no denominator: "2011/2012" is 2011 and 2012 [\#1095](https://github.com/TigreGotico/numtag/pull/1095) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.5a1](https://github.com/TigreGotico/numtag/tree/5.4.5a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.4a1...5.4.5a1)
@@ -665,41 +698,21 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.28.0a1...4.29.0a1)
 
-**Merged pull requests:**
-
-- feat: write Arabic ordinals and cardinals up to 10^18, read a minus before the article [\#893](https://github.com/TigreGotico/numtag/pull/893) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.28.0a1](https://github.com/TigreGotico/numtag/tree/4.28.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.27.0a1...4.28.0a1)
-
-**Merged pull requests:**
-
-- feat: NumberMention.number, numbers\_to\_digits and Python numbers in spell [\#895](https://github.com/TigreGotico/numtag/pull/895) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.27.0a1](https://github.com/TigreGotico/numtag/tree/4.27.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.26.0a1...4.27.0a1)
 
-**Merged pull requests:**
-
-- feat: write Arabic fractions, and read the parts of a fraction over ten [\#889](https://github.com/TigreGotico/numtag/pull/889) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.26.0a1](https://github.com/TigreGotico/numtag/tree/4.26.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.25.0a1...4.26.0a1)
 
-**Merged pull requests:**
-
-- feat: write Croatian scientific notation, and «dvadeset jedna tisuća» for 21000 [\#891](https://github.com/TigreGotico/numtag/pull/891) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.25.0a1](https://github.com/TigreGotico/numtag/tree/4.25.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.24.0a1...4.25.0a1)
-
-**Merged pull requests:**
-
-- feat\(hr\): write the fraction denominators 11 to 20, the tens and 10^6, and the variant sesto [\#887](https://github.com/TigreGotico/numtag/pull/887) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.24.0a1](https://github.com/TigreGotico/numtag/tree/4.24.0a1) (2026-12-13)
 

@@ -29,6 +29,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Collectives](reading-rules.md#collectives)
 - [Halves of a scale noun](reading-rules.md#halves-of-a-scale-noun)
 - [A short scale word after digits](reading-rules.md#a-short-scale-word-after-digits)
+- [A scale word that touches digits](reading-rules.md#a-scale-word-that-touches-digits)
 - [A fraction of a scale word](reading-rules.md#a-fraction-of-a-scale-word)
 - [A scale noun with no count](reading-rules.md#a-scale-noun-with-no-count)
 
@@ -164,6 +165,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Counted hundreds nouns](languages/slavic.md#counted-hundreds-nouns)
 - [Serbian in two scripts](languages/slavic.md#serbian-in-two-scripts)
 - [The scale](languages/slavic.md#the-scale)
+- [Bulgarian: the joiner of an ordinal](languages/slavic.md#bulgarian-the-joiner-of-an-ordinal)
 - [Bulgarian numbers with no noun](languages/slavic.md#bulgarian-numbers-with-no-noun)
 - [Croatian "jedna stotina"](languages/slavic.md#croatian-jedna-stotina)
 - [Decimal digits before a part word](languages/slavic.md#decimal-digits-before-a-part-word)
