@@ -10,8 +10,9 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PAGE = DOCS / "rulings.md"
-#: The headings of a page of a language that name a list or a score and no rule.
-OTHER = {"Words", "Limits", "What the lexicon reads", "The settings", "Word lists", "Known defects", "Examples from the gold rows"}
+#: The headings of a page of a language that name a list, a score or a file and no rule.
+OTHER = {"Words", "Limits", "What the lexicon reads", "The settings", "Word lists", "Known defects", "Examples from the gold rows",
+         "Two lexicons, one grammar"}
 HEAD = """# Rulings
 
 <!-- agent-hint
@@ -22,7 +23,7 @@ verify: python scripts/rulings.py --check
 see: reading-rules.md, number-scale.md, languages/index.md
 -->
 
-A ruling is a decided reading of a number phrase. Each ruling has its rule, its examples and its source in one section, on the page of its language or on the page of the rules that hold in more than one language. This page links each section.
+A ruling is a decided reading of a number phrase. This page links each section that holds a reading rule. The rules of one language are on its page, and the rules that hold in more than one language are in [reading-rules.md](reading-rules.md).
 """
 FOOT = "\n---\n[← Where a number starts and ends](reading-rules.md) · [Home](index.md) · [Benchmarks →](benchmarks.md)\n"
 

@@ -21,7 +21,7 @@ Marwari has no fixed spelling, so one number has several words. The lexicon read
 | Scale words | "हजार" (10^3), "लाख" (10^5), "किरोड़" and "करोड़" (10^7), "अरब" (10^9) | Bahal 1964, 5.2.5, Swami for "हजार", and Lalas for "अरब". "करोड़" is the Hindi spelling |
 | Quarters and halves | "पाव" (1/4), "आधौ" (1/2), "पूणौ" (3/4), "सवा" (5/4), "डोढ" (3/2), "ढाई" (5/2), "सूटौ" (7/2), "ढचौ" (9/2) | Bahal 1964, 5.2.2 |
 | A half before a count | "साढा तीन" is 3.5 | the same |
-| Ordinals | "पैलौ", "दूजौ", "तीजौ", "चौथौ", then the cardinal and "मौ": "पांचमौ" is 5th, "इगियारमौ" is 11th | Bahal 1964, 5.2.3 |
+| Ordinals | "पैलौ", "दूजौ", "तीजौ", "चौथौ", then the cardinal and "मौ": "पांचमौ" is 5th, "इगियारमौ" is 11th. "छठौ" is 6th and "नमौ" is 9th | Bahal 1964, 5.2.3 |
 | Decimal and minus | "दसमलव", "ऋण" | Lalas for "दसमलव". "ऋण" is the Hindi word |
 
 Bahal 1964 is Kalicharan Bahal, *Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ*. Lalas is Sitaram Lalas, *Rājasthānī Sabad Kos* and *Rājasthānī-Hindī Saṅkṣipt Śabdakoś*. Swami is Narottamdas Swami, *Rājasthānī Vyākaraṇ*. In the lexicon file, a source that starts with "SILVER" marks a word that no saved Marwari text prints.

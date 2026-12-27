@@ -2163,10 +2163,18 @@ class Grammar:
             last_group_counts = by_place and len(run) > 1 and not run[-1].exponent
             # "soixante-dixième": a ten that takes a teen takes a teen ordinal
             teens = any(t.teens for t in self._readings(start - 1, "ten")) and bool(run)
+            # "20 first" is 20 and 1st, and "the 100 thousandth" is one ordinal; where a spaced count
+            # names parts, an article makes a part word the ordinal: fy "de 100 tredde" is 103rd, not 100/3
+            digits_before = prefix is not None and self.tokens[start - 1].is_digits and not (
+                self.lex.spaced_count_names_parts and self._after_article(i)
+                and (self._readings(start, "denominator") or any(t.glued for t in self.tokens[start + 1:start + 2])))
             for j in positions:
-                found += self._ordinal_words(j, run, run_parts + _joined(start, j),
-                                             scales=not by_place or (j == start and not last_group_counts),
-                                             teens=teens, one_is_fraction=one_is_fraction)
+                scales = not by_place or (j == start and not last_group_counts)
+                # a joiner between them joins: "100 and first" is 101st
+                if digits_before and j == start and not scales:
+                    continue
+                found += self._ordinal_words(j, run, run_parts + _joined(start, j), scales=scales, teens=teens,
+                                             one_is_fraction=one_is_fraction, only_scales=digits_before and j == start)
                 # nn "tusen og hundrede": the joiner that stands before a round hundred
                 if by_place and j != start and self.lex.joiner_before_round_hundred and run[-1].exponent >= THOUSAND \
                         and any(s.exponent == 2 for s in self._readings(j, "ordinal_scale")):
