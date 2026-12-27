@@ -163,6 +163,7 @@
    "value": [],
    "source": "Dutch has no such word in its numbers."
   },
+  "partitive": {"value": ["van", "der", "of", "in", "op", "uit", "onder", "boven", "tot", "met", "voor", "bij", "om", "door", "aan", "naar", "als", "dan", "die", "dat", "meer", "minder", "hoger", "lager", "groter", "kleiner", "sneller", "langer", "korter", "duurder", "goedkoper", "is", "zijn", "was", "waren", "werd", "werden", "wordt", "worden", "heeft", "hebben", "had", "hadden", "kan", "kunnen", "zal", "zullen", "moet", "moeten", "de", "het", "een", "deze", "dit", "seconde", "procent", "procentpunt", "deel", "graad", "liter", "deciliter", "centiliter", "milliliter", "meter", "centimeter", "millimeter", "kilometer", "gram", "kilo", "kilogram", "cent"], "source": "ANS 7.2.1 (Papers/Languages/Germanic/Dutch/ans-7.2.1-rangtelwoorden.html): \"Abraham Lincoln was de zestiende president\": before its noun the word is the ordinal. ANS 7.3 (Papers/Languages/Germanic/Dutch/ans-7.3-breukgetallen.html): \"een achtste liter slagroom\", \"Drie vierde van de leden\": before a unit of measure and before \"van\" it is the fraction. The other words of the list start no noun phrase after an adjective: prepositions, joiners, articles, comparisons and forms of \"zijn\", \"worden\" and \"hebben\"."},
   "half_unit": {
    "value": [],
    "source": "Dutch has no such word in its numbers."

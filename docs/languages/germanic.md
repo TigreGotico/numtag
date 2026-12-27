@@ -243,6 +243,19 @@ Dutch follows the same rule as West Frisian. An ordinal below a thousand is one 
 
 > e-ANS 7.2.1: "de honderdentiende verdieping", "zijn zevenhonderdelfde officiële wedstrijd", "duizend en tiende"
 
+## A Dutch ordinal after "een"
+
+After an article, a word that is both a part word and an ordinal takes its meaning from the word after it. Before its noun it is the ordinal: "een vijfde termijn" is a fifth term. Before "van", a comparison or a unit of measure it is the fraction: "een vijfde van de markt", "een derde meer", "een achtste liter". The fraction also stays at the end of the clause. The setting `partitive` has the words that keep the fraction. An ordinal read this way has the score 0.4, so a verb that the list does not have, as in "een derde profiteert", gives the ordinal at that score.
+
+```python
+>>> read('Er is nog een vierde oplossing.', 'nl')
+[('een', '1'), ('vierde', '4')]
+>>> read('een vijfde van de markt', 'nl'), read('een achtste liter slagroom', 'nl')
+([('een vijfde', '0.2')], [('een achtste', '0.125')])
+```
+
+> ANS 7.2.1: "Abraham Lincoln was de zestiende president". ANS 7.3: "een achtste liter slagroom", "Drie vierde van de leden"
+
 ## The scale
 
 Each lexicon sets its default scale from these sources. Pass `scale="long"` or `scale="short"` to read the large scale words in the other scale. Read [../number-scale.md](../number-scale.md).

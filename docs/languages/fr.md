@@ -249,6 +249,17 @@ The writer of each region keeps its own words: `spell("70", "fr-FR")` writes "so
 ['quatre-vingts', 'quatre-vingts', 'huitante']
 ```
 
+## An ordinal after "un"
+
+After an article, a word that is both a part word and an ordinal takes its meaning from the word after it. Before its noun it is the ordinal: "un sixième album" is a sixth album. Before "de" or a comparison it is the fraction: "un cinquième des dons". The fraction also stays at the end of the clause. The setting `partitive` has the words that keep the fraction. An ordinal read this way has the score 0.4, so a verb that the list does not have, as in "un cinquième refuse", gives the ordinal at that score.
+
+```python
+>>> read('enregistrer un sixième album', 'fr'), read('un cinquième des dons', 'fr')
+([('un', '1'), ('sixième', '6')], [('un cinquième', '0.2')])
+```
+
+> TLFi, «cinquième»: "Adj. numéral ordinal. Qui occupe le rang marqué par le nombre cinq"
+
 ## A count over an ordinal denominator
 
 A French denominator above ten is the ordinal. After a count above one, the plural ordinal gives the parts, so "trois vingt-cinquièmes" is 3/25. After "un", "une" or "1", the singular ordinal gives one part only when the words end there or punctuation follows, and this reading has the confidence 0.4. The words "le", "la" and "l" before an ordinal (the setting `ordinal_article`) and a noun after it keep the rank. The named denominators ("demi", "tiers", "quart", "dixième", "vingtième", "centième") keep their sure readings. Before "de", "un onzième" still reads as 1 and the 11th, which is a known gap (numtag#687).

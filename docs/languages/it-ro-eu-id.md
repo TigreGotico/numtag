@@ -52,6 +52,17 @@ A longer Italian ordinal is one word that ends in "-esimo" ("ventiduesimo", "cen
 
 > CLDR 48 RBNF it: "2: secondo;", "11: undicesimo;". Treccani, "Ordinali": "I primi dieci ordinali presentano una forma propria derivata dal latino: primo, secondo, terzo, quarto, quinto, sesto, settimo, ottavo, nono, decimo."
 
+## An Italian ordinal after "un"
+
+After an article, a word that is both a part word and an ordinal takes its meaning from the word after it. Before its noun it is the ordinal: "un terzo mandato" is a third term. Before "di", a comparison or an article it is the fraction: "un terzo della popolazione", "un terzo più grande". The fraction also stays at the end of the clause. The setting `partitive` has the words that keep the fraction. An ordinal read this way has the score 0.4, so a verb that the list does not have, as in "un terzo emigrò", gives the ordinal at that score.
+
+```python
+>>> read('per un terzo mandato', 'it'), read('un terzo della popolazione', 'it')
+([('un', '1'), ('terzo', '3')], [('un terzo', '1/3')])
+```
+
+> Treccani, Vocabolario, «tèrzo»: "Che, in una sequenza ordinata, occupa il posto corrispondente al numero tre"
+
 ## Examples from the gold rows
 
 ```python

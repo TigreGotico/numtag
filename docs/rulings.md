@@ -69,6 +69,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [A name before a large Roman numeral](languages/fr.md#a-name-before-a-large-roman-numeral)
 - [The group apostrophe in Swiss French](languages/fr.md#the-group-apostrophe-in-swiss-french)
 - [Regional words: "septante", "huitante", "octante", "nonante"](languages/fr.md#regional-words-septante-huitante-octante-nonante)
+- [An ordinal after "un"](languages/fr.md#an-ordinal-after-un)
 - [A count over an ordinal denominator](languages/fr.md#a-count-over-an-ordinal-denominator)
 - [The scale](languages/fr.md#the-scale)
 
@@ -76,6 +77,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 
 - [Tens and units](languages/it-ro-eu-id.md#tens-and-units)
 - [Italian ordinals from primo to nono](languages/it-ro-eu-id.md#italian-ordinals-from-primo-to-nono)
+- [An Italian ordinal after "un"](languages/it-ro-eu-id.md#an-italian-ordinal-after-un)
 - [Minus words that are no sign](languages/it-ro-eu-id.md#minus-words-that-are-no-sign)
 - [Basque ordinals with the article](languages/it-ro-eu-id.md#basque-ordinals-with-the-article)
 - [Basque numerals in a case](languages/it-ro-eu-id.md#basque-numerals-in-a-case)
@@ -99,6 +101,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Halves after a decimal, and half of a part](languages/germanic.md#halves-after-a-decimal-and-half-of-a-part)
 - [West Frisian fractions and ordinals](languages/germanic.md#west-frisian-fractions-and-ordinals)
 - [Dutch fractions and ordinals](languages/germanic.md#dutch-fractions-and-ordinals)
+- [A Dutch ordinal after "een"](languages/germanic.md#a-dutch-ordinal-after-een)
 - [The scale](languages/germanic.md#the-scale)
 - [Danish «og» after a scale word](languages/germanic.md#danish-og-after-a-scale-word)
 - [German part words with a glued count](languages/germanic.md#german-part-words-with-a-glued-count)
