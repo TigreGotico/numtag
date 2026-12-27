@@ -107,8 +107,7 @@ def test_the_half_of_an_albanian_scale_noun(text, value):
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1045: a money text that the short scale words miss, or a unit that they take")
 @pytest.mark.parametrize("text, lang, expected", [
-    ("£3 to 5m", "en", ["3", "5000000"]), ("$5 M", "en", ["5000000"]),
-    ("3BN dollars", "en", ["3000000000"]), ("3 bi de reais", "pt-BR", ["3000000000"]),
+    ("£3 to 5m", "en", ["3", "5000000"]), ("$3m to 5m", "en", ["3000000", "5000000"]),
     ("2 mil. pr. Kr.", "hr", ["2"]), ("2 mil. î.Hr.", "ro", ["2"]), ("55 Mn", "tr", ["55"]),
     ("R$ 999 Mi 9", "pt-BR", ["999", "9"]),
 ])

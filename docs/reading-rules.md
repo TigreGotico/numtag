@@ -482,15 +482,15 @@ A short scale word reads as the scale word that it names, and only right behind 
 [('20 тыс.', '20000')]
 ```
 
-A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits. A sign beside two numbers belongs to one: it belongs to the number that it touches, else to the number before it ("five € 3m cable" is 5 and 3).
+A short word that is also a unit needs a currency sign beside it: "m" is the metre, "k" is a distance and "tn" is a ton. A single letter after a sign must touch the digits, but for the capital "M": "$5 M" is 5000000 and "£3 m" is 3. A sign beside two numbers belongs to one: it belongs to the number that it touches, else to the number before it ("five € 3m cable" is 5 and 3).
 
-The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign. The crowns after a number count too: "kr", "Kč" and "korun". They can touch the short word, and they stay outside the number: sv "2 tkr" is 2000 and its text is "2 t".
+The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" and "3 M EUR". A code that is also a word in capitals ("TRY", "ALL", "ILS") is no sign. A name after the number counts too: "euro", "dollar", "pound", "dólares", "reais", "libras", "franc", "yen" and their plurals, "kr", "Kč" and "korun". "3.4m euros" is 3400000, and pt-BR "4,35 bi de euros" is 4350000000. The crowns can touch the short word, and they stay outside the number: sv "2 tkr" is 2000 and its text is "2 t".
 
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
 
 A hyphen and a word may follow the scale word of digits: "a $3bn-plus deal" is 3000000000, and de "10 Millionen-Euro-Projekt" is 10000000.
 
-Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000.
+Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000. This needs no currency: cs "3 mil. 200 tis." is 3200000.
 
 ```python
 >>> read("USD 3m", "en")
