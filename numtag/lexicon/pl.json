@@ -1,5 +1,5 @@
 {
-  "format_version": 51,
+  "format_version": 52,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF pl renders 10^9 as \"miliard\" and 10^12 as \"bilion\": Polish counts in the long scale. Wiktionary (en), \"bilion\": \"trillion\", 10^12."},
     "group_mark": {"value": " ", "source": "CLDR common/main/pl.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
@@ -34,6 +34,7 @@
     "fraction_of": {"value": [], "source": "Polish marks the counted noun by case, with no \"of\" word."},
     "denominator_particle": {"value": [], "source": "Polish has no particle like Portuguese \"avos\"."},
     "class_noun": {"value": [], "source": "Polish names no digit class with a singular noun after a collective."},
+    "digit_ending": {"value": ["stu", "sto", "tu", "cio", "ciu", "dno", "ro", "ch", "ech", "u", "ma"], "source": "Poradnia Językowa PWN, M. Bańko (Papers/Languages/Slavic/Polish/pwn_poradnia_6846_zapis_cyfrowy_liczebnikow.html): \"Czy można napisać 20-stu lub 20-tu?\", \"Tak pisano przed wojną, obecne przepisy jednak tego nie akceptują.\"; (Papers/Languages/Slavic/Polish/pwn_poradnia_10793_cyfrowo_slowny_zapis.html): \"1-dno , 4-ro , 2-ch , 6-cio\", \"4-ech\". The advice calls the endings wrong, and texts have them: OPUS has \"30-stu\", \"16-sto\", \"5-ma\". \"sto\", \"u\" and \"ma\" are the endings of \"dwudziestoma\", \"pięciu\" and \"pięcioma\" in the same way."},
     "half_unit": {"value": [], "source": "Wiktionary (en), \"pół\": \"half\", one of two: the half is its own word before the unit, read by the half role."},
     "abbreviation": {"value": [], "source": "No Polish number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/pl.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},
