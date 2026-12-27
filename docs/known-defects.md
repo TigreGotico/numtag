@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-357 strict xfails name 132 open issues.
+354 strict xfails name 132 open issues.
 
 ### acw
 
