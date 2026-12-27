@@ -31,6 +31,13 @@ The gold rows are in `tests/gold/lt.jsonl` and `tests/gold/lv.jsonl`. Each row h
 [('dešimt tūkstančių', '10000')]
 ```
 
+The ending "-ių" after digits is the end of the cardinal "penkių" and of an ordinal. Before a plural scale word that needs a count, it belongs to the count:
+
+```python
+>>> read('net 65-ių tūkstančių pėdų', 'lt'), read('65-ių metų', 'lt')
+([('65-ių tūkstančių', '65000')], [('65-ių', '65')])
+```
+
 ## Dates and years
 
 ```python

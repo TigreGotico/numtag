@@ -1,5 +1,5 @@
 {
-  "format_version": 52,
+  "format_version": 53,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF cs renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Czech counts in the long scale. Internetová jazyková příručka (ÚJČ AV ČR), \"bilion\": \"milion milionů\"."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tisíc třetin\" is 1000/3, as \"dvě třetiny\" is 2/3."},
