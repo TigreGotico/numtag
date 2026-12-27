@@ -16,7 +16,7 @@ import regen  # noqa: E402
 import writers_summary  # noqa: E402
 
 GENERATED = [
-    "tests/golden/readings.jsonl.gz",
+    *(str(p.relative_to(ROOT)) for p in (ROOT / "tests/golden/readings").glob("*.jsonl.gz")),
     "benchmarks/results.json",
     "docs/languages/index.md",
     *(f"numtag/lexicon/{p.stem}.json" for p in (ROOT / "numtag/lexicon").glob("*.json")
@@ -115,9 +115,9 @@ def test_regen_gives_the_languages_that_may_lose_rows_to_the_counting_steps(monk
         "scripts/language_table.py": ["--measure", "--allow-fewer", "am", "lb"]}
 
 
-@pytest.mark.parametrize("extra, stale", [(b"", []), (b"{}\n", ["tests/golden/readings.jsonl.gz"])])
+@pytest.mark.parametrize("extra, stale", [(b"", []), (b"{}\n", ["tests/golden/readings/en.jsonl.gz"])])
 def test_a_gz_file_is_stale_only_when_its_rows_differ(tmp_path, extra, stale):
-    golden = "tests/golden/readings.jsonl.gz"
+    golden = "tests/golden/readings/en.jsonl.gz"
     (tmp_path / "rows").write_bytes(gzip.decompress((ROOT / golden).read_bytes()) + extra)
     code = (f"import gzip; rows = open({str(tmp_path / 'rows')!r}, 'rb').read(); "
             f"open({golden!r}, 'wb').write(gzip.compress(rows, 1, mtime=0))")

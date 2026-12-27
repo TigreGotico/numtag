@@ -195,7 +195,7 @@ It runs the steps in the order of this table, and prints the number of changed f
 | `writer-blocks` | The `writer` block of each lexicon |
 | `allow-lists` | `tests/golden/onp-writers-allow/` |
 | `writers-summary` | `benchmarks/writers_summary.json` |
-| `golden-readings` | `tests/golden/readings.jsonl.gz` |
+| `golden-readings` | `tests/golden/readings/`, one file for each language |
 | `language-table` | `benchmarks/results.json` and `docs/languages/index.md` |
 | `roundtrip` | `benchmarks/roundtrip.json` and `docs/round-trip.md` |
 | `figures` | The figures of `docs/img/`, and the sentences of the pages of `docs/` that hold their numbers. Without matplotlib, it writes the JSON data and not the PNG files. |

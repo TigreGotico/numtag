@@ -75,7 +75,7 @@ STEPS = [
     ("allow-lists", allow_commands(), allow_commands(True), ["tests/golden/onp-writers-allow/*.json"]),
     ("writers-summary", [[PY, "scripts/writers_summary.py"]], [[PY, "scripts/writers_summary.py", "--check"]],
      ["benchmarks/writers_summary.json"]),
-    ("golden-readings", [[PY, "tests/golden.py"]], None, ["tests/golden/readings.jsonl.gz"]),
+    ("golden-readings", [[PY, "tests/golden.py"]], None, ["tests/golden/readings/*.jsonl.gz"]),
     ("language-table", [[PY, "scripts/language_table.py", "--measure"]], None,
      ["benchmarks/results.json", "docs/languages/index.md"]),
     ("roundtrip", [[PY, "scripts/roundtrip.py"]], [[PY, "scripts/roundtrip.py", "--check"]],
