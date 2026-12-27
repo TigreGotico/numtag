@@ -488,7 +488,7 @@ The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" 
 
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
 
-A hyphen and a word may follow the scale word of digits: "a $3bn-plus deal" is 3000000000, and de "10 Millionen-Euro-Projekt" is 10000000.
+A hyphen and a word may follow the scale word of digits when it is a million or more, or a short word beside a currency: "a $3bn-plus deal" is 3000000000, and de "10 Millionen-Euro-Projekt" is 10000000. A year stays alone: "in 2008 million-dollar homes" is 2008.
 
 Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000.
 
