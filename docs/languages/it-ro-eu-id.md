@@ -159,6 +159,8 @@ Romanian, long scale:
 
 > [...] DEX '09, "bilion": "Număr egal cu o mie de miliarde sau (în unele țări) cu un miliard." [...]
 
+The dictionaries disagree on "trilion". DEX '98 and DEX '09 define it as "Unitate formată dintr-un miliard de miliarde." (10^18). MDA2, NODEX, DN and MDN '00 have 10^12 as their first or only sense, and DOOM 3 gives both values and marks the word as rare. numtag reads and writes 10^18, as DEX '09 and the spelling rules of CLDR do. The number format of CLDR uses "trilioane" for 10^12, so "2 trilioane" from a program can mean 2 × 10^12. Pass `scale="short"` for such a text: "2 trilioane" is then 2 × 10^12.
+
 Basque, long scale:
 
 > Euskaltzaindia, 203. araua, EBO (VI), "Zenbakizko adierazpenak": "Euskaraz, eskala luzea erabiltzen da, gaztelaniaz eta frantsesez bezala."
