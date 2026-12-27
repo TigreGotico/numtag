@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `50`. Required. |
+| `format_version` | The integer `51`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 50. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 51. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -204,7 +204,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `ordinal_particle_after_noun` | no | A word of the kind of `ordinal_particle` that also stands before an amount. It makes an ordinal only after a word of `ordinal_noun`, or with no word before it ("nyumba ya nne" is the fourth house, "zaidi ya nne" more than four). A number of 1000 or more is a price or a year, and no ordinal. | sw: `["ya"]` |
 | `ordinal_suffix_mark` | no | Marks that may stand between digits and an ordinal suffix. They join the `ordinal_suffix_marks` setting. | ru: `["-"]` |
 | `part_noun` | no | A noun that makes the ordinal before it a fraction ("a décima parte"). | pt-PT: `["parte", "partes"]` |
-| `partitive` | no | A word after an article and a word that is both a denominator and an ordinal that keeps the fraction ("um quinto do bolo"). Any other word there makes the ordinal. An empty list always reads the fraction. | pt-PT: `["de", "do", "da"]` |
+| `partitive` | no | A word after an article and a word that is both a denominator and an ordinal that keeps the fraction ("um quinto do bolo"). Any other word there makes the ordinal. An empty list always reads the fraction. With `whole_count_before_part`, such a word directly after the part word also keeps a count of 100 or more apart: "ألفين ثلث منهم" is 2000 and a third of them. | pt-PT: `["de", "do", "da"]` |
 | `percent_before` | no | Percent words that stand before the number (tr "yüzde"). The number after one is the amount, with no homograph score. | tr: `["yüzde"]` |
 | `percent_phrase` | no | Phrases whose last word is the percent sign after a number ("per cent"). | fr-FR: `["pour cent"]` |
 | `period_ordinal_before` | no | A word before digits that makes their period an ordinal mark ("zum 1000. Mal"). | de: `["der", "die", "das"]` |

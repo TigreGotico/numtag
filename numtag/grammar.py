@@ -1819,7 +1819,13 @@ class Grammar:
         if self.lex.zero_counts_parts:
             # zero before a part word counts parts only where the words end: "صفر سوم فروردین" is an hour and a day
             found[uncounted:] = [p for p in found[uncounted:] if not p.value.is_zero() or self._ends_part(p.end)]
-        return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
+        if self.lex.whole_count_before_part:
+            found += self._zero_and_thousand_parts(i)
+            # "حوالي ألفين ثلث منهم" is about 2000, and a third of them; "مئة و|خمسون ثلث منهم" is 150 and a third
+            least = Rational("11" if self._is_word(i - 1, self.lex.joiners) else "100")
+            found = [p for p in found if not (self._is_word(p.end, self.lex.partitives) and p.parts[0][0] == Role.COUNT
+                                              and not _less(p.parts[0][3], least))]
+        return found
 
     def _zero_and_thousand_parts(self, i: int, sure: bool = True) -> list[Parse]:
         """A count of zero, or of a thousand or more, written in

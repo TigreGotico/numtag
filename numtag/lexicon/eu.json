@@ -1,5 +1,5 @@
 {
-  "format_version": 50,
+  "format_version": 51,
   "settings": {
     "scale": {"value": "long", "source": "Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\": \"Euskaraz, eskala luzea erabiltzen da, gaztelaniaz eta frantsesez bezala.\""},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"mila heren\" is 1000/3, as \"bi heren\" is 2/3."},

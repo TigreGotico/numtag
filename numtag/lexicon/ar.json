@@ -1,5 +1,5 @@
 {
-  "format_version": 50,
+  "format_version": 51,
   "settings": {
     "scale": {
       "value": "short",
@@ -108,6 +108,19 @@
     }
   },
   "words": {
+    "partitive": {
+      "value": [
+        "من",
+        "منه",
+        "منها",
+        "منهم",
+        "منهن",
+        "منهما",
+        "منكم",
+        "منا"
+      ],
+      "source": "en.wiktionary \"من\" oldid 96658082: \"having partitive effect: of, some of, parts of, one of\", and its inflection table. A part word before it is a part of something, so in \"حوالي ألفين ثلث منهم نساء\" the count stands apart."
+    },
     "partitive_cue": {
       "value": [
         "سنة",

@@ -68,6 +68,24 @@ def test_the_levantine_teens_count_the_thousands(teen, value):
     assert [(t, Fraction(v)) for t, v in read(text, "apc")] == [(text, Fraction(value * 1000, 3))]
 
 
+@pytest.mark.parametrize("lang", LECTS)
+@pytest.mark.parametrize("text, expected", [
+    ("حوالي ألفين ثلث منهم نساء", [("ألفين", "2000"), ("ثلث", "1/3")]),
+    ("ألفين ثلث من الناس", [("ألفين", "2000"), ("ثلث", "1/3")]),
+    ("ألفين وثلاثمئة ثلث منهم", [("ألفين وثلاثمئة", "2300"), ("ثلث", "1/3")]),
+    ("ألف ربع منها", [("ألف", "1000"), ("ربع", "0.25")]),
+    ("ألف سدس منهم", [("ألف", "1000"), ("سدس", "1/6")]),
+    ("مئة ثلث منهم", [("مئة", "100"), ("ثلث", "1/3")]),
+    ("مئة وخمسين ثلث منهم", [("مئة وخمسين", "150"), ("ثلث", "1/3")]),
+    ("ألف وثلاثين سدس منهم", [("ألف وثلاثين", "1030"), ("سدس", "1/6")]),
+    # a small count counts the parts
+    ("ألف وثلاثة أرباع منهم", [("ألف وثلاثة أرباع", "1000.75")]),
+    ("ثلاثة أرباع من السكان", [("ثلاثة أرباع", "0.75")]),
+])
+def test_a_part_of_something_takes_no_count_of_a_hundred_or_more(lang, text, expected):
+    assert read(text, lang) == expected
+
+
 def test_a_joined_count_of_quarters_has_a_low_confidence():
     mention, = tag_numbers("ألفان وثلاث مئة ربع", "ar")
     assert (mention.text, mention.value, mention.confidence) == ("ألفان وثلاث مئة ربع", "575", 0.4)

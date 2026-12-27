@@ -323,7 +323,7 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 
 Arabic and its lects read a count of a thousand or more as the count of the parts ([A count of zero or of a thousand before a part word](uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word)). "ألفان وثلاث مئة ثلث" is 2300/3. A last count below the parts stays a mixed number: "ألف وثلاثة أرباع" is 1000 and three quarters, and "مليون ونصف" is one and a half million.
 
-"ربع" is also a common noun, so the reading of a count with it has a low confidence, and "ألف ربع" stays two numbers. After "سنة", "عام" or "من" the count is a year or the whole. A dual such as "ثلثان" is two thirds and takes no count.
+"ربع" is also a common noun, so the reading of a count with it has a low confidence, and "ألف ربع" stays two numbers. After "سنة", "عام" or "من" the count is a year or the whole. A dual such as "ثلثان" is two thirds and takes no count. A part word with "من", "منهم" or another form of "من" after it is a part of something, so a count of 100 or more before it stands apart. "ثلاثة أرباع من" stays three quarters.
 
 ```python
 >>> read("ألفان وثلاث مئة ثلث", "ar"), read("خمسة آلاف سدس", "ar")
@@ -332,9 +332,13 @@ Arabic and its lects read a count of a thousand or more as the count of the part
 ([('ألف وثلاثة أرباع', '1000.75')], [('مليون ونصف', '1500000')])
 >>> read("سنة ألفين ثلث السكان", "ar")
 [('ألفين', '2000'), ('ثلث', '1/3')]
+>>> read("حوالي ألفين ثلث منهم نساء", "ar")
+[('ألفين', '2000'), ('ثلث', '1/3')]
 ```
 
 > Wright, A Grammar of the Arabic Language, vol. 1 (1896), §319 and §326: a counted noun is singular after 11 and more ("أحد عشر ربع"), and a part word is a counted noun. SILVER: the count of a thousand or more before a part word has no saved source.
+>
+> en.wiktionary "من" oldid 96658082: "having partitive effect: of, some of, parts of, one of".
 
 ## Greek: a count before a part word of two words
 
