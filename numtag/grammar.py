@@ -1536,6 +1536,8 @@ class Grammar:
         if whole_noun:
             starts += self._after_joiner(last.end + 1, Joiner.REQUIRED)
         for j in starts:
+            if j >= len(self.tokens):  # "fem og": the text ends with the joiner
+                continue
             # digits take no part without the joiner ("tiga dua-pertiga" is 11/3)
             if j == last.end and self.tokens[j - 1].is_digits:
                 continue
@@ -1551,7 +1553,7 @@ class Grammar:
             lone = self._lone_glued_denominator(j)
             fractions = self.fractions(j)
             start = run[0].start
-            if j < len(self.tokens) and self.tokens[j].glued:
+            if self.tokens[j].glued:
                 # "achthundertzwei|undvierzig Siebtel": the count goes on in the word and is over the parts,
                 # also after a whole part: fy "hûndert en trije|entweintich fjirde" is 100 and 23/4
                 word = j
