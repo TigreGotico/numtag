@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.15a1](https://github.com/TigreGotico/numtag/tree/5.4.15a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.14a1...5.4.15a1)
+
+**Merged pull requests:**
+
+- fix\(pl\): a case ending behind digits is no number \("30-stu" is 30\) [\#1108](https://github.com/TigreGotico/numtag/pull/1108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.14a1](https://github.com/TigreGotico/numtag/tree/5.4.14a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.13a1...5.4.14a1)
@@ -689,10 +697,6 @@
 ## [4.32.1a1](https://github.com/TigreGotico/numtag/tree/4.32.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.0a1...4.32.1a1)
-
-**Merged pull requests:**
-
-- fix\(ar\): weekday names after «يوم» are no numbers \(\#413\) [\#929](https://github.com/TigreGotico/numtag/pull/929) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.32.0a1](https://github.com/TigreGotico/numtag/tree/4.32.0a1) (2026-12-16)
 
