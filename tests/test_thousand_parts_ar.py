@@ -1,0 +1,73 @@
+"""Arabic and its lects: a count of a thousand or more before a part word.
+
+Expected values by hand: "ألفان وثلاث مئة" is 2300 and "ثلث" a third, so the parts are 2300/3. A counted noun is singular
+after 11 and more and plural after 3 to 10 (Wright 1896, §319 and §326).
+"""
+from fractions import Fraction
+
+import pytest
+
+from numtag import spell, tag_numbers
+
+LECTS = ("ar", "acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz")
+
+
+def read(text, lang="ar"):
+    return [(m.text, m.value) for m in tag_numbers(text, lang)]
+
+
+@pytest.mark.parametrize("lang", LECTS)
+@pytest.mark.parametrize("parts", (3, 6, 7, 9))
+def test_the_written_fraction_reads_back(lang, parts):
+    for count in (1000, 1100, 2300, 5000, 12000, 21000, 120700, 920700, 1000000):
+        text = spell(f"{count}/{parts}", lang)[0].text
+        assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, parts))]
+
+
+@pytest.mark.parametrize("text, value", [
+    ("ألف ثلث", "1000/3"), ("ألفان وثلاث مئة ثلث", "2300/3"), ("خمسة عشر ألف سدس", "2500"),
+    ("ألف وعشرة أخماس", "202"), ("ألفان وثلاثة أثلاث", "2003/3"), ("مليار ثلث", "1000000000/3"), ("صفر ثلث", "0"),
+])
+def test_the_count_is_over_the_parts(text, value):
+    assert read(text) == [(text, value)]
+
+
+@pytest.mark.parametrize("text, lang, value", [
+    ("ألفان وربع", "ar", "2000.25"), ("ألف وثلاثة أرباع", "ar", "1000.75"), ("ثلاث مئة وربع", "ar", "300.25"),
+    ("ألفان وثلاثة أخماس", "ar", "2000.6"), ("ألف وثلث", "ar", "3001/3"), ("ألفان وثلثان", "ar", "6002/3"),
+    ("مليون ونصف", "ar", "1500000"), ("ألف ونصف", "ar", "1500"), ("مليون وثلث", "ar", "3000001/3"),
+    ("ألفين وربع", "arz", "2000.25"), ("ألفين وتلاتة أرباع", "arz", "2000.75"), ("ألفين وربع", "apc", "2000.25"),
+])
+def test_a_mixed_number_stays(text, lang, value):
+    assert read(text, lang) == [(text, value)]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("في سنة ألفين ربع السكان", [("ألفين", "2000"), ("ربع", "0.25")]),
+    ("سنة ألفين ثلث السكان", [("ألفين", "2000"), ("ثلث", "1/3")]),
+    ("بعام ألفين ثلث السكان", [("ألفين", "2000"), ("ثلث", "1/3")]),
+    ("من ألفين ثلث للأول", [("ألفين", "2000"), ("ثلث", "1/3"), ("للأول", "1")]),
+    ("ألفان، ثلث منهم", [("ألفان", "2000"), ("ثلث", "1/3")]),
+    ("حضر ألف شخص ثلثهم نساء", [("ألف", "1000")]),
+    ("ألفان ثلثان", [("ألفان", "2000"), ("ثلثان", "2/3")]),
+    # "ربع" is also a noun: a thousand quarters are things
+    ("ألف ربع دينار", [("ألف", "1000"), ("ربع", "0.25")]),
+    ("ثلاثة آلاف ربع كيلو", [("ثلاثة آلاف", "3000"), ("ربع", "0.25")]),
+    ("ألفان وخمس مئة نصف كيلو", [("ألفان وخمس مئة", "2500"), ("نصف", "0.5")]),
+    ("الساعة الثانية وربع", [("الثانية", "2"), ("ربع", "0.25")]),
+    ("ربع ساعة", [("ربع", "0.25")]), ("ربع مليون", [("ربع", "0.25"), ("مليون", "1000000")]),
+    ("السعر ألف ونصف", [("ألف ونصف", "1500")]), ("الثمن ألفان إلا ربع", [("ألفان", "2000"), ("ربع", "0.25")]),
+])
+def test_ordinary_text_keeps_its_numbers(text, expected):
+    assert read(text) == expected
+
+
+@pytest.mark.parametrize("teen, value", [("حدعشر", 11), ("تلتعشر", 13), ("ثلاتعشر", 13), ("ثلاتعش", 13), ("خمستعشر", 15), ("تسعتعشر", 19)])
+def test_the_levantine_teens_count_the_thousands(teen, value):
+    text = f"{teen} ألف ثلث"
+    assert [(t, Fraction(v)) for t, v in read(text, "apc")] == [(text, Fraction(value * 1000, 3))]
+
+
+def test_a_joined_count_of_quarters_has_a_low_confidence():
+    mention, = tag_numbers("ألفان وثلاث مئة ربع", "ar")
+    assert (mention.text, mention.value, mention.confidence) == ("ألفان وثلاث مئة ربع", "575", 0.4)

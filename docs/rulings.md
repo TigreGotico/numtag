@@ -121,6 +121,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Arabic: the article before a two-letter number word](languages/el-ar-he-fa-kab.md#arabic-the-article-before-a-two-letter-number-word)
 - [Arabic: group words and an ordinal](languages/el-ar-he-fa-kab.md#arabic-group-words-and-an-ordinal)
 - [Arabic: weekday names](languages/el-ar-he-fa-kab.md#arabic-weekday-names)
+- [Arabic: a count of a thousand before a part word](languages/el-ar-he-fa-kab.md#arabic-a-count-of-a-thousand-before-a-part-word)
 - [Greek: a count before a part word of two words](languages/el-ar-he-fa-kab.md#greek-a-count-before-a-part-word-of-two-words)
 - [Hebrew scale words, ordinals above ten and fractions over ten](languages/el-ar-he-fa-kab.md#hebrew-scale-words-ordinals-above-ten-and-fractions-over-ten)
 
