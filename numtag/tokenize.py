@@ -38,6 +38,15 @@ _APOSTROPHES = str.maketrans({"\u2019": "'", "\u02bc": "'"})
 # The hyphen-minus and the minus sign that start a signed digit string.
 SIGNS = "-\u2212"
 
+# The characters of the Unicode category Sc, as a class of a pattern: "$", "£", "€".
+CURRENCY_SIGNS = (r"$\u00a2-\u00a5\u058f\u060b\u07fe\u07ff\u09f2\u09f3\u09fb\u0af1\u0bf9\u0e3f\u17db"
+                  r"\u20a0-\u20c0\ua838\ufdfc\ufe69\uff04\uffe0\uffe1\uffe5\uffe6\U00011fdd-\U00011fe0\U0001e2ff\U0001ecb0")
+
+# A lone point starts a number after a currency sign, "$.50" or "$-.50", but not after a price: "5€.50". A comma there
+# can stand between two prices: de "5 €,6 €".
+_AFTER_CURRENCY = (rf"(?:(?<=[{CURRENCY_SIGNS}])(?<!\d[{CURRENCY_SIGNS}])"
+                   rf"|(?<=[{CURRENCY_SIGNS}][{SIGNS}])(?<!\d[{CURRENCY_SIGNS}][{SIGNS}]))")
+
 # The slash of a digit fraction, and the fraction slash of "1\u20442".
 SLASHES = ("/", "\u2044")
 
@@ -141,7 +150,8 @@ def _silent_wide_run(run: re.Match) -> str:
 def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     """The pattern of a digit string or a word. A digit string keeps its group and decimal marks ("1.000.000,5"). A
     minus sign or a lone mark belongs to it only at the start of a word ("-5",
-    ".5" and "-.5", not "5-7" or "...5"). The pattern takes digits of every script,
+    ".5" and "-.5", not "5-7" or "...5"), and a lone point after a currency sign
+    too ("$.5"). The pattern takes digits of every script,
     so that a run with a digit the language does not read ("٣", "１２") is
     found whole and then dropped. A soft hyphen between letters stays in
     the word, and so does an apostrophe of ``word_apostrophes`` ("п'ять"). A group mark
@@ -180,7 +190,7 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
     if group_forms:
         # another form of the mark joins only a group of three: "1’234", not "9’58"
         joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}]))?\d+(?:{joined})*)"
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?\d+(?:{joined})*)"
                       rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 

@@ -84,6 +84,8 @@ These texts give a wrong number with the full confidence. A row with an issue is
 |---|---|---|
 | A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
 | A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
+| A minus beside a currency sign: "-$5", "minus $5", "$-5" ([#1078](https://github.com/TigreGotico/numtag/issues/1078)) | 5, with no sign. The dash of "5 €-6 €" and "7.50 €-10 €" is the dash of a range, and those texts must stay positive | Look for a minus beside the currency sign, or write "$ -5" |
+| No space between a sentence that ends in a currency sign and a number: "It costs 5 €.50 people paid it." | 5 and 0.5, because the text looks the same as "$.50" | Put the space back before you call `tag_numbers` |
 | A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
 | "And" and a fraction character after a thousand or a million: ar "مليون و½", "ألفين و½" | Two numbers, 1000000 and 0.5, because the text can mean 1500000 | Write the half in words: "مليون ونصف" is 1500000 |
