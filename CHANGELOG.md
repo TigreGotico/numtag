@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.2a1](https://github.com/TigreGotico/numtag/tree/5.3.2a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.1a1...5.3.2a1)
+
+**Merged pull requests:**
+
+- fix\(nl\): read "vijftien honderdste" as 15/100 and "twintig derde" as 20/3 \(\#670, \#1054\) [\#1060](https://github.com/TigreGotico/numtag/pull/1060) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.1a1](https://github.com/TigreGotico/numtag/tree/5.3.1a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.0a1...5.3.1a1)
@@ -707,10 +715,6 @@
 ## [4.19.1a1](https://github.com/TigreGotico/numtag/tree/4.19.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.0a1...4.19.1a1)
-
-**Merged pull requests:**
-
-- fix\(he\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#833](https://github.com/TigreGotico/numtag/pull/833) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.0a1](https://github.com/TigreGotico/numtag/tree/4.19.0a1) (2026-12-12)
 
