@@ -79,12 +79,6 @@ def test_hu_a_count_before_a_part_word_is_a_fraction(text, value):
     assert words(text, "hu") == [(text, value)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a thousand that is a number alone takes the denominator as its count")
-@pytest.mark.parametrize("text, lang", [("1/2 tausend Euro", "de"), ("1/2 mil euros", "es")])
-def test_half_a_thousand_after_a_slash_fraction(text, lang):
-    assert values(text, lang) == ["500"]
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a bare m after a count of people or things is a million")
 @pytest.mark.parametrize("text, value", [("Unicef has warned 1.4m children could starve to death this year.", "1400000"),
                                          ("Some cruise ships emit as much particulate matter as 1m cars.", "1000000")])

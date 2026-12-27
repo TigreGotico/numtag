@@ -59,8 +59,16 @@ def test_a_sign_or_a_minus_word_covers_the_fraction(text, lang, found):
     ("$2½bn", "en", [("2½bn", "2500000000")]), ("£½m", "en", [("½m", "500000")]), ("£2½m", "en", [("2½m", "2500000")]),
     ("2½ Mio. Euro", "de", [("2½ Mio.", "2500000")]), ("1½ million d'euros", "fr", [("1½ million", "1500000")]),
     ("½億円", "ja", [("½億", "50000000")]),
-    # metres, and a thousand that is a number alone
-    ("2½m", "en", [("2½", "2.5")]), ("½ mil personas", "es", [("½", "0.5"), ("mil", "1000")]),
+    ("½ mil personas", "es", [("½ mil", "500")]), ("2½万人", "ja", [("2½万", "25000")]), ("½ लाख", "hi", [("½ लाख", "50000")]), ("2½ लाख", "hi", [("2½ लाख", "250000")]),
+    ("2½万円", "ja", [("2½万", "25000")]), ("2½ Tausend", "de", [("2½ Tausend", "2500")]),
+    ("2½ mil millones", "es", [("2½ mil millones", "2500000000")]),
+    # metres, and a thousand that starts a longer number
+    ("2½m", "en", [("2½", "2.5")]), ("½ mil doscientos", "es", [("½", "0.5"), ("mil doscientos", "1200")]),
+    # a million has a count, so the words after it are a number of their own
+    ("½ миллиона два раза", "ru", [("½ миллиона", "500000"), ("два", "2")]), ("2½ miliona dwa lata temu", "pl", [("2½ miliona", "2500000"), ("dwa", "2")]),
+    ("2½ milyon bir yılda", "tr", [("2½ milyon", "2500000"), ("bir", "1")]), ("2½亿一年", "zh", [("2½亿", "250000000"), ("一", "1")]),
+    ("½億五千万円", "ja", [("½億", "50000000"), ("五千万", "50000000")]), ("½ миллиона 2 1/2 часа", "ru", [("½ миллиона", "500000"), ("2 1/2", "2.5")]),
+    ("½ миллиона 3/4 часа", "ru", [("½ миллиона", "500000"), ("3/4", "0.75")]),
 ])
 def test_a_scale_word_after_it(text, lang, found):
     assert values(text, lang) == found

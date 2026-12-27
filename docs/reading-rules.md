@@ -184,7 +184,7 @@ A multiplier after a decimal multiplies it, as a scale word does. A decimal in d
 
 > Wikipedia, "English numerals": a decimal is read "as a cardinal number, followed by", then "point", "and then by the digits of the fractional part". 1.2 million is "one point two million".
 
-A mark of the lexicon setting `lone_decimal_mark` right before the first digit is a decimal mark, because a group mark stands only between digits. A currency sign can stand before the mark: "$.50" is 0.5. After a price it does not start a number: "5€.50" is 5 and 50. An ellipsis is not a decimal mark. A lexicon whose list is empty or lacks the mark reads the digits alone: ",5" in `el` and ".5" in `de` read 5.
+A mark of the lexicon setting `lone_decimal_mark` right before the first digit is a decimal mark, because a group mark stands only between digits. A currency sign can stand before a point: "$.50" is 0.5. After a price the point does not start a number: "5€.50" is 5 and 50. A comma after a currency sign starts none, because it can stand between two prices: de "5 €,6 €". An ellipsis is not a decimal mark. A lexicon whose list is empty or lacks the mark reads the digits alone: ",5" in `el` and ".5" in `de` read 5.
 
 ```python
 >>> read("A taxa é de ,5 por cento e o resto ...5.", "pt-PT")
