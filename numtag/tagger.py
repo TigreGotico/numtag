@@ -242,14 +242,21 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
                               or any(m is None or m.kind != Kind.CARDINAL for m in terms_read)):
             continue
         behind_number = character and _is_digit(original[:top.start][-1:])
-        spaced = top.gap != "" and not top.gap.strip(" \u00a0\u202f")
-        whole = by_end.get(tokens[first_term - 1].end) \
-            if first_term and (spaced or character and top.gap == "") and not (signed or after_slash[first_term - 1]) else None
+        # the joiner is glued to the character, or has a hyphen: ar "3 و½", he "3 ו-½"
+        joiner = tokens[first_term - 1] if character and first_term and top.gap in ("", "-", "\u05be") \
+            and tokens[first_term - 1].norm in lexicon.script.joiner_prefixes else None
+        gap, last = (joiner.gap, first_term - 2) if joiner else (top.gap, first_term - 1)
+        spaced = gap != "" and not gap.strip(" \u00a0\u202f")
+        whole = by_end.get(tokens[last].end) if last >= 0 and (spaced or character and not joiner and gap == "") \
+            and not (signed or after_slash[last]) else None
         # Four digits with no group mark are mostly a year: "In 2023 1/3 of
         # adults", "minus 2023 1/2".
-        year = tokens[first_term - 1].latin.lstrip(SIGNS)
+        year = tokens[last].latin.lstrip(SIGNS)
         if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (spaced and len(year) == 4 and year.isdigit())
                       or scale_word and any(p.role == Role.SCALE for p in whole.parts)):
+            whole = None
+        # "مليون ونصف" is 1500000, so "مليون و½" is no sure 1000000.5
+        if joiner and whole and whole.parts[-1].role == Role.SCALE:
             whole = None
         if behind_number and not whole or character and _is_digit(original[top.end:top.end + 1]):
             continue
@@ -268,6 +275,8 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
                 value = -value
             first, gender, scale = whole.char_span[0], whole.gender, whole.number_scale
             form = Form.DIGITS if whole.form == Form.DIGITS else Form.MIXED
+            if joiner:
+                parts = (Part(Role.JOINER, (joiner.start, joiner.end), original[joiner.start:joiner.end]),) + parts
             parts = whole.parts + parts
             consumed.add(whole.char_span)
         consumed.update(m.char_span for m in terms_read)

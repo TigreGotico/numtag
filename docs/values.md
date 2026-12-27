@@ -75,6 +75,15 @@ A Unicode fraction character ("½", "¾", "⅔") is a fraction in digits too, an
 [('2½ million', '2500000'), ('minus ½', '-0.5')]
 ```
 
+In Arabic and Hebrew, "and" is a letter glued to the character, and the two numbers are one. A thousand or a million before it stays apart, because "مليون ونصف" ("a million and a half") is 1500000 and not 1000000.5.
+
+```python
+>>> [(m.text, m.value) for m in tag_numbers("ثلاثة و¾", "ar")], [(m.text, m.value) for m in tag_numbers("3 ו½", "he")]
+([('ثلاثة و¾', '3.75')], [('3 ו½', '3.5')])
+>>> [(m.text, m.value) for m in tag_numbers("مليون و½", "ar")]
+[('مليون', '1000000'), ('½', '0.5')]
+```
+
 The characters are U+00BC to U+00BE and U+2150 to U+215E. One that touches a letter before it or a digit after it ("n½", "½5") is part of a code and gives nothing.
 
 The fraction slash (U+2044) reads as the slash when the numerator has one digit: "2 1⁄2" is 2.5. With two digits or more it gives two numbers, because a program that normalises text (NFKC) writes "2½" as "21⁄2".
