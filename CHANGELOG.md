@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.1a1](https://github.com/TigreGotico/numtag/tree/5.4.1a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.0a1...5.4.1a1)
+
+**Merged pull requests:**
+
+- fix: a fraction counts each scale word after it: "1/2 mil" is 500 [\#1080](https://github.com/TigreGotico/numtag/pull/1080) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.0a1](https://github.com/TigreGotico/numtag/tree/5.4.0a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.10a1...5.4.0a1)
@@ -707,10 +715,6 @@
 ## [4.20.3a1](https://github.com/TigreGotico/numtag/tree/4.20.3a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.2a1...4.20.3a1)
-
-**Merged pull requests:**
-
-- fix\(en\): the ordinal of a round power has no count and reads back [\#874](https://github.com/TigreGotico/numtag/pull/874) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.20.2a1](https://github.com/TigreGotico/numtag/tree/4.20.2a1) (2026-12-13)
 
