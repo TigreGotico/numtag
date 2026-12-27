@@ -30,6 +30,10 @@
       "value": true,
       "source": "Wright, A Grammar of the Arabic Language, vol. 1 (1896), §319 and §326: a counted noun is singular after 11 and more (\"أحد عشر ربع\"), and a part word is a counted noun. SILVER: the count of a thousand or more before a part word has no saved source"
     },
+    "part_word_ends_phrase": {
+      "value": true,
+      "source": "Wright, A Grammar of the Arabic Language, vol. 1 (1896), §336, p. 264: \"نصف العشر\" is 1/20, so a noun after a part word is the whole of that part. In \"دفع مئة ألف ثلث المبلغ\" the third is of the amount. SILVER: no saved source has such a phrase after a count."
+    },
     "fraction_agreement": {
       "value": false,
       "source": "Wright, A Grammar of the Arabic Language, vol. 1 (1896), §319 and §326: a counted noun is plural after 3 to 10 (\"ثلاثة أرباع\") and singular after 11 and more (\"أحد عشر ربع\"); the reader takes either form after any count. SILVER: the singular part word after a count of 11 or more has no saved source"
@@ -108,19 +112,6 @@
     }
   },
   "words": {
-    "partitive": {
-      "value": [
-        "من",
-        "منه",
-        "منها",
-        "منهم",
-        "منهن",
-        "منهما",
-        "منكم",
-        "منا"
-      ],
-      "source": "en.wiktionary \"من\" oldid 96658082: \"having partitive effect: of, some of, parts of, one of\", and its inflection table. A part word before it is a part of something, so in \"حوالي ألفين ثلث منهم نساء\" the count stands apart."
-    },
     "partitive_cue": {
       "value": [
         "سنة",
@@ -131,7 +122,8 @@
         "العام",
         "بعام",
         "لعام",
-        "من"
+        "من",
+        "ومن"
       ],
       "source": "This rule is structural, with no outside source: after a form of \"سنة\" or \"عام\" (year) a count of thousands is a year, and after \"من\" (of) it is the whole that a part is taken of, so in \"سنة ألفين ثلث السكان\" the part word stands alone."
     },
