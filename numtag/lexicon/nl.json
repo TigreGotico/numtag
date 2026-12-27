@@ -89,6 +89,14 @@
    "value": "last_word",
    "source": "CLDR RBNF nl (unicode-rbnf 2.4.1 data, nl.xml), %spellout-ordinal: 21 → \"eenentwintigste\", 101 → \"honderdeerste\""
   },
+  "joiner_before_half": {
+   "value": "optional",
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): \"In combinaties van hele getallen met andere breukgetallen is en facultatief\", with \"drieëntwintig drie tiende\" (23 3/10) and \"zeven drie kwart\" (7 3/4)"
+  },
+  "part_after_joiner_needs_article": {
+   "value": true,
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction is \"een hoofdtelwoord gevolgd door een rangtelwoord\", so a part word after a whole has a count: \"één één derde\" (1 1/3)"
+  },
   "one_before_ordinal_scale_is_fraction": {
    "value": true,
    "source": "\"een honderdste\" is 1/100: Dutch writes a fraction with the ordinal word (Wiktionary, \"honderdste\"; not checked against the page)"
