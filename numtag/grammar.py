@@ -1831,7 +1831,10 @@ class Grammar:
         if role != Role.COUNT or not self._readings(fraction.end - 1, "denominator"):
             return False
         value = _whole(count)
-        counted = 3 <= int(value[-2:]) <= 10 if self._plural_part(fraction.end - 1) else self._ends_part(fraction.end)
+        if self._plural_part(fraction.end - 1):
+            counted = digits.compare(value[-2:], "3") >= 0 and digits.compare(value[-2:], "10") <= 0
+        else:
+            counted = self._ends_part(fraction.end)
         return (len(value) > 2 or self._is_word(i - 1, self.lex.joiners)) and not counted
 
     def _zero_and_thousand_parts(self, i: int, sure: bool = True) -> list[Parse]:
