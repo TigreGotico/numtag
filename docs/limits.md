@@ -88,6 +88,7 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
 | "And" and a fraction character after a thousand or a million: ar "مليون و½", "ألفين و½" | Two numbers, 1000000 and 0.5, because the text can mean 1500000 | Write the half in words: "مليون ونصف" is 1500000 |
 | A date before a thousand: es "el 3/4 mil personas" | One number, 750, because the text looks the same as "1/2 mil euros" | Write a comma after the date |
+| A list in Arabic with no space after its comma and three digits behind it: "ص 121،119" (pages) | One number, 121119, because the text looks the same as "13،000" | Write a space after the comma |
 | A half of a mile in French: "à ½ mille de la côte" | 500, because the text looks the same as "½ mille" of a thousand | Write "un demi-mille" |
 | A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |
 

@@ -9,6 +9,7 @@
       "value": ",",
       "source": "ar.wikipedia \"مليار\": \"أي ألف مليون ( 1,000,000,000 - 9 أصفار)\"; en.wikipedia \"Eastern Arabic numerals\": \"e.g. ١٬٠٠٠٬٠٠٠٬٠٠٠ (1,000,000,000)\"."
     },
+    "group_mark_forms": {"value": "،", "source": "The Arabic comma (U+060C) groups digits in the OPUS corpora: 3349 texts of GlobalVoices, News-Commentary, OpenSubtitles, TED2020 and WikiMatrix have one to three digits, then the comma and three digits with no space, and in a sample of 200 with another end than \"000\" 198 are one number (\"الحضور: 57،233\") and two are lists of pages (\"ص121،119\")."},
     "decimal_mark": {
       "value": ".",
       "source": "en.wikipedia \"Decimal separator\": \"Countries where a dot ( . ) is used as a decimal separator include:\", a list that holds \"Saudi Arabia\", \"Syria\", \"Qatar\" and \"United Arab Emirates\"."
