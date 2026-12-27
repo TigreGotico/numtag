@@ -234,10 +234,12 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         signed = top.latin[0] in SIGNS
         terms = FRACTION_CHARACTERS[top.text.lstrip(SIGNS)] if character else (top.latin.lstrip(SIGNS), bottom.latin)
         scale_words, exponent = _scale_after(lexicon, tokens[k + 1:k + 3])
-        if character and scale_words:  # "½ mil doscientos": the scale word starts a longer number
-            alone = by_start.get(scale_words[0].start)
-            if alone and alone.char_span[1] != scale_words[-1].end:
-                scale_words = []
+        longer = by_start.get(scale_words[0].start) if scale_words else None
+        if longer and longer.char_span[1] == scale_words[-1].end:
+            longer = None
+        # A thousand can start a number with no count: "½ mil doscientos" is 0.5 and 1200. A million has a count.
+        if longer and (exponent < 6 or longer.char_span[1] < scale_words[-1].end):
+            scale_words, longer = [], None
         minus = None if signed else _minus_before(original, lexicon, tokens, first_term)
         start = minus.start if minus else top.start
         terms_read = [] if character else [by_span.get((start, top.end)), by_span.get((bottom.start, bottom.end))]
@@ -253,7 +255,8 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
         # Four digits with no group mark are mostly a year: "In 2023 1/3 of
         # adults", "minus 2023 1/2".
         year = tokens[first_term - 1].latin.lstrip(SIGNS)
-        if whole and (whole.kind != Kind.CARDINAL or whole.reasons or (spaced and len(year) == 4 and year.isdigit())
+        if whole and (whole.char_span in consumed or whole.kind != Kind.CARDINAL or whole.reasons
+                      or (spaced and len(year) == 4 and year.isdigit())
                       or scale_words and any(p.role == Role.SCALE for p in whole.parts)):
             whole = None
         if behind_number and not whole or character and _is_digit(original[top.end:top.end + 1]):
@@ -282,7 +285,13 @@ def _slash_fractions(text: str, original: str, lexicon: Lexicon, tokens: list[To
             kind = Kind.CARDINAL if value.is_whole() else Kind.FRACTION
             gender, scale = _gender(lexicon, scale_words), _number_scale(lexicon, scale_words)
             word_span = (scale_words[0].start, end)
-            consumed.add(word_span)
+            consumed.update((word.start, end) for word in scale_words)
+            if longer:  # ru "½ миллиона два раза": the words after the million are a number of their own
+                consumed.add(longer.char_span)
+                rest = _tag_run(text, original, lexicon, [t for t in tokens if end <= t.start < longer.char_span[1]])
+                mentions = mentions + rest
+                by_span.update((m.char_span, m) for m in rest)
+                by_end.update((m.char_span[1], m) for m in rest)
             parts += (Part(Role.SCALE, word_span, original[word_span[0]:end], Rational("1").scaled(exponent).canonical()),)
         fractions.append(NumberMention((first, end), original[first:end], value.canonical(), kind, form, gender,
                                        number_scale=scale, parts=parts, lang=lexicon.lang))

@@ -43,7 +43,7 @@ def test_a_slash_fraction_counts_the_scale_word(text, lang, found, value):
     ("The cable costs £15/2m", "en", ["15", "2"]), ("€12/5m cable", "en", ["12", "5"]), ("£1/2m cable", "en", ["0.5"]), ("$3/4m", "en", ["0.75"]),
     ("$15/2bn", "en", ["15", "2"]), ("24/7 bn", "en", ["24", "7"]), ("03/04 bn", "en", ["3", "4"]), ("1/2/3 bn", "en", ["1", "2", "3"]),
     # the denominator starts a longer number
-    ("3/4 mil doscientos", "es", ["3", "4200"]), ("1/2万五千", "ja", ["1", "25000"]),
+    ("tarehe 3/4 elfu mbili", "sw", ["0.75", "2000"]), ("3/4 mil doscientos", "es", ["3", "4200"]), ("1/2万五千", "ja", ["1", "25000"]),
     ("1/2 million thousand", "en", ["500000"]), ("1/2, thousand", "en", ["0.5"]),
 ])
 def test_the_other_slashes_keep_their_reading(text, lang, values):
