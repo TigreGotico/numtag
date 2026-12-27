@@ -217,3 +217,12 @@ def test_a_cut_or_split_fraction_raises_nothing(lang):
         for end in range(1, len(words) + 1):
             for cut in (" ".join(words[:end]), " ".join(words[:end] + words[-1:])):
                 assert all(m.text in cut for m in tag_numbers(cut, lang))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1070: a Basque genitive reads as a part word")
+@pytest.mark.parametrize("text, wrong", [
+    ("bi mila eta bosten artean", "2000.2"),        # "among 2005", bost + the genitive -en, and no fraction
+    ("bi mila eta hamabosten amaieran", "30001/15"),  # "at the end of 2015"
+])
+def test_a_basque_genitive_after_a_thousand_is_no_part(text, wrong):
+    assert wrong not in [value for _, value in read(text, "eu")]
