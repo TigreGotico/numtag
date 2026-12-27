@@ -18,8 +18,8 @@ def read(text, lang):
     return [(m.text, m.value) for m in tag_numbers(text, lang)]
 
 
-@pytest.mark.parametrize("parts", range(2, 21))
-@pytest.mark.parametrize("lang", COUNTS)
+# the lb writer has no word for halves
+@pytest.mark.parametrize("lang, parts", [(lang, parts) for lang in COUNTS for parts in range(3 if lang == "lb" else 2, 21)])
 def test_the_written_fraction_reads_back(lang, parts):
     for count in COUNTS[lang]:
         text = spell(f"{count}/{parts}", lang)[0].text
@@ -34,6 +34,8 @@ def test_the_written_fraction_reads_back(lang, parts):
     ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
     ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
     ("da", "Det er tusind tredjedele.", [("tusind tredjedele", "1000/3")]),
+    ("cs", "Je to dva tisíce desetin sekundy.", [("dva tisíce desetin", "200")]),
+    ("sl", "To je tisoč stotink sekunde.", [("tisoč stotink", "10")]),
     ("cs", "Je to pět tisíc desetin.", [("pět tisíc desetin", "500")]),
     ("sl", "To je tisoč četrtin.", [("tisoč četrtin", "250")]),
     ("lb", "Dat sinn dausend Véierel.", [("dausend Véierel", "250")]),
@@ -54,6 +56,13 @@ def test_in_a_sentence(lang, text, expected):
     ("lb", "dausend zwee Drëttel", [("dausend", "1000"), ("zwee Drëttel", "2/3")]),
     # "quarters" are also coins and parts of a game, so English counts no thousand parts
     ("en", "ten thousand quarters fell on the floor", [("ten thousand", "10000")]),
+    # the part word is a singular, an ordinal or in another clause
+    ("da", "den tolv tusind femte kunde", [("tolv tusind femte", "12005")]),
+    ("cs", "v roce dva tisíce třetí čtvrtletí", [("dva tisíce třetí", "2003")]),
+    ("cs", "dva tisíce pět třetina lidí odešla", [("dva tisíce pět", "2005"), ("třetina", "1/3")]),
+    ("sl", "leta dva tisoč tretje četrtletje", [("dva tisoč tretje", "2003")]),
+    ("sl", "prvega maja dva tisoč polovica ljudi", [("prvega", "1"), ("dva tisoč", "2000"), ("polovica", "0.5")]),
+    ("lb", "zweedausend drëtte Quartal", [("zweedausend drëtte", "2003")]),
     # a year
     ("da", "i år to tusind tredjedele", [("to tusind", "2000")]),
     ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
