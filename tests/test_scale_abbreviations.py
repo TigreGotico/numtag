@@ -190,3 +190,17 @@ def test_the_estonian_trillion_follows_the_scale(scale, value):
 
 def test_two_estonian_short_words_that_go_down_are_one_number():
     assert sure("2 trln 300 mld eurot", "et") == [("2 trln 300 mld", "2300000000000", 1.0)]
+
+
+@pytest.mark.parametrize("text, lang, found", [
+    ("a $3bn-plus deal", "en", [("3bn", "3000000000")]), ("a $3m-a-year job", "en", [("3m", "3000000")]), ("a 7 bn-dollar plan", "en", [("7 bn", "7000000000")]),
+    ("a $2½bn-plus deal", "en", [("2½bn", "2500000000")]), ("a $1/2bn-plus deal", "en", [("1/2bn", "500000000")]), ("$3bn-5bn", "en", [("3bn", "3000000000"), ("5bn", "5000000000")]),
+    ("der 3 Mio-Deal", "de", [("3 Mio", "3000000")]), ("der 3 Mio.-Deal", "de", [("3 Mio.", "3000000")]),
+    # the long words, in sentences of the OPUS corpora
+    ("Das 700 Milliarden-Dollar Rettungspaket", "de", [("700 Milliarden", "700000000000")]), ("30 billion-plus barrels of oil", "en", [("30 billion", "30000000000")]),
+    ("the 2.7 billion-dollar project", "en", [("2.7 billion", "2700000000")]), ("til byen, 22 milliarder-dollar industri", "da", [("22 milliarder", "22000000000")]),
+    # three metres, a run of ten kilometres, the word alone, bills of a hundred
+    ("5 hundred-dollar bills", "en", [("5", "5")]), ("a 3m-wide road", "en", [("3", "3")]), ("a 10k-run", "en", [("10", "10")]), ("the bn-plus club", "en", []),
+])
+def test_a_hyphen_and_a_word_after_the_short_word(text, lang, found):
+    assert [(m, v) for m, v, _ in sure(text, lang)] == found
