@@ -165,7 +165,6 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `['tisíce']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | cs | `jeden milion sedmin (the last of 2 calls)` | `[('jeden milion sedmin', '1000000/7')]` | `[('jeden milion', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#368](https://github.com/TigreGotico/numtag/issues/368) | cs | `jedna stá padesátá` | `1` | `2 from [('jedna', '1'), ('stá padesátá', '150')]` | `tests/test_grammar_slavic.py::test_cs_a_fraction_part_above_99_is_one_mention` |
 
 ### cy
@@ -179,7 +178,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | da | `en million syvendedele (the last of 2 calls)` | `[('en million syvendedele', '1000000/7')]` | `[('en million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `klokken to en halv time senere` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_clock_two_then_half_an_hour` |
 | [#163](https://github.com/TigreGotico/numtag/issues/163) | da | `minus fem og tyve` | `[('minus fem og tyve', '-25', 'cardinal')]` | `[('minus fem', '-5', 'cardinal'), ('tyve', '20', 'cardinal')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_minus_before_units_and_tens` |
 | [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `side to en halv side lang` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_page_two_then_half_a_page` |
@@ -195,7 +193,6 @@ The rows of each table are in the order of their input.
 | [#249](https://github.com/TigreGotico/numtag/issues/249) | de | `Ein Paar Schuhe.` | `[('Ein', '1')]` | `[]` | `tests/test_vague.py::TestCoupleAndPaar::test_ein_paar_with_a_capital_is_one_pair` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Er hat es außer Acht gelassen` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Nimm dich in Acht` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | de | `eine Million Siebtel (the last of 2 calls)` | `[('eine Million Siebtel', '1000000/7')]` | `[('eine Million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `einhundertdreiviertel` | `[('einhundertdreiviertel', '100.75', 'fraction')]` | `[('einhundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_one_hundred_and_three_quarters_compound` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `hundertdreiviertel` | `[('hundertdreiviertel', '100.75', 'fraction')]` | `[('hundertdreiviertel', '25.75', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_hundred_and_three_quarters_compound` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
@@ -460,12 +457,6 @@ The rows of each table are in the order of their input.
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `천한 살` | `['1001']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `한 개` | `['1']` | `[]` | `tests/test_grammar_ko.py::test_a_number_that_the_reader_misses` |
 
-### lb
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | lb | `eng Millioun Siwentel (the last of 2 calls)` | `[('eng Millioun Siwentel', '1000000/7')]` | `[('eng Millioun', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
-
 ### lt
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -517,7 +508,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nb | `en million sjudeler (the last of 2 calls)` | `[('en million sjudeler', '1000000/7')]` | `[('en million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#879](https://github.com/TigreGotico/numtag/issues/879) | nb | `spell('1000001')` | `'en million og en'` | `'en million en' from ('en million en', 'én million en')` | `tests/test_grammar_germanic.py::TestNordicScaleWords::test_bokmal_writes_og_before_the_last_element_after_a_million` |
 
 ### ne
@@ -535,12 +525,6 @@ The rows of each table are in the order of their input.
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `vijf honderdenderde` | `[('vijf honderdenderde', '5/103', 'fraction')]` | `[('vijf honderdenderde', '503', 'ordinal')]` | `tests/test_fractions_nl.py::test_a_part_word_above_a_hundred` |
-
-### nn
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nn | `ein million sjudelar (the last of 2 calls)` | `[('ein million sjudelar', '1000000/7')]` | `[('ein million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### oc
 
@@ -636,7 +620,6 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `eni ljudje so prišli` | `[]` | `[('eni', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_eni_is_some` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | sl | `milijon sedmin (the last of 2 calls)` | `[('milijon sedmin', '1000000/7')]` | `[('milijon', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#99](https://github.com/TigreGotico/numtag/issues/99) | sl | `pet stotin tisoč` | `[('pet stotin tisoč', '500000', 'cardinal')]` | `[('pet stotin', '0.05', 'fraction'), ('tisoč', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_counted_hundreds_before_thousand` |
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `pri enih ljudeh` | `[]` | `[('enih', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_enih_is_some` |
 | [#742](https://github.com/TigreGotico/numtag/issues/742) | sl | `spell('3.5', decimals='digits')` | `'tri cele pet'` | `'tri cela pet'` | `tests/test_writer.py::TestSlovenian::test_the_whole_word_of_a_digit_reading_takes_the_plural_category` |
@@ -662,12 +645,6 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sr-Latn | `u 2020 milioni ljudi` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
-
-### sv
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | sv | `en miljon sjundedelar (the last of 2 calls)` | `[('en miljon sjundedelar', '1000000/7')]` | `[('en miljon', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### sw
 

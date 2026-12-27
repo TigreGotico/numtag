@@ -1,6 +1,6 @@
 """The golden files: what every shipped lexicon makes of every gold and consumer text.
 
-``python tests/golden.py`` writes ``tests/golden/readings/<lexicon>.jsonl.gz`` from the
+``python tests/golden.py`` writes ``tests/golden/readings/<lang>.jsonl.gz`` from the
 installed numtag. The file of a lexicon holds the texts of each tag that reads it ("es" and
 "es-CO"), so no two names differ in letter case alone. Each row is one text at one scale with
 every field of every mention, and, at the default scale, of every vague quantity.

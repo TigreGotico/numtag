@@ -13,7 +13,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
-| Estonian | every `et` tag | `numtag/lexicon/et.json` | short | 174 | 174 |
+| Estonian | every `et` tag | `numtag/lexicon/et.json` | short | 175 | 175 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
 | Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
@@ -124,7 +124,7 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count of 1000 or more in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
 
 These counts stay apart:
 
@@ -136,7 +136,7 @@ These counts stay apart:
 - A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250.
 - A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, da, nb and nn "år", lb "Joer", cs "rok", sl "leto", each in all its forms).
 - A count of 1000 or more before a half that is an adjective before its noun. Swedish "tusen halva priser" has no 500 in it.
-- With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)).
+- With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)). Estonian, Finnish, Croatian, Hungarian and Slovak do not have this setting, so there the last count is part of the numerator when no joiner is before it: Slovak "dva milióny tri štvrtiny" is 2000003/4.
 
 Not all part words of a language join a count of zero. Hungarian "nulla tizenegyed", Finnish "nolla kahdeskymmenesosaa" and Croatian "nula desetina" read the zero alone.
 
@@ -147,6 +147,10 @@ The nominative of a part word can be the genitive plural too, so a text can have
 [('nolla viidesosaa', '0')]
 >>> read("tuhat üks kolmandikku", "et")
 [('tuhat üks kolmandikku', '1001/3')]
+>>> read("miljoona kolmasosaa", "fi")
+[('miljoona kolmasosaa', '1000000/3')]
+>>> read("dva milióny tri štvrtiny", "sk"), read("dva milióny a tri štvrtiny", "sk")
+([('dva milióny tri štvrtiny', '500000.75')], [('dva milióny a tri štvrtiny', '2000000.75')])
 >>> read("ezeregy harmad", "hu")
 [('ezeregy harmad', '1001/3')]
 >>> read("ezer század", "hu")

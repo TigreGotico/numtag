@@ -1822,7 +1822,7 @@ class Grammar:
         return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
 
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
-        """A count of zero, or from a thousand to below a million, written in
+        """A count of zero, or of a thousand or more, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
         1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
         is also an ordinal form is left to the ordinal ("tuhannesta
@@ -1844,7 +1844,7 @@ class Grammar:
         score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
         counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
         if not partitive:
-            counts += [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
+            counts += self._thousands(i)
         found = []
         for end, numerator in counts:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \

@@ -66,7 +66,7 @@ The leader languages are the languages that a native speaker of the project revi
 | English | `en` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | yes | 443 of 445 (99.6%) | [en.md](en.md) |
 | English (United States) | `en-US` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | yes | - | [en.md](en.md) |
 | Esperanto | `eo` | cardinals, ordinals, fractions | cardinals, ordinals | long | no | yes | 215 of 215 (100.0%) | [eo.md](eo.md) |
-| Estonian | `et` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 174 of 174 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
+| Estonian | `et` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 175 of 175 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
 | Basque | `eu` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 168 of 168 (100.0%) | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | Persian | `fa` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | yes | no | 155 of 155 (100.0%) | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | Finnish | `fi` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 181 of 181 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
