@@ -39,7 +39,7 @@ class TestGrowth(unittest.TestCase):
         self.assertLess(min(ratios), THRESHOLD, f"{unit!r} x {n} in {lang}: {ratios} times as long at 8x")
 
     def test_a_table_of_numbers_with_three_digits_is_linear(self):
-        for unit, lang in (("123 456 ", "it"), ("100 ", "en"), ("12 000 ", "nl")):
+        for unit, lang in (("123 456 ", "it"), ("123\n456\n", "it"), ("100\u00a0", "en"), ("100 ", "en"), ("12 000 ", "nl")):
             with self.subTest(unit=unit, lang=lang):
                 self.assert_linear(unit, lang, 100)
 

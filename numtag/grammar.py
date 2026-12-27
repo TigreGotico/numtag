@@ -568,6 +568,8 @@ class Grammar:
         group is "000", and no telephone number stands there: "800 123 000", "+351 210 000 000". A no-break space or a thin
         space stands in no telephone number."""
         head, end, zeros = self.tokens[i - 1], i, False
+        if not self.lex.space_groups and (head.gap.endswith("+") or i > 1 and head.gap.isspace() and self.tokens[i - 2].is_digits):
+            return i
         while end < len(self.tokens) and self._space_group(end):
             zeros = self.tokens[end].latin.partition(self.lex.decimal_mark)[0] == "000"
             if not (zeros or self.lex.space_groups) and len(head.latin) == 3 and self.tokens[end].gap == " ":
@@ -575,8 +577,7 @@ class Grammar:
             end += 1
         if self.lex.space_groups or end == i:
             return end
-        telephone = head.gap.endswith("+") or i > 1 and head.gap.isspace() and self.tokens[i - 2].is_digits
-        return end if zeros and not telephone else i
+        return end if zeros else i
 
     def _space_group(self, i: int) -> bool:
         """A group of three digits after a single space ("000" in "1 000")."""
