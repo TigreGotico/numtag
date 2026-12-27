@@ -309,7 +309,7 @@ class TestNoVagueQuantity(unittest.TestCase):
 
 class TestCoupleAndPaar(unittest.TestCase):
     """en "a couple (of)" is two at the homograph score; nl "een paar" and de "ein paar" are
-    an amount, and their article is no count of one. Quotes in docs/rulings.md."""
+    an amount, and their article is no count of one. Quotes in docs/languages/en.md and germanic.md."""
 
     def test_a_couple_is_two_at_the_homograph_score(self):
         # Merriam-Webster, "couple", adjective: "two also : few"; Cambridge: "two or a few things"

@@ -5,6 +5,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import numtag
+
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "scripts" / "language_table.py"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -27,12 +29,27 @@ class TestLanguageTable(unittest.TestCase):
 
         def score(lang: str) -> str:
             rows, right = results[lang]["rows"], results[lang]["rows_right"]
-            return f"| {rows} | {right} | {100 * right / rows:.1f}%"
+            return f"{right} of {rows} ({100 * right / rows:.1f}%)"
 
-        self.assertIn(f"| `mwr` | yes | yes | yes | yes {score('mwr')}[^mwr] |", page)
-        self.assertIn("| `es-CO` (resolves to `es`) |", page)
-        self.assertIn(f"| `pt-PT` | yes | yes | yes | yes {score('pt-PT')} |", page)
+        everything = "cardinals, ordinals, fractions | cardinals, ordinals, fractions"
+        self.assertIn(f"| Marwari | `mwr` | {everything} | - | yes | no | {score('mwr')}[^mwr] | [mwr.md](mwr.md) |", page)
+        self.assertIn(f"| Spanish | `es-CO` (reads `es`) | {everything} | long | no | no | {score('es')} |", page)
+        self.assertIn(f"| Portuguese (Portugal) | `pt-PT` | {everything} | long | no | yes | {score('pt-PT')} |", page)
         self.assertIn(f"The score of `bn` rests on {results['bn']['rows']} rows.", page)
+
+    def test_a_writer_only_lexicon_reads_nothing(self):
+        self.assertIn("| Welsh | `cy` | no reader | cardinals | - | no | no | - | - |", language_table.PAGE.read_text(encoding="utf-8"))
+
+    def test_each_kind_that_the_reader_reads_back_is_in_the_table(self):
+        for lang in numtag.writer_languages():
+            facts = language_table.facts(lang)
+            for kind, value, options in (("ordinals", "3", {"form": "ordinal"}), ("fractions", "1/3", {})):
+                if facts["reads cardinals"] and facts[f"writes {kind}"]:
+                    text = numtag.spell(value, lang, **options)[0].text
+                    read = [(m.value, m.kind.value + "s") for m in numtag.tag_numbers(text, lang)]
+                    with self.subTest(lang=lang, text=text):
+                        self.assertTrue(facts[f"reads {kind}"] or (value, kind) not in read)
+
 
 if __name__ == "__main__":
     unittest.main()

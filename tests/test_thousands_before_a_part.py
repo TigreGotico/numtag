@@ -13,7 +13,6 @@ COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 10
           "da": (1000, 5000, 12000, 120700),
           "lb": (1000, 5000, 12000, 21000), "cs": (1000, 5000, 12000, 120700), "sl": (1000, 5000, 12000, 21000),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
-MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
 
 def read(text, lang):
@@ -35,6 +34,10 @@ def test_the_written_fraction_reads_back(lang, parts):
     ("nb", "Det blir tusen femtedeler.", [("tusen femtedeler", "200")]),
     ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
     ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
+    ("de", "Das sind drei Millionen fünfhunderttausend Zehntel.", [("drei Millionen fünfhunderttausend Zehntel", "350000")]),
+    ("da", "Det er en million to tusind tredjedele.", [("en million to tusind tredjedele", "334000")]),
+    ("cs", "Jsou to dva miliony tisíc třetin.", [("dva miliony tisíc třetin", "667000")]),
+    ("hu", "Ez egymilliárd tized.", [("egymilliárd tized", "100000000")]),
     ("da", "Det er tusind tredjedele.", [("tusind tredjedele", "1000/3")]),
     ("cs", "Je to dva tisíce desetin sekundy.", [("dva tisíce desetin", "200")]),
     ("sl", "To je tisoč stotink sekunde.", [("tisoč stotink", "10")]),
@@ -65,11 +68,18 @@ def test_in_a_sentence(lang, text, expected):
     ("sl", "leta dva tisoč tretje četrtletje", [("dva tisoč tretje", "2003")]),
     ("sl", "prvega maja dva tisoč polovica ljudi", [("prvega", "1"), ("dva tisoč", "2000"), ("polovica", "0.5")]),
     ("lb", "zweedausend drëtte Quartal", [("zweedausend drëtte", "2003")]),
+    # a Basque genitive has the form of a part word, and "urte" is a year
+    ("eu", "bi mila eta bost lagunen artean", [("bi mila eta bost", "2005")]),
+    ("eu", "bi mila urtean hiru laurden", [("bi mila", "2000"), ("hiru laurden", "0.75")]),
     # a year
     ("da", "i år to tusind tredjedele", [("to tusind", "2000")]),
     ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
     ("sl", "leta dva tisoč tretjin", [("dva tisoč", "2000")]),
     ("lb", "am Joer zweedausend Drëttel", [("zweedausend", "2000")]),
+    # a million with a mixed number, a singular part and an adjective
+    ("de", "zwei Millionen zwei Drittel", [("zwei Millionen", "2000000"), ("zwei Drittel", "2/3")]),
+    ("cs", "milion třetina lidí", [("milion", "1000000"), ("třetina", "1/3")]),
+    ("sv", "en miljon halva priser", [("en miljon", "1000000"), ("halva", "0.5")]),
     # an adjective before its noun
     ("sv", "tusen halva priser", [("tusen", "1000"), ("halva", "0.5")]),
     ("nb", "tusen halve priser", [("tusen", "1000"), ("halve", "0.5")]),
@@ -100,8 +110,7 @@ def test_what_stays_apart(lang, text, expected):
     ("de", 810842),
     ("nb", 120700),
     ("nn", 120700),
-    *(pytest.param(lang, 1000000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=MILLION))
-      for lang in COUNTS)])
+    *((lang, count) for lang in (*COUNTS, "et", "fi", "hr", "hu", "sk") for count in (1000000, 5000000))])
 def test_a_joined_count_or_a_million_reads_back(lang, count):
     text = spell(f"{count}/7", lang)[0].text
     assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, 7))]
@@ -142,6 +151,11 @@ def test_a_count_with_a_joiner_inside_is_not_cut():
     ("de", "fünf und drei Viertel", "5.75"),
     ("nb", "to og en halv", "2.5"),
     ("nb", "fem og tre firedeler", "5.75"),
+    ("eu", "bi mila eta hiru heren", "2003/3"),
+    ("eu", "bi mila eta bederatzi laurden", "502.25"),
+    ("eu", "ehun eta hogei mila eta zazpiehun bosten", "24140"),
+    ("eu", "bi mila eta bi heren", "6002/3"),
+    ("eu", "bi mila eta hiru laurden", "2000.75"),
     # no count goes past the joiner here
     ("de", "tausend und fünf Viertel", "1001.25"),
     ("sv", "tusen och fem fjärdedelar", "1001.25"),
@@ -195,7 +209,7 @@ def test_a_danish_ten_split_off_its_unit(text, values):
     assert [v for _, v in read(text, "da")] == values
 
 
-@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
+@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "eu", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
 def test_a_cut_or_split_fraction_raises_nothing(lang):
     for count in (25, 1002, 25000, 120700):
         text = spell(f"{count}/3", lang)[0].text
@@ -203,3 +217,12 @@ def test_a_cut_or_split_fraction_raises_nothing(lang):
         for end in range(1, len(words) + 1):
             for cut in (" ".join(words[:end]), " ".join(words[:end] + words[-1:])):
                 assert all(m.text in cut for m in tag_numbers(cut, lang))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1070: a Basque genitive reads as a part word")
+@pytest.mark.parametrize("text, wrong", [
+    ("bi mila eta bosten artean", "2000.2"),        # "among 2005", bost + the genitive -en, and no fraction
+    ("bi mila eta hamabosten amaieran", "30001/15"),  # "at the end of 2015"
+])
+def test_a_basque_genitive_after_a_thousand_is_no_part(text, wrong):
+    assert wrong not in [value for _, value in read(text, "eu")]

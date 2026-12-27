@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from importlib import import_module
@@ -29,6 +30,10 @@ import numtag
 import numtag.tagger
 from numtag.tagger import lexicon_name, lexicon_of
 from numtag.writer import _writer
+
+sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
+import known_defects  # noqa: E402
+from language_table import NAMES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 #: DOCS_FILES="docs/a.md docs/b.md" checks only those pages: the verify command of an agent hint uses it.
@@ -209,6 +214,19 @@ class TestKnownDefects(unittest.TestCase):
         self.assertGreater(sum(collected.values()), 0)
         self.assertEqual(collected, listed, "run python scripts/known_defects.py")
 
+    def test_two_branches_that_add_a_row_merge_without_a_conflict(self):
+        def row(issue, lang, text):
+            return {"issues": [issue], "lang": lang, "input": text, "expected": "1", "actual": "2", "test": "tests/t.py::t"}
+        base = [row(1, "de", "acht"), row(2, "de", "neun"), row(3, "de", "zwei"), row(1, "es", "dos"), row(2, "es", "tres")]
+        with tempfile.TemporaryDirectory() as folder:
+            files = {"base": base, "ours": [*base, row(8, "de", "drei")], "theirs": [*base, row(9, "de", "sieben"), row(9, "es", "uno")],
+                     "both": [*base, row(8, "de", "drei"), row(9, "de", "sieben"), row(9, "es", "uno")]}
+            for name, rows in files.items():
+                (Path(folder) / name).write_text(known_defects.page(rows), encoding="utf-8")
+            merged = subprocess.run(["git", "merge-file", "-p", "ours", "base", "theirs"], cwd=folder, capture_output=True)
+            self.assertEqual(merged.returncode, 0, merged.stdout.decode()[-900:])
+            self.assertEqual(merged.stdout, (Path(folder) / "both").read_bytes())
+
 
 class TestContributorPages(unittest.TestCase):
     def test_the_map_of_agents_md_names_each_module_and_no_missing_file(self):
@@ -220,7 +238,8 @@ class TestContributorPages(unittest.TestCase):
 
     def test_each_function_that_design_md_names_is_in_the_code(self):
         names = re.findall(r"`([a-z]+)\.((?!py`)[\w.]+)`", (ROOT / "docs" / "design.md").read_text(encoding="utf-8"))
-        self.assertGreater(len(names), 20)
+        self.assertEqual({module for module, _ in names}, {"convert", "digits", "grammar", "lexicon", "pynumber", "roman",
+                                                           "tagger", "tokenize", "vague", "writer"})
         for module, name in names:
             with self.subTest(name=f"{module}.{name}"):
                 attrgetter(name)(import_module(f"numtag.{module}"))
@@ -259,13 +278,6 @@ class TestPublicNames(unittest.TestCase):
 
 class TestLanguageLists(unittest.TestCase):
     """Each list of languages in the guides names the languages whose lexicon has the setting or the words."""
-    NAMES = {
-        "an": "Aragonese", "ar": "Arabic", "ast": "Asturian", "bn": "Bengali", "ca": "Catalan", "cs": "Czech", "de": "German",
-        "en": "English", "eo": "Esperanto", "es": "Spanish", "fa": "Persian", "fr": "French", "gl": "Galician", "hi": "Hindi",
-        "hr": "Croatian", "hu": "Hungarian", "it": "Italian", "ja": "Japanese", "lb": "Luxembourgish", "lt": "Lithuanian",
-        "lv": "Latvian", "ms": "Malay", "mwr": "Marwari", "ne": "Nepali", "nl": "Dutch", "oc": "Occitan", "pt": "Portuguese",
-        "ru": "Russian", "sl": "Slovene", "sr": "Serbian", "sw": "Swahili", "tr": "Turkish", "uk": "Ukrainian", "zh": "Chinese",
-        **dict.fromkeys(("acw", "aeb", "afb", "apc", "arq", "ars", "ary", "arz"), "Arabic")}
     #: (page, the text around the list, whether a lexicon belongs in the list)
     READER = [
         ("vague-quantities.md", "These languages have vague words: {}.", lambda lex: lex.vague_quantifiers),
@@ -289,7 +301,7 @@ class TestLanguageLists(unittest.TestCase):
     def test_each_list_names_the_languages_of_the_lexicons(self):
         for rows, tags, load in ((self.READER, numtag.languages(), lexicon_of), (self.WRITER, numtag.writer_languages(), _writer)):
             for page, around, belongs in rows:
-                found = sorted({self.NAMES.get(tag.split("-")[0], tag) for tag in tags if belongs(load(tag))})
+                found = sorted({NAMES[tag].partition(" (")[0] for tag in tags if belongs(load(tag))})
                 names = " and ".join(filter(None, [", ".join(found[:-1]), found[-1]]))
                 with self.subTest(page=page, around=around):
                     sentence = around.replace("{}", names)
