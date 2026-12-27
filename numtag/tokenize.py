@@ -583,18 +583,6 @@ def _priced_after(text: str, end: int) -> bool:
     return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
 
 
-# The names after a Slavic plural, "1022 тысячи рублей", "1234 tisíce korun": the forms of a count in CLDR 47,
-# cldr-numbers-full currencies.json of cs, hr, pl, ru, sk, sr-Latn and uk (Papers/Reference/Standards/cldr47_currencies_slavic)
-_SLAVIC_NAMES = re.compile(
-    r"\s(?:zł|złot(?:ych|ego)|euro|eura?|evra|kor[uú]n|kn|kuna|dinara|maraka|dolar(?:a|ów|ů)|dolárov|funt(?:a|ów|i)|lib(?:e|ie)r"
-    r"|руб(?:л(?:ей|я))?|евро|євро|евра|доллар(?:ов|а)|долар(?:ів|а)|фунт(?:ов|ів|а|и)|грн|грив(?:ень|ні)|динара|марака)(?!\w)", re.I)
-
-
-def price_behind_plural(text: str, end: int) -> bool:
-    """A currency sign, code or name stands right behind a scale word that ends at ``end``: "1022 тысячи рублей"."""
-    return _priced_after(text, end) or _SLAVIC_NAMES.match(text, end) is not None
-
-
 def priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     """A currency sign or code stands before the digits that end ``tokens``: "£" before "3m", "USD" before "3m". Between two
     numbers, one with a space after it belongs to the first number: "5M€ 3m cable", "five € 3m cable", "5 USD 3m cable".
