@@ -78,11 +78,13 @@ dois mil euros | nothing
 | An amount with no exact number | Nothing | Call [`tag_vague_quantities`](vague-quantities.md), if the language has [vague words](vague-quantities.md#find-the-amounts) |
 | A text in another language than `lang` | Often nothing. numtag does not detect the language | Give the language of the text |
 
-Two texts give a wrong number with the full confidence. Both are defects with an open issue:
+These texts give a wrong number with the full confidence. A row with an issue is an open defect. In the other rows, the text has two readings, and numtag takes one:
 
-| You have | What you get | What to do until it is repaired |
+| You have | What you get | What to do |
 |---|---|---|
-| A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](number-scale.md#a-short-scale-word-after-digits)) | Read the text next to the span |
+| A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
+| A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
+| A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
 | A fraction character: "2½" | The whole number alone: 2. "½" alone gives nothing ([#636](https://github.com/TigreGotico/numtag/issues/636)) | Replace "½" with " 1/2" first |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.
