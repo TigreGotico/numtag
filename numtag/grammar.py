@@ -505,7 +505,8 @@ class Grammar:
     def _digit_value(self, i: int) -> tuple[int, Rational, bool] | None:
         """End, value and whether it has decimals, of the digit string at
         ``i`` in the locale's marks; None when the marks do not fit. Where the
-        locale groups digits with a space, "1 234 567,8" is one string."""
+        locale groups digits with a space, "1 234 567,8" is one string. In
+        every locale "27 000" is one, because "000" alone is no number."""
         token = self.tokens[i] if i < len(self.tokens) else None
         if token is None or not token.is_digits or token.suffix or token.period_ordinal:
             return None
@@ -519,8 +520,9 @@ class Grammar:
         if text[0] in ".,":
             # a lone decimal mark (".5"): the tokenizer keeps only a listed one
             return end, Rational.from_decimal("0", text[1:]), True
-        if self.lex.space_groups and self._group_head.fullmatch(text):
-            while end < len(self.tokens) and self._space_group(end):
+        if self._group_head.fullmatch(text):
+            last = self._last_space_group(end)
+            while end < last:
                 group = self.tokens[end].latin
                 if self.lex.decimal_mark == "," and "." in group:
                     # SI 5.4.4 "43 279.168 29": a space group and a point are no two group marks
@@ -560,6 +562,22 @@ class Grammar:
             return False
         return any(e.role in ("scale_numeral", "scale_noun") for e in self._entries(i)) \
             or any(self._is_phrase(i, p) for p in self.lex.percent_phrases)
+
+    def _last_space_group(self, i: int) -> int:
+        """The end of the groups of three digits from ``i``. Where the locale does not group digits with a space, the last
+        group is "000", and no telephone number stands there: "800 123 000", "+351 210 000 000". A no-break space or a thin
+        space stands in no telephone number."""
+        head, end, zeros = self.tokens[i - 1], i, False
+        if not self.lex.space_groups and (head.gap.endswith("+") or i > 1 and head.gap.isspace() and self.tokens[i - 2].is_digits):
+            return i
+        while end < len(self.tokens) and self._space_group(end):
+            zeros = self.tokens[end].latin.partition(self.lex.decimal_mark)[0] == "000"
+            if not (zeros or self.lex.space_groups) and len(head.latin) == 3 and self.tokens[end].gap == " ":
+                return i
+            end += 1
+        if self.lex.space_groups or end == i:
+            return end
+        return end if zeros else i
 
     def _space_group(self, i: int) -> bool:
         """A group of three digits after a single space ("000" in "1 000")."""
@@ -1563,7 +1581,7 @@ class Grammar:
                 fractions = [f for f in fractions if f.end not in whole or all(t.glued for t in self.tokens[j:f.end])]
             elif self.lex.whole_count_before_part and j > last.end:
                 # "tusen og to halve" is 1002/2
-                whole = {f.end for f in self._zero_and_thousand_parts(start)}
+                whole = {f.end for f in self._zero_and_thousand_parts(start, sure=False)}
                 fractions = [f for f in fractions if f.end not in whole]
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
@@ -1819,9 +1837,29 @@ class Grammar:
         if self.lex.zero_counts_parts:
             # zero before a part word counts parts only where the words end: "صفر سوم فروردین" is an hour and a day
             found[uncounted:] = [p for p in found[uncounted:] if not p.value.is_zero() or self._ends_part(p.end)]
-        return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
+        if self.lex.whole_count_before_part:
+            found += self._zero_and_thousand_parts(i)
+        return [p for p in found if not self._stands_before_a_part(p, i)] if self.lex.part_word_ends_phrase else found
 
-    def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
+    def _stands_before_a_part(self, fraction: Parse, i: int) -> bool:
+        """"دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount: a count of a hundred or more, or the end of
+        one after a joiner, stands apart from a bare singular part word where a word follows. A plural one is counted
+        only by 3 to 10: "ألف وعشرة أخماس" is 1010/5, and "ألفين أثمان الكتب" 2000 and the prices of the books.
+        With ``fraction_agreement`` a part word that agrees is counted: bg "сто хилядни", "сто и една трета"."""
+        role, _, _, count = fraction.parts[0]
+        if role != Role.COUNT or not self._readings(fraction.end - 1, "denominator"):
+            return False
+        value = _whole(count)
+        plural = self._plural_part(fraction.end - 1)
+        if self.lex.fraction_agreement:
+            counted = plural or self._singular_count(value)
+        elif plural:
+            counted = digits.compare(value[-2:], "3") >= 0 and digits.compare(value[-2:], "10") <= 0
+        else:
+            counted = self._ends_part(fraction.end)
+        return (len(value) > 2 or self._is_word(i - 1, self.lex.joiners)) and not counted
+
+    def _zero_and_thousand_parts(self, i: int, sure: bool = True) -> list[Parse]:
         """A count of zero, or of a thousand or more, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
         1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
@@ -1830,7 +1868,7 @@ class Grammar:
         phrase. After a partitive cue in the clause, a count of a thousand or
         more is the whole that the part is taken of. Where the orthography joins a
         small count to the thousand, a small count that stands apart counts the
-        parts alone."""
+        parts alone. Without ``sure``, a count after a cue and a part word that is also a common noun are in the list."""
         # "ein|undzwanzigtausend Drittel", "hundre og | tjue tusen tredeler": the count starts before ``i``.
         # "öt és | ezer harmad" is 5 and 1000/3, and "ein und | zwanzig tausend Drittel" can be 21000/3
         if i and (self.tokens[i].glued or self._is_word(i - 1, self.lex.joiners)
@@ -1843,7 +1881,7 @@ class Grammar:
         partitive = any(self._is_word(k, self.lex.partitive_cues) for k in range(start, i))
         score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
         counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
-        if not partitive:
+        if not (partitive and sure):
             counts += self._thousands(i)
         found = []
         for end, numerator in counts:
@@ -1867,8 +1905,9 @@ class Grammar:
                 continue
             denominators = [(end + 1, e.value, e.ambiguous and not (half and e.plural and self._half_is_part(end)))
                             for e in self._readings(end, "denominator")
-                            if not self.lex.fraction_agreement or e.invariant
-                            or e.plural != self._singular_count(numerator)]
+                            # ar "ثلثان" is two thirds and takes no count
+                            if e.numerator in ("", "1") and (not self.lex.fraction_agreement or e.invariant
+                                                             or e.plural != self._singular_count(numerator))]
             if numerator != "0":  # "nulla kétszázad" stays two readings
                 denominators += self._glued_denominators(end, plural=True)
                 denominators += [(stop, value, False) for stop, value in self._glued_compound_denominators(end)]
@@ -1877,10 +1916,12 @@ class Grammar:
                             parts=count + _piece(Role.DENOMINATOR, end, stop, Rational(value)))
                       for stop, value, ambiguous in denominators
                       # a common noun takes a thousand things, not a thousand parts
-                      if (not ambiguous or numerator == "0" and not self.lex.fraction_agreement)
+                      # ("ألف ربع"); after a joiner the count goes with the part: "ألفان وثلاث مئة ربع" is 2300/4 at a low score
+                      if (not (ambiguous and sure) or (numerator == "0" or rest) and not self.lex.fraction_agreement)
                       # "tusen og to hundredeler" is 1000 and 2/100, "tusen og to halve" 1002/2
                       and not (rest and _less(Rational(rest), Rational(value)))
-                      and not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1))]
+                      and (self.lex.part_word_ends_phrase and self._plural_part(stop - 1)
+                           or not any(e.ordinal or e.role in ("ordinal", "ordinal_scale") for e in self._entries(stop - 1)))]
         return found
 
     def _joined_rest(self, i: int, end: int) -> str | None:
@@ -2550,6 +2591,18 @@ class Grammar:
             ordinals = [o for o in ordinals if not (
                 o.end in ends and (self._plural_part(o.end - 1) if by_place else self._plural_ordinal(o.end - 1))
                 and not (by_place and self._composes(o, i)))]
+        if self.lex.part_word_ends_phrase:
+            # "сто пети" is 100/5, and the 105th is "сто и пети". Before a noun the joiner is only left out: "сто пети ред"
+            ends = {f.end for f in fractions}
+            parted = [o for o in ordinals if o.end in ends and o.end > i + 1 and self._ends_part(o.end)
+                      and self._plural_part(o.end - 1) and not self._is_word(o.end - 2, self.lex.joiners)
+                      # "двайсет пети" is the 25th with its joiner left out
+                      and not (self._composes(o, i) and self._readings(o.end - 2, "ten")
+                               and any(len(e.value) == 1 for e in self._readings(o.end - 1, "ordinal")))]
+            ordinals = [o for o in ordinals if o not in parted]
+            # 13 is one word, so "десет трети" is 10/3 only; "хиляда четвърти" has two readings
+            unsure = {o.end for o in parted if self._composes(o, i)}
+            fractions = [replace(f, ambiguous=True) if f.end in unsure else f for f in fractions]
         if self.lex.spaced_count_names_parts:
             ends = {f.end for f in fractions}
             # only a space sets a count apart: "hûndert-fjirtichste" stays one ordinal

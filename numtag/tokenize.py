@@ -187,10 +187,13 @@ def token_pattern(lexicon: "Lexicon") -> re.Pattern:
         joined = rf"[{marks}]\d+|{re.escape(group_mark)}(?:\d{{3}}(?!\d)|\d+(?!\d|[{''.join(SLASHES)}]\d))"
     else:
         joined = rf"[{marks}]\d+" if group_mark in ".," else rf"[{marks}]\d+|[{groups}]\d{{3}}(?!\d)"
+    run = r"\d+"
     if group_forms:
-        # another form of the mark joins only a group of three: "1’234", not "9’58"
-        joined += rf"|[{''.join(map(re.escape, group_forms))}]\d{{3}}(?!\d)"
-    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?\d+(?:{joined})*)"
+        # another form of the mark joins only groups of three after one to three digits: "1’234", not "9’58" or a list,
+        # "5،7،100"
+        zeros = "0" + "".join(n for n, a in script.native_digits if a == "0")
+        run = rf"(?:(?<!\d[{groups}])[^\D{zeros}]\d{{0,2}}(?:[{groups}]\d{{3}})+(?!\d)|\d+)"
+    return re.compile(rf"(?P<digits>(?:(?<![^\s(\[])(?:[{SIGNS}][{marks}]?|[{marks}])|{_AFTER_CURRENCY}\.)?{run}(?:{joined})*)"
                       rf"|(?P<fraction>{fraction})|(?P<word>{word})")
 
 
@@ -314,6 +317,10 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
             read = min(end, scale.end)  # the crowns stay in the gap: sv "2 tkr två gånger"
+        elif previous and previous.is_digits and not previous.suffix and read == start and not lexicon.digit_scale_words \
+                and (scale := _full_scale(text, start, end, previous, lexicon)):
+            tokens.append(scale)
+            read = end
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and previous.end == read \
@@ -435,12 +442,24 @@ def _smaller_after(text: str, end: int, form: "ScaleAbbreviation", lexicon: "Lex
                for word in (key, key + ".") for small in lexicon.scale_abbreviations.get(word, ()) if len(key) > 1)
 
 
+def _full_scale(text: str, start: int, end: int, previous: Token, lexicon: "Lexicon") -> Token | None:
+    """The token of a full scale word glued to the digits before it ("70mila"), read as with a space."""
+    words = _word_tokens(text, start, end, "", previous, lexicon)
+    if len(words) == 1 and words[0].norm in lexicon.scale_words and not text[end:end + 1].isdigit():
+        return replace(words[0], attached=True)
+    return None
+
+
+# Four digits from 1001 to 2099. "1/1000" is a thousandth.
+_YEAR = re.compile(r"(?!1000)(?:1[0-9]|20)[0-9][0-9]")
+
+
 def proper_fraction(text: str, top: Token, bottom: Token) -> bool:
     """The terms around a slash are a fraction below one. A leading zero is a date ("03/04"), and a sign that is no part
     of the numerator joins it to the text before ("5-1/2"). Before the fraction slash, two digits can be a mixed number
-    that lost its form: NFKC writes "1¹⁄₆₄" as "11⁄64"."""
+    that lost its form: NFKC writes "1¹⁄₆₄" as "11⁄64". A year behind "/" is no denominator: "2011/2012", "nr 3/2011"."""
     terms = top.latin.lstrip(SIGNS), bottom.latin
-    if bottom.gap != "/" and len(terms[0]) > 1:
+    if _YEAR.fullmatch(terms[1]) if bottom.gap == "/" else len(terms[0]) > 1:
         return False
     return all(t.isdigit() and t[0] != "0" for t in terms) and digits.compare(*terms) < 0 \
         and not text.endswith(tuple(SIGNS), 0, top.start)
@@ -931,10 +950,14 @@ def _drop_compound_nouns(text: str, tokens: list[Token], lexicon: "Lexicon") -> 
         if len(compound) > 1 and any(not t.is_digits and not t.is_fraction and t.norm not in lexicon.number_words
                                      and not (k > start and t.norm in half_units and tokens[k - 1].norm in lexicon.half_words)
                                      for k, t in enumerate(compound, start)):
-            # the scale word behind digits stays: "a $3bn-plus deal", de "10 Millionen-Euro-Projekt"
+            # A million or more behind digits stays: "a $3bn-plus deal", de "10 Millionen-Euro-Projekt". A thousand starts
+            # other words, ca "40 mil·límetres" and fr "2 mille-feuilles", so only its letter stays: "$3k-a-month". A year
+            # counts no million: "in 2008 million-dollar homes".
             dropped.update(k for k in range(start, i) if not tokens[k].is_digits and not tokens[k].is_fraction
                            and not (k == start and k and (tokens[k - 1].is_digits or tokens[k - 1].is_fraction)
-                                    and any(e.role in ("scale_noun", "scale_numeral") for e in lexicon.readings.get(tokens[k].norm, ()))))
+                                    and not (tokens[k].gap and _YEAR.fullmatch(tokens[k - 1].latin))
+                                    and any(e.role in ("scale_noun", "scale_numeral") and (e.exponent >= 6 or len(tokens[k].text) == 1)
+                                            for e in lexicon.readings.get(tokens[k].norm, ()))))
         start = i
     kept: list[Token] = []
     origins: list[int] = []

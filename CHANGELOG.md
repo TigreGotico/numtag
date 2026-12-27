@@ -1,5 +1,33 @@
 # Changelog
 
+## [5.4.7a1](https://github.com/TigreGotico/numtag/tree/5.4.7a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.6a1...5.4.7a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): the Arabic comma groups digits: "13،000" is 13000 [\#1097](https://github.com/TigreGotico/numtag/pull/1097) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.6a1](https://github.com/TigreGotico/numtag/tree/5.4.6a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.5a1...5.4.6a1)
+
+**Merged pull requests:**
+
+- fix: a year behind a slash is no denominator: "2011/2012" is 2011 and 2012 [\#1095](https://github.com/TigreGotico/numtag/pull/1095) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.5a1](https://github.com/TigreGotico/numtag/tree/5.4.5a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.4a1...5.4.5a1)
+
+**Merged pull requests:**
+
+- fix\(ar\): a count of a thousand or more counts the parts of the part word after it [\#1077](https://github.com/TigreGotico/numtag/pull/1077) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.4a1](https://github.com/TigreGotico/numtag/tree/5.4.4a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.3a1...5.4.4a1)
+
 ## [5.4.3a1](https://github.com/TigreGotico/numtag/tree/5.4.3a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.2a1...5.4.3a1)
@@ -653,10 +681,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.28.0a1...4.29.0a1)
 
-**Merged pull requests:**
-
-- feat: write Arabic ordinals and cardinals up to 10^18, read a minus before the article [\#893](https://github.com/TigreGotico/numtag/pull/893) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.28.0a1](https://github.com/TigreGotico/numtag/tree/4.28.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.27.0a1...4.28.0a1)
@@ -669,33 +693,17 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.26.0a1...4.27.0a1)
 
-**Merged pull requests:**
-
-- feat: write Arabic fractions, and read the parts of a fraction over ten [\#889](https://github.com/TigreGotico/numtag/pull/889) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.26.0a1](https://github.com/TigreGotico/numtag/tree/4.26.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.25.0a1...4.26.0a1)
-
-**Merged pull requests:**
-
-- feat: write Croatian scientific notation, and «dvadeset jedna tisuća» for 21000 [\#891](https://github.com/TigreGotico/numtag/pull/891) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.25.0a1](https://github.com/TigreGotico/numtag/tree/4.25.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.24.0a1...4.25.0a1)
 
-**Merged pull requests:**
-
-- feat\(hr\): write the fraction denominators 11 to 20, the tens and 10^6, and the variant sesto [\#887](https://github.com/TigreGotico/numtag/pull/887) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.24.0a1](https://github.com/TigreGotico/numtag/tree/4.24.0a1) (2026-12-13)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.23.0a1...4.24.0a1)
-
-**Merged pull requests:**
-
-- feat\(oc\): write tresen first, the ordinals of 10^9 and above and the negative ordinals [\#883](https://github.com/TigreGotico/numtag/pull/883) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.23.0a1](https://github.com/TigreGotico/numtag/tree/4.23.0a1) (2026-12-13)
 

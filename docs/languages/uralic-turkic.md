@@ -124,17 +124,17 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count of 1000 or more in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+With the `whole_count_before_part` setting of the lexicon (ar and its lects, bg, cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count of 1000 or more in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
 
 These counts stay apart:
 
 - A count in digits.
 - A zero right after a number word, which is a result ("tri nula").
-- A count with a joiner word in it, which leaves the mixed number.
-- A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
+- A last count below the parts after a joiner, which leaves the mixed number.
+- A count before a part word that is also an ordinal form, except in Bulgarian, where the joiner shows the ordinal ([Bulgarian: the joiner of an ordinal](slavic.md#bulgarian-the-joiner-of-an-ordinal)). Finnish "tuhannesta neljännestä" is the elative of the 1004th.
 - A count before a part word after punctuation.
-- A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250.
-- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, da, nb and nn "år", lb "Joer", cs "rok", sl "leto", each in all its forms; eu "urte", "urtea", "urtean" and "urteko").
+- A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250. Arabic "ربع" has the mark: read [Arabic: a count of a thousand before a part word](el-ar-he-fa-kab.md#arabic-a-count-of-a-thousand-before-a-part-word).
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, da, nb and nn "år", lb "Joer", cs "rok", sl "leto", each in all its forms; eu "urte", "urtea", "urtean" and "urteko"; ar "سنة", "عام" and "من" (of); bg "година", "през" and "от").
 - A count of 1000 or more before a half that is an adjective before its noun. Swedish "tusen halva priser" has no 500 in it.
 - With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)). Estonian, Finnish, Croatian, Hungarian and Slovak do not have this setting, so there the last count is part of the numerator when no joiner is before it: Slovak "dva milióny tri štvrtiny" is 2000003/4.
 

@@ -319,6 +319,27 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 
 > en.wiktionary "الاثنين": "# [[Monday]]", synonym "يَوْم الاِثْنَيْن"; en.wiktionary "التلات" (Moroccan Arabic): "# [[Tuesday]]", synonyms "يوم التلات" and "نهار التلات"; Willmore, The Spoken Arabic of Egypt (1905): "the days of the week, as litnen Monday"; CLDR RBNF ar: "200: مائتان;". SILVER: no source opened shows a hundred word or the words for next and last after a day name, and the rule for a hundred word after the day comes from numtag issue #413.
 
+## Arabic: a count of a thousand before a part word
+
+Arabic and its lects read a count of a thousand or more as the count of the parts ([A count of zero or of a thousand before a part word](uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word)). "ألفان وثلاث مئة ثلث" is 2300/3. A last count below the parts stays a mixed number: "ألف وثلاثة أرباع" is 1000 and three quarters, and "مليون ونصف" is one and a half million.
+
+"ربع" is also a common noun, so the reading of a count with it has a low confidence, and "ألف ربع" stays two numbers. After "سنة", "عام" or "من" the count is a year or the whole. A dual such as "ثلثان" is two thirds and takes no count. A part word with a noun after it is a part of that noun, so after a count of 100 or more it is the denominator only where the words end: "دفع مئة ألف ثلث المبلغ" is 100000 and a third of the amount. A plural part word is counted only by a count that ends in 3 to 10 ("ألف وعشرة أخماس"). "أثمان" is eighths and also prices, so "دفعوا خمسة آلاف أثمان التذاكر" is 5000. The parts in "مئة وعشرون جزء من ألف شخص" keep their count. A singular one stands apart: "عام ألفين وعشرة ثلث السكان" is 2010 and a third. "ثلاثة أرباع السكان" stays three quarters.
+
+```python
+>>> read("ألفان وثلاث مئة ثلث", "ar"), read("خمسة آلاف سدس", "ar")
+([('ألفان وثلاث مئة ثلث', '2300/3')], [('خمسة آلاف سدس', '2500/3')])
+>>> read("ألف وثلاثة أرباع", "ar"), read("مليون ونصف", "ar")
+([('ألف وثلاثة أرباع', '1000.75')], [('مليون ونصف', '1500000')])
+>>> read("سنة ألفين ثلث السكان", "ar")
+[('ألفين', '2000'), ('ثلث', '1/3')]
+>>> read("مئة ألف ثلث", "ar"), read("دفع مئة ألف ثلث المبلغ", "ar")
+([('مئة ألف ثلث', '100000/3')], [('مئة ألف', '100000'), ('ثلث', '1/3')])
+```
+
+> Wright, A Grammar of the Arabic Language, vol. 1 (1896), §319 and §326: a counted noun is singular after 11 and more ("أحد عشر ربع"), and a part word is a counted noun. SILVER: the count of a thousand or more before a part word has no saved source.
+>
+> Wright 1896, §336, p. 264: "نصف العشر" is 1/20, so a noun after a part word is the whole of that part. SILVER: no saved source has such a phrase after a count.
+
 ## Greek: a count before a part word of two words
 
 After a count, a ten ordinal and a unit ordinal make one part word: "ένα δέκατο πέμπτο" is 1/15. Before other words the reading has the confidence 0.4, because "ένα δέκατο πέμπτο βραβείο" is a fifteenth prize. A comma keeps the count and the ordinal apart. "δέκατο" takes no "πρώτο" and no "δεύτερο", because 11 and 12 are one word. A hundred takes every ordinal from 1 to 12 and each round ten: "ένα εκατοστό πρώτο" is 1/101. "μηδέν" counts parts only where the words end, and "μηδέν δεύτερα" is zero seconds.

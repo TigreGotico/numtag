@@ -132,11 +132,10 @@ The rows of each table are in the order of their input.
 |---|---|---|---|---|---|
 | [#745](https://github.com/TigreGotico/numtag/issues/745) | bg | `spell('2.25', form='cardinal', gender='masculine')` | `'две цяло и двайсет и пет'` | `'два цяло и двайсет и пет' from ('два цяло и двайсет и пет', 'два цяло и двадесет и пет')` | `tests/test_writer.py::TestBulgarian::test_the_whole_part_of_a_masculine_decimal_agrees_with_tsyalo` |
 | [#746](https://github.com/TigreGotico/numtag/issues/746) | bg | `София е милионен град с милионна армия` | `[]` | `[('милионен', '1000000'), ('милионна', '1000000')]` | `tests/test_writer.py::TestBulgarian::test_a_bare_scale_ordinal_is_an_adjective` |
-| [#744](https://github.com/TigreGotico/numtag/issues/744) | bg | `десет трети` | `['10/3']` | `['13'] from [('десет трети', '13')]` | `tests/test_writer.py::TestBulgarian::test_ten_thirds_reads_back` |
-| [#756](https://github.com/TigreGotico/numtag/issues/756) | bg | `нула двайсети` | `['0']` | `['0', '20'] from [('нула', '0'), ('двайсети', '20')]` | `tests/test_writer.py::TestBulgarian::test_a_count_of_zero_or_1001_reads_back` |
 | [#99](https://github.com/TigreGotico/numtag/issues/99) | bg | `пет стотици хиляди` | `[('пет стотици хиляди', '500000', 'cardinal')]` | `[('пет', '5', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_bulgarian_counted_hundreds_before_thousand` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `през 2020 трети човек` | `[('2020', '2020', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('2020 трети', '2020/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `страница 20 трети ред` | `[('20', '20', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('20 трети', '20/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
+| [#756](https://github.com/TigreGotico/numtag/issues/756) | bg | `хиляда и една трийсети` | `['1001/30']` | `['1001', '30'] from [('хиляда и една', '1001'), ('трийсети', '30')]` | `tests/test_writer.py::TestBulgarian::test_a_count_of_1001_reads_back` |
 
 ### bn
 
