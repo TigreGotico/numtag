@@ -206,6 +206,27 @@ The plural-ordinal rule holds in every language whose lexicon has `fraction_agre
 [('tremilacento ventunesimi', '3100/21')]
 ```
 
+## Digits before an ordinal word
+
+A count in digits joins no ordinal word after it. "In 2020 first place went to Ann" has the numbers 2020 and 1st, and no language here writes 2021st in that form. The same words in letters are one ordinal: "twenty first" is 21st. This ruling is structural.
+
+Three forms stay one ordinal. A joiner between the two joins them: "100 and first" is 101st. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join an ordinal that is also a part word ("de 100 derde klant"), because the other reading there is the fraction 100/3. "De 20 eerste deelnemers" is 20 and 1st.
+
+An ordinal that is also a part word can make a fraction with the digits: Bulgarian "20 трети" is 20/3, also where the text means page 20 and the third line.
+
+```python
+>>> read("In 2020 first place went to Ann.", "en")
+[('2020', '2020'), ('first', '1')]
+>>> read("The twenty first of May.", "en")
+[('twenty first', '21')]
+>>> read("Seite 20 dritte Zeile", "de")
+[('20', '20'), ('dritte', '3')]
+>>> read("the 100 and first day", "en")
+[('100 and first', '101')]
+>>> read("the 100 thousandth visitor", "en")
+[('100 thousandth', '100000')]
+```
+
 ## Ordinal scale words
 
 An ordinal scale word multiplies only the last group of the number before it. The larger groups before that add. Where the product does not fit after the groups before it, the ordinal starts another number.
@@ -448,7 +469,7 @@ Source: maintainer ruling for the half of a scale noun, and Priberam for the hal
 
 ## A short scale word after digits
 
-A short scale word reads as the scale word that it names, and only right behind digits. It touches them or stands after one space. The span takes the period of the short word. "bn" in English and "bln" in Italian follow the number scale, as their full words do.
+A short scale word reads as the scale word that it names, and only right behind digits. It touches them or stands after one space. The span takes the period of the short word. "bn" in English and "Bln" in Italian follow the number scale, as their full words do.
 
 ```python
 >>> read("Sales rose to $3bn.", "en")
@@ -465,7 +486,7 @@ The ISO 4217 code of a common currency, in capitals, counts as a sign: "USD 3m" 
 
 A price range takes one sign, before its first number, and its dash has no spaces. A dash with spaces, or a second number that is smaller, ends the price. The two numbers of the range stay two mentions, and the first one is not multiplied.
 
-Two short words that go down are one number, where the first word has a period: "3 Mio. 500 Tsd." is 3500000.
+Two short words that go down are one number, with or without a period after the first word: "3 Mio. 500 Tsd." is 3500000.
 
 ```python
 >>> read("USD 3m", "en")

@@ -19,7 +19,7 @@ The `sq` lexicon reads and writes Albanian cardinals and decimals. It uses the l
 | Tens | "njëzet" (20) and "dyzet" (40). The others are the unit and "dhjetë" in one word: "pesëdhjetë" is 50 | the same |
 | Hundreds | the count and "qind" in one word: "dyqind" is 200 | the same |
 | Scale words of the writer | "mijë" (10^3), "milion" (10^6), "miliar" (10^9), "bilion" (10^12), "biliar" (10^15), and the plurals "milionë", "miliarë", "bilionë", "biliarë" | the same |
-| More scale words of the reader | "miliard" (10^9), "trilion" (10^12), the plurals "miliona", "miliardë", "miliarda", "trilionë", the definite plurals such as "milionët", and "milionëve" | Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006) |
+| More scale words of the reader | "miliard" (10^9), "trilion" (10^12), the plurals "miliardë" and "trilionë", the definite plurals such as "milionët", and "milionëve" | Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006) |
 | Decimal and minus | "presje", "minus" | the same |
 | Digits | a no-break space or a space groups, and a comma marks the decimals: "1 000 000" | CLDR 49.0.0 numbers sq |
 
@@ -72,7 +72,7 @@ A scale noun takes any count with or without the plural ending: "2 milion", "2 m
 []
 ```
 
-"midis" and "ndërmjet" open a range, so the "e" after them stands between two numbers:
+"e" between two complete numbers ends the first one, with or without "midis" or "ndërmjet" before them:
 
 ```python
 >>> read("midis njëqind mijë e një milion euro")
@@ -81,6 +81,7 @@ A scale noun takes any count with or without the plural ending: "2 milion", "2 m
 
 ## Limits
 
+- "miliona" and "miliarda" name a great quantity and are not in the lexicon: "2 miliona" gives 2.
 - numtag reads and writes no ordinal and no fraction in words in Albanian. The CLDR rules for `sq`, which are the source of the lexicon, have none. `spell` raises `UnsupportedFormError` for both ([../errors.md](../errors.md)).
 
 ```python

@@ -8,7 +8,7 @@ verify: python scripts/rulings.py --check
 see: reading-rules.md, number-scale.md, languages/index.md
 -->
 
-A ruling is a decided reading of a number phrase. Each ruling has its rule, its examples and its source in one section, on the page of its language or on the page of the rules that hold in more than one language. This page links each section.
+A ruling is a decided reading of a number phrase. This page links each section that holds a reading rule. The rules of one language are on its page, and the rules that hold in more than one language are in [reading-rules.md](reading-rules.md).
 
 ## Where a number starts and ends
 
@@ -19,6 +19,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, its 
 - [A point between digits](reading-rules.md#a-point-between-digits)
 - [The fraction part](reading-rules.md#the-fraction-part)
 - [Plural ordinals after a count](reading-rules.md#plural-ordinals-after-a-count)
+- [Digits before an ordinal word](reading-rules.md#digits-before-an-ordinal-word)
 - [Ordinal scale words](reading-rules.md#ordinal-scale-words)
 - [The group mark follows CLDR, with four exceptions](reading-rules.md#the-group-mark-follows-cldr-with-four-exceptions)
 - [Percent phrases](reading-rules.md#percent-phrases)
@@ -33,7 +34,6 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, its 
 
 ## Portuguese
 
-- [Two lexicons, one grammar](languages/pt.md#two-lexicons-one-grammar)
 - ["a menos" before a number](languages/pt.md#a-menos-before-a-number)
 - [The joiner before the last group](languages/pt.md#the-joiner-before-the-last-group)
 - [A comma between classes](languages/pt.md#a-comma-between-classes)

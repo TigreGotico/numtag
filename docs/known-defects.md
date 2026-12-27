@@ -135,6 +135,8 @@ The rows of each table are in the order of their input.
 | [#744](https://github.com/TigreGotico/numtag/issues/744) | bg | `десет трети` | `['10/3']` | `['13'] from [('десет трети', '13')]` | `tests/test_writer.py::TestBulgarian::test_ten_thirds_reads_back` |
 | [#756](https://github.com/TigreGotico/numtag/issues/756) | bg | `нула двайсети` | `['0']` | `['0', '20'] from [('нула', '0'), ('двайсети', '20')]` | `tests/test_writer.py::TestBulgarian::test_a_count_of_zero_or_1001_reads_back` |
 | [#99](https://github.com/TigreGotico/numtag/issues/99) | bg | `пет стотици хиляди` | `[('пет стотици хиляди', '500000', 'cardinal')]` | `[('пет', '5', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_bulgarian_counted_hundreds_before_thousand` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `през 2020 трети човек` | `[('2020', '2020', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('2020 трети', '2020/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `страница 20 трети ред` | `[('20', '20', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('20 трети', '20/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
 
 ### bn
 
@@ -188,6 +190,7 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | de | `5 tausendste Sekunde` | `a true assertion` | `assert not True from [('5 tausendste', '5000')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Der Elf Legolas` | `[]` | `[('Elf', '11', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#249](https://github.com/TigreGotico/numtag/issues/249) | de | `Ein Paar Schuhe.` | `[('Ein', '1')]` | `[]` | `tests/test_vague.py::TestCoupleAndPaar::test_ein_paar_with_a_capital_is_one_pair` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Er hat es außer Acht gelassen` | `[]` | `[('Acht', '8', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
@@ -231,6 +234,7 @@ The rows of each table are in the order of their input.
 |---|---|---|---|---|---|
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `$5 M` | `['5000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | en | `2 hundred` | `[('2 hundred', '200', 'cardinal')]` | `[]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_before_hundred` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | en | `30 hundredth of a second` | `a true assertion` | `assert not True from [('30 hundredth', '3000'), ('second', '2')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `3BN dollars` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#228](https://github.com/TigreGotico/numtag/issues/228) | en | `5 thousand 2 hundred` | `[('5 thousand 2 hundred', '5200', 'cardinal')]` | `[('5 thousand', '5000', 'cardinal')]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_groups_of_thousand_and_hundred` |
 | [#636](https://github.com/TigreGotico/numtag/issues/636) | en | `Add 2½ cups of milk.` | `[('2½', '2.5')]` | `[('2', '2')]` | `tests/test_open_issues_misc.py::test_a_fraction_character_is_a_fraction` |
