@@ -169,6 +169,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Bulgarian numbers with no noun](languages/slavic.md#bulgarian-numbers-with-no-noun)
 - [Croatian "jedna stotina"](languages/slavic.md#croatian-jedna-stotina)
 - [Decimal digits before a part word](languages/slavic.md#decimal-digits-before-a-part-word)
+- [Polish case endings after digits](languages/slavic.md#polish-case-endings-after-digits)
 - [Plural part words that are also ordinals](languages/slavic.md#plural-part-words-that-are-also-ordinals)
 - [Croatian vague quantities before a scale word](languages/slavic.md#croatian-vague-quantities-before-a-scale-word)
 
