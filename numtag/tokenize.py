@@ -42,8 +42,8 @@ SIGNS = "-\u2212"
 CURRENCY_SIGNS = (r"$\u00a2-\u00a5\u058f\u060b\u07fe\u07ff\u09f2\u09f3\u09fb\u0af1\u0bf9\u0e3f\u17db"
                   r"\u20a0-\u20c0\ua838\ufdfc\ufe69\uff04\uffe0\uffe1\uffe5\uffe6\U00011fdd-\U00011fe0\U0001e2ff\U0001ecb0")
 
-# A sign or a lone decimal mark starts a number at the start of a word and after a currency sign: "-5", "$-5".
-_NUMBER_START = rf"(?:(?<![^\s(\[])|(?<=[{CURRENCY_SIGNS}]))"
+# A sign or a lone decimal mark starts a number at the start of a word: "-5". A currency sign can stand before it: "$-5".
+_NUMBER_START = rf"(?:(?<![^\s(\[])|(?<=[{CURRENCY_SIGNS}])(?<![^\s(\[][{CURRENCY_SIGNS}]))"
 
 # The slash of a digit fraction, and the fraction slash of "1\u20442".
 SLASHES = ("/", "\u2044")
@@ -302,8 +302,6 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
             if token:
                 tokens.append(token)
         elif match.lastgroup == "fraction":
-            if end - start > 1 and _after_priced_number(text, start, previous, lexicon):
-                start += 1
             tokens.append(Token(text[start:end], start, end, False, scan[read:start]))
             read = end
         elif previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and (
@@ -333,10 +331,6 @@ def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read
     if latin is None:
         return None, read
     unsigned = latin.lstrip(SIGNS)
-    if not latin[0].isdigit() and _after_priced_number(text, start, previous, lexicon):
-        start += 1
-        latin = latin[1:]
-        unsigned = latin.lstrip(SIGNS)
     if unsigned[0] in ".," and not (unsigned[0] in lexicon.lone_decimal_marks and _LONE_MARK.fullmatch(unsigned)):
         cut = len(latin) - len(unsigned) + 1
         start += cut
@@ -539,6 +533,9 @@ def _measured(text: str, start: int, end: int) -> bool:
 _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|BGN|RSD|SEK|NOK|DKK|ISK|AZN|KRW|MXN|ZAR|SGD|HKD"
           "|IDR|AED|SAR|QAR|KWD|EGP|IRR|PKR|BDT|THB|VND|KES|TZS|NGN|ARS|CLP|COP|XOF|XAF")
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
+# "€" after "6" in "5 €-6 €", and no sign of the next price: "$-5 $-3"
+CURRENCY_BEHIND = re.compile(
+    rf"[\s\u200e\u200f\u061c]*[{CURRENCY_SIGNS}](?!\s?[{SIGNS}]?[.,]?\d)|\s?(?:{_CODES})(?!\w)(?!\s?[{SIGNS}]?[.,]?\d)")
 _CODE_AFTER = re.compile(rf"\s?(?:{_CODES})(?!\w)(?!\s?[.,]?\d)")
 
 
@@ -581,12 +578,6 @@ def _rises(first: Token, second: Token, lexicon: "Lexicon") -> bool:
 
 def _is_number(token: Token, lexicon: "Lexicon") -> bool:
     return token.is_digits or token.norm in lexicon.readings and token.norm not in lexicon.articles
-
-
-def _after_priced_number(text: str, start: int, previous: Token | None, lexicon: "Lexicon") -> bool:
-    """The currency sign of the number before it touches ``start``. A dash there is the dash of a range: "5€-6€"."""
-    return previous is not None and _is_currency(text[start - 1:start]) and text[previous.end:start - 1].strip() == "" \
-        and _is_number(previous, lexicon)
 
 
 def _is_currency(char: str) -> bool:
