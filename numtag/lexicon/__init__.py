@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 49
+FORMAT_VERSION = 50
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -949,6 +949,7 @@ FRACTION_KEYS = frozenset((
     "variant_words",
     "variant_named",
     "scale_words",
+    "scale",
     "source",
 ))
 ITEM_KEYS = frozenset(("value", "source"))
@@ -965,7 +966,8 @@ COMPUTED_FIELDS = frozenset(("role", "value", "exponent", "scale_dependent", "or
 ENTRY_FACTS = frozenset(f.name for f in fields(Entry)) - COMPUTED_FIELDS
 _VALUE_KEYS = _FORM_KEYS | (ENTRY_FACTS - {"count", "counted", "after_year", "spaced"}) | {"value", "context", "number_after",
                                                                              "weak_after", "weak_before"}
-# A denominator that names a scale word takes its value from that word.
+# A part word that names a scale word takes its value from that word.
+SCALE_OF_ROLES = ("denominator", "value_word")
 SCALE_OF_KEYS = _FORM_KEYS | {"scale_of"}
 ENTRY_KEYS = {
     **dict.fromkeys(VALUE_ROLES, _VALUE_KEYS),
@@ -1023,7 +1025,7 @@ def _check(lang: str, data: dict) -> None:
         _refuse(lang, "setting 'native_digits'", native["value"], NATIVE_DIGITS_KEYS)
     for spec in data.get("entries", ()):
         role = spec["role"]
-        allowed = SCALE_OF_KEYS if role == "denominator" and "scale_of" in spec else ENTRY_KEYS.get(role)
+        allowed = SCALE_OF_KEYS if role in SCALE_OF_ROLES and "scale_of" in spec else ENTRY_KEYS.get(role)
         if allowed and not spec.keys() <= allowed:
             _refuse(lang, f"entry {spec['word']!r} of role {role!r}", spec, allowed)
         for cue in spec.get("context", ()):
@@ -1126,6 +1128,15 @@ def _check_writer(lang: str, writer: dict) -> None:
         if name is not None and name not in writer["rulesets"]:
             raise ValueError(f"{lang}: the scientific block names the unknown rule set {name!r}")
     fraction = writer.get("fraction") or {}
+    for scale, sub in fraction.get("scale", {}).items():
+        if scale not in ("short", "long") or "scale" in sub:
+            raise ValueError(f"{lang}: the fraction has the scale {scale!r}; a scale is 'short' or 'long' and holds no scale")
+        _check_fraction(lang, writer, {**fraction, **sub})
+    _check_fraction(lang, writer, fraction)
+
+
+def _check_fraction(lang: str, writer: dict, fraction: dict) -> None:
+    """Refuse a key of the fraction block that the writer does not read, and a rule set that is missing."""
     _refuse(lang, "fraction", fraction, FRACTION_KEYS)
     for key in ("ruleset", "numerator"):
         if (name := fraction.get(key)) is not None and name not in writer["rulesets"]:
@@ -1324,16 +1335,17 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             for form in sorted(script.lexicon_forms(word)):
                 readings.setdefault(fold(form), []).append(reading)
 
-    # Ordinal and short scale words, and denominators that name a scale word ("scale_of"),
+    # Ordinal and short scale words, and part words that name a scale word ("scale_of"),
     # come last: each needs the cardinal scale word.
     entries = sorted(data["entries"], key=lambda e: e["role"] in ("ordinal_scale", "scale_abbreviation") or "scale_of" in e)
     for spec in entries:
         role = spec["role"]
         facts = {key: frozenset(value) if isinstance(value, list) else value
                  for key, value in spec.items() if key in ENTRY_FACTS}
-        if role == "denominator" and "scale_of" in spec:
+        if role in SCALE_OF_ROLES and "scale_of" in spec:
             cardinal = [e for e in readings[fold(script.fold(spec["scale_of"]))] if e.role in SCALE_ROLES]
-            put(spec, Entry(role, "1" + "0" * cardinal[0].exponent, scale_dependent=cardinal[0].scale_dependent,
+            power = "1" + "0" * cardinal[0].exponent
+            put(spec, Entry(role, power if role == "denominator" else f"1/{power}", scale_dependent=cardinal[0].scale_dependent,
                             **facts))
         elif role in VALUE_ROLES:
             put(spec, Entry(role, spec["value"], **facts))

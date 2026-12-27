@@ -270,7 +270,7 @@ def ordinal_joined(name="ordinal-joined", ordinal_name="ordinal"):
     return name, rules
 
 
-def part_words() -> dict[int, str]:
+def part_words(scales=SCALES) -> dict[int, str]:
     """The denominators that have a part word of one word, with the word: viiendik, kahekümnendik, kahetuhandik. The
     reader reads no part word of several words, so the writer has none for any other denominator."""
     words = {n: stem + "dik" for n, stem in PART_STEMS.items()}
@@ -278,15 +278,15 @@ def part_words() -> dict[int, str]:
     words.update({10 + u: GENITIVE[u] + "teistkümnendik" for u in range(1, 10)})
     words.update({10 * t: GENITIVE[t] + "kümnendik" for t in range(2, 10)})
     words.update({100 * h: GENITIVE[h] + "sajandik" for h in range(2, 10)})
-    for e, *_, word in [(3, 0, 0, 0, 0, "tuhandik")] + SCALES:
+    for e, *_, word in [(3, 0, 0, 0, 0, "tuhandik")] + scales:
         words.update({k * 10 ** e: (GENITIVE[k] if k > 1 else "") + word for k in range(1, 10) if e < 12 or k == 1})
     return words
 
 
-def part(name, suffix):
+def part(name, suffix, scales=SCALES):
     """Each denominator of ``part_words`` has its word, with -ku for the partitive after a count above 1; the numbers
     between them have none."""
-    words = part_words()
+    words = part_words(scales)
     rules = [R(1, "=%no-part=")]
     keys = sorted(words)
     for k, n in enumerate(keys):
@@ -305,7 +305,8 @@ sets = [cardinal("cardinal", False, True), cardinal("cardinal-one", True, True),
         veerand("veerand-one", "veerand"), veerand("veerand-other", "veerandit"), ("no-part", []),
         cardinal("cardinal-long", False, True, LONG), cardinal("cardinal-one-long", True, True, LONG),
         cardinal("cardinal-bare-long", False, False, LONG), ordinal("ordinal-long", LONG),
-        ordinal_joined("ordinal-joined-long", "ordinal-long")]
+        ordinal_joined("ordinal-joined-long", "ordinal-long"),
+        part("part-one-long", "", LONG), part("part-other-long", "ku", LONG)]
 
 
 def ruleset_source(name):
@@ -353,6 +354,8 @@ block = {
                                                            {"count": r"\d+", "ruleset": "part-other"}],
                  "variant_by_count": [[{"count": "1", "ruleset": "veerand-one"},
                                        {"count": r"\d+", "ruleset": "veerand-other"}]],
+                 "scale": {"long": {"by_count": [{"count": "1", "ruleset": "part-one-long"},
+                                                 {"count": r"\d+", "ruleset": "part-other-long"}]}},
                  "source": FRACTION + ". " + PART_NOTE + ". " + HALVES},
 }
 splice(LEXICON, block, check="--check" in sys.argv)

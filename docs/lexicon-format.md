@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `49`. Required. |
+| `format_version` | The integer `50`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 49. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 50. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -264,7 +264,7 @@ An entry is an object with `word`, `role` and `source`. The role decides which o
 | `ordinal` | value | The position: "primeiro" is "1". |
 | `fraction` | value | A fraction as a string ("3/2"). |
 | `decimal_zero` | value | A word that is a digit only after a decimal marker: en "oh" is "0". With `ambiguous`, the word is also a noun, so a number with two decimals or more that ends in it keeps `Reason.HOMOGRAPH`: vi "năm" is "5" and "year". |
-| `value_word` | value | A whole number on its own, also one that is not whole (fi "puolitoista" is 3/2). |
+| `value_word` | value or scale_of | A whole number on its own, also one that is not whole (fi "puolitoista" is 3/2). |
 | `unit_and_half` | value | The value and a half (el "δυόμισι"). |
 | `prefix_addend` | value | A signed fraction that the word adds to the number below a hundred after it: hi "साढ़े" is `"1/2"` and "पौने" is `"-1/4"`, so "साढ़े तीन" is 7/2 and "पौने दो" is 7/4. Before a hundred word or a scale word the sum is the count: "साढ़े तीन हज़ार" is 3500. |
 | `rational` | value | A number that is no whole number (ru "полтора" is 3/2). |
@@ -289,7 +289,7 @@ Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and 
 | `source` | string | required | The quote and the page that give the word. No reading depends on it. | none |
 | `value` | string or integer | required for a value role | A digit string for a value role, and a power of ten for a scale role. For `ordinal_scale`, the cardinal scale word that it names. | pt-PT: `{"word": "zero", "role": "unit", "value": "0"}` |
 | `rank` | integer | none | On a `scale_noun` of the -illion series: the place in the series. The power of ten is 3 × rank + 3 in the short scale and 6 × rank in the long scale. | pt-PT: `{"word": "milhão", "role": "scale_noun", "rank": 1}` |
-| `scale_of` | string | none | On a `denominator`: the scale word whose power of ten is the denominator ("billionth" has `scale_of` "billion"). The entry reads no `value`. It reads the keys that make forms and the facts: `gender`, `plural`, `ambiguous` and `part`. | en: `{"word": "billionth", "role": "denominator", "scale_of": "billion"}` |
+| `scale_of` | string | none | On a `denominator`: the scale word whose power of ten is the denominator ("billionth" has `scale_of` "billion"). On a `value_word`: the word alone is one such part (et "triljondik" has `scale_of` "triljon"). The entry reads no `value`. It reads the keys that make forms and the facts: `gender`, `plural`, `ambiguous` and `part`. | en: `{"word": "billionth", "role": "denominator", "scale_of": "billion"}` |
 | `stems` | object | none | Each key is a stem. Each value lists inflection classes. The stem joins each suffix of its classes into one more form of the entry. | fi: `{"word": "nolla", "role": "unit", "stems": {"nolla": ["fi.weak.a", "fi.essive.a", "fi.illative.a", "fi.partitive.a"]}}` |
 | `excluded_forms` | list of strings | none | Forms that `stems` makes and that are no form of the entry. | tr: `{"word": "yüz", "role": "hundred", "excluded_forms": ["yüzde"]}` |
 | `ambiguous_forms` | list of strings | none | Forms of the entry that have a common meaning that is no number. They read as `ambiguous`. | fi: `{"word": "nolla", "role": "unit", "ambiguous_forms": ["nollaa"]}` |
@@ -466,6 +466,7 @@ The `fraction` object holds these keys, one option in each item:
 - `mixed_words_not_after` (optional): with `"mixed": false`, an object from a `mixed_words` key, or a numerator and a `named` denominator, to a regular expression. The writer does not use that mixed text when the regular expression matches the whole part from start to end, and the fraction then reads with the denominator words, or the call raises `UnsupportedFormError` where the lexicon has none. In he, `{"2/3": ".*0"}`: after a whole part that ends in 0, the word of the rest reads as a count that joins the whole («עשרים ושני שלישים» is 22/3, not 20 and 2/3). In fy, `{"1/2": ".*000000"}`: «ien miljoen en in heal» reads 1500000.  In id and ms, `{"1/2": ".*000"}`: «seribu setengah» reads 1500, so 2001/2 is «seribu satu perdua».
 - `numerator_by_denominator` (optional, `"mixed": false` only): an object from a denominator to the rule set that spells the numerator of a fraction over it, in place of `numerator`: in he, `{"3": "cardinal-m", "4": "cardinal-m"}`, because «שלישים» and «רבעים» are masculine and the other part words are feminine.
 - `mixed_words_below` (optional, `"mixed": false` only): a digit string, the exclusive upper bound of the number that `mixed_words` spells. In hu, `"1000000000000000000"` reads 1001/2 as "ötszáz és fél" and 201/2 as "száz és fél"; with the default 100, both read with the denominator words.
+- `scale` (optional): an object from `long` or `short` to an object with `named`, `ruleset`, `numerator` or `by_count`. Each one replaces the key of the `fraction` object when the call or the lexicon has that scale: in en, `{"long": {"named": {"1000000000000": "billionth"}, "ruleset": "ordinal-gb-long"}}` reads 1/10^12 as "one billionth" in the long scale. A denominator that reads as an ordinal takes the ordinal form of the scale, with no key here.
 - `capitalise` (optional, `"mixed": false` only): `true` starts the word of the denominator with a capital letter: in de, 2/3 reads "zwei Drittel".
 
 A fraction "n/m" with a denominator from 2 to `limit` reads as a mixed number: the whole part, if it is not 0, then the rest. A fraction with a rest of 0 reads as in the last case below. When the object has `mixed_named` and the whole part is not 0, a denominator that `mixed_named` does not hold reads as in the last case below. When `named` holds the denominator, its word follows the whole part for a numerator of 1. For another numerator the word follows the cardinal of the numerator and takes the `plural` ending (kab "sin ifekṛad"). When `plural` is a map with no ending of that word, the fraction reads as in the last case below. For another denominator the rest is the cardinal of the numerator and the `denominator` text. A numerator of 1 with no whole part reads the `single` text. Every other fraction reads as the cardinal of the numerator and the ordinal of the denominator. A negative fraction starts with the minus word. A denominator of 0 raises `ValueError`.
