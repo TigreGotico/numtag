@@ -205,7 +205,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | de | `5 tausendste Sekunde` | `a true assertion` | `assert not True from [('5 tausendste', '5000')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#168](https://github.com/TigreGotico/numtag/issues/168) | de | `Der Elf Legolas` | `[]` | `[('Elf', '11', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_capitalised_number_word_in_an_idiom_or_a_name_is_no_number` |
 | [#249](https://github.com/TigreGotico/numtag/issues/249) | de | `Ein Paar Schuhe.` | `[('Ein', '1')]` | `[]` | `tests/test_vague.py::TestCoupleAndPaar::test_ein_paar_with_a_capital_is_one_pair` |
@@ -280,7 +279,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1040](https://github.com/TigreGotico/numtag/issues/1040) | es | `1/2 mil euros` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 mil', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#111](https://github.com/TigreGotico/numtag/issues/111) | es | `Llegó a casa a las mil y quinientas.` | `[]` | `[('mil y quinientas', '1500', 'cardinal')]` | `tests/test_grammar_ibero.py::test_es_las_mil_y_quinientas_is_an_idiom_with_no_number` |
 | [#312](https://github.com/TigreGotico/numtag/issues/312) | es | `Solo queda un día.` | `[('un', '1', 1.0)]` | `[('un', '1', 0.3)]` | `tests/test_context_cues.py::test_a_restrictive_adverb_before_the_article_counts` |
 | [#108](https://github.com/TigreGotico/numtag/issues/108) | es | `cayó casi tres por cien` | `[('tres', '3', 'cardinal')]` | `[('tres', '3', 'cardinal'), ('cien', '100', 'cardinal')]` | `tests/test_grammar_ibero.py::TestSpanish::test_por_cien_is_the_percent_sign_after_any_number` |
