@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.0a1](https://github.com/TigreGotico/numtag/tree/5.3.0a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.9a1...5.3.0a1)
+
+**Merged pull requests:**
+
+- feat: read "USD 3m", "€3-5m", "3 mio euro" and "3 Mio. 500 Tsd." [\#1058](https://github.com/TigreGotico/numtag/pull/1058) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.2.9a1](https://github.com/TigreGotico/numtag/tree/5.2.9a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.2.8a1...5.2.9a1)
@@ -707,10 +715,6 @@
 ## [4.18.1a1](https://github.com/TigreGotico/numtag/tree/4.18.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.18.0a1...4.18.1a1)
-
-**Merged pull requests:**
-
-- fix: close the Persian writer gaps \(ordinals to 10^15, part-word decimals, trillion, zero, scientific\) [\#826](https://github.com/TigreGotico/numtag/pull/826) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.18.0a1](https://github.com/TigreGotico/numtag/tree/4.18.0a1) (2026-12-12)
 
