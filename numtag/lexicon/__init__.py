@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 51
+FORMAT_VERSION = 52
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -457,6 +457,8 @@ class Lexicon:
     dot_ordinal: bool = _setting(default=False)
     # Marks that glue a case ending to a digit string ("5-öt", "5'te").
     digit_suffix_marks: frozenset[str] = _words("digit_suffix_mark", default=[])
+    # Case endings behind a hyphen after digits: pl "30-stu".
+    digit_endings: frozenset[str] = _words("digit_ending", default=[])
     # Month names before which the period after digits ends the year of a
     # date, not an ordinal ("2008. február").
     date_months: frozenset[str] = _words("date_month", default=[])

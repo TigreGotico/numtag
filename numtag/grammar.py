@@ -452,10 +452,10 @@ class Grammar:
         return _whole(count) in ("0", "1")
 
     def _follows_year(self, i: int) -> bool:
-        """True for a plural scale noun that needs no count at ``i``, right after digits that look like a year: "in 2020
+        """True for a plural scale word that needs no count at ``i``, right after digits that look like a year: "in 2020
         millions of people". An amount of money is no year: "$2000 millions"."""
         return (i > 0 and i - 1 not in self.priced and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
-                and any(e.after_year for e in self._readings(i, "scale_noun")))
+                and any(e.after_year for role in ("scale_noun", "scale_numeral") for e in self._readings(i, role)))
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
         """True when a multiplier at ``i`` takes ``count``, whose own scale

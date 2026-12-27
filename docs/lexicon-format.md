@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `51`. Required. |
+| `format_version` | The integer `52`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 51. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 52. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -169,6 +169,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `decimal_marker` | yes | The words that start the fraction part ("vírgula", "point"). | pt-PT: `["vírgula", "virgula"]` |
 | `whole_marker` | no | The decimal markers after which a part word can name the place of the decimals: a marker that names the whole part ("цяло", "egész"), or a comma word with no source for a count of parts ("запетая"). After one, a decimal counts no parts: bg "две цяло и пет десети" is 2.5. | bg: `["цяло", "запетая"]` |
 | `denominator_particle` | yes | A particle after a denominator (pt "avos"). | pt-PT: `["avos"]` |
+| `digit_ending` | no | Case endings behind a hyphen after digits. An ending changes no value, also when it is a number word elsewhere ("30-stu" is 30, and "stu" alone is 100). A scale word after it still multiplies ("30-stu tysięcy"). | pl: `["stu", "tu"]` |
 | `digit_suffix_mark` | no | Marks that glue a case ending to a digit string ("5-öt", "5'te"). | fi: `[":"]` |
 | `fraction_of` | yes | The word between a fraction and a collective ("de", "of"). | pt-PT: `["de"]` |
 | `fraction_over` | no | A word between a numerator and a denominator cardinal, as "a/b" is read aloud (eu "zati"). An item may hold several words with spaces between them (ar "أجزاء من"). | eu: `["zati"]` |
@@ -328,7 +329,7 @@ Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and 
 | `count` | string | `""` | On a scale word: the count that the form holds. The dual ar "ألفان" is 2 × 10^3. | ar: `{"word": "ألفان", "role": "scale_numeral", "count": "2"}` |
 | `after` | list of digit strings | none | On an `ordinal_suffix`: the only numbers that the suffix follows. fr "er" lists "1", so "1er" is the 1st and "3er" is 3 and a word. Without it, the suffix follows any number. | fr-FR: `{"word": "er", "role": "ordinal_suffix", "after": ["1"]}` |
 | `cased` | boolean | `false` | On an `ordinal_suffix`: the suffix reads only in the case that `word` writes. fr "d" reads in "2d" and not in "2D", two dimensions. Without it, the suffix reads in any case ("1ST"). | fr-FR: `{"word": "d", "role": "ordinal_suffix", "after": ["2"], "cased": true}` |
-| `beside_currency` | boolean | `false` | On a `scale_abbreviation`: the word is also a unit, so it reads only beside a currency sign, an ISO 4217 code, "kr", "Kč" or "korun". A single letter after a sign must touch the digits. "£3m" is 3 million, and "3m" and "£3 m" are 3. | en: `{"word": "m", "role": "scale_abbreviation", "value": "million", "beside_currency": true}` |
+| `beside_currency` | boolean | `false` | On a `scale_abbreviation`: the word is also a unit, so it reads only beside a currency sign, an ISO 4217 code or the name of a currency. A single letter after a sign must touch the digits, but for the capital "M" of "$5 M". "£3m" is 3 million, and "3m" and "£3 m" are 3. | en: `{"word": "m", "role": "scale_abbreviation", "value": "million", "beside_currency": true}` |
 | `not_after` | list of strings | none | On a `vague_quantifier`: a word that, right before the phrase, makes it no vague quantity. en "many" after "how" asks for a number. | en: `{"word": "many", "role": "vague_quantifier", "not_after": ["how"]}` |
 | `silent` | boolean | `false` | On a `vague_quantifier`: the word takes the place of a count before a scale word, but `tag_vague_quantities` does not report it, because it states an exact amount. eo "duona" is a half. | eo: `{"word": "duona", "role": "vague_quantifier", "silent": true}` |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |

@@ -1,12 +1,56 @@
 # Changelog
 
+## [5.4.15a1](https://github.com/TigreGotico/numtag/tree/5.4.15a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.14a1...5.4.15a1)
+
+**Merged pull requests:**
+
+- fix\(pl\): a case ending behind digits is no number \("30-stu" is 30\) [\#1108](https://github.com/TigreGotico/numtag/pull/1108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.14a1](https://github.com/TigreGotico/numtag/tree/5.4.14a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.13a1...5.4.14a1)
+
+**Merged pull requests:**
+
+- fix: a year before a Slavic nominative plural counts nothing, and read the Albanian half [\#1107](https://github.com/TigreGotico/numtag/pull/1107) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.13a1](https://github.com/TigreGotico/numtag/tree/5.4.13a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.12a1...5.4.13a1)
+
+**Merged pull requests:**
+
+- fix\(zh\): read the trillion before the traditional names of a currency: "10兆新台幣" [\#1101](https://github.com/TigreGotico/numtag/pull/1101) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.12a1](https://github.com/TigreGotico/numtag/tree/5.4.12a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.11a1...5.4.12a1)
+
+**Merged pull requests:**
+
+- fix: the article before a noun in quotation marks is no sure one \("um «site»"\) [\#1102](https://github.com/TigreGotico/numtag/pull/1102) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.11a1](https://github.com/TigreGotico/numtag/tree/5.4.11a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.10a1...5.4.11a1)
+
+**Merged pull requests:**
+
+- fix: keep the scale word before a hyphen: "a $3bn-plus deal" [\#1098](https://github.com/TigreGotico/numtag/pull/1098) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.10a1](https://github.com/TigreGotico/numtag/tree/5.4.10a1) (2026-12-27)
 
-[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.10a1)
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.9a1...5.4.10a1)
 
 **Merged pull requests:**
 
 - fix: a scale word behind digits is no longer lost \("70mila", "1.5 मिलियन", "$100 mrd"\) [\#1100](https://github.com/TigreGotico/numtag/pull/1100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.9a1](https://github.com/TigreGotico/numtag/tree/5.4.9a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.8a1...5.4.9a1)
 
 ## [5.4.8a1](https://github.com/TigreGotico/numtag/tree/5.4.8a1) (2026-12-27)
 
@@ -613,10 +657,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
 
-**Merged pull requests:**
-
-- docs: known defects list results that the issue, the gold and the rulings support [\#923](https://github.com/TigreGotico/numtag/pull/923) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.33.1a1](https://github.com/TigreGotico/numtag/tree/4.33.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a2...4.33.1a1)
@@ -658,41 +698,21 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.0a1...4.32.1a1)
 
-**Merged pull requests:**
-
-- fix\(ar\): weekday names after «يوم» are no numbers \(\#413\) [\#929](https://github.com/TigreGotico/numtag/pull/929) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.32.0a1](https://github.com/TigreGotico/numtag/tree/4.32.0a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.31.0a1...4.32.0a1)
-
-**Merged pull requests:**
-
-- feat: writers for eo, lt, mt, sq and sr from CLDR RBNF [\#903](https://github.com/TigreGotico/numtag/pull/903) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.31.0a1](https://github.com/TigreGotico/numtag/tree/4.31.0a1) (2026-12-16)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.30.0a1...4.31.0a1)
 
-**Merged pull requests:**
-
-- feat: Arabic lect lexicons \(arz, acw, afb, ars, ary, aeb, arq\) and the cited apc forms [\#904](https://github.com/TigreGotico/numtag/pull/904) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.30.0a1](https://github.com/TigreGotico/numtag/tree/4.30.0a1) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a2...4.30.0a1)
 
-**Merged pull requests:**
-
-- feat: writer-only lexicons from CLDR RBNF, and writers for af am fil hy ka kk km lo my th [\#897](https://github.com/TigreGotico/numtag/pull/897) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.29.0a2](https://github.com/TigreGotico/numtag/tree/4.29.0a2) (2026-12-15)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.29.0a1...4.29.0a2)
-
-**Merged pull requests:**
-
-- ci: run the text2spoken row tests as a consumer check [\#896](https://github.com/TigreGotico/numtag/pull/896) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.29.0a1](https://github.com/TigreGotico/numtag/tree/4.29.0a1) (2026-12-15)
 

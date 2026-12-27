@@ -1,5 +1,5 @@
 {
- "format_version": 51,
+ "format_version": 52,
  "settings": {
   "scale": {
    "value": "long",
@@ -123,6 +123,13 @@
   }
  },
  "entries": [
+  {
+   "word": "gjysmë",
+   "role": "half",
+   "gender": "feminine",
+   "ambiguous": true,
+   "source": "Wiktionary (en), «gjysmë» (Papers/Languages/Albanian/wiktionary_en_gjysmë.txt): \"a half\"; also \"middle\", so it is ambiguous. Albanian Wikipedia (Papers/Languages/Albanian/wikipedia_sq_search_milion_e_gjysme.json): \"1.5 milion (një milion e gjysmë)\", \"nga gjysmë milioni deri në një milion e gjysmë banorë\"."
+  },
   {
    "word": "zero",
    "role": "unit",
