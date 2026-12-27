@@ -1473,7 +1473,8 @@
    "role": "scale_numeral",
    "value": 3,
    "plural": true,
-   "source": "Wiktionary (en), \"tūkstantis\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-tukstantis.txt): \"thousand\"; the nominative plural in its declension table is \"tūkstančiai\"."
+   "after_year": true,
+   "source": "Wiktionary (en), \"tūkstantis\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-tukstantis.txt): \"thousand\"; the nominative plural in its declension table is \"tūkstančiai\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "tūkstančio",
@@ -1512,7 +1513,8 @@
    "role": "scale_numeral",
    "value": 3,
    "plural": true,
-   "source": "Wiktionary (en), \"tūkstantis\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-tukstantis.txt): \"thousand\"; the accusative plural in its declension table is \"tūkstančius\"."
+   "after_year": true,
+   "source": "Wiktionary (en), \"tūkstantis\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikt-tukstantis.txt): \"thousand\"; the accusative plural in its declension table is \"tūkstančius\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "tūkstančiu",
@@ -1581,7 +1583,8 @@
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijonas\" for 1000000, \"du milijonai\" for 2000000 and \"penki milijonai\" for 5000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijonas\" for 1000000, \"du milijonai\" for 2000000 and \"penki milijonai\" for 5000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "milijonų",
@@ -1602,7 +1605,8 @@
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijonas\" for 1000000, \"du milijonai\" for 2000000 and \"penki milijonai\" for 5000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijonas\" for 1000000, \"du milijonai\" for 2000000 and \"penki milijonai\" for 5000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "milijonais",
@@ -1659,7 +1663,8 @@
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijardas\" for 1000000000, \"du milijardai\" for 2000000000 and \"penki milijardai\" for 5000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijardas\" for 1000000000, \"du milijardai\" for 2000000000 and \"penki milijardai\" for 5000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "milijardų",
@@ -1680,7 +1685,8 @@
    "role": "scale_numeral",
    "value": 9,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijardas\" for 1000000000, \"du milijardai\" for 2000000000 and \"penki milijardai\" for 5000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas milijardas\" for 1000000000, \"du milijardai\" for 2000000000 and \"penki milijardai\" for 5000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "milijardais",
@@ -1737,7 +1743,8 @@
    "role": "scale_numeral",
    "rank": 3,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas trilijonas\" for 1000000000000, \"du trilijonai\" for 2000000000000 and \"penki trilijonai\" for 5000000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas trilijonas\" for 1000000000000, \"du trilijonai\" for 2000000000000 and \"penki trilijonai\" for 5000000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "trilijonų",
@@ -1758,7 +1765,8 @@
    "role": "scale_numeral",
    "rank": 3,
    "plural": true,
-   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas trilijonas\" for 1000000000000, \"du trilijonai\" for 2000000000000 and \"penki trilijonai\" for 5000000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-cardinal-masculine writes \"vienas trilijonas\" for 1000000000000, \"du trilijonai\" for 2000000000000 and \"penki trilijonai\" for 5000000000000. Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "trilijonais",
@@ -1815,7 +1823,8 @@
    "role": "scale_numeral",
    "rank": 4,
    "plural": true,
-   "source": "CLDR 48 RBNF, common/rbnf/lt.xml (knowledge/wiki/audits/numtag/lexicons/lt/pages/cldr48-rbnf-lt.xml): \"1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];\". Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "CLDR 48 RBNF, common/rbnf/lt.xml (knowledge/wiki/audits/numtag/lexicons/lt/pages/cldr48-rbnf-lt.xml): \"1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];\". Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "kvadrilijonų",
@@ -1836,7 +1845,8 @@
    "role": "scale_numeral",
    "rank": 4,
    "plural": true,
-   "source": "CLDR 48 RBNF, common/rbnf/lt.xml (knowledge/wiki/audits/numtag/lexicons/lt/pages/cldr48-rbnf-lt.xml): \"1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];\". Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\"."
+   "after_year": true,
+   "source": "CLDR 48 RBNF, common/rbnf/lt.xml (knowledge/wiki/audits/numtag/lexicons/lt/pages/cldr48-rbnf-lt.xml): \"1000000000000000: <%spellout-cardinal-masculine< $(cardinal,one{kvadrilijonas}few{kvadrilijonai}other{kvadrilijonų})$[ >>];\". Wikipedia, \"Lithuanian declension\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/wikp-lithuanian-declension.txt), table \"Noun and adjective declension suffixes\": first declension, masculine \"-as\": singular \"-as\", \"-o\", \"-ui\", \"-ą\", \"-u\", \"-e\"; plural \"-ai\", \"-ų\", \"-ams\", \"-us\", \"-ais\", \"-uose\". The plural stands with no count too, so a year can stand right before it: OPUS (OpenSubtitles, TED2020), \"Tūkstančiai mylių pasislėpti.\", \"Milijonai žmonių paliko šalį\", \"Garbė pražudė milijonus žmonių\"."
   },
   {
    "word": "kvadrilijonais",

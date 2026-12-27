@@ -326,7 +326,7 @@ In Russian, Ukrainian and Polish the plural part word has the form of the plural
 
 ## Counts with the ending of an ordinal
 
-Russian "2-х" can be "двух" (two) and "вторых" (second). Before a plural scale word that needs a count, it is the count, and the scale word multiplies. The same holds for "-ю" and "-ми", and for Ukrainian "-х", "-ма" and "-ми". The ending "-х" belongs to a count only after a 2, 3 or 4, so "90-х" stays the decade.
+Russian "2-х" can be "двух" (two) and "вторых" (second). Before a plural scale word that needs a count, it is the count, and the scale word multiplies. The same holds for "-ю" and "-ми", and for Ukrainian "-х", "-ма" and "-ми". The ending "-х" belongs to a count only after a 2, 3 or 4, and "-ми" only after a 7, an 8 or a full hundred, so "90-х" and "90-ми" stay the decade.
 
 ```python
 >>> read("около 2-х миллионов человек", "ru"), read("ризикнути 10-ма мільйонами", "uk")
@@ -337,9 +337,20 @@ Russian "2-х" can be "двух" (two) and "вторых" (second). Before a plu
 
 An adjective after such an ending does not multiply: "2-х тысячный отряд" gives 2 and 1000.
 
+Bulgarian "-те" is the article of a count and of a decade. A scale word right after it multiplies. An ordinal or a half after "и" does not join a decade.
+
+```python
+>>> read("да изхарча 10-те хиляди", "bg")
+[('10-те хиляди', '10000')]
+>>> read("В края на 1970-те и първата половина на 1980-те", "bg")
+[('1970', '1970'), ('първата', '1'), ('половина', '0.5'), ('1980', '1980')]
+```
+
 > Грамота.ру: "Количественные числительные пишутся без наращений"
 
-The rule calls these spellings wrong, but texts have them.
+The rule calls these Russian spellings wrong, but texts have them. The Bulgarian spelling is correct.
+
+> ИБЕ, «Мониторинг на въпросите в онлайн справочника»: "В Официалния правописен речник има пример за записване на числително бройно с цифри и букви: 90-те (деветдесетте)"
 
 ## Croatian vague quantities before a scale word
 
