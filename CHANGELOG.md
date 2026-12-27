@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.4.15a1](https://github.com/TigreGotico/numtag/tree/5.4.15a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.14a1...5.4.15a1)
+
+**Merged pull requests:**
+
+- fix\(pl\): a case ending behind digits is no number \("30-stu" is 30\) [\#1108](https://github.com/TigreGotico/numtag/pull/1108) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.14a1](https://github.com/TigreGotico/numtag/tree/5.4.14a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.13a1...5.4.14a1)
+
+**Merged pull requests:**
+
+- fix: a year before a Slavic nominative plural counts nothing, and read the Albanian half [\#1107](https://github.com/TigreGotico/numtag/pull/1107) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.13a1](https://github.com/TigreGotico/numtag/tree/5.4.13a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.12a1...5.4.13a1)
@@ -641,10 +657,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.1a1...4.33.1a2)
 
-**Merged pull requests:**
-
-- docs: known defects list results that the issue, the gold and the rulings support [\#923](https://github.com/TigreGotico/numtag/pull/923) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.33.1a1](https://github.com/TigreGotico/numtag/tree/4.33.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a2...4.33.1a1)
@@ -685,10 +697,6 @@
 ## [4.32.1a1](https://github.com/TigreGotico/numtag/tree/4.32.1a1) (2026-12-22)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.32.0a1...4.32.1a1)
-
-**Merged pull requests:**
-
-- fix\(ar\): weekday names after «يوم» are no numbers \(\#413\) [\#929](https://github.com/TigreGotico/numtag/pull/929) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.32.0a1](https://github.com/TigreGotico/numtag/tree/4.32.0a1) (2026-12-16)
 
