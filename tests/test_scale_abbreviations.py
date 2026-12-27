@@ -245,6 +245,15 @@ def test_the_crowns_end_the_number(text, lang, found):
     # an emission class, sweets, a length, a lower case letter with no source
     ("a 185B Euro 5 engine", "en", [("185", "185"), ("5", "5")]), ("$5 M&Ms", "en", [("5", "5")]), ("£3 m", "en", [("3", "3")]),
     ("5m eurozone", "en", [("5", "5")]), ("165m de euros", "es", [("165", "165")]),
+    # a distance, a size and a class before a name that starts with "Euro"
+    ("won the 100m Euro title in 2016", "en", [("100", "100"), ("2016", "2016")]), ("the 400m Euro Championships", "en", [("400", "400")]),
+    ("the 1500 m Euro Indoor final", "en", [("1500", "1500")]), ("a 6m Euro pallet", "en", [("6", "6")]),
+    ("a 185B Euro engine", "en", [("185", "185")]), ("a 5 K Euro-6 truck", "en", [("5", "5"), ("6", "6")]), ("a 100M Euro deal", "en", [("100", "100")]),
+    ("invested 100m Euro in 2016", "en", [("100m", "100000000"), ("2016", "2016")]), ("a loss of 100m Euro for the bank", "en", [("100m", "100000000")]),
+    ("a 100m euro deal", "en", [("100m", "100000000")]), ("a 100M Euros deal", "en", [("100M", "100000000")]), ("3 mi de Euro", "pt-BR", [("3 mi", "3000000")]),
+    # a size, a shop and sweets
+    ("$20 M/L t-shirt", "en", [("20", "20")]), ("$5 M & S voucher", "en", [("5", "5")]), ("$5 M & M's", "en", [("5", "5")]),
+    ("$5 M/year", "en", [("5 M", "5000000")]),
 ])
 def test_the_name_of_a_currency_and_a_capital_after_a_space(text, lang, found):
     assert [(m, v) for m, v, _ in sure(text, lang)] == found

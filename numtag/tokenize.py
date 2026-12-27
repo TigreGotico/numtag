@@ -578,11 +578,11 @@ _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|B
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
 # The crowns: "kr" (Språkrådet, "2 mnkr = två miljoner kronor") and "Kč", "korun" (ÚJČ, "10 mil. korun")
 _CROWNS = "kr"
-# "3.4m euros", fr "432M dollars", pt-BR "4,35 bi de euros". "Euro 5" and "Euro 2020" are no price.
+# "3.4m euros", fr "432M dollars", pt-BR "4,35 bi de euros". "Euro 5", "Euro 2020", "100m Euro title" and "5 K Euro-6 truck" are no price.
 _NAMES = "euros?|dollars?|pounds?|d[oó]lares|reais|libras|francs|yens?"
-_CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?:de\s|d['’])?(?:{_NAMES})))(?!\w)(?!\s?[.,]?\d)")
-# the million of "$5 M", but not the first letter of "$5 M&Ms"
-_CAPITAL_M = re.compile(r"M(?![\w&'’-])")
+_CODE_AFTER = re.compile(rf"\s?(?!Euro(?:\s[^\W\d_]{{4,}}|-\d))(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?:de\s|d['’])?(?:{_NAMES})))(?!\w)(?!\s?[.,]?\d)")
+# the million of "$5 M", but not the first letter of "$5 M&Ms" and "$5 M & S voucher", nor the size of "$20 M/L"
+_CAPITAL_M = re.compile(r"M(?![\w&'’-]|/[SLX]|\s&)")
 # "200 тыс." in "3 млн. 200 тыс."
 _SHORT_AFTER = re.compile(r"\.?\s\d{1,3}(?:[.,]\d+)?\s?([^\W\d_]+)")
 
