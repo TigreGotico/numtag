@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.3.6a2](https://github.com/TigreGotico/numtag/tree/5.3.6a2) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.6a1...5.3.6a2)
+
+**Merged pull requests:**
+
+- docs: a support table of what each language reads and writes, and pages for Marwari, Esperanto and Albanian [\#1067](https://github.com/TigreGotico/numtag/pull/1067) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.6a1](https://github.com/TigreGotico/numtag/tree/5.3.6a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.5a1...5.3.6a1)
+
+**Merged pull requests:**
+
+- fix: digits join no ordinal word after them \(\#1063\) [\#1066](https://github.com/TigreGotico/numtag/pull/1066) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.3.5a1](https://github.com/TigreGotico/numtag/tree/5.3.5a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.4a1...5.3.5a1)
+
+**Merged pull requests:**
+
+- fix\(da, lb, cs, sl\): read "tusind tredjedele" as 1000/3 \(\#1035\) [\#1064](https://github.com/TigreGotico/numtag/pull/1064) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.4a1](https://github.com/TigreGotico/numtag/tree/5.3.4a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.3a1...5.3.4a1)
@@ -692,25 +716,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.5a1...4.19.6a1)
 
-**Merged pull requests:**
-
-- fix\(ru\): read decimals as written, and say «две трети» and «полтора» [\#850](https://github.com/TigreGotico/numtag/pull/850) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.19.5a1](https://github.com/TigreGotico/numtag/tree/4.19.5a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.4a1...4.19.5a1)
 
-**Merged pull requests:**
-
-- fix\(ru\): ordinals to 10^18 - 1 and a decimal fraction that reads back [\#847](https://github.com/TigreGotico/numtag/pull/847) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.19.4a1](https://github.com/TigreGotico/numtag/tree/4.19.4a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.19.3a1...4.19.4a1)
-
-**Merged pull requests:**
-
-- fix\(fy\): write cardinals and ordinals to 10^18 - 1, odd halves and fractions over ten [\#846](https://github.com/TigreGotico/numtag/pull/846) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.19.3a1](https://github.com/TigreGotico/numtag/tree/4.19.3a1) (2026-12-12)
 

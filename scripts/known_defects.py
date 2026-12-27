@@ -111,7 +111,7 @@ No check asks GitHub if the issue is open.
 
 ## Defects
 
-"""
+The rows of each table are in the order of their input."""
 FOOT = "\n---\n[← Round trip](round-trip.md) · [Home](index.md) · [Supported languages →](languages/index.md)\n"
 
 
@@ -283,11 +283,14 @@ def collect(run: bool) -> Recorder:
 
 
 def page(rows: list[dict]) -> str:
-    """The page: one table for each lexicon, and the rows that name no single lexicon of numtag last."""
-    issues = {n for row in rows for n in row["issues"]}
-    lines = [HEAD + f"{len(rows)} strict xfails name {len(issues)} open issues."]
+    """The page: one table for each lexicon, and the rows that name no single lexicon of numtag last.
+
+    Two branches add rows at the same time. So the page holds no total, and the order by input puts new rows apart,
+    where the order by issue puts each one at the end of its table: git merges both.
+    """
+    lines = [HEAD]
     tables: dict[str, list[dict]] = {}
-    for row in sorted(rows, key=lambda r: (r["issues"], r["test"], r["input"], r["expected"], r["actual"])):
+    for row in sorted(rows, key=lambda r: (r["input"], r["test"], r["issues"], r["expected"], r["actual"])):
         try:
             table = numtag.tagger.lexicon_name(row["lang"])
         except numtag.UnsupportedLanguageError:

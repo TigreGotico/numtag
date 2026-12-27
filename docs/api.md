@@ -131,7 +131,7 @@ spell(value: str | int | float | Decimal, lang: str, *, form=SpokenForm.CARDINAL
 | `gender` | `"masculine"`, `"feminine"`, `"neuter"`, or `"plural"` for a form whose plural has no gender. A gender that the language does not use reads the default. |
 | `case` | A case name that the lexicon lists. |
 | `scale` | `Scale.SHORT` or `Scale.LONG`. A lexicon with no scale rules ignores it. |
-| `places` | The count of decimals to read, rounded half away from zero. **The default is 3 in every language**, so "3.14159" reads "three point one four two". The form `DIGITS` ignores it and reads every decimal. |
+| `places` | The count of decimals to read, rounded half away from zero. **The default is 3 in every language**, so "3.14159" reads "three point one four two". A value below 0 reads as 0, also with `scientific=True`. The form `DIGITS` ignores it and reads every decimal. |
 | `scientific` | With `True`, a value reads as a mantissa and an exponent. |
 | `decimals` | `"digits"`, `"number"` or `"fraction"`: how the decimals read. The default is the lexicon's. |
 | `first` | With `True`, the result holds only the first spelling, and `spell` renders no other. |

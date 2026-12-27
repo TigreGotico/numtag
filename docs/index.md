@@ -58,7 +58,7 @@ The footer of each page leads to the next one in this order.
 |---|---|
 | [api.md](api.md) | Every public name: signature, arguments, result and errors |
 | [reading-rules.md](reading-rules.md) | The reading rules that hold in more than one language, with their sources |
-| [rulings.md](rulings.md) | Where each reading rule is |
+| [rulings.md](rulings.md) | A link to each reading rule |
 | [benchmarks.md](benchmarks.md) | The accuracy on the public benchmark and against ovos-number-parser |
 | [round-trip.md](round-trip.md) | Which spellings of `spell` the reader reads back |
 | [known-defects.md](known-defects.md) | Wrong readings and spellings, each with its open issue |
@@ -80,6 +80,7 @@ The footer of each page leads to the next one in this order.
 | [languages/uralic-turkic.md](languages/uralic-turkic.md) | Finnish, Estonian, Hungarian, Turkish and Azerbaijani |
 | [languages/baltic.md](languages/baltic.md) | Lithuanian and Latvian |
 | [languages/ne.md](languages/ne.md) | Nepali |
+| [languages/mwr.md](languages/mwr.md) | Marwari |
 | [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/zh.md](languages/zh.md) | Chinese |
 | [languages/ja.md](languages/ja.md) | Japanese |
@@ -87,6 +88,8 @@ The footer of each page leads to the next one in this order.
 | [languages/sw.md](languages/sw.md) | Swahili |
 | [languages/vi.md](languages/vi.md) | Vietnamese |
 | [languages/lb.md](languages/lb.md) | Luxembourgish |
+| [languages/eo.md](languages/eo.md) | Esperanto |
+| [languages/sq.md](languages/sq.md) | Albanian |
 
 ### Contribute
 

@@ -6474,3 +6474,9 @@ class TestGreek(unittest.TestCase):
                 if found != [(text, Fraction(top, bottom))]:
                     failures.append((f"{top}/{bottom}", text, found))
         self.assertEqual(failures[:5], [])
+
+
+@pytest.mark.parametrize("value, text", [("2.5", "tři"), ("4.4", "čtyři")])
+def test_a_fraction_reading_with_negative_places_is_the_rounded_whole(value, text):
+    # 2.5 rounds half away from zero to 3, and 4.4 to 4
+    assert spell(value, "cs", decimals="fraction", places=-1)[0].text == text

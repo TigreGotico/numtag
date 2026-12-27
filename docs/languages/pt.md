@@ -43,19 +43,19 @@ Both lexicons read both spellings of each word: "bilião" and "bilhão", "dezass
 
 ## What the lexicon reads
 
-| Role | Entries | Examples |
-|---|---|---|
-| unit | 12 | "zero", "um", "uma", "dois", "duas" |
-| ten | 22 | "dez", "onze", "dezasseis", "dezesseis", "vinte" |
-| hundred | 18 | "cem", "cento", "duzentos", "duzentas" |
-| scale numeral | 1 | "mil" |
-| scale noun | 93 | "milhar", "milhão", "milhões", "bilião", "bilhão", up to "centilião", and "googol" |
-| collective | 6 | "dezena", "dúzia", "centena" and their plurals |
-| half | 2 | "meio", "meia" |
-| denominator | 32 | "terço", "quarto", "décimo", "milésimo" and their plurals |
-| ordinal | 132 | "primeiro" to "nongentésimo", in both genders and numbers |
-| ordinal scale | 6 | "milésimo", "milionésimo", "bilionésimo" |
-| ordinal suffix | 2 | "º", "ª" |
+| Role | Examples |
+|---|---|
+| unit | "zero", "um", "uma", "dois", "duas" |
+| ten | "dez", "onze", "dezasseis", "dezesseis", "vinte" |
+| hundred | "cem", "cento", "duzentos", "duzentas" |
+| scale numeral | "mil" |
+| scale noun | "milhar", "milhão", "milhões", "bilião", "bilhão", up to "centilião", and "googol" |
+| collective | "dezena", "dúzia", "centena" and their plurals |
+| half | "meio", "meia" |
+| denominator | "terço", "quarto", "décimo", "milésimo" and their plurals |
+| ordinal | "primeiro" to "nongentésimo", in both genders and numbers |
+| ordinal scale | "milésimo", "milionésimo", "bilionésimo" |
+| ordinal suffix | "º", "ª" |
 
 The words are case-insensitive. Digits use "." to group and "," for decimals: "1.234.567,5".
 
@@ -103,7 +103,7 @@ The sections below quote each source and show each rule at work. The main rule o
 | `fraction_of` | "de" | "um terço de dúzia" |
 | `denominator_particle` | "avos" | "doze avos" |
 | `class_noun` | "milhar" | "duas dezenas de milhar" |
-| `half_unit` | 20 units of measure and of time | "meio quilo", "meia hora" |
+| `half_unit` | units of measure and of time, such as "quilo" and "hora" | "meio quilo", "meia hora" |
 | `abbreviation` | "dez" | "dez." for "dezembro" |
 | `lone_decimal_mark` | ",", "." | ",5" and ".5" |
 | `range_cue` | "entre" | "entre cem mil e um milhão" (source: Priberam, "entre") |
