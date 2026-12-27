@@ -183,14 +183,18 @@ def _run_parts(run: tuple[Group, ...]) -> Pieces:
 
 
 class Grammar:
-    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = ""):
+    def __init__(self, lexicon: Lexicon, tokens: list[Token], unsigned: int | None = None, after: str = "",
+                 priced: frozenset[int] = frozenset()):
         """``unsigned``: the index of a signed digit string that starts a
         number, read without its sign. The tagger negates that number.
-        ``after``: the marks between the last token and the next word, empty where the text ends."""
+        ``after``: the marks between the last token and the next word, empty where the text ends.
+        ``priced``: the indexes of the digit strings with a currency sign or code before them, each right before a noun
+        that can follow a year."""
         self.lex = lexicon
         self.tokens = tokens
         self.unsigned = unsigned
         self.after = after
+        self.priced = priced
         self._groups: dict[tuple[int, bool, bool], list[Group]] = {}
         self._cardinals: dict[tuple[int, bool, bool], list[tuple[Group, ...]]] = {}
         self._vague: dict[int, bool] = {}
@@ -446,11 +450,11 @@ class Grammar:
             return not (words and count in (ONE, HALF))
         return _whole(count) in ("0", "1")
 
-    def _year_before(self, i: int, noun: bool, exponent: int) -> bool:
-        """True for a noun for a thousand at ``i`` right after digits that look like a year: ca "L'any 2010 milers de
-        catalans"."""
-        return (noun and exponent == THOUSAND and self.lex.year_before_thousand_noun
-                and i > 0 and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None)
+    def _follows_year(self, i: int) -> bool:
+        """True for a plural scale noun that needs no count at ``i``, right after digits that look like a year: "in 2020
+        millions of people". An amount of money is no year: "$2000 millions"."""
+        return (i > 0 and i - 1 not in self.priced and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
+                and any(e.after_year for e in self._readings(i, "scale_noun")))
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
         """True when a multiplier at ``i`` takes ``count``, whose own scale
@@ -465,7 +469,7 @@ class Grammar:
         group and "hundrede" is the next one. A multiplier that starts a
         glued denominator takes no count: in "hét százezred" it is the
         "száz" of "százezred"."""
-        if self._glued_denominators(i):
+        if self._glued_denominators(i) or self._follows_year(i):
             return False
         scale_words = self.multipliers(i)
         if not scale_words:
@@ -483,7 +487,7 @@ class Grammar:
                 return False
             return self._takes_multiplier(i) and not (
                 whole_group and self.lex.bare_hundred_after_scale and len(_whole(count)) > 2)
-        return any(self._agrees(noun, plural, count) and count_exponent < exponent and not self._year_before(i, noun, exponent)
+        return any(self._agrees(noun, plural, count) and count_exponent < exponent
                    for _, exponent, _, noun, _, plural in scale_words)
 
     def _homograph(self, i: int) -> bool:
@@ -1095,7 +1099,7 @@ class Grammar:
         count ("ألفان" is two thousand) and takes none. A ``weak_alone``
         scale word reads only before another number word: ru "тысячи
         двухсот" is 1200, and "тысячи людей" holds no number."""
-        if self.closes(i - 1) or self._own_count(i) or self._names(i):
+        if self.closes(i - 1) or self._own_count(i) or self._names(i) or self._follows_year(i):
             return []
         found = []
         for role in ("scale_numeral", "scale_noun"):
@@ -1201,7 +1205,7 @@ class Grammar:
                             found.append(Group(end + 1, ONE, exponent, noun,
                                                parts=scale + _piece(Role.COUNT, end, end + 1, ONE)))
                         continue
-                    if count.explicit and (dual or self._year_before(start, noun, exponent)):
+                    if count.explicit and dual:
                         continue
                     value = Rational(dual) if dual else count.value
                     if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
@@ -1818,7 +1822,7 @@ class Grammar:
         return found + (self._zero_and_thousand_parts(i) if self.lex.whole_count_before_part else [])
 
     def _zero_and_thousand_parts(self, i: int) -> list[Parse]:
-        """A count of zero, or from a thousand to below a million, written in
+        """A count of zero, or of a thousand or more, written in
         words before a part word: "nolla viidesosaa" is 0 and "ezer harmad"
         1000/3. A joiner before a count below the parts leaves a mixed number. A part word that
         is also an ordinal form is left to the ordinal ("tuhannesta
@@ -1840,7 +1844,7 @@ class Grammar:
         score = i and self.tokens[i].links_to_previous() and self.tens_units(i - 1)  # "tri nula" is a result
         counts = [(end, value) for end, value in self.tens_units(i) if value == "0" and not score]
         if not partitive:
-            counts += [(end, value) for end, value in self._thousands(i) if len(value) <= 6]
+            counts += self._thousands(i)
         found = []
         for end, numerator in counts:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
@@ -2159,10 +2163,18 @@ class Grammar:
             last_group_counts = by_place and len(run) > 1 and not run[-1].exponent
             # "soixante-dixième": a ten that takes a teen takes a teen ordinal
             teens = any(t.teens for t in self._readings(start - 1, "ten")) and bool(run)
+            # "20 first" is 20 and 1st, and "the 100 thousandth" is one ordinal; where a spaced count
+            # names parts, an article makes a part word the ordinal: fy "de 100 tredde" is 103rd, not 100/3
+            digits_before = prefix is not None and self.tokens[start - 1].is_digits and not (
+                self.lex.spaced_count_names_parts and self._after_article(i)
+                and (self._readings(start, "denominator") or any(t.glued for t in self.tokens[start + 1:start + 2])))
             for j in positions:
-                found += self._ordinal_words(j, run, run_parts + _joined(start, j),
-                                             scales=not by_place or (j == start and not last_group_counts),
-                                             teens=teens, one_is_fraction=one_is_fraction)
+                scales = not by_place or (j == start and not last_group_counts)
+                # a joiner between them joins: "100 and first" is 101st
+                if digits_before and j == start and not scales:
+                    continue
+                found += self._ordinal_words(j, run, run_parts + _joined(start, j), scales=scales, teens=teens,
+                                             one_is_fraction=one_is_fraction, only_scales=digits_before and j == start)
                 # nn "tusen og hundrede": the joiner that stands before a round hundred
                 if by_place and j != start and self.lex.joiner_before_round_hundred and run[-1].exponent >= THOUSAND \
                         and any(s.exponent == 2 for s in self._readings(j, "ordinal_scale")):

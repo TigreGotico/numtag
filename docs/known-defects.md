@@ -45,7 +45,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 
 ## Defects
 
-360 strict xfails name 132 open issues.
+354 strict xfails name 132 open issues.
 
 ### acw
 
@@ -135,6 +135,8 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#745](https://github.com/TigreGotico/numtag/issues/745) | bg | `spell('2.25', form='cardinal', gender='masculine')` | `'две цяло и двайсет и пет'` | `'два цяло и двайсет и пет' from ('два цяло и двайсет и пет', 'два цяло и двадесет и пет')` | `tests/test_writer.py::TestBulgarian::test_the_whole_part_of_a_masculine_decimal_agrees_with_tsyalo` |
 | [#746](https://github.com/TigreGotico/numtag/issues/746) | bg | `София е милионен град с милионна армия` | `[]` | `[('милионен', '1000000'), ('милионна', '1000000')]` | `tests/test_writer.py::TestBulgarian::test_a_bare_scale_ordinal_is_an_adjective` |
 | [#756](https://github.com/TigreGotico/numtag/issues/756) | bg | `нула двайсети` | `['0']` | `['0', '20'] from [('нула', '0'), ('двайсети', '20')]` | `tests/test_writer.py::TestBulgarian::test_a_count_of_zero_or_1001_reads_back` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `през 2020 трети човек` | `[('2020', '2020', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('2020 трети', '2020/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | bg | `страница 20 трети ред` | `[('20', '20', 'cardinal'), ('трети', '3', 'ordinal')]` | `[('20 трети', '20/3', 'fraction')]` | `tests/test_digits_before_an_ordinal.py::test_a_bulgarian_part_word_after_a_page_or_a_year` |
 
 ### bn
 
@@ -164,7 +166,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 |---|---|---|---|---|---|
 | [#368](https://github.com/TigreGotico/numtag/issues/368) | cs | `jedna stá padesátá` | `1` | `2 from [('jedna', '1'), ('stá padesátá', '150')]` | `tests/test_grammar_slavic.py::test_cs_a_fraction_part_above_99_is_one_mention` |
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | cs | `Bylo jich kolem tisíce.` | `['tisíce']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | cs | `jeden milion sedmin (the last of 2 calls)` | `[('jeden milion sedmin', '1000000/7')]` | `[('jeden milion', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### cy
 
@@ -181,7 +182,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#479](https://github.com/TigreGotico/numtag/issues/479) | da | `to halve priser` | `[('to', '2', 'cardinal')]` | `[('to halve', '1', 'cardinal')]` | `tests/test_grammar_germanic.py::TestNordicFractions::test_halve_before_a_noun_is_an_adjective` |
 | [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `klokken to en halv time senere` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_clock_two_then_half_an_hour` |
 | [#958](https://github.com/TigreGotico/numtag/issues/958) | da | `side to en halv side lang` | `[('to', '2', 'cardinal'), ('en halv', '0.5', 'fraction')]` | `[('to en halv', '2.5', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_danish_page_two_then_half_a_page` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | da | `en million syvendedele (the last of 2 calls)` | `[('en million syvendedele', '1000000/7')]` | `[('en million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### de
 
@@ -209,9 +209,9 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `sieben Achteln` | `[('sieben Achteln', '0.875', 'fraction')]` | `[('sieben', '7', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `vier Hundertsteln` | `[('vier Hundertsteln', '0.04', 'fraction')]` | `[('vier', '4', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `zu zwei Dritteln aufgebraucht` | `[('zwei Dritteln', '2/3', 'fraction')]` | `[('zwei', '2', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | de | `eine Million Siebtel (the last of 2 calls)` | `[('eine Million Siebtel', '1000000/7')]` | `[('eine Million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | de | `1/2 tausend Euro` | `['500']` | `['1', '2000'] from [('1', '1'), ('2 tausend', '2000')]` | `tests/test_open_issues_misc.py::test_half_a_thousand_after_a_slash_fraction` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | de | `im Jahr 2020 Millionen Menschen` | `['2020']` | `['2020000000'] from [('2020 Millionen', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | de | `5 tausendste Sekunde` | `a true assertion` | `assert not True from [('5 tausendste', '5000')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 
 ### de-CH
 
@@ -251,7 +251,7 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `a $3bn-plus deal` | `['3000000000']` | `['3']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£.50` | `['0.5']` | `['50']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | en | `in 2020 millions of people` | `['2020']` | `['2020000000'] from [('2020 millions', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
+| [#1063](https://github.com/TigreGotico/numtag/issues/1063) | en | `30 hundredth of a second` | `a true assertion` | `assert not True from [('30 hundredth', '3000'), ('second', '2')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 
 ### eo
 
@@ -457,12 +457,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `일흔이 넘은` | `['70']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 | [#982](https://github.com/TigreGotico/numtag/issues/982) | ko | `천한 살` | `['1001']` | `[]` | `tests/test_grammar_ko.py::test_a_text_that_the_reader_reads_wrong` |
 
-### lb
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | lb | `eng Millioun Siwentel (the last of 2 calls)` | `[('eng Millioun Siwentel', '1000000/7')]` | `[('eng Millioun', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
-
 ### lt
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -515,7 +509,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#879](https://github.com/TigreGotico/numtag/issues/879) | nb | `spell('1000001')` | `'en million og en'` | `'en million en' from ('en million en', 'én million en')` | `tests/test_grammar_germanic.py::TestNordicScaleWords::test_bokmal_writes_og_before_the_last_element_after_a_million` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nb | `en million sjudeler (the last of 2 calls)` | `[('en million sjudeler', '1000000/7')]` | `[('en million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### ne
 
@@ -532,12 +525,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `vijf honderdenderde` | `[('vijf honderdenderde', '5/103', 'fraction')]` | `[('vijf honderdenderde', '503', 'ordinal')]` | `tests/test_fractions_nl.py::test_a_part_word_above_a_hundred` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `Hij werd in 2019 derde` | `['2019', '3']` | `['673'] from [('2019 derde', '673')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
-
-### nn
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | nn | `ein million sjudelar (the last of 2 calls)` | `[('ein million sjudelar', '1000000/7')]` | `[('ein million', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### oc
 
@@ -636,13 +623,11 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `eni ljudje so prišli` | `[]` | `[('eni', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_eni_is_some` |
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `pri enih ljudeh` | `[]` | `[('enih', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_enih_is_some` |
 | [#742](https://github.com/TigreGotico/numtag/issues/742) | sl | `spell('3.5', decimals='digits')` | `'tri cele pet'` | `'tri cela pet'` | `tests/test_writer.py::TestSlovenian::test_the_whole_word_of_a_digit_reading_takes_the_plural_category` |
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | sl | `milijon sedmin (the last of 2 calls)` | `[('milijon sedmin', '1000000/7')]` | `[('milijon', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### sq
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `Në vitin 2020 miliardët u rritën` | `['2020']` | `['2020000000000'] from [('2020 miliardët', '2020000000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `dy milion e gjysmë` | `['2500000']` | `['2000000'] from [('dy milion', '2000000')]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sq | `gjysmë milion` | `['500000']` | `[]` | `tests/test_open_issues_misc.py::test_the_half_of_an_albanian_scale_noun` |
 
@@ -660,12 +645,6 @@ Then run `python scripts/known_defects.py`. `tests/test_docs.py` checks that eac
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1048](https://github.com/TigreGotico/numtag/issues/1048) | sr-Latn | `u 2020 milioni ljudi` | `['2020']` | `['2020000000'] from [('2020 milioni', '2020000000')]` | `tests/test_open_issues_misc.py::test_a_year_counts_no_plural_scale_noun` |
-
-### sv
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1039](https://github.com/TigreGotico/numtag/issues/1039) | sv | `en miljon sjundedelar (the last of 2 calls)` | `[('en miljon sjundedelar', '1000000/7')]` | `[('en miljon', '1000000')]` | `tests/test_thousands_before_a_part.py::test_a_joined_count_or_a_million_reads_back` |
 
 ### sw
 

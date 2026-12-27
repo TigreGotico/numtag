@@ -79,6 +79,7 @@ A ruling is a decided reading of a number phrase. Each ruling has its rule, exam
 | Decimal markers | [reading-rules.md](reading-rules.md#decimal-markers) |
 | A point between digits | [reading-rules.md](reading-rules.md#a-point-between-digits) |
 | The fraction part | [reading-rules.md](reading-rules.md#the-fraction-part) |
+| Digits before an ordinal word | [reading-rules.md](reading-rules.md#digits-before-an-ordinal-word) |
 | Ordinal scale words | [reading-rules.md](reading-rules.md#ordinal-scale-words) |
 | The group mark follows CLDR, with four exceptions | [reading-rules.md](reading-rules.md#the-group-mark-follows-cldr-with-four-exceptions) |
 | Percent phrases | [reading-rules.md](reading-rules.md#percent-phrases) |

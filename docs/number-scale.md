@@ -80,6 +80,8 @@ The mention always states the scale it used. A caller never needs to know that "
 
 The sources of the default scales are in [languages/pt.md](languages/pt.md) and [languages/en.md](languages/en.md).
 
+A word can change its value with the scale where the dictionaries of the language give it both values. Estonian and Latvian use the short scale. Estonian "biljon" is 10^9 there and 10^12 in the long scale, and "triljon" is 10^12 by default ([Estonian](languages/uralic-turkic.md#the-scale), [Latvian](languages/baltic.md)). When a text can mean the other value, read `number_scale` or pass `scale`.
+
 The examples below use this helper.
 
 ```python

@@ -13,7 +13,7 @@ numtag reads Finnish, Estonian, Hungarian, Turkish and Azerbaijani. Finnish and 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
 | Finnish | every `fi` tag | `numtag/lexicon/fi.json` | long | 181 | 181 |
-| Estonian | every `et` tag | `numtag/lexicon/et.json` | long | 170 | 170 |
+| Estonian | every `et` tag | `numtag/lexicon/et.json` | short | 174 | 174 |
 | Hungarian | every `hu` tag | `numtag/lexicon/hu.json` | long | 197 | 195 |
 | Turkish | every `tr` tag | `numtag/lexicon/tr.json` | short | 192 | 192 |
 | Azerbaijani | every `az` tag | `numtag/lexicon/az.json` | short | 176 | 176 |
@@ -71,9 +71,27 @@ Finnish, long scale:
 
 > Wiktionary, "biljoona" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-fi-biljoona.wikitext): "[[trillion]] {{q|short scale}}, [[billion]] {{q|long scale}}, 10<sup>12</sup>" [...]
 
-Estonian, long scale:
+Estonian, short scale:
 
-> CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000: "üks biljon"; CLDR 48 RBNF et %spellout-cardinal, ICU 78 rendering of 1000000000000000: "üks biljard": 'biljon' is 10^12, a million millions, so Estonian counts in the long scale.
+> EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_triljon.html), "triljon", sense 1: "tuhat miljardit (10 12 )", and its note: "Arv 10 12 on eesti keeles triljon"
+
+> EKSS 2009 (Papers/Languages/Uralic/Estonian/eki_ekss_biljard.html), "biljard": "10 15 Soomes, Saksamaal ja Suurbritannias; Eestis kvadriljon"
+
+`spell` writes "miljard" for 10^9, "triljon" for 10^12 and "kvadriljon" for 10^15. The spelling rules of CLDR disagree: they write "üks biljon" for 10^12.
+
+"biljon" has two values, and the scale decides between them. "2 biljonit" is 2 × 10^9 by default, a sense that EKI gives for texts from the USA and England. With `scale="long"` it is 2 × 10^12, a sense that EKI marks as dated. The two differ by a factor of 1000. `number_scale` of the mention tells which one numtag used.
+
+> EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_biljon.html), "biljon", sense 1: "(USA-s, Inglismaal:) tuhat miljonit (10 9 )", and sense 2: "vananenud (Inglismaal ja Mandri-Euroopas:) miljon miljonit (10 12 )"
+
+```python
+>>> from numtag import tag_numbers, spell
+>>> [(m.value, m.number_scale.value) for scale in ("short", "long") for m in tag_numbers("2 biljonit", "et", scale=scale)]
+[('2000000000', 'short'), ('2000000000000', 'long')]
+>>> [spell(str(10 ** 12), "et", scale=scale)[0].text for scale in ("short", "long")]
+['üks triljon', 'üks biljon']
+```
+
+numtag does not read "biljard". It is 10^15 in Finland and Germany, and no word of Estonian.
 
 Hungarian, long scale:
 
@@ -106,7 +124,7 @@ By AkH 12 §293 the glued form is also a count of parts before a noun, so "háro
 
 ## A count of zero or of a thousand before a part word
 
-With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count from 1000 to below 1000000 in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
+With the `whole_count_before_part` setting of the lexicon (cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl and sv), a count of zero, or a count of 1000 or more in words, can join the part word after it. This ruling is structural: a count before a part word counts the parts, as it does below 1000.
 
 These counts stay apart:
 
@@ -116,7 +134,7 @@ These counts stay apart:
 - A count before a part word that is also an ordinal form. Finnish "tuhannesta neljännestä" is the elative of the 1004th.
 - A count before a part word after punctuation.
 - A count of 1000 or more before a part word that the lexicon marks as a common noun, as "század" (century) or "desetina". German "Viertel" is also a district and has no such mark, so "tausend Viertel" is 250.
-- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, da, nb and nn "år", lb "Joer", cs "rok", sl "leto", eu "urte", each in all its forms).
+- A count of 1000 or more after a word of the `partitive_cue` list in the same clause: the count is a year or the whole (fi "vuonna", "vuoden"; et "aastal", "aasta"; sk "roku", "rok"; hr "od", "u", "godine", "nakon", "iz", "oko"; de "Jahr" and "anno", sv, da, nb and nn "år", lb "Joer", cs "rok", sl "leto", each in all its forms).
 - A count of 1000 or more before a half that is an adjective before its noun. Swedish "tusen halva priser" has no 500 in it.
 - With the setting `small_count_apart_counts_parts`, a count whose last word is a small count that stands apart ([Germanic languages](germanic.md#a-small-count-apart-from-the-thousand)).
 
@@ -129,6 +147,8 @@ The nominative of a part word can be the genitive plural too, so a text can have
 [('nolla viidesosaa', '0')]
 >>> read("tuhat üks kolmandikku", "et")
 [('tuhat üks kolmandikku', '1001/3')]
+>>> read("miljoona kolmasosaa", "fi")
+[('miljoona kolmasosaa', '1000000/3')]
 >>> read("ezeregy harmad", "hu")
 [('ezeregy harmad', '1001/3')]
 >>> read("ezer század", "hu")

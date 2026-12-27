@@ -13,7 +13,6 @@ COUNTS = {"de": (1000, 1002, 1100, 2003, 12013, 120700, 920700), "sv": (1000, 10
           "da": (1000, 5000, 12000, 120700),
           "lb": (1000, 5000, 12000, 21000), "cs": (1000, 5000, 12000, 120700), "sl": (1000, 5000, 12000, 21000),
           "nb": (1000, 1100, 2300, 5000, 12000, 100000), "nn": (1000, 5000, 12000, 100000)}
-MILLION = "https://github.com/TigreGotico/numtag/issues/1039"
 
 
 def read(text, lang):
@@ -35,6 +34,10 @@ def test_the_written_fraction_reads_back(lang, parts):
     ("nb", "Det blir tusen femtedeler.", [("tusen femtedeler", "200")]),
     ("nn", "Det blir tusen femtedelar.", [("tusen femtedelar", "200")]),
     ("sv", "Det är tusen halva.", [("tusen halva", "500")]),
+    ("de", "Das sind drei Millionen fünfhunderttausend Zehntel.", [("drei Millionen fünfhunderttausend Zehntel", "350000")]),
+    ("da", "Det er en million to tusind tredjedele.", [("en million to tusind tredjedele", "334000")]),
+    ("cs", "Jsou to dva miliony tisíc třetin.", [("dva miliony tisíc třetin", "667000")]),
+    ("hu", "Ez egymilliárd tized.", [("egymilliárd tized", "100000000")]),
     ("da", "Det er tusind tredjedele.", [("tusind tredjedele", "1000/3")]),
     ("cs", "Je to dva tisíce desetin sekundy.", [("dva tisíce desetin", "200")]),
     ("sl", "To je tisoč stotink sekunde.", [("tisoč stotink", "10")]),
@@ -73,6 +76,10 @@ def test_in_a_sentence(lang, text, expected):
     ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
     ("sl", "leta dva tisoč tretjin", [("dva tisoč", "2000")]),
     ("lb", "am Joer zweedausend Drëttel", [("zweedausend", "2000")]),
+    # a million with a mixed number, a singular part and an adjective
+    ("de", "zwei Millionen zwei Drittel", [("zwei Millionen", "2000000"), ("zwei Drittel", "2/3")]),
+    ("cs", "milion třetina lidí", [("milion", "1000000"), ("třetina", "1/3")]),
+    ("sv", "en miljon halva priser", [("en miljon", "1000000"), ("halva", "0.5")]),
     # an adjective before its noun
     ("sv", "tusen halva priser", [("tusen", "1000"), ("halva", "0.5")]),
     ("nb", "tusen halve priser", [("tusen", "1000"), ("halve", "0.5")]),
@@ -103,8 +110,7 @@ def test_what_stays_apart(lang, text, expected):
     ("de", 810842),
     ("nb", 120700),
     ("nn", 120700),
-    *(pytest.param(lang, 1000000, marks=pytest.mark.xfail(strict=True, raises=AssertionError, reason=MILLION))
-      for lang in COUNTS)])
+    *((lang, count) for lang in (*COUNTS, "et", "fi", "hr", "hu", "sk") for count in (1000000, 5000000))])
 def test_a_joined_count_or_a_million_reads_back(lang, count):
     text = spell(f"{count}/7", lang)[0].text
     assert [(t, Fraction(v)) for t, v in read(text, lang)] == [(text, Fraction(count, 7))]

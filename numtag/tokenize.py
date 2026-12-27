@@ -370,7 +370,7 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     # the sign of a fraction stands before its numerator: "$1/2 BN"
     number = tokens[:-1] if fraction else tokens
     # a single letter after a sign touches the digits: "£3m", not "£3 m"
-    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and _priced_before(text, number, lexicon)
+    priced = _priced_after(text, end) or (gap == "" or len(key) > 1) and priced_before(text, number, lexicon)
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
@@ -512,7 +512,7 @@ def _priced_after(text: str, end: int) -> bool:
     return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()
 
 
-def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
+def priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     """A currency sign or code stands before the digits that end ``tokens``: "£" before "3m", "USD" before "3m". Between two
     numbers, one with a space after it belongs to the first number: "5M€ 3m cable", "five € 3m cable", "5 USD 3m cable".
     The sign of a range stands before its first number: "€3-5m", "€3m-5m". A dash with spaces ends the price ("€30 - 5m
@@ -520,7 +520,7 @@ def _priced_before(text: str, tokens: list[Token], lexicon: "Lexicon") -> bool:
     digits, before = tokens[-1], tokens[:-1]
     if before and digits.gap in ("-", "–", "—"):
         first = before if before[-1].is_digits else before[:-1]
-        return bool(first) and first[-1].is_digits and _priced_before(text, first, lexicon) \
+        return bool(first) and first[-1].is_digits and priced_before(text, first, lexicon) \
             and (first is not before or _rises(first[-1], digits, lexicon))
     if _CODE_BEFORE.search(text[max(0, digits.start - 5):digits.start]):
         return len(before) < 2 or not _is_number(before[-2], lexicon)

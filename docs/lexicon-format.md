@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `48`. Required. |
+| `format_version` | The integer `49`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 48. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 49. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -78,7 +78,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `dotted_i` | boolean | `false` | The letters I and İ are two letters with the lower-case forms ı and i. | tr: `true` |
 | `fold_marks` | `true` or `false` or `"unmarked"` | `false` | Combining marks belong to the word they follow and are ignored on lookup. `"unmarked"`: only a word written with no mark at all is read without marks (el "εκτός" stays apart from "έκτος"). | ar: `true` |
 | `fraction_after_scale` | boolean | `false` | A fraction word after a scale word takes a part of it ("milioi erdi bat" is 500000, "hiru milioi laurden" 750000). | eu: `true` |
-| `whole_count_before_part` | boolean | `false` | A count of zero, or from 1000 to below 1000000, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). A part word that is also a `half` takes such a count only where the words end. | cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl, sv: `true` |
+| `whole_count_before_part` | boolean | `false` | A count of zero, or of 1000 or more, in words counts the parts of the part word after it (fi "tuhat yksi kolmasosaa" is 1001/3). A part word that is also a `half` takes such a count only where the words end. | cs, da, de, et, eu, fi, hr, hu, lb, nb, nn, sk, sl, sv: `true` |
 | `small_count_apart_counts_parts` | boolean | `false` | With `whole_count_before_part`: a count below 100 that a space sets apart from the thousand before it, with no joiner, counts the parts alone (sv "två tusen tre hundradelar" is 2000 and 3/100). | cs, da, de, lb, nb, nn, sl, sv: `true` |
 | `fraction_agreement` | boolean | `true` | A denominator after a numerator above one takes its plural form ("dois terços"). `false` where it keeps one form ("két harmad"). | hu: `false` |
 | `fraction_one_ending_is_singular` | boolean | `false` | With `fraction_agreement`: a count that ends in one but not in eleven takes the singular part word ("двадцать одна вторая" is 21/2). | ru: `true` |
@@ -94,7 +94,6 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `group_mark` | string | required | The mark that groups the digits of a digit string. A mark other than "." or "," also stands between digits. It joins digits only before a group of exactly three: "9'58" is 9 and 58. | pt-PT: `"."` |
 | `half_of_scale` | boolean | `false` | A half after any scale word is half of that scale ("אלף וחצי" is 1500). With `last_place_abbreviated`, a half after a hundred is half a hundred too, and one after a `collective` is half of it (vi "một trăm rưỡi" is 150, "một chục rưỡi" is 15). | ar: `true` |
 | `hundred_counts_below_thousand` | boolean | `false` | A hundred multiplier takes no count of a thousand or more ("dvou tisíc sta" is 2100). | ru: `true` |
-| `year_before_thousand_noun` | boolean | `false` | The plural noun for a thousand stands with no article or count, so it can follow a year. Four digits from 1000 to 2099 with no group mark are then no count of it ("L'any 2010 milers de catalans" is 2010). | ca: `true` |
 | `inflection_position` | `"every"` or `"last"` | `"every"` | Where a suffix of an `inflection` class closes the number. `every`: on any word of a number. `last`: only on the last word, so a form with a suffix ends the number. | hu: `"last"` |
 | `inverted_tens` | `null` or `"required"` or `"optional"` or `"never"` | none | A unit, then the joiner as this policy says, then a round ten, all parts of one compound word ("petindvajset", "pětadvacet"). `null` reads no such compound. | cs: `"optional"` |
 | `decimal_marker_glued` | boolean | `false` | A word of `decimal_marker` reads only inside one word with the number words beside it. | ko: `true`, so "삼점일사" is 3.14 and "십 점 이십 점" is two scores |
@@ -332,9 +331,10 @@ Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and 
 | `not_after` | list of strings | none | On a `vague_quantifier`: a word that, right before the phrase, makes it no vague quantity. en "many" after "how" asks for a number. | en: `{"word": "many", "role": "vague_quantifier", "not_after": ["how"]}` |
 | `silent` | boolean | `false` | On a `vague_quantifier`: the word takes the place of a count before a scale word, but `tag_vague_quantities` does not report it, because it states an exact amount. eo "duona" is a half. | eo: `{"word": "duona", "role": "vague_quantifier", "silent": true}` |
 | `counted` | boolean | `false` | A plural multiplier that a count takes, in words or in digits below a thousand (he "מאות"). | ru: `{"word": "сотни", "role": "hundred_multiplier", "counted": true}` |
+| `after_year` | boolean | `false` | On a plural scale word: the form stands with no article or count, so it can follow a year. Four digits from 1000 to 2099 with no group mark are then no count of it ("in 2020 millions of people" is 2020, and "2,020 millions" is 2020000000), unless a currency sign or code stands before them ("$2020 millions" is 2020000000). | en: `{"word": "millions", "role": "scale_noun", "rank": 1, "plural": true, "after_year": true}` |
 | `spaced` | boolean | `false` | On an `ordinal_ending`: the ending also follows the cardinal after a space. | ko: `{"word": "번째", "role": "ordinal_ending", "spaced": true}`, so "백두 번째" is the 102nd |
 
-A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`, `ablative_denominator`) reads `value`, `addend`, `initial`, `bound`, `before_decimals`, `cued`, `next_place`, `needs_joiner`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
+A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`, `ablative_denominator`) reads `value`, `addend`, `initial`, `bound`, `before_decimals`, `cued`, `next_place`, `needs_joiner`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `after_year`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
 
 ### Context cues
 
