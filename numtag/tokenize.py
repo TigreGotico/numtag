@@ -932,7 +932,14 @@ def _drop_compound_nouns(text: str, tokens: list[Token], lexicon: "Lexicon") -> 
         if len(compound) > 1 and any(not t.is_digits and not t.is_fraction and t.norm not in lexicon.number_words
                                      and not (k > start and t.norm in half_units and tokens[k - 1].norm in lexicon.half_words)
                                      for k, t in enumerate(compound, start)):
-            dropped.update(k for k in range(start, i) if not tokens[k].is_digits and not tokens[k].is_fraction)
+            # A million or more behind digits stays: "a $3bn-plus deal", de "10 Millionen-Euro-Projekt". A thousand starts
+            # other words, ca "40 mil·límetres" and fr "2 mille-feuilles", so only its letter stays: "$3k-a-month". A year
+            # counts no million: "in 2008 million-dollar homes".
+            dropped.update(k for k in range(start, i) if not tokens[k].is_digits and not tokens[k].is_fraction
+                           and not (k == start and k and (tokens[k - 1].is_digits or tokens[k - 1].is_fraction)
+                                    and not (tokens[k].gap and _YEAR.fullmatch(tokens[k - 1].latin))
+                                    and any(e.role in ("scale_noun", "scale_numeral") and (e.exponent >= 6 or len(tokens[k].text) == 1)
+                                            for e in lexicon.readings.get(tokens[k].norm, ()))))
         start = i
     kept: list[Token] = []
     origins: list[int] = []
