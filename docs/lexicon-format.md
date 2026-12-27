@@ -137,7 +137,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `scale_before_count` | boolean | `false` | A scale word stands before its count, in words or in digits ("elfu mia moja" is 100000, "milioni 31" is 31000000). The longest count wins: "elfu kumi na moja" is 11000. With no count after it, a scale word takes the count before it ("kumi elfu"), and a `scale_numeral` alone counts one. The count may hold a smaller scale word ("milioni elfu moja" is 10^9). | sw: `true` |
 | `scale_noun_agrees` | boolean | required | A singular scale noun takes only the count one ("um milhão", never "cem mil e um milhão"). | pt-PT: `true` |
 | `small_multiplier_starts_group` | boolean | `false` | A hundred or ten multiplier after a group of thousands starts the next group and counts no group ("bin yüz" is 1100, not 100000). | fi: `true` |
-| `space_groups` | boolean | required | A single space also groups the digits of a digit string ("1 000 000"). | pt-PT: `true` |
+| `space_groups` | boolean | required | A single space also groups the digits of a digit string ("1 234 567"). Where it is `false`, a space groups them only when the last group is "000" ("27 000"). | pt-PT: `true` |
 | `ten_joins_unit_ordinal` | boolean | `true` | A unit ordinal after "ten" adds to it ("ten fifth" is 15th). Where the teen ordinals are words of their own, it does not ("zehn dritte"). | en: `false` |
 | `tens_order` | `"ten_unit"` or `"unit_ten"` or `"both"` | `"ten_unit"` | The order of a ten and a unit: `ten_unit` ("twenty-one"), `unit_ten` ("einundzwanzig") or `both` (nb "tjueen" and "enogtjue"). | de: `"unit_ten"` |
 | `unit_ten_one_word` | boolean | `false` | A unit before the ten is one written word with it: "zwei und vierzig" is two numbers. | de: `true` |

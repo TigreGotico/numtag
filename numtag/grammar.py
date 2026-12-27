@@ -505,7 +505,8 @@ class Grammar:
     def _digit_value(self, i: int) -> tuple[int, Rational, bool] | None:
         """End, value and whether it has decimals, of the digit string at
         ``i`` in the locale's marks; None when the marks do not fit. Where the
-        locale groups digits with a space, "1 234 567,8" is one string."""
+        locale groups digits with a space, "1 234 567,8" is one string. In
+        every locale "27 000" is one, because "000" alone is no number."""
         token = self.tokens[i] if i < len(self.tokens) else None
         if token is None or not token.is_digits or token.suffix or token.period_ordinal:
             return None
@@ -519,8 +520,9 @@ class Grammar:
         if text[0] in ".,":
             # a lone decimal mark (".5"): the tokenizer keeps only a listed one
             return end, Rational.from_decimal("0", text[1:]), True
-        if self.lex.space_groups and self._group_head.fullmatch(text):
-            while end < len(self.tokens) and self._space_group(end):
+        if self._group_head.fullmatch(text):
+            last = self._last_space_group(end)
+            while end < last:
                 group = self.tokens[end].latin
                 if self.lex.decimal_mark == "," and "." in group:
                     # SI 5.4.4 "43 279.168 29": a space group and a point are no two group marks
@@ -560,6 +562,20 @@ class Grammar:
             return False
         return any(e.role in ("scale_numeral", "scale_noun") for e in self._entries(i)) \
             or any(self._is_phrase(i, p) for p in self.lex.percent_phrases)
+
+    def _last_space_group(self, i: int) -> int:
+        """The end of the groups of three digits from ``i``. Where the locale does not group digits with a space, the last
+        group is "000", and no telephone number stands there: "800 123 000", "+351 210 000 000"."""
+        end = i
+        while end < len(self.tokens) and self._space_group(end):
+            end += 1
+        if self.lex.space_groups or end == i:
+            return end
+        groups = [t.latin for t in self.tokens[i:end]]
+        head = self.tokens[i - 1]
+        telephone = head.gap.endswith("+") or i > 1 and head.gap == " " and self.tokens[i - 2].is_digits \
+            or len(head.latin) == 3 and any(g != "000" for g in groups[:-1])
+        return i if telephone or groups[-1].partition(self.lex.decimal_mark)[0] != "000" else end
 
     def _space_group(self, i: int) -> bool:
         """A group of three digits after a single space ("000" in "1 000")."""
