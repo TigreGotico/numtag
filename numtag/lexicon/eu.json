@@ -2,6 +2,7 @@
   "format_version": 48,
   "settings": {
     "scale": {"value": "long", "source": "Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\": \"Euskaraz, eskala luzea erabiltzen da, gaztelaniaz eta frantsesez bezala.\""},
+    "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"mila heren\" is 1000/3, as \"bi heren\" is 2/3."},
     "group_mark": {"value": ".", "source": "CLDR 48 eu number symbols (ICU 78 formats 1234567.5 as \"1.234.567,5\"): the dot groups digits.; Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\": \"talde horiek bata bestetik bereizteko, zuriune bat erabiltzea da gomendioa\"; footnote 8: \"Ohitura hedatua eta errotua da Hego Euskal Herrian zuriunearen ordez puntua erabiltzea\". Both read."},
     "decimal_mark": {"value": ",", "source": "CLDR 48 eu number symbols (ICU 78 formats 1234567.5 as \"1.234.567,5\"): the comma marks the decimals."},
     "space_groups": {"value": true, "source": "Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\": \"talde horiek bata bestetik bereizteko, zuriune bat erabiltzea da gomendioa\"; footnote 8: \"Ohitura hedatua eta errotua da Hego Euskal Herrian zuriunearen ordez puntua erabiltzea\". Both read."},
@@ -20,6 +21,7 @@
     "fraction_after_scale": {"value": true, "source": "Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\", note 28: \"Izendatzailea milioi bat denean, milioi izena erabiltzen da, ondoren bat erantsi gabe, eta izen-izen erako hitz-elkarte arrunta eratzen da (ordu(-)laurden, final(-)laurden hitzetan bezala)\"; \"(egokia) milioi(-)erdi bat (desegokia) milioi bat erdi; (egokia) milioi(-)heren bat; (egokia) milioi(-)laurden bat\"; section 6: \"3 000 000/4: hiru milioi laurden\"."}
   },
   "words": {
+    "partitive_cue": {"value": ["urte", "urtea", "urtean", "urteko"], "source": "This rule is structural, with no outside source: after a form of \"urte\" (year) a count of thousands is a year, so in \"bi mila urtean heren\" the part word stands alone."},
     "joiner": {"value": ["eta"], "source": "Euskaltzaindia, 7. araua, \"Zenbakien idazkeraz\": \"101 ehun eta bat\", \"1200 mila eta berrehun\"."},
     "decimal_marker": {"value": ["koma"], "source": "Euskaltzaindia, 203. araua, EBO (VI), \"Zenbakizko adierazpenak\": \"Euskaraz, koma da markatzaile dezimala [...] 24,5: hogeita lau koma bost edo hogeita lau eta erdi\"."},
     "minus": {"value": ["minus"], "source": "\"minus\" before a number makes it negative."},

@@ -228,6 +228,13 @@ A Basque part word takes the ending -(r)en on the cardinal, so "hamarren" is a t
 
 > Euskaltzaindiaren Hiztegia, "laurden": "Lau zati berdinetan banatu den zerbaiten zati bakoitza."; "final laurden": "Finalerdien aurretik jokatzen diren lau partida edo norgehiagoketako bakoitza."; "heren": "Hiru zati berdinetan banatu den zerbaiten zati bakoitza.", "Hirugarrena. Heren egunean piztu zen".
 
+A count of a thousand or more with "eta" in it counts the parts when its last count is not below the parts. "bi mila eta hiru heren" is 2003/3, and "bi mila eta bi heren" is 2000 and two thirds. Read [A count of zero or of a thousand before a part word](uralic-turkic.md#a-count-of-zero-or-of-a-thousand-before-a-part-word).
+
+```python
+>>> read("bi mila eta hiru heren", "eu"), read("bi mila eta bi heren", "eu")
+([('bi mila eta hiru heren', '2003/3')], [('bi mila eta bi heren', '6002/3')])
+```
+
 ## Basque denominators in the ablative
 
 The denominator can also come first, in the ablative, with the count after it: "hamarretik zazpi" is 7/10 and "bostetik bi" is 2/5. The count is below the denominator. The same ablative with no count after it stands in clock phrases ("hirurak eta bostetik") and reads no number. A number before the word belongs to the denominator, so "hogeita bostetik bi" reads no 2/5. The -ko form reads no fraction, because before a count it mostly means "of five": "seiko bi taldetan" is "in two groups of six".
