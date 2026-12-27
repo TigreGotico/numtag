@@ -359,7 +359,8 @@ def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read
         return None, end
     if exponent := _EXPONENT.match(scan, end):
         return None, exponent.end()  # "1e5" and "2.5e-3" are numbers in E notation, no 1 and no 1st
-    suffix = _ordinal_suffix(scan, matches, index, latin, lexicon)
+    counts = _is_count_ending(scan, matches, index, latin, lexicon)
+    suffix = "" if counts else _ordinal_suffix(scan, matches, index, latin, lexicon)
     if suffix:
         suffix_end = matches[index + 1].end()
         latin += text[end:suffix_end]
@@ -373,7 +374,22 @@ def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read
     word = text[start:end]
     return Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
                  key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
-                 measured=_measured(text, start, end)), end
+                 measured=_measured(text, start, end)), matches[index + 1].end() if counts else end
+
+
+def _is_count_ending(scan: str, matches: list[re.Match], index: int, latin: str, lexicon: "Lexicon") -> bool:
+    """True when the word behind the digit string ``latin`` is the case ending of a count, and no ordinal suffix: a scale
+    word that needs a count follows ("2-х миллионов"). "В 90-х миллионы людей" has a plural that needs none."""
+    if not lexicon.count_endings or index + 2 >= len(matches):
+        return False
+    end, scale = matches[index + 1].end(), matches[index + 2]
+    if not scan[end:scale.start()].isspace() \
+            or not (latin + scan[matches[index].end():end]).casefold().endswith(lexicon.count_endings):
+        return False
+    word = scale.group().casefold()
+    dotted = word + scan[scale.end():scale.end() + 1]
+    return word in lexicon.scale_abbreviations or dotted in lexicon.scale_abbreviations or any(
+        e.role in ("scale_numeral", "scale_noun") and e.plural and not e.after_year for e in lexicon.readings.get(word, ()))
 
 
 def _latin_digits(run: str, lexicon: "Lexicon") -> str | None:

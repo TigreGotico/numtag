@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `52`. Required. |
+| `format_version` | The integer `53`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 52. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 53. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -164,6 +164,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `clock_after` | no | A word after an hour and minutes written with a point, with the same effect ("14.30 Uhr"). | pt-PT: `["h"]` |
 | `clock_before` | no | A word before an hour and minutes written with a point, which then read as a time and no number ("um 14.30"). | pt-PT: `["às", "à"]` |
 | `clock_colon_after` | no | A word after an hour and minutes written with a point that `numbers_to_digits` rewrites with a colon ("13.30 Uhr" is "13:30 Uhr"). A word of letters needs a space before it and no letter after it. | de: `["Uhr", "pm", "a.m.", "p.m."]` |
+| `count_ending` | no | Ends of a count in digits: a case ending behind a hyphen that an ordinal can have too, with the last digit where only some digits take it. Before a plural scale word that needs a count, or a short scale word, the ending changes no value and the scale word multiplies ("2-х миллионов" is 2000000). In every other place the ending reads as without this key. | ru: `["2-х", "3-х", "4-х", "-ю", "-ми"]` |
 | `count_of` | no | A word between a count and its scale word ("de" in "douăzeci de mii"). | ro: `["de"]` |
 | `date_month` | no | Month names before which the period after digits ends the year of a date ("2008. február"). | hu: `["január", "február", "március"]` |
 | `decimal_marker` | yes | The words that start the fraction part ("vírgula", "point"). | pt-PT: `["vírgula", "virgula"]` |
