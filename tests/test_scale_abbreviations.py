@@ -15,7 +15,7 @@ from numtag import Scale, numbers_to_digits, tag_numbers
     ("2 mln. euro", "nl", "2 mln.", "2000000"), ("4 mld euro", "nl", "4 mld", "4000000000"),
     ("5 mio. kr.", "da", "5 mio.", "5000000"), ("2 mia. kroner", "da", "2 mia.", "2000000000"),
     ("5 mill. kroner", "nb", "5 mill.", "5000000"), ("3 mn kronor", "sv", "3 mn", "3000000"), ("4 md kronor", "sv", "4 md", "4000000000"),
-    ("5 milj. euroa", "fi", "5 milj.", "5000000"), ("5 mln eurot", "et", "5 mln", "5000000"),
+    ("5 milj. euroa", "fi", "5 milj.", "5000000"), ("5 mln eurot", "et", "5 mln", "5000000"), ("2 trln eurot", "et", "2 trln", "2000000000000"),
     ("5 mlrd. eurų", "lt", "5 mlrd.", "5000000000"), ("5 milj. eiro", "lv", "5 milj.", "5000000"),
     ("5 mil. lei", "ro", "5 mil.", "5000000"), ("5 млн. лева", "bg", "5 млн.", "5000000"), ("1 хил. лева", "bg", "1 хил.", "1000"), ("5 mil. eura", "hr", "5 mil.", "5000000"),
     ("5 mio. evrov", "sl", "5 mio.", "5000000"), ("5 млрд динара", "sr", "5 млрд", "5000000000"),
@@ -178,3 +178,15 @@ def test_a_price_before_a_length_is_no_range(text, values):
 def test_a_range_compares_the_digits_of_any_length():
     assert [v for _, v, _ in sure("$1,000-2,000k", "en")] == ["1000", "2000000"]
     assert [v for _, v, _ in sure("€3-" + "9" * 5000 + "m", "en")] == ["3", "9" * 5000 + "000000"]
+
+
+@pytest.mark.parametrize("scale, value", [
+    # EKI ühendsõnastik, "triljon": 10^12, and 10^18 "Prantsusmaal, Saksamaal"
+    (None, "15" + "0" * 11), (Scale.SHORT, "15" + "0" * 11), (Scale.LONG, "15" + "0" * 17),
+])
+def test_the_estonian_trillion_follows_the_scale(scale, value):
+    assert [(m.text, m.value) for m in tag_numbers("Võlg on 1,5 trln eurot.", "et", scale=scale)] == [("1,5 trln", value)]
+
+
+def test_two_estonian_short_words_that_go_down_are_one_number():
+    assert sure("2 trln 300 mld eurot", "et") == [("2 trln 300 mld", "2300000000000", 1.0)]

@@ -281,6 +281,8 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `bi herenak` | `[('bi herenak', '2/3', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_herenak` |
+| [#1070](https://github.com/TigreGotico/numtag/issues/1070) | eu | `bi mila eta bosten artean` | `does not hold '2000.2'` | `['2000.2'] from [('bi mila eta bosten', '2000.2')]` | `tests/test_thousands_before_a_part.py::test_a_basque_genitive_after_a_thousand_is_no_part` |
+| [#1070](https://github.com/TigreGotico/numtag/issues/1070) | eu | `bi mila eta hamabosten amaieran` | `does not hold '30001/15'` | `['30001/15'] from [('bi mila eta hamabosten', '30001/15')]` | `tests/test_thousands_before_a_part.py::test_a_basque_genitive_after_a_thousand_is_no_part` |
 | [#232](https://github.com/TigreGotico/numtag/issues/232) | eu | `bostak` | `[('bostak', '5', 'cardinal')]` | `[]` | `tests/test_grammar_eu.py::TestOpenIssues::test_clock_hour_in_the_plural_absolutive` |
 | [#94](https://github.com/TigreGotico/numtag/issues/94) | eu | `bosteko bi` | `[('bosteko bi', '0.4', 'fraction')]` | `[('bi', '2', 'cardinal')]` | `tests/test_grammar_eu.py::TestAraua203Gaps::test_the_denominator_with_ko_before_the_count` |
 | [#231](https://github.com/TigreGotico/numtag/issues/231) | eu | `hiru laurdenek` | `[('hiru laurdenek', '0.75', 'fraction')]` | `[('hiru', '3', 'cardinal')]` | `tests/test_grammar_eu.py::TestOpenIssues::test_plural_article_on_the_denominator_laurdenek` |

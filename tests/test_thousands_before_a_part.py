@@ -68,6 +68,9 @@ def test_in_a_sentence(lang, text, expected):
     ("sl", "leta dva tisoč tretje četrtletje", [("dva tisoč tretje", "2003")]),
     ("sl", "prvega maja dva tisoč polovica ljudi", [("prvega", "1"), ("dva tisoč", "2000"), ("polovica", "0.5")]),
     ("lb", "zweedausend drëtte Quartal", [("zweedausend drëtte", "2003")]),
+    # a Basque genitive has the form of a part word, and "urte" is a year
+    ("eu", "bi mila eta bost lagunen artean", [("bi mila eta bost", "2005")]),
+    ("eu", "bi mila urtean hiru laurden", [("bi mila", "2000"), ("hiru laurden", "0.75")]),
     # a year
     ("da", "i år to tusind tredjedele", [("to tusind", "2000")]),
     ("cs", "roku dva tisíce třetin", [("dva tisíce", "2000")]),
@@ -148,6 +151,11 @@ def test_a_count_with_a_joiner_inside_is_not_cut():
     ("de", "fünf und drei Viertel", "5.75"),
     ("nb", "to og en halv", "2.5"),
     ("nb", "fem og tre firedeler", "5.75"),
+    ("eu", "bi mila eta hiru heren", "2003/3"),
+    ("eu", "bi mila eta bederatzi laurden", "502.25"),
+    ("eu", "ehun eta hogei mila eta zazpiehun bosten", "24140"),
+    ("eu", "bi mila eta bi heren", "6002/3"),
+    ("eu", "bi mila eta hiru laurden", "2000.75"),
     # no count goes past the joiner here
     ("de", "tausend und fünf Viertel", "1001.25"),
     ("sv", "tusen och fem fjärdedelar", "1001.25"),
@@ -201,7 +209,7 @@ def test_a_danish_ten_split_off_its_unit(text, values):
     assert [v for _, v in read(text, "da")] == values
 
 
-@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
+@pytest.mark.parametrize("lang", ["cs", "da", "de", "et", "eu", "fi", "hr", "hu", "lb", "nb", "nn", "sk", "sl", "sv"])
 def test_a_cut_or_split_fraction_raises_nothing(lang):
     for count in (25, 1002, 25000, 120700):
         text = spell(f"{count}/3", lang)[0].text
@@ -209,3 +217,12 @@ def test_a_cut_or_split_fraction_raises_nothing(lang):
         for end in range(1, len(words) + 1):
             for cut in (" ".join(words[:end]), " ".join(words[:end] + words[-1:])):
                 assert all(m.text in cut for m in tag_numbers(cut, lang))
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1070: a Basque genitive reads as a part word")
+@pytest.mark.parametrize("text, wrong", [
+    ("bi mila eta bosten artean", "2000.2"),        # "among 2005", bost + the genitive -en, and no fraction
+    ("bi mila eta hamabosten amaieran", "30001/15"),  # "at the end of 2015"
+])
+def test_a_basque_genitive_after_a_thousand_is_no_part(text, wrong):
+    assert wrong not in [value for _, value in read(text, "eu")]

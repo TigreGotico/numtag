@@ -1850,6 +1850,9 @@ class Grammar:
             if end >= len(self.tokens) or self.tokens[end].glued or not self.tokens[end].links_to_previous() \
                     or any(t.is_digits for t in self.tokens[i:end]):
                 continue
+            # "hiru milioi laurden": the reader of a fraction after a scale word takes it
+            if self.lex.fraction_after_scale and any(stop == end for stop, *_ in self.multipliers(end - 1)):
+                continue
             rest = self._joined_rest(i, end)
             # "två tusen tre hundradelar": the last word is a count of its own
             word = end - 1
