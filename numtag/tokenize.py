@@ -289,7 +289,8 @@ def tokenize(text: str, lexicon: "Lexicon") -> list[Token]:
         tokens = _split_prefixes(tokens, lexicon)
     if lexicon.phrases:
         tokens = _merge_phrases(text, tokens, lexicon.phrases)
-    return _link_apostrophes(_note_elisions(_drop_compound_nouns(text, tokens, lexicon)), lexicon)
+    tokens = _drop_compound_nouns(text, _note_quoted_nouns(tokens, lexicon), lexicon)
+    return _link_apostrophes(_note_elisions(tokens), lexicon)
 
 
 def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
@@ -717,6 +718,22 @@ def _note_elisions(tokens: list[Token]) -> list[Token]:
             if k + 1 < len(tokens) and tokens[k + 1].gap.translate(_APOSTROPHES).rstrip() == "'"
             and not tokens[k + 1].is_digits else token
             for k, token in enumerate(tokens)]
+
+
+# A quotation mark after a space opens, and one before a space closes: "um «site» novo", "um « site »".
+_OPENING_QUOTE = re.compile(r"""\s+["'“”„‟‘’‚«»‹›]+\s?""")
+_CLOSING_QUOTE = re.compile(r"""\s?["'“”„‟‘’‚«»‹›]+\s+""")
+
+
+def _note_quoted_nouns(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
+    """An article beside a word in quotation marks stands next to its noun: "um «site»", eu "«liburu» bat"."""
+    noted = list(tokens)
+    for k, token in enumerate(tokens[1:], 1):
+        if _OPENING_QUOTE.fullmatch(token.gap) and tokens[k - 1].norm in lexicon.articles:
+            noted[k - 1] = replace(noted[k - 1], noun_after=True)
+        if _CLOSING_QUOTE.fullmatch(token.gap) and token.norm in lexicon.articles:
+            noted[k] = replace(noted[k], noun_before=True)
+    return noted
 
 
 def _merge_phrases(text: str, tokens: list[Token], phrases: frozenset[tuple[str, ...]]) -> list[Token]:
