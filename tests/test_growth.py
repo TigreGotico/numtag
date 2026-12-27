@@ -38,6 +38,11 @@ class TestGrowth(unittest.TestCase):
             ratios.append(best_time(unit * 8 * n, lang) / best_time(unit * n, lang))
         self.assertLess(min(ratios), THRESHOLD, f"{unit!r} x {n} in {lang}: {ratios} times as long at 8x")
 
+    def test_a_table_of_numbers_with_three_digits_is_linear(self):
+        for unit, lang in (("123 456 ", "it"), ("123\n456\n", "it"), ("100\u00a0", "en"), ("100 ", "en"), ("12 000 ", "nl")):
+            with self.subTest(unit=unit, lang=lang):
+                self.assert_linear(unit, lang, 100)
+
     def test_a_run_of_one_number_word_is_a_list(self):
         # every word is a number of its own
         self.assertEqual(len(tag_numbers("um " * 50, "pt-PT")), 50)
