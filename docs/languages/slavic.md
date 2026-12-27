@@ -294,7 +294,7 @@ Words follow the same rule. A count before a part word that is no power of ten i
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
 
-## Polish case endings after digits
+## Case endings after digits
 
 Polish texts add the end of the number word to digits: "30-stu" is "trzydziestu", and "16-sto" is the first part of "szesnastoletni". The ending changes no value, also where it is a number word elsewhere. A scale word after it still multiplies. A longer word after the hyphen keeps its value: "40-tysięczny" is the ordinal of 40000.
 
@@ -306,6 +306,21 @@ Polish texts add the end of the number word to digits: "30-stu" is "trzydziestu"
 ```
 
 > Poradnia Językowa PWN, M. Bańko: "Czy można napisać 20-stu lub 20-tu?", "Tak pisano przed wojną, obecne przepisy jednak tego nie akceptują."
+
+Russian, Ukrainian, Czech and Bulgarian texts write the endings of cardinals in the same way. Bulgarian "-те" is the article, and the spelling is correct. The norms of the other languages call the endings wrong, but texts have them.
+
+```python
+>>> read("около 5-ти тысяч человек", "ru"), read("більше 10-ти мільйонів", "uk")
+([('5-ти тысяч', '5000')], [('10-ти мільйонів', '10000000')])
+>>> read("před 50-ti miliony lety", "cs"), read("да изхарча 10-те хиляди", "bg")
+([('50-ti miliony', '50000000')], [('10-те хиляди', '10000')])
+```
+
+An ending that is also the ending of an ordinal stays with the ordinal, so "2-х миллионов" is only 2 ([#1114](https://github.com/TigreGotico/numtag/issues/1114)).
+
+> Грамота.ру: "Количественные числительные пишутся без наращений"
+
+> ИБЕ, «Мониторинг на въпросите в онлайн справочника»: "В Официалния правописен речник има пример за записване на числително бройно с цифри и букви: 90-те (деветдесетте)"
 
 ## Plural part words that are also ordinals
 

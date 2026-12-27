@@ -127,6 +127,17 @@ Latvian counts in the short scale: "triljons" is 10^12 and "kvadriljons" is 10^1
 
 > Tēzaurs.lv, "triljons": "Skaitlis, ciparu kopa 1 000 000 000 000."
 
+## Lithuanian case endings after digits
+
+A Lithuanian text can add the case ending of a cardinal to digits: "30-ies" is "trisdešimties". The ending changes no value, and a scale word after it multiplies.
+
+```python
+>>> read('30-ies tūkstančių', 'lt'), read('po 20-ties metų', 'lt')
+([('30-ies tūkstančių', '30000')], [('20', '20')])
+```
+
+The source is OPUS text: "Na, tai 90-ties milijonų loterijos bilietas."
+
 Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 
 [../known-defects.md](../known-defects.md) lists wrong Lithuanian and Latvian readings and spellings, with their issues. The list is not complete.
