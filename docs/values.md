@@ -55,7 +55,7 @@ A fraction in digits with a slash is one FRACTION mention. Its value follows the
 [('3/4', '0.75'), ('1/3', '1/3'), ('6/8', '0.75'), ('2 1/2', '2.5'), ('-5 1/3', '-16/3')]
 ```
 
-Only a fraction below one reads, and each term has no leading zero. Every other digit group with a slash keeps its numbers, because it is a ratio, a score or a date.
+Only a fraction below one reads, each term has no leading zero, and the denominator is no year (four digits from 1001 to 2099). Every other digit group with a slash keeps its numbers, because it is a ratio, a score or a date.
 
 A scale word right after the fraction takes it as the count. The mention is then a cardinal when the value is whole.
 
@@ -95,6 +95,7 @@ A whole part is a cardinal with only spaces before the fraction. A decimal, a li
 | "24/7", "50/50", "16/9" | two numbers | not below one: an idiom, a score, a ratio |
 | "03/04", "1/02" | two numbers | a leading zero: a day and a month |
 | "12/05/2024", "1/2/3" | three numbers | a chain of slashes |
+| "2011/2012", "12/2008", "267/2000" | two numbers | four digits from 1001 to 2099 behind the slash are mostly a year; "1/1000" is a fraction |
 | "5-1/2", "3 / 4" | no fraction | a sign or a space at the slash |
 | "3.5 1/2" | 3.5 and 0.5 | a decimal is no whole part |
 | "In 2023 1/3 of adults" | 2023 and 1/3 | four digits with no group mark are mostly a year |

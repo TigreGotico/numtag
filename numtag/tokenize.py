@@ -423,12 +423,16 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     return None
 
 
+# Four digits from 1001 to 2099. "1/1000" is a thousandth.
+_YEAR = re.compile(r"(?!1000)(?:1[0-9]|20)[0-9][0-9]")
+
+
 def proper_fraction(text: str, top: Token, bottom: Token) -> bool:
     """The terms around a slash are a fraction below one. A leading zero is a date ("03/04"), and a sign that is no part
     of the numerator joins it to the text before ("5-1/2"). Before the fraction slash, two digits can be a mixed number
-    that lost its form: NFKC writes "1¹⁄₆₄" as "11⁄64"."""
+    that lost its form: NFKC writes "1¹⁄₆₄" as "11⁄64". A year behind "/" is no denominator: "2011/2012", "nr 3/2011"."""
     terms = top.latin.lstrip(SIGNS), bottom.latin
-    if bottom.gap != "/" and len(terms[0]) > 1:
+    if _YEAR.fullmatch(terms[1]) if bottom.gap == "/" else len(terms[0]) > 1:
         return False
     return all(t.isdigit() and t[0] != "0" for t in terms) and digits.compare(*terms) < 0 \
         and not text.endswith(tuple(SIGNS), 0, top.start)
