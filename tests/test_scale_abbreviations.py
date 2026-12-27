@@ -199,3 +199,13 @@ def test_two_estonian_short_words_that_go_down_are_one_number():
 
 def test_the_digits_keep_the_crowns():
     assert numbers_to_digits("Det kostar 2 tkr.", "sv") == "Det kostar 2000kr."
+
+
+@pytest.mark.parametrize("text, lang, found", [
+    ("Vi betalar 2 tkr två gånger per år.", "sv", [("2 t", "2000"), ("två", "2")]),
+    ("Bolaget fick 3 mnkr tre år i rad.", "sv", [("3 mn", "3000000"), ("tre", "3")]),
+    ("2 tkr fjärde kvartalet", "sv", [("2 t", "2000"), ("fjärde", "4")]), ("5 mrdkr to ganger", "nb", [("5 mrd", "5000000000"), ("to", "2")]),
+    ("150 tkr 2019", "sv", [("150 t", "150000"), ("2019", "2019")]), ("2 TKR", "sv", [("2 T", "2000")]), ("5 Mkr", "sv", [("5 M", "5000000")]), ("5 mkr", "sv", [("5", "5")]), ("storlek 5 M", "sv", [("5", "5")]), ("2-3 tkr", "sv", [("2", "2"), ("3 t", "3000")]),
+])
+def test_the_crowns_end_the_number(text, lang, found):
+    assert [(m, v) for m, v, _ in sure(text, lang)] == found

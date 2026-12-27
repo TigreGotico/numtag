@@ -300,7 +300,7 @@ def _words_and_digits(text: str, scan: str, lexicon: "Lexicon") -> list[Token]:
         elif previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and (
                 scale := _short_scale(text, match, tokens, scan[read:start], lexicon)):
             tokens.append(scale)
-            read = end
+            read = min(end, scale.end)  # the crowns stay in the gap: sv "2 tkr två gånger"
         elif match.group().casefold() not in lexicon.abbreviations or not _abbreviated(scan, end):
             gap = scan[read:start]
             if previous and (previous.is_digits or previous.is_fraction) and not previous.suffix and previous.end == read \
@@ -402,7 +402,7 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
-        priced = before or _priced_after(text, stop)
+        priced = before or crowns or _priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
