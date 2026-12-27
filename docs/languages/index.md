@@ -17,7 +17,7 @@ Each row is one lexicon in `numtag/lexicon/`. The columns answer these questions
 - **Vague words**: does `tag_vague_quantities` find amounts such as "several" ([vague-quantities.md](../vague-quantities.md))? "one" means one phrase only.
 - **Gold rows right**: how many rows of `tests/gold/<tag>.jsonl` does numtag read right? A dash means that the language has no gold file. The rows are the tests of the project, so [benchmarks.md](../benchmarks.md) has the evidence from outside.
 
-![Of 84 lexicons, 72 read cardinals, 71 read ordinals and 70 read fractions. 84 write cardinals, 75 write ordinals and 61 write fractions. 36 use the long scale.](../img/coverage.png)
+![Of 84 lexicons, 72 read cardinals, 71 read ordinals and 71 read fractions. 84 write cardinals, 75 write ordinals and 61 write fractions. 36 use the long scale.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from the lexicons.
 
@@ -103,7 +103,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Russian | `ru` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 228 of 229 (99.6%) | [slavic.md](slavic.md) |
 | Slovak | `sk` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 154 of 154 (100.0%) | [slavic.md](slavic.md) |
 | Slovene | `sl` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 166 of 166 (100.0%) | [slavic.md](slavic.md) |
-| Albanian | `sq` | cardinals | cardinals | long | no | no | 183 of 183 (100.0%) | [sq.md](sq.md) |
+| Albanian | `sq` | cardinals, fractions | cardinals | long | no | no | 183 of 183 (100.0%) | [sq.md](sq.md) |
 | Serbian | `sr` | cardinals, ordinals, fractions | cardinals, ordinals | long | no | yes | 149 of 149 (100.0%) | [slavic.md](slavic.md) |
 | Serbian (Latin script) | `sr-Latn` | cardinals, ordinals, fractions | cardinals, ordinals | long | no | yes | - | [slavic.md](slavic.md) |
 | Swedish | `sv` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 176 of 176 (100.0%) | [germanic.md](germanic.md) |

@@ -82,7 +82,7 @@ A scale noun takes any count with or without the plural ending: "2 milion", "2 m
 ## Limits
 
 - "miliona" and "miliarda" name a great quantity and are not in the lexicon: "2 miliona" gives 2.
-- numtag reads and writes no ordinal and no fraction in words in Albanian. The CLDR rules for `sq`, which are the source of the lexicon, have none. `spell` raises `UnsupportedFormError` for both ([../errors.md](../errors.md)).
+- numtag reads and writes no ordinal in words in Albanian. It reads one fraction word, "gjysmë" (half): "një milion e gjysmë" is 1500000. It writes no fraction in words. The CLDR rules for `sq`, which are the source of the lexicon, have no ordinal and no fraction. `spell` raises `UnsupportedFormError` for both ([../errors.md](../errors.md)).
 
 ```python
 >>> spell("3", "sq", form="ordinal")

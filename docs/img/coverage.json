@@ -14,7 +14,7 @@
  "totals": {
   "reads cardinals": 72,
   "reads ordinals": 71,
-  "reads fractions": 70,
+  "reads fractions": 71,
   "own digits": 16,
   "vague words": 17,
   "long scale": 36,
@@ -915,7 +915,7 @@
    "lang": "sq",
    "reads cardinals": true,
    "reads ordinals": false,
-   "reads fractions": false,
+   "reads fractions": true,
    "own digits": false,
    "vague words": false,
    "long scale": true,
