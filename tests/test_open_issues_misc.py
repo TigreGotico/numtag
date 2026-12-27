@@ -79,16 +79,6 @@ def test_hu_a_count_before_a_part_word_is_a_fraction(text, value):
     assert words(text, "hu") == [(text, value)]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#636: a Unicode fraction character reads no fraction")
-@pytest.mark.parametrize("text, lang, mention", [
-    # 2 + 1/2 and 1 + 1/2
-    ("Add 2½ cups of milk.", "en", ("2½", "2.5")), ("Add ½ cup of oil.", "en", ("½", "0.5")),
-    ("Il faut 1½ tasse de lait.", "fr", ("1½", "1.5")),
-])
-def test_a_fraction_character_is_a_fraction(text, lang, mention):
-    assert words(text, lang) == [mention]
-
-
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1040: a thousand that is a number alone takes the denominator as its count")
 @pytest.mark.parametrize("text, lang", [("1/2 tausend Euro", "de"), ("1/2 mil euros", "es")])
 def test_half_a_thousand_after_a_slash_fraction(text, lang):

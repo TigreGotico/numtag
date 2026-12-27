@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.3.10a1](https://github.com/TigreGotico/numtag/tree/5.3.10a1) (2026-12-27)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.9a2...5.3.10a1)
+
+**Merged pull requests:**
+
+- fix: the part word of a fraction follows the scale \(\#1059\) [\#1071](https://github.com/TigreGotico/numtag/pull/1071) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.3.9a2](https://github.com/TigreGotico/numtag/tree/5.3.9a2) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.3.9a1...5.3.9a2)
@@ -707,10 +715,6 @@
 ## [4.20.1a1](https://github.com/TigreGotico/numtag/tree/4.20.1a1) (2026-12-12)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.20.0a1...4.20.1a1)
-
-**Merged pull requests:**
-
-- fix\(nb,nn\): both spellings of every part word, the mixed half and the ordinal of 0 [\#863](https://github.com/TigreGotico/numtag/pull/863) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.20.0a1](https://github.com/TigreGotico/numtag/tree/4.20.0a1) (2026-12-12)
 

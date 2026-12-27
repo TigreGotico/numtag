@@ -59,7 +59,7 @@ The result is 2^10 or 10⁵. | 2, 10, 10
 Play the mp3 on the CX5. | nothing
 Watch the 3D film about COVID-19. | 3, 19
 Sales rose to $3bn. | 3000000000
-Add 2½ cups of milk and ½ cup of oil. | 2
+Add 2½ cups of milk and ½ cup of oil. | 2.5, 0.5
 It has several million users. | nothing
 dois mil euros | nothing
 ```
@@ -85,7 +85,8 @@ These texts give a wrong number with the full confidence. A row with an issue is
 | A single letter for a scale word, with no currency sign: "3m", "5k", "3 M" | The number before it: 3, 5 and 3, because the letter is also a unit ([the rule](reading-rules.md#a-short-scale-word-after-digits)) | Read the text next to the span |
 | A length after a price with a dash and no spaces: "£2-5m cable" | 2 and 5000000, because the text looks the same as a price range | Write spaces round the dash: "£2 - 5m cable" is 2 and 5 |
 | A sentence that ends in a short scale word before a number with a smaller one: de "bei 3 Mio. 500 Tsd. Kunden kauften" | One number, 3500000, because the text looks the same as "3 Mio. 500 Tsd. Euro" | Write the second number in words |
-| A fraction character: "2½" | The whole number alone: 2. "½" alone gives nothing ([#636](https://github.com/TigreGotico/numtag/issues/636)) | Replace "½" with " 1/2" first |
+| A fraction character that a program changed: "2½" is "21⁄2" after NFKC, with the fraction slash U+2044 | Two numbers, 21 and 2, because the text does not show where the whole number ends | Call `tag_numbers` before you normalise the text |
+| A number before "½ price": "10 ½ price tickets" | One number, 10.5, because the text looks the same as "10 ½ hours" | Write "10 half-price tickets" |
 
 A word that has a second meaning, such as "second" or "um", gives a mention with a low confidence. [confidence-and-homographs.md](confidence-and-homographs.md) tells how to filter it.
 
