@@ -36,7 +36,21 @@ def test_a_count_before_a_plural(lang, text, value):
 # Albanian Wikipedia: "1.5 milion (një milion e gjysmë)", "nga gjysmë milioni deri në një milion e gjysmë banorë"
 @pytest.mark.parametrize("text, found", [
     ("një milion e gjysmë njerëz", ["1500000"]), ("3 milion e gjysmë njerëz", ["3500000"]), ("dy milion e gjysmë", ["2500000"]),
-    ("gjysmë milion", ["500000"]), ("dy e gjysmë", ["2.5"]), ("dy milion e tre", ["2000003"]),
+    ("gjysmë milion", ["500000"]), ("nga gjysmë milioni deri në një milion e gjysmë banorë", ["500000", "1500000"]), ("dy e gjysmë", ["2.5"]), ("dy milion e tre", ["2000003"]),
 ])
 def test_the_half_of_an_albanian_scale_noun(text, found):
     assert values(text, "sq") == found
+
+
+@pytest.mark.parametrize("lang, text, value", [
+    ("ru", "1022 тысячи рублей", "1022000"), ("ru", "1234 тысячи евро", "1234000"), ("ru", "1022 тысячи ₽", "1022000"),
+    ("pl", "1002 tysiące zł", "1002000"), ("pl", "1002 miliony złotych", "1002000000"), ("pl", "1002 tysiące PLN", "1002000"),
+    ("cs", "1234 tisíce korun", "1234000"), ("cs", "1234 tisíce Kč", "1234000"), ("sk", "1234 tisíce eur", "1234000"),
+    ("uk", "1022 тисячі гривень", "1022000"), ("hr", "1234 tisuće eura", "1234000"), ("sr", "1234 hiljade dinara", "1234000"), ("sr", "1234 хиљаде динара", "1234000"),
+])
+def test_the_name_of_a_currency_keeps_the_count(lang, text, value):
+    assert values(text, lang) == [value]
+
+
+def test_a_currency_further_on_keeps_the_year():
+    assert values("В 2015 тысячи мигрантов платили в долларах", "ru") == ["2015"]

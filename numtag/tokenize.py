@@ -422,7 +422,7 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
     for form in forms:
         stop = end + form.word.endswith(".")
         written = text[start:stop]
-        priced = before or crowns or _priced_after(text, stop)
+        priced = before or crowns or priced_after(text, stop)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
@@ -568,10 +568,17 @@ _CROWNS = "kr"
 _CODE_AFTER = re.compile(rf"\s?(?:{_CODES}|{_CROWNS}|Kč|korun)(?!\w)(?!\s?[.,]?\d)")
 
 
-def _priced_after(text: str, end: int) -> bool:
+# The names after a Slavic plural, "1022 тысячи рублей", "1234 tisíce korun": the forms of a count in CLDR 47,
+# cldr-numbers-full currencies.json of cs, hr, pl, ru, sk, sr-Latn and uk (Papers/Reference/Standards/cldr47_currencies_slavic)
+_SLAVIC_NAMES = re.compile(
+    r"\s(?:zł|złot(?:ych|ego)|euro|eura?|evra|kor[uú]n|kn|kuna|dinara|maraka|dolar(?:a|ów|ů)|dolárov|funt(?:a|ów|i)|lib(?:e|ie)r"
+    r"|руб(?:л(?:ей|я))?|евро|євро|евра|доллар(?:ов|а)|долар(?:ів|а)|фунт(?:ов|ів|а|и)|грн|грив(?:ень|ні)|динара|марака)(?!\w)", re.I)
+
+
+def priced_after(text: str, end: int) -> bool:
     """A currency sign or code stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
     "a 4K € 300 TV", "a 3m £.50 cable"."""
-    if _CODE_AFTER.match(text, end):
+    if _CODE_AFTER.match(text, end) or _SLAVIC_NAMES.match(text, end):
         return True
     if not text[end:end + 1].isspace():
         return _is_currency(text[end:end + 1])
