@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.30a1](https://github.com/TigreGotico/numtag/tree/5.4.30a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.29a1...5.4.30a1)
+
+**Merged pull requests:**
+
+- fix: nl "in 2019 derde" is 2019 and 3rd, not a fraction [\#1127](https://github.com/TigreGotico/numtag/pull/1127) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.29a1](https://github.com/TigreGotico/numtag/tree/5.4.29a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.28a1...5.4.29a1)
@@ -748,7 +756,6 @@
 **Merged pull requests:**
 
 - fix: numbers\_to\_digits keeps the half hour of a clock time [\#971](https://github.com/TigreGotico/numtag/pull/971) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- fix\(writer\): SpokenForm.DIGITS reads every written zero [\#966](https://github.com/TigreGotico/numtag/pull/966) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
 
