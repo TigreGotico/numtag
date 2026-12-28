@@ -146,7 +146,7 @@ A tag may use `-` or `_`, in any case. `capabilities(tag)["lang"]` names the lex
 
 ```python
 >>> from numtag import capabilities
->>> for tag in ("pt_AO", "pt-BR", "fr-CA", "de-AT", "sr-ME", "no", "bs"):
+>>> for tag in ("pt_AO", "pt-BR", "fr-CA", "de-AT", "sr-ME", "no", "gsw"):
 ...     print(tag, "->", capabilities(tag)["lang"])
 pt_AO -> pt-PT
 pt-BR -> pt-BR
@@ -154,7 +154,7 @@ fr-CA -> fr-FR
 de-AT -> de
 sr-ME -> sr-Latn
 no -> nb
-bs -> hr
+gsw -> de-CH
 ```
 
 These rules choose the lexicon:
@@ -163,7 +163,7 @@ These rules choose the lexicon:
 2. Every other region reads the default lexicon of its language: every other `pt` tag reads European Portuguese.
 3. A Serbian tag follows the likely script of its region: `sr` writes Cyrillic, and `sr-Latn` and `sr-ME` write Latin letters. Each reads both scripts.
 4. An Arabic lect in the Arabic script with no lexicon reads `ar`, and the Marwari codes `rwr`, `dhd`, `mtr`, `swv` and `wry` read `mwr`.
-5. A few languages read the lexicon of another language: `bs` reads `hr`, `gsw` reads `de-CH` and `zlm` reads `ms`.
+5. Two languages read the lexicon of another language: `gsw` reads `de-CH` and `zlm` reads `ms`.
 
 A language with no lexicon raises `UnsupportedLanguageError`, a subclass of `ValueError`. The [support table](languages/index.md) lists the lexicons.
 

@@ -25,7 +25,7 @@ MILLION = {"en": "million", "pt-BR": "milhão", "pt-PT": "milhão", "de": "milli
            "ar": "مليون", "apc": "مليون", "arz": "مليون", "acw": "مليون", "afb": "مليون", "ars": "مليون",
            "ary": "مليون", "aeb": "مليون", "arq": "مليون", "el": "εκατομμύριο", "fa": "میلیون", "he": "מיליון", "kab": "amelyun",
            "ru": "миллион", "uk": "мільйон", "be": "мільён", "bg": "милион", "mk": "милион", "pl": "milion", "cs": "milión", "sk": "milión",
-           "sl": "milijon", "hr": "milijun", "bn": "লাখ", "hi": "लाख", "ne": "लाख", "mwr": "लाख", "sq": "milion", "sr": "milion", "sr-Latn": "milion", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
+           "sl": "milijon", "hr": "milijun", "bs": "milion", "bn": "লাখ", "hi": "लाख", "ne": "लाख", "mwr": "लाख", "sq": "milion", "sr": "milion", "sr-Latn": "milion", "eu": "milioi", "fr-BE": "million", "fr-CH": "million",
            "fr-FR": "million", "id": "juta", "ms": "juta", "it": "milione", "mt": "miljun", "ro": "milion",
            "eo": "miliono", "es": "millón", "gl": "millón", "ca": "milió", "ca-ES-valencia": "milió", "en-US": "million", "ast": "millón", "an": "millón",
            "oc": "milion", "mwl": "milhon", "lt": "milijonas", "lv": "miljons", "sw": "milioni", "zh": "万", "ja": "万", "ko": "만", "vi": "triệu", "lb": "millioun"}

@@ -8,9 +8,9 @@ verify: python scripts/roundtrip.py --check && python docs/img/plot_roundtrip.py
 see: api.md, languages/index.md
 -->
 
-This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 25969 spellings that `spell` writes in the 74 languages that numtag also reads, 25398 (97.8 %) read back to the same value.
+This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 26411 spellings that `spell` writes in the 75 languages that numtag also reads, 25840 (97.8 %) read back to the same value.
 
-![In 40 of 74 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
+![In 41 of 75 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
 `img/plot_roundtrip.py` makes this figure from `benchmarks/roundtrip.json`. Each bar is the share of all spellings of a language that read back.
 
@@ -75,6 +75,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | az | 207/207 | 34/34 | 81/83 | 5/5 | 5/5 |
 | be | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
 | bg | 305/305 | 34/34 | 69/69 (37 not written) | 5/5 | 6/6 |
+| bs | 352/352 | 34/34 | 46/46 (36 not written) | 4/4 | 6/6 |
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | cs | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |

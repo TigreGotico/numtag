@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.5.1a1](https://github.com/TigreGotico/numtag/tree/5.5.1a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.5.0a1...5.5.1a1)
+
+**Merged pull requests:**
+
+- fix: vi "hai tháng rưỡi" is 2 and a half, and "năm" before a counted noun is 5 \(\#983\) [\#1150](https://github.com/TigreGotico/numtag/pull/1150) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.5.0a1](https://github.com/TigreGotico/numtag/tree/5.5.0a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.38a1...5.5.0a1)
@@ -731,10 +739,6 @@
 ## [4.41.0a1](https://github.com/TigreGotico/numtag/tree/4.41.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a2...4.41.0a1)
-
-**Merged pull requests:**
-
-- feat: Vietnamese lexicon with a CLDR writer and a reader for the unambiguous forms [\#990](https://github.com/TigreGotico/numtag/pull/990) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.40.0a2](https://github.com/TigreGotico/numtag/tree/4.40.0a2) (2026-12-25)
 
