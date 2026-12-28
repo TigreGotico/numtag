@@ -35,6 +35,7 @@ from numtag.tokenize import SIGNS, Token
 _NO_ROLES: dict[str, tuple[Entry, ...]] = {}
 
 ZERO = Rational("0")
+_ZERO = re.compile(r"[-\u2212]?0(?:[.,]0+)?")
 ONE = Rational("1")
 HALF = Rational("1", "2")
 LESS_A_QUARTER = Rational("1", "4", True)
@@ -1197,7 +1198,9 @@ class Grammar:
         for count in counts:
             if count.explicit and not count.needs_multiplier and (first or not count.value.is_zero()):
                 found.append(Group(count.end, count.value, decimal=count.decimal, parts=count.parts))
-            if count.value.is_zero():
+            # "0 million people" is 0, but the zeros of "20:00 mil", "3-0 mil" and "10 000 million" count nothing
+            if count.value.is_zero() and not (first and count.end == i + 1 and _ZERO.fullmatch(self.tokens[i].latin)
+                                              and (i == 0 or not self.tokens[i - 1].is_digits)):
                 continue
             # "nekoliko milijuna": a vague quantity stands where the count would
             vague = not count.explicit and self._after_vague(i)
