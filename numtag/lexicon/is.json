@@ -1,5 +1,5 @@
 {
-  "format_version": 59,
+  "format_version": 61,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF is.xml (CLDR version 44), %spellout-cardinal-masculine \"1000000000: ein milliarð[ og →→];\", \"1000000000000: ein billión[ og →→];\": «milljarður» is 10^9 and «billjón» 10^12, the long scale."},
     "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/is.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
@@ -442,7 +442,7 @@
         {"value": "900", "text": " og =%ordinal-neuter=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""},
         {"value": "901", "text": " =%ordinal-neuter=;", "source": "ICU4J 79 API documentation, class com.ibm.icu.text.RuleBasedNumberFormat (Papers/Reference/Standards/icu4j79_RuleBasedNumberFormat.html): \"If a rule body begins with an apostrophe, the apostrophe is ignored, but all text after it becomes significant (this is how you can have a rule's rule text begin with whitespace).\""}
       ]},
-      "year": {"source": "Jón Friðjónsson 1978, A Course in Modern Icelandic (Papers/Languages/Germanic/Icelandic/fridjonsson1978_course_in_modern_icelandic_pp121-123_numerals.pdf; the page is p. 125), § 9.9: \"The neuter gender is always used, however: … b) When denoting years\", \"1971 nítján hundruð sjötíu og eitt\", \"1944 nítján hundruð fjörutíu og fjögur\". A year from 1100 to 1999 counts hundreds, and a later one thousands: Tatoeba 868597 \"árið nítján hundruð og eitt\", 385013 \"árið átján hundruð og sex\", 473109 \"árið tvö þúsund og sex\". SILVER: no saved source has a year from 1000 to 1199, so 1100 is the first year in hundreds by the pattern of the later ones", "rules": [
+      "year": {"source": "Jón Friðjónsson 1978, A Course in Modern Icelandic (Papers/Languages/Germanic/Icelandic/fridjonsson1978_course_in_modern_icelandic_pp120-127_numerals.pdf), § 9.9, p. 125: \"The neuter gender is always used, however: … b) When denoting years\", \"1971 nítján hundruð sjötíu og eitt\", \"1944 nítján hundruð fjörutíu og fjögur\". A year from 1100 to 1999 counts hundreds, and a later one thousands: Tatoeba 868597 \"árið nítján hundruð og eitt\", 385013 \"árið átján hundruð og sex\", 473109 \"árið tvö þúsund og sex\". SILVER: no saved source has a year from 1000 to 1199, so 1100 is the first year in hundreds by the pattern of the later ones", "rules": [
         {"value": "-x", "text": "mínus →→;"},
         {"value": "0", "text": "=%spellout-cardinal-neuter=;"},
         {"value": "1100", "text": "←%spellout-cardinal-neuter← hundruð[→%rest-neuter→];", "radix": 100},

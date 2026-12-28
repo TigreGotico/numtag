@@ -25,7 +25,7 @@ The rows of a language have four kinds: cardinal, ordinal, fraction and decimal.
 ## How strong the evidence is
 
 - The rules were tuned on the gold rows of `tests/gold/` and on the rows of the public benchmark. Each score on this page and in the [support table](languages/index.md) is in-sample.
-- 2411 source fields in 35 of the 84 lexicons are SILVER: no saved source gives the word or rule. A further 2339 source fields in 65 lexicons cite a source and mark one part SILVER.
+- 2411 source fields in 35 of the 88 lexicons are SILVER: no saved source gives the word or rule. A further 2349 source fields in 67 lexicons cite a source and mark one part SILVER.
 
 ## Comparison with ovos-number-parser
 
