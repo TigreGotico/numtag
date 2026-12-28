@@ -491,12 +491,6 @@ The rows of each table are in the order of their input.
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar it-Tnejn immur l-iskola.` | `[]` | `['it-Tnejn']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_it_tnejn_is_no_sure_number` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar l-Erbgħa immur l-iskola.` | `[]` | `['l-Erbgħa']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_l_erbgha_is_no_sure_number` |
 
-### mwl
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#963](https://github.com/TigreGotico/numtag/issues/963) | mwl | `spell('2800097')` | `'dous milhones uitecientos mil i nobenta i siete'` | `'dous milhones i uitecientos mil i nobenta i siete'` | `tests/test_writer.py::TestMirandese::test_no_i_stands_between_milhones_and_mil` |
-
 ### mwr
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -523,7 +517,6 @@ The rows of each table are in the order of their input.
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `Hij werd in 2019 derde` | `['2019', '3']` | `['673'] from [('2019 derde', '673')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
-| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `vijf honderdenderde` | `[('vijf honderdenderde', '5/103', 'fraction')]` | `[('vijf honderdenderde', '503', 'ordinal')]` | `tests/test_fractions_nl.py::test_a_part_word_above_a_hundred` |
 
 ### oc
 

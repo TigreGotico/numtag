@@ -31,6 +31,13 @@ The gold rows are in `tests/gold/lt.jsonl` and `tests/gold/lv.jsonl`. Each row h
 [('dešimt tūkstančių', '10000')]
 ```
 
+The ending "-ių" after digits is the end of the cardinal "penkių" and of an ordinal. Before a plural scale word that needs a count, it belongs to the count:
+
+```python
+>>> read('net 65-ių tūkstančių pėdų', 'lt'), read('65-ių metų', 'lt')
+([('65-ių tūkstančių', '65000')], [('65-ių', '65')])
+```
+
 ## Dates and years
 
 ```python
@@ -126,6 +133,17 @@ An ordinal takes the endings of the definite adjective, and only the last word o
 Latvian counts in the short scale: "triljons" is 10^12 and "kvadriljons" is 10^15. "biljons" is a colloquial word with two values: it reads as 10^9, and as 10^12 with `scale="long"`.
 
 > Tēzaurs.lv, "triljons": "Skaitlis, ciparu kopa 1 000 000 000 000."
+
+## Lithuanian case endings after digits
+
+A Lithuanian text can add the case ending of a cardinal to digits: "30-ies" is "trisdešimties". The ending changes no value, and a scale word after it multiplies.
+
+```python
+>>> read('30-ies tūkstančių', 'lt'), read('po 20-ties metų', 'lt')
+([('30-ies tūkstančių', '30000')], [('20', '20')])
+```
+
+The source is OPUS text: "Na, tai 90-ties milijonų loterijos bilietas."
 
 Each word and each setting in a lexicon carries the source of its rule. [../lexicon-format.md](../lexicon-format.md) describes the lexicon format.
 

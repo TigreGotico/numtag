@@ -294,7 +294,7 @@ Words follow the same rule. A count before a part word that is no power of ten i
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
 
-## Polish case endings after digits
+## Case endings after digits
 
 Polish texts add the end of the number word to digits: "30-stu" is "trzydziestu", and "16-sto" is the first part of "szesnastoletni". The ending changes no value, also where it is a number word elsewhere. A scale word after it still multiplies. A longer word after the hyphen keeps its value: "40-tysięczny" is the ordinal of 40000.
 
@@ -306,6 +306,19 @@ Polish texts add the end of the number word to digits: "30-stu" is "trzydziestu"
 ```
 
 > Poradnia Językowa PWN, M. Bańko: "Czy można napisać 20-stu lub 20-tu?", "Tak pisano przed wojną, obecne przepisy jednak tego nie akceptują."
+
+Russian, Ukrainian and Czech texts write the endings of cardinals in the same way. The norms call the endings wrong, but texts have them.
+
+```python
+>>> read("около 5-ти тысяч человек", "ru"), read("більше 10-ти мільйонів", "uk")
+([('5-ти тысяч', '5000')], [('10-ти мільйонів', '10000000')])
+>>> read("před 50-ti miliony lety", "cs")
+[('50-ti miliony', '50000000')]
+```
+
+An ending that is also the ending of an ordinal has its own rule: [Counts with the ending of an ordinal](#counts-with-the-ending-of-an-ordinal).
+
+> Грамота.ру: "Количественные числительные пишутся без наращений"
 
 ## Plural part words that are also ordinals
 
@@ -323,6 +336,23 @@ In Russian, Ukrainian and Polish the plural part word has the form of the plural
 ```
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "Дробные числительные пишутся раздельно, например: две пятых (2/5)".
+
+## Counts with the ending of an ordinal
+
+Russian "2-х" can be "двух" (two) and "вторых" (second). Before a plural scale word that needs a count, it is the count, and the scale word multiplies. The same holds for "-ю" and "-ми", and for Ukrainian "-х", "-ма" and "-ми". The ending "-х" belongs to a count only after a 2, 3 or 4, so "90-х" stays the decade.
+
+```python
+>>> read("около 2-х миллионов человек", "ru"), read("ризикнути 10-ма мільйонами", "uk")
+([('2-х миллионов', '2000000')], [('10-ма мільйонами', '10000000')])
+>>> read("в 90-х миллионы людей", "ru"), read("5-ю тысячу", "ru")
+([('90-х', '90')], [('5-ю', '5'), ('тысячу', '1000')])
+```
+
+An adjective after such an ending does not multiply: "2-х тысячный отряд" gives 2 and 1000.
+
+> Грамота.ру: "Количественные числительные пишутся без наращений"
+
+The rule calls these spellings wrong, but texts have them.
 
 ## Croatian vague quantities before a scale word
 

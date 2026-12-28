@@ -252,12 +252,16 @@ Spanish writes either mark, so "punto" stays a decimal marker: "dos punto cinco"
 
 A round hundred from 400 to 900 is two words, as the Convenção Ortográfica prints it: "seis cientos". `spell` gives the one word "seicientos" as the second spelling. Before tens or units, before "mil" and before "milhones" the hundred is one word. An "i" stands between "mil" and a round hundred, and no "i" when tens or units follow. The reader accepts every form.
 
+After "milhon" or "milhones", `spell` writes "i" only when the rest is below 1000. [Ferreira, I.1.iv](https://sendim.net/gramatica/numarales) leaves it out between millions and thousands.
+
 ```python
 >>> from numtag import spell
 >>> [s.text for s in spell('600', 'mwl')]
 ['seis cientos', 'seicientos']
 >>> [spell(n, 'mwl')[0].text for n in ('637', '1200', '1233')]
 ['seicientos i trinta i siete', 'mil i duzientos', 'mil duzientos i trinta i trés']
+>>> [spell(n, 'mwl')[0].text for n in ('2000500', '2800097')]
+['dous milhones i cinco cientos', 'dous milhones uitecientos mil i nobenta i siete']
 >>> read('mil i uitecientos', 'mwl')
 [('mil i uitecientos', '1800')]
 ```

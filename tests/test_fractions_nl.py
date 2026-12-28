@@ -6,6 +6,7 @@ writes an ordinal below a thousand as one word: "de honderdentiende verdieping".
 import pytest
 
 from numtag import tag_numbers
+from numtag.digits import Rational
 
 
 def read(text):
@@ -27,10 +28,31 @@ def test_a_count_apart_names_the_parts(text, expected):
     assert read(text) == expected
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1054")
-def test_a_part_word_above_a_hundred():
-    """The example of e-ANS 7.3 for 5/103."""
-    assert read("vijf honderdenderde") == [("vijf honderdenderde", "5/103", "fraction")]
+@pytest.mark.parametrize("text, value", [
+    ("vijf honderdenderde", "5/103"), ("zeven honderddertigste", "7/130"), ("twee eenentwintigste", "2/21"),
+    ("drieëntwintig drie tiende", "233/10"), ("drieëntwintig en drie tiende", "233/10"),
+    ("zeven drie kwart", "31/4"), ("zeven en drie kwart", "31/4"), ("honderd twee derde", "302/3"), ("honderd en twee derde", "302/3"), ("één één derde", "4/3"),
+])
+def test_the_forms_of_e_ans(text, value):
+    """e-ANS 7.3: "vijf honderdenderde (5/103)", "drieëntwintig drie tiende" (23 3/10) and "zeven drie kwart" (7 3/4);
+    the joiner is optional there."""
+    assert [(m.text, m.value) for m in tag_numbers(text, "nl")] == [(text, Rational(*value.split("/")).canonical())]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("een honderddertigste verjaardag", [("een honderddertigste", "130", "ordinal")]),
+    ("de honderd vijfentwintigste dag", [("honderd vijfentwintigste", "125", "ordinal")]),
+    ("twaalf een half", [("twaalf", "12", "cardinal"), ("een half", "0.5", "fraction")]),
+    ("twaalf een kwart", [("twaalf", "12", "cardinal"), ("een kwart", "0.25", "fraction")]),
+    ("In groep acht twee derde van de leerlingen", [("acht", "8", "cardinal"), ("twee derde", "2/3", "fraction")]),
+    ("In groep acht drie kwart van de kinderen", [("acht", "8", "cardinal"), ("drie kwart", "0.75", "fraction")]),
+    ("Om tien drie kwart van de zaal vol", [("tien", "10", "cardinal"), ("drie kwart", "0.75", "fraction")]),
+    ("In negentien vijfennegentig een derde van de bevolking",
+     [("negentien", "19", "cardinal"), ("vijfennegentig", "95", "cardinal"), ("een derde", "1/3", "fraction")]),
+    ("de tien, twee derde", [("tien", "10", "cardinal"), ("twee derde", "2/3", "fraction")]),
+])
+def test_other_words_beside_a_part_word_stay(text, expected):
+    assert read(text) == expected
 
 
 @pytest.mark.parametrize("text, expected", [

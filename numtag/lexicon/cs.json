@@ -1,5 +1,5 @@
 {
-  "format_version": 52,
+  "format_version": 53,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF cs renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Czech counts in the long scale. Internetová jazyková příručka (ÚJČ AV ČR), \"bilion\": \"milion milionů\"."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tisíc třetin\" is 1000/3, as \"dvě třetiny\" is 2/3."},
@@ -26,6 +26,7 @@
     "decimal_fractions": {"value": true, "source": "Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"pět celých jedna (desetina)\", \"tisíc celých pět setin\": the decimals may be a fraction whose denominator is a power of ten."}
   },
   "words": {
+    "digit_ending": {"value": ["ti", "mi", "timi"], "source": "Živa, «O 333 stříbrných křepelkách aneb číslovky, čísla, číslice» (Papers/Languages/Slavic/Czech/ziva_o_333_stribrnych_krepelkach_cislovky.pdf): \"Koncové -ti a -mi nepíšeme ani při skloňování základních číslovek: děti do 12 let, do 8 let (nikoli do 12ti let, do 8-mi let)\". The norm calls the endings wrong, and texts have them. OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt): \"před 50-ti miliony lety\", \"před 130-timi roky\"."},
     "partitive_cue": {"value": ["rok", "roku", "roce", "rokem", "léta", "let", "letech"], "source": "This rule is structural, with no outside source: after a form of \"rok\" (year) a count of thousands is a year, so in \"v roce dva tisíce třetiny\" the part word stands alone."},
     "joiner": {"value": ["a"], "source": "Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"čtyřiapadesát\", unit + \"a\" + ten. \"a\" also joins a half to a whole: a paraphrase, Wiktionary (en), \"půl\", gives no usage example."},
     "decimal_marker": {"value": ["celá", "celé", "celých"], "source": "CLDR RBNF cs: \"x.x: << celá >>;\"; Internetová jazyková příručka (ÚJČ AV ČR), \"Členění čísel, víceslovné číslovkové výrazy (typ 365, 2 582) a desetinná čísla\": \"dvě celé tři\", \"pět celých jedna\"."},
