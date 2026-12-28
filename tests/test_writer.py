@@ -142,6 +142,11 @@ def _issue_339(lang: str, text: str) -> bool:
     return lang == "nl" and re.fullmatch(r"een \w+(joen|jard)ste", text) is not None
 
 
+def _issue_890(lang: str, text: str) -> bool:
+    """https://github.com/TigreGotico/numtag/issues/890: «ثمن» is 1/8 and also "price", and the reader finds no number in it."""
+    return lang in ARABIC and text == "ثمن"
+
+
 def _ar_bound(lang: str, text: str) -> bool:
     """The lexicon marks أحد, إحدى and the ordinals الحادي and حادية as bound: they read only before عشر, عشرة or a ten,
     so the bare word is no number. The definite six الست is "the lady" alone and reads only inside a number."""
@@ -211,7 +216,7 @@ CARDINAL_SKIPS = {
 }
 
 UNREAD_WORD_SKIPS = {
-    **dict.fromkeys(ARABIC, (_ar_bound,)),
+    **dict.fromkeys(ARABIC, (_ar_bound, _issue_890)),
     "ast": (_ast_fused_part,),
     "bn": (_bn_rin,),
     "es": (_issue_315,),

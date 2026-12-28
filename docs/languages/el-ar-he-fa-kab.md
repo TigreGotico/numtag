@@ -105,7 +105,7 @@ The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «
 
 ```python
 >>> [(s.text, sorted(s.names)) for s in spell('15', 'acw')]
-[('خمستعش', []), ('خمسطعش', ['emphatic'])]
+[('خمستعش', []), ('خمسطعش', ['colloquial', 'emphatic'])]
 >>> [spell(n, 'acw', variant='emphatic')[0].text for n in ('13', '115', '15000')]
 ['تلطعش', 'مية وخمسطعش', 'خمسطعش ألف']
 >>> read('عندي خمسطعش كتاب', 'acw')
