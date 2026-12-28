@@ -1,5 +1,5 @@
 {
-  "format_version": 54,
+  "format_version": 55,
   "settings": {
     "scale": {
       "value": "short",
@@ -67,6 +67,7 @@
     }
   },
   "words": {
+    "part_after_joiner": {"value": ["τέταρτο"], "source": "GreekPod101, telling time (Papers/Languages/Greek/greekpod101_telling_time.html): \"Είναι έξι και τέταρτο.\""},
     "joiner": {
       "value": [
         "και"
