@@ -280,7 +280,7 @@ EMPHATIC = {"name": "emphatic", "words": {
     "the lect follows that column")}
 P59 = "Omar 1975 printed p. 59 (PDF p. 76): transliteration \"{}\", Arabic column «{}»"
 P69 = P59.replace("p. 59 (PDF p. 76)", "p. 69 (PDF p. 86)")
-COLLOQUIAL = {"name": "colloquial", "words": {
+COLLOQUIAL = {"name": "colloquial", "roots": ("cardinal-m", "cardinal-m-o"), "words": {
     2: ("اتنين", P59.format("itneen", "اثنين")),
     3: ("تلاتة", P59.format("talaata", "ثلاثة")),
     8: ("تمانية", P59.format("tamanya", "ثمانية") + ". The long ا is that of the column: the transliteration has a short a, and "
@@ -288,13 +288,14 @@ COLLOQUIAL = {"name": "colloquial", "words": {
     12: ("إتنعش", P59.format("itna9š", "إثنعش")),
     **EMPHATIC["words"],
     30: ("تلاتين", P68.format("talaatiin", "ثلاثين")),
-    80: ("تمانين", P68.format("tamaniin", "ثمانين")),
+    80: ("تمانين", P68.format("tamaniin", "ثمانين") + ". The long ا is that of the column: the transliteration has a short a"),
     300: ("تلتمية", P69.format("talatmiyya", "ثلثمية")),
     800: ("تمنمية", P69.format("tamanmiyya*", "ثمنمية")),
 }, "source": (
     "The rule: each word is the word of the Arabic column with the consonants of its transliteration, by the letter table "
     "of printed pp. x-xi (PDF pp. 10-11). The table gives «ت» for t and «ط» for ṭ. It has no «ث», and the column writes «ث» "
-    "where the transliteration has t (\"talaata\", «ثلاثة»). 13 to 19 are the words of the spelling emphatic. SILVER: no "
+    "where the transliteration has t (\"talaata\", «ثلاثة»). 13 to 19 are the words of the spelling emphatic. The book gives no "
+    "feminine count of its own, so a feminine number and an ordinal have no colloquial spelling. SILVER: no "
     "source that was read prints these words for Hijazi. In SADA, the public copy MohamedRashad/SADA22 on Hugging Face, "
     "no row with the label Hijazi has «تلاتة», «اتنين», «تمانية», «تمنية», «تلاتين», «تمانين», «تلتمية» or «تمنمية», and the rows write "
     "«ثلاثة» (train row 7745), «اثنين» (train row 22957) and «ثمانية» (train row 16287)")}
@@ -483,13 +484,14 @@ def build(lect: str) -> dict:
 
 def variant(lect: str, spelling: dict, rulesets: dict, forms: dict) -> tuple[dict, dict]:
     """The rule sets and the forms of a second spelling of a lect. Only the first rule set of each list of a form
-    gets the spelling. A rule set of the lect that such a rule set reaches gets the words of the
+    gets the spelling, or only a first rule set of `roots`. A rule set of the lect that such a rule set reaches gets the words of the
     spelling, and each rule set between the two gets a copy, all under a name with the name of the spelling. The list
     gets the copy of its first rule set as its last spelling."""
     label = spelling["name"]
     words = {v: w for v, (w, _) in spelling["words"].items()}
     cite = {v: f"{v} «{w}» ({c})" for v, (w, c) in spelling["words"].items()}
-    reach, todo = set(), [variants[0]["ruleset"] for form in forms.values() for variants in _lists(form)]
+    roots = spelling.get("roots") or {variants[0]["ruleset"] for form in forms.values() for variants in _lists(form)}
+    reach, todo = set(), list(roots)
     while todo:
         if (name := todo.pop()) not in reach:
             reach.add(name)
@@ -516,7 +518,7 @@ def variant(lect: str, spelling: dict, rulesets: dict, forms: dict) -> tuple[dic
     forms = json.loads(json.dumps(forms))
     for form in forms.values():
         for variants in _lists(form):
-            if variants[0]["ruleset"] in names:
+            if variants[0]["ruleset"] in roots and variants[0]["ruleset"] in names:
                 variants.append({"ruleset": names[variants[0]["ruleset"]], "reason": "variant_spelling", "names": [label]})
     return sets, forms
 

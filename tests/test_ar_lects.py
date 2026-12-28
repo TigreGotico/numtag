@@ -123,6 +123,21 @@ def test_the_colloquial_word_stands_in_a_longer_hijazi_number(value, options, wo
     assert [(m.text, m.value) for m in tag_numbers(words, "acw")] == [(words, value)]
 
 
+@pytest.mark.parametrize(("value", "words"), [
+    ("3", "ثلاث"), ("33", "ثلاث وثلاثين"), ("38", "ثمان وثلاثين"), ("83", "ثلاث وثمانين"), ("313", "ثلثمية وثلاث عشرة"),
+])
+def test_a_feminine_hijazi_number_has_no_colloquial_spelling(value, words):
+    # Omar 1975 gives one count for both genders, and the feminine words of the lexicon are those of Standard Arabic.
+    assert spell(value, "acw", gender="feminine", variant="colloquial") == spell(value, "acw", gender="feminine")
+    assert spell(value, "acw", gender="feminine", variant="colloquial", first=True)[0].text == words
+    assert spell(value, "acw", gender="feminine", variant=("colloquial", "joined"), first=True)[0].text == words
+    assert not any("colloquial" in s.names for s in spell(value, "acw", form="ordinal"))
+
+
+def test_only_the_count_of_a_hijazi_fraction_is_colloquial():
+    assert spell("3/8", "acw", variant="colloquial")[0].text == "تلاتة أثمان"
+
+
 def test_a_hijazi_number_that_the_two_columns_write_alike_has_no_colloquial_spelling():
     # Omar 1975: arba9a «اربعة», xamsa «خمسة», 9išriin «عشرين», miyya «مية»
     for value in ("4", "5", "20", "100", "425"):

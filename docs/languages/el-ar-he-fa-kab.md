@@ -112,7 +112,7 @@ The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «
 [('خمسطعش', '15')]
 ```
 
-The variant `colloquial` writes the consonants of the transliteration in every number. The rule: take the word of the Arabic column, and write «ت» where the transliteration has t and «ط» where it has ṭ. The other letters are those of the column, so 8 is «تمانية». 13 to 19 are the words of `emphatic`. A number that has none of these words has no `colloquial` spelling. No source that was read prints the words with «ت» for Hijazi, and the Hijazi rows of SADA write «ثلاثة», «اثنين» and «ثمانية».
+The variant `colloquial` writes the consonants of the transliteration in a counting number, a number with no gender or with the masculine. The rule: take the word of the Arabic column, and write «ت» where the transliteration has t and «ط» where it has ṭ. The other letters are those of the column, so 8 is «تمانية». 13 to 19 are the words of `emphatic`. The book gives no feminine count of its own, so with `gender="feminine"` the call gives the standard spellings: 33 is «ثلاث وثلاثين». An ordinal has no `colloquial` spelling. In a fraction only the count changes, and the part word keeps «ث»: 3/8 is «تلاتة أثمان». In 8 and 80 the column has a long «ا» and the transliteration has a short a. A number that has none of these words has no `colloquial` spelling. No source that was read prints the words with «ت» for Hijazi, and the Hijazi rows of SADA write «ثلاثة», «اثنين» and «ثمانية».
 
 | Number | Arabic column | `colloquial` | Transliteration |
 | ---: | :--- | :--- | :--- |

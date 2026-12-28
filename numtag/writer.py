@@ -475,7 +475,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
     if variant is not None:
         if not isinstance(variant, (str, tuple)):
             raise ValueError(f"variant is a name or a tuple of names, not {variant!r}")
-        names = {n for v in variants for n in v.get("names", ())}
+        names = {n for each in _variant_lists(spec) for v in each for n in v.get("names", ())}
         for name in variant if isinstance(variant, tuple) else (variant,):
             if name not in names and name not in late_names:
                 raise UnsupportedFormError(f"{writer.name}: no variant {name!r} of the {form.value} form; "
@@ -489,7 +489,7 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
 
     late = variant in late_names
     if variant is not None and not late:  # the variants after the last named one cannot hide a named spelling
-        variants = variants[:max(k for k, v in enumerate(variants) if variant in v.get("names", ())) + 1]
+        variants = variants[:max((k + 1 for k, v in enumerate(variants) if variant in v.get("names", ())), default=None)]
 
     def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
         names = frozenset(names)
