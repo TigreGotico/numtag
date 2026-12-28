@@ -107,6 +107,19 @@ def test_the_genders(lang, form, number, texts):
     assert write(number, lang, form) == texts[0]
 
 
+@pytest.mark.parametrize(("number", "text"), [
+    # Friðjónsson 1978, § 9.9, p. 125: 1971 and 1944, in the neuter
+    (1971, "nítján hundruð sjötíu og eitt"), (1944, "nítján hundruð fjörutíu og fjögur"),
+    # Tatoeba 868597, 385013, 384148 and 473109
+    (1901, "nítján hundruð og eitt"), (1806, "átján hundruð og sex"), (1610, "sextán hundruð og tíu"), (2006, "tvö þúsund og sex"),
+    # by the same rules
+    (1100, "ellefu hundruð"), (1999, "nítján hundruð níutíu og níu"), (2000, "tvö þúsund"), (2021, "tvö þúsund tuttugu og eitt"),
+    (874, "átta hundruð sjötíu og fjögur"), (4, "fjögur"), (-44, "mínus fjörutíu og fjögur"),
+])
+def test_an_icelandic_year_is_neuter_and_counts_hundreds(number, text):
+    assert write(number, "is", SpokenForm.YEAR) == text
+
+
 @pytest.mark.parametrize(("lang", "negative", "decimal"), [
     ("be", "мінус пяць", "два коска пяць"), ("is", "mínus fimm", "tveir komma fimm"), ("mk", "минус пет", "два запирка пет"),
     ("ta", "எதிர்ம ஐந்து", "இரண்டு புள்ளி ஐந்து"),
