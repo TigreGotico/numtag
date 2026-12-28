@@ -91,7 +91,7 @@ A lexicon file needs no entry in the code. `lexicon_name` in `numtag/tagger.py` 
 | `por`, `PT_br` | `pt-PT.json`, `pt-BR.json` | The spelling of the tag does not matter. |
 | `ekk`, `npi`, `prs`, `dhd` | `et.json`, `ne.json`, `fa.json`, `mwr.json` | CLDR replaces the code with the code of the file. |
 | `rwr`, `mtr` | `mwr.json` | A member of a macrolanguage (a code that covers several close languages) that linguatag puts near it |
-| `bs`, `gsw`, `zlm` | `hr.json`, `de-CH.json`, `ms.json` | A row of `numtag/neighbours.json`, with the source of the choice |
+| `gsw`, `zlm` | `de-CH.json`, `ms.json` | A row of `numtag/neighbours.json`, with the source of the choice |
 | `vro`, `ltg`, `jak` | none | The member is too far from the macrolanguage. |
 
 A tag with no file near enough raises `UnsupportedLanguageError`. The largest distance is 5 (`SAME_LANGUAGE` in `numtag/tagger.py`). Remove the row of a language from `numtag/neighbours.json` when you add its own file. `tests/test_borrowed_lexicon.py` checks the rows, each two-letter code and each member of a macrolanguage.

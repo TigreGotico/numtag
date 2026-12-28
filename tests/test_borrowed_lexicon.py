@@ -17,6 +17,7 @@ READS = {
     "sr-Latn-BA": "sr-Latn", "zh-Hant-TW": "zh",
     "cy": "cy", "cy-GB": "cy", "cym": "cy", "ko": "ko", "ko-KR": "ko", "ko-KP": "ko", "kor": "ko", "vi": "vi",
     "vi-VN": "vi", "vie": "vi", "ga-IE": "ga", "sw-KE": "sw", "sw-TZ": "sw",
+    "bs": "bs", "bs-BA": "bs", "bos": "bs",
     "lb": "lb", "ltz": "lb", "lb-LU": "lb", "lb_lu": "lb", "lb-DE": "lb",
     # codes that BCP 47 or CLDR replaces with the code of the lexicon
     "iw": "he", "in": "id", "mo": "ro", "tl": "fil", "no": "nb", "sh": "sr-Latn", "cnr": "sr-Latn",
@@ -26,7 +27,7 @@ READS = {
     # members of the macrolanguage mwr
     "rwr": "mwr", "dhd": "mwr", "mtr": "mwr", "swv": "mwr", "wry": "mwr",
     # another language, listed in neighbours.json
-    "bs": "hr", "bs-BA": "hr", "bos": "hr", "gsw": "de-CH", "gsw-CH": "de-CH", "gsw-FR": "de-CH", "zlm": "ms",
+    "gsw": "de-CH", "gsw-CH": "de-CH", "gsw-FR": "de-CH", "zlm": "ms",
 }
 # The members vro, dty, ltg and jak are at 10 from the macrolanguages et, ne, lv
 # and ms, and mve and acy do not write the script of the lexicon of mwr and ar.
@@ -71,7 +72,7 @@ def test_no_two_letter_code_reads_another_language():
             continue
         if name.partition("-")[0] != tag:
             found[tag] = name
-    assert found == {tag: READS[tag] for tag in ("bs", "in", "iw", "mo", "no", "sh", "tl")}
+    assert found == {tag: READS[tag] for tag in ("in", "iw", "mo", "no", "sh", "tl")}
 
 
 def test_only_the_near_members_of_a_macrolanguage_read_its_lexicon():

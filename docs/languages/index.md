@@ -17,7 +17,7 @@ Each row is one lexicon in `numtag/lexicon/`. The columns answer these questions
 - **Vague words**: does `tag_vague_quantities` find amounts such as "several" ([vague-quantities.md](../vague-quantities.md))? "one" means one phrase only.
 - **Gold rows right**: how many rows of `tests/gold/<tag>.jsonl` does numtag read right? A dash means that the language has no gold file. The rows are the tests of the project, so [benchmarks.md](../benchmarks.md) has the evidence from outside.
 
-![Of 84 lexicons, 72 read cardinals, 71 read ordinals and 71 read fractions. 84 write cardinals, 75 write ordinals and 61 write fractions. 36 use the long scale.](../img/coverage.png)
+![Of 85 lexicons, 73 read cardinals, 72 read ordinals and 72 read fractions. 85 write cardinals, 76 write ordinals and 62 write fractions. 37 use the long scale.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from the lexicons.
 
@@ -56,6 +56,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Asturian | `ast` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 178 of 179 (99.4%) | [ibero.md](ibero.md) |
 | Azerbaijani | `az` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 176 of 176 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
 | Bulgarian | `bg` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 163 of 163 (100.0%) | [slavic.md](slavic.md) |
+| Bosnian | `bs` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | yes | - | [slavic.md](slavic.md) |
 | Catalan | `ca` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 230 of 232 (99.1%) | [ibero.md](ibero.md) |
 | Catalan (Valencian) | `ca-ES-valencia` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | - | [ibero.md](ibero.md) |
 | Czech | `cs` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 184 of 185 (99.5%) | [slavic.md](slavic.md) |
