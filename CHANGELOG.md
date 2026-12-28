@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.23a1](https://github.com/TigreGotico/numtag/tree/5.4.23a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.22a1...5.4.23a1)
+
+**Merged pull requests:**
+
+- fix: the digit zero counts a scale word: "0 million people" is 0 [\#1106](https://github.com/TigreGotico/numtag/pull/1106) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.22a1](https://github.com/TigreGotico/numtag/tree/5.4.22a1) (2026-12-27)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.21a1...5.4.22a1)
