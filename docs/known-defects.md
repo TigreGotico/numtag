@@ -522,9 +522,9 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1087](https://github.com/TigreGotico/numtag/issues/1087) | nl | `5 Mrd` | `['5000000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
-| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `Hij werd in 2019 derde` | `['2019', '3']` | `['673'] from [('2019 derde', '673')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
-| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `als 100 duizendste bezoeker` | `['100000']` | `['0.1'] from [('100 duizendste', '0.1')]` | `tests/test_fractions_nl.py::test_a_small_count_in_digits_before_an_ordinal` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `hoofdstuk 3 vierde alinea` | `['3', '4']` | `['0.75'] from [('3 vierde', '0.75')]` | `tests/test_fractions_nl.py::test_a_small_count_in_digits_before_an_ordinal` |
 
 ### oc
 
