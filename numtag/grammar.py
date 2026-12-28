@@ -1101,7 +1101,9 @@ class Grammar:
                 # "100.000 och en halv miljon" is two numbers
                 found += [Count(e, value + HALF, needs_multiplier=True, parts=whole + half,
                                 article_half=len(_whole(value)) <= 3 and self._has_article(half))
-                          for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER]
+                          for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER
+                                          # id "2 setengah juta", but "2003 setengah juta" is a year and 500000
+                                          or self.lex.joiner_before_half == Joiner.NEVER and len(_whole(value)) <= 3]
                           + self._phrases_at(end, self.lex.and_a_half, Role.HALF, HALF)]
             # a counted hundred noun takes digits below a thousand as it takes
             # a word count: "3 מאות" is 300, as "שלוש מאות" is; digits glued
@@ -1516,7 +1518,8 @@ class Grammar:
         if half is None or last.decimal:
             return []
         parts, end = _run_parts(run) + half[0], half[1]
-        if last.noun or (self.lex.half_of_scale and last.exponent):
+        # the noun of a million is also a numeral in some lexicons: sl "milijon in pol", bg "милион и половина"
+        if last.noun or last.exponent > THOUSAND or (self.lex.half_of_scale and last.exponent):
             group = last.count.scaled(last.exponent) + ONE.scaled(last.unit) * HALF
             prefix = _sum(run[:-1])
             return [Parse(end, prefix + group, parts=parts)] + self._of(group, end, prefix=prefix, parts=parts)
