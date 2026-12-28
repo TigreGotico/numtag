@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.34a1](https://github.com/TigreGotico/numtag/tree/5.4.34a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.33a1...5.4.34a1)
+
+**Merged pull requests:**
+
+- fix: a percent sign, a percent word or a currency sign makes digits an amount \("um 1.25 %" is 1.25\) [\#1137](https://github.com/TigreGotico/numtag/pull/1137) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.33a1](https://github.com/TigreGotico/numtag/tree/5.4.33a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.32a1...5.4.33a1)
@@ -755,10 +763,6 @@
 ## [4.34.0a1](https://github.com/TigreGotico/numtag/tree/4.34.0a1) (2026-12-24)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.5a1...4.34.0a1)
-
-**Merged pull requests:**
-
-- feat: acw spells 13 to 19 with the emphatic ط under the variant name emphatic [\#978](https://github.com/TigreGotico/numtag/pull/978) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.5a1](https://github.com/TigreGotico/numtag/tree/4.33.5a1) (2026-12-24)
 

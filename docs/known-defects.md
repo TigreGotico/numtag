@@ -209,7 +209,9 @@ The rows of each table are in the order of their input.
 | [#598](https://github.com/TigreGotico/numtag/issues/598) | de | `spell('101', form='cardinal')` | `holds 'hunderteins'` | `['einhunderteins']` | `tests/test_bench_gold_de.py::test_undein` |
 | [#605](https://github.com/TigreGotico/numtag/issues/605) | de | `spell('3/4', form='cardinal')` | `holds 'dreiviertel'` | `['drei viertel'] from ('drei Viertel', 'drei viertel')` | `tests/test_bench_gold_de.py::test_dreiviertel` |
 | [#605](https://github.com/TigreGotico/numtag/issues/605) | de | `spell('3/4', form='cardinal')` | `holds 'dreiviertel'` | `['drei viertel'] from ('drei Viertel', 'drei viertel')` | `tests/test_bench_gold_de.py::test_dreiviertel` |
+| [#1142](https://github.com/TigreGotico/numtag/issues/1142) | de | `um 1.25-1.50 %` | `['1.25', '1.5']` | `['1.5'] from [('1.50', '1.5')]` | `tests/test_point_decimal_beside_a_sign.py::test_both_limits_of_a_range` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `vier Hundertsteln` | `[('vier Hundertsteln', '0.04', 'fraction')]` | `[('vier', '4', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
+| [#1142](https://github.com/TigreGotico/numtag/issues/1142) | de | `von 1.25 bis 1.50 %` | `['1.25', '1.5']` | `['1.5'] from [('1.50', '1.5')]` | `tests/test_point_decimal_beside_a_sign.py::test_both_limits_of_a_range` |
 | [#669](https://github.com/TigreGotico/numtag/issues/669) | de | `zu zwei Dritteln aufgebraucht` | `[('zwei Dritteln', '2/3', 'fraction')]` | `[('zwei', '2', 'cardinal')]` | `tests/test_grammar_germanic.py::test_de_a_part_word_in_the_dative_plural_is_a_denominator` |
 | [#216](https://github.com/TigreGotico/numtag/issues/216) | de | `zweihunderteinviertel` | `[('zweihunderteinviertel', '200.25', 'fraction')]` | `[('zweihunderteinviertel', '50.25', 'fraction')]` | `tests/test_grammar_germanic.py::TestOpenIssues::test_two_hundred_and_a_quarter_compound` |
 | [#1078](https://github.com/TigreGotico/numtag/issues/1078) | de | `€-2,5 Mio.` | `'-2500000'` | `'2500000' from [('2,5 Mio.', '2500000')]` | `tests/test_mark_after_a_currency_sign.py::test_a_minus_beside_a_currency_sign` |
@@ -555,6 +557,7 @@ The rows of each table are in the order of their input.
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `hoofdstuk 3 vierde alinea` | `['3', '4']` | `['0.75'] from [('3 vierde', '0.75')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `negen duizend zeventiende` | `['9/1017']` | `['9017'] from [('negen duizend zeventiende', '9017')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `zo'n vijftien honderdste` | `['0.15']` | `['1500'] from [('vijftien honderdste', '1500')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
+| [#1142](https://github.com/TigreGotico/numtag/issues/1142) | nl | `€ 1.25-1.50` | `['1.25', '1.5']` | `['1.25']` | `tests/test_point_decimal_beside_a_sign.py::test_both_limits_of_a_range` |
 
 ### oc
 

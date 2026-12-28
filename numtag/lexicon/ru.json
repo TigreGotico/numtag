@@ -39,6 +39,7 @@
     "fraction_of": {"value": [], "source": "Russian marks the counted noun by case, with no \"of\" word."},
     "denominator_particle": {"value": [], "source": "Russian has no particle like Portuguese \"avos\"."},
     "class_noun": {"value": [], "source": "Russian names no digit class with a singular noun after a collective."},
+    "percent_phrase": {"value": ["процент", "процента", "процентов", "процентам", "процентами", "процентах"], "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"тигров на 63 процента согласно переписи\": the word after the number is the percent sign."},
     "half_unit": {"value": [], "source": "Д. Э. Розенталь (1985), § 46: a half before a unit is one word with it (\"полметра\", \"полкилограмма\")."},
     "abbreviation": {"value": [], "source": "No Russian number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/ru.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},
