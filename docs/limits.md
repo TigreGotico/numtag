@@ -74,7 +74,7 @@ dois mil euros | nothing
 | A time with no clock word before a currency sign with spaces: de "Beginn 20.00 € 8" | 20 and 8, because "3.50 € 2 Stück" has the same form | Write "€8" or "8 €" |
 | A unit, a currency or a percent sign | The number alone. The sign or the unit is outside the span | Read the text next to the span |
 | Digits in groups with a space, in a language that groups them with another mark: it "4 949 abitanti" | Two numbers, 4 and 949. Only a last group of "000" makes one: "27 000" is 27000. Three digits before another group than "000" stay apart with plain spaces, because a telephone number looks the same: "136 200 000 dollari" is 136, 200 and 0 | Write "4.949" or "4949" |
-| A Serbian number up to 99 before the preposition "po": "Бабилон 5 и по улози" ([#1143](https://github.com/TigreGotico/numtag/issues/1143)) | 5.5, because "5 и по" is most often five and a half | Write the number as a word, or put a comma before "и" |
+| A Serbian number word, or digits up to 99, before the preposition "po": "Бабилон 5 и по улози" ([#1143](https://github.com/TigreGotico/numtag/issues/1143)) | 5.5, because "5 и по" is most often five and a half | Put a comma before "и": "Бабилон 5, и по улози" is 5 |
 | A range | One mention for each limit | Join the two mentions |
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
 | A power or a formula | One mention for each number in normal digits, with no operator. A superscript is not read: "10⁵" is 10. The sign in "10^-3" is lost | Parse the formula |
