@@ -1,5 +1,5 @@
 {
-  "format_version": 56,
+  "format_version": 57,
  "settings": {
   "scale": {
    "value": "long",
@@ -454,390 +454,210 @@
    "word": "tredde",
    "role": "denominator",
    "value": "3",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "tredde",
-   "role": "denominator",
-   "value": "3",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "fjirde",
    "role": "denominator",
    "value": "4",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "fjirde",
-   "role": "denominator",
-   "value": "4",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "fiifde",
    "role": "denominator",
    "value": "5",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"fiifde fifth\". SILVER: no saved text prints «fiifde» as a part word."
-  },
-  {
-   "word": "fiifde",
-   "role": "denominator",
-   "value": "5",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"fiifde fifth\". SILVER: no saved text prints «fiifde» as a part word."
   },
   {
    "word": "fyfte",
    "role": "denominator",
    "value": "5",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "fyfte",
-   "role": "denominator",
-   "value": "5",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "sechsde",
    "role": "denominator",
    "value": "6",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"twa sechsde two sixth 2/6\""
-  },
-  {
-   "word": "sechsde",
-   "role": "denominator",
-   "value": "6",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"twa sechsde two sixth 2/6\""
   },
   {
    "word": "sechde",
    "role": "denominator",
    "value": "6",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"sechde sixth\". SILVER: no saved text prints «sechde» as a part word."
-  },
-  {
-   "word": "sechde",
-   "role": "denominator",
-   "value": "6",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"sechde sixth\". SILVER: no saved text prints «sechde» as a part word."
   },
   {
    "word": "sechste",
    "role": "denominator",
    "value": "6",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "sechste",
-   "role": "denominator",
-   "value": "6",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "sânde",
    "role": "denominator",
    "value": "7",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "sânde",
-   "role": "denominator",
-   "value": "7",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "achtste",
    "role": "denominator",
    "value": "8",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "achtste",
-   "role": "denominator",
-   "value": "8",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "njoggende",
    "role": "denominator",
    "value": "9",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "njoggende",
-   "role": "denominator",
-   "value": "9",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "tsiende",
    "role": "denominator",
    "value": "10",
-   "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
-  },
-  {
-   "word": "tsiende",
-   "role": "denominator",
-   "value": "10",
-   "plural": true,
+   "invariant": true,
    "source": "Wiktionary, Category:West Frisian ordinal numbers; a fraction uses the ordinal word, as in Dutch (ovos-number-parser numbers_fy.py (a lead; no Frisian dictionary entry was checked for this word))"
   },
   {
    "word": "alfde",
    "role": "denominator",
    "value": "11",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «alfde» as a part word."
-  },
-  {
-   "word": "alfde",
-   "role": "denominator",
-   "value": "11",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «alfde» as a part word."
   },
   {
    "word": "tolfde",
    "role": "denominator",
    "value": "12",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". fy.wikipedia, «Arrival (film)» (revision 1228751; Papers/Languages/Germanic/Frisian/fywiki_Arrival_film_rev1228751.json; wiki tier): \"ien tolfde part\". SILVER: no other saved text prints «tolfde» as a part word."
-  },
-  {
-   "word": "tolfde",
-   "role": "denominator",
-   "value": "12",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". fy.wikipedia, «Arrival (film)» (revision 1228751; Papers/Languages/Germanic/Frisian/fywiki_Arrival_film_rev1228751.json; wiki tier): \"ien tolfde part\". SILVER: no other saved text prints «tolfde» as a part word."
   },
   {
    "word": "trettjinde",
    "role": "denominator",
    "value": "13",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «trettjinde» as a part word."
-  },
-  {
-   "word": "trettjinde",
-   "role": "denominator",
-   "value": "13",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «trettjinde» as a part word."
   },
   {
    "word": "fjirtjinde",
    "role": "denominator",
    "value": "14",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fjirtjinde» as a part word."
-  },
-  {
-   "word": "fjirtjinde",
-   "role": "denominator",
-   "value": "14",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fjirtjinde» as a part word."
   },
   {
    "word": "fyftjinde",
    "role": "denominator",
    "value": "15",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fyftjinde» as a part word."
-  },
-  {
-   "word": "fyftjinde",
-   "role": "denominator",
-   "value": "15",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fyftjinde» as a part word."
   },
   {
    "word": "sechstjinde",
    "role": "denominator",
    "value": "16",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «sechstjinde» as a part word."
-  },
-  {
-   "word": "sechstjinde",
-   "role": "denominator",
-   "value": "16",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «sechstjinde» as a part word."
   },
   {
    "word": "santjinde",
    "role": "denominator",
    "value": "17",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «santjinde» as a part word."
-  },
-  {
-   "word": "santjinde",
-   "role": "denominator",
-   "value": "17",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «santjinde» as a part word."
   },
   {
    "word": "achttjinde",
    "role": "denominator",
    "value": "18",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «achttjinde» as a part word."
-  },
-  {
-   "word": "achttjinde",
-   "role": "denominator",
-   "value": "18",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «achttjinde» as a part word."
   },
   {
    "word": "njoggentjinde",
    "role": "denominator",
    "value": "19",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «njoggentjinde» as a part word."
-  },
-  {
-   "word": "njoggentjinde",
-   "role": "denominator",
-   "value": "19",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «njoggentjinde» as a part word."
   },
   {
    "word": "twintichste",
    "role": "denominator",
    "value": "20",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"20 twintich-ste\". SILVER: no saved text prints «twintichste» as a part word."
-  },
-  {
-   "word": "twintichste",
-   "role": "denominator",
-   "value": "20",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"20 twintich-ste\". SILVER: no saved text prints «twintichste» as a part word."
   },
   {
    "word": "tweintichste",
    "role": "denominator",
    "value": "20",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tweintichste» as a part word."
-  },
-  {
-   "word": "tweintichste",
-   "role": "denominator",
-   "value": "20",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tweintichste» as a part word."
   },
   {
    "word": "tritichste",
    "role": "denominator",
    "value": "30",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tritichste» as a part word."
-  },
-  {
-   "word": "tritichste",
-   "role": "denominator",
-   "value": "30",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tritichste» as a part word."
   },
   {
    "word": "fjirtichste",
    "role": "denominator",
    "value": "40",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fjirtichste» as a part word."
-  },
-  {
-   "word": "fjirtichste",
-   "role": "denominator",
-   "value": "40",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fjirtichste» as a part word."
   },
   {
    "word": "fyftichste",
    "role": "denominator",
    "value": "50",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fyftichste» as a part word."
-  },
-  {
-   "word": "fyftichste",
-   "role": "denominator",
-   "value": "50",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «fyftichste» as a part word."
   },
   {
    "word": "sechtichste",
    "role": "denominator",
    "value": "60",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"60 sech(s)tich-ste\". SILVER: no saved text prints «sechtichste» as a part word."
-  },
-  {
-   "word": "sechtichste",
-   "role": "denominator",
-   "value": "60",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal, and Taalportaal, «Ordinal numbers» (Papers/Languages/Germanic/Frisian/taalportaal_fy_ordinal_numbers.txt) prints \"60 sech(s)tich-ste\". SILVER: no saved text prints «sechtichste» as a part word."
   },
   {
    "word": "sechstichste",
    "role": "denominator",
    "value": "60",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «sechstichste» as a part word."
-  },
-  {
-   "word": "sechstichste",
-   "role": "denominator",
-   "value": "60",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «sechstichste» as a part word."
   },
   {
    "word": "santichste",
    "role": "denominator",
    "value": "70",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «santichste» as a part word."
-  },
-  {
-   "word": "santichste",
-   "role": "denominator",
-   "value": "70",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «santichste» as a part word."
   },
   {
    "word": "tachtichste",
    "role": "denominator",
    "value": "80",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tachtichste» as a part word."
-  },
-  {
-   "word": "tachtichste",
-   "role": "denominator",
-   "value": "80",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «tachtichste» as a part word."
   },
   {
    "word": "njoggentichste",
    "role": "denominator",
    "value": "90",
-   "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «njoggentichste» as a part word."
-  },
-  {
-   "word": "njoggentichste",
-   "role": "denominator",
-   "value": "90",
-   "plural": true,
+   "invariant": true,
    "source": "Taalportaal, «Fractions» (Papers/Languages/Germanic/Frisian/taalportaal_fy_fractions.txt): \"Frisian simple fractions are formations consisting of a definite cardinal and a definite ordinal\"; the part word is the ordinal of the denominator, as «sânde» in \"ien sânde one seventh 1/7\". SILVER: no saved text prints «njoggentichste» as a part word."
   },
   {

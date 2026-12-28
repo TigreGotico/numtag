@@ -1815,6 +1815,11 @@ class Grammar:
                     continue
                 if ordinal_after_article:
                     continue
+                # nl "de drie derde landen": as many parts as the whole has count things, but for "drie derde van het land"
+                if self.lex.whole_fraction_before and entry.invariant and numerator == entry.value \
+                        and self._readings(end, "ordinal") and not self._ends_part(end + 1) \
+                        and not self._is_word(end + 1, self.lex.whole_fraction_before):
+                    continue
                 # "fünf Halbe" is 5/2; in "drei halbe Brote" the half is an adjective
                 adjective = entry.plural and entry.ambiguous and self._readings(end, "half")
                 if adjective and (self.tokens[i].glued or not self._half_is_part(end)):

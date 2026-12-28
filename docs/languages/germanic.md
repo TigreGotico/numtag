@@ -198,7 +198,7 @@ A half before a part word halves that part. German "ein halbes Viertel" is a hal
 
 ## West Frisian fractions and ordinals
 
-West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A count of a thousand or more still composes, also as "alvehûndert": "alvehûndert fyfte" is the 1105th, and "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. After an article, a demonstrative or a possessive ("de", "dizze", "myn"), such words stay one ordinal: "de hûndert tredde rûnte" is the 103rd round. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
+West Frisian writes an ordinal as one word: "trijehûndertste" is the 300th. A count below a thousand that a space sets apart from a part word is its numerator, so "trije hûndertste" is 3/100. The rule holds for "nul" also. A hyphen does not set a count apart. A count of a thousand or more still composes, also as "alvehûndert": "alvehûndert fyfte" is the 1105th, and "tûzen fyfte" is the 1005th. A hundred, "en", a count and a part word are a mixed number: "hûndert en trije fjirde" is 100 3/4. After an article, a demonstrative or a possessive ("de", "dizze", "myn"), such words stay one ordinal: "de hûndert tredde rûnte" is the 103rd round. Digits count the parts up to one whole, as in Dutch: "2 tredde" is 2/3, and "100 tredde prizen" is a hundred third prizes. A word that names no part, such as "earste", keeps the ordinal. A whole value is a cardinal ([values.md](../values.md)).
 
 ```python
 >>> read('trije hûndertste', 'fy'), read('trijehûndertste', 'fy')
@@ -222,7 +222,7 @@ After a decimal marker, a count and a multiplier in one word are decimal digits.
 
 ## Dutch fractions and ordinals
 
-Dutch follows the same rule as West Frisian. An ordinal below a thousand is one word, and in a fraction a space sets the count apart from the part word. So "vijftien honderdste" is 15/100, and "vijftienhonderdste" is the 1500th. After an article or another determiner ("deze", "onze", "elke"), such words stay one ordinal: "de honderd derde dag" is the 103rd day. Digits count the parts of "derde" to "tiende" up to one whole ("2 derde" is 2/3). A larger number in digits stands apart: "in 2019 derde" is 2019 and 3rd, and "7 derde plaatsen" is seven third places. Hundredths go past one whole, so "125 honderdste" is 1.25. No digits count the longer part words: "artikel 5 twaalfde lid" is article 5, twelfth paragraph. "eerste" and "tweede" name no part, so "twintig eerste prijzen" keeps the ordinal. A count of a thousand or more still composes: "duizend en tiende" is the 1010th.
+Dutch follows the same rule as West Frisian. An ordinal below a thousand is one word, and in a fraction a space sets the count apart from the part word. So "vijftien honderdste" is 15/100, and "vijftienhonderdste" is the 1500th. After an article or another determiner ("deze", "onze", "elke"), such words stay one ordinal: "de honderd derde dag" is the 103rd day. Digits count the parts of "derde" to "tiende" up to one whole ("2 derde" is 2/3). A larger number in digits stands apart: "in 2019 derde" is 2019 and 3rd, and "7 derde plaatsen" is seven third places. Hundredths go past one whole, so "125 honderdste" is 1.25. A count in words equal to the parts is a whole, 1, where the words end and before a word of the list `whole_fraction_before`: "drie derde van het land", "drie derde deel", "drie derde plus een derde". Before any other word it counts things: "drie derde landen" is three third countries. No digits count the longer part words: "artikel 5 twaalfde lid" is article 5, twelfth paragraph. "eerste" and "tweede" name no part, so "twintig eerste prijzen" keeps the ordinal. A count of a thousand or more still composes: "duizend en tiende" is the 1010th.
 
 A whole, a count and a part word are a mixed number, and the joiner is optional: "honderd en twee derde" and "honderd twee derde" are 100 and 2/3. Before "een half" and "een kwart" the joiner is required, so "twaalf een kwart" is 12 and 1/4. Before "van" the fraction stands alone: "in groep acht twee derde van de leerlingen" is 8 and 2/3. A part word can also be a longer ordinal of one word: "vijf honderdenderde" is 5/103. The part words of 11 to 19 and of the tens from 30 take a count of two or more: "acht twaalfde" is 8/12, and "een vijftigste verjaardag" is a 50th birthday. In digits, "honderdste" and "duizendste" take a count too, so "30 honderdste van de seconde" is 0.3. That reading also takes "100 duizendste bezoeker" with no article before it, and a determiner keeps the ordinal: "de 100 duizendste bezoeker".
 
@@ -235,6 +235,10 @@ A whole, a count and a part word are a mixed number, and the joiner is optional:
 ([('2 derde', '2/3')], [('5', '5'), ('twaalfde', '12')])
 >>> read('Hij werd in 2019 derde', 'nl')
 [('2019', '2019'), ('derde', '3')]
+>>> read('drie derde landen', 'nl'), read('drie derde deel', 'nl')
+([('drie', '3'), ('derde', '3')], [('drie derde', '1')])
+>>> read('drie derde plus een derde', 'nl')
+[('drie derde', '1'), ('een derde', '1/3')]
 >>> read('honderd en twee derde', 'nl'), read('acht twaalfde', 'nl')
 ([('honderd en twee derde', '302/3')], [('acht twaalfde', '2/3')])
 >>> read('drieëntwintig drie tiende', 'nl'), read('vijf honderdenderde', 'nl')
