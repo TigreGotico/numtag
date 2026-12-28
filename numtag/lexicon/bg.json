@@ -35,6 +35,7 @@
     "fraction_of": {"value": [], "source": "Bulgarian has no \"of\" between a fraction and a collective."},
     "denominator_particle": {"value": [], "source": "Bulgarian has no particle like Portuguese \"avos\"."},
     "class_noun": {"value": [], "source": "Bulgarian names no digit class with a singular noun after a collective."},
+    "percent_phrase": {"value": ["процент", "процента"], "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"приблизително 40 процента от градските\": the word after the number is the percent sign."},
     "half_unit": {"value": [], "source": "Wiktionary (en), \"половин\": \"половин килограм\", \"half a kilogram\": the half is its own word, read by the half role."},
     "abbreviation": {"value": [], "source": "No Bulgarian number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/bg.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},
