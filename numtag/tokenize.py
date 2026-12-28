@@ -588,8 +588,8 @@ def _link_apostrophes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
 def _measured(text: str, start: int, end: int) -> bool:
     """A percent sign follows the digits, or a currency sign stands beside them. The sign of "um 11.30 $5" is of the 5."""
     rest = text[end:].lstrip()
-    before, after = text[:start].rstrip()[-1:], "" if re.match(r"\D\s?\d", rest) else rest[:1]
-    return after != "" and after in "%٪‰" or _is_currency(after) or _is_currency(before)
+    before, after = text[:start].rstrip()[-1:], rest[:1]
+    return after != "" and after in "%٪‰" or _is_currency(after) and not re.match(r"\D\s?\d", rest) or _is_currency(before)
 
 
 # The ISO 4217 codes of the most traded currencies and of the languages of the lexicons, without the codes that are also

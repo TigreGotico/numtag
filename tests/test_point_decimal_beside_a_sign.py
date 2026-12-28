@@ -21,7 +21,7 @@ def test_a_time_stays_a_time(lang, text):
 
 
 @pytest.mark.parametrize("lang, text, values", [
-    ("de", "um 11.30 $5 Eintritt", ["5"]), ("sv", "kl. 14.30 € 5", ["5"]), ("de", "Treffen 11.30 $5", ["5"]),
+    ("de", "um 11.30 $5 Eintritt", ["5"]), ("sv", "kl. 14.30 € 5", ["5"]), ("de", "Treffen 11.30 $5", ["5"]), ("de", "um 1.25 % 2010", ["1.25", "2010"]),
     # the clock word keeps the time apart from the thousand
     ("sv", "kl 7.30 tusen personer", ["1000"]), ("sv", "klockan 7.30 tusen personer", ["1000"]), ("it", "ore 11.30 mille persone", ["1000"]),
     ("fi", "kello 7.30 tuhat ihmistä", ["1000"]), ("da", "klokken 7.30 tusind", ["1000"]), ("tr", "saat 7.30 bin kişi", ["1000"]),
