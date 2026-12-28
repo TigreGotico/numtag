@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.38a1](https://github.com/TigreGotico/numtag/tree/5.4.38a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.37a1...5.4.38a1)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps the prefix of the Hebrew hundred \(\#1146\) [\#1153](https://github.com/TigreGotico/numtag/pull/1153) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.37a1](https://github.com/TigreGotico/numtag/tree/5.4.37a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.36a1...5.4.37a1)
@@ -743,10 +751,6 @@
 ## [4.38.0a1](https://github.com/TigreGotico/numtag/tree/4.38.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.37.0a1...4.38.0a1)
-
-**Merged pull requests:**
-
-- feat: Arabic writer options for the decimal word, several variant names, the form before a noun and 10^18 [\#988](https://github.com/TigreGotico/numtag/pull/988) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.37.0a1](https://github.com/TigreGotico/numtag/tree/4.37.0a1) (2026-12-25)
 
