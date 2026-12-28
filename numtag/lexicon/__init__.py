@@ -525,6 +525,8 @@ class Lexicon:
     clock_half: bool = _setting(default=False)
     # "dois e meio": numbers_to_digits writes the counts of a fraction in digits and keeps its fraction words.
     fraction_words_kept: bool = _setting(default=False)
+    # The mark that numbers_to_digits writes between a clitic prefix and the digits ("ב-6"); with none, no prefix stays.
+    prefix_mark_before_digits: str = _setting(default="")
     # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
     clock_colon_after: tuple[str, ...] = _words("clock_colon_after", tuple, default=[])
     # vi "tháng" in "hai tháng rưỡi": a unit between a count and a bound half, so the half is 0.5 of its own.

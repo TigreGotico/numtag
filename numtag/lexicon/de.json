@@ -242,6 +242,12 @@
    "value": [],
    "source": "German has no such word in its numbers."
   },
+  "percent_phrase": {
+   "value": [
+    "Prozent"
+   ],
+   "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"Staatsausgaben nur 32 Prozent von Afrikas\": the word after the number is the percent sign."
+  },
   "half_unit": {
    "value": [],
    "source": "German has no such word in its numbers."

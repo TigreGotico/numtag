@@ -62,13 +62,14 @@ To keep the articles, build the text from the mentions. The span of a mention sl
 
 This function writes a fraction as its value: "one third" is "1/3".
 
-Three rules depend on the lexicon of the language:
+Four rules depend on the lexicon of the language:
 
 | Key of the lexicon | Effect | Example | Languages |
 |---|---|---|---|
 | `fraction_words_kept` | The counts of a fraction go in digits, and the fraction words stay | pt "dois e meio" is "2 e meio" | Portuguese |
 | `half_hour` | A fraction that ends in one of these words keeps its words, so a clock time keeps its half hour. The word alone also stays | fr "cinq heures et demie" is "5 heures et demie" | Aragonese, Asturian, Catalan, French, Galician, Italian, Occitan, Spanish, Swahili and Vietnamese |
 | `clock_colon_after` | A time with a point before one of these words is written with a colon | de "um 13.30 Uhr" is "um 13:30 Uhr" | German and Luxembourgish |
+| `prefix_mark_before_digits` | A preposition or an article glued to the number word stays before the digits, with this mark | he "בשש" is "ב-6" | Hebrew |
 
 English has none of these keys, so the half of a clock time becomes a decimal there.
 
@@ -83,6 +84,8 @@ English has none of these keys, so the half of a clock time becomes a decimal th
 ('5 y media tazas', 'media hora')
 >>> numbers_to_digits("um 13.30 Uhr", "de")
 'um 13:30 Uhr'
+>>> numbers_to_digits("הוא קם בשש", "he")
+'הוא קם ב-6'
 ```
 
 ## Join dictated digits
