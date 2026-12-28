@@ -17,6 +17,7 @@ def values(text, lang):
     ("uk", "у 2015 тисячі людей", ["2015"]), ("cs", "v roce 2015 tisíce lidí", ["2015"]), ("sk", "v roku 2015 tisíce ľudí", ["2015"]),
     ("hr", "u 2015 tisuće ljudi", ["2015"]), ("sr", "u 2015 hiljade ljudi", ["2015"]), ("sr", "u 2020 milioni ljudi", ["2020"]),
     ("pl", "w 2015 miliony ludzi", ["2015"]), ("cs", "v roce 2015 miliony lidí", ["2015"]), ("uk", "у 2015 мільйони людей", ["2015"]),
+    ("uk", "у 2015 більйони зірок", ["2015"]), ("lt", "2015 tūkstančiai žmonių", ["2015"]), ("lt", "2015 milijonai žmonių", ["2015"]),
 ])
 def test_a_year_before_a_nominative_plural(lang, text, found):
     assert values(text, lang) == found
@@ -25,6 +26,7 @@ def test_a_year_before_a_nominative_plural(lang, text, found):
 @pytest.mark.parametrize("lang, text, value", [
     ("ru", "более чем 2000 тысяч твитов", "2000000"), ("pl", "2000 tysięcy studentów", "2000000"), ("pl", "1283 tysięcy", "1283000"),
     ("pl", "2 tysiące", "2000"), ("ru", "32 тысячи человек", "32000"), ("ru", "1 022 тысячи рублей", "1022000"), ("cs", "3 tisíce korun", "3000"), ("uk", "4 мільйони", "4000000"),
+    ("uk", "2 більйони", "2000000000"), ("lt", "22 milijonai", "22000000"), ("lt", "2015 milijonų", "2015000000"),
     ("ru", "1180 миллиардов юаней", "1180000000000"),
     # one plural for a count and for a great quantity: docs/limits.md
     ("es", "en 2020 millones de personas", "2020000000"), ("de", "noch vor 2020 Millionen neuer Arbeitsplätze", "2020000000"),
