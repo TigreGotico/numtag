@@ -29,7 +29,12 @@ from numtag import Scale, numbers_to_digits, tag_numbers
     ("2 tkr", "sv", "2 t", "2000"), ("2 t kr", "sv", "2 t", "2000"), ("7,25 mnkr", "sv", "7,25 mn", "7250000"), ("5,42 mdkr", "sv", "5,42 md", "5420000000"),
     ("1/2 tkr", "sv", "1/2 t", "500"), ("5 mio.kr.", "da", "5 mio.", "5000000"),
     ("majetek v hodnotě 10 mil. korun", "cs", "10 mil.", "10000000"), ("1/2 mil. Kč", "cs", "1/2 mil.", "500000"), ("5 mil. €", "cs", "5 mil.", "5000000"),
-    ("5 mil. CZK", "cs", "5 mil.", "5000000"),
+    ("5 mil. CZK", "cs", "5 mil.", "5000000"), ("5 mil. eur", "cs", "5 mil.", "5000000"), ("2,5 mil. korun", "cs", "2,5 mil.", "2500000"),
+    # OPUS WikiMatrix: the period before a word in lower case marks the abbreviation
+    ("4,7 mil. lidí v USA má švédské předky", "cs", "4,7 mil.", "4700000"), ("před 540 mil. let", "cs", "540 mil.", "540000000"),
+    ("20 mil. cestujících", "cs", "20 mil.", "20000000"), ("3,4 mil. t", "cs", "3,4 mil.", "3400000"), ("5 mil. čtenářů", "cs", "5 mil.", "5000000"), ("přes 10 mil. korun", "cs", "10 mil.", "10000000"),
+    ("1 mld. 5 mil. lidí", "cs", "1 mld. 5 mil.", "1005000000"), ("5 mil. 300 tis. lidí", "cs", "5 mil. 300 tis.", "5300000"),
+    ("5 mil. ľudí", "sk", "5 mil.", "5000000"),
     ("3 M€ d'aide", "fr", "3 M", "3000000"), ("5 Md d'euros", "fr", "5 Md", "5000000000"),
 ])
 def test_a_short_scale_word_multiplies_the_digits_before_it(text, lang, found, value):
@@ -41,7 +46,8 @@ def test_a_short_scale_word_multiplies_the_digits_before_it(text, lang, found, v
     ("3m", "en", "3"), ("3 m", "en", "3"), ("a board of 3 m", "en", "3"), ("a 5k run", "en", "5"), ("3 t of coal", "en", "3"),
     ("5 tn of steel", "en", "5"), ("$3 m", "en", "3"), ("3 m", "de", "3"), ("3 m", "fr", "3"), ("3 M", "es", "3"),
     ("5 mi", "pt-BR", "5"), ("5 mil", "cs", "5"), ("5 mil.", "cs", "5"), ("5 mil", "sk", "5"), ("5 тис", "uk", "5"),
-    ("Ujel 5 mil. Potom spal.", "cs", "5"), ("2 t kol", "sv", "2"), ("5 akr", "sv", "5"), ("5 kr", "sv", "5"), ("3 εκ.", "el", "3"), ("5 χιλ.", "el", "5"), ("3 Bio", "de", "3"), ("3 bnm", "en", "3"), ("3-Mio", "de", "3"),
+    ("Ujel 5 mil. Potom spal.", "cs", "5"), ("Stálo to 5 mil. Potom odešel", "cs", "5"), ("Vzdálenost 600 mil.", "cs", "600"),
+    ("asi 5 mil... a dost", "cs", "5"), ("5 mil. Čtenáři", "cs", "5"), ("za 5 mil.", "cs", "5"), ("5 mm", "cs", "5"), ("5 mil od pobřeží", "cs", "5"), ("5 mil personas", "es", "5000"), ("5 mil pessoas", "pt-PT", "5000"), ("2 t kol", "sv", "2"), ("5 akr", "sv", "5"), ("5 kr", "sv", "5"), ("3 εκ.", "el", "3"), ("5 χιλ.", "el", "5"), ("3 Bio", "de", "3"), ("3 bnm", "en", "3"), ("3-Mio", "de", "3"),
 ])
 def test_a_unit_is_no_scale_word(text, lang, value):
     assert [v for _, v, _ in sure(text, lang)] == [value]
@@ -52,6 +58,13 @@ def test_a_unit_is_no_scale_word(text, lang, value):
     ("a 3m £ 1.50 cable", ["3", "1.5"]), ("five £3m houses", ["5", "3000000"]), ("the € 3m house", ["3000000"])])
 def test_the_currency_sign_of_another_number_makes_no_scale_word(text, values):
     assert [v for _, v, _ in sure(text, "en")] == values
+
+
+@pytest.mark.parametrize("text, values", [
+    ("3 tis. a 5 mil. lidí", ["3000", "5000000"]), ("2 mld. a 5 mil. korun", ["2000000000", "5000000"]), ("5 mil. až 6 mil. lidí", ["5000000", "6000000"]),
+])
+def test_a_czech_million_beside_another_number(text, values):
+    assert [v for _, v, _ in sure(text, "cs")] == values
 
 
 @pytest.mark.parametrize("text, lang", [("Mio.", "de"), ("Mia kommt", "de"), ("mln", "it"), ("bn", "en"), ("Euro Mrd.", "de")])
