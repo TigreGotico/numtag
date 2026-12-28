@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 57
+FORMAT_VERSION = 59
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -525,6 +525,8 @@ class Lexicon:
     clock_half: bool = _setting(default=False)
     # "dois e meio": numbers_to_digits writes the counts of a fraction in digits and keeps its fraction words.
     fraction_words_kept: bool = _setting(default=False)
+    # The mark that numbers_to_digits writes between a clitic prefix and the digits ("ב-6"); with none, no prefix stays.
+    prefix_mark_before_digits: str = _setting(default="")
     # "Uhr" in "13.30 Uhr": a word after a time of day that numbers_to_digits writes with a colon.
     clock_colon_after: tuple[str, ...] = _words("clock_colon_after", tuple, default=[])
     # "e media" after "ás cinco": a word or phrase that names the half hour, which numbers_to_digits keeps.
