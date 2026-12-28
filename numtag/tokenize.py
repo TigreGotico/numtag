@@ -448,9 +448,11 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
         stop = end + (form.word.endswith(".") or goes_down and text[end] == ".")
         written = text[start:stop]
         priced = before or crowns or goes_down or _priced_after(text, stop, lexicon)
+        lower_after = text[stop:stop + 1].isspace() and text[stop + 1:stop + 2].islower()
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
-                or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
+                or (not form.beside_currency or form.before_lower_case and lower_after) \
+                and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
 
