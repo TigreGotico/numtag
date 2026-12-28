@@ -19,6 +19,7 @@ READS = {
     "trista": "300", "četristo": "400",
     # Wikipedia (bs): Tokio, Derventa, Charlotte Amalie, Milošnik džamija
     "dvadeset hiljada": "20000", "stotinu hiljada": "100000", "milion i po": "1500000", "dvije hiljadite": "2000",
+    "dvije i po hiljade": "2500", "milion i pol": "1500000",
     "dvije hiljade i petsto": "2500", "pet hiljada": "5000", "tri milijuna": "3000000", "hiljadama": None,
 }
 
@@ -46,6 +47,6 @@ def test_bosnian_writes_an_ordinal(value, text):
 
 
 def test_bosnian_writes_a_part_of_a_thousand_and_refuses_a_millionth():
-    assert spell("3/1000", "bs", form=SpokenForm.FRACTION)[0].text == "tri hiljaditine"
+    assert spell("3/1000", "bs")[0].text == "tri hiljaditine"
     with pytest.raises(UnsupportedFormError):
-        spell("3/1000000", "bs", form=SpokenForm.FRACTION)
+        spell("3/1000000", "bs")
