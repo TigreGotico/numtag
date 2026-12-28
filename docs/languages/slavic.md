@@ -14,7 +14,7 @@ numtag reads Russian, Ukrainian, Belarusian, Bulgarian, Macedonian, Polish, Czec
 |---|---|---|---|---|---|
 | Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 229 | 228 |
 | Ukrainian | every `uk` tag | `numtag/lexicon/uk.json` | short | 184 | 184 |
-| Belarusian | every `be` tag | `numtag/lexicon/be.json` | short | 181 | 181 |
+| Belarusian | every `be` tag | `numtag/lexicon/be.json` | short | 182 | 182 |
 | Bulgarian | every `bg` tag | `numtag/lexicon/bg.json` | short | 163 | 163 |
 | Macedonian | every `mk` tag | `numtag/lexicon/mk.json` | long | 164 | 164 |
 | Polish | every `pl` tag | `numtag/lexicon/pl.json` | long | 167 | 167 |
@@ -169,7 +169,7 @@ The word "більйон" is a second name of "мільярд", 10^9. This depar
 
 Belarusian, short scale:
 
-> CLDR RBNF be renders 10^9 as "адзін мільярд" and 10^12 as "адзін трыльён": Belarusian names 10^9 "мільярд" and counts the -illions in the short scale.
+> CLDR RBNF be has the rule words "one{мільярд}" for 10^9 and "one{трыльён}" for 10^12: Belarusian names 10^9 "мільярд" and counts the -illions in the short scale.
 
 Bulgarian, short scale:
 

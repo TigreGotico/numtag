@@ -5,7 +5,7 @@ import unicodedata
 from numtag.mention import Form, Kind, Scale
 from numtag.pynumber import digit_string
 from numtag.tagger import eastern_table, lexicon_of, tag_numbers, underscores_as_spaces
-from numtag.tokenize import tokenize
+from numtag.tokenize import strip_clitic, tokenize
 
 
 def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str:
@@ -58,7 +58,9 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
 
 def _prefix(words: str, lexicon) -> str:
     """The clitic prefix of the number word that starts ``words``, with its vowel marks, and the mark before digits."""
-    prefix = tokenize(words, lexicon)[0].prefix
+    token = tokenize(words, lexicon)[0]
+    # "במאה" is a number word of its own, and so is "מאה", the rest of it after the prefix
+    prefix = token.prefix or token.norm.removesuffix(strip_clitic(token.norm, lexicon) or token.norm)
     if not prefix:
         return ""
     cut = next(n for n in range(1, len(words))

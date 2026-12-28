@@ -55,7 +55,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Arabic (Egyptian) | `arz` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | yes | no | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | Asturian | `ast` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 178 of 179 (99.4%) | [ibero.md](ibero.md) |
 | Azerbaijani | `az` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 176 of 176 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
-| Belarusian | `be` | cardinals, ordinals, fractions | cardinals, ordinals | short | no | no | 181 of 181 (100.0%) | [slavic.md](slavic.md) |
+| Belarusian | `be` | cardinals, ordinals, fractions | cardinals, ordinals | short | no | no | 182 of 182 (100.0%) | [slavic.md](slavic.md) |
 | Bulgarian | `bg` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 163 of 163 (100.0%) | [slavic.md](slavic.md) |
 | Catalan | `ca` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 230 of 232 (99.1%) | [ibero.md](ibero.md) |
 | Catalan (Valencian) | `ca-ES-valencia` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | - | [ibero.md](ibero.md) |

@@ -37,7 +37,7 @@ see: api.md, errors.md, round-trip.md
 
 `SpokenForm.DIGITS` reads each digit alone, with every zero of the string. A fraction "n/m" still reads as a fraction.
 
-`SpokenForm.YEAR` uses the year rules of the lexicon. A language with no year rules reads the cardinal: en "1999" is "one thousand nine hundred and ninety-nine". These languages have year rules: German, Hungarian and Luxembourgish. In German, a year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
+`SpokenForm.YEAR` uses the year rules of the lexicon. A language with no year rules reads the cardinal: en "1999" is "one thousand nine hundred and ninety-nine". These languages have year rules: German, Hungarian, Icelandic and Luxembourgish. In Icelandic, a year is neuter, and a year from 1100 to 1999 counts in hundreds: is "1944" is "nítján hundruð fjörutíu og fjögur". In German, a year from 1100 to 1999 counts in hundreds, and "hundert" and "tausend" have no "ein" before them:
 
 ```python
 >>> [spell(year, "de", form=SpokenForm.YEAR)[0].text for year in ("1999", "1040", "107", "2024")]

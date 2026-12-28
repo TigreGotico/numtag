@@ -1,5 +1,5 @@
 {
-  "format_version": 59,
+  "format_version": 61,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF ta.xml (CLDR version 44), %spellout-cardinal: the rule sets count with «லட்சம்» (10^5) and «கோடி» (10^7) and name no word for 10^9 or 10^12, so the scale changes no value."},
     "decimal_mark": {"value": ".", "source": "Unicode CLDR release-44, common/main/ta.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>↑↑↑</decimal>\" inherits root, common/main/root.xml, <symbols numberSystem=\"latn\">: \"<decimal>.</decimal>\""},
@@ -51,7 +51,7 @@
         {"value": "100000", "text": "←%counting← லட்ச[த்து →→|ம்];"},
         {"value": "10000000", "text": "←%counting← கோடி[யே →→];"}
       ]},
-      "spellout-ordinal": {"source": "CLDR RBNF ta.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback. The rules from 0 on: en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
+      "spellout-ordinal": {"source": "CLDR RBNF ta.xml (CLDR version 44), %spellout-ordinal, without the decimal rule, the special rules and the digit fallback. The rules from 0 on: en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". From 100 up the parts are apart, «நூற்று ஒன்றாவது»: Andronov 1989, A Grammar of Modern and Classical Tamil (Papers/Languages/Dravidian/Tamil/andronov1989_grammar_modern_classical_tamil_2nd_ed_pp84-99_numerals.pdf), § 49, pp. 88-89: \"composite numerals with multiples of 10, 100, 1000 or 100 000 as their initial component are frequently spelt separately in the modern literary language\", \"eNNaayirattu ezhunuuRRu aRupattaintu\" (8765); p. 94: \"irunuuRRu naalu\" (204). The first word has its oblique form. The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
         {"value": "-x", "text": "எதிர்ம →→;"},
         {"value": "0", "text": "பூஜ்யமாவது;"},
         {"value": "1", "text": "முதலாவது;"},
@@ -172,7 +172,7 @@
         {"value": "1", "text": "ொரு;"},
         {"value": "2", "text": "=%units=;"}
       ]},
-      "units-ordinal": {"source": "en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
+      "units-ordinal": {"source": "en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". From 100 up the parts are apart, «நூற்று ஒன்றாவது»: Andronov 1989, A Grammar of Modern and Classical Tamil (Papers/Languages/Dravidian/Tamil/andronov1989_grammar_modern_classical_tamil_2nd_ed_pp84-99_numerals.pdf), § 49, pp. 88-89: \"composite numerals with multiples of 10, 100, 1000 or 100 000 as their initial component are frequently spelt separately in the modern literary language\", \"eNNaayirattu ezhunuuRRu aRupattaintu\" (8765); p. 94: \"irunuuRRu naalu\" (204). The first word has its oblique form. The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
         {"value": "1", "text": "ொன்றாவது;"},
         {"value": "2", "text": "ிரண்டாவது;"},
         {"value": "3", "text": "ுமூன்றாவது;"},
@@ -183,7 +183,7 @@
         {"value": "8", "text": "ெட்டாவது;"},
         {"value": "9", "text": "ொன்பதாவது;"}
       ]},
-      "last-ordinal": {"source": "en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
+      "last-ordinal": {"source": "en.wiktionary, Module:number list/data/ta (Papers/Languages/Dravidian/Tamil/wiktionary_en_module_number_list_data_ta.txt): 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; 'numbers[1000]', \"ஆயிரமாவது\". From 100 up the parts are apart, «நூற்று ஒன்றாவது»: Andronov 1989, A Grammar of Modern and Classical Tamil (Papers/Languages/Dravidian/Tamil/andronov1989_grammar_modern_classical_tamil_2nd_ed_pp84-99_numerals.pdf), § 49, pp. 88-89: \"composite numerals with multiples of 10, 100, 1000 or 100 000 as their initial component are frequently spelt separately in the modern literary language\", \"eNNaayirattu ezhunuuRRu aRupattaintu\" (8765); p. 94: \"irunuuRRu naalu\" (204). The first word has its oblique form. The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their own cardinals «பதின்மூன்று» and «பதினான்கு»", "rules": [
         {"value": "1", "text": "ஒன்றாவது;"},
         {"value": "2", "text": "=%spellout-ordinal=;"}
       ]}

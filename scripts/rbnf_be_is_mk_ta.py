@@ -39,7 +39,8 @@ IS_SCALE = (f"{IS_BOOK}, p. 122, has «milljón» feminine, «milljarður» masc
             "\"billjarðar\". The CLDR rules write «millión», «milliónur», «ein milliarð» and «milliarður»")
 IS_PLURAL = (PLURALS.format(lang="is", locales="is", rules="\"one\": \"t = 0 and i % 10 = 1 and i % 100 != 11\", other for the rest")
              + f". Málfarsbankinn, article 72373 ({IS_PAGES}/malfar-tölur.txt): \"Áttatíu og eitt (81) málverk er á sýningunni\"")
-IS_YEAR = (f"{IS_BOOK[:-1]}; the page is p. 125), § 9.9: \"The neuter gender is always used, however: … b) When denoting years\", "
+IS_YEAR = ("Jón Friðjónsson 1978, A Course in Modern Icelandic (Papers/Languages/Germanic/Icelandic/"
+           "fridjonsson1978_course_in_modern_icelandic_pp120-127_numerals.pdf), § 9.9, p. 125: \"The neuter gender is always used, however: … b) When denoting years\", "
            "\"1971 nítján hundruð sjötíu og eitt\", \"1944 nítján hundruð fjörutíu og fjögur\". A year from 1100 to 1999 counts "
            "hundreds, and a later one thousands: Tatoeba 868597 \"árið nítján hundruð og eitt\", 385013 \"árið átján hundruð og sex\", "
            "473109 \"árið tvö þúsund og sex\". SILVER: no saved source has a year from 1000 to 1199, so 1100 is the first year in hundreds "
@@ -190,7 +191,8 @@ TA_LARGE = (f"{TA_BOOK}, § 48, p. 88: \"kooTi\"; § 49, p. 89: \"IraNTu laTcatt
             "and Tamil Wikipedia, «அமெரிக்க நடுவண் அரசின் முடக்க நிலை, 2013» (Papers/Languages/Dravidian/Tamil/"
             "tawiki_lakh_crore.json), has \"ஒரு டிரில்லியன் = ஒரு லட்சம் கோடி\"")
 TA_ORDINAL = (f"{TA_LIST}: 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; "
-              "'numbers[1000]', \"ஆயிரமாவது\". The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their "
+              f"'numbers[1000]', \"ஆயிரமாவது\". From 100 up the parts are apart, «நூற்று ஒன்றாவது»: {TA_APART}. "
+              "The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their "
               "own cardinals «பதின்மூன்று» and «பதினான்கு»")
 # {round ten: (the word before a joined unit, the round word without its last vowel sign)}
 TA_TENS = {"20": ("இருபத்த", "இருபத"), "30": ("முப்பத்த", "முப்பத"), "40": ("நாற்பத்த", "நாற்பத"), "50": ("ஐம்பத்த", "ஐம்பத"),

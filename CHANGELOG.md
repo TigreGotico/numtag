@@ -1,5 +1,29 @@
 # Changelog
 
+## [5.5.0a1](https://github.com/TigreGotico/numtag/tree/5.5.0a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.38a1...5.5.0a1)
+
+**Merged pull requests:**
+
+- feat: a colloquial spelling of Hijazi numbers, and sources for the one-word Arabic fractions [\#1145](https://github.com/TigreGotico/numtag/pull/1145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.38a1](https://github.com/TigreGotico/numtag/tree/5.4.38a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.37a1...5.4.38a1)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps the prefix of the Hebrew hundred \(\#1146\) [\#1153](https://github.com/TigreGotico/numtag/pull/1153) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.37a1](https://github.com/TigreGotico/numtag/tree/5.4.37a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.36a1...5.4.37a1)
+
+**Merged pull requests:**
+
+- fix: cs "5 mil. lidí" is 5000000 [\#1149](https://github.com/TigreGotico/numtag/pull/1149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.36a1](https://github.com/TigreGotico/numtag/tree/5.4.36a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.35a1...5.4.36a1)
@@ -724,25 +748,13 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.39.0a1...4.40.0a1)
 
-**Merged pull requests:**
-
-- feat: Korean lexicon with a CLDR writer and a reader for the unambiguous forms [\#989](https://github.com/TigreGotico/numtag/pull/989) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.38.0a1...4.39.0a1)
 
-**Merged pull requests:**
-
-- feat: Welsh lexicon \(cy\), a writer for the decimal and vigesimal numbers from 0 to 999 [\#987](https://github.com/TigreGotico/numtag/pull/987) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.38.0a1](https://github.com/TigreGotico/numtag/tree/4.38.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.37.0a1...4.38.0a1)
-
-**Merged pull requests:**
-
-- feat: Arabic writer options for the decimal word, several variant names, the form before a noun and 10^18 [\#988](https://github.com/TigreGotico/numtag/pull/988) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.37.0a1](https://github.com/TigreGotico/numtag/tree/4.37.0a1) (2026-12-25)
 

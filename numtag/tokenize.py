@@ -448,9 +448,11 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
         stop = end + (form.word.endswith(".") or goes_down and text[end] == ".")
         written = text[start:stop]
         priced = before or crowns or goes_down or _priced_after(text, stop, lexicon)
+        lower_after = text[stop:stop + 1].isspace() and text[stop + 1:stop + 2].islower()
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
-                or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
+                or (not form.beside_currency or form.before_lower_case and lower_after) \
+                and (written == form.word or written.islower() and form.word.islower()):
             return Token(written, start, stop, False, gap, key=form.named, attached=gap == "")
     return None
 
@@ -814,7 +816,7 @@ def _one_digit_script(run: str, table: dict[int, str]) -> bool:
     return all(c in "0123456789" for c in digits) or all(ord(c) in table for c in digits)
 
 
-def _strip_clitic(key: str, lexicon: "Lexicon") -> str | None:
+def strip_clitic(key: str, lexicon: "Lexicon") -> str | None:
     """The number word left when a clitic prefix comes off ``key``."""
     for prefix in lexicon.script.clitic_prefixes:
         rest = key[len(prefix):]
@@ -841,10 +843,10 @@ def _split_prefixes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
         split = _joiner_split(token, lexicon)
         if split:
             joiner, rest = split
-            stripped = rest.norm if rest.norm in lexicon.number_words else _strip_clitic(rest.norm, lexicon)
+            stripped = rest.norm if rest.norm in lexicon.number_words else strip_clitic(rest.norm, lexicon)
             found += [joiner, replace(rest, key=stripped, prefix=_prefix_of(rest.norm, stripped))]
             continue
-        stripped = _strip_clitic(token.norm, lexicon)
+        stripped = strip_clitic(token.norm, lexicon)
         found.append(token if stripped is None else replace(token, key=stripped, clitic=True,
                                                             prefix=_prefix_of(token.norm, stripped)))
     return found
@@ -860,7 +862,7 @@ def _joiner_split(token: Token, lexicon: "Lexicon") -> tuple[Token, Token] | Non
         if script.fold(head) not in script.joiner_prefixes or unicodedata.category(rest[0]).startswith("M"):
             continue
         key = script.fold(rest)
-        if key in lexicon.number_words or _strip_clitic(key, lexicon):
+        if key in lexicon.number_words or strip_clitic(key, lexicon):
             middle = token.start + cut
             return (replace(token, text=head, end=middle, key=script.fold(head)),
                     Token(rest, middle, token.end, False, "", key=key, attached=True))
