@@ -374,9 +374,10 @@ def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read
         or lexicon.decimal_mark != "." and _DAY_MONTH.fullmatch(latin) is not None
         and _DAY_MONTH_END.match(text, end) is not None)
     word = text[start:end]
-    return Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
-                 key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
-                 measured=_measured(text, start, end), sign=_sign_side(text, start, end, previous, lexicon)), matches[index + 1].end() if counts else end
+    token = Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
+                  key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
+                  measured=_measured(text, start, end), sign=_sign_side(text, start, end, previous, lexicon))
+    return token, matches[index + 1].end() if counts else end
 
 
 def _is_count_ending(scan: str, matches: list[re.Match], index: int, latin: str, lexicon: "Lexicon") -> bool:
@@ -594,8 +595,6 @@ def _measured(text: str, start: int, end: int) -> bool:
 
 
 _PERCENT = "%٪‰"
-# the second number of "1.25-1.50 %"
-_RANGE_END = re.compile(r"\s?[-–]\s?\d[\d.,]*")
 _SIGN_AFTER = re.compile(r"(\s*)(\S)(\s*)(\d?)")
 
 
@@ -610,13 +609,10 @@ def _sign_side(text: str, start: int, end: int, previous: Token | None, lexicon:
             previous.sign == "after" if previous.is_digits else previous.norm in lexicon.readings and not touches)
         if not counted:
             return "before"
-    if previous is not None and previous.sign == "before" and between in ("-", "–"):
-        return "before"  # "€ 1.25-1.50"
-    pair = _RANGE_END.match(text, end)
-    after = _SIGN_AFTER.match(text, pair.end() if pair else end)
+    after = _SIGN_AFTER.match(text, end)
     if after is None or not (after[2] in _PERCENT or _is_currency(after[2])):
         return ""
-    # after a clock word the sign is of the next digits: "um 11.30 € 5"
+    # right after a clock word the digits are a time, and the sign is of the next digits: "um 11.30 € 5"
     clocked = previous is not None and previous.norm in lexicon.clock_before and _is_currency(after[2])
     of_next = after[4] and after[1] and (clocked or not after[3])
     return "" if of_next else "after"

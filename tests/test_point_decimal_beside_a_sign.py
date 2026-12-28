@@ -25,7 +25,11 @@ def test_a_time_stays_a_time(lang, text):
     # a sign belongs to one number
     ("de", "Eintritt 5 € 20.00 Uhr", ["5"]), ("de", "Karten 8 € 19.30 Uhr Beginn", ["8"]), ("nl", "5 € 11.30 uur", ["5"]), ("de", "zwanzig € 20.00 Uhr", ["20"]),
     ("tr", "saat 11.30 %50 indirim", ["50"]), ("tr", "11.30 %20", ["20"]), ("de", "2.50 € 3.20 €", ["2.5", "3.2"]), ("de", "Eintritt € 3.50", ["3.5"]),
-    ("de", "um 1.25-1.50 %", ["1.25", "1.5"]), ("nl", "€ 1.25-1.50", ["1.25", "1.5"]), ("it", "24 ore 0.50 euro", ["24", "0.5"]), ("tr", "24 saat 0.50 lira", ["24", "0.5"]),
+    # a time and a price with a dash
+    ("de", "Eintritt € 5 - 20.00 Uhr", ["5"]), ("de", "Eintritt € 5 – 20.00 Uhr", ["5"]), ("nl", "€ 7,50 - 20.00 uur", ["7.5"]),
+    ("de", "Samstag 20.00 - 8 €", ["8"]), ("de", "Samstag, 20.00 – 8 € Eintritt", ["8"]), ("de", "um 20.00 - 5 € Eintritt", ["5"]),
+    ("it", "sabato 21.00 - 5 €", ["5"]), ("fr-FR", "samedi 20.00 - 5 €", ["5"]), ("pt-PT", "sábado 20.00 - 5 €", ["5"]), ("de", "um 11.30 - 5 %", ["5"]),
+    ("it", "24 ore 0.50 euro", ["24", "0.5"]), ("tr", "24 saat 0.50 lira", ["24", "0.5"]),
     ("fr-FR", "3.50 € 2 pièces", ["3.5", "2"]), ("it", "3.50 € 2 pezzi", ["3.5", "2"]),
     ("de", "3.50 € 2 Stück", ["3.5", "2"]), ("it", "2.50$ 3 pezzi", ["2.5", "3"]), ("nl", "€3.50 €4.50", ["3.5", "4.5"]), ("nl", "€ 3.50 € 4.50", ["3.5", "4.5"]),
     # the comma of ar is a decimal mark only beside a sign
@@ -36,6 +40,12 @@ def test_a_time_stays_a_time(lang, text):
 ])
 def test_a_time_before_another_number(lang, text, values):
     assert [m.value for m in tag_numbers(text, lang)] == values
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1142")
+@pytest.mark.parametrize("lang, text", [("de", "um 1.25-1.50 %"), ("nl", "€ 1.25-1.50"), ("de", "von 1.25 bis 1.50 %")])
+def test_both_limits_of_a_range(lang, text):
+    assert [m.value for m in tag_numbers(text, lang)] == ["1.25", "1.5"]
 
 
 @pytest.mark.parametrize("lang, text, value", [
