@@ -159,6 +159,18 @@
    "value": [],
    "source": "Danish has no such word in this lexicon."
   },
+  "percent_phrase": {
+   "value": [
+    "procent"
+   ],
+   "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"Desuden har 25 procent af de\": the word after the number is the percent sign."
+  },
+  "clock_before": {
+   "value": [
+    "klokken"
+   ],
+   "source": "OPUS (WikiMatrix): \"Den 4. maj klokken 18.30\". The word before an hour and minutes written with a point makes them a time, not a decimal."
+  },
   "half_unit": {
    "value": [],
    "source": "Danish has no such word in this lexicon."

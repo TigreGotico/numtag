@@ -38,6 +38,7 @@
     "fraction_of": {"value": [], "source": "Czech marks the counted noun by case, with no \"of\" word."},
     "denominator_particle": {"value": [], "source": "Czech has no particle like Portuguese \"avos\"."},
     "class_noun": {"value": [], "source": "Czech names no digit class with a singular noun after a collective."},
+    "percent_phrase": {"value": ["procent", "procento", "procenta", "procenty", "procentech", "procentům"], "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"S náskokem 13 procent se Tabaré\": the word after the number is the percent sign."},
     "half_unit": {"value": [], "source": "Wiktionary (en), \"půl\": \"half\": the half is its own word before the unit, read by the half role."},
     "abbreviation": {"value": [], "source": "No Czech number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/cs.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},

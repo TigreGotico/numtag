@@ -179,6 +179,12 @@
    "value": [],
    "source": "Dutch has no such word in its numbers."
   },
+  "percent_phrase": {
+   "value": [
+    "procent"
+   ],
+   "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"Israël haalt 55 procent van zijn\": the word after the number is the percent sign."
+  },
   "half_unit": {
    "value": [],
    "source": "Dutch has no such word in its numbers."
