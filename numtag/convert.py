@@ -1,8 +1,11 @@
 """Put the numbers of a text in digits."""
 import re
+import unicodedata
 
 from numtag.mention import Form, Kind, Scale
+from numtag.pynumber import digit_string
 from numtag.tagger import eastern_table, lexicon_of, tag_numbers, underscores_as_spaces
+from numtag.tokenize import tokenize
 
 
 def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Scale | None = None) -> str:
@@ -16,7 +19,9 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     fraction words stay ("dois e meio" is "2 e meio", "a las cinco y media" is "a las 5 y media").
     A time of day written with a point before a word of ``clock_colon_after`` is written with a colon
     ("um 13.30 Uhr" is "um 13:30 Uhr"). ``lang`` and ``scale`` are as in ``tag_numbers``. A number that
-    ``str`` cannot write (``NumberMention.number`` is None) stays as written.
+    ``str`` cannot write (``NumberMention.number`` is None) stays as written. Where the lexicon sets
+    ``prefix_mark_before_digits``, a preposition or an article glued to the number word stays before the digits
+    ("בשש" is "ב-6").
     """
     lexicon = lexicon_of(lang, scale)
     phrases = "|".join(re.escape(phrase) for phrase in lexicon.half_hour)
@@ -38,7 +43,9 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
                 and not mention.value.lstrip("-").isdigit():
             written = _fraction_words(underscores_as_spaces(words), lang, scale)
         else:
-            written = str(value)
+            written = digit_string(value)
+            if lexicon.prefix_mark_before_digits:
+                written = _prefix(underscores_as_spaces(words), lexicon) + written
         out += [text[at:start], written]
         at = end
     out.append(text[at:])
@@ -47,6 +54,16 @@ def numbers_to_digits(text: str, lang: str, *, ordinals: bool = False, scale: Sc
     if colon:
         text = _clock(colon).sub(lambda m: f"{m[1]}:{m[2].ljust(2, '0')}", text)
     return text
+
+
+def _prefix(words: str, lexicon) -> str:
+    """The clitic prefix of the number word that starts ``words``, with its vowel marks, and the mark before digits."""
+    prefix = tokenize(words, lexicon)[0].prefix
+    if not prefix:
+        return ""
+    cut = next(n for n in range(1, len(words))
+               if lexicon.script.fold(words[:n]) == prefix and not unicodedata.combining(words[n]))
+    return words[:cut] + lexicon.prefix_mark_before_digits
 
 
 def _clock(words: tuple[str, ...]) -> re.Pattern:

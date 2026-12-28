@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.36a1](https://github.com/TigreGotico/numtag/tree/5.4.36a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.35a1...5.4.36a1)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps a Hebrew prefix before the digits \(\#1083\) [\#1144](https://github.com/TigreGotico/numtag/pull/1144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.35a1](https://github.com/TigreGotico/numtag/tree/5.4.35a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.34a1...5.4.35a1)
@@ -739,10 +747,6 @@
 ## [4.37.0a1](https://github.com/TigreGotico/numtag/tree/4.37.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.36.0a1...4.37.0a1)
-
-**Merged pull requests:**
-
-- feat: Irish lexicon \(ga\), a writer for the counting form from 0 to 999,999,999,999 [\#986](https://github.com/TigreGotico/numtag/pull/986) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.36.0a1](https://github.com/TigreGotico/numtag/tree/4.36.0a1) (2026-12-25)
 
