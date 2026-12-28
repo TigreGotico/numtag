@@ -187,11 +187,11 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 
 
 ENTRY_KEYS = {"cldr", "file", "cardinal", "ordinal", "gender", "scale", "replace", "onp_words", "round", "maximum", "plural",
-              "ordinal_gender", "decimal", "decimal_text", "rulesets", "note"}
+              "ordinal_gender", "year", "decimal", "decimal_text", "rulesets", "note"}
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source[, "whole_only"]) for a later variant), the ordinal rule sets of each
-# gender ("ordinal_gender"), the scale and its reason (writer-only lexicons), word replacements
+# gender ("ordinal_gender"), the rule set of a year ("year") where it is not the cardinal, the scale and its reason (writer-only lexicons), word replacements
 # {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text
 # for a rule {(rule set, base value): (text, source)}, the plural categories of a "$(cardinal,...)$" rule, "rulesets"
 # {name: (source, [(base value, text[, radix[, source]])])}, and notes on the conversion. The rules of "rulesets" are a rule
@@ -581,7 +581,7 @@ def block(lang: str) -> dict:
     if unknown := sorted(entry.keys() - ENTRY_KEYS):
         sys.exit(f"{lang}: unknown key {', '.join(unknown)} in TABLE")
     xml, cldr, own = rule_sets(lang), read_xml(lang), entry.get("rulesets", {})
-    roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
+    roots = [entry["cardinal"]] + [entry[key] for key in ("ordinal", "year") if entry.get(key)] + [
         variant(lang, spec)["ruleset"] for key in ("gender", "ordinal_gender")
         for specs in entry.get(key, {}).values() for spec in specs]
     names = reached(xml, roots)
@@ -606,6 +606,8 @@ def block(lang: str) -> dict:
     forms = {"cardinal": form(lang, xml, "cardinal", entry.get("gender"))}
     if entry["ordinal"]:
         forms["ordinal"] = form(lang, xml, "ordinal", entry.get("ordinal_gender"))
+    if "year" in entry:
+        forms["year"] = form(lang, xml, "year")
     note = f". {entry['note'].rstrip('.')}" if "note" in entry else ""
     out = {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}. CLDR RBNF has no fraction rules, so the "
                      "block has no fraction reading", "rulesets": rulesets, "forms": forms}

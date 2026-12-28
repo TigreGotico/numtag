@@ -2411,7 +2411,7 @@ if lang in writer_rbnf.TABLE:
                                         "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
     if "rulesets" in (_entry := writer_rbnf.TABLE[lang]):
         _kept = {key: value for key, value in _entry.items()
-                 if key not in ("rulesets", "replace", "round", "gender", "ordinal_gender", "maximum")}
+                 if key not in ("rulesets", "replace", "round", "gender", "ordinal_gender", "year", "maximum")}
         writer_rbnf.TABLE[lang] = _kept | ({} if _entry["ordinal"] in writer_rbnf.read_xml(lang) else {"ordinal": None})
         _xml_block = writer_rbnf.block(lang)
         writer_rbnf.TABLE[lang] = _entry

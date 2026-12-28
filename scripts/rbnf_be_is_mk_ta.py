@@ -39,6 +39,11 @@ IS_SCALE = (f"{IS_BOOK}, p. 122, has «milljón» feminine, «milljarður» masc
             "\"billjarðar\". The CLDR rules write «millión», «milliónur», «ein milliarð» and «milliarður»")
 IS_PLURAL = (PLURALS.format(lang="is", locales="is", rules="\"one\": \"t = 0 and i % 10 = 1 and i % 100 != 11\", other for the rest")
              + f". Málfarsbankinn, article 72373 ({IS_PAGES}/malfar-tölur.txt): \"Áttatíu og eitt (81) málverk er á sýningunni\"")
+IS_YEAR = (f"{IS_BOOK[:-1]}; the page is p. 125), § 9.9: \"The neuter gender is always used, however: … b) When denoting years\", "
+           "\"1971 nítján hundruð sjötíu og eitt\", \"1944 nítján hundruð fjörutíu og fjögur\". A year from 1100 to 1999 counts "
+           "hundreds, and a later one thousands: Tatoeba 868597 \"árið nítján hundruð og eitt\", 385013 \"árið átján hundruð og sex\", "
+           "473109 \"árið tvö þúsund og sex\". SILVER: no saved source has a year from 1000 to 1199, so 1100 is the first year in hundreds "
+           "by the pattern of the later ones")
 IS_ORDINAL = (f"{IS_BOOK}, § 9.6, p. 123: \"110. hundraðasti og tíundi\", \"120. hundrað og tuttugasti\", \"125. hundrað "
               "tuttugasti og fimmti\", \"200. tvö hundruðasti\", \"1131. eitt þúsund eitt hundrað þrítugasti og fyrsti\". "
               f"Málfarsbankinn, article 65658 ({IS_PAGES}/malfar-raðtölur.txt): \"1530. eittþúsund fimmhundruð og þrítugasti\", "
@@ -242,12 +247,15 @@ ENTRIES = {
                                    "stops at 9999")},
            "note": MASCULINE},
     "is": {"cldr": 44, "cardinal": "spellout-cardinal-masculine", "ordinal": "ordinal-masculine", "gender": CARDINALS,
-           "ordinal_gender": {gender: [f"ordinal-{gender}"] for gender in GENDERS},
+           "ordinal_gender": {gender: [f"ordinal-{gender}"] for gender in GENDERS}, "year": "year",
            "scale": ("long", "«milljarður» is 10^9 and «billjón» 10^12, the long scale"),
            "replace": {"sjó": ("sjö", f"{IS_BOOK}, p. 121: \"7 sjö\". BÍN ({IS_PAGES}/bin-sjö.txt) has «sjö» too")},
            "rulesets": cardinals(IS_CARDINAL, lambda gender: [
                ("100", f"eitt hundrað[→%rest-{gender}→];"), ("200", f"←%spellout-cardinal-neuter← hundruð[→%rest-{gender}→];"),
-               *scaled(IS_WORDS, gender), ("1000000000000000000", STOP)], ("og", IS_WORDS)) | all_genders(is_ordinals),
+               *scaled(IS_WORDS, gender), ("1000000000000000000", STOP)], ("og", IS_WORDS)) | all_genders(is_ordinals)
+           | {"year": (IS_YEAR, [("-x", "mínus →→;"), ("0", "=%spellout-cardinal-neuter=;"),
+                                 ("1100", "←%spellout-cardinal-neuter← hundruð[→%rest-neuter→];", "100"),
+                                 ("2000", "=%spellout-cardinal-neuter=;")])},
            "round": last_scaled(IS_WORDS),
            "plural": [{"category": "one", "mod10": [1], "not_mod100": [11], "source": IS_PLURAL}],
            "maximum": {"ordinal": ("999999", "The sources print no ordinal of a compound from 10^6 on, so the ordinal stops at 999999")},
