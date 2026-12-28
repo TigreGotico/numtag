@@ -477,6 +477,13 @@ In English, "score" takes a cardinal after "and".
 [('2 and a half million', '2500000')]
 ```
 
+A half with its article is singular, so a singular scale noun can follow it, where that noun takes no other count above one: sv "två och en halv miljon", nb and da "to og en halv million", de "zwei und eine halbe Million". Digits take this half up to 999: "100 000 och en halv miljon" is two numbers.
+
+```python
+>>> read("två och en halv miljon nyheter per år", "sv"), read("två och en halv miljoner", "sv")
+([('två och en halv miljon', '2500000')], [('två och en halv miljoner', '2500000')])
+```
+
 Source: maintainer ruling for the half of a scale noun, and Priberam for the half dozen:
 
 > Priberam, "dúzia": "meia dúzia": "Conjunto de seis.".
