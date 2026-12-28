@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.32a1](https://github.com/TigreGotico/numtag/tree/5.4.32a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.31a1...5.4.32a1)
+
+**Merged pull requests:**
+
+- fix: nl "drie derde landen" is 3 and 3rd, fy "yn 1954 fiifde" is 1954 and 5th [\#1132](https://github.com/TigreGotico/numtag/pull/1132) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.31a1](https://github.com/TigreGotico/numtag/tree/5.4.31a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.30a1...5.4.31a1)
@@ -756,10 +764,6 @@
 ## [4.33.3a2](https://github.com/TigreGotico/numtag/tree/4.33.3a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.3a1...4.33.3a2)
-
-**Merged pull requests:**
-
-- fix: numbers\_to\_digits keeps the half hour of a clock time [\#971](https://github.com/TigreGotico/numtag/pull/971) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
 
