@@ -792,7 +792,8 @@
    "role": "scale_numeral",
    "rank": 1,
    "plural": true,
-   "source": "Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt): \"milione\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count."
+   "after_year": true,
+   "source": "Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt): \"milione\" is in its declension table. Wiktionary (en), \"dva\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-dva.txt): \"As a vestige of the Proto-Slavic dual number, nouns following the numbers 2-4 are in genitive singular.\" A plural form needs a count. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "milioni",
@@ -871,7 +872,8 @@
    "role": "scale_numeral",
    "value": 15,
    "plural": true,
-   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form."
+   "after_year": true,
+   "source": "CLDR RBNF sr.xml (unicode_rbnf 2.5.2, scripts/cldr/sr.xml), %spellout-cardinal-masculine: \"1000000000000000: билијарду[ →→];\", \"2000000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{билијарда}few{билијарде}other{билијарди})$[ →→];\": 10^15. The case endings are those of Wiktionary (en), \"milijarda\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milijarda.txt), a noun of the same form. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "bilijardi",
@@ -954,14 +956,16 @@
    "role": "scale_numeral",
    "rank": 2,
    "plural": true,
-   "source": "Vikipedija (sr), \"Билион\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-bilion.txt): \"Билион је назив за позитиван природан број који се записује као 1.000.000.000.000\"; CLDR 48 RBNF, common/rbnf/sr_Latn.xml (knowledge/wiki/audits/numtag/lexicons/sr/pages/cldr48-rbnf-sr_Latn.xml): \"←%spellout-cardinal-masculine← bilion[ →→]\". The case endings are those of Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt), a noun of the same form."
+   "after_year": true,
+   "source": "Vikipedija (sr), \"Билион\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-bilion.txt): \"Билион је назив за позитиван природан број који се записује као 1.000.000.000.000\"; CLDR 48 RBNF, common/rbnf/sr_Latn.xml (knowledge/wiki/audits/numtag/lexicons/sr/pages/cldr48-rbnf-sr_Latn.xml): \"←%spellout-cardinal-masculine← bilion[ →→]\". The case endings are those of Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt), a noun of the same form. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "bilioni",
    "role": "scale_numeral",
    "rank": 2,
    "plural": true,
-   "source": "Vikipedija (sr), \"Билион\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-bilion.txt): \"Билион је назив за позитиван природан број који се записује као 1.000.000.000.000\"; CLDR 48 RBNF, common/rbnf/sr_Latn.xml (knowledge/wiki/audits/numtag/lexicons/sr/pages/cldr48-rbnf-sr_Latn.xml): \"←%spellout-cardinal-masculine← bilion[ →→]\". The case endings are those of Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt), a noun of the same form."
+   "after_year": true,
+   "source": "Vikipedija (sr), \"Билион\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-bilion.txt): \"Билион је назив за позитиван природан број који се записује као 1.000.000.000.000\"; CLDR 48 RBNF, common/rbnf/sr_Latn.xml (knowledge/wiki/audits/numtag/lexicons/sr/pages/cldr48-rbnf-sr_Latn.xml): \"←%spellout-cardinal-masculine← bilion[ →→]\". The case endings are those of Wiktionary (en), \"milion\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-milion.txt), a noun of the same form. It stands with no count too, as in Czech \"Tisíce diváků přišly\" (Internetová jazyková příručka, «tisíc»), so a year can stand right before it."
   },
   {
    "word": "bilionima",
