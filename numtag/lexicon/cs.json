@@ -1,5 +1,5 @@
 {
-  "format_version": 60,
+  "format_version": 61,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS cs: \"A odhaduji, že existuje, řekněme, miliarda a půl aktivních zařízení s Androidem.\", \"A neměli bychom milión a půl mrtvých v důsledku malárie.\": the half after \"a\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF cs renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Czech counts in the long scale. Internetová jazyková příručka (ÚJČ AV ČR), \"bilion\": \"milion milionů\"."},
