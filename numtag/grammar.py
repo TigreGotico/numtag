@@ -632,6 +632,8 @@ class Grammar:
                     found += [(j + 1, digits.add(value, unit.value))
                               for unit in self._readings(j, "unit") if unit.value != "0" and not unit.before_decimals
                               and (not only or unit.value in only)
+                              # vi "hăm mốt" is 21, and "bé hăm một tuần" holds 1
+                              and not (bound and unit.needs_joiner)
                               and (not case or not unit.case or case & unit.case)]
         # "soixante-dix": a ten marked so also takes a number from ten to nineteen
         for ten in self._readings(i, "ten"):
@@ -683,8 +685,10 @@ class Grammar:
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
-                 if e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
-                 or not self._vague_step(i)[0]]
+                 if (e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
+                     or not self._vague_step(i)[0])
+                 # vi "5 trăm hai mươi nghìn": the digits count the hundred, so it does not start 120000
+                 and not (e.bound and i > 0 and self.tokens[i - 1].is_digits and self._readings(i, "hundred_multiplier"))]
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)
         if self._is_word(i, self.lex.articles):
             counts.append((i + 1, "1"))
