@@ -143,6 +143,24 @@
    "value": [],
    "source": "Swedish has no such word in this lexicon."
   },
+  "percent_phrase": {
+   "value": [
+    "procent"
+   ],
+   "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"använde enbart 14 procent av algerierna\": the word after the number is the percent sign."
+  },
+  "clock_before": {
+   "value": [
+    "klockan"
+   ],
+   "source": "OPUS: \"Klockan 11.00 den 11 april\". The word before an hour and minutes written with a point makes them a time, not a decimal."
+  },
+  "clock_abbreviation": {
+   "value": [
+    "kl"
+   ],
+   "source": "OPUS GlobalVoices: \"kl. 7.00 lokal tid\". \"kl\" is short for \"klockan\". The word before an hour and minutes written with a point makes them a time, not a decimal."
+  },
   "half_unit": {
    "value": [],
    "source": "Swedish has no such word in this lexicon."

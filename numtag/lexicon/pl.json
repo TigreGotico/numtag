@@ -1,6 +1,7 @@
 {
   "format_version": 58,
   "settings": {
+    "half_of_scale": {"value": true, "source": "OPUS OpenSubtitles pl: \"Milion i pół?\": the half after \"i\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF pl renders 10^9 as \"miliard\" and 10^12 as \"bilion\": Polish counts in the long scale. Wiktionary (en), \"bilion\": \"trillion\", 10^12."},
     "group_mark": {"value": " ", "source": "CLDR common/main/pl.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/pl.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},
@@ -35,6 +36,7 @@
     "denominator_particle": {"value": [], "source": "Polish has no particle like Portuguese \"avos\"."},
     "class_noun": {"value": [], "source": "Polish names no digit class with a singular noun after a collective."},
     "digit_ending": {"value": ["stu", "sto", "tu", "cio", "ciu", "cie", "cioma", "miu", "nastu", "dno", "ro", "ch", "ech", "óch", "u", "ma"], "source": "Poradnia Językowa PWN, M. Bańko (Papers/Languages/Slavic/Polish/pwn_poradnia_6846_zapis_cyfrowy_liczebnikow.html): \"Czy można napisać 20-stu lub 20-tu?\", \"Tak pisano przed wojną, obecne przepisy jednak tego nie akceptują.\"; (Papers/Languages/Slavic/Polish/pwn_poradnia_10793_cyfrowo_slowny_zapis.html): \"1-dno , 4-ro , 2-ch , 6-cio\", \"4-ech\". The advice calls the endings wrong, and texts have them: OPUS has \"30-stu\", \"16-sto\", \"5-ma\". The advice has no \"-ciu\" or \"-miu\", and OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt) has them: \"70-ciu milionach\", \"na wysokości 8-miu kilometrów\", \"50-cioma dolarami\", \"11-cie godzin\", \"22-óch studentów\", \"17-nastu\". They are the ends of \"dziesięciu\", \"ośmiu\", \"pięćdziesięcioma\", \"jedenaście\", \"dwóch\" and \"siedemnastu\" in the same way as \"sto\", \"u\" and \"ma\"."},
+    "percent_phrase": {"value": ["procent", "procenta", "procentach", "procentami"], "source": "OPUS (Papers/Languages/opus_percent_words_after_digits.txt): \"że 34 procent wierzy w\": the word after the number is the percent sign."},
     "half_unit": {"value": [], "source": "Wiktionary (en), \"pół\": \"half\", one of two: the half is its own word before the unit, read by the half role."},
     "abbreviation": {"value": [], "source": "No Polish number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/pl.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},

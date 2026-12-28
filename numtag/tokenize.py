@@ -231,6 +231,8 @@ class Token:
     folded: str = ""
     # A digit string next to a percent or currency sign.
     measured: bool = False
+    # The side of the percent or currency sign that belongs to a digit string: "before", "after" or "" for none.
+    sign: str = ""
     # A digit string that a period makes an ordinal ("3" in "am 3. Mai").
     period_ordinal: bool = False
     # A piece of a word that the tokenizer split ("venti" and "tré" in
@@ -372,9 +374,10 @@ def _digit_token(text: str, scan: str, matches: list[re.Match], index: int, read
         or lexicon.decimal_mark != "." and _DAY_MONTH.fullmatch(latin) is not None
         and _DAY_MONTH_END.match(text, end) is not None)
     word = text[start:end]
-    return Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
-                 key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
-                 measured=_measured(text, start, end)), matches[index + 1].end() if counts else end
+    token = Token(word, start, end, True, gap, suffix, attached=glued, period_ordinal=period,
+                  key=None if latin == word and lexicon.script == DEFAULT_SCRIPT else latin,
+                  measured=_measured(text, start, end), sign=_sign_side(text, start, end, previous, lexicon))
+    return token, matches[index + 1].end() if counts else end
 
 
 def _is_count_ending(scan: str, matches: list[re.Match], index: int, latin: str, lexicon: "Lexicon") -> bool:
@@ -590,7 +593,31 @@ def _link_apostrophes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
 def _measured(text: str, start: int, end: int) -> bool:
     """A percent sign follows the digits, or a currency sign stands beside them."""
     before, after = text[:start].rstrip()[-1:], text[end:].lstrip()[:1]
-    return after != "" and after in "%٪‰" or _is_currency(after) or _is_currency(before)
+    return after != "" and after in _PERCENT or _is_currency(after) or _is_currency(before)
+
+
+_PERCENT = "%٪‰"
+_SIGN_AFTER = re.compile(r"(\s*)(\S)(\s*)(\d?)")
+
+
+def _sign_side(text: str, start: int, end: int, previous: Token | None, lexicon: "Lexicon") -> str:
+    """The side of the sign that belongs to the digits, "before" or "after", or "" for none. A sign belongs to one number:
+    to the one that it touches, "11.30 $5" and "11.30 %50"; and else to the one in front, "5 € 20.00 Uhr"."""
+    sign = text[:start].rstrip()[-1:]
+    between = text[previous.end if previous else 0:start].strip()
+    if _is_currency(sign):
+        touches = not text[start - 1].isspace() and text[:start - 1][-1:].isspace()
+        counted = previous is not None and between == sign and (
+            previous.sign == "after" if previous.is_digits else previous.norm in lexicon.readings and not touches)
+        if not counted:
+            return "before"
+    after = _SIGN_AFTER.match(text, end)
+    if after is None or not (after[2] in _PERCENT or _is_currency(after[2])):
+        return ""
+    # right after a clock word the digits are a time, and the sign is of the next digits: "um 11.30 € 5"
+    clocked = previous is not None and previous.norm in lexicon.clock_before and _is_currency(after[2])
+    of_next = after[4] and after[1] and (clocked or not after[3])
+    return "" if of_next else "after"
 
 
 # The ISO 4217 codes of the most traded currencies and of the languages of the lexicons, without the codes that are also

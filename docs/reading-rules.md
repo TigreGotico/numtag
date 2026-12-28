@@ -123,7 +123,7 @@ Where the comma marks decimals, the word for the point is no decimal marker. So 
 
 Where the group mark of the lexicon (`group_mark`) is the point, a point between digits groups thousands. A point that cannot group digits marks decimals: the group after it does not have three digits, or the number before it is 0. In every lexicon whose decimal mark is the comma, a time of day also takes a point. So an hour from 0 to 23 with minutes from 00 to 59 reads no number, and "24.00" reads none either. Three cases read as decimals instead. In Spanish the point is an accepted decimal mark, so "cuesta 3.50 pesos" reads 3.5. In every locale an hour written as a bare "0" is a decimal: "0.25" reads 0.25. In every locale a scale word or a percent phrase right after the digits makes them an amount: "1.25 Millionen" reads 1250000.
 
-They fall back to a time when a clock word of the locale stands beside the digits. The clock word can come before them ("a las", "a la", "um", "gegen", "às", "alle", "kl") or after them ("h", "Uhr", "uur"). It can also touch them ("11.30h", "14.30Uhr"). So "a las 11.30" and "um 0.30 Uhr" read no number. Other locales read a price with a point ("kostet 3.50 Euro") as no number, because they write the decimal comma. A day and a month with a period after them are a date ("24.12."), and they read no number. A decimal with that shape at the end of a sentence ("Es sind 2.5.") reads no number for the same reason.
+These cases fall back to a time when a clock word of the locale stands beside the digits. The clock word can come before them ("a las", "a la", "um", "gegen", "às", "alle", "kl") or after them ("h", "Uhr", "uur"). It can also touch them ("11.30h", "14.30Uhr"). So "a las 11.30" and "um 0.30 Uhr" read no number. A percent phrase after the digits, or a sign that belongs to them, makes them an amount, also after a clock word: "um 1.25 %" and "um 1.25 Prozent" read 1.25, and "€3.50" reads 3.5. A percent or currency sign belongs to one number. It belongs to the number that it touches, so "um 11.30 $5" reads only 5 and tr "11.30 %50" only 50. With a space on both sides it belongs to the number in front: "5 € 20.00 Uhr" reads only 5, and "3.50 € 2 Stück" reads 3.5 and 2. For digits right after a clock word, a currency sign with spaces belongs to the next number: "um 11.30 € 5" reads only 5. A range has no rule of its own: "1.25-1.50 %" reads only 1.5, and "um 14.30-16.30 € 5" reads 16.3 and 5, because the clock word stands before the first time only. Other locales read a price with a point ("kostet 3.50 Euro") as no number, because they write the decimal comma. A day and a month with a period after them are a date ("24.12."), and they read no number. A decimal with that shape at the end of a sentence ("Es sind 2.5.") reads no number for the same reason.
 
 Where the group mark is a space or a no-break space, a point before three digits reads no number: "1.500" in `fr-FR` or `fi` gives no mention. Where the decimal mark (`decimal_mark`) is the point, "1.500" reads 1.5.
 
@@ -270,7 +270,7 @@ The four sources differ in strength. European Portuguese rests on Wikipedia, "De
 
 ## Percent phrases
 
-The hundred of a percent phrase is the percent sign, not a number. The phrases are ca "per cent", fr "pour cent", it "per cento", oc "per cent", tr "yüzde" and el "τοις εκατό". The hundred is the sign after a number, after a `{slot}` that holds a number, and when the phrase stands alone. In tr the percent word comes before the number: "yüzde elli sekiz" is 58 %. The number after "yüzde" is the amount even when its word is also a noun: "yüzde yüz" is 100 at full confidence, and a lone "yüz" (also "face") keeps the homograph score. With no number before it, "per" can mean "for", and the hundred counts: "Ho he venut per cent euros."
+The hundred of a percent phrase is the percent sign, not a number. The phrases are ca "per cent", fr "pour cent", it "per cento", oc "per cent", tr "yüzde", el "τοις εκατό", pt "por cento", de "Prozent", nl, da and sv "procent", and the forms of pl and cs "procent", ru and bg "процент". The hundred is the sign after a number, after a `{slot}` that holds a number, and when the phrase stands alone. In tr the percent word comes before the number: "yüzde elli sekiz" is 58 %. The number after "yüzde" is the amount even when its word is also a noun: "yüzde yüz" is 100 at full confidence, and a lone "yüz" (also "face") keeps the homograph score. With no number before it, "per" can mean "for", and the hundred counts: "Ho he venut per cent euros."
 
 The phrase can also be the percent sign with its number missing. This holds at the end of the text or before "de", as in "Tant per cent." The word "de" may join its article ("dels", "du", "degli"). There the hundred counts with `Reason.HOMOGRAPH` and the confidence 0.4. Spanish differs: a hundred is "cien" there, and "ciento" stays in percentages and idioms only, so "por ciento" has no "for a hundred" reading. With no number before it, the phrase holds no number.
 
@@ -475,6 +475,17 @@ In English, "score" takes a cardinal after "and".
 [('Two and a half million', '2500000')]
 >>> read("The deal was worth 2 and a half million dollars.", "en")
 [('2 and a half million', '2500000')]
+```
+
+After a scale numeral the half is half of one, as in "mil e meio" and hu "egymillió és fél". With `half_of_scale` it is half of that word: sl "dva milijona in pol" is 2500000, and hr "tisuću i pol" is 1500. The languages are bg, cs, hr, kab, lt, mt, pl, sl, sr and uk, with ar, he, sw and vi.
+
+Some languages add the half with a fixed phrase (`and_a_half`): lt "su puse" and sr "i po". Before a scale word the count includes the half: "tri i po hiljade" is 3500. In sr "po" is also a preposition, so digits take "i po" up to 99 only: "3 i po sata" is 3.5 and "Фаренхајт 451 и по збиркама" is 451 (`and_a_half_digit_limit`). In id and ms the half stands right after the count with no joiner. Before a scale word digits take it up to 999, so "2003 setengah juta" is two numbers. lt "2003 su puse milijono" is two numbers too, with the limit of three digits.
+
+```python
+>>> read("Kupna cena je milijon in pol dolarjev.", "sl")
+[('milijon in pol', '1500000')]
+>>> read("27 su puse milijono", "lt"), read("6 setengah juta orang", "id")
+([('27 su puse milijono', '27500000')], [('6 setengah juta', '6500000')])
 ```
 
 A half with its article is singular, so a singular scale noun can follow it, where that noun takes no other count above one: sv "två och en halv miljon", nb and da "to og en halv million", de "zwei und eine halbe Million". Digits take this half up to 999: "100 000 och en halv miljon" is two numbers.
