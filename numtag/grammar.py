@@ -165,6 +165,8 @@ class Count:
     half_top: int = 0
     # The word for one to nine that a joiner puts after the thousands: "2" in "mil e dois".
     joined_unit: str = ""
+    # The count ends in a half with its article ("två och en halv"), so a singular noun takes it.
+    article_half: bool = False
     parts: Pieces = field(default=(), compare=False)
 
 
@@ -1077,7 +1079,7 @@ class Grammar:
             # "two and a half million", "zweieinhalb Millionen", "iki buçuk milyon"
             if value != "0":
                 found += [Count(e, Rational(value) + self._half_of(Rational(value), end), needs_multiplier=True,
-                                parts=whole + half) for half, e in self._halves_after(end)]
+                                article_half=self._has_article(half), parts=whole + half) for half, e in self._halves_after(end)]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._bound_units(i)]
         # "δυόμισι": a unit and a half in one word; "साढ़े तीन": a prefix addend and a number
         found += [count(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
@@ -1096,7 +1098,9 @@ class Grammar:
                 whole = _piece(Role.COUNT, i, end, value)
                 # only a half after a joiner or a word that adds a half ("2 buçuk milyon"): a year before "полмиллиона" is
                 # its own number
-                found += [Count(e, value + HALF, needs_multiplier=True, parts=whole + half)
+                # "100.000 och en halv miljon" is two numbers
+                found += [Count(e, value + HALF, needs_multiplier=True, parts=whole + half,
+                                article_half=len(_whole(value)) <= 3 and self._has_article(half))
                           for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER]
                           + self._phrases_at(end, self.lex.and_a_half, Role.HALF, HALF)]
             # a counted hundred noun takes digits below a thousand as it takes
@@ -1242,7 +1246,7 @@ class Grammar:
                     if count.explicit and dual:
                         continue
                     value = Rational(dual) if dual else count.value
-                    if not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
+                    if not count.article_half and not self._agrees(noun, plural, value, words=not self.tokens[i].is_digits):
                         continue
                     # "five hundred thousand and two million" is two numbers, because English has "billion".
                     # It is one where the noun takes no such unit alone: "um milhões", or a singular in ar, where the
@@ -1365,6 +1369,10 @@ class Grammar:
             found += [(_joined(i, j) + _piece(Role.HALF, j, k + 1, HALF), k + 1)
                       for _ in self._readings(k, "half")[:1]]
         return found + [(alone, i + 1) for half in self._readings(i, "half") if half.bound][:1]
+
+    def _has_article(self, half: Pieces) -> bool:
+        """The half has its article: sv "två och en halv miljon" keeps the singular noun of "en halv miljon"."""
+        return self._is_word(half[-1][1], self.lex.articles)
 
     def _half_of(self, count: Rational, end: int) -> Rational:
         """The half after a count below a thousand that ends at ``end``. Where the last word takes the next lower
