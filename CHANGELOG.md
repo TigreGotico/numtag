@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.23a2](https://github.com/TigreGotico/numtag/tree/5.4.23a2) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.23a1...5.4.23a2)
+
+**Merged pull requests:**
+
+- docs: correct the count of partly sourced fields [\#1118](https://github.com/TigreGotico/numtag/pull/1118) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.23a1](https://github.com/TigreGotico/numtag/tree/5.4.23a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.22a1...5.4.23a1)

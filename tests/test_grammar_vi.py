@@ -212,13 +212,11 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     assert sure("một phẩy năm", "vi") == [("một phẩy năm", "1.5", 1.0)]
 
 
-# Soha Tra Từ, «năm»: "nhà có năm người"; «không»: "số không". vtudien.com: «trăm», «sáu» "Trăm sáu"; «hăm» "Hăm lăm, hăm sáu"; «băm»
+# Soha Tra Từ, «năm»: "nhà có năm người"; «không»: "số không". vtudien.com: «băm»
 # "Hà Nội băm sáu phố phường"; «rưỡi» "Hai tháng rưỡi".
 @pytest.mark.parametrize("text, values", [
     pytest.param("nhà có năm người", ["5"], id="lone năm"),
     pytest.param("không", ["0"], id="lone không"),
-    pytest.param("trăm sáu", ["160"], id="trăm with no count"),
-    pytest.param("hăm sáu", ["26"], id="hăm"),
     pytest.param("băm sáu", ["36"], id="băm"),
     pytest.param("hai tháng rưỡi", ["2.5"], id="rưỡi after a noun"),
     pytest.param("3 triệu 5", ["3500000"], id="digits in the short form"),
@@ -235,6 +233,35 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+# vtudien.com, «trăm»: "Trăm hai (kng.; một trăm hai mươi, nói tắt)"; «sáu»: "Trăm sáu (kng.; sáu mươi chẵn)"; «hăm»: "Hai mươi (khi
+# sau nó có hàng đơn vị từ 1 đến 9)", "Hăm lăm, hăm sáu"
+@pytest.mark.parametrize("text, found", [
+    ("trăm hai", [("trăm hai", "120", 1.0)]), ("trăm sáu", [("trăm sáu", "160", 1.0)]), ("trăm lẻ năm", [("trăm lẻ năm", "105", 1.0)]),
+    ("trăm hai mươi người", [("trăm hai mươi", "120", 1.0)]), ("trăm hai người", [("trăm hai", "120", 0.4)]),
+    ("hăm lăm tuổi", [("hăm lăm", "25", 1.0)]), ("hăm sáu", [("hăm sáu", "26", 1.0)]), ("ngày hăm ba tháng Chạp", [("hăm ba", "23", 1.0)]),
+    # WikiMatrix
+    ("Hăm mốt Lê Lai, hăm hai Lê Lợi", [("Hăm mốt", "21", 1.0), ("hăm hai", "22", 1.0)]), ("độ hăm lăm, hăm sáu", [("hăm lăm", "25", 1.0), ("hăm sáu", "26", 1.0)]),
+    ("một trăm hăm sáu", [("một trăm hăm sáu", "126", 1.0)]), ("hai trăm sáu", [("hai trăm sáu", "260", 1.0)]),
+])
+def test_a_hundred_with_no_count_and_the_short_twenty(text, found):
+    assert sure(text, "vi") == found
+
+
+# vtudien.com: «trăm» "Bạc trăm", "Trăm mối bên lòng", "Trăm nghe không bằng một thấy"; «hăm» "Hăm giết"
+@pytest.mark.parametrize("text, values", [
+    ("trăm mối bên lòng", []), ("Trăm nghe không bằng một thấy", ["1"]), ("bạc trăm", []), ("trăm năm", []), ("cả trăm người", []),
+    ("hàng trăm hai bên đường", ["2"]), ("nhiều trăm hai mươi", ["20"]), ("5 trăm hai mươi nghìn", ["20000"]),
+    # percent before a number: "GDP giảm 2 phần trăm năm nay" is a line of TED2020
+    ("GDP giảm 2 phần trăm năm nay.", ["2"]), ("giảm 5 phần trăm mười năm qua", ["5", "10"]), ("giảm 5 phần trăm hai mươi năm qua", ["5", "20"]),
+    ("chiếm 90 phần trăm ba mươi người còn lại", ["90", "30"]), ("tăng ba phần trăm sáu tháng qua", ["3", "6"]),
+    ("tám mươi phần trăm hai mươi phần trăm", ["80", "20"]), ("đạt 5 phần trăm lẻ năm", ["5"]),
+    # vtudien.com, «hăm»: "kẻo cháu bé bị hăm" (nappy rash); «mốt»: 21 is "hăm mốt"
+    ("bé bị hăm một tuần nay", ["1"]), ("bé bị hăm ba ngày nay", ["3"]), ("bé bị hăm hai tuần rồi", ["2"]), ("nó hăm một người", ["1"]), ("mấy trăm người", []), ("hăm giết", []), ("hăm doạ ba người", ["3"]),
+])
+def test_a_great_number_and_a_threat_hold_no_hundred_and_no_twenty(text, values):
     assert [v for _, v, _ in vi(text)] == values
 
 

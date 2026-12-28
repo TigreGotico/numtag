@@ -54,8 +54,8 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 | Units | "một" to "chín" (1 to 9) without "năm" (5) | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ |
 | Units after another number word | "mốt" (1), "tư" (4), "lăm" and "nhăm" (5): "hai mươi mốt" (21), "bốn tư" (44), "năm trăm tư" (540) | CLDR 47 RBNF `vi`, `%%teen`, `%%x-ty`, Soha Tra Từ, «lăm», «mốt», «tư», vtudien.com, «nhăm» |
 | 5 in a longer number | "năm" before "mươi", "chục", "trăm" or a scale word, and beside "phẩy". "lẻ năm" and "linh năm" after a hundred or a scale word. "thứ năm" (5th) | CLDR 47 RBNF `vi`, `%spellout-cardinal`, `%%after-hundred`, vtudien.com, «trăm» |
-| Tens | "mười" (10), alone or before a unit. "mươi" and "chục" after a unit: "hai mươi" and "hai chục" (20), "một trăm hai chục" (120) | CLDR 47 RBNF `vi`: `10: mười[ →%%teen→];`, `20: ←← mươi[ →%%x-ty→];`, Soha Tra Từ, «chục» |
-| Places | "trăm" (100), "nghìn" and "ngàn" (1000), "vạn" (10^4), "triệu" (10^6), "tỷ" and "tỉ" (10^9), each after a count | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ, «nghìn», «ngàn», «vạn», «tỉ» |
+| Tens | "mười" (10), alone or before a unit. "mươi" and "chục" after a unit: "hai mươi" and "hai chục" (20), "một trăm hai chục" (120). "hăm" (20) only before a unit: "hăm sáu" (26) | CLDR 47 RBNF `vi`: `10: mười[ →%%teen→];`, `20: ←← mươi[ →%%x-ty→];`, Soha Tra Từ, «chục» |
+| Places | "trăm" (100), "nghìn" and "ngàn" (1000), "vạn" (10^4), "triệu" (10^6), "tỷ" and "tỉ" (10^9), each after a count. "trăm" before the rest of its number: "trăm sáu" (160) | CLDR 47 RBNF `vi`, `%spellout-cardinal`, Soha Tra Từ, «nghìn», «ngàn», «vạn», «tỉ» |
 | Empty places | "lẻ" and "linh" before a unit. "không trăm" after the thousands | CLDR 47 RBNF `vi`, `%%after-hundred`, `%%after-thousand-or-more`, Soha Tra Từ, «linh» |
 | Ordinals | "thứ" before a number. "thứ nhất", "thứ nhì", "thứ tư" | CLDR 47 RBNF `vi`, `%spellout-ordinal`, Soha Tra Từ, «thứ» |
 | Minus | "âm" | CLDR 47 RBNF `vi`: `-x: âm →→;`, Soha Tra Từ, «âm» |
@@ -127,7 +127,11 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 ## Limits
 
 - "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, but "năm người" (five people) gives no number. After a number, the 5 has the confidence 0.4 ("thứ ba năm giờ chiều" is Tuesday at five). Before "giờ mới" and "giờ đã", "năm" is the year: "hai năm giờ mới gặp" gives 2.
-- "trăm" and a scale word need a count: "trăm sáu" (160) gives 6. "hăm" (20) and "băm" (30) are not in the lexicon.
+- A scale word needs a count, and "trăm" needs a count or the rest of its number: "trăm sáu" is 160, and "trăm người" gives no number. "trăm năm" gives no number, because it is also a hundred years.
+- "cả trăm hai mươi người" (a full 120 people) gives 20, because "cả trăm" is a vague quantity. "trăm sáu phẩy năm" gives 106.5. "hăm hai trăm" gives 2200, and "một triệu trăm hai" gives 1000120. "5 trăm sáu" gives 6, because a digit does not count "trăm".
+- "hăm ba người" gives 23. It can also mean to threaten three people.
+- "băm" (30) is not in the lexicon, because "băm" is also "to chop": "băm hai miếng thịt" is to chop two pieces of meat. So "băm sáu" (36) gives 6.
+- "3 triệu 5" (3500000) gives 3000000 and 5, because "3 triệu 5 cái" is also 3 million for five things.
 - A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
 - "một trăm mấy" (a hundred and some) gives 100.
 - "hai mươi ba lô" is 23 lots and also 20 backpacks. It reads 23.
