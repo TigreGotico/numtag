@@ -1,6 +1,14 @@
 {
   "format_version": 59,
  "settings": {
+  "and_a_half_digit_limit": {
+   "value": 3,
+   "source": "Structural, with no outside source: four digits before \"su puse milijono\" can be a year, \"2003 su puse milijono\"."
+  },
+  "half_of_scale": {
+   "value": true,
+   "source": "OPUS lt: \"milijono su puse dolerių vertės\": \"su puse\" after a scale word is half of it."
+  },
   "scale": {
    "value": "short",
    "source": "Vikipedija (lt), \"Trilijonas\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/ltwp-trilijonas.txt): \"Lietuvoje naudojama trumpoji skalė, todėl trilijono vertė laikoma\" 10^12."
@@ -132,6 +140,12 @@
   "class_noun": {
    "value": [],
    "source": "Lithuanian names no digit class with a singular noun after a collective."
+  },
+  "and_a_half": {
+   "value": [
+    "su puse"
+   ],
+   "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Štai tas namas parduodamas jau metus už 27 su puse milijono.\", \"2010 m. rugpjūtį Makgidis pasirašė 4 su puse metų sutartį\": \"su puse\" (with a half) adds a half to the number before it."
   },
   "half_unit": {
    "value": [],

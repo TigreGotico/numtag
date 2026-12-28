@@ -520,6 +520,9 @@ class Lexicon:
     bound_ordinal_values: frozenset[str] = frozenset()
     # A half after any scale word is half of that scale ("אלף וחצי" is 1500).
     half_of_scale: bool = _setting(default=False)
+    # The most digits of a whole number that takes the words of ``and_a_half``, or 0 for no limit. Two in Serbian:
+    # "451 и по збиркама" is 451 and a preposition.
+    and_a_half_digit_limit: int = _setting(default=0)
     # A half right before a number names the half hour before that hour:
     # German "halb drei" is 2:30, so the half is no number of its own.
     clock_half: bool = _setting(default=False)

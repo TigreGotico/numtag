@@ -1,6 +1,7 @@
 {
   "format_version": 59,
   "settings": {
+    "half_of_scale": {"value": true, "source": "OPUS cs: \"A odhaduji, že existuje, řekněme, miliarda a půl aktivních zařízení s Androidem.\", \"A neměli bychom milión a půl mrtvých v důsledku malárie.\": the half after \"a\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF cs renders 10^9 as \"jedna miliarda\" and 10^12 as \"jeden bilión\": Czech counts in the long scale. Internetová jazyková příručka (ÚJČ AV ČR), \"bilion\": \"milion milionů\"."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"tisíc třetin\" is 1000/3, as \"dvě třetiny\" is 2/3."},
     "small_count_apart_counts_parts": {"value": true, "source": "Structural, with no outside source: \"tisíc dvě setiny\" is 1000 and 2/100 or 1002/100, and the two numbers are the reading that loses nothing."},
