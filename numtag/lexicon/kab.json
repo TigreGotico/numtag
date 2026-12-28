@@ -1,6 +1,7 @@
 {
   "format_version": 60,
   "settings": {
+    "half_of_scale": {"value": true, "source": "Tatoeba sentence 10728926 \"Ugar n umelyun d wezgen\" (\"more than a million and a half\"): the half after \"d\" is half of the scale word before it."},
     "scale": {
       "value": "short",
       "source": "languagesandnumbers.com, \"Counting in Kabyle\": \"amelyun [1 million]\", \"amelyar [1 billion]\": each word has one fixed value."
