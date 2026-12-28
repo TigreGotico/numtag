@@ -267,6 +267,15 @@ THATCHER = (f"Harder/Thatcher, Arabic Grammar of the Written Language, 3rd ed. (
 WRIGHT_FRACTION = (WRIGHT + ", §336 pp. 263-264: \"The fractions, from a third up to a tenth, are expressed by words of the forms فُعْل، فُعُل\", "
                    "pl. أَفْعَال; \"A half is نِصْف ... pl. أَنْصَاف. The fractions above a tenth are expressed by a circumlocution; e.g. "
                    "ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"")
+LECT_FRACTION = (
+    f"The lects that extend ar have the same singular words, as the spelling fuel writes them. Haddad & Albright, Spoken Arabic of Palestine (1927; {AR}haddad_albright1927_p22_fractions_150dpi.png "
+    "and _p23_), pp. 22-23, \"Fractional numbers\", singular: \"خُمس\" 1/5, \"سُبع\" 1/7, \"ثُمن\" 1/8, \"تُسع\" 1/9, \"عُشر\" 1/10. Ben Sedira, "
+    f"Dictionnaire français-arabe (Algerian, 1882; {AR}bensedira1882_p289_huitieme_pdf357_130dpi.png and _p156_dixieme_), p. 289 \"Huitième ... "
+    "(fractionnaire), ثُمُن thoumoun\", p. 156 \"Dixième ... (fraction), عُشُر ôchour\". Feghali, Gulf Arabic (2008; "
+    f"{AR}feghali2008_p58_fractions_pdf45_200dpi.png), printed p. 58, §2.2.5.3: \"Fractions are derived from the cardinals three to ten\", 1/5 xums, "
+    "1/7 subʕ, 1/8 θumn, 1/9 tusʕ, 1/10 ʕuʃur. Willmore, The Spoken Arabic of Egypt (1905; OCR text "
+    f"{AR}willmore1905_spoken_arabic_of_egypt_djvu.txt), §108 p. 95, has \"khums\" and \"tumn\". SILVER: no saved source writes these words for "
+    "Hijazi, Najdi, Moroccan or Tunisian")
 SILVER_FRACTION_DUAL = ("SILVER: the dual of 4 to 10 (ربعان, خمسان, ... عشران) and of a half (نصفان) and the dual \"جزءان\" follow the "
                         "dual ending -āni of Wright §308 (2) pp. 234-235 and the dual \"ثَلْثَانِ\" of Thatcher p. 228; no saved source prints them")
 SILVER_FRACTION_PART = ("SILVER, five points. (1) A part over 10 reads \"جزء من\" and the denominator in the genitive, \"ثلاثة أجزاء من عشرين\", after "
@@ -402,7 +411,7 @@ def fraction_block():
                          {"count": ".*", "ruleset": "fraction-many"}],
             "source": THATCHER + ". " + WRIGHT_FRACTION + ". A count of 1 or 2 is in the part word (\"ثلث\", \"ثلثان\"), a count of 3 to 10 "
                       "(and a count that ends in 3 to 10 after a hundred) stands before the plural (\"ثلاثة أرباع\"), and any other count before "
-                      "the singular (\"أحد عشر ربع\"). " + SILVER_FRACTION_PART + ". " + SILVER_FRACTION_DUAL}
+                      "the singular (\"أحد عشر ربع\"). " + LECT_FRACTION + ". " + SILVER_FRACTION_PART + ". " + SILVER_FRACTION_DUAL}
 
 
 rulesets = build()
