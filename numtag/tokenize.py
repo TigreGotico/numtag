@@ -816,7 +816,7 @@ def _one_digit_script(run: str, table: dict[int, str]) -> bool:
     return all(c in "0123456789" for c in digits) or all(ord(c) in table for c in digits)
 
 
-def _strip_clitic(key: str, lexicon: "Lexicon") -> str | None:
+def strip_clitic(key: str, lexicon: "Lexicon") -> str | None:
     """The number word left when a clitic prefix comes off ``key``."""
     for prefix in lexicon.script.clitic_prefixes:
         rest = key[len(prefix):]
@@ -843,10 +843,10 @@ def _split_prefixes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
         split = _joiner_split(token, lexicon)
         if split:
             joiner, rest = split
-            stripped = rest.norm if rest.norm in lexicon.number_words else _strip_clitic(rest.norm, lexicon)
+            stripped = rest.norm if rest.norm in lexicon.number_words else strip_clitic(rest.norm, lexicon)
             found += [joiner, replace(rest, key=stripped, prefix=_prefix_of(rest.norm, stripped))]
             continue
-        stripped = _strip_clitic(token.norm, lexicon)
+        stripped = strip_clitic(token.norm, lexicon)
         found.append(token if stripped is None else replace(token, key=stripped, clitic=True,
                                                             prefix=_prefix_of(token.norm, stripped)))
     return found
@@ -862,7 +862,7 @@ def _joiner_split(token: Token, lexicon: "Lexicon") -> tuple[Token, Token] | Non
         if script.fold(head) not in script.joiner_prefixes or unicodedata.category(rest[0]).startswith("M"):
             continue
         key = script.fold(rest)
-        if key in lexicon.number_words or _strip_clitic(key, lexicon):
+        if key in lexicon.number_words or strip_clitic(key, lexicon):
             middle = token.start + cut
             return (replace(token, text=head, end=middle, key=script.fold(head)),
                     Token(rest, middle, token.end, False, "", key=key, attached=True))
