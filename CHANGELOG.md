@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.27a1](https://github.com/TigreGotico/numtag/tree/5.4.27a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.26a1...5.4.27a1)
+
+**Merged pull requests:**
+
+- fix: a price keeps its million before any word: fr "3 M Euro chaque année", "€5 M/Saison" [\#1124](https://github.com/TigreGotico/numtag/pull/1124) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.26a1](https://github.com/TigreGotico/numtag/tree/5.4.26a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.25a1...5.4.26a1)
@@ -730,10 +738,6 @@
 ## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a2...4.33.3a1)
-
-**Merged pull requests:**
-
-- fix: wrong readings and writer forms in 26 languages [\#957](https://github.com/TigreGotico/numtag/pull/957) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
 
