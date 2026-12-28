@@ -604,7 +604,7 @@ _CODE_AFTER = re.compile(rf"\s?(?!Euro-\d)(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?
 # "Euro title" of "100m Euro title"
 _TWO_WORDS = re.compile(r"\s?([^\W\d_]+)\s([^\W\d_]+)")
 # the million of "$5 M", but not the first letter of "$5 M&Ms" and "$5 M & S voucher", nor the size of "$20 M/L" and "$20 M/2XL"
-_CAPITAL_M = re.compile(r"M(?![\w&'’-]|\s&\s?(?:S|Ms?|A)(?!\w)|/(?:X{0,3}[SL]|[2-9]XL)(?!\w))")
+_CAPITAL_M = re.compile(r"M(?![\w&'’-]|\s&\s?(?:X{0,3}[SL]|Ms?|A)(?!\w)|/(?:X{0,3}[SL]|[2-9]XL)(?!\w))")
 # "200 тыс." in "3 млн. 200 тыс."
 _SHORT_AFTER = re.compile(r"\.?\s\d{1,3}(?:[.,]\d+)?\s?([^\W\d_]+)")
 
