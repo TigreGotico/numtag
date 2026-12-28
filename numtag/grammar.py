@@ -1749,6 +1749,10 @@ class Grammar:
                 and not any(e.ambiguous and not (self.lex.fraction_agreement and e.plural
                                                  and self._singular_count(read[1].numerator))
                             or e.value == read[1].numerator
+                            # nl "in 2019 derde", "7 derde plaatsen": no more parts than the whole has,
+                            # but fa "264 صدم ثانیه" is a lap time of 2.64 seconds
+                            or e.invariant and self._readings(read[0], "ordinal") and _less(Rational(e.value), read[1])
+                            and _less(Rational(e.value), Rational("100"))
                             or e.plural and self.lex.ordinal_form_part_takes_no_digits
                             and (self._readings(read[0], "ordinal") or self._readings(read[0], "ordinal_scale"))
                             for e in self._readings(read[0], "denominator"))):
