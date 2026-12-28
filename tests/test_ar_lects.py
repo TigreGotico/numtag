@@ -317,3 +317,8 @@ def test_attributive_is_a_name_of_the_levantine_cardinal():
 ])
 def test_the_tags_that_each_lexicon_answers_to(lexicon, tags):
     assert {tag: lexicon_name(tag) for tag in tags} == dict.fromkeys(tags, lexicon)
+
+
+@pytest.mark.parametrize("value,lang,name,words", [("2", "lb", "older", "zwou"), ("21", "cy", "vigesimal", "dau ddeg un")])
+def test_a_variant_that_the_feminine_lacks_gives_the_standard_words(value, lang, name, words):
+    assert spell(value, lang, gender="feminine", variant=name, first=True)[0].text == words
