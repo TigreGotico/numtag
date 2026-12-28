@@ -1,5 +1,5 @@
 {
-  "format_version": 60,
+  "format_version": 61,
   "settings": {
     "scale": {"value": "short", "source": "EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_triljon.html), \"triljon\", sense 1: \"tuhat miljardit (10 12 )\", and its note: \"Arv 10 12 on eesti keeles triljon\"; EKSS 2009 (Papers/Languages/Uralic/Estonian/eki_ekss_biljard.html), \"biljard\": \"10 15 Soomes, Saksamaal ja Suurbritannias; Eestis kvadriljon\": the words of 10^12 and 10^15 are the short-scale words. CLDR 48 RBNF et %spellout-cardinal disagrees, \"üks biljon\" for 10^12: EKI ühendsõnastik 2026 (Sõnaveeb, Papers/Languages/Uralic/Estonian/eki_sonaveeb_biljon.html), \"biljon\" marks that sense as \"vananenud\"."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. Rehemaa, Arvukirjutus (EKI, 2020) p. 45 and EKK 2020 O 43 p. 103 write the count and the part word apart, \"kakskümmend viis nelja tuhande seitsmesaja kolmekümne kaheksandikku\"; numtag issues 774 and 816 give the counts zero and 1001."},
