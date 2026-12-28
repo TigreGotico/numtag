@@ -201,12 +201,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 55, 0, "56", None):
+        for version in (25, 56, 0, "57", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 56"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 57"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_required_key_is_refused_by_name(self):
@@ -310,6 +310,13 @@ class TestVersion(unittest.TestCase):
         data["words"]["fraction_alone_before"]["value"] = []
         Variants(self).write("nl-BE", data)
         self.assertEqual([m.value for m in numtag.tag_numbers(text, "nl-BE")], ["26/3"])
+
+    def test_whole_fraction_before_keeps_the_whole_fraction(self):
+        self.assertEqual([m.value for m in numtag.tag_numbers("drie derde plus twee", "nl")], ["1", "2"])
+        data = _file("nl")
+        data["words"]["whole_fraction_before"]["value"] = ["van"]
+        Variants(self).write("nl-SR", data)
+        self.assertEqual([m.value for m in numtag.tag_numbers("drie derde plus twee", "nl-SR")], ["3", "3", "2"])
 
     def test_a_variant_name_is_a_list_of_lower_case_words(self):
         for bad in ([], ["Joined"], "joined", ["two words"]):

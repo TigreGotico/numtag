@@ -1,5 +1,5 @@
 {
-  "format_version": 56,
+  "format_version": 57,
  "settings": {
   "scale": {
    "value": "long",
@@ -162,6 +162,10 @@
   "fraction_alone_before": {
    "value": ["van"],
    "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction gives an amount \"ten opzichte van een geheel\", and \"van\" names that whole after a fraction that stands alone: \"Drie vierde van de leden stemde voor.\", \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\" The page shows \"van\" behind no mixed number, and it sets a mixed number \"in zijn geheel vóór het substantief waar het bij hoort\"."
+  },
+  "whole_fraction_before": {
+   "value": ["van", "ervan", "daarvan", "hiervan", "waarvan", "deel", "delen", "gedeelte", "maat", "is", "zijn", "was", "wordt", "maakt", "gelijk", "plus", "min", "minus", "en", "of", "maal", "keer", "gedeeld", "door", "als", "dan", "hetzelfde", "met", "in", "tot", "naar", "bij", "op"],
+   "source": "Words that are no counted noun, so \"drie derde\" before one of them is a whole and not three third things: e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt) for \"van\", OPUS (Papers/Languages/Germanic/Dutch/opus_count_equal_to_the_parts_nl.txt) for \"twee derde deel\" and \"vier vierde delen\", and Wiktionary (Papers/Languages/Germanic/Dutch/enwikt_nl_words_after_a_fraction.txt) for the words of arithmetic: \"Twee plus twee is vier\", \"Twaalf min drie is negen\", \"keer\", \"maal\". \"maat\" and \"keer\" are singular, and a counted noun after \"drie\" is plural (\"maten\", \"keren\"). SILVER: no saved text has a whole fraction before the other words."
   },
   "fraction_of": {
    "value": [],
