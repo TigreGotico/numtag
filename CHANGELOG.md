@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.31a1](https://github.com/TigreGotico/numtag/tree/5.4.31a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.30a1...5.4.31a1)
+
+**Merged pull requests:**
+
+- fix: digits before a scale word are an amount \("4.29 milyon" is 4290000\), and "2 buçuk milyon" is 2500000 [\#1131](https://github.com/TigreGotico/numtag/pull/1131) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.30a1](https://github.com/TigreGotico/numtag/tree/5.4.30a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.29a1...5.4.30a1)
@@ -723,10 +731,6 @@
 ## [4.34.1a1](https://github.com/TigreGotico/numtag/tree/4.34.1a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.0a2...4.34.1a1)
-
-**Merged pull requests:**
-
-- fix: number words of uk, mwl, pt, it and es follow their printed sources [\#970](https://github.com/TigreGotico/numtag/pull/970) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.34.0a2](https://github.com/TigreGotico/numtag/tree/4.34.0a2) (2026-12-24)
 
