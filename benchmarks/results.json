@@ -15,6 +15,10 @@
   "rows": 176,
   "rows_right": 176
  },
+ "be": {
+  "rows": 181,
+  "rows_right": 181
+ },
  "bg": {
   "rows": 163,
   "rows_right": 163
@@ -138,6 +142,10 @@
  "lv": {
   "rows": 191,
   "rows_right": 189
+ },
+ "mk": {
+  "rows": 164,
+  "rows_right": 164
  },
  "ms": {
   "rows": 162,

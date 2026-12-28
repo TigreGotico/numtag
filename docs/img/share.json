@@ -246,6 +246,13 @@
    "leader": false
   },
   {
+   "lang": "mk",
+   "rows": 164,
+   "rows_right": 164,
+   "share": 100.0,
+   "leader": false
+  },
+  {
    "lang": "ro",
    "rows": 164,
    "rows_right": 164,
@@ -319,6 +326,13 @@
    "lang": "nb",
    "rows": 178,
    "rows_right": 178,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "be",
+   "rows": 181,
+   "rows_right": 181,
    "share": 100.0,
    "leader": false
   },
