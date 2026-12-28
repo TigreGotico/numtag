@@ -113,7 +113,17 @@ def test_digits_count_a_short_part_word(text, expected):
     assert read(text) == expected
 
 
+@pytest.mark.parametrize("text, lang, count, ordinal, value", [
+    ("artikel 5 derde lid", "nl", "5", "derde", "3"), ("Hij werd in 2019 derde", "nl", "2019", "derde", "3"),
+    ("op 20 derde", "nl", "20", "derde", "3"), ("met 7 derde plaatsen", "nl", "7", "derde", "3"),
+    ("Hij werd in 2014 zevende in de koers", "nl", "2014", "zevende", "7"), ("In 2011 vierde men feest", "nl", "2011", "vierde", "4"),
+    ("در سال 2019 سوم شد", "fa", "2019", "سوم", "3"),
+])
+def test_digits_above_the_parts_of_a_whole_count_no_parts(text, lang, count, ordinal, value):
+    assert [(m.text, m.value, m.kind.value) for m in tag_numbers(text, lang)] == [(count, count, "cardinal"), (ordinal, value, "ordinal")]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1054")
-@pytest.mark.parametrize("text, values", [("artikel 5 derde lid", ["5", "3"]), ("Hij werd in 2019 derde", ["2019", "3"])])
-def test_digits_before_a_short_ordinal(text, values):
+@pytest.mark.parametrize("text, values", [("hoofdstuk 3 vierde alinea", ["3", "4"]), ("als 100 duizendste bezoeker", ["100000"])])
+def test_a_small_count_in_digits_before_an_ordinal(text, values):
     assert [v for _, v, _ in read(text)] == values
