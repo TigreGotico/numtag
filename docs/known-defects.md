@@ -637,6 +637,8 @@ The rows of each table are in the order of their input.
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
+| [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `Бабилон 5 и по улози` | `['5']` | `['5.5'] from [('5 и по', '5.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
+| [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `формуле 1 и по томе` | `['1']` | `['1.5'] from [('1 и по', '1.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
 
 ### sw
 
