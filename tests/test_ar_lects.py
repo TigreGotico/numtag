@@ -132,10 +132,12 @@ def test_a_hijazi_number_that_the_two_columns_write_alike_has_no_colloquial_spel
 
 
 @pytest.mark.parametrize("lect", TABLES)
-def test_a_lect_writes_one_part_with_the_words_of_ar(lect):
+def test_the_one_word_part_of_a_lect_is_the_spelling_named_fuel(lect):
     # Haddad & Albright 1927, pp. 22-23: «خُمس», «سُبع», «ثُمن», «تُسع», «عُشر»; Ben Sedira 1882, pp. 156 and 289: «عُشُر», «ثُمُن»;
     # Feghali 2008, p. 58: xums, subʕ, θumn, tusʕ, ʕuʃur
-    assert [spell(f"1/{n}", lect)[0].text for n in (5, 7, 8, 9, 10)] == ["خمس", "سبع", "ثمن", "تسع", "عشر"]
+    parts = {n: spell(f"1/{n}", lect, variant="fuel") for n in (5, 7, 8, 9, 10)}
+    assert [[s.text for s in found] for found in parts.values()] == [["خمس"], ["سبع"], ["ثمن"], ["تسع"], ["عشر"]]
+    assert spell("1/5", lect)[0].text == "جزء من خمسة"
 
 
 def test_only_a_hijazi_number_with_a_teen_has_an_emphatic_spelling():

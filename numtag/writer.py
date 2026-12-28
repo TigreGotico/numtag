@@ -836,7 +836,7 @@ def _late_names(writer: Writer) -> frozenset[str]:
 
 
 def _named_fraction_forms(writer: Writer, value: str) -> list[tuple[str, str]]:
-    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the part word, the first spelling too."""
+    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the part word."""
     named = writer.fraction.get("variant_named", {})
     top, _, bottom = value.partition("/")
     if not (named and _is_digits(top) and _is_digits(bottom)):

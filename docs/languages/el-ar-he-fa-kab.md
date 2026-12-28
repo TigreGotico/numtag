@@ -341,17 +341,15 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 
 ## Arabic: one part of three to ten
 
-The writer gives one part of 3 to 10 with its part word: "ثلث", "ربع", "خمس", "سدس", "سبع", "ثمن", "تسع" and "عشر". A count of 2 is the dual, and a count of 3 to 10 stands before the plural. The lects write the same words.
-
-Without vowel marks "خمس", "سبع", "تسع" and "عشر" are also the numbers 5, 7, 9 and 10 before a feminine noun, and "ثمن" is also "price". The reader takes the number, and it reads no number in "ثمن". The variant `phrase` gives a spelling with one meaning only, which the reader reads as the fraction. The dual and the plural also have one meaning only.
+The writer gives one part of 3, 4 and 6 with its part word: "ثلث", "ربع" and "سدس". The part words of 5, 7, 8, 9 and 10 are "خمس", "سبع", "ثمن", "تسع" and "عشر". Without vowel marks these are also the numbers 5, 7, 9 and 10 before a feminine noun, and "price". So the first spelling is a phrase with one meaning only, and the part word is the variant `fuel`. The reader takes "عشر" for the number 10, and it reads no number in "ثمن". The dual and the plural have one meaning only, so the writer uses them for a larger count. The lects do the same.
 
 ```python
->>> [spell(f, 'ar')[0].text for f in ('1/5', '1/8', '1/10', '2/5', '7/8', '3/10')]
-['خمس', 'ثمن', 'عشر', 'خمسان', 'سبعة أثمان', 'ثلاثة أعشار']
->>> read('عشر', 'ar'), read('ثمن', 'ar'), read('ثلاثة أعشار', 'ar')
-([('عشر', '10')], [], [('ثلاثة أعشار', '0.3')])
->>> spell('1/10', 'ar', variant='phrase')[0].text, read('جزء من عشرة', 'ar')
-('جزء من عشرة', [('جزء من عشرة', '0.1')])
+>>> [spell(f, 'ar')[0].text for f in ('1/3', '1/5', '1/10', '2/5', '7/8', '3/10')]
+['ثلث', 'جزء من خمسة', 'جزء من عشرة', 'خمسان', 'سبعة أثمان', 'ثلاثة أعشار']
+>>> [spell(f, 'ar', variant='fuel')[0].text for f in ('1/5', '1/8', '1/10')]
+['خمس', 'ثمن', 'عشر']
+>>> read('جزء من عشرة', 'ar'), read('عشر', 'ar'), read('ثمن', 'ar')
+([('جزء من عشرة', '0.1')], [('عشر', '10')], [])
 ```
 
 > Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896), §336 pp. 263-264: "The fractions, from a third up to a tenth, are expressed by words of the forms فُعْل، فُعُل".

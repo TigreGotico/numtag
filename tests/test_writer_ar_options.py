@@ -86,7 +86,7 @@ def test_each_spelling_of_a_tuple_holds_every_name_that_the_number_has():
 
 
 @pytest.mark.parametrize("value", ["45", "500", "2300", "2000000000300", "2.5", "-17", "3/4"])
-@pytest.mark.parametrize("name", ["joined", "alif", "yaa", "fuel", "phrase"])
+@pytest.mark.parametrize("name", ["joined", "alif", "yaa", "fuel"])
 def test_a_tuple_of_one_name_is_the_name(value, name):
     assert spell(value, "ar", variant=(name,)) == spell(value, "ar", variant=name)
     assert spell(value, "ar", variant=(name,), first=True) == spell(value, "ar", variant=name, first=True)

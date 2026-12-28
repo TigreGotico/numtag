@@ -268,7 +268,7 @@ WRIGHT_FRACTION = (WRIGHT + ", §336 pp. 263-264: \"The fractions, from a third 
                    "pl. أَفْعَال; \"A half is نِصْف ... pl. أَنْصَاف. The fractions above a tenth are expressed by a circumlocution; e.g. "
                    "ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا three parts out of twenty\"")
 LECT_FRACTION = (
-    f"The lects that extend ar write the same singular words. Haddad & Albright, Spoken Arabic of Palestine (1927; {AR}haddad_albright1927_p22_fractions_150dpi.png "
+    f"The lects that extend ar have the same singular words, as the spelling fuel writes them. Haddad & Albright, Spoken Arabic of Palestine (1927; {AR}haddad_albright1927_p22_fractions_150dpi.png "
     "and _p23_), pp. 22-23, \"Fractional numbers\", singular: \"خُمس\" 1/5, \"سُبع\" 1/7, \"ثُمن\" 1/8, \"تُسع\" 1/9, \"عُشر\" 1/10. Ben Sedira, "
     f"Dictionnaire français-arabe (Algerian, 1882; {AR}bensedira1882_p289_huitieme_pdf357_130dpi.png and _p156_dixieme_), p. 289 \"Huitième ... "
     "(fractionnaire), ثُمُن thoumoun\", p. 156 \"Dixième ... (fraction), عُشُر ôchour\". Feghali, Gulf Arabic (2008; "
@@ -279,11 +279,11 @@ LECT_FRACTION = (
 SILVER_FRACTION_DUAL = ("SILVER: the dual of 4 to 10 (ربعان, خمسان, ... عشران) and of a half (نصفان) and the dual \"جزءان\" follow the "
                         "dual ending -āni of Wright §308 (2) pp. 234-235 and the dual \"ثَلْثَانِ\" of Thatcher p. 228; no saved source prints them")
 SILVER_FRACTION_PART = ("SILVER, five points. (1) A part over 10 reads \"جزء من\" and the denominator in the genitive, \"ثلاثة أجزاء من عشرين\", after "
-                        "Wright's \"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" without the closing \"جزءا\". (2) The same phrase is "
-                        "the later spelling, named phrase, of one part of 5, 7, 8, 9 and 10 (\"جزء من خمسة\"), and it writes these parts after a "
-                        "count of 11 or more (\"أحد عشر جزء من خمسة\"). No saved source does so: Wright §336 pp. 263-264 uses the فُعْل words "
-                        "up to a tenth. Unvocalised, \"خمس\", \"سبع\", \"تسع\" and \"عشر\" are also the cardinals 5, 7, 9 and 10 and \"ثمن\" is "
-                        "also \"price\", so the reader does not read the part word alone as the fraction, and it reads the phrase. (3) The plural \"أجزاء\" and the plural "
+                        "Wright's \"ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا\" without the closing \"جزءا\". (2) The same phrase also writes a part "
+                        "of 5, 7, 8, 9 and 10 (\"جزء من خمسة\"), which no saved source does: Wright §336 pp. 263-264 uses the فُعْل words up to a "
+                        "tenth and keeps the circumlocution for fractions above a tenth. The phrase is first because, unvocalised, \"خمس\", "
+                        "\"سبع\", \"تسع\" and \"عشر\" are the cardinals 5, 7, 9 and 10 and \"ثمن\" is also \"price\", so the reader does not "
+                        "read the bare word as the fraction; the bare word is the later spelling named fuel. (3) The plural \"أجزاء\" and the plural "
                         "part words after a count of 3 to 10, and the singular after 11 and more, follow the rule of Wright §319 and §326 that a "
                         "counted noun is plural after 3 to 10 and singular after 11; no saved source prints a counted part word above 10. "
                         "(4) The plural after a count that ends in 3 to 10 above a hundred (\"مئة وثلاثة أخماس\") extends that rule. (5) A half "
@@ -297,9 +297,9 @@ def fraction_rulesets():
     for label, k, source in (("one", 0, "the singular"), ("dual", 1, "the dual"), ("plural", 2, "the plural"), ("many", 0, "the singular")):
         part = ("جزء", "جزءان", "أجزاء")[k]
         phrase = f"{part} من =%cardinal-m-o="
-        # After a count, the unvocalised singular of 5, 7, 9 and 10 is a second cardinal (خمس) and that of 8 is the noun "price" (ثمن).
+        # Unvocalised, the singular of 5, 7, 9 and 10 is the cardinal (خمس) and that of 8 is the noun "price" (ثمن): the phrase.
         # A half is no noun that a count of 11 or more can stand before: the reader takes "نصف" after a count as a mixed number.
-        phrased = {2, *HOMOGRAPH_PARTS} if label == "many" else ()
+        phrased = {*(HOMOGRAPH_PARTS if k == 0 else ()), *((2,) if label == "many" else ())}
         rules = [R(n, phrase if n in phrased else words[k]) for n, words in FRACTION_NOUNS.items()] + [R(11, phrase)]
         rs[f"fraction-{label}"] = {"source": THATCHER + ". " + WRIGHT_FRACTION + ". This rule set holds " + source
                                    + " of the part word of each denominator from 2 to 10 and, from 11, \"" + part + " من\" and the denominator "
@@ -397,17 +397,14 @@ def forms(rs):
     return {"cardinal": cardinal, "ordinal": ordinal}
 
 
-# The فُعْل words that are also a cardinal or a noun, under the name of the pattern, and the phrase that is no homograph.
-# The fuel word is the first spelling, so the name fuel gives the spellings of the call with no variant.
-VARIANT_NAMED = {"fuel": {f"1/{n}": [FRACTION_NOUNS[n][0]] for n in HOMOGRAPH_PARTS},
-                 "phrase": {"1/5": ["جزء من خمسة"], "1/7": ["جزء من سبعة"], "1/8": ["جزء من ثمانية"], "1/9": ["جزء من تسعة"],
-                            "1/10": ["جزء من عشرة"]}}
+# The فُعْل words of the parts that the phrase writes first; the variant name is the pattern.
+FUEL_FORMS = {"1/5": ["خمس"], "1/7": ["سبع"], "1/8": ["ثمن"], "1/9": ["تسع"], "1/10": ["عشر"]}
 FRACTION_PLURAL_COUNT = r"[3-9]|10|\d*(?:0[3-9]|10)"
 
 
 def fraction_block():
     return {"mixed": False, "limit": 10, "named": {}, "denominator": "{cardinal}", "single": "{denominator}",
-            "variant_named": VARIANT_NAMED,
+            "variant_named": {"fuel": FUEL_FORMS},
             "by_count": [{"count": "1", "ruleset": "fraction-one", "bare": True},
                          {"count": "2", "ruleset": "fraction-dual", "bare": True},
                          {"count": FRACTION_PLURAL_COUNT, "ruleset": "fraction-plural"},
