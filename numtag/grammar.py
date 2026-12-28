@@ -1384,6 +1384,16 @@ class Grammar:
                 return Rational("50")
         return HALF
 
+    def _after_counted_unit(self, i: int) -> bool:
+        """A count and a unit of ``units_before_half`` stand before ``i``: vi "hai tháng" before "rưỡi". A cued word
+        counts where its cue or a joiner makes it a number: vi "năm tuần", "một trăm lẻ năm ngày"."""
+        if i < 2 or not self._is_word(i - 1, self.lex.units_before_half):
+            return False
+        count, entries = self.tokens[i - 2], self._readings(i - 2, "unit")
+        if any(e.cued for e in entries) and not self._is_word(i - 3, self.lex.joiners):
+            return self.lex.cue(entries, self.tokens[i - 3] if i > 2 else None, self.tokens[i - 1]) == "number"
+        return count.is_digits or any(e.role != "half" for e in self.lex.readings.get(count.norm, ()))
+
     def _lone_half(self, i: int) -> tuple[Pieces, int] | None:
         """Parts and end of "e meia" / "and a half" / "einhalb" at ``i`` when
         no number word follows."""
@@ -2227,7 +2237,7 @@ class Grammar:
     def half_numbers(self, i: int) -> list[Parse]:
         """"meia dúzia" and "meia dúzia de milhar", "dúzia e meia", and a
         half alone."""
-        halves = [half for half in self._readings(i, "half") if not half.bound]
+        halves = [half for half in self._readings(i, "half") if not half.bound or self._after_counted_unit(i)]
         half_part = _piece(Role.HALF, i, i + 1, HALF)
         clock = self.lex.clock_half and self.starts_number(i + 1)
         found = [] if clock else [Parse(i + 1, HALF, ambiguous=half.ambiguous, parts=half_part) for half in halves]

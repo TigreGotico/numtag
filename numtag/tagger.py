@@ -185,17 +185,19 @@ def tag_mixed_measures(text: str, lang: str) -> list[MixedMeasure]:
 
     "due centimetri e mezzo" is one measure of 2.5. Exactly two words stand
     between the two mentions of ``tag_numbers``: the unit and a joiner of the
-    language. The whole number is a cardinal that is not negative.
+    language. A unit of ``units_before_half`` needs no joiner: vi "hai tháng
+    rưỡi" is 2.5. The whole number is a cardinal that is not negative.
     """
-    joiners = load(lexicon_name(lang)).joiners
+    lexicon = load(lexicon_name(lang))
     mentions = tag_numbers(text, lang)
     measures = []
     for whole, part in zip(mentions, mentions[1:]):
         between = text[whole.char_span[1]:part.char_span[0]]
         words = between.split(" ")
         if (whole.kind is not Kind.CARDINAL or not whole.value.isdigit() or part.kind is not Kind.FRACTION
-                or "-" in part.value or len(words) != 4 or words[0] or words[3] or not words[1].isalpha()
-                or words[2].casefold() not in joiners):
+                or "-" in part.value or len(words) not in (3, 4) or words[0] or words[-1] or not words[1].isalpha()
+                or (words[2].casefold() not in lexicon.joiners if len(words) == 4
+                    else words[1].casefold() not in lexicon.units_before_half)):
             continue
         fraction = Rational.from_value(part.value)
         if digits.compare(fraction.numerator, fraction.denominator) >= 0:  # the part is one or more
