@@ -543,17 +543,15 @@ class Grammar:
                 and (other := re.fullmatch(rf"([0-9]+){re.escape(mark)}([0-9]{{1,2}})", text)):
             return end, Rational.from_decimal(other[1], other[2]), True
         if not match:
-            # where the comma marks decimals, a point that cannot group digits
-            # marks them: "1.5", "3.14159", "0.500". A time of day also takes
-            # the point, so an hour and minutes ("14.30") read no number.
-            # Spanish reads them as a decimal, and so does any locale for an
-            # hour of "0" ("0.25") and before a scale word ("1.25 Millionen"),
-            # unless a clock word stands beside them. A percent sign, a
-            # percent phrase or a currency sign always makes an amount: "um 1.25 %".
+            # Where the comma marks decimals, a point that cannot group digits marks them: "1.5", "3.14159", "0.500".
+            # An hour and minutes with a point ("14.30") are a time and read no number.
+            # They are an amount with their own sign or a percent phrase: "um 1.25 %".
+            # With no clock word beside them, they are one in Spanish, with an hour of "0" ("0.25") and before a scale
+            # word ("1.25 Millionen").
             point = re.fullmatch(r"(0|[1-9][0-9]*)\.([0-9]+)", text) if self.lex.decimal_mark != "." else None
             if point is None or (re.fullmatch(r"[1-9][0-9]{0,2}", point[1]) and len(point[2]) == 3):
                 return None
-            amount = token.measured or any(self._is_phrase(end, p) for p in self.lex.percent_phrases)
+            amount = token.sign or any(self._is_phrase(end, p) for p in self.lex.percent_phrases)
             if not amount and re.fullmatch(r"(?:1?[0-9]|2[0-3])\.[0-5][0-9]|24\.00", text):
                 clocked = (i > 0 and self.tokens[i - 1].norm in self.lex.clock_before) \
                     or (end < len(self.tokens) and self.tokens[end].norm in self.lex.clock_after)

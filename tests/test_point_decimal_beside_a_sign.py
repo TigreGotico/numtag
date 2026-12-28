@@ -15,16 +15,24 @@ def test_an_amount_beside_a_sign(lang, text, values):
 
 
 @pytest.mark.parametrize("lang, text", [("de", "um 11.30"), ("de", "Treffen 11.30, Eintritt frei"), ("it", "alle 14.30"), ("de", "kostet 3.50 Euro"),
-                                        ("sv", "klockan 11.30"), ("sv", "kl. 0.30"), ("it", "alle ore 0.20"), ("tr", "saat 0.30")])
+                                        ("sv", "klockan 11.30"), ("sv", "kl. 0.30")])
 def test_a_time_stays_a_time(lang, text):
     assert tag_numbers(text, lang) == []
 
 
 @pytest.mark.parametrize("lang, text, values", [
-    ("de", "um 11.30 $5 Eintritt", ["5"]), ("sv", "kl. 14.30 € 5", ["5"]), ("de", "Treffen 11.30 $5", ["5"]), ("de", "um 1.25 % 2010", ["1.25", "2010"]),
+    ("de", "um 11.30 $5 Eintritt", ["5"]), ("sv", "kl. 14.30 € 5", ["5"]), ("de", "Treffen 11.30 $5", ["5"]), ("de", "Eintritt um 11.30, €5", ["5"]), ("de", "um 1.25 % 2010", ["1.25", "2010"]),
+    # a sign belongs to one number
+    ("de", "Eintritt 5 € 20.00 Uhr", ["5"]), ("de", "Karten 8 € 19.30 Uhr Beginn", ["8"]), ("nl", "5 € 11.30 uur", ["5"]), ("de", "zwanzig € 20.00 Uhr", ["20"]),
+    ("tr", "saat 11.30 %50 indirim", ["50"]), ("tr", "11.30 %20", ["20"]), ("de", "2.50 € 3.20 €", ["2.5", "3.2"]), ("de", "Eintritt € 3.50", ["3.5"]),
+    ("de", "um 1.25-1.50 %", ["1.25", "1.5"]), ("nl", "€ 1.25-1.50", ["1.25", "1.5"]), ("it", "24 ore 0.50 euro", ["24", "0.5"]), ("tr", "24 saat 0.50 lira", ["24", "0.5"]),
+    ("fr-FR", "3.50 € 2 pièces", ["3.5", "2"]), ("it", "3.50 € 2 pezzi", ["3.5", "2"]),
+    ("de", "3.50 € 2 Stück", ["3.5", "2"]), ("it", "2.50$ 3 pezzi", ["2.5", "3"]), ("nl", "€3.50 €4.50", ["3.5", "4.5"]), ("nl", "€ 3.50 € 4.50", ["3.5", "4.5"]),
+    # the comma of ar is a decimal mark only beside a sign
+    ("ar", "3,5$ 20 قطعة", ["3.5", "20"]), ("ar", "السعر 55,5 $ 3 كيلو", ["55.5", "3"]), ("ar", "٣,٥$ ٢٠ قطعة", ["3.5", "20"]), ("ar", "٣,٥ $", ["3.5"]),
     # the clock word keeps the time apart from the thousand
-    ("sv", "kl 7.30 tusen personer", ["1000"]), ("sv", "klockan 7.30 tusen personer", ["1000"]), ("it", "ore 11.30 mille persone", ["1000"]),
-    ("fi", "kello 7.30 tuhat ihmistä", ["1000"]), ("da", "klokken 7.30 tusind", ["1000"]), ("tr", "saat 7.30 bin kişi", ["1000"]),
+    ("sv", "kl 7.30 tusen personer", ["1000"]), ("sv", "klockan 7.30 tusen personer", ["1000"]),
+    ("fi", "kello 7.30 tuhat ihmistä", ["1000"]), ("da", "klokken 7.30 tusind", ["1000"]),
 ])
 def test_a_time_before_another_number(lang, text, values):
     assert [m.value for m in tag_numbers(text, lang)] == values

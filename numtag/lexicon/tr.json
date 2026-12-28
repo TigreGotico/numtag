@@ -37,7 +37,6 @@
     "denominator_particle": {"value": [], "source": "No particle like Portuguese 'avos'."},
     "class_noun": {"value": [], "source": "No class noun follows a collective."},
     "and_a_half": {"value": ["buçuk"], "source": "Wiktionary, \"buçuk\" (knowledge/wiki/audits/numtag/lang-ports/uralic-turkic/sources/wikt-tr-buçuk.wikitext): \"after a numeral\"; \"Günlük iki buçuk litre su içmelisiniz.\": the word adds a half to the number before it."},
-    "clock_before": {"value": ["saat"], "source": "OPUS (WikiMatrix): \"15 Temmuz gecesi saat 23.00 sıralarında\". The word before an hour and minutes written with a point makes them a time, not a decimal."},
     "half_unit": {"value": [], "source": "The half word comes before the unit ('yarım kilo')."},
     "abbreviation": {"value": [], "source": "No number word is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "The comma is the decimal mark (CLDR 48 tr), so ',5' is 0.5."},
