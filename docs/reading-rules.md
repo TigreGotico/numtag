@@ -537,6 +537,21 @@ A full scale word reads the same with and without the space between it and the d
 [('5', '5')]
 ```
 
+## A Turkish scale word with "-lik"
+
+The Turkish suffix "-lik" ("-lık", "-luk") makes an adjective from a count and a scale word: "5 milyonluk satış" is a sale of 5 million. The adjective reads as its scale word, with the count before it. Alone it has a second meaning, such as a banknote, so it has a low score.
+
+```python
+>>> read("5 milyonluk satış rakamına ulaştı.", "tr")
+[('5 milyonluk', '5000000')]
+>>> read("Beş yüz milyarlık bütçe.", "tr")
+[('Beş yüz milyarlık', '500000000000')]
+```
+
+> TDK Güncel Türkçe Sözlük, "milyarlık": "Niceliği milyarla ölçülen", with the example "Beş yüz milyarlık bütçe."
+
+"yüzlük" is no such word here, because it is mostly a noun: a banknote, or a score of a hundred in snooker. The case forms ("yirmi binliği") are nouns too, and they do not read.
+
 ## A fraction of a scale word
 
 A fraction word, "de" or "of", and a singular scale noun make that part of the scale noun. "um quarto de milhão" is a quarter of 1000000, so it is one number, 250000. The article of the scale word may stand before it. A part that is no whole number reads as a fraction. "um quarto" alone keeps the low score of a word with a second meaning (a room), but before "de milhão" it is sure.
