@@ -67,7 +67,7 @@ Four rules depend on the lexicon of the language:
 | Key of the lexicon | Effect | Example | Languages |
 |---|---|---|---|
 | `fraction_words_kept` | The counts of a fraction go in digits, and the fraction words stay | pt "dois e meio" is "2 e meio" | Portuguese |
-| `half_hour` | A fraction that ends in one of these words keeps its words, so a clock time keeps its half hour. The word alone also stays | fr "cinq heures et demie" is "5 heures et demie" | Aragonese, Asturian, Catalan, French, Galician, Italian, Occitan, Spanish and Swahili |
+| `half_hour` | A fraction that ends in one of these words keeps its words, so a clock time keeps its half hour. The word alone also stays | fr "cinq heures et demie" is "5 heures et demie" | Aragonese, Asturian, Catalan, French, Galician, Italian, Occitan, Spanish, Swahili and Vietnamese |
 | `clock_colon_after` | A time with a point before one of these words is written with a colon | de "um 13.30 Uhr" is "um 13:30 Uhr" | German and Luxembourgish |
 | `prefix_mark_before_digits` | A preposition or an article glued to the number word stays before the digits, with this mark | he "בשש" is "ב-6" | Hebrew |
 
@@ -119,6 +119,13 @@ The caller groups the digits. "0607" is the sixth of July in a date and four dig
 ```
 
 Exactly two words stand between the two mentions: the unit, and a joiner of the language ("e", "y", "et", "and"). The first number is a cardinal with a whole value that is not negative. The second is a fraction below one: "e mezzo", "e un quarto", "e tre quarti", "e un terzo".
+
+In Vietnamese, "rưỡi" (and a half) stands right after the unit, with no joiner. The unit is then one of the lexicon list `unit_before_half`:
+
+```python
+>>> [(m.text, m.value, m.unit) for m in tag_mixed_measures("hai tháng rưỡi", "vi")]
+[('hai tháng rưỡi', '2.5', 'tháng')]
+```
 
 The function does not know which words are units, so "due cani e mezzo litro" also gives a measure. A caller that has a list of units compares `unit` with it.
 

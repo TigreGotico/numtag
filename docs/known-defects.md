@@ -673,18 +673,19 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `3 triệu 5` | `['3500000']` | `['3000000', '5'] from [('3 triệu', '3000000'), ('5', '5')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba mươi tám độ rưỡi` | `['38.5']` | `['38'] from [('ba mươi tám', '38')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `Cứ mỗi năm người lại có một người mắc chứng khó đọc` | `['5', '1']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_five_or_the_year_that_the_reader_mistakes` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba tư tuổi` | `['34']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba và con` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `bà ấy năm tư tuổi` | `['54']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `băm sáu` | `['36']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `chỉ năm con` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `cầu thủ Italia xuất sắc nhất năm lần thứ 5` | `['5']` | `['5', '5'] from [('năm', '5'), ('thứ 5', '5')]` | `tests/test_grammar_vi.py::test_five_or_the_year_that_the_reader_mistakes` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai chục mấy` | `[]` | `[('hai chục', '20', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai tháng rưỡi` | `['2.5']` | `['2'] from [('hai', '2')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai trăm nghìn một trăm gam` | `['200000', '100']` | `['200100'] from [('hai trăm nghìn một trăm', '200100')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hôm qua ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `không` | `['0']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một thế kỷ rưỡi` | `['1', '0.5']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `một trăm mấy` | `[]` | `[('một trăm', '100', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
-| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `nhà có năm người` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm ba bữa` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ mới dậy` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `năm giờ đã dậy rồi` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
