@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.4.24a1](https://github.com/TigreGotico/numtag/tree/5.4.24a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.23a2...5.4.24a1)
+
+**Merged pull requests:**
+
+- refactor\(nl\): the word "van" after a fraction is lexicon data [\#1120](https://github.com/TigreGotico/numtag/pull/1120) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix\(vi\): read "trăm sáu" as 160 and "hăm sáu" as 26 [\#1113](https://github.com/TigreGotico/numtag/pull/1113) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.23a2](https://github.com/TigreGotico/numtag/tree/5.4.23a2) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.23a1...5.4.23a2)
