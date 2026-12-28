@@ -66,6 +66,10 @@
       "value": true,
       "source": "CLDR main/he.xml writes the minus sign as \"‎-\": directional marks stand next to numbers in right-to-left text."
     },
+    "prefix_mark_before_digits": {
+      "value": "-",
+      "source": "The article \"מקף\" (hyphen) of the Hebrew Wikipedia, revision 43690811 (Papers/Languages/Semitic/Hebrew/hewiki-מקף-rev43690811.wikitext): \"חיבור תחיליות עבריות לסט תווים אחר, כגון מספרים (ב־1948, כ־100 איש)\"; the same page: \"מאחר שבמקלדת עברית סטנדרטית המקף האמצעי נגיש יותר, מקובל להשתמש בו גם בעברית\"."
+    },
     "clitic_min_rest": {
       "value": 2,
       "source": "The shortest Hebrew number word has two letters: CLDR RBNF, common/rbnf/he.xml (unicode-org/cldr, cldrVersion 50): \"6: שש;\"."
