@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 55
+FORMAT_VERSION = 56
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -359,6 +359,8 @@ class Lexicon:
     names_after_number: tuple[tuple[str, ...], ...] = _words("name_after_number", _folded_phrases, default=[])
     # vi "tư thế" (posture): the same, but not after a ten word: "hai tư thế" is 2, and "hai mươi tư bản" is 24 copies.
     names_after_unit: tuple[tuple[str, ...], ...] = _words("name_after_unit", _folded_phrases, default=[])
+    # en "Euro title": a name that starts with the name of a currency, so "100m Euro title" holds no amount. The case counts.
+    names_with_currency: frozenset[str]
     # vi "nhân viên" (employee): "hai tư nhân viên" is 24 employees, and does not hold the name "tư nhân".
     nouns_after_number: tuple[tuple[str, ...], ...] = _words("noun_after_number", _folded_phrases, default=[])
     # The words after which the short form stays sure: vi "một triệu hai mỗi tháng". Before another word it is not
@@ -915,6 +917,7 @@ DEFAULT_WORDS = {
     **{key: f.metadata["default"] for key, f in WORD_FIELDS.items() if "default" in f.metadata},
     "denominator_first_particle": [],
     "lone_ordinal": [],
+    "name_with_currency": [],
     "clock_before": [],
     "ordinal_suffix_mark": [],
     "joiner_prefix": [],
@@ -1418,6 +1421,7 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
         ordinal_suffix_marks=frozenset(settings["ordinal_suffix_marks"]) | frozenset(words["ordinal_suffix_mark"]),
         readings={w: tuple(e) for w, e in readings.items()},
         lone_ordinals=frozenset(map(script.fold, words["lone_ordinal"])),
+        names_with_currency=frozenset(raw_words["name_with_currency"]),
         denominator_particles=frozenset(words["denominator_particle"])
         | {SUFFIX_MARK + suffix for suffix in words["denominator_suffix"]},
         denominator_first_particles=tuple(fold(w) for w in words["denominator_first_particle"]),
