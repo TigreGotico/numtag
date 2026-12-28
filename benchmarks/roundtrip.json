@@ -4,13 +4,13 @@
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 222
+   "spellings": 306
   },
   "decimal": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 8
+   "spellings": 12
   },
   "fraction": {
    "examples": [
@@ -36,13 +36,13 @@
    ],
    "failures": 5,
    "not_written": 0,
-   "spellings": 87
+   "spellings": 128
   },
   "negative": {
    "examples": [],
    "failures": 0,
    "not_written": 0,
-   "spellings": 6
+   "spellings": 8
   },
   "ordinal": {
    "examples": [

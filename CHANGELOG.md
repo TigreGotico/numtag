@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.5.0a1](https://github.com/TigreGotico/numtag/tree/5.5.0a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.38a1...5.5.0a1)
+
+**Merged pull requests:**
+
+- feat: a colloquial spelling of Hijazi numbers, and sources for the one-word Arabic fractions [\#1145](https://github.com/TigreGotico/numtag/pull/1145) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.38a1](https://github.com/TigreGotico/numtag/tree/5.4.38a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.37a1...5.4.38a1)
@@ -739,10 +747,6 @@
 ## [4.40.0a1](https://github.com/TigreGotico/numtag/tree/4.40.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.39.0a1...4.40.0a1)
-
-**Merged pull requests:**
-
-- feat: Korean lexicon with a CLDR writer and a reader for the unambiguous forms [\#989](https://github.com/TigreGotico/numtag/pull/989) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
 
