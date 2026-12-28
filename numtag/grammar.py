@@ -2559,7 +2559,9 @@ class Grammar:
             # it also splits where the number after it reaches past the
             # longest reading: "cem e um milhão" is no number, so "entre cem
             # e um milhão" is 100 and 1000000, not 101 and a bare "milhão"
-            if inner and k != default and not any(p.end > default for p in right):
+            # "mellem hundrede og en halv million" is 100 and 500000: the half with its article starts the second number
+            half = self._is_word(k + 1, self.lex.articles) and bool(self._readings(k + 2, "half"))
+            if inner and k != default and not any(p.end > default or half and k + 3 < p.end == default for p in right):
                 continue
             left = [p for p in self.prefix(k)._numbers(i) if p.end == k]
             if not (left and right):

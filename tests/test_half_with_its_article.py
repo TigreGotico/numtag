@@ -40,3 +40,16 @@ def test_the_noun_follows_the_half(lang, text, found, value):
 ])
 def test_other_numbers_stay_apart(lang, text, expected):
     assert read(text, lang) == expected
+
+
+@pytest.mark.parametrize("lang, text, values", [
+    ("da", "mellem hundrede og en halv million", ["100", "500000"]), ("da", "mellem to hundrede og en halv million", ["200", "500000"]),
+    ("da", "mellem ti og en halv million", ["10", "500000"]), ("da", "mellem to og en halv og tre millioner", ["2.5", "3000000"]),
+    ("da", "mellem hundrede og en halv og to hundrede", ["100.5", "200"]),
+    ("nb", "mellom hundre og en halv million", ["100", "500000"]), ("nb", "mellom to hundre og en halv million", ["200", "500000"]),
+    ("nb", "mellom hundre tusen og en halv million", ["100000", "500000"]), ("nn", "mellom hundre og ein halv million", ["100", "500000"]),
+    ("ro", "între douăzeci și o jumătate de milion", ["20", "500000"]), ("es", "entre doscientos y un medio millón", ["200", "500000"]),
+    ("pt-PT", "entre cem e um meio milhão", ["100", "500000"]), ("sv", "mellan hundra och en halv miljon", ["100", "500000"]),
+])
+def test_half_a_million_after_between(lang, text, values):
+    assert [value for _, value in read(text, lang)] == values
