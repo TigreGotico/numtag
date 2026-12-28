@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.33a1](https://github.com/TigreGotico/numtag/tree/5.4.33a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.32a1...5.4.33a1)
+
+**Merged pull requests:**
+
+- fix: a scale noun follows a half with its article \(sv "två och en halv miljon" is 2500000, not 2.5\) [\#1135](https://github.com/TigreGotico/numtag/pull/1135) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.32a1](https://github.com/TigreGotico/numtag/tree/5.4.32a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.31a1...5.4.32a1)
@@ -751,7 +759,6 @@
 **Merged pull requests:**
 
 - feat: acw spells 13 to 19 with the emphatic ط under the variant name emphatic [\#978](https://github.com/TigreGotico/numtag/pull/978) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: cover a bad deflate block, the writers summary and bn 5/2 [\#974](https://github.com/TigreGotico/numtag/pull/974) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.5a1](https://github.com/TigreGotico/numtag/tree/4.33.5a1) (2026-12-24)
 
