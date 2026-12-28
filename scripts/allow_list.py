@@ -2410,7 +2410,9 @@ if lang in writer_rbnf.TABLE:
         SRC[f"rbnf_maximum_{_kind}"] = (f"{writer_rbnf.cldr_name(lang)}, %{writer_rbnf.TABLE[lang][_kind]}: {_reason}. numtag raises "
                                         "OutOfRangeError, a ValueError, above it; ovos-number-parser writes the words of that rule.")
     if "rulesets" in (_entry := writer_rbnf.TABLE[lang]):
-        writer_rbnf.TABLE[lang] = {key: value for key, value in _entry.items() if key not in ("rulesets", "replace", "round", "gender")}
+        _kept = {key: value for key, value in _entry.items()
+                 if key not in ("rulesets", "replace", "round", "gender", "ordinal_gender", "maximum")}
+        writer_rbnf.TABLE[lang] = _kept | ({} if _entry["ordinal"] in writer_rbnf.read_xml(lang) else {"ordinal": None})
         _xml_block = writer_rbnf.block(lang)
         writer_rbnf.TABLE[lang] = _entry
         SRC["rbnf_rulesets"] = (f"numtag/lexicon/{lang}.json, the source of each writer rule set "
@@ -2428,8 +2430,11 @@ def category_rbnf(row, got):
     if "out" in got and row.get("out") == rbnf_before(row, table=True): return "rbnf_table"
     if "out" in got and "out" in row and (words := writer_rbnf.TABLE[lang].get("onp_words")):
         if re.sub(words[0], r"\1", row["out"]) == re.sub(words[0], r"\1", got["out"]): return "rbnf_table"
-    if "out" in got and "rulesets" in writer_rbnf.TABLE[lang] and row.get("out") == writer_module.Writer(
-            lang, _xml_block, "short", False, {}).render(writer_rbnf.TABLE[lang]["cardinal"], str(row["arg"])): return "rbnf_rulesets"
+    if "out" in got and "rulesets" in writer_rbnf.TABLE[lang]:
+        form = _xml_block["forms"][rbnf_form(row)]
+        if row.get("err") == "NotImplementedError" and row["arg"] > int(form["maximum"]): return "rbnf_rulesets"
+        words = writer_module.Writer(lang, _xml_block, "short", False, {}).render(form["variants"][0]["ruleset"], str(row["arg"]))
+        if row.get("out") == words.replace("\u00ad", ""): return "rbnf_rulesets"
     if "out" in got and row.get("out") == rbnf_before(row, table=False): return "rbnf_rollback"
     maximum = writer_block(lang)["forms"][rbnf_form(row)]["maximum"]
     if (got == {"err": "ValueError"} and row["arg"] > int(maximum) and "out" in row

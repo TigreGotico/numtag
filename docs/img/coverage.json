@@ -10,7 +10,7 @@
   "writes ordinals",
   "writes fractions"
  ],
- "lexicons": 84,
+ "lexicons": 88,
  "totals": {
   "reads cardinals": 72,
   "reads ordinals": 71,
@@ -18,8 +18,8 @@
   "own digits": 16,
   "vague words": 17,
   "long scale": 36,
-  "writes cardinals": 84,
-  "writes ordinals": 75,
+  "writes cardinals": 88,
+  "writes ordinals": 79,
   "writes fractions": 61
  },
  "rows": [
@@ -190,6 +190,18 @@
    "writes cardinals": true,
    "writes ordinals": true,
    "writes fractions": true
+  },
+  {
+   "lang": "be",
+   "reads cardinals": false,
+   "reads ordinals": false,
+   "reads fractions": false,
+   "own digits": false,
+   "vague words": false,
+   "long scale": false,
+   "writes cardinals": true,
+   "writes ordinals": true,
+   "writes fractions": false
   },
   {
    "lang": "bg",
@@ -576,6 +588,18 @@
    "writes fractions": true
   },
   {
+   "lang": "is",
+   "reads cardinals": false,
+   "reads ordinals": false,
+   "reads fractions": false,
+   "own digits": false,
+   "vague words": false,
+   "long scale": false,
+   "writes cardinals": true,
+   "writes ordinals": true,
+   "writes fractions": false
+  },
+  {
    "lang": "it",
    "reads cardinals": true,
    "reads ordinals": true,
@@ -705,6 +729,18 @@
    "long scale": false,
    "writes cardinals": true,
    "writes ordinals": false,
+   "writes fractions": false
+  },
+  {
+   "lang": "mk",
+   "reads cardinals": false,
+   "reads ordinals": false,
+   "reads fractions": false,
+   "own digits": false,
+   "vague words": false,
+   "long scale": false,
+   "writes cardinals": true,
+   "writes ordinals": true,
    "writes fractions": false
   },
   {
@@ -964,6 +1000,18 @@
    "reads cardinals": true,
    "reads ordinals": true,
    "reads fractions": true,
+   "own digits": false,
+   "vague words": false,
+   "long scale": false,
+   "writes cardinals": true,
+   "writes ordinals": true,
+   "writes fractions": false
+  },
+  {
+   "lang": "ta",
+   "reads cardinals": false,
+   "reads ordinals": false,
+   "reads fractions": false,
    "own digits": false,
    "vague words": false,
    "long scale": false,

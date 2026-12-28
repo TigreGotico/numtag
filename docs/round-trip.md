@@ -73,6 +73,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | arz | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | ast | 208/208 | 54/54 | 82/82 | 7/7 | 5/5 |
 | az | 207/207 | 34/34 | 81/83 | 5/5 | 5/5 |
+| be | no reader | | | | |
 | bg | 305/305 | 34/34 | 69/69 (37 not written) | 5/5 | 6/6 |
 | ca | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
 | ca-ES-valencia | 207/207 | 34/34 | 47/82 | 4/4 | 5/5 |
@@ -99,6 +100,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hu | 207/207 | 34/34 | 82/82 | 10/10 | 6/6 |
 | hy | no reader | | | | |
 | id | 207/207 | 34/34 | 37/82 | 4/4 | 5/5 |
+| is | no reader | | | | |
 | ja | 207/207 | 34/34 | 82/82 | none (4 not written) | 4/4 (1 not written) |
 | ka | no reader | | | | |
 | kk | no reader | | | | |
@@ -108,6 +110,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | lo | no reader | | | | |
 | lt | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
 | lv | 207/207 | none (34 not written) | none (82 not written) | 4/4 | 5/5 |
+| mk | no reader | | | | |
 | ms | 208/208 | 34/34 | 37/82 | 7/7 | 10/10 |
 | mt | 238/244 | none (34 not written) | none (82 not written) | 4/4 | 7/7 |
 | mwl | 207/207 | 16/16 (24 not written) | 85/85 | 4/4 | 5/5 |
@@ -126,6 +129,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | sr-Latn | 207/207 | 32/32 (2 not written) | none (82 not written) | 4/4 | 5/5 |
 | sv | 207/207 | 34/34 | 82/82 | 4/4 | 5/5 |
 | sw | 207/207 | 34/34 | none (82 not written) | 4/4 | 5/5 |
+| ta | no reader | | | | |
 | th | no reader | | | | |
 | tr | 207/207 | 34/34 | 80/83 | 6/6 | 5/5 |
 | uk | 207/207 | 34/34 | 45/45 (37 not written) | 4/4 | 5/5 |
