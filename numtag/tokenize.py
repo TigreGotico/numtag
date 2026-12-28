@@ -444,7 +444,7 @@ def _short_scale(text: str, match: re.Match, tokens: list[Token], gap: str, lexi
         goes_down = len(key) > 1 and _smaller_after(text, end, form, lexicon)
         stop = end + (form.word.endswith(".") or goes_down and text[end] == ".")
         written = text[start:stop]
-        priced = before or crowns or goes_down or _priced_after(text, stop)
+        priced = before or crowns or goes_down or _priced_after(text, stop, lexicon)
         # es "30 m €" is no sure million: a single letter in lower case never stands for the capital "M" of the source
         if priced and (len(key) > 1 or form.word.islower() or not written.islower()) \
                 or not form.beside_currency and (written == form.word or written.islower() and form.word.islower()):
@@ -598,20 +598,23 @@ _CODES = ("USD|EUR|GBP|JPY|CHF|CAD|AUD|NZD|CNY|INR|BRL|RUB|UAH|PLN|CZK|HUF|RON|B
 _CODE_BEFORE = re.compile(rf"(?<!\w)(?:{_CODES})\s$")
 # The crowns: "kr" (Språkrådet, "2 mnkr = två miljoner kronor") and "Kč", "korun" (ÚJČ, "10 mil. korun")
 _CROWNS = "kr"
-# "3.4m euros", fr "432M dollars", pt-BR "4,35 bi de euros". "Euro 5", "Euro 2020", "100m Euro title" and "5 K Euro-6 truck" are no price.
+# "3.4m euros", fr "432M dollars", pt-BR "4,35 bi de euros". "Euro 5", "Euro 2020" and "5 K Euro-6 truck" are no price.
 _NAMES = "euros?|dollars?|pounds?|d[oó]lares|reais|libras|francs|yens?"
-_CODE_AFTER = re.compile(rf"\s?(?!Euro(?:\s[^\W\d_]{{4,}}|-\d))(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?:de\s|d['’])?(?:{_NAMES})))(?!\w)(?!\s?[.,]?\d)")
-# the million of "$5 M", but not the first letter of "$5 M&Ms" and "$5 M & S voucher", nor the size of "$20 M/L"
-_CAPITAL_M = re.compile(r"M(?![\w&'’-]|/[SLX]|\s&)")
+_CODE_AFTER = re.compile(rf"\s?(?!Euro-\d)(?:{_CODES}|{_CROWNS}|Kč|korun|(?i:(?:de\s|d['’])?(?:{_NAMES})))(?!\w)(?!\s?[.,]?\d)")
+# "Euro title" of "100m Euro title"
+_TWO_WORDS = re.compile(r"\s?([^\W\d_]+)\s([^\W\d_]+)")
+# the million of "$5 M", but not the first letter of "$5 M&Ms" and "$5 M & S voucher", nor the size of "$20 M/L" and "$20 M/2XL"
+_CAPITAL_M = re.compile(r"M(?![\w&'’-]|\s&\s?(?:S|Ms?|A)(?!\w)|/(?:X{0,3}[SL]|[2-9]XL)(?!\w))")
 # "200 тыс." in "3 млн. 200 тыс."
 _SHORT_AFTER = re.compile(r"\.?\s\d{1,3}(?:[.,]\d+)?\s?([^\W\d_]+)")
 
 
-def _priced_after(text: str, end: int) -> bool:
+def _priced_after(text: str, end: int, lexicon: "Lexicon") -> bool:
     """A currency sign, code or name stands at ``end``: "€" after "3 M". A sign after a space may be the sign of the next number:
     "a 4K € 300 TV", "a 3m £.50 cable"."""
     if _CODE_AFTER.match(text, end):
-        return True
+        words = _TWO_WORDS.match(text, end)
+        return words is None or f"{words[1]} {words[2].casefold()}" not in lexicon.names_with_currency
     if not text[end:end + 1].isspace():
         return _is_currency(text[end:end + 1])
     return _is_currency(text[end + 1:end + 2]) and not text[end + 2:end + 5].lstrip(" .,")[:1].isdigit()

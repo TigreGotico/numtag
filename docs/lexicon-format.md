@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `54`. Required. |
+| `format_version` | The integer `56`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 54. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 56. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -196,6 +196,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `number_name` | no | Names that start with a number word and hold no number (fa Tuesday). | de: `["ein paar"]` |
 | `name_after_number` | no | Names that start with a number word, and whose first word ends no number of several words: vi "mười triệu tư liệu" is 10000000 and "tư liệu" (documents), and "ba triệu phú" (three millionaires) is 3. | vi: `["tư liệu", "triệu phú"]` |
 | `name_after_unit` | no | Names like those of `name_after_number` whose first word is a number after a ten word: vi "hai tư thế" (two postures) is 2, and "hai mươi tư bản" is 24 copies. | vi: `["tư thế", "tư bản"]` |
+| `name_with_currency` | no | Names of two words that start with the name of a currency, and name no money. A short scale word that needs a currency beside it reads as a unit before one: "the 100m Euro title" is 100. The first word reads as the list writes it, and the second in any case. | en: `["Euro title", "euro area"]` |
 | `noun_after_number` | no | Nouns that keep the word before them in the number, against `name_after_number` and `name_after_unit`: vi "hai tư nhân viên" is 24 employees, and holds no "tư nhân" (private). | vi: `["nhân viên", "thế kỷ"]` |
 | `after_short_form` | no | The words after which a short form of `last_place_abbreviated` stays sure: vi "một triệu hai mỗi tháng" is 1200000. Before another word the short form has the confidence 0.4, because "một triệu hai vé" is also a million for two tickets. A ten right after a scale word is the same: "ba mươi nghìn mười quả" is 30000 for ten eggs. With an empty list both are always sure. | vi: `["đồng", "mỗi", "là"]` |
 | `lone_ordinal` | no | A word as written that is the ordinal where it stands alone, and keeps its cardinal value inside a longer number: "השני" is second, "השני עשר" is 12. | he: `["השני"]` |
