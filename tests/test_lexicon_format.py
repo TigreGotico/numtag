@@ -201,7 +201,7 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 54, 0, "56", None):
+        for version in (25, 55, 0, "56", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)

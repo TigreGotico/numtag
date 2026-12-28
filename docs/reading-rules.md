@@ -212,9 +212,13 @@ The plural-ordinal rule holds in every language whose lexicon has `fraction_agre
 
 A count in digits joins no ordinal word after it. "In 2020 first place went to Ann" has the numbers 2020 and 1st, and no language here writes 2021st in that form. The same words in letters are one ordinal: "twenty first" is 21st. This ruling is structural.
 
-Three forms stay one ordinal. A joiner between the two joins them: "100 and first" is 101st. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join an ordinal that is also a part word ("de 100 derde klant"), because the other reading there is the fraction 100/3. "De 20 eerste deelnemers" is 20 and 1st.
+A joiner between the two changes nothing: "number 20 and first in the list" is 20 and 1st.
+
+Two forms stay one ordinal. Digits are the count of an ordinal scale word: "the 100 thousandth visitor". In Dutch and West Frisian, digits after an article join an ordinal that is also a part word ("de 100 derde klant"), because the other reading there is the fraction 100/3. "De 20 eerste deelnemers" is 20 and 1st.
 
 An ordinal that is also a part word can make a fraction with the digits: Bulgarian "20 трети" is 20/3, also where the text means page 20 and the third line.
+
+After a joiner, a word with the form of an ordinal is the ordinal, also after a number in words: Russian "20 и вторая половина" is 20 and 2nd, not 20.5. A part needs its own count ("пять и одна вторая") or a word that is no ordinal ("20 и четверть"). Spanish "y cuarto" is a quarter, and the `part_after_joiner` list of a lexicon holds such words. After digits that look like a year, the listed word is the ordinal too.
 
 ```python
 >>> read("In 2020 first place went to Ann.", "en")
@@ -224,7 +228,11 @@ An ordinal that is also a part word can make a fraction with the digits: Bulgari
 >>> read("Seite 20 dritte Zeile", "de")
 [('20', '20'), ('dritte', '3')]
 >>> read("the 100 and first day", "en")
-[('100 and first', '101')]
+[('100', '100'), ('first', '1')]
+>>> read("после 20 и вторая половина", "ru"), read("пять и одна вторая", "ru")
+([('20', '20'), ('вторая', '2'), ('половина', '0.5')], [('пять и одна вторая', '5.5')])
+>>> read("a las cuatro y cuarto", "es"), read("sexto en 1990 y séptimo en 1991", "es")
+([('cuatro y cuarto', '4.25')], [('sexto', '6'), ('1990', '1990'), ('séptimo', '7'), ('1991', '1991')])
 >>> read("the 100 thousandth visitor", "en")
 [('100 thousandth', '100000')]
 ```

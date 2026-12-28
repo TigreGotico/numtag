@@ -463,6 +463,8 @@ class Lexicon:
     digit_suffix_marks: frozenset[str] = _words("digit_suffix_mark", default=[])
     # Case endings behind a hyphen after digits: pl "30-stu".
     digit_endings: frozenset[str] = _words("digit_ending", default=[])
+    # Part words with the form of an ordinal that name a part right after the joiner: es "las dos y cuarto".
+    parts_after_joiner: frozenset[str] = _words("part_after_joiner", default=[])
     # Ends of a count in digits that an ordinal can have too: ru "2-х" in "2-х миллионов" and in "1992-х".
     count_endings: tuple[str, ...] = _words("count_ending", convert=tuple, default=[])
     # Month names before which the period after digits ends the year of a

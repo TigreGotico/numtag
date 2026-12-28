@@ -1,5 +1,25 @@
 # Changelog
 
+## [5.4.26a1](https://github.com/TigreGotico/numtag/tree/5.4.26a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.25a1...5.4.26a1)
+
+**Merged pull requests:**
+
+- fix: an ordinal after a number and "and" is a number apart \(ru "20 и вторая половина" is 20 and 2nd\) [\#1123](https://github.com/TigreGotico/numtag/pull/1123) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.25a1](https://github.com/TigreGotico/numtag/tree/5.4.25a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.24a2...5.4.25a1)
+
+**Merged pull requests:**
+
+- fix: a decade before a plural scale word stays alone, and bg "10-те хиляди" is 10000 [\#1121](https://github.com/TigreGotico/numtag/pull/1121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.24a2](https://github.com/TigreGotico/numtag/tree/5.4.24a2) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.24a1...5.4.24a2)
+
 ## [5.4.24a1](https://github.com/TigreGotico/numtag/tree/5.4.24a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.23a2...5.4.24a1)
@@ -738,10 +758,6 @@
 ## [4.33.0a2](https://github.com/TigreGotico/numtag/tree/4.33.0a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.0a1...4.33.0a2)
-
-**Merged pull requests:**
-
-- ci: test two Python versions on a pull request, four on dev [\#956](https://github.com/TigreGotico/numtag/pull/956) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.0a1](https://github.com/TigreGotico/numtag/tree/4.33.0a1) (2026-12-22)
 

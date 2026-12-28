@@ -98,6 +98,7 @@
    ],
    "source": "RAE, DPD \"hora\", 4a: \"Fuera de textos técnicos, es también válido el uso del punto […]: 13:30, 13.30\"; 4c: \"17:30 o 17.30 h\"; \"a las 7 h\"; \"suele evitarse esta fórmula para la una y sus fracciones, pues el artículo debe ir en singular (la una\". An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
   },
+  "part_after_joiner": {"value": ["cuarto"], "source": "DPD, «hora» (Papers/Languages/Iberian/Spanish/rae_dpd_hora.html): \"principales fracciones horarias se utilizan las expresiones en punto, y cuarto, y media y menos cuarto\"."},
   "joiner": {
    "value": [
     "y"
