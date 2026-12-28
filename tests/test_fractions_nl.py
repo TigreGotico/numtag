@@ -130,9 +130,14 @@ def test_digits_above_the_parts_of_a_whole_count_no_parts(text, lang, count, ord
     ("de drie derde landen", ["3", "3"]), ("drie derde prijzen", ["3", "3"]), ("de drie derde klassers", ["3", "3"]),
     ("vier vierde plaatsen", ["4", "4"]), ("in drie derde van het grondgebied", ["1"]), ("drie derde", ["1"]),
     ("drie derde deel", ["1"]), ("dit evenwicht van vier vierde delen", ["1"]), ("twee derde van de leden", ["2/3"]), ("twee derde deel van de stad", ["2/3"]),
+    ("drie derde is één", ["1", "1"]), ("vier vierde is gelijk aan één hele", ["1", "1"]), ("vier vierde min een vierde", ["1", "0.25"]),
+    ("drie derde plus een derde", ["1", "1/3"]), ("vijf vijfde ervan", ["1"]), ("drie derde daarvan", ["1"]),
+    ("drie derde keer twee", ["1", "2"]), ("drie derde maal twee", ["1", "2"]), ("drie derde gedeeld door twee", ["1", "2"]),
+    ("drie derde of twee derde", ["1", "2/3"]), ("vier vierde maat", ["1"]), ("drie derde, twee derde", ["1", "2/3"]),
+    ("honderd twee derde deel", ["302/3"]), ("vijf twee derde deel", ["17/3"]), ("acht twee derde van de leerlingen", ["8", "2/3"]),
     ("twee derde landen", ["2/3"]), ("de drie vierde meerderheid", ["0.75"]),
 ])
-def test_a_count_equal_to_the_parts_counts_things_before_a_noun(text, values):
+def test_a_count_equal_to_the_parts_is_a_whole_or_counts_things(text, values):
     assert [v for _, v, _ in read(text)] == values
 
 
