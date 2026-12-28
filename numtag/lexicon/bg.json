@@ -22,6 +22,7 @@
     "joiner_after_decimal_marker": {"value": "optional", "source": "CLDR RBNF bg: \"x.x: << цяло и >>;\": \"и\" follows the decimal marker."}
   },
   "words": {
+    "count_ending": {"value": ["-те"], "source": "ИБЕ, «Мониторинг на въпросите в онлайн справочника» 2018-2020, 11.2 (Papers/Languages/Slavic/Bulgarian/ibl_monitoring_2018_2020.pdf): \"В Официалния правописен речник има пример за записване на числително бройно с цифри и букви: 90-те (деветдесетте)\". \"-те\" is the article of the cardinal. OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt): \"10-те хиляди\". The ending of a decade joins nothing: \"В края на 1970-те и първата половина на 1980-те\"."},
     "partitive_cue": {"value": ["година", "през", "от"], "source": "This rule is structural, with no outside source: after «година» (year) or «през» (in, during) a count of thousands is a year, and after «от» (of) it is the whole that a part is taken of."},
     "joiner": {"value": ["и"], "source": "CLDR RBNF bg: \"и\" joins the last part of a number (\"двайсет и един\")."},
     "decimal_marker": {"value": ["цяло", "запетая"], "source": "CLDR RBNF bg: \"x.x: << цяло и >>;\". Уикипедия (bg), \"Десетичен знак\": the decimal mark is the \"десетична запетая\"; reading запетая aloud for it is a paraphrase, with no page quote."},
