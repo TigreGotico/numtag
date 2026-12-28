@@ -275,15 +275,30 @@ def test_the_word_for_a_half_stays_in_digits(text, digits):
     ("đã dặn đi dặn lại năm lần", ["5"]),
     # QED, TED2020 and WikiMatrix
     ("Có năm loại nhà xây dựng", ["5"]), ("Trong vòng năm tuần", ["5"]), ("Cả năm chiếc đã di chuyển", ["5"]), ("ba đến năm tiếng", ["3", "5"]),
-    ("Đó là năm cuộc nội chiến", ["5"]), ("Có thêm năm người khác", ["5"]), ("Khoảng năm giây", ["5"]),
+    ("Có thêm năm người khác", ["5"]), ("Khoảng năm giây", ["5"]),
     # the year, or a part of another number
     ("50 năm cuộc đời", ["50"]), ("10 năm lần lượt là 90% và 86%", ["10", "90", "86"]), ("hai mươi năm người", ["20"]),
     ("hàng năm lần thứ hai", ["2"]), ("những năm bài hát", []), ("một phần năm giây", ["1"]), ("tháng năm người", []),
     ("thứ năm tuần này", ["5"]),
+    # "mỗi năm người" is mostly "each year people", "là năm cuộc" the year of an event. The first five are lines of TED2020 and WikiMatrix
+    ("Bởi vì mỗi năm người thắng cuộc lại đến từ một nhóm bộ tộc khác.", ["1"]),
+    ("tăng lương mỗi năm người tuyển dụng có thể dùng sự bí mật đó", []), ("hơn nữa mỗi năm người âm cũng chỉ lên có một lần", ["1"]),
+    ("Đó là năm cuộc nội chiến kết thúc và cả một thập kí trước khi Albert Einstein được sinh ra!", ["1"]),
+    ("Đây là năm cuộc tàn sát Wounded Knee diễn ra.", []),
+    ("Đó là năm cuộc nội chiến", []), ("mỗi năm quả đạn", ["5"]), ("bao năm người ta vẫn thế", []), ("nửa năm người ta mới xong", []),
     # nouns that are not in the list: the year of an animal, months, days
     ("năm con Rồng", []), ("năm tháng qua", []), ("năm ngày", []),
 ])
 def test_five_before_a_counted_noun(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text, values", [
+    pytest.param("Cứ mỗi năm người lại có một người mắc chứng khó đọc", ["5", "1"], id="mỗi năm người: five people, not each year"),
+    pytest.param("cầu thủ Italia xuất sắc nhất năm lần thứ 5", ["5"], id="năm lần thứ: the year, not five times"),
+])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes the year for 5 or 5 for the year")
+def test_five_or_the_year_that_the_reader_mistakes(text, values):
     assert [v for _, v, _ in vi(text)] == values
 
 

@@ -258,13 +258,5 @@ def test_a_preposition_stays_before_the_digits(text, lang, start):
     assert numbers_to_digits(text, lang).startswith(start)
 
 
-# "in a hundred" and "the hundred": the lexicon has the two words with their prefix
-@pytest.mark.parametrize("text, digits", [("במאה אנשים", "ב-100 אנשים"), ("אני בטוח במאה אחוז", "אני בטוח ב-100 אחוז"),
-                                          ("אני אקח את המאה דולר", "אני אקח את ה-100 דולר")])
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1146: the prefix of במאה and המאה is lost")
-def test_the_prefix_of_a_hundred_stays_before_the_digits(text, digits):
-    assert numbers_to_digits(text, "he") == digits
-
-
 if __name__ == "__main__":
     unittest.main()

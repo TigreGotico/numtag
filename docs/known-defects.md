@@ -674,11 +674,13 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `3 triệu 5` | `['3500000']` | `['3000000', '5'] from [('3 triệu', '3000000'), ('5', '5')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `Cứ mỗi năm người lại có một người mắc chứng khó đọc` | `['5', '1']` | `['1'] from [('một', '1')]` | `tests/test_grammar_vi.py::test_five_or_the_year_that_the_reader_mistakes` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba tư tuổi` | `['34']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `ba và con` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `bà ấy năm tư tuổi` | `['54']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `băm sáu` | `['36']` | `['6'] from [('sáu', '6')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `chỉ năm con` | `['5']` | `[]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
+| [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `cầu thủ Italia xuất sắc nhất năm lần thứ 5` | `['5']` | `['5', '5'] from [('năm', '5'), ('thứ 5', '5')]` | `tests/test_grammar_vi.py::test_five_or_the_year_that_the_reader_mistakes` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai chục mấy` | `[]` | `[('hai chục', '20', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hai trăm nghìn một trăm gam` | `['200000', '100']` | `['200100'] from [('hai trăm nghìn một trăm', '200100')]` | `tests/test_grammar_vi.py::test_a_number_that_the_reader_misses` |
 | [#983](https://github.com/TigreGotico/numtag/issues/983) | vi | `hôm qua ba nói` | `[]` | `[('ba', '3', 'cardinal')]` | `tests/test_grammar_vi.py::test_a_common_word_that_the_reader_takes_for_a_number` |
@@ -720,9 +722,6 @@ The rows of each table are in the order of their input.
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
-| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'אני אקח את ה-100 דולר'` | `'אני אקח את 100 דולר'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
-| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'אני בטוח ב-100 אחוז'` | `'אני בטוח 100 אחוז'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
-| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'ב-100 אנשים'` | `'100 אנשים'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
 | [#293](https://github.com/TigreGotico/numtag/issues/293) | - | `no call` | `['nol']` | `["'", 'nol']` | `tests/test_writer.py::TestInterpreter::test_an_apostrophe_that_opens_a_rule_text_is_no_part_of_the_words` |
 | [#294](https://github.com/TigreGotico/numtag/issues/294) | variant | `spell('7/4') (the last of 3 calls)` | `['seperempat', 'tiga perempat', 'satu tiga perempat']` | `['seperempat', 'tiga keempat', 'tujuh keempat']` | `tests/test_writer.py::TestNamedDenominator::test_a_named_denominator_keeps_a_numerator_other_than_one` |
 
