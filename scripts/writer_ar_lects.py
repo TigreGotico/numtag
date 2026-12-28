@@ -249,7 +249,7 @@ LECTS["acw"].update(name="Hijazi Arabic", silver=(
 P68 = "Omar 1975 printed p. 68 (PDF p. 85): transliteration \"{}\", Arabic column «{}»"
 SADA = f"SADA ({AR}sada22_hijazi_rows_with_ta_teens_datasets_server.jsonl), a speaker with the label Hijazi, "
 NO_ROW = ". SILVER: no source that was read prints «{}» for Hijazi"
-EMPHATIC = {"name": "emphatic", "words": {
+EMPHATIC = {"name": "emphatic", "roots": ("cardinal-m", "cardinal-m-o", "cardinal-f", "cardinal-f-o"), "words": {
     13: ("تلطعش", P68.format("talaṭa9š", "ثلثعش") + ". The table writes «تلاطعش», with an ا where the page has a short a. "
          + SADA + "train row 23801 and validation row 2796, has «ثلاثطعشر» for 13 («عمره ثلاثطعشر سنه», «عمري ثلاثطعشر سنة»), "
          "with «ث», a long vowel and a last «ر» before the noun; the word here keeps the consonants and the short a of "
@@ -483,15 +483,14 @@ def build(lect: str) -> dict:
 
 
 def variant(lect: str, spelling: dict, rulesets: dict, forms: dict) -> tuple[dict, dict]:
-    """The rule sets and the forms of a second spelling of a lect. Only the first rule set of each list of a form
-    gets the spelling, or only a first rule set of `roots`. A rule set of the lect that such a rule set reaches gets the words of the
+    """The rule sets and the forms of a second spelling of a lect. Only a list of a form whose first
+    rule set is one of `roots` gets the spelling. A rule set of the lect that such a rule set reaches gets the words of the
     spelling, and each rule set between the two gets a copy, all under a name with the name of the spelling. The list
     gets the copy of its first rule set as its last spelling."""
     label = spelling["name"]
     words = {v: w for v, (w, _) in spelling["words"].items()}
     cite = {v: f"{v} «{w}» ({c})" for v, (w, c) in spelling["words"].items()}
-    roots = spelling.get("roots") or {variants[0]["ruleset"] for form in forms.values() for variants in _lists(form)}
-    reach, todo = set(), list(roots)
+    reach, todo = set(), list(spelling["roots"])
     while todo:
         if (name := todo.pop()) not in reach:
             reach.add(name)
@@ -518,7 +517,7 @@ def variant(lect: str, spelling: dict, rulesets: dict, forms: dict) -> tuple[dic
     forms = json.loads(json.dumps(forms))
     for form in forms.values():
         for variants in _lists(form):
-            if variants[0]["ruleset"] in roots and variants[0]["ruleset"] in names:
+            if variants[0]["ruleset"] in spelling["roots"]:
                 variants.append({"ruleset": names[variants[0]["ruleset"]], "reason": "variant_spelling", "names": [label]})
     return sets, forms
 

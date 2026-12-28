@@ -134,6 +134,12 @@ def test_a_feminine_hijazi_number_has_no_colloquial_spelling(value, words):
     assert not any("colloquial" in s.names for s in spell(value, "acw", form="ordinal"))
 
 
+def test_a_hijazi_ordinal_has_the_standard_spellings_only():
+    for value in ("3", "13", "11000", "2300000"):
+        assert not any(s.names for s in spell(value, "acw", form="ordinal"))
+        assert spell(value, "acw", form="ordinal")[0].text == spell(value, "ar", form="ordinal")[0].text
+
+
 def test_only_the_count_of_a_hijazi_fraction_is_colloquial():
     assert spell("3/8", "acw", variant="colloquial")[0].text == "تلاتة أثمان"
 
