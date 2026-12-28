@@ -121,9 +121,9 @@ Where the comma marks decimals, the word for the point is no decimal marker. So 
 
 ## A point between digits
 
-Where the group mark of the lexicon (`group_mark`) is the point, a point between digits groups thousands. A point that cannot group digits marks decimals: the group after it does not have three digits, or the number before it is 0. In every lexicon whose decimal mark is the comma, a time of day also takes a point. So an hour from 0 to 23 with minutes from 00 to 59 reads no number, and "24.00" reads none either. Two cases read as decimals instead. In Spanish the point is an accepted decimal mark, so "cuesta 3.50 pesos" reads 3.5. In every locale an hour written as a bare "0" is a decimal: "0.25" reads 0.25.
+Where the group mark of the lexicon (`group_mark`) is the point, a point between digits groups thousands. A point that cannot group digits marks decimals: the group after it does not have three digits, or the number before it is 0. In every lexicon whose decimal mark is the comma, a time of day also takes a point. So an hour from 0 to 23 with minutes from 00 to 59 reads no number, and "24.00" reads none either. Three cases read as decimals instead. In Spanish the point is an accepted decimal mark, so "cuesta 3.50 pesos" reads 3.5. In every locale an hour written as a bare "0" is a decimal: "0.25" reads 0.25. In every locale a scale word or a percent phrase right after the digits makes them an amount: "1.25 Millionen" reads 1250000.
 
-Both fall back to a time when a clock word of the locale stands beside the digits. The clock word can come before them ("a las", "a la", "um", "gegen", "às", "alle", "kl") or after them ("h", "Uhr", "uur"). It can also touch them ("11.30h", "14.30Uhr"). So "a las 11.30" and "um 0.30 Uhr" read no number. Other locales read a price with a point ("kostet 3.50 Euro") as no number, because they write the decimal comma. A day and a month with a period after them are a date ("24.12."), and they read no number. A decimal with that shape at the end of a sentence ("Es sind 2.5.") reads no number for the same reason.
+They fall back to a time when a clock word of the locale stands beside the digits. The clock word can come before them ("a las", "a la", "um", "gegen", "às", "alle", "kl") or after them ("h", "Uhr", "uur"). It can also touch them ("11.30h", "14.30Uhr"). So "a las 11.30" and "um 0.30 Uhr" read no number. Other locales read a price with a point ("kostet 3.50 Euro") as no number, because they write the decimal comma. A day and a month with a period after them are a date ("24.12."), and they read no number. A decimal with that shape at the end of a sentence ("Es sind 2.5.") reads no number for the same reason.
 
 Where the group mark is a space or a no-break space, a point before three digits reads no number: "1.500" in `fr-FR` or `fi` gives no mention. Where the decimal mark (`decimal_mark`) is the point, "1.500" reads 1.5.
 
@@ -140,6 +140,10 @@ In every language a single space between groups of three digits makes one number
 [('3.50', '3.5')]
 >>> read("Faktor 0.25, aber um 0.30 Uhr.", "de")
 [('0.25', '0.25')]
+>>> read("Es kostet 1.25 Millionen Euro.", "de"), read("4.29 milyon", "tr")
+([('1.25 Millionen', '1250000')], [('4.29 milyon', '4290000')])
+>>> read("alle 11.30 mille persone", "it")
+[('mille', '1000')]
 >>> read("Am 24.12. ist Heiligabend.", "de")
 []
 >>> read("Preis: 1'234.5 CHF", "fr-CH")
