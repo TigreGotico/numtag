@@ -118,9 +118,27 @@ def test_digits_count_a_short_part_word(text, expected):
     ("op 20 derde", "nl", "20", "derde", "3"), ("met 7 derde plaatsen", "nl", "7", "derde", "3"),
     ("Hij werd in 2014 zevende in de koers", "nl", "2014", "zevende", "7"), ("In 2011 vierde men feest", "nl", "2011", "vierde", "4"),
     ("در سال 2019 سوم شد", "fa", "2019", "سوم", "3"),
+    # West Frisian lines of the OPUS corpora
+    ("op de PC fan 2000 tredde", "fy", "2000", "tredde", "3"), ("Hy waard yn 1954 fiifde", "fy", "1954", "fiifde", "5"),
+    ("yn 2009 santjinde", "fy", "2009", "santjinde", "17"), ("100 tredde prizen", "fy", "100", "tredde", "3"),
 ])
 def test_digits_above_the_parts_of_a_whole_count_no_parts(text, lang, count, ordinal, value):
     assert [(m.text, m.value, m.kind.value) for m in tag_numbers(text, lang)] == [(count, count, "cardinal"), (ordinal, value, "ordinal")]
+
+
+@pytest.mark.parametrize("text, values", [
+    ("de drie derde landen", ["3", "3"]), ("drie derde prijzen", ["3", "3"]), ("de drie derde klassers", ["3", "3"]),
+    ("vier vierde plaatsen", ["4", "4"]), ("in drie derde van het grondgebied", ["1"]), ("drie derde", ["1"]),
+    ("drie derde deel", ["1"]), ("dit evenwicht van vier vierde delen", ["1"]), ("twee derde van de leden", ["2/3"]), ("twee derde deel van de stad", ["2/3"]),
+    ("drie derde is één", ["1", "1"]), ("vier vierde is gelijk aan één hele", ["1", "1"]), ("vier vierde min een vierde", ["1", "0.25"]),
+    ("drie derde plus een derde", ["1", "1/3"]), ("vijf vijfde ervan", ["1"]), ("drie derde daarvan", ["1"]),
+    ("drie derde keer twee", ["1", "2"]), ("drie derde maal twee", ["1", "2"]), ("drie derde gedeeld door twee", ["1", "2"]),
+    ("drie derde of twee derde", ["1", "2/3"]), ("vier vierde maat", ["1"]), ("drie derde, twee derde", ["1", "2/3"]),
+    ("honderd twee derde deel", ["302/3"]), ("vijf twee derde deel", ["17/3"]), ("acht twee derde van de leerlingen", ["8", "2/3"]),
+    ("twee derde landen", ["2/3"]), ("de drie vierde meerderheid", ["0.75"]),
+])
+def test_a_count_equal_to_the_parts_is_a_whole_or_counts_things(text, values):
+    assert [v for _, v, _ in read(text)] == values
 
 
 @pytest.mark.parametrize("text, lang, found, value", [
@@ -132,6 +150,7 @@ def test_digits_count_hundredths_past_one_whole(text, lang, found, value):
 
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1054")
-@pytest.mark.parametrize("text, values", [("hoofdstuk 3 vierde alinea", ["3", "4"]), ("als 100 duizendste bezoeker", ["100000"])])
-def test_a_small_count_in_digits_before_an_ordinal(text, values):
+@pytest.mark.parametrize("text, values", [("hoofdstuk 3 vierde alinea", ["3", "4"]), ("als 100 duizendste bezoeker", ["100000"]),
+    ("zo'n vijftien honderdste", ["0.15"]), ("het scheelde haar vijftien honderdste", ["0.15"]), ("negen duizend zeventiende", ["9/1017"])])
+def test_a_count_before_an_ordinal(text, values):
     assert [v for _, v, _ in read(text)] == values

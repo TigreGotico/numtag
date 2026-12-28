@@ -546,9 +546,12 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#1087](https://github.com/TigreGotico/numtag/issues/1087) | nl | `5 Mrd` | `['5000000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
-| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `als 100 duizendste bezoeker` | `['100000']` | `['0.1'] from [('100 duizendste', '0.1')]` | `tests/test_fractions_nl.py::test_a_small_count_in_digits_before_an_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `als 100 duizendste bezoeker` | `['100000']` | `['0.1'] from [('100 duizendste', '0.1')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
-| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `hoofdstuk 3 vierde alinea` | `['3', '4']` | `['0.75'] from [('3 vierde', '0.75')]` | `tests/test_fractions_nl.py::test_a_small_count_in_digits_before_an_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `het scheelde haar vijftien honderdste` | `['0.15']` | `['1500'] from [('vijftien honderdste', '1500')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `hoofdstuk 3 vierde alinea` | `['3', '4']` | `['0.75'] from [('3 vierde', '0.75')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `negen duizend zeventiende` | `['9/1017']` | `['9017'] from [('negen duizend zeventiende', '9017')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
+| [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `zo'n vijftien honderdste` | `['0.15']` | `['1500'] from [('vijftien honderdste', '1500')]` | `tests/test_fractions_nl.py::test_a_count_before_an_ordinal` |
 
 ### oc
 
