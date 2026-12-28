@@ -1104,7 +1104,7 @@ class Grammar:
                           for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER
                                           # id "2 setengah juta", but "2003 setengah juta" is a year and 500000
                                           or self.lex.joiner_before_half == Joiner.NEVER and len(_whole(value)) <= 3]
-                          + self._phrases_at(end, self.lex.and_a_half, Role.HALF, HALF)]
+                          + (self._fixed_halves(end) if len(_whole(value)) <= 3 else [])]
             # a counted hundred noun takes digits below a thousand as it takes
             # a word count: "3 מאות" is 300, as "שלוש מאות" is; digits glued
             # to the scale word before them continue its number: "7千6百"
@@ -1355,11 +1355,17 @@ class Grammar:
         """The part and end of each of ``phrases`` at ``i``: one part of ``value``."""
         return [(_piece(role, i, i + len(phrase), value), i + len(phrase)) for phrase in phrases if self._is_phrase(i, phrase)]
 
+    def _fixed_halves(self, i: int) -> list[tuple[Pieces, int]]:
+        """Parts and end of "einhalb", "ar pusi", "su puse" at ``i``."""
+        if self.tokens[i - 1].is_digits and not self.lex.and_a_half_after_digits:
+            return []
+        return self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF)
+
     def _halves_after(self, i: int) -> list[tuple[Pieces, int]]:
         """Parts and end of "e meia", "and a half", "einhalb", "ar pusi" and a
         bound half ("buçuk") at ``i``."""
         alone = _piece(Role.HALF, i, i + 1, HALF)
-        found = self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF)
+        found = self._fixed_halves(i)
         for j in self._after_joiner(i, self.lex.joiner_before_half):
             k = j + 1 if self._is_word(j, self.lex.articles) else j
             # "hundrede og en halv": an article at the end of the whole belongs to the half
@@ -1389,7 +1395,7 @@ class Grammar:
     def _lone_half(self, i: int) -> tuple[Pieces, int] | None:
         """Parts and end of "e meia" / "and a half" / "einhalb" at ``i`` when
         no number word follows."""
-        for parts, end in self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF):
+        for parts, end in self._fixed_halves(i):
             if not self.starts_number(end):
                 return parts, end
         for parts, end in self._halves_after(i):
@@ -1518,8 +1524,7 @@ class Grammar:
         if half is None or last.decimal:
             return []
         parts, end = _run_parts(run) + half[0], half[1]
-        # the noun of a million is also a numeral in some lexicons: sl "milijon in pol", bg "милион и половина"
-        if last.noun or last.exponent > THOUSAND or (self.lex.half_of_scale and last.exponent):
+        if last.noun or (self.lex.half_of_scale and last.exponent):
             group = last.count.scaled(last.exponent) + ONE.scaled(last.unit) * HALF
             prefix = _sum(run[:-1])
             return [Parse(end, prefix + group, parts=parts)] + self._of(group, end, prefix=prefix, parts=parts)

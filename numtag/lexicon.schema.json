@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 57",
+  "title": "numtag lexicon, format version 58",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 57
+      "const": 58
     },
     "extends": {
       "type": "string"
@@ -48,6 +48,7 @@
         "glued_denominators": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "spaced_denominator_counts": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "group_mark": {"properties": {"value": {"type": "string"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "and_a_half_after_digits": {"properties": {"value": {"type": "boolean", "default": true}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "half_of_scale": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "hundred_counts_below_thousand": {"properties": {"value": {"type": "boolean", "default": false}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "inflection_position": {"properties": {"value": {"enum": ["every", "last"], "default": "every"}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

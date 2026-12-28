@@ -1,6 +1,7 @@
 {
-  "format_version": 57,
+  "format_version": 58,
   "settings": {
+    "half_of_scale": {"value": true, "source": "Structural, with no outside source: \"миллион с половиной\" as uk \"мільйон з половиною\", half of the scale word before it."},
     "scale": {"value": "short", "source": "CLDR RBNF ru renders 10^9 as \"один миллиард\" and 10^12 as \"один триллион\": Russian names 10^9 \"миллиард\" and counts the -illions in the short scale. Wiktionary (en), \"триллион\": \"trillion\"."},
     "group_mark": {"value": " ", "source": "CLDR common/main/ru.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is U+00A0, a no-break space. No dot groups digits."},
     "decimal_mark": {"value": ",", "source": "CLDR common/main/ru.xml (unicode-org/cldr c0b65ae), number symbols: the decimal symbol is a comma."},

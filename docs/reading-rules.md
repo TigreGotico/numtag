@@ -477,9 +477,9 @@ In English, "score" takes a cardinal after "and".
 [('2 and a half million', '2500000')]
 ```
 
-After a word for a million or more the half is always half of that word, also where the lexicon has the word as a numeral: sl "dva milijona in pol", hr "milijardu i pol", bg "милион и половина". After a word for a thousand that is a numeral it stays half of one, as in "mil e meio".
+After a scale numeral the half is half of one, as in "mil e meio" and hu "egymillió és fél". With `half_of_scale` it is half of that word: sl "dva milijona in pol" is 2500000, and hr "tisuću i pol" is 1500. The languages are bg, cs, hr, kab, lt, mt, pl, ru, sk, sl, sr, tr and uk, with ar, he, sw and vi.
 
-Some languages add the half with a fixed phrase (`and_a_half`): lt "su puse" and sr "i po". Before a scale word the count includes the half: "tri i po hiljade" is 3500. In id and ms the half stands right after the count with no joiner. Digits take it there up to 999, so "2003 setengah juta" is two numbers.
+Some languages add the half with a fixed phrase (`and_a_half`): lt "su puse" and sr "i po". Before a scale word the count includes the half: "tri i po hiljade" is 3500. In sr only a number word takes "i po", because "po" is also a preposition and gives a year or a title a false half: "Фаренхајт 451 и по збиркама" is 451 (`and_a_half_after_digits`). In id and ms the half stands right after the count with no joiner. Before a scale word digits take both kinds up to 999, so id "2003 setengah juta" and lt "2003 su puse milijono" are two numbers.
 
 ```python
 >>> read("Kupna cena je milijon in pol dolarjev.", "sl")

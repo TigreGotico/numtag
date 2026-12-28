@@ -1,6 +1,14 @@
 {
-  "format_version": 57,
+  "format_version": 58,
  "settings": {
+  "and_a_half_after_digits": {
+   "value": false,
+   "source": "OPUS WikiMatrix sr: \"Фаренхајт 451 и по збиркама прича\", \"1585 и по последњем попису 1991. године\": \"по\" is also a preposition (by, after). Behind digits most lines are a half (\"6 i po miliona dolara\"), but a year or a title before the preposition would get a false value."
+  },
+  "half_of_scale": {
+   "value": true,
+   "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"I verujem da ima skoro milijardu i po aktivnih android uređaja.\": \"i po\" after a scale word is half of it."
+  },
   "letter_folds": {
    "value": {
     "а": "a",

@@ -1,6 +1,7 @@
 {
-  "format_version": 57,
+  "format_version": 58,
   "settings": {
+    "half_of_scale": {"value": true, "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Izanagi je odgovorio kako će dati da se svaki dan rodi tisuću i pol.\" (1500 births) and \"Upravo sam to prodao za milijun i pol dolara\": the half after \"i\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF hr renders 10^9 as \"jedna milijarda\" and 10^12 as \"jedan bilijun\": Croatian counts in the long scale."},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issues 748 and 885: \"nula petina\" is 0/5 and \"pet tisuća devetina\" 5000/9, as \"tri petine\" is 3/5."},
     "group_mark": {"value": ".", "source": "CLDR common/main/hr.xml (unicode-org/cldr c0b65ae), number symbols: the group symbol is a dot."},

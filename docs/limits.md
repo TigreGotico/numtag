@@ -70,6 +70,7 @@ dois mil euros | nothing
 | A clock time | The hour and the minute as two numbers. With a point between them, nothing in a language that writes decimals with a comma, and the decimal 12.3 for "12.30" in the others. Spanish writes decimals with a comma and also reads a point, so there "12.30" is 12.3 too, unless a clock word such as "a las" stands before it ([the rule](reading-rules.md#a-point-between-digits)). "14h30" gives only 14 | Parse the time first |
 | A unit, a currency or a percent sign | The number alone. The sign or the unit is outside the span | Read the text next to the span |
 | Digits in groups with a space, in a language that groups them with another mark: it "4 949 abitanti" | Two numbers, 4 and 949. Only a last group of "000" makes one: "27 000" is 27000. Three digits before another group than "000" stay apart with plain spaces, because a telephone number looks the same: "136 200 000 dollari" is 136, 200 and 0 | Write "4.949" or "4949" |
+| Serbian digits before "i po" (and a half): "6 i po miliona" | 6 and 1000000, because "po" is also a preposition: "Фаренхајт 451 и по збиркама" holds only 451 | Write the count as a word: "šest i po miliona" is 6500000 |
 | A range | One mention for each limit | Join the two mentions |
 | E notation | Nothing, so that "9.1e-31" never reads as 9.1 | Convert it with `float` or `Decimal` |
 | A power or a formula | One mention for each number in normal digits, with no operator. A superscript is not read: "10⁵" is 10. The sign in "10^-3" is lost | Parse the formula |

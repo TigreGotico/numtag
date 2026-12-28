@@ -1,6 +1,10 @@
 {
-  "format_version": 57,
+  "format_version": 58,
  "settings": {
+  "half_of_scale": {
+   "value": true,
+   "source": "OPUS lt: \"milijono su puse dolerių vertės\": \"su puse\" after a scale word is half of it."
+  },
   "scale": {
    "value": "short",
    "source": "Vikipedija (lt), \"Trilijonas\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/ltwp-trilijonas.txt): \"Lietuvoje naudojama trumpoji skalė, todėl trilijono vertė laikoma\" 10^12."
