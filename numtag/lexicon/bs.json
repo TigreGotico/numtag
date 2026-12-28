@@ -1,5 +1,5 @@
 {
-  "format_version": 58,
+  "format_version": 59,
   "extends": "hr",
   "settings": {
     "and_a_half_digit_limit": {"value": 2, "source": "Halilović, Pravopis bosanskoga jezika (Papers/Languages/Slavic/Serbo-Croatian/halilovic_pravopis_bosanskoga_jezika_skolski.txt), § 136: \"u značenju prijedloga na i po\": \"po\" is also a preposition, so \"i po\" after a number of three digits or more, as a year, is no half. The limit is that of numtag/lexicon/sr.json, which has the same words."}
