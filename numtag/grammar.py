@@ -451,10 +451,14 @@ class Grammar:
             return not (words and count in (ONE, HALF))
         return _whole(count) in ("0", "1")
 
+    def _year(self, i: int) -> bool:
+        """Digits that look like a year stand at ``i``."""
+        return self.tokens[i].is_digits and YEAR.fullmatch(self.tokens[i].norm) is not None
+
     def _follows_year(self, i: int) -> bool:
         """True for a plural scale word that needs no count at ``i``, right after digits that look like a year: "in 2020
         millions of people". An amount of money is no year: "$2000 millions"."""
-        return (i > 0 and i - 1 not in self.priced and self.tokens[i - 1].is_digits and YEAR.fullmatch(self.tokens[i - 1].norm) is not None
+        return (i > 0 and i - 1 not in self.priced and self._year(i - 1)
                 and any(e.after_year for role in ("scale_noun", "scale_numeral") for e in self._readings(i, role)))
 
     def _takes_count(self, i: int, count: Rational, count_exponent: int = 0, whole_group: bool = False) -> bool:
@@ -1608,7 +1612,10 @@ class Grammar:
                       for part in (Rational.from_value(e.value) for e in self._readings(j, "fraction")) if _less(part, ONE)]
             # "dois mil e terço", "dois milhões e quarto"; a half word is read by half_tail, which
             # also keeps "meio quilo" apart from the whole
-            if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half"):
+            # ru "20 и вторая половина": a word with the form of an ordinal is the ordinal, not 1/2 more
+            if not self.lex.part_after_joiner_needs_article and not self._readings(j, "half") \
+                    and (j > last.end + 1 or not self._readings(j, "ordinal")
+                         or self._is_word(j, self.lex.parts_after_joiner) and not self._year(last.end - 1)):
                 found += [Parse(j + 1, _sum(run) + Rational("1", e.value),
                                 parts=parts + _piece(Role.DENOMINATOR, j, j + 1, Rational(e.value)))
                           for e in self._readings(j, "denominator") if not e.plural]
@@ -2249,11 +2256,11 @@ class Grammar:
                 and (self._readings(start, "denominator") or any(t.glued for t in self.tokens[start + 1:start + 2])))
             for j in positions:
                 scales = not by_place or (j == start and not last_group_counts)
-                # a joiner between them joins: "100 and first" is 101st
-                if digits_before and j == start and not scales:
+                # with a joiner too: "place 20 and first in points" is 20 and 1st
+                if digits_before and (j != start or not scales):
                     continue
                 found += self._ordinal_words(j, run, run_parts + _joined(start, j), scales=scales, teens=teens,
-                                             one_is_fraction=one_is_fraction, only_scales=digits_before and j == start)
+                                             one_is_fraction=one_is_fraction, only_scales=digits_before)
                 # nn "tusen og hundrede": the joiner that stands before a round hundred
                 if by_place and j != start and self.lex.joiner_before_round_hundred and run[-1].exponent >= THOUSAND \
                         and any(s.exponent == 2 for s in self._readings(j, "ordinal_scale")):

@@ -1,5 +1,5 @@
 {
-  "format_version": 54,
+  "format_version": 55,
  "settings": {
   "scale": {
    "value": "long",
@@ -82,6 +82,7 @@
    ],
    "source": "gl.wikipedia \"Hora\", edit note: \"10 de novembro de 2025 ás 16:06\": \"ás\" before a time; \"h\" is the symbol of the hour (\"3 h 25 m 13 s\"). An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
   },
+  "part_after_joiner": {"value": ["cuarto"], "source": "Universidade da Coruña, «Horas oficiais» (Papers/Languages/Iberian/Galician/Galician.md): \"as oito e cuarto da maña\"."},
   "joiner": {
    "value": [
     "e"
