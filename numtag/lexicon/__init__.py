@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 57
+FORMAT_VERSION = 58
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -115,6 +115,8 @@ class ScaleAbbreviation:
     named: str
     # It reads only with a currency sign beside it or beside its digits: "£3m", not "3m".
     beside_currency: bool = False
+    # It also reads before a word in lower case, where its period ends no sentence: "5 mil. lidí".
+    before_lower_case: bool = False
 
 
 @dataclass(frozen=True)
@@ -1000,7 +1002,7 @@ ENTRY_KEYS = {
     "half": _FORM_KEYS | {"bound"},
     "ordinal_scale": _FORM_KEYS | {"value", "after_article"},
     "ordinal_suffix": frozenset(("word", "role", "source", "gender", "after", "cased")),
-    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency")),
+    "scale_abbreviation": frozenset(("word", "role", "source", "value", "beside_currency", "before_lower_case")),
     "vague_quantifier": frozenset(("word", "role", "source", "ambiguous", "not_after", "silent")),
 }
 
@@ -1400,7 +1402,8 @@ def load(lang: str, scale: Scale | None = None) -> Lexicon:
             if not any(e.role in ("scale_numeral", "scale_noun") for e in readings.get(fold(script.fold(spec["value"])), ())):
                 raise ValueError(f"{lang}: {spec['word']!r} names {spec['value']!r}, which is no scale word")
             abbreviations[fold(script.fold(spec["word"]))].append(ScaleAbbreviation(
-                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False)))
+                spec["word"], fold(script.fold(spec["value"])), spec.get("beside_currency", False),
+                spec.get("before_lower_case", False)))
         elif role == "vague_quantifier":
             phrase = tuple(fold(w) for w in spec["word"].split())
             vague_quantifiers[phrase] = spec.get("ambiguous", False)
