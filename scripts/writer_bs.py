@@ -3,8 +3,9 @@
 usage: python scripts/writer_bs.py [bs] [--check]
 
 Bosnian and Croatian build a number in the same way, so this script reads the writer block of ``hr.json`` and changes only
-the words that differ: hiljadu, milion, bilion and their forms, hiljaditi, milioniti and hiljaditina. The other keys of the
-block come from hr through ``extends``. Run scripts/writer_hr.py first.
+the words that differ: hiljadu, milion, bilion and their forms, hiljaditi, milioniti and hiljaditina. It leaves out the
+variants with "šesto", because § 326 of the Bosnian norm has only "šeststo" for 600. The other keys of the block come from hr
+through ``extends``. Run scripts/writer_hr.py first.
 """
 import json
 import sys
@@ -51,8 +52,17 @@ def rule(name: str, croatian: dict) -> dict:
     return {"value": croatian["value"], "text": bosnian(text)}
 
 
+def without_sesto(variants: list) -> list:
+    return [variant for variant in variants if "sesto" not in variant.get("names", ())]
+
+
 base = json.loads((LEXICONS / "hr.json").read_text(encoding="utf-8"))["writer"]
 block = {"source": SOURCE, "rulesets": {
     name: {"source": SOURCE + (PART if name.startswith("part") else ""), "rules": [rule(name, r) for r in rules["rules"]]}
-    for name, rules in base["rulesets"].items() if rules["rules"]}}
+    for name, rules in base["rulesets"].items() if rules["rules"] and not name.endswith("-sesto")}}
+cardinal = base["forms"]["cardinal"]
+block["forms"] = {**base["forms"], "cardinal": {
+    **cardinal,
+    "variants": without_sesto(cardinal["variants"]),
+    "gender": {gender: without_sesto(variants) for gender, variants in cardinal["gender"].items()}}}
 splice(LEXICONS / "bs.json", block, check="--check" in sys.argv)

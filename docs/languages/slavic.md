@@ -144,7 +144,7 @@ The Serbian lexicon lists its words in the Latin script. Each Cyrillic letter re
 
 ## Bosnian and Croatian
 
-The Bosnian lexicon extends the Croatian one. It reads every Croatian word and adds "hiljada", "milion", "bilion", their case forms and their ordinals. `spell` writes the first word of each pair in the quote below.
+The Bosnian lexicon extends the Croatian one. It reads every Croatian word and adds "hiljada", "milion", "bilion", their case forms and their ordinals. `spell` writes the Bosnian word of each pair below. A group with no count, or a part, takes the scale word after it into an amount with no value, so "desetine hiljada ljudi" and "četvrt miliona" hold no number.
 
 ```python
 >>> from numtag import SpokenForm, spell
@@ -158,7 +158,7 @@ The Bosnian lexicon extends the Croatian one. It reads every Croatian word and a
 'hiljadu devetsto osamdeset peta'
 ```
 
-> Halilović, Pravopis bosanskoga jezika, § 333: "hiljada / tisuća, milion / milijun, milijarda".
+> Halilović, Pravopis bosanskoga jezika, § 333, gives hiljada beside tisuća and milion beside milijun.
 
 ## The scale
 

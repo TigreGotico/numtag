@@ -19,6 +19,8 @@ READS = {
     "trista": "300", "četristo": "400",
     # Wikipedia (bs): Tokio, Derventa, Charlotte Amalie, Milošnik džamija
     "dvadeset hiljada": "20000", "stotinu hiljada": "100000", "milion i po": "1500000", "dvije hiljadite": "2000",
+    # the ordinal of "bilion", as the writer gives it
+    "bilioniti": "1000000000000",
     "dvije i po hiljade": "2500", "milion i pol": "1500000",
     "dvije hiljade i petsto": "2500", "pet hiljada": "5000", "tri milijuna": "3000000", "hiljadama": None,
 }
@@ -50,3 +52,28 @@ def test_bosnian_writes_a_part_of_a_thousand_and_refuses_a_millionth():
     assert spell("3/1000", "bs")[0].text == "tri hiljaditine"
     with pytest.raises(UnsupportedFormError):
         spell("3/1000000", "bs")
+
+
+def test_bosnian_writes_six_hundred_in_one_way():
+    # Halilović, Pravopis bosanskoga jezika, § 326: "četiristo, petsto, šeststo, devetsto"
+    assert {s.text for s in spell("1600", "bs")} == {"hiljadu šeststo"}
+
+
+@pytest.mark.parametrize("text", [
+    "desetine hiljada ljudi", "stotine miliona eura", "stotinama hiljada ljudi", "stotine tisuća ljudi", "stotine i stotine hiljada",
+    "nekoliko stotina hiljada", "hiljade miliona zvijezda", "četvrt miliona Srba",
+])
+def test_an_amount_with_no_count_is_no_scale_number(text):
+    assert tag_numbers(text, "bs") == []
+
+
+@pytest.mark.parametrize(("text", "value"), [
+    ("dvije stotine hiljada", "200000"), ("5 stotina hiljada", "500000"), ("stotinu hiljada", "100000"),
+])
+def test_a_counted_hundred_keeps_its_value_before_a_scale_word(text, value):
+    assert [(m.text, m.value) for m in tag_numbers(text, "bs")] == [(text, value)]
+
+
+@pytest.mark.parametrize(("text", "part"), [("trećina miliona", "1/3"), ("dvije trećine miliona", "2/3")])
+def test_a_part_of_a_scale_word_is_not_the_scale_word(text, part):
+    assert [m.value for m in tag_numbers(text, "bs")] == [part]
