@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.4.29a1](https://github.com/TigreGotico/numtag/tree/5.4.29a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.28a1...5.4.29a1)
+
+**Merged pull requests:**
+
+- fix: a Turkish scale word with "-lik" takes its count \("5 milyonluk" is 5000000\) [\#1128](https://github.com/TigreGotico/numtag/pull/1128) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.28a1](https://github.com/TigreGotico/numtag/tree/5.4.28a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.27a1...5.4.28a1)
+
+**Merged pull requests:**
+
+- fix: four digits before a large plural scale word are a year \(uk "у 2015 більярди" is 2015\) [\#1126](https://github.com/TigreGotico/numtag/pull/1126) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.27a1](https://github.com/TigreGotico/numtag/tree/5.4.27a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.26a1...5.4.27a1)
@@ -733,7 +749,6 @@
 
 - fix: numbers\_to\_digits keeps the half hour of a clock time [\#971](https://github.com/TigreGotico/numtag/pull/971) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 - fix\(writer\): SpokenForm.DIGITS reads every written zero [\#966](https://github.com/TigreGotico/numtag/pull/966) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: cover the examples of issues that read right [\#965](https://github.com/TigreGotico/numtag/pull/965) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.3a1](https://github.com/TigreGotico/numtag/tree/4.33.3a1) (2026-12-23)
 
@@ -742,10 +757,6 @@
 ## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a1...4.33.2a2)
-
-**Merged pull requests:**
-
-- ci: a new push cancels the older runs of its pull request [\#959](https://github.com/TigreGotico/numtag/pull/959) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.2a1](https://github.com/TigreGotico/numtag/tree/4.33.2a1) (2026-12-23)
 
