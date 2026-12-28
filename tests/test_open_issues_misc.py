@@ -108,14 +108,8 @@ def test_a_scale_word_behind_digits(text, lang, value):
 
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1134: a scale word with a count and a half reads a wrong value")
 @pytest.mark.parametrize("text, lang, value", [
-    ("dva milijona in pol", "sl", "2500000"), ("2 milijona in pol", "sl", "2500000"), ("milijarda in pol", "sl", "1500000000"),
-    ("żewġ miljuni u nofs", "mt", "2500000"), ("2 miljuni u nofs", "mt", "2500000"), ("biljun u nofs", "mt", "1500000000"),
-    ("du su puse milijono", "lt", "2500000"), ("2 su puse milijono", "lt", "2500000"), ("trys su puse tūkstančio", "lt", "3500"),
-    ("dva i po miliona", "sr", "2500000"), ("2 i po miliona", "sr", "2500000"), ("tri i po hiljade", "sr", "3500"),
-    ("jedna i po milijarda", "sr", "1500000000"), ("milijardu i pol", "hr", "1500000000"),
-    ("iki milyon yarım", "az", "2500000"), ("iki yarım milyon", "az", "2500000"),
-    ("2 setengah juta", "id", "2500000"), ("2 setengah juta", "ms", "2500000"), ("2 milioane jumătate", "ro", "2500000"),
-    ("साढे तीन हजार", "ne", "3500"), ("साढ़े तीन हजार", "mwr", "3500"), ("sin n yimelyunen d uzgen", "kab", "2500000"),
+    ("iki milyon yarım", "az", "2500000"), ("iki yarım milyon", "az", "2500000"), ("2 milioane jumătate", "ro", "2500000"),
+    ("साढ़े तीन हजार", "mwr", "3500"),
 ])
 def test_a_count_and_a_half_before_a_scale_word(text, lang, value):
     assert values(text, lang) == [value]

@@ -1,6 +1,14 @@
 {
-  "format_version": 57,
+  "format_version": 58,
  "settings": {
+  "and_a_half_digit_limit": {
+   "value": 2,
+   "source": "OPUS WikiMatrix sr: \"Фаренхајт 451 и по збиркама прича\", \"1585 и по последњем попису 1991. године\": \"по\" is also a preposition (by, after). In 164 places with digits before \"i po\" (Wikimedia and OPUS) no true half stands behind a number above 99."
+  },
+  "half_of_scale": {
+   "value": true,
+   "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"I verujem da ima skoro milijardu i po aktivnih android uređaja.\": \"i po\" after a scale word is half of it."
+  },
   "letter_folds": {
    "value": {
     "а": "a",
@@ -176,6 +184,12 @@
   "class_noun": {
    "value": [],
    "source": "Serbian names no digit class with a singular noun after a collective."
+  },
+  "and_a_half": {
+   "value": [
+    "i po"
+   ],
+   "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Odgovor je da æe koštati 6 i po miliona dolara.\", \"Pre godinu i po dana, rodila sam svoje prvo dete.\": \"i po\" adds a half to the number before it."
   },
   "half_unit": {
    "value": [],
