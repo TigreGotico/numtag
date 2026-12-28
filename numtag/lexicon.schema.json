@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 53",
+  "title": "numtag lexicon, format version 54",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 53
+      "const": 54
     },
     "extends": {
       "type": "string"
@@ -141,6 +141,7 @@
         "denominator_particle": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "digit_suffix_mark": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "digit_ending": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "fraction_alone_before": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "fraction_of": {"properties": {"value": {"type": "array", "items": {"type": "string"}}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "fraction_over": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "fraction_over_one": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},

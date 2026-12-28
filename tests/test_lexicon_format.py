@@ -201,12 +201,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 52, 0, "53", None):
+        for version in (25, 53, 0, "54", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 53"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 54"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_required_key_is_refused_by_name(self):
@@ -302,6 +302,14 @@ class TestVersion(unittest.TestCase):
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: the cue words '周八' are not in 'unspaced_cued_word'"):
             load.__wrapped__("variant")
+
+    def test_fraction_alone_before_keeps_a_count_out_of_the_fraction(self):
+        text = "in groep acht twee derde van de leerlingen"
+        self.assertEqual([m.value for m in numtag.tag_numbers(text, "nl")], ["8", "2/3"])
+        data = _file("nl")
+        data["words"]["fraction_alone_before"]["value"] = []
+        Variants(self).write("nl-BE", data)
+        self.assertEqual([m.value for m in numtag.tag_numbers(text, "nl-BE")], ["26/3"])
 
     def test_a_variant_name_is_a_list_of_lower_case_words(self):
         for bad in ([], ["Joined"], "joined", ["two words"]):

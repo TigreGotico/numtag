@@ -1601,7 +1601,7 @@ class Grammar:
                       # nl "twaalf een half", "twaalf een kwart": before these two the joiner is required
                       if j > last.end or not self.lex.spaced_count_names_parts
                       # "in groep acht twee derde van de leerlingen": the parts of something have no whole before them
-                      or not (f.end < len(self.tokens) and self.tokens[f.end].norm == "van")
+                      or not self._is_word(f.end, self.lex.fraction_alone_before)
                       and (f.parts[0][3] != ONE or self._readings(f.end - 1, "ordinal"))]
             # sw "mbili na robo" is 2 1/4
             found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))

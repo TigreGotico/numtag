@@ -1,5 +1,5 @@
 {
-  "format_version": 53,
+  "format_version": 54,
  "settings": {
   "scale": {
    "value": "long",
@@ -158,6 +158,10 @@
   "of": {
    "value": [],
    "source": "Dutch has no such word in its numbers."
+  },
+  "fraction_alone_before": {
+   "value": ["van"],
+   "source": "e-ANS 7.3 (Papers/Languages/Germanic/Dutch/number-words/ans-7.3-breukgetallen.txt): a fraction gives an amount \"ten opzichte van een geheel\", and \"van\" names that whole after a fraction that stands alone: \"Drie vierde van de leden stemde voor.\", \"Twee derde van de tekst bestond uit de klassieke gemeenplaatsen over leerkrachten.\" The page shows \"van\" behind no mixed number, and it sets a mixed number \"in zijn geheel vóór het substantief waar het bij hoort\"."
   },
   "fraction_of": {
    "value": [],
