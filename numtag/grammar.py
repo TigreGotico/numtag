@@ -547,25 +547,28 @@ class Grammar:
             # marks them: "1.5", "3.14159", "0.500". A time of day also takes
             # the point, so an hour and minutes ("14.30") read no number.
             # Spanish reads them as a decimal, and so does any locale for an
-            # hour of "0" ("0.25"), unless a clock word stands beside them.
+            # hour of "0" ("0.25") and before a scale word ("1.25 Millionen"),
+            # unless a clock word stands beside them.
             point = re.fullmatch(r"(0|[1-9][0-9]*)\.([0-9]+)", text) if self.lex.decimal_mark != "." else None
-            if point is None or (re.fullmatch(r"[1-9][0-9]{0,2}", point[1]) and len(point[2]) == 3) or text == "24.00":
+            if point is None or (re.fullmatch(r"[1-9][0-9]{0,2}", point[1]) and len(point[2]) == 3):
                 return None
-            if re.fullmatch(r"(?:1?[0-9]|2[0-3])\.[0-5][0-9]", text):
+            if re.fullmatch(r"(?:1?[0-9]|2[0-3])\.[0-5][0-9]|24\.00", text):
                 clocked = (i > 0 and self.tokens[i - 1].norm in self.lex.clock_before) \
                     or (end < len(self.tokens) and self.tokens[end].norm in self.lex.clock_after)
-                if clocked or not (self.lex.point_decimal or point[1] == "0"):
+                value = Rational.from_decimal(point[1], point[2])
+                if clocked or not (self.lex.point_decimal and text != "24.00" or point[1] == "0" or self._scale_follows(end, value)):
                     return None
             return end, Rational.from_decimal(point[1], point[2]), True
         whole_text = text.split(self.lex.decimal_mark)[0] if match.group(1) else text
         whole = whole_text.replace(self.lex.group_mark, "")
         return end, Rational.from_decimal(whole, match.group(1) or ""), bool(match.group(1))
 
-    def _scale_follows(self, i: int) -> bool:
-        """A scale word or a percent phrase stands right after the digits."""
-        if i >= len(self.tokens) or not self.tokens[i].gap.isspace() or self.tokens[i].clitic:
+    def _scale_follows(self, i: int, count: Rational | None = None) -> bool:
+        """A scale word or a percent phrase stands right after the digits. With ``count``, a scale noun that takes this count."""
+        if i >= len(self.tokens) or not (self.tokens[i].gap.isspace() or self.tokens[i].attached) or self.tokens[i].clitic:
             return False
-        return any(e.role in ("scale_numeral", "scale_noun") for e in self._entries(i)) \
+        return any(e.role in ("scale_numeral", "scale_noun")
+                   and (count is None or self._agrees(e.role == "scale_noun", e.plural, count)) for e in self._entries(i)) \
             or any(self._is_phrase(i, p) for p in self.lex.percent_phrases)
 
     def _last_space_group(self, i: int) -> int:
@@ -1091,9 +1094,11 @@ class Grammar:
             # "2 and a half million": digits before the half, as words are
             if not decimal and not value.is_zero():
                 whole = _piece(Role.COUNT, i, end, value)
-                # only a half after a joiner: a year before "полмиллиона" is its own number
+                # only a half after a joiner or a word that adds a half ("2 buçuk milyon"): a year before "полмиллиона" is
+                # its own number
                 found += [Count(e, value + HALF, needs_multiplier=True, parts=whole + half)
-                          for half, e in self._halves_after(end) if half[0][0] == Role.JOINER]
+                          for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER]
+                          + self._phrases_at(end, self.lex.and_a_half, Role.HALF, HALF)]
             # a counted hundred noun takes digits below a thousand as it takes
             # a word count: "3 מאות" is 300, as "שלוש מאות" is; digits glued
             # to the scale word before them continue its number: "7千6百"
