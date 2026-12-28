@@ -1,5 +1,5 @@
 {
-  "format_version": 58,
+  "format_version": 59,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Izanagi je odgovorio kako će dati da se svaki dan rodi tisuću i pol.\" (1500 births) and \"Upravo sam to prodao za milijun i pol dolara\": the half after \"i\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF hr renders 10^9 as \"jedna milijarda\" and 10^12 as \"jedan bilijun\": Croatian counts in the long scale."},

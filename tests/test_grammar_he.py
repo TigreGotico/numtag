@@ -176,3 +176,10 @@ class TestMinusBeforeAPrefix(unittest.TestCase):
         # "מינוס בשלושה ימים" is "minus, in three days"; the article ה after the minus word stays positive too
         self.assertEqual(he("מינוס בשלושה ימים"), [("בשלושה", "3", C)])
         self.assertEqual(he("מינוס השלושה"), [("השלושה", "3", C)])
+
+
+# "the 15th century", "in the 19th century", "the ninth century": the word for a hundred is the century
+@pytest.mark.parametrize("text, values", [("המאה ה-15", ["15"]), ("במאה ה-19", ["19"]), ("המאה התשיעית", ["9"])])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1139: he: «מאה» before the number of a century reads 100")
+def test_the_word_for_a_century_is_no_number(text, values):
+    assert [value for _, value, _ in he(text)] == values
