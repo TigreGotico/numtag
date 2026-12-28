@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.28a1](https://github.com/TigreGotico/numtag/tree/5.4.28a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.27a1...5.4.28a1)
+
+**Merged pull requests:**
+
+- fix: four digits before a large plural scale word are a year \(uk "у 2015 більярди" is 2015\) [\#1126](https://github.com/TigreGotico/numtag/pull/1126) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.27a1](https://github.com/TigreGotico/numtag/tree/5.4.27a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.26a1...5.4.27a1)
@@ -742,10 +750,6 @@
 ## [4.33.2a2](https://github.com/TigreGotico/numtag/tree/4.33.2a2) (2026-12-23)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.33.2a1...4.33.2a2)
-
-**Merged pull requests:**
-
-- ci: a new push cancels the older runs of its pull request [\#959](https://github.com/TigreGotico/numtag/pull/959) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.33.2a1](https://github.com/TigreGotico/numtag/tree/4.33.2a1) (2026-12-23)
 
