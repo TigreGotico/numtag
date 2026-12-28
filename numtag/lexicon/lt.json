@@ -1,6 +1,10 @@
 {
   "format_version": 58,
  "settings": {
+  "and_a_half_digit_limit": {
+   "value": 3,
+   "source": "Structural, with no outside source: four digits before \"su puse milijono\" can be a year, \"2003 su puse milijono\"."
+  },
   "half_of_scale": {
    "value": true,
    "source": "OPUS lt: \"milijono su puse dolerių vertės\": \"su puse\" after a scale word is half of it."

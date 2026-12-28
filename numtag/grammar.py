@@ -1104,7 +1104,7 @@ class Grammar:
                           for half, e in [h for h in self._halves_after(end) if h[0][0][0] == Role.JOINER
                                           # id "2 setengah juta", but "2003 setengah juta" is a year and 500000
                                           or self.lex.joiner_before_half == Joiner.NEVER and len(_whole(value)) <= 3]
-                          + (self._fixed_halves(end) if len(_whole(value)) <= 3 else [])]
+                          + self._fixed_halves(end)]
             # a counted hundred noun takes digits below a thousand as it takes
             # a word count: "3 מאות" is 300, as "שלוש מאות" is; digits glued
             # to the scale word before them continue its number: "7千6百"
@@ -1357,8 +1357,9 @@ class Grammar:
 
     def _fixed_halves(self, i: int) -> list[tuple[Pieces, int]]:
         """Parts and end of "einhalb", "ar pusi", "su puse" at ``i``."""
-        if self.tokens[i - 1].is_digits and not self.lex.and_a_half_after_digits:
-            return []
+        limit = self.lex.and_a_half_digit_limit
+        if limit and self.tokens[i - 1].is_digits and not 0 < len(self.tokens[i - 1].norm.lstrip("-−0")) <= limit:
+            return []  # nor does 0 take a half: sr "2:0 и по правилу"
         return self._phrases_at(i, self.lex.and_a_half, Role.HALF, HALF)
 
     def _halves_after(self, i: int) -> list[tuple[Pieces, int]]:

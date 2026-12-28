@@ -477,9 +477,9 @@ In English, "score" takes a cardinal after "and".
 [('2 and a half million', '2500000')]
 ```
 
-After a scale numeral the half is half of one, as in "mil e meio" and hu "egymillió és fél". With `half_of_scale` it is half of that word: sl "dva milijona in pol" is 2500000, and hr "tisuću i pol" is 1500. The languages are bg, cs, hr, kab, lt, mt, pl, ru, sk, sl, sr, tr and uk, with ar, he, sw and vi.
+After a scale numeral the half is half of one, as in "mil e meio" and hu "egymillió és fél". With `half_of_scale` it is half of that word: sl "dva milijona in pol" is 2500000, and hr "tisuću i pol" is 1500. The languages are bg, cs, hr, kab, lt, mt, pl, sl, sr and uk, with ar, he, sw and vi.
 
-Some languages add the half with a fixed phrase (`and_a_half`): lt "su puse" and sr "i po". Before a scale word the count includes the half: "tri i po hiljade" is 3500. In sr only a number word takes "i po", because "po" is also a preposition and gives a year or a title a false half: "Фаренхајт 451 и по збиркама" is 451 (`and_a_half_after_digits`). In id and ms the half stands right after the count with no joiner. Before a scale word digits take both kinds up to 999, so id "2003 setengah juta" and lt "2003 su puse milijono" are two numbers.
+Some languages add the half with a fixed phrase (`and_a_half`): lt "su puse" and sr "i po". Before a scale word the count includes the half: "tri i po hiljade" is 3500. In sr "po" is also a preposition, so digits take "i po" up to 99 only: "3 i po sata" is 3.5 and "Фаренхајт 451 и по збиркама" is 451 (`and_a_half_digit_limit`). In id and ms the half stands right after the count with no joiner. Before a scale word digits take it up to 999, so "2003 setengah juta" is two numbers. lt "2003 su puse milijono" is two numbers too, with the limit of three digits.
 
 ```python
 >>> read("Kupna cena je milijon in pol dolarjev.", "sl")

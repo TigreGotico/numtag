@@ -1,9 +1,9 @@
 {
   "format_version": 58,
  "settings": {
-  "and_a_half_after_digits": {
-   "value": false,
-   "source": "OPUS WikiMatrix sr: \"Фаренхајт 451 и по збиркама прича\", \"1585 и по последњем попису 1991. године\": \"по\" is also a preposition (by, after). Behind digits most lines are a half (\"6 i po miliona dolara\"), but a year or a title before the preposition would get a false value."
+  "and_a_half_digit_limit": {
+   "value": 2,
+   "source": "OPUS WikiMatrix sr: \"Фаренхајт 451 и по збиркама прича\", \"1585 и по последњем попису 1991. године\": \"по\" is also a preposition (by, after). In 164 places with digits before \"i po\" (Wikimedia and OPUS) no true half stands behind a number above 99."
   },
   "half_of_scale": {
    "value": true,
