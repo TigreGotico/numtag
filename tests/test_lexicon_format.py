@@ -677,7 +677,7 @@ class TestLanguageTags(unittest.TestCase):
                 self.assertEqual(numtag.revision(tag), numtag.revision(name))
 
     def test_a_language_that_linguatag_places_near_a_lexicon_reads_it(self):
-        for tag, name in [("bs", "hr"), ("gsw", "de-CH"), ("hbs", "sr-Latn"), ("sh", "sr-Latn"), ("arz", "arz"), ("ars", "ars"),
+        for tag, name in [("gsw", "de-CH"), ("hbs", "sr-Latn"), ("sh", "sr-Latn"), ("arz", "arz"), ("ars", "ars"),
                           ("arb", "ar"), ("ajp", "apc"), ("azj", "az"), ("ekk", "et"), ("pes", "fa")]:
             with self.subTest(tag=tag):
                 self.assertEqual(lexicon_name(tag), name)
@@ -706,7 +706,6 @@ class TestLanguageTags(unittest.TestCase):
         for tag in (" pt-BR", "pt-BR "):
             self.assertEqual(lexicon_name(tag), "pt-BR")
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/291")
     def test_bosnian_reads_a_thousand_of_hiljada(self):
         self.assertEqual([(m.text, m.value) for m in numtag.tag_numbers("dvije hiljade i petsto", "bs")],
                          [("dvije hiljade i petsto", "2500")])

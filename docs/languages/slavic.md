@@ -1,14 +1,14 @@
 # Slavic languages
 
 <!-- agent-hint
-covers: What numtag reads in Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian.
-source: numtag/lexicon/{ru,uk,bg,pl,cs,sk,sl,hr,sr}.json, the same names under tests/gold/*.jsonl
+covers: What numtag reads in Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian, Bosnian and Serbian.
+source: numtag/lexicon/{ru,uk,bg,pl,cs,sk,sl,hr,bs,sr}.json, the same names under tests/gold/*.jsonl
 generated: no
 verify: sed '/^\x60\x60\x60/d' docs/languages/slavic.md | python -m doctest -o NORMALIZE_WHITESPACE /dev/stdin && PYTHONPATH=tests python -c $'import re,sys\nfrom pathlib import Path\nfrom test_gold import score_file\nrows=re.findall(r"lexicon/([\\w-]+)\\.json\\x60 \\| \\w+ \\| (\\d+) \\| (\\d+) \\|",Path(sys.argv[1]).read_text())\ngot=[(r[0],str(s.rows),str(s.correct)) for r in rows for s in [score_file(Path("tests/gold/"+r[0]+".jsonl"))]]\nbad=[r for r,g in zip(rows,got) if r!=g]\nn=len(re.findall(r"^\\|.*lexicon/",Path(sys.argv[1]).read_text(),re.M))\nprint(len(rows),"rows",n,"table rows",len(bad),"wrong",bad)\nsys.exit(1 if bad or not rows or n!=len(rows) else 0)' docs/languages/slavic.md
 see: ../rulings.md, ../adding-a-language.md
 -->
 
-numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian. The number words decline, and each lexicon lists each case form as a word.
+numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian, Bosnian and Serbian. The number words decline, and each lexicon lists each case form as a word.
 
 | Language | Tags | Lexicon | Default scale | Gold rows | Rows that pass |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ numtag reads Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croa
 | Croatian | every `hr` tag | `numtag/lexicon/hr.json` | long | 183 | 182 |
 | Serbian | every `sr` tag | `numtag/lexicon/sr.json` | long | 149 | 149 |
 
-The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. No native speaker has checked these lexicons or their gold rows.
+The gold rows are in `tests/gold/<lexicon>.jsonl`. Each row holds a sentence, the numbers in it, and the source of its reading. Bosnian (every `bs` tag, long scale) has no gold rows: its lexicon extends the Croatian one, and `tests/test_lexicon_bs.py` tests the words that it adds. No native speaker has checked these lexicons or their gold rows.
 
 ## Tens and units
 
@@ -141,6 +141,24 @@ The Serbian lexicon lists its words in the Latin script. Each Cyrillic letter re
 ```
 
 > Vikipedija (sr), "Редни број": "Када се редни број пише цифрама тада се иза броја додаје тачка да би се разликовало од обичног броја: 13. страна, 25. август, 3. спрат."
+
+## Bosnian and Croatian
+
+The Bosnian lexicon extends the Croatian one. It reads every Croatian word and adds "hiljada", "milion", "bilion", their case forms and their ordinals. `spell` writes the first word of each pair in the quote below.
+
+```python
+>>> from numtag import SpokenForm, spell
+>>> read('dvije hiljade i petsto', 'bs')
+[('dvije hiljade i petsto', '2500')]
+>>> read('tisuću dvjesto osam', 'bs')
+[('tisuću dvjesto osam', '1208')]
+>>> spell('2500', 'bs')[0].text, spell('2500', 'hr')[0].text
+('dvije hiljade petsto', 'dvije tisuće petsto')
+>>> spell('1985', 'bs', form=SpokenForm.ORDINAL, gender='feminine')[0].text
+'hiljadu devetsto osamdeset peta'
+```
+
+> Halilović, Pravopis bosanskoga jezika, § 333: "hiljada / tisuća, milion / milijun, milijarda".
 
 ## The scale
 

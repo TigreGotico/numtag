@@ -31,7 +31,7 @@ NAMES = {
     "acw": "Arabic (Hijazi)", "aeb": "Arabic (Tunisian)", "af": "Afrikaans", "afb": "Arabic (Gulf)", "am": "Amharic",
     "an": "Aragonese", "apc": "Arabic (Levantine)", "ar": "Arabic", "arq": "Arabic (Algerian)", "ars": "Arabic (Najdi)",
     "ary": "Arabic (Moroccan)", "arz": "Arabic (Egyptian)", "ast": "Asturian", "az": "Azerbaijani", "bg": "Bulgarian",
-    "bn": "Bengali", "ca": "Catalan", "ca-ES-valencia": "Catalan (Valencian)", "cs": "Czech", "cy": "Welsh", "da": "Danish",
+    "bn": "Bengali", "bs": "Bosnian", "ca": "Catalan", "ca-ES-valencia": "Catalan (Valencian)", "cs": "Czech", "cy": "Welsh", "da": "Danish",
     "de": "German", "de-CH": "German (Switzerland)", "de-LI": "German (Liechtenstein)", "el": "Greek", "en": "English",
     "en-US": "English (United States)", "eo": "Esperanto", "es": "Spanish", "et": "Estonian", "eu": "Basque", "fa": "Persian",
     "fi": "Finnish", "fil": "Filipino", "fr-BE": "French (Belgium)", "fr-CH": "French (Switzerland)", "fr-FR": "French",

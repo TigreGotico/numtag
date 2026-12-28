@@ -10,17 +10,17 @@
   "writes ordinals",
   "writes fractions"
  ],
- "lexicons": 84,
+ "lexicons": 85,
  "totals": {
-  "reads cardinals": 72,
-  "reads ordinals": 71,
-  "reads fractions": 71,
+  "reads cardinals": 73,
+  "reads ordinals": 72,
+  "reads fractions": 72,
   "own digits": 16,
-  "vague words": 17,
-  "long scale": 36,
-  "writes cardinals": 84,
-  "writes ordinals": 75,
-  "writes fractions": 61
+  "vague words": 18,
+  "long scale": 37,
+  "writes cardinals": 85,
+  "writes ordinals": 76,
+  "writes fractions": 62
  },
  "rows": [
   {
@@ -211,6 +211,18 @@
    "own digits": true,
    "vague words": false,
    "long scale": false,
+   "writes cardinals": true,
+   "writes ordinals": true,
+   "writes fractions": true
+  },
+  {
+   "lang": "bs",
+   "reads cardinals": true,
+   "reads ordinals": true,
+   "reads fractions": true,
+   "own digits": false,
+   "vague words": true,
+   "long scale": true,
    "writes cardinals": true,
    "writes ordinals": true,
    "writes fractions": true
