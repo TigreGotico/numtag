@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.4.37a1](https://github.com/TigreGotico/numtag/tree/5.4.37a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.36a1...5.4.37a1)
+
+**Merged pull requests:**
+
+- fix: cs "5 mil. lidí" is 5000000 [\#1149](https://github.com/TigreGotico/numtag/pull/1149) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.36a1](https://github.com/TigreGotico/numtag/tree/5.4.36a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.35a1...5.4.36a1)
@@ -731,10 +739,6 @@
 ## [4.39.0a1](https://github.com/TigreGotico/numtag/tree/4.39.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.38.0a1...4.39.0a1)
-
-**Merged pull requests:**
-
-- feat: Welsh lexicon \(cy\), a writer for the decimal and vigesimal numbers from 0 to 999 [\#987](https://github.com/TigreGotico/numtag/pull/987) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.38.0a1](https://github.com/TigreGotico/numtag/tree/4.38.0a1) (2026-12-25)
 
