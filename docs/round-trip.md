@@ -8,7 +8,7 @@ verify: python scripts/roundtrip.py --check && python docs/img/plot_roundtrip.py
 see: api.md, languages/index.md
 -->
 
-This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 25338 spellings that `spell` writes in the 72 languages that numtag also reads, 24767 (97.7 %) read back to the same value.
+This page tells you which spellings of `spell` the reader `tag_numbers` reads back to the same value. Use it before you feed the text of `spell` back into `tag_numbers`. Of 25469 spellings that `spell` writes in the 72 languages that numtag also reads, 24898 (97.8 %) read back to the same value.
 
 ![In 38 of 72 languages every spelling reads back. The lowest are ro at 78.5 %, kab at 85.1 %, id at 86.4 %.](img/roundtrip.png)
 
@@ -59,7 +59,7 @@ A cell is "spellings that read back / all spellings". The leader languages come 
 | hi | 218/218 | 41/41 | 83/83 | 6/6 | 5/5 |
 | bn | 237/237 (1 not written) | 35/35 | 96/96 | 6/6 | 0/5 |
 | mwr | 316/316 | 112/112 | 86/86 | 20/20 | 9/9 |
-| acw | 222/222 | 60/66 | 82/87 | 8/8 | 6/6 |
+| acw | 306/306 | 60/66 | 123/128 | 12/12 | 8/8 |
 | aeb | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |
 | af | no reader | | | | |
 | afb | 208/208 | 60/66 | 82/87 | 8/8 | 6/6 |

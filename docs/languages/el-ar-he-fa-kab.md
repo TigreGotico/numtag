@@ -89,7 +89,7 @@ A spoken lect writes the oblique case: its `default_case` setting gives the card
 [('ربعين', '40')]
 ```
 
-Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت». The transliteration of the same line has the velarized ṭ, and the letter table of the book gives «ط» for ṭ. The spelling with «ط» is the variant `emphatic`. It writes the consonants of the transliteration, but «سطعش» does not write the doubled ṭ of "siṭṭa9š". The spelling of the column comes first. A number with no teen has no `emphatic` spelling, and the lexicon reads both spellings.
+Hijazi writes each word as the Arabic column of Omar 1975 prints it. For 13 to 19 that column has a «ت». The transliteration of the same line has the velarized ṭ, and the letter table of the book gives «ط» for ṭ. The spelling with «ط» is the variant `emphatic`. It writes the consonants of the transliteration, but «سطعش» does not write the doubled ṭ of "siṭṭa9š". The spelling of the column comes first. A number with no teen has no `emphatic` spelling. The lexicon reads both spellings.
 
 The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «سبعطعش» for speakers that the corpus labels Hijazi. For 13 and 15 these transcripts have «ثلاثطعشر» and «خمسطعشر», with a last «ر» before a noun. No source that was read prints «تلطعش», «خمسطعش», «تمنطعش» or «تسعطعش» for Hijazi: these four words rest on the transliteration alone.
 
@@ -110,6 +110,26 @@ The transcripts of the SADA corpus print «اربعطعش», «سطعش» and «
 ['تلطعش', 'مية وخمسطعش', 'خمسطعش ألف']
 >>> read('عندي خمسطعش كتاب', 'acw')
 [('خمسطعش', '15')]
+```
+
+The variant `colloquial` writes the consonants of the transliteration in every number. The rule: take the word of the Arabic column, and write «ت» where the transliteration has t and «ط» where it has ṭ. The other letters are those of the column, so 8 is «تمانية». 13 to 19 are the words of `emphatic`. A number that has none of these words has no `colloquial` spelling. No source that was read prints the words with «ت» for Hijazi, and the Hijazi rows of SADA write «ثلاثة», «اثنين» and «ثمانية».
+
+| Number | Arabic column | `colloquial` | Transliteration |
+| ---: | :--- | :--- | :--- |
+| 2 | اثنين | اتنين | itneen |
+| 3 | ثلاثة | تلاتة | talaata |
+| 8 | ثمانية | تمانية | tamanya |
+| 12 | إثنعش | إتنعش | itna9š |
+| 30 | ثلاثين | تلاتين | talaatiin |
+| 80 | ثمانين | تمانين | tamaniin |
+| 300 | ثلثمية | تلتمية | talatmiyya |
+| 800 | ثمنمية | تمنمية | tamanmiyya |
+
+```python
+>>> [spell(n, 'acw', variant='colloquial')[0].text for n in ('3', '13', '313', '3000')]
+['تلاتة', 'تلطعش', 'تلتمية وتلطعش', 'تلاتة آلاف']
+>>> read('عندي تلتمية وتلاتين كتاب', 'acw')
+[('تلتمية وتلاتين', '330')]
 ```
 
 In Levantine Arabic, 2 has the feminine «تنتين», and a number above 2 has one form for both genders. Before «آلاف» 3 is «تلتة», and 4 to 10 keep the final ة. Before «ملايين» and the plurals of the higher scale nouns, 3 to 10 drop the ة. Before the singular of each scale noun, a teen takes the ending -ar.
@@ -318,6 +338,23 @@ The names of Monday, Tuesday and Wednesday are the words for two, three and four
 ```
 
 > en.wiktionary "الاثنين": "# [[Monday]]", synonym "يَوْم الاِثْنَيْن"; en.wiktionary "التلات" (Moroccan Arabic): "# [[Tuesday]]", synonyms "يوم التلات" and "نهار التلات"; Willmore, The Spoken Arabic of Egypt (1905): "the days of the week, as litnen Monday"; CLDR RBNF ar: "200: مائتان;". SILVER: no source opened shows a hundred word or the words for next and last after a day name, and the rule for a hundred word after the day comes from numtag issue #413.
+
+## Arabic: one part of three to ten
+
+The writer gives one part of 3 to 10 with its part word: "ثلث", "ربع", "خمس", "سدس", "سبع", "ثمن", "تسع" and "عشر". A count of 2 is the dual, and a count of 3 to 10 stands before the plural. The lects write the same words.
+
+Without vowel marks "خمس", "سبع", "تسع" and "عشر" are also the numbers 5, 7, 9 and 10 before a feminine noun, and "ثمن" is also "price". The reader takes the number, and it reads no number in "ثمن". The variant `phrase` gives a spelling with one meaning only, which the reader reads as the fraction. The dual and the plural also have one meaning only.
+
+```python
+>>> [spell(f, 'ar')[0].text for f in ('1/5', '1/8', '1/10', '2/5', '7/8', '3/10')]
+['خمس', 'ثمن', 'عشر', 'خمسان', 'سبعة أثمان', 'ثلاثة أعشار']
+>>> read('عشر', 'ar'), read('ثمن', 'ar'), read('ثلاثة أعشار', 'ar')
+([('عشر', '10')], [], [('ثلاثة أعشار', '0.3')])
+>>> spell('1/10', 'ar', variant='phrase')[0].text, read('جزء من عشرة', 'ar')
+('جزء من عشرة', [('جزء من عشرة', '0.1')])
+```
+
+> Wright, A Grammar of the Arabic Language, vol. 1, 3rd ed. (1896), §336 pp. 263-264: "The fractions, from a third up to a tenth, are expressed by words of the forms فُعْل، فُعُل".
 
 ## Arabic: a count of a thousand before a part word
 

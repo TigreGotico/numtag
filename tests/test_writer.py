@@ -3028,36 +3028,39 @@ class TestArabic(unittest.TestCase):
         self.assertEqual([self.frac(f)[0] for f in ("2/5", "3/5", "3/7", "7/9", "3/10")],
                          ["خمسان", "ثلاثة أخماس", "ثلاثة أسباع", "سبعة أتساع", "ثلاثة أعشار"])
 
-    def test_the_singular_of_5_7_8_9_and_10_is_a_phrase_because_unvocalised_it_is_a_cardinal_or_a_noun(self):
-        # Thatcher p. 228 prints «خمس», «سبع», «تسع», «عشر», which unvocalised are the numerals 5, 7, 9 and 10, and
-        # «ثمن», which is also the noun "price" (the reader keeps «ثمن السيارة» a word)
-        self.assertEqual([self.frac(f)[0] for f in ("1/5", "1/7", "1/8", "1/9", "1/10")],
-                         ["جزء من خمسة", "جزء من سبعة", "جزء من ثمانية", "جزء من تسعة", "جزء من عشرة"])
+    def test_one_part_of_3_to_10_is_the_singular_part_word(self):
+        # Wright §336 p. 263: «The fractions, from a third up to a tenth, are expressed by words of the forms فُعْل، فُعُل»;
+        # Thatcher p. 228 prints «ثلث», «ربع», «خمس», «سدس», «سبع», «ثمن», «تسع», «عشر»
+        self.assertEqual([self.frac(f"1/{n}")[0] for n in range(3, 11)],
+                         ["ثلث", "ربع", "خمس", "سدس", "سبع", "ثمن", "تسع", "عشر"])
+        self.assertEqual([self.frac(f)[0] for f in ("3/5", "5/7", "7/8", "4/9", "3/10")],
+                         ["ثلاثة أخماس", "خمسة أسباع", "سبعة أثمان", "أربعة أتساع", "ثلاثة أعشار"])
 
-    def test_the_bare_part_word_of_5_to_10_is_the_later_spelling_named_fuel(self):
-        # Wright §336 p. 263 and Thatcher p. 228 print «خمس», «سبع», «ثمن», «تسع», «عشر»; the first three part words
-        # are first already and have no second spelling
+    def test_one_part_of_5_7_8_9_or_10_has_a_later_spelling_named_phrase(self):
+        # The words of Wright's circumlocution (§336 p. 264), which no other number or noun is spelled like
         self.assertEqual([(s.text, sorted(s.names), s.reason.value) for s in spell("1/5", "ar")],
-                         [("جزء من خمسة", [], "standard"), ("خمس", ["fuel"], "variant_spelling")])
-        self.assertEqual([spell(f, "ar", variant="fuel")[0].text for f in ("1/7", "1/8", "1/9", "1/10")],
-                         ["سبع", "ثمن", "تسع", "عشر"])
+                         [("خمس", [], "standard"), ("جزء من خمسة", ["phrase"], "variant_spelling")])
+        phrases = {"1/7": "جزء من سبعة", "1/8": "جزء من ثمانية", "1/9": "جزء من تسعة", "1/10": "جزء من عشرة"}
+        for value, phrase in phrases.items():
+            self.assertEqual([(s.text, s.rank) for s in spell(value, "ar", variant="phrase")], [(phrase, 1)])
+            self.assertEqual([(m.text, m.kind) for m in tag_numbers(phrase, "ar")], [(phrase, Kind.FRACTION)])
         self.assertEqual([len(spell(f, "ar")) for f in ("1/3", "1/4", "1/6", "2/5")], [1, 1, 1, 1])
 
-    def test_fuel_follows_the_variant_contract(self):
-        # docs/api.md: capabilities lists the name, a number with no such spelling gives the spellings of the call
-        # with no variant, and a returned spelling keeps its rank in the full list
+    def test_fuel_gives_the_bare_part_word(self):
+        # docs/api.md: a number with no spelling of its own under a name gives the spellings of the call with no variant
         from numtag import capabilities
-        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["names"], ("alif", "fuel", "joined", "yaa"))
+        self.assertEqual(capabilities("ar")["forms"]["cardinal"]["names"], ("alif", "fuel", "joined", "phrase", "yaa"))
         self.assertEqual(capabilities("ar")["forms"]["ordinal"]["names"], ())
-        self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel")], [("خمس", 1)])
+        self.assertEqual([spell(f"1/{n}", "ar", variant="fuel")[0].text for n in (5, 7, 8, 9, 10)],
+                         ["خمس", "سبع", "ثمن", "تسع", "عشر"])
         self.assertEqual([s.text for s in spell("3/5", "ar", variant="fuel")], ["ثلاثة أخماس"])
         self.assertEqual([s.text for s in spell("5", "ar", variant="fuel")], ["خمسة"])
-        self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel", first=True)], [("خمس", 1)])
+        self.assertEqual([(s.text, s.rank) for s in spell("1/5", "ar", variant="fuel", first=True)], [("خمس", 0)])
 
-    def test_the_bare_fuel_word_reads_as_the_cardinal(self):
-        # With no vowel marks the word is also the cardinal (docs/lexicon-format.md, `variant_named`)
-        self.assertEqual([[(m.value, m.kind) for m in tag_numbers(word, "ar")] for word in ("خمس", "تسع", "عشر")],
-                         [[("5", Kind.CARDINAL)], [("9", Kind.CARDINAL)], [("10", Kind.CARDINAL)]])
+    def test_the_bare_part_word_reads_as_the_cardinal_or_the_noun(self):
+        # With no vowel marks «خمس» is also the cardinal before a feminine noun, and «ثمن» is the noun "price"
+        self.assertEqual([[(m.value, m.kind) for m in tag_numbers(word, "ar")] for word in ("خمس", "سبع", "تسع", "عشر", "ثمن")],
+                         [[("5", Kind.CARDINAL)], [("7", Kind.CARDINAL)], [("9", Kind.CARDINAL)], [("10", Kind.CARDINAL)], []])
 
     def test_a_part_over_ten_is_parts_of_the_denominator(self):
         # Wright §336 p. 264: «ثَلَاثَةُ أَجْزَاءٍ مِنْ عِشْرِينَ جُزْءًا» three parts out of twenty; the denominator

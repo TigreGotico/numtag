@@ -9,7 +9,7 @@ docs/lexicon-format.md specifies the block.
 import re
 from bisect import bisect_right
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from functools import cache
 
@@ -492,8 +492,12 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         variants = variants[:max(k for k, v in enumerate(variants) if variant in v.get("names", ())) + 1]
 
     def add(text: str, reason: str, names: Iterable[str] = ()) -> None:
-        if all(text != seen.text for seen in spellings):
-            spellings.append(Spelling(text, SpellingReason(reason), len(spellings), frozenset(names)))
+        names = frozenset(names)
+        seen = next((s for s in spellings if s.text == text), None)
+        if seen is None:
+            spellings.append(Spelling(text, SpellingReason(reason), len(spellings), names))
+        elif seen.names and len(names) == 1:  # two variants write this number alike: acw "تلطعش" is emphatic and colloquial
+            spellings[seen.rank] = replace(seen, names=seen.names | names)
 
     for number, (word, read) in enumerate((word, read) for word in words for read in reads):
         for each in variants:
@@ -511,8 +515,8 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
             add(text, each["reason"] if number == 0 else "variant_spelling", each.get("names", ()))
             if first and variant is None:
                 return tuple(spellings)
-            if first and variant in spellings[-1].names:
-                return spellings[-1],
+            if first and (named := [s for s in spellings if variant in s.names]):
+                return named[0],
     for alt in alts:
         text = _speak(writer, variants[0]["ruleset"], value, form, places, {**block, **alt}, reads[0], spec, words[0], case)
         add(text, "variant_spelling", alt["names"])
@@ -832,7 +836,7 @@ def _late_names(writer: Writer) -> frozenset[str]:
 
 
 def _named_fraction_forms(writer: Writer, value: str) -> list[tuple[str, str]]:
-    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the bare part word."""
+    """The (name, text) pairs of ``variant_named`` for a positive fraction "n/m": ar "fuel" is the part word, the first spelling too."""
     named = writer.fraction.get("variant_named", {})
     top, _, bottom = value.partition("/")
     if not (named and _is_digits(top) and _is_digits(bottom)):

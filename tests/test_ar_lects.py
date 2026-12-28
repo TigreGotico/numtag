@@ -71,7 +71,7 @@ def test_hijazi_names_the_teens_of_the_transliteration_emphatic(value, word):
     # Omar 1975, p. 68: talaṭa9š, arba9ṭa9š, xamasṭa9š, siṭṭa9š, saba9ṭa9š, tamanṭa9š, tisa9ṭa9š, beside an Arabic
     # column with «ت». P. xiv writes ṭ as «ط» (ṭiin «طين»). Each word is the consonants of the transliteration.
     column = TABLES["acw"][value]
-    assert [(s.text, sorted(s.names)) for s in spell(str(value), "acw")] == [(column, []), (word, ["emphatic"])]
+    assert [(s.text, sorted(s.names)) for s in spell(str(value), "acw")] == [(column, []), (word, ["colloquial", "emphatic"])]
     assert [s.text for s in spell(str(value), "acw", variant="emphatic")] == [word]
     assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", "acw")] == [(word, str(value))]
 
@@ -88,6 +88,54 @@ def test_hijazi_names_the_teens_of_the_transliteration_emphatic(value, word):
 ])
 def test_the_emphatic_teen_stands_in_a_longer_hijazi_number(value, options, words):
     assert spell(value, "acw", variant="emphatic", first=True, **options)[0].text == words
+
+
+COLLOQUIAL = {2: "اتنين", 3: "تلاتة", 8: "تمانية", 12: "إتنعش", 13: "تلطعش", 14: "اربعطعش", 15: "خمسطعش", 16: "سطعش", 17: "سبعطعش",
+              18: "تمنطعش", 19: "تسعطعش", 30: "تلاتين", 80: "تمانين", 300: "تلتمية", 800: "تمنمية"}
+
+
+@pytest.mark.parametrize(("value", "word"), COLLOQUIAL.items())
+def test_hijazi_writes_the_consonants_of_the_transliteration_colloquial(value, word):
+    # Omar 1975, pp. 59, 68 and 69: itneen, talaata, tamanya, itna9š, talaṭa9š ..., talaatiin, tamaniin, talatmiyya and
+    # tamanmiyya. The letter table of pp. x-xi gives «ت» for t and «ط» for ṭ. The other letters are those of the column.
+    column = TABLES["acw"][value]
+    assert spell(str(value), "acw")[0].text == column
+    assert [s.text for s in spell(str(value), "acw", variant="colloquial")] == [word]
+    assert spell(str(value), "acw", variant="colloquial", first=True)[0].text == word
+    assert [(m.text, m.value) for m in tag_numbers(f"عندي {word} كتب", "acw")] == [(word, str(value))]
+
+
+@pytest.mark.parametrize(("value", "options", "words"), [
+    ("23", {}, "تلاتة وعشرين"),
+    ("38", {}, "تمانية وتلاتين"),
+    ("313", {}, "تلتمية وتلطعش"),
+    ("1832", {}, "ألف وتمنمية واتنين وتلاتين"),
+    ("3000", {}, "تلاتة آلاف"),
+    ("12000", {}, "إتنعش ألف"),
+    ("30000", {}, "تلاتين ألف"),
+    ("8000000", {}, "تمانية ملايين"),
+    ("-3", {}, "ناقص تلاتة"),
+    ("2.3", {}, "اتنين فاصل تلاتة"),
+    ("38", {"case": "nominative"}, "تمانية وتلاتين"),
+])
+def test_the_colloquial_word_stands_in_a_longer_hijazi_number(value, options, words):
+    assert spell(value, "acw", variant="colloquial", first=True, **options)[0].text == words
+    assert [(m.text, m.value) for m in tag_numbers(words, "acw")] == [(words, value)]
+
+
+def test_a_hijazi_number_that_the_two_columns_write_alike_has_no_colloquial_spelling():
+    # Omar 1975: arba9a «اربعة», xamsa «خمسة», 9išriin «عشرين», miyya «مية»
+    for value in ("4", "5", "20", "100", "425"):
+        assert spell(value, "acw", variant="colloquial") == spell(value, "acw")
+    names = {lect: capabilities(lect)["forms"]["cardinal"]["names"] for lect in ("ar", *TABLES)}
+    assert [lect for lect in names if "colloquial" in names[lect]] == ["acw"]
+
+
+@pytest.mark.parametrize("lect", TABLES)
+def test_a_lect_writes_one_part_with_the_words_of_ar(lect):
+    # Haddad & Albright 1927, pp. 22-23: «خُمس», «سُبع», «ثُمن», «تُسع», «عُشر»; Ben Sedira 1882, pp. 156 and 289: «عُشُر», «ثُمُن»;
+    # Feghali 2008, p. 58: xums, subʕ, θumn, tusʕ, ʕuʃur
+    assert [spell(f"1/{n}", lect)[0].text for n in (5, 7, 8, 9, 10)] == ["خمس", "سبع", "ثمن", "تسع", "عشر"]
 
 
 def test_only_a_hijazi_number_with_a_teen_has_an_emphatic_spelling():
