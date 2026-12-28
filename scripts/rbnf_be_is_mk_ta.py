@@ -186,7 +186,9 @@ TA_THOUSANDS = (f"{TA_BOOK}, § 48, pp. 86-87: \"iraNTaayiram\", \"muuvaayiram\"
                 "last letter: «ம்» ends the number and «த்து» goes before a rest. The CLDR rules write «ஒன்று ஆயிரம்»")
 TA_LARGE = (f"{TA_BOOK}, § 48, p. 88: \"kooTi\"; § 49, p. 89: \"IraNTu laTcatti irupattinaayirattu naanuuRRi panniraNTu\" (224 412); "
             "§ 56, p. 93: \"muunRu kooTiyee muppatu laTcam\" (33 million). § 57, p. 96: before a word that it counts, 1 is "
-            "\"oru\", 11 \"patinoru\" and 21 \"irupattoru\"")
+            "\"oru\", 11 \"patinoru\" and 21 \"irupattoru\". The CLDR rule for 10^7 counts the crores with any number, "
+            "and Tamil Wikipedia, «அமெரிக்க நடுவண் அரசின் முடக்க நிலை, 2013» (Papers/Languages/Dravidian/Tamil/"
+            "tawiki_lakh_crore.json), has \"ஒரு டிரில்லியன் = ஒரு லட்சம் கோடி\"")
 TA_ORDINAL = (f"{TA_LIST}: 'numbers[21]', \"இருபத்தொன்றாவது\"; 'numbers[100]', \"நூறாவது\"; 'numbers[101]', \"நூற்றொன்றாவது\"; "
               "'numbers[1000]', \"ஆயிரமாவது\". The CLDR rules stop at 20 and write «பதிமூன்றாவது» and «பதிநான்காவது» beside their "
               "own cardinals «பதின்மூன்று» and «பதினான்கு»")
@@ -235,8 +237,9 @@ ENTRIES = {
            "scale": ("short", "«мільярд» is 10^9 and «трыльён» 10^12, the short scale"),
            "replace": {"адзiн": ("адзін", f"the CLDR word has the Latin letter i. {BE_BASE}: «адзі+н»"),
                        "пяцьдзесят": ("пяцьдзясят", BE_SPELLING), "шэсцьдзесят": ("шэсцьдзясят", BE_SPELLING),
-                       "сямсот": ("семсот", f"{BE_BASE}: «семсо+т», and no «сямсот»"),
+                       # before «сямсот», which it holds
                        "васямсот": ("восемсот", f"{BE_BASE}: «восемсо+т», and no «васямсот»"),
+                       "сямсот": ("семсот", f"{BE_BASE}: «семсо+т», and no «сямсот»"),
                        "трылёнаў": ("трыльёнаў", f"{BE_BASE}: «трыльё+наў»")},
            "onp_words": (r"(?:(?<=\bв)[ао]с[яе](?=мсот)|(?<=пяц)[іь](?=дзясят\b)|(?<=сц[іь]дз)[ея](?=сят))()",
                          f"the ordinals of be.xml write «васямсот», «пяцідзясят пяты», «шэсцьдзесят трэці» and «шасцідзесяты». {BE_ORDINAL}"),
@@ -280,20 +283,21 @@ ENTRIES = {
            "rulesets": {
                "spellout-cardinal": (f"{TA_JOINED}. {TA_APART}. {TA_LARGE}", [
                    *ta_tens("units", "ு"), *ta_hundreds("→→", "ு", "ம்"), ("100000", "←%counting← லட்ச[த்து →→|ம்];"),
-                   ("10000000", "←%counting← கோடி[யே →→];"), ("1000000000000", STOP)]),
+                   ("10000000", "←%counting← கோடி[யே →→];"), ("100000000000000", STOP)]),
                "units": (TA_JOINED, [(str(n), f"{unit}ு;") for n, unit in enumerate(TA_UNITS, 1)]),
                "thousands": (TA_THOUSANDS, [*((str(n), f"{word};") for n, word in enumerate(TA_THOUSAND_WORDS, 1)),
                                             *ta_tens("units-thousands", "ாயிர")]),
                "units-thousands": (TA_THOUSANDS, [("1", "ோராயிர;"), *((str(n), "ுநாலாயிர;" if n == 4 else f"{unit}ாயிர;")
                                                                     for n, unit in enumerate(TA_UNITS[1:], 2))]),
                "counting": (TA_LARGE, [("1", "ஒரு;"), ("2", "=%spellout-cardinal=;"), ("11", "பதினொரு;"), ("12", "=%spellout-cardinal=;"),
-                                       *ta_tens("units-counting", "ு"), *ta_hundreds("→→", "ு", "ம்"), ("100000", STOP)]),
+                                       *ta_tens("units-counting", "ு"), *ta_hundreds("→→", "ு", "ம்"),
+                                       ("100000", "←%counting← லட்ச[த்து →→|ம்];"), ("10000000", STOP)]),
                "units-counting": (TA_LARGE, [("1", "ொரு;"), ("2", "=%units=;")]),
                "spellout-ordinal": (TA_ORDINAL, [
                    ("0", "பூஜ்யமாவது;"), ("1", "முதலாவது;"), *((str(n), f"{word}ாவது;") for n, word in enumerate(TA_WORDS, 2)),
                    *ta_tens("units-ordinal", "ாவது"), *ta_hundreds("→%last-ordinal→", "ாவது", "மாவது"), ("100000", STOP)]),
                "units-ordinal": (TA_ORDINAL, [(str(n), f"{unit}ாவது;") for n, unit in enumerate(TA_UNITS, 1)]),
                "last-ordinal": (TA_ORDINAL, [("1", "ஒன்றாவது;"), ("2", "=%spellout-ordinal=;")])},
-           "maximum": {"cardinal": ("999999999999", "A count of crores stops at 99999, below the lakh, so the cardinal stops at 10^12 - 1"),
+           "maximum": {"cardinal": ("99999999999999", "A count of crores stops at 9999999, below the crore, so the cardinal stops at 10^14 - 1"),
                        "ordinal": ("99999", "The source has no ordinal of a lakh or a crore, so the ordinal stops at 99999")}},
 }

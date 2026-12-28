@@ -74,6 +74,7 @@ def test_a_printed_ordinal(lang, number, text):
 
 
 @pytest.mark.parametrize(("lang", "number", "text"), [
+    ("be", 800000, "восемсот тысяч"), ("be", 700000, "семсот тысяч"),
     ("be", 21000, "дваццаць адна тысяча"), ("be", 22000, "дваццаць дзве тысячы"), ("be", 25000, "дваццаць пяць тысяч"),
     ("be", 12000, "дванаццаць тысяч"), ("be", 5000000000000, "пяць трыльёнаў"),
     # "only the last member is connected with og": the last member can be a hundred or a counted scale word
@@ -81,6 +82,8 @@ def test_a_printed_ordinal(lang, number, text):
     ("is", 1500000, "ein milljón og fimm hundruð þúsund"), ("is", 1021000, "ein milljón tuttugu og eitt þúsund"),
     ("is", 3000000000, "þrír milljarðar"), ("is", 2000000000000, "tvær billjónir"),
     ("mk", 21000, "дваесет и една илјада"), ("mk", 11000, "единаесет илјади"), ("mk", 2000000000, "две милијарди"),
+    # Tamil Wikipedia: "ஒரு டிரில்லியன் = ஒரு லட்சம் கோடி"; 150000 x 10^7
+    ("ta", 1000000000000, "ஒரு லட்சம் கோடி"), ("ta", 1500000000000, "ஒரு லட்சத்து ஐம்பதாயிரம் கோடி"),
     ("ta", 111, "நூற்று பதினொன்று"), ("ta", 1100000, "பதினொரு லட்சம்"), ("ta", 2100000, "இருபத்தொரு லட்சம்"),
     ("ta", 1983, "ஆயிரத்து தொள்ளாயிரத்து எண்பத்துமூன்று"),
 ])
@@ -90,6 +93,7 @@ def test_a_composed_cardinal(lang, number, text):
 
 @pytest.mark.parametrize(("lang", "form", "number", "texts"), [
     ("be", SpokenForm.CARDINAL, 21, ("дваццаць адзін", "дваццаць адна", "дваццаць адно")),
+    ("be", SpokenForm.CARDINAL, 800, ("восемсот",) * 3), ("be", SpokenForm.CARDINAL, 700, ("семсот",) * 3),
     ("be", SpokenForm.CARDINAL, 1702, ("адна тысяча семсот два", "адна тысяча семсот дзве", "адна тысяча семсот два")),
     ("be", SpokenForm.ORDINAL, 3, ("трэці", "трэцяя", "трэцяе")), ("be", SpokenForm.ORDINAL, 40, ("саракавы", "саракавая", "саракавое")),
     ("is", SpokenForm.CARDINAL, 1, ("einn", "ein", "eitt")), ("is", SpokenForm.CARDINAL, 2, ("tveir", "tvær", "tvö")),
@@ -130,7 +134,7 @@ def test_a_negative_number_and_a_decimal(lang, negative, decimal):
 
 @pytest.mark.parametrize(("lang", "cardinal", "ordinal"), [
     ("be", "999999999999999999", "9999"), ("is", "999999999999999999", "999999"), ("mk", "999999999999999", "9999"),
-    ("ta", "999999999999", "99999"),
+    ("ta", "99999999999999", "99999"),
 ])
 def test_the_largest_number(lang, cardinal, ordinal):
     forms = capabilities(lang)["forms"]

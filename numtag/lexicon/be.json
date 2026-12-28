@@ -1309,7 +1309,7 @@
         {"value": "1000000000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{трыльён}few{трыльёны}other{трыльёнаў})$[ →→];"},
         {"value": "1000000000000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{квадрыльён}few{квадрыльёны}other{квадрыльёнаў})$[ →→];"}
       ]},
-      "spellout-cardinal-neuter": {"source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-neuter, without the decimal rule, the special rules and the digit fallback. «пяцьдзесят» is «пяцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «шэсцьдзесят» is «шэсцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «сямсот» is «семсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «семсо+т», and no «сямсот»; «васямсот» is «восемсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «восемсо+т», and no «васямсот»; «трылёнаў» is «трыльёнаў»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «трыльё+наў»", "rules": [
+      "spellout-cardinal-neuter": {"source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-neuter, without the decimal rule, the special rules and the digit fallback. «пяцьдзесят» is «пяцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «шэсцьдзесят» is «шэсцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «васямсот» is «восемсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «восемсо+т», and no «васямсот»; «сямсот» is «семсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «семсо+т», and no «сямсот»; «трылёнаў» is «трыльёнаў»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «трыльё+наў»", "rules": [
         {"value": "-x", "text": "мінус →→;"},
         {"value": "0", "text": "нуль;"},
         {"value": "1", "text": "адно;"},
@@ -1330,7 +1330,7 @@
         {"value": "500", "text": "пяцьсот[ →→];"},
         {"value": "600", "text": "шэсцьсот[ →→];"},
         {"value": "700", "text": "семсот[ →→];"},
-        {"value": "800", "text": "васемсот[ →→];"},
+        {"value": "800", "text": "восемсот[ →→];"},
         {"value": "900", "text": "дзевяцьсот[ →→];"},
         {"value": "1000", "text": "←%spellout-cardinal-feminine← $(cardinal,one{тысяча}few{тысячы}other{тысяч})$[ →→];"},
         {"value": "1000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{мільён}few{мільёны}other{мільёнаў})$[ →→];"},
@@ -1338,7 +1338,7 @@
         {"value": "1000000000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{трыльён}few{трыльёны}other{трыльёнаў})$[ →→];"},
         {"value": "1000000000000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{квадрыльён}few{квадрыльёны}other{квадрыльёнаў})$[ →→];"}
       ]},
-      "spellout-cardinal-feminine": {"source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-feminine, without the decimal rule, the special rules and the digit fallback. «шэсцьдзесят» is «шэсцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «сямсот» is «семсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «семсо+т», and no «сямсот»; «васямсот» is «восемсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «восемсо+т», and no «васямсот»; «трылёнаў» is «трыльёнаў»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «трыльё+наў»", "rules": [
+      "spellout-cardinal-feminine": {"source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-feminine, without the decimal rule, the special rules and the digit fallback. «шэсцьдзесят» is «шэсцьдзясят»: Валочка, Зелянко 2012, Вывучаем беларускі правапіс, p. 81 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"у складаных лічэбніках пяцьдзясят, шэсцьдзясят, шэсцьсот, дзевяцьсот\"; «васямсот» is «восемсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «восемсо+т», and no «васямсот»; «сямсот» is «семсот»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «семсо+т», and no «сямсот»; «трылёнаў» is «трыльёнаў»: Граматычная база беларускай мовы, data/M.xml (Papers/Languages/Slavic/Belarusian/grammardb_data_M_numerals_pronouns_79e874a.xml): «трыльё+наў»", "rules": [
         {"value": "-x", "text": "мінус →→;"},
         {"value": "0", "text": "нуль;"},
         {"value": "1", "text": "адна;"},
@@ -1359,7 +1359,7 @@
         {"value": "500", "text": "пяцьсот[ →→];"},
         {"value": "600", "text": "шэсцьсот[ →→];"},
         {"value": "700", "text": "семсот[ →→];"},
-        {"value": "800", "text": "васемсот[ →→];"},
+        {"value": "800", "text": "восемсот[ →→];"},
         {"value": "900", "text": "дзевяцьсот[ →→];"},
         {"value": "1000", "text": "←%spellout-cardinal-feminine← $(cardinal,one{тысяча}few{тысячы}other{тысяч})$[ →→];"},
         {"value": "1000000", "text": "←%spellout-cardinal-masculine← $(cardinal,one{мільён}few{мільёны}other{мільёнаў})$[ →→];"},
