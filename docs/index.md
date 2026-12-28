@@ -81,7 +81,7 @@ The footer of each page leads to the next one in this order.
 | [languages/baltic.md](languages/baltic.md) | Lithuanian and Latvian |
 | [languages/ne.md](languages/ne.md) | Nepali |
 | [languages/mwr.md](languages/mwr.md) | Marwari |
-| [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Bulgarian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
+| [languages/slavic.md](languages/slavic.md) | Russian, Ukrainian, Belarusian, Bulgarian, Macedonian, Polish, Czech, Slovak, Slovene, Croatian and Serbian |
 | [languages/zh.md](languages/zh.md) | Chinese |
 | [languages/ja.md](languages/ja.md) | Japanese |
 | [languages/ko.md](languages/ko.md) | Korean |

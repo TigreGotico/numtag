@@ -203,6 +203,11 @@ def _lv_prefix(lang: str, text: str) -> bool:
     return lang == "lv" and text in ("vien", "div", "četr", "piec", "seš", "septiņ", "astoņ", "deviņ")
 
 
+def _mk_six_hundredth(lang: str, text: str) -> bool:
+    """The Macedonian neuter "шестото" is the 600th, and also "the sixth" («шесто» with the article). The reader takes the 6th."""
+    return lang == "mk" and text.endswith("шестото")
+
+
 # The known reader defects that each test skips, one language per line. Each predicate also checks its language.
 CARDINAL_SKIPS = {
     "ko": (_issue_982,),
@@ -235,6 +240,7 @@ ORDINAL_SKIPS = {
     "fr": (_issue_325,),
     "gl": (_issue_331,),
     "it": (_issue_318, _issue_323),
+    "mk": (_mk_six_hundredth,),
     "nl": (_issue_339,),
     "pt": (_issue_305,),
     "ro": (_issue_329,),
