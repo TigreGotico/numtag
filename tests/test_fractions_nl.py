@@ -123,6 +123,14 @@ def test_digits_above_the_parts_of_a_whole_count_no_parts(text, lang, count, ord
     assert [(m.text, m.value, m.kind.value) for m in tag_numbers(text, lang)] == [(count, count, "cardinal"), (ordinal, value, "ordinal")]
 
 
+@pytest.mark.parametrize("text, lang, found, value", [
+    ("125 honderdste", "nl", "125 honderdste", "1.25"), ("فقط با 200 صدم ثانيه", "fa", "200 صدم", "2"),
+    ("264 صدم ثانیه", "fa", "264 صدم", "2.64"), ("۱۲۰ صدم", "fa", "۱۲۰ صدم", "1.2"), ("21 صدم ثانیه", "fa", "21 صدم", "0.21"),
+])
+def test_digits_count_hundredths_past_one_whole(text, lang, found, value):
+    assert [(m.text, m.value) for m in tag_numbers(text, lang)] == [(found, value)]
+
+
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/1054")
 @pytest.mark.parametrize("text, values", [("hoofdstuk 3 vierde alinea", ["3", "4"]), ("als 100 duizendste bezoeker", ["100000"])])
 def test_a_small_count_in_digits_before_an_ordinal(text, values):
