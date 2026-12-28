@@ -720,6 +720,9 @@ The rows of each table are in the order of their input.
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
 | [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
+| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'אני אקח את ה-100 דולר'` | `'אני אקח את 100 דולר'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
+| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'אני בטוח ב-100 אחוז'` | `'אני בטוח 100 אחוז'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
+| [#1146](https://github.com/TigreGotico/numtag/issues/1146) | - | `no call` | `'ב-100 אנשים'` | `'100 אנשים'` | `tests/test_consumer_api.py::test_the_prefix_of_a_hundred_stays_before_the_digits` |
 | [#293](https://github.com/TigreGotico/numtag/issues/293) | - | `no call` | `['nol']` | `["'", 'nol']` | `tests/test_writer.py::TestInterpreter::test_an_apostrophe_that_opens_a_rule_text_is_no_part_of_the_words` |
 | [#294](https://github.com/TigreGotico/numtag/issues/294) | variant | `spell('7/4') (the last of 3 calls)` | `['seperempat', 'tiga perempat', 'satu tiga perempat']` | `['seperempat', 'tiga keempat', 'tujuh keempat']` | `tests/test_writer.py::TestNamedDenominator::test_a_named_denominator_keeps_a_numerator_other_than_one` |
 
