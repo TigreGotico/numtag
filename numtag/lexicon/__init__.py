@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 54
+FORMAT_VERSION = 55
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -370,6 +370,8 @@ class Lexicon:
     articles: frozenset[str] = _words("article_one")
     of_words: frozenset[str] = _words("of")
     denominator_particles: frozenset[str]
+    # nl "acht twee derde van de leerlingen": before this word a fraction takes no whole number without a joiner.
+    fraction_alone_before: frozenset[str] = _words("fraction_alone_before", default=[])
     # "um terço de dúzia": the word between a fraction and a collective.
     fraction_of_words: frozenset[str] = _words("fraction_of")
     # "milhar" in "duas dezenas de milhar": a singular noun that names a class.

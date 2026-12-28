@@ -35,6 +35,7 @@ from numtag.tokenize import SIGNS, Token
 _NO_ROLES: dict[str, tuple[Entry, ...]] = {}
 
 ZERO = Rational("0")
+_ZERO = re.compile(r"[-\u2212]?0(?:[.,]0+)?")
 ONE = Rational("1")
 HALF = Rational("1", "2")
 LESS_A_QUARTER = Rational("1", "4", True)
@@ -635,6 +636,8 @@ class Grammar:
                     found += [(j + 1, digits.add(value, unit.value))
                               for unit in self._readings(j, "unit") if unit.value != "0" and not unit.before_decimals
                               and (not only or unit.value in only)
+                              # vi "hăm mốt" is 21, and "bé hăm một tuần" holds 1
+                              and not (bound and unit.needs_joiner)
                               and (not case or not unit.case or case & unit.case)]
         # "soixante-dix": a ten marked so also takes a number from ten to nineteen
         for ten in self._readings(i, "ten"):
@@ -686,8 +689,10 @@ class Grammar:
         # "birkaç yüz": a vague quantity right before the hundred stands where
         # its one would; after "birkaç bin" the hundred starts a lower group
         found = [(i + 1, e.value, e.bound) for e in self._readings(i, "hundred")
-                 if e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
-                 or not self._vague_step(i)[0]]
+                 if (e.value != "100" or self._goes_on(i, e) and not self._counted_hundred(i)
+                     or not self._vague_step(i)[0])
+                 # vi "5 trăm hai mươi nghìn": the digits count the hundred, so it does not start 120000
+                 and not (e.bound and i > 0 and self.tokens[i - 1].is_digits and self._readings(i, "hundred_multiplier"))]
         counts = self.tens_units(i, nonzero=True) + self._bound_units(i)
         if self._is_word(i, self.lex.articles):
             counts.append((i + 1, "1"))
@@ -1201,7 +1206,9 @@ class Grammar:
         for count in counts:
             if count.explicit and not count.needs_multiplier and (first or not count.value.is_zero()):
                 found.append(Group(count.end, count.value, decimal=count.decimal, parts=count.parts))
-            if count.value.is_zero():
+            # "0 million people" is 0, but the zeros of "20:00 mil", "3-0 mil" and "10 000 million" count nothing
+            if count.value.is_zero() and not (first and count.end == i + 1 and _ZERO.fullmatch(self.tokens[i].latin)
+                                              and (i == 0 or not self.tokens[i - 1].is_digits)):
                 continue
             # "nekoliko milijuna": a vague quantity stands where the count would
             vague = not count.explicit and self._after_vague(i)
@@ -1598,7 +1605,7 @@ class Grammar:
                       # nl "twaalf een half", "twaalf een kwart": before these two the joiner is required
                       if j > last.end or not self.lex.spaced_count_names_parts
                       # "in groep acht twee derde van de leerlingen": the parts of something have no whole before them
-                      or not (f.end < len(self.tokens) and self.tokens[f.end].norm == "van")
+                      or not self._is_word(f.end, self.lex.fraction_alone_before)
                       and (f.parts[0][3] != ONE or self._readings(f.end - 1, "ordinal"))]
             # sw "mbili na robo" is 2 1/4
             found += [Parse(j + 1, _sum(run) + part * part_of, parts=parts + _piece(Role.COUNT, j, j + 1, part))
