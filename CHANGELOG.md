@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.4.25a1](https://github.com/TigreGotico/numtag/tree/5.4.25a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.24a2...5.4.25a1)
+
+**Merged pull requests:**
+
+- fix: a decade before a plural scale word stays alone, and bg "10-те хиляди" is 10000 [\#1121](https://github.com/TigreGotico/numtag/pull/1121) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.24a2](https://github.com/TigreGotico/numtag/tree/5.4.24a2) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.24a1...5.4.24a2)
+
 ## [5.4.24a1](https://github.com/TigreGotico/numtag/tree/5.4.24a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.23a2...5.4.24a1)
