@@ -251,6 +251,19 @@ class TestSpellOfAPythonNumber(unittest.TestCase):
                 spell(value, "en")
 
 
+# "in a hundred" and "the hundred": the lexicon has the two words with their prefix
+@pytest.mark.parametrize("text, digits", [
+    ("במאה אנשים", "ב-100 אנשים"), ("אני בטוח במאה אחוז", "אני בטוח ב-100 אחוז"), ("במאה מיליארד דולר", "ב-100000000000 דולר"),
+    ("אני אקח את המאה דולר", "אני אקח את ה-100 דולר"), ("במאה ועשרים שקל", "ב-120 שקל"), ("ובמאה ימים", "וב-100 ימים"),
+    # with vowel marks
+    ("בְּמֵאָה אֲנָשִׁים", "בְּ-100 אֲנָשִׁים"),
+    # a word with no prefix, a prefix that is no part of the lexicon word, and a first letter of the number word
+    ("מאה אנשים", "100 אנשים"), ("למאה אנשים", "ל-100 אנשים"), ("שלושה ימים", "3 ימים"), ("שמונה ילדים", "8 ילדים"),
+])
+def test_the_prefix_of_a_hundred_stays_before_the_digits(text, digits):
+    assert numbers_to_digits(text, "he") == digits
+
+
 # the preposition ب and لـ of Arabic, and "fit-" (in the) of Maltese, stay in the text
 @pytest.mark.parametrize("text, lang, start", [("بالثلاثة", "ar", "ب"), ("لثلاثة أيام", "ar", "ل"), ("fit-tlieta", "mt", "fit-")])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1140: numbers_to_digits drops the preposition of a number word")
